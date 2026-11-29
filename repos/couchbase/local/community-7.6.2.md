@@ -1563,9 +1563,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris lshw=02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1
-'http://archive.ubuntu.com/ubuntu/pool/main/l/lshw/lshw_02.19.git.2021.06.19.996aaad9c7.orig.tar.xz' lshw_02.19.git.2021.06.19.996aaad9c7.orig.tar.xz 1734544 SHA256:811a4ab6abde1b6ae30e67823b68bc0e10be3d28aa2d4fe86b0ba9a1cd86f47b
-'http://archive.ubuntu.com/ubuntu/pool/main/l/lshw/lshw_02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1.debian.tar.xz' lshw_02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1.debian.tar.xz 18728 SHA256:a698bbe450d8d5c08b9ff4cf59a886b14f33adb0c957627ac4b10ed93618fe5c
-'http://archive.ubuntu.com/ubuntu/pool/main/l/lshw/lshw_02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1.dsc' lshw_02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1.dsc 2257 SHA256:77b8d9f17f56a35b8aa6a0ccb8160684db2708815301554bec04f068674e4f5d
+'http://archive.ubuntu.com/ubuntu/pool/main/l/lshw/lshw_02.19.git.2021.06.19.996aaad9c7.orig.tar.xz' lshw_02.19.git.2021.06.19.996aaad9c7.orig.tar.xz 1734544 SHA512:75779d39119cec00454e12510c61fba252ece06e30597894d3849fad6d319bc76089f7994351a62789ce64fafdc753f38e584f3133c607e5ce4d687d35f3c2bc
+'http://archive.ubuntu.com/ubuntu/pool/main/l/lshw/lshw_02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1.debian.tar.xz' lshw_02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1.debian.tar.xz 18728 SHA512:a93fbe4494b51eefefd30c5a7a6677270b528af9ef94e6f38da914e2b08cb8cc4a01eb052212a05f28307c8834395eef378fb5ba918cf10592b4866a2b60cfc7
+'http://archive.ubuntu.com/ubuntu/pool/main/l/lshw/lshw_02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1.dsc' lshw_02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1.dsc 2257 SHA512:f54a08a4bddd1ed01c7c83f3ada1ac638689510603db5373adb04146e7c0b2ccb52bac983e1c5a15d39f4f1ac5beaaaa1db1aafe297b9f105f3e788df451647d
 ```
 
 ### `dpkg` source package: `lsof=4.95.0-1build3`
