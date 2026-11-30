@@ -1,10 +1,10 @@
-# `drupal:11.4.13-php8.5-apache-bookworm`
+# `drupal:11.4.14-php8.5-apache-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:f0f0417a24607b222c9f7fc8d5f0a21679a2700249760a323f07de5758123b43`
-- Created: `2026-11-24T21:07:23.010674552Z`
-- Virtual Size: ~ 654.66 Mb  
+- Image ID: `sha256:eaac295e2d568c49a568a9bd11ad1585a7840d80170620938d491deafcf3bad2`
+- Created: `2026-11-26T02:07:39.407308464Z`
+- Virtual Size: ~ 654.79 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-php-entrypoint"]`
@@ -23,7 +23,7 @@
   - `PHP_URL=https://www.php.net/distributions/php-8.5.13.tar.xz`
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.5.13.tar.xz.asc`
   - `PHP_SHA256=607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f`
-  - `DRUPAL_VERSION=11.4.13`
+  - `DRUPAL_VERSION=11.4.14`
   - `COMPOSER_ALLOW_SUPERUSER=1`
 
 ## `dpkg` (`.deb`-based packages)

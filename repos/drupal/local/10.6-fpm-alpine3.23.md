@@ -1,10 +1,10 @@
-# `drupal:10.6.22-php8.4-fpm-alpine3.23`
+# `drupal:10.6.23-php8.4-fpm-alpine3.23`
 
 ## Docker Metadata
 
-- Image ID: `sha256:d4e14095fa21e6f447579d419cac2f2a300196749e9b6c7db100d4d0c95a9dff`
-- Created: `2026-11-24T21:09:59.705007774Z`
-- Virtual Size: ~ 214.49 Mb  
+- Image ID: `sha256:0a3fb68e89395a2f6d2f41ce8cc4fc5dd62842dafd5a32e521dbd74ee0c93d09`
+- Created: `2026-11-26T02:07:10.576230512Z`
+- Virtual Size: ~ 214.6 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-php-entrypoint"]`
@@ -21,7 +21,7 @@
   - `PHP_URL=https://www.php.net/distributions/php-8.4.28.tar.xz`
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.4.28.tar.xz.asc`
   - `PHP_SHA256=0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72`
-  - `DRUPAL_VERSION=10.6.22`
+  - `DRUPAL_VERSION=10.6.23`
   - `COMPOSER_ALLOW_SUPERUSER=1`
 
 ## `apk` (`.apk`-based packages)
