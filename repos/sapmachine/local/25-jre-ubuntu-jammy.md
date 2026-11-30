@@ -69,15 +69,9 @@ Licenses: (parsed from: `/usr/share/doc/libasound2/copyright`, `/usr/share/doc/l
 - `LGPL-2.1`
 - `LPGL-2.1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris alsa-lib=1.2.6.1-1ubuntu1.2
-'http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.6.1.orig.tar.bz2' alsa-lib_1.2.6.1.orig.tar.bz2 1079670 SHA512:70e539cf092b5d43e00e4134d8a3e184f0dc34312823e4b58a574320cbf06cb7369bc3251ecb1858033756a7a8c35d36faa8da48d49f6efe0cec905784adbd45
-'http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.6.1.orig.tar.bz2.asc' alsa-lib_1.2.6.1.orig.tar.bz2.asc 833 SHA512:5499cae5dad0ec26aa7c4ab1af0bbfc0386e3c092aa40610ed851bb3b3b03201e5dcd9af5fd915ac9597c86df24fc734c5bdab51808021caae3161f0a91666bf
-'http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.6.1-1ubuntu1.2.debian.tar.xz' alsa-lib_1.2.6.1-1ubuntu1.2.debian.tar.xz 34256 SHA512:5d25e370ec80736c5a64932ae91d76d06e10ae4cdea042efba605fb6bd35f9ae36be0a306d28a7cfe151e1c5d0d359b66d1f484520f3e8cbc2ef19eff05edbd2
-'http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.6.1-1ubuntu1.2.dsc' alsa-lib_1.2.6.1-1ubuntu1.2.dsc 3010 SHA512:c709353dd4a3732673b0f7d70f54795d32d5ce7762e003f558dd6a7ff1e10fb9235aa0cafcbae7b3fa8f0a39981c4d36763bebc1b27d9f2c8a028f40edfa6c89
-```
 
 ### `dpkg` source package: `apt=2.4.15ubuntu0.1`
 
