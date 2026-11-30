@@ -1,10 +1,10 @@
-# `openjdk:28-ea-25-jdk-trixie`
+# `openjdk:28-ea-26-jdk-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:4b139b6d08371b8abd0661d4233e327ca96aa703b270f2e9822812b2305b46f9`
-- Created: `2026-11-24T06:18:27.712662573Z`
-- Virtual Size: ~ 887.27 Mb  
+- Image ID: `sha256:057eff0131bc4d435c6bcc8723b74b9fb89a7c1553f2e5f9edddfca2941b5c81`
+- Created: `2026-11-30T22:35:23.921599343Z`
+- Virtual Size: ~ 887.41 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["jshell"]`
@@ -12,7 +12,7 @@
   - `PATH=/usr/local/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `JAVA_HOME=/usr/local/openjdk-28`
   - `LANG=C.UTF-8`
-  - `JAVA_VERSION=28-ea+25`
+  - `JAVA_VERSION=28-ea+26`
 
 ## `dpkg` (`.deb`-based packages)
 
