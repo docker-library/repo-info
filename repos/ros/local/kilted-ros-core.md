@@ -2688,9 +2688,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris python-cryptography=41.0.7-4ubuntu0.4
-'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_41.0.7.orig.tar.gz' python-cryptography_41.0.7.orig.tar.gz 630892 SHA256:13f93ce9bea8016c253b34afc6bd6a75993e5c40672ed5405a9c832f0d4a00bc
-'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_41.0.7-4ubuntu0.4.debian.tar.xz' python-cryptography_41.0.7-4ubuntu0.4.debian.tar.xz 13648 SHA256:bed8f4ba2a32d22bc36cf72434612cde9cf2ca40521c1b1b05801e55882f5f0d
-'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_41.0.7-4ubuntu0.4.dsc' python-cryptography_41.0.7-4ubuntu0.4.dsc 3363 SHA256:a45c188893f0aaa8b71ad7fa9adaf41b6beef3d45650f447cb2d7c5583d2ca61
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_41.0.7.orig.tar.gz' python-cryptography_41.0.7.orig.tar.gz 630892 SHA512:c678da6dfc02d84ca9a26bc42844da8ba356f5dc839fefa0b63636c99107b18415b5970d721b72075fc0f8aefc3785dbf143327ceb7f4ebd075df41291b63219
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_41.0.7-4ubuntu0.4.debian.tar.xz' python-cryptography_41.0.7-4ubuntu0.4.debian.tar.xz 13648 SHA512:49815bdd8c8c9345e777bc2dcdb6b3c81773cad6aafb3536424ccc696ee633f46081ca88881d34fec68b76e29d1925d4a4f29a66331b041e38ee74cabfb0d0fb
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_41.0.7-4ubuntu0.4.dsc' python-cryptography_41.0.7-4ubuntu0.4.dsc 3363 SHA512:76eb71ffa12cca2beb0bf55a493544fb2ebfa2cafb0a37f51de480caf1d8e3191e6517071dd303aa36d7cb38d7cf9d43c63641bef1cb657c5883aa5f75c5d7a7
 ```
 
 ### `dpkg` source package: `python-dateutil=2.8.2-3ubuntu1`

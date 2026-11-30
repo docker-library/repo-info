@@ -2398,9 +2398,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris python-cryptography=3.4.8-1ubuntu2.4
-'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8.orig.tar.gz' python-cryptography_3.4.8.orig.tar.gz 546907 SHA256:94cc5ed4ceaefcbe5bf38c8fba6a21fc1d365bb8fb826ea1688e3370b2e24a1c
-'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8-1ubuntu2.4.debian.tar.xz' python-cryptography_3.4.8-1ubuntu2.4.debian.tar.xz 27928 SHA256:f1dd88d357a4f8ba2538a5ff398c8b111bfcad39cb9db0f62ab62ece81dfd15a
-'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8-1ubuntu2.4.dsc' python-cryptography_3.4.8-1ubuntu2.4.dsc 3124 SHA256:babe1c02e925554f43895bc00437f905cd68d0b8d724c4f277b30d6a2eb3a7de
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8.orig.tar.gz' python-cryptography_3.4.8.orig.tar.gz 546907 SHA512:b0d64a573b488af3e453fc1885bbafb65f8a2260e81cf64830f981589afca0bd7be052a5f5b8ed83dd78d9638da37c680f3705cbf2d47d5b28fb5a5454f1cea5
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8-1ubuntu2.4.debian.tar.xz' python-cryptography_3.4.8-1ubuntu2.4.debian.tar.xz 27928 SHA512:31b87cd31425ff845494750d5d89fd9138e1065a0aa7977f589375dabc12c868de85ab272aacd77d40727e5dafb0aa057bce21af07b793400108d5f1d0b5068f
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8-1ubuntu2.4.dsc' python-cryptography_3.4.8-1ubuntu2.4.dsc 3124 SHA512:d129989e67c480c81d9a0e8b5b1042281aa889f942ea7eede803a8b2210ead1e2d9748d31cb74503aa381276fd37e97d11ff9bdaa36f0a5a98fe0dd692a0b0cf
 ```
 
 ### `dpkg` source package: `python-dateutil=2.8.1-6`

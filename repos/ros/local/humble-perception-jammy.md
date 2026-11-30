@@ -543,14 +543,9 @@ Licenses: (parsed from: `/usr/share/doc/binutils/copyright`, `/usr/share/doc/bin
 - `GPL`
 - `LGPL`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris binutils=2.38-4ubuntu2.12
-'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.38.orig.tar.xz' binutils_2.38.orig.tar.xz 23651408 SHA512:8bf0b0d193c9c010e0518ee2b2e5a830898af206510992483b427477ed178396cd210235e85fd7bd99a96fc6d5eedbeccbd48317a10f752b7336ada8b2bb826d
-'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.38-4ubuntu2.12.debian.tar.xz' binutils_2.38-4ubuntu2.12.debian.tar.xz 333584 SHA512:5af64c9f54e69c49a0dd7b7fb4f7b720b7a456cecccb6077638d88eeb5541feef036de3c35194e1391220540267ea82471b3ef24db40cc559123abec654c2055
-'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.38-4ubuntu2.12.dsc' binutils_2.38-4ubuntu2.12.dsc 8865 SHA512:06762ac6f41bc85e93d660228b769563a44b5fbf6b9e4b8aec9b4e2246fb30554953c5605dcb93ad3c1d2da99af060036a6ae3459f21de3fa4e0308e9ab8d7dc
-```
 
 ### `dpkg` source package: `boost-defaults=1.74.0.3ubuntu7`
 
@@ -7743,9 +7738,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris python-cryptography=3.4.8-1ubuntu2.4
-'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8.orig.tar.gz' python-cryptography_3.4.8.orig.tar.gz 546907 SHA256:94cc5ed4ceaefcbe5bf38c8fba6a21fc1d365bb8fb826ea1688e3370b2e24a1c
-'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8-1ubuntu2.4.debian.tar.xz' python-cryptography_3.4.8-1ubuntu2.4.debian.tar.xz 27928 SHA256:f1dd88d357a4f8ba2538a5ff398c8b111bfcad39cb9db0f62ab62ece81dfd15a
-'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8-1ubuntu2.4.dsc' python-cryptography_3.4.8-1ubuntu2.4.dsc 3124 SHA256:babe1c02e925554f43895bc00437f905cd68d0b8d724c4f277b30d6a2eb3a7de
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8.orig.tar.gz' python-cryptography_3.4.8.orig.tar.gz 546907 SHA512:b0d64a573b488af3e453fc1885bbafb65f8a2260e81cf64830f981589afca0bd7be052a5f5b8ed83dd78d9638da37c680f3705cbf2d47d5b28fb5a5454f1cea5
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8-1ubuntu2.4.debian.tar.xz' python-cryptography_3.4.8-1ubuntu2.4.debian.tar.xz 27928 SHA512:31b87cd31425ff845494750d5d89fd9138e1065a0aa7977f589375dabc12c868de85ab272aacd77d40727e5dafb0aa057bce21af07b793400108d5f1d0b5068f
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python-cryptography/python-cryptography_3.4.8-1ubuntu2.4.dsc' python-cryptography_3.4.8-1ubuntu2.4.dsc 3124 SHA512:d129989e67c480c81d9a0e8b5b1042281aa889f942ea7eede803a8b2210ead1e2d9748d31cb74503aa381276fd37e97d11ff9bdaa36f0a5a98fe0dd692a0b0cf
 ```
 
 ### `dpkg` source package: `python-dateutil=2.8.1-6`
