@@ -1,7 +1,7 @@
 ## `buildpack-deps:testing-scm`
 
 ```console
-$ docker pull buildpack-deps@sha256:6b3ae0cf59341e1fbb38585b6454bf8c5a5507c1a4dfef4a82e1429d31b861bf
+$ docker pull buildpack-deps@sha256:52cffba9fe9a0bb460c216842c56af859a51619940d0a20cf2922e0f27e79d8c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -319,59 +319,59 @@ $ docker pull buildpack-deps@sha256:4d4a3f5f4884842c327c8652fcc737ab00f1713a842a
 ### `buildpack-deps:testing-scm` - linux; riscv64
 
 ```console
-$ docker pull buildpack-deps@sha256:d1c5f5c0c7ac748cc872b5f55cd4e511d53a40275c532c163751fb8c7c10013d
+$ docker pull buildpack-deps@sha256:735667fa488eb6d2fe5432ed415e3e86659d225fffc1de3d448e7d7be36ac3da
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **152.6 MB (152627593 bytes)**  
+-	Total Size: **153.7 MB (153724998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:86c8100830a68f114948ba608e109218b09f6ca45407d4782dd04c893510b427`
+-	Image ID: `sha256:5a2918822e3c2477d796705a843373fd24ec8c3a51bb7733b56603aec9d76fb8`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Wed, 04 Nov 2026 21:23:39 GMT
-RUN # debian.sh --arch 'riscv64' out/ 'forky' '@1793827419'
-# Sat, 07 Nov 2026 04:12:45 GMT
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'forky' '@1795392000'
+# Fri, 27 Nov 2026 01:23:49 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Sun, 08 Nov 2026 18:41:24 GMT
+# Sun, 29 Nov 2026 13:51:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:af6814c9b170f0ad2c29fb9a95b0e4fbd5b006cf40779c5aad8ca65ea06385ca`  
-		Last Modified: Thu, 05 Nov 2026 07:20:48 GMT  
-		Size: 47.3 MB (47262981 bytes)  
+	-	`sha256:9ae642270aa4f1e1f8d23fee33eeb561a6e80628179606cfd2f855c39e24bc7d`  
+		Last Modified: Tue, 24 Nov 2026 03:41:07 GMT  
+		Size: 48.1 MB (48100548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804f345d2c293931117d186b7ea9940c8b2f0071589026ba4be5a6074242cf37`  
-		Last Modified: Sat, 07 Nov 2026 04:14:37 GMT  
-		Size: 27.5 MB (27488278 bytes)  
+	-	`sha256:5e29622b526a2e1f142ff6b2ac965c08f0897435165cb85f1b793c3afdcc62f5`  
+		Last Modified: Fri, 27 Nov 2026 01:25:30 GMT  
+		Size: 27.5 MB (27531772 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1408c8cedab483c3b8c87a3a903d2bf05c152d52f874985da2d6ca93867e6dba`  
-		Last Modified: Sun, 08 Nov 2026 18:45:30 GMT  
-		Size: 77.9 MB (77876334 bytes)  
+	-	`sha256:079ef001625069136ab7b9607d1b3e6b0df3176910949cab485200dc18cbb16f`  
+		Last Modified: Sun, 29 Nov 2026 13:55:31 GMT  
+		Size: 78.1 MB (78092678 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:testing-scm` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:bf6674542ca9305ff488cbe8d08b1215fa6f59489df24c3e725ba9f881f4eff3
+$ docker pull buildpack-deps@sha256:a5b1ad50afeac843be333579783d726eb5e2726b88ab9bc97d5ca98d4d4eb2f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.3 MB (8318329 bytes)**  
+-	Total Size: **8.3 MB (8348698 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bb049fd5232bc878fb473983b21f882e9940375a3f73533920feb96035161488`
+-	Image ID: `sha256:064077456cf13a314b68723ec8b15b5be5744c8fd78d2bee650ed26d4298eeb9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c67b726a94de070f272f352e723735c5caaf1cf08bb85d2573b0fcdd3cc00cfa`  
-		Last Modified: Sun, 08 Nov 2026 18:45:20 GMT  
-		Size: 8.3 MB (8311031 bytes)  
+	-	`sha256:f2932110336e70fef6ccaef8f91a2ba199da58952ef27eaaf3b928ba4efb590a`  
+		Last Modified: Sun, 29 Nov 2026 13:55:20 GMT  
+		Size: 8.3 MB (8341400 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0962cf8eacf934529b460c42504fe94a36c80a5d5878e24d32fbb99f5506e6b6`  
-		Last Modified: Sun, 08 Nov 2026 18:45:17 GMT  
+	-	`sha256:0740fea4ec905bf4e0fe0cc58c1abbe5014976c8a7d08729bdeda2a21b441227`  
+		Last Modified: Sun, 29 Nov 2026 13:55:17 GMT  
 		Size: 7.3 KB (7298 bytes)  
 		MIME: application/vnd.in-toto+json
 
