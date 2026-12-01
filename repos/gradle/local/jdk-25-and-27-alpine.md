@@ -1,10 +1,10 @@
-# `gradle:9.9.2-jdk-lts-and-current-alpine`
+# `gradle:9.9.3-jdk-lts-and-current-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:f7a76fca62ab8d136e2d652d85c9d6b7b9a47cf158090a2e40dc768a7366ac03`
-- Created: `2026-11-20T20:03:12.342855376Z`
-- Virtual Size: ~ 846.41 Mb  
+- Image ID: `sha256:4974239dcee0325fe717288e2864ee7e5d2eb2180bf80dd15b649c827e4e3633`
+- Created: `2026-11-30T21:43:25.656380074Z`
+- Virtual Size: ~ 847.14 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -19,7 +19,7 @@
   - `JAVA_LTS_HOME=/opt/java/openjdk25`
   - `JAVA_CURRENT_HOME=/opt/java/openjdk27`
   - `GRADLE_HOME=/opt/gradle`
-  - `GRADLE_VERSION=9.9.2`
+  - `GRADLE_VERSION=9.9.3`
 
 ## `apk` (`.apk`-based packages)
 
@@ -1522,16 +1522,16 @@ MIT
 ### `apk` package: `pyc`
 
 ```console
-pyc-3.14.10-r1 description:
+pyc-3.14.10-r2 description:
 Meta package for pulling in all -pyc packages
 
-pyc-3.14.10-r1 webpage:
+pyc-3.14.10-r2 webpage:
 https://www.python.org/
 
-pyc-3.14.10-r1 installed size:
+pyc-3.14.10-r2 installed size:
 0 B
 
-pyc-3.14.10-r1 license:
+pyc-3.14.10-r2 license:
 PSF-2.0
 
 ```
@@ -1539,16 +1539,33 @@ PSF-2.0
 ### `apk` package: `python3`
 
 ```console
-python3-3.14.10-r1 description:
+python3-3.14.10-r2 description:
 High-level scripting language
 
-python3-3.14.10-r1 webpage:
+python3-3.14.10-r2 webpage:
 https://www.python.org/
 
-python3-3.14.10-r1 installed size:
+python3-3.14.10-r2 installed size:
 22 MiB
 
-python3-3.14.10-r1 license:
+python3-3.14.10-r2 license:
+PSF-2.0
+
+```
+
+### `apk` package: `python3-ndbm`
+
+```console
+python3-ndbm-3.14.10-r3 description:
+Python stdlib extension module _dbm (dbm.ndbm)
+
+python3-ndbm-3.14.10-r3 webpage:
+https://www.python.org/
+
+python3-ndbm-3.14.10-r3 installed size:
+18 KiB
+
+python3-ndbm-3.14.10-r3 license:
 PSF-2.0
 
 ```
@@ -1556,16 +1573,16 @@ PSF-2.0
 ### `apk` package: `python3-pyc`
 
 ```console
-python3-pyc-3.14.10-r1 description:
+python3-pyc-3.14.10-r2 description:
 High-level scripting language (install .pyc cache files)
 
-python3-pyc-3.14.10-r1 webpage:
+python3-pyc-3.14.10-r2 webpage:
 https://www.python.org/
 
-python3-pyc-3.14.10-r1 installed size:
+python3-pyc-3.14.10-r2 installed size:
 0 B
 
-python3-pyc-3.14.10-r1 license:
+python3-pyc-3.14.10-r2 license:
 PSF-2.0
 
 ```
@@ -1573,16 +1590,16 @@ PSF-2.0
 ### `apk` package: `python3-pycache-pyc0`
 
 ```console
-python3-pycache-pyc0-3.14.10-r1 description:
+python3-pycache-pyc0-3.14.10-r2 description:
 High-level scripting language (.pyc pycache files)
 
-python3-pycache-pyc0-3.14.10-r1 webpage:
+python3-pycache-pyc0-3.14.10-r2 webpage:
 https://www.python.org/
 
-python3-pycache-pyc0-3.14.10-r1 installed size:
+python3-pycache-pyc0-3.14.10-r2 installed size:
 11 MiB
 
-python3-pycache-pyc0-3.14.10-r1 license:
+python3-pycache-pyc0-3.14.10-r2 license:
 PSF-2.0
 
 ```

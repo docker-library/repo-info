@@ -1,9 +1,9 @@
-# `gradle:9.9.2-jdk-lts-and-current-corretto`
+# `gradle:9.9.3-jdk-lts-and-current-corretto`
 
 ## Docker Metadata
 
-- Image ID: `sha256:051aeffb9c293572844a0f81a927ad97bab5569dd5b30e8a1c777b5427880621`
-- Created: `2026-11-23T21:30:15.771580715Z`
+- Image ID: `sha256:3c3338d9a54dd7fccdf1abe0fa74c5e31051a54db94dd55be14a978abe6463ec`
+- Created: `2026-11-30T21:44:04.015175141Z`
 - Virtual Size: ~ 1.32 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -15,7 +15,7 @@
   - `JAVA_LTS_HOME=/usr/lib/jvm/java-25-amazon-corretto`
   - `JAVA_CURRENT_HOME=/usr/lib/jvm/java-27-amazon-corretto`
   - `GRADLE_HOME=/opt/gradle`
-  - `GRADLE_VERSION=9.9.2`
+  - `GRADLE_VERSION=9.9.3`
 
 ## `rpm` (`.rpm`-based packages)
 

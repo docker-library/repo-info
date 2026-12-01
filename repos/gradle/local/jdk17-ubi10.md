@@ -1,9 +1,9 @@
-# `gradle:9.9.2-jdk17-ubi`
+# `gradle:9.9.3-jdk17-ubi`
 
 ## Docker Metadata
 
-- Image ID: `sha256:9615fcccdb83fc6def4d9f8bed4dd5830650caae30101eb7bfbc5b03f44fc806`
-- Created: `2026-11-23T23:09:51.221325891Z`
+- Image ID: `sha256:3df6d0cf234f77aa3a3158f6c26019f918cd76f84f43bb93d6bb38bb3bd4a085`
+- Created: `2026-11-30T21:42:23.360142116Z`
 - Virtual Size: ~ 741.97 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -18,7 +18,7 @@
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk-17.0.21.1+2`
   - `GRADLE_HOME=/opt/gradle`
-  - `GRADLE_VERSION=9.9.2`
+  - `GRADLE_VERSION=9.9.3`
 - Labels:
   - `architecture=x86_64`
   - `build-date=2026-11-20T17:50:47Z`

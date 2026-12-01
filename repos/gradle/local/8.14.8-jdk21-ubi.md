@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:b5d469928f8e258fcb0433389b6d02482c8110a8a618e2eff2fd9128946522cd`
-- Created: `2026-11-23T23:10:00.836818313Z`
-- Virtual Size: ~ 758.85 Mb  
+- Image ID: `sha256:bf477e7fc2312fe6c7fc974e1f561557498d5fe9fa378d53bbf293f46e48675c`
+- Created: `2026-11-30T19:55:45.494613342Z`
+- Virtual Size: ~ 758.87 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -453,37 +453,37 @@ $ dnf --quiet download --source --url gdbm-libs-1.23-1.el9
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gdbm-1.23-1.el9.src.rpm
 ```
 
-### `rpm` package: `git-2.52.0-1.el9.x86_64`
+### `rpm` package: `git-2.52.1-1.el9_9.x86_64`
 
 Licenses (from `rpm --query`): GPLv2
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url git-2.52.0-1.el9
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/source/SRPMS/Packages/g/git-2.52.0-1.el9.src.rpm
+$ dnf --quiet download --source --url git-2.52.1-1.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/source/SRPMS/Packages/g/git-2.52.1-1.el9_9.src.rpm
 ```
 
-### `rpm` package: `git-core-2.52.0-1.el9.x86_64`
+### `rpm` package: `git-core-2.52.1-1.el9_9.x86_64`
 
 Licenses (from `rpm --query`): GPLv2
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url git-core-2.52.0-1.el9
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/source/SRPMS/Packages/g/git-2.52.0-1.el9.src.rpm
+$ dnf --quiet download --source --url git-core-2.52.1-1.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/source/SRPMS/Packages/g/git-2.52.1-1.el9_9.src.rpm
 ```
 
-### `rpm` package: `git-core-doc-2.52.0-1.el9.noarch`
+### `rpm` package: `git-core-doc-2.52.1-1.el9_9.noarch`
 
 Licenses (from `rpm --query`): GPLv2
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url git-core-doc-2.52.0-1.el9.noarch
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/source/SRPMS/Packages/g/git-2.52.0-1.el9.src.rpm
+$ dnf --quiet download --source --url git-core-doc-2.52.1-1.el9_9.noarch
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/source/SRPMS/Packages/g/git-2.52.1-1.el9_9.src.rpm
 ```
 
 ### `rpm` package: `git-lfs-3.7.1-6.el9_9.1.x86_64`
@@ -1840,15 +1840,15 @@ $ dnf --quiet download --source --url perl-Getopt-Std-1.12-484.el9_8.noarch
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/source/SRPMS/Packages/p/perl-5.32.1-484.el9_8.src.rpm
 ```
 
-### `rpm` package: `perl-Git-2.52.0-1.el9.noarch`
+### `rpm` package: `perl-Git-2.52.1-1.el9_9.noarch`
 
 Licenses (from `rpm --query`): GPLv2
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url perl-Git-2.52.0-1.el9.noarch
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/source/SRPMS/Packages/g/git-2.52.0-1.el9.src.rpm
+$ dnf --quiet download --source --url perl-Git-2.52.1-1.el9_9.noarch
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/source/SRPMS/Packages/g/git-2.52.1-1.el9_9.src.rpm
 ```
 
 ### `rpm` package: `perl-HTTP-Tiny-0.076-462.el9.noarch`
@@ -2427,12 +2427,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/S
 
 Licenses (from `rpm --query`): Public Domain
 
-Source:
-
-```console
-$ dnf --quiet download --source --url sqlite-libs-3.34.1-11.el9_8
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-11.el9_8.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `subversion-1.14.1-7.el9.x86_64`
 

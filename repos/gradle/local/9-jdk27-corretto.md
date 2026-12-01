@@ -1,9 +1,9 @@
-# `gradle:9.9.2-jdk27-corretto`
+# `gradle:9.9.3-jdk27-corretto`
 
 ## Docker Metadata
 
-- Image ID: `sha256:b43600316486902b5192c130c7457dcd728c0b546ed6386883d9e66ac963d5d8`
-- Created: `2026-11-23T21:29:21.46233402Z`
+- Image ID: `sha256:38efd3e59e1d87dc4e630b4ed9bbf2b02755750d232e2da522482aef9e040d5d`
+- Created: `2026-11-30T21:43:35.226654037Z`
 - Virtual Size: ~ 973.96 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -13,7 +13,7 @@
   - `LANG=C.UTF-8`
   - `JAVA_HOME=/usr/lib/jvm/java-27-amazon-corretto`
   - `GRADLE_HOME=/opt/gradle`
-  - `GRADLE_VERSION=9.9.2`
+  - `GRADLE_VERSION=9.9.3`
 
 ## `rpm` (`.rpm`-based packages)
 
