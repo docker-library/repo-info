@@ -1,10 +1,10 @@
-# `alpine:20260805`
+# `alpine:20261128`
 
 ## Docker Metadata
 
-- Image ID: `sha256:bc9bc6d97c8183541197470fc9b66954c184050afe33f13753fd73e1a702f903`
-- Created: `2026-08-06T18:11:32.165151558Z`
-- Virtual Size: ~ 8.42 Mb  
+- Image ID: `sha256:4795f7e5e55a8ede200a9c7aa1ee851bd721c324afe50d1e9b944a116c9c26e6`
+- Created: `2026-11-30T19:53:08.353875046Z`
+- Virtual Size: ~ 8.45 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["/bin/sh"]`
@@ -67,16 +67,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.25.0_alpha20260805-r0 description:
+alpine-release-3.25.0_alpha20261128-r0 description:
 Alpine release data
 
-alpine-release-3.25.0_alpha20260805-r0 webpage:
+alpine-release-3.25.0_alpha20261128-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.25.0_alpha20260805-r0 installed size:
+alpine-release-3.25.0_alpha20261128-r0 installed size:
 391 B
 
-alpine-release-3.25.0_alpha20260805-r0 license:
+alpine-release-3.25.0_alpha20261128-r0 license:
 MIT
 
 ```
@@ -84,16 +84,16 @@ MIT
 ### `apk` package: `apk-tools`
 
 ```console
-apk-tools-3.0.7-r0 description:
+apk-tools-3.0.11-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-apk-tools-3.0.7-r0 webpage:
+apk-tools-3.0.11-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-apk-tools-3.0.7-r0 installed size:
+apk-tools-3.0.11-r0 installed size:
 112 KiB
 
-apk-tools-3.0.7-r0 license:
+apk-tools-3.0.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -101,16 +101,16 @@ GPL-2.0-only
 ### `apk` package: `busybox`
 
 ```console
-busybox-1.38.0-r4 description:
+busybox-1.38.0-r8 description:
 Size optimized toolbox of many common UNIX utilities
 
-busybox-1.38.0-r4 webpage:
+busybox-1.38.0-r8 webpage:
 https://busybox.net/
 
-busybox-1.38.0-r4 installed size:
+busybox-1.38.0-r8 installed size:
 802 KiB
 
-busybox-1.38.0-r4 license:
+busybox-1.38.0-r8 license:
 GPL-2.0-only
 
 ```
@@ -118,16 +118,16 @@ GPL-2.0-only
 ### `apk` package: `busybox-binsh`
 
 ```console
-busybox-binsh-1.38.0-r4 description:
+busybox-binsh-1.38.0-r8 description:
 busybox ash /bin/sh
 
-busybox-binsh-1.38.0-r4 webpage:
+busybox-binsh-1.38.0-r8 webpage:
 https://busybox.net/
 
-busybox-binsh-1.38.0-r4 installed size:
+busybox-binsh-1.38.0-r8 installed size:
 1 B
 
-busybox-binsh-1.38.0-r4 license:
+busybox-binsh-1.38.0-r8 license:
 GPL-2.0-only
 
 ```
@@ -135,16 +135,16 @@ GPL-2.0-only
 ### `apk` package: `ca-certificates-bundle`
 
 ```console
-ca-certificates-bundle-20260611-r0 description:
+ca-certificates-bundle-20261020-r0 description:
 Pre generated bundle of Mozilla certificates
 
-ca-certificates-bundle-20260611-r0 webpage:
+ca-certificates-bundle-20261020-r0 webpage:
 https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/
 
-ca-certificates-bundle-20260611-r0 installed size:
-175 KiB
+ca-certificates-bundle-20261020-r0 installed size:
+174 KiB
 
-ca-certificates-bundle-20260611-r0 license:
+ca-certificates-bundle-20261020-r0 license:
 MPL-2.0 AND MIT
 
 ```
@@ -152,16 +152,16 @@ MPL-2.0 AND MIT
 ### `apk` package: `libapk`
 
 ```console
-libapk-3.0.7-r0 description:
+libapk-3.0.11-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-libapk-3.0.7-r0 webpage:
+libapk-3.0.11-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-libapk-3.0.7-r0 installed size:
-270 KiB
+libapk-3.0.11-r0 installed size:
+282 KiB
 
-libapk-3.0.7-r0 license:
+libapk-3.0.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -169,16 +169,16 @@ GPL-2.0-only
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.7-r0 description:
+libcrypto3-3.5.9-r1 description:
 Crypto library from openssl
 
-libcrypto3-3.5.7-r0 webpage:
+libcrypto3-3.5.9-r1 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.7-r0 installed size:
-5091 KiB
+libcrypto3-3.5.9-r1 installed size:
+5099 KiB
 
-libcrypto3-3.5.7-r0 license:
+libcrypto3-3.5.9-r1 license:
 Apache-2.0
 
 ```
@@ -186,16 +186,16 @@ Apache-2.0
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.7-r0 description:
+libssl3-3.5.9-r1 description:
 SSL shared libraries
 
-libssl3-3.5.7-r0 webpage:
+libssl3-3.5.9-r1 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.7-r0 installed size:
-819 KiB
+libssl3-3.5.9-r1 installed size:
+827 KiB
 
-libssl3-3.5.7-r0 license:
+libssl3-3.5.9-r1 license:
 Apache-2.0
 
 ```
@@ -203,16 +203,16 @@ Apache-2.0
 ### `apk` package: `musl`
 
 ```console
-musl-1.2.6-r2 description:
+musl-1.2.6-r6 description:
 the musl c library (libc) implementation
 
-musl-1.2.6-r2 webpage:
+musl-1.2.6-r6 webpage:
 https://musl.libc.org/
 
-musl-1.2.6-r2 installed size:
+musl-1.2.6-r6 installed size:
 654 KiB
 
-musl-1.2.6-r2 license:
+musl-1.2.6-r6 license:
 MIT
 
 ```
@@ -220,16 +220,16 @@ MIT
 ### `apk` package: `musl-utils`
 
 ```console
-musl-utils-1.2.6-r2 description:
+musl-utils-1.2.6-r6 description:
 the musl c library (libc) implementation
 
-musl-utils-1.2.6-r2 webpage:
+musl-utils-1.2.6-r6 webpage:
 https://musl.libc.org/
 
-musl-utils-1.2.6-r2 installed size:
+musl-utils-1.2.6-r6 installed size:
 54 KiB
 
-musl-utils-1.2.6-r2 license:
+musl-utils-1.2.6-r6 license:
 MIT AND BSD-2-Clause AND GPL-2.0-or-later
 
 ```
@@ -237,16 +237,16 @@ MIT AND BSD-2-Clause AND GPL-2.0-or-later
 ### `apk` package: `scanelf`
 
 ```console
-scanelf-1.3.9-r1 description:
+scanelf-1.3.11-r0 description:
 Scan ELF binaries for stuff
 
-scanelf-1.3.9-r1 webpage:
+scanelf-1.3.11-r0 webpage:
 https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities
 
-scanelf-1.3.9-r1 installed size:
+scanelf-1.3.11-r0 installed size:
 65 KiB
 
-scanelf-1.3.9-r1 license:
+scanelf-1.3.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -254,16 +254,16 @@ GPL-2.0-only
 ### `apk` package: `ssl_client`
 
 ```console
-ssl_client-1.38.0-r4 description:
+ssl_client-1.38.0-r8 description:
 External ssl_client for busybox wget
 
-ssl_client-1.38.0-r4 webpage:
+ssl_client-1.38.0-r8 webpage:
 https://busybox.net/
 
-ssl_client-1.38.0-r4 installed size:
+ssl_client-1.38.0-r8 installed size:
 14 KiB
 
-ssl_client-1.38.0-r4 license:
+ssl_client-1.38.0-r8 license:
 GPL-2.0-only
 
 ```
@@ -271,16 +271,16 @@ GPL-2.0-only
 ### `apk` package: `zlib`
 
 ```console
-zlib-1.3.2-r0 description:
+zlib-1.4-r0 description:
 A compression/decompression Library
 
-zlib-1.3.2-r0 webpage:
+zlib-1.4-r0 webpage:
 https://zlib.net/
 
-zlib-1.3.2-r0 installed size:
+zlib-1.4-r0 installed size:
 105 KiB
 
-zlib-1.3.2-r0 license:
+zlib-1.4-r0 license:
 Zlib
 
 ```
