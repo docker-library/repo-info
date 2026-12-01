@@ -1239,7 +1239,7 @@ $ docker pull jetty@sha256:55f90e9dd16801e546b5a16047386dca6ee52fda70a23e1f418c3
 ## `jetty:12-jdk17`
 
 ```console
-$ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a0ed9a71c1ac
+$ docker pull jetty@sha256:65cb1b855ae8d35bed7a17e32f76151329096ff448b642997eb8d789f0563845
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1252,13 +1252,13 @@ $ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a
 ### `jetty:12-jdk17` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:709fedfd4c842f2d182e7c637ba43a5fc87cfc4c9843deb33d7f892afdaa71cb
+$ docker pull jetty@sha256:a902b993d1618e1b84e44d488f06592023ada4da00abe9b65e3310ebe3c791cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **255.1 MB (255112375 bytes)**  
+-	Total Size: **255.1 MB (255125588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7df70fb28620f355fb33180d076f3a2cd332b75e56bebe0cde8a78254e4b9340`
+-	Image ID: `sha256:18684088264a9f4e9de10d52fae89db24d9eaf0ad37f416bb188297b72bfaef0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -1289,53 +1289,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -1348,69 +1348,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57d0d76ccd7e29a0ed324f1197661968d0d24e73c9f0e4b14f966c35663df45c`  
-		Last Modified: Fri, 20 Nov 2026 17:57:32 GMT  
-		Size: 36.5 MB (36453180 bytes)  
+	-	`sha256:fb1e013faab981ee0fc47e985cd72304644b6a58e0877c8340be1213f960edf5`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
+		Size: 36.5 MB (36453215 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201423572387001e942dd0c6b5a5568148e01ecf8097eb7840c297e57fead549`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:7b332771d132c0c634b1a53351d8301b415fbe9c90e62b345b0c8c659ce45415`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53578a4c085df914a1d6f1c11c6ac0d04e2899ebd2744d6d55ae11f128bf69b8
+$ docker pull jetty@sha256:cf2d524f4b2efe5b49a2590ec606426b788d23e9f638bcd23256198cadd1d8e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5709979 bytes)**  
+-	Total Size: **5.7 MB (5710011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20ce50fff2b84f9dc494eb36d5c1eb836252caa24a2afc65f96177ccaac9802f`
+-	Image ID: `sha256:6d448826f22667f7ef577df03ab0f36486a9c23f38f0231aacff04b89afbe132`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97d8cf8f4b59bf67d98976b3e42027837eb1d05f90bcf2fca81bc44c5c8bc863`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 5.7 MB (5687301 bytes)  
+	-	`sha256:16084260ec0bc0719e6a8419ca090c284ecdb9e0cd0cba619ef754f3c7e180b8`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 5.7 MB (5687333 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d932d70bfb6930eac9c1a4fda11ff299b203639e0db3e0bdae015c43c06764e`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
+	-	`sha256:9689f0c46acd2ca2a59cdfac236657fdc8fc16334b9cb56522747a17e200507d`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12-jdk17` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a0afc523dd7d370ac8cf0921e69bb5500c68fed21b055ccb7d2ce358e8b947fb
+$ docker pull jetty@sha256:5eebb8497325ef7f4f9faae24cd74b2a63fea2693532ae990db90e68f9f6a194
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **246.5 MB (246506183 bytes)**  
+-	Total Size: **252.7 MB (252696317 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bfc5d3fe731ff4e5bc2ee57ea7f9021d180ee5d69b9257b659b801aff4fd415`
+-	Image ID: `sha256:9bce8bf3c6f3b5c7c5fa793c9b1c59d3707fd9ae2a3c27c0135f983b77842206`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -1441,53 +1441,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -1500,57 +1500,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aaaec399a796dcb485791eb7fe841e3b7044be7aedc14a1d1dc1cee40ea4710`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 36.5 MB (36453483 bytes)  
+	-	`sha256:d599cfa6375acc38bc972c737d34ee0e262dc70d28b873a9d97213ea0dec4b96`  
+		Last Modified: Mon, 30 Nov 2026 19:53:49 GMT  
+		Size: 36.5 MB (36453694 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5908519bf4c1808873692aa148c2e510e53393fd2304d4784e3d431d801db5ea`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:d28a952b49000c7144326d1b9afedf3b0fbfaebe6eeee9af4631ec489a27fc21
+$ docker pull jetty@sha256:0ad20bebf645b02e5c44f911da8c779f2c2cd0f3d33629aad3f20311d916a137
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5897537 bytes)**  
+-	Total Size: **5.9 MB (5897579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1aba832c7d34f3f51970574990b66a6d1b24850e33e9eba63035997575ef39cc`
+-	Image ID: `sha256:bbce61b97c59fc91043b949cf1d074e73057bf73afddb7f0bae450865465e213`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3944d82217c9ea424b31cf7befadc0f754845b9222f0dd60bbb3dcc3b66e0d91`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 5.9 MB (5874721 bytes)  
+	-	`sha256:94a27a7b8a211ece2ca0dbff64ed3e90510128b4ab7c5cf8eabd46189df4bbe8`  
+		Last Modified: Mon, 30 Nov 2026 19:53:48 GMT  
+		Size: 5.9 MB (5874761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9d8ec761c61d88741e41e901612b0f25b9a6c02bed4fdf51ca9d24d02806d03`  
-		Last Modified: Thu, 12 Nov 2026 00:37:11 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:5d954efcb8ddb18609a14bf7db529d2d33d35ae5276676249f56d0d590770802`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12-jdk17-al2023-amazoncorretto`
@@ -2507,7 +2507,7 @@ $ docker pull jetty@sha256:5b95d86f1c07d8845bb46512c60049286c850e20ec45de8c158d4
 ## `jetty:12-jdk17-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a0ed9a71c1ac
+$ docker pull jetty@sha256:65cb1b855ae8d35bed7a17e32f76151329096ff448b642997eb8d789f0563845
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2520,13 +2520,13 @@ $ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a
 ### `jetty:12-jdk17-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:709fedfd4c842f2d182e7c637ba43a5fc87cfc4c9843deb33d7f892afdaa71cb
+$ docker pull jetty@sha256:a902b993d1618e1b84e44d488f06592023ada4da00abe9b65e3310ebe3c791cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **255.1 MB (255112375 bytes)**  
+-	Total Size: **255.1 MB (255125588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7df70fb28620f355fb33180d076f3a2cd332b75e56bebe0cde8a78254e4b9340`
+-	Image ID: `sha256:18684088264a9f4e9de10d52fae89db24d9eaf0ad37f416bb188297b72bfaef0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -2557,53 +2557,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -2616,69 +2616,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57d0d76ccd7e29a0ed324f1197661968d0d24e73c9f0e4b14f966c35663df45c`  
-		Last Modified: Fri, 20 Nov 2026 17:57:32 GMT  
-		Size: 36.5 MB (36453180 bytes)  
+	-	`sha256:fb1e013faab981ee0fc47e985cd72304644b6a58e0877c8340be1213f960edf5`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
+		Size: 36.5 MB (36453215 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201423572387001e942dd0c6b5a5568148e01ecf8097eb7840c297e57fead549`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:7b332771d132c0c634b1a53351d8301b415fbe9c90e62b345b0c8c659ce45415`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53578a4c085df914a1d6f1c11c6ac0d04e2899ebd2744d6d55ae11f128bf69b8
+$ docker pull jetty@sha256:cf2d524f4b2efe5b49a2590ec606426b788d23e9f638bcd23256198cadd1d8e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5709979 bytes)**  
+-	Total Size: **5.7 MB (5710011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20ce50fff2b84f9dc494eb36d5c1eb836252caa24a2afc65f96177ccaac9802f`
+-	Image ID: `sha256:6d448826f22667f7ef577df03ab0f36486a9c23f38f0231aacff04b89afbe132`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97d8cf8f4b59bf67d98976b3e42027837eb1d05f90bcf2fca81bc44c5c8bc863`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 5.7 MB (5687301 bytes)  
+	-	`sha256:16084260ec0bc0719e6a8419ca090c284ecdb9e0cd0cba619ef754f3c7e180b8`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 5.7 MB (5687333 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d932d70bfb6930eac9c1a4fda11ff299b203639e0db3e0bdae015c43c06764e`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
+	-	`sha256:9689f0c46acd2ca2a59cdfac236657fdc8fc16334b9cb56522747a17e200507d`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12-jdk17-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a0afc523dd7d370ac8cf0921e69bb5500c68fed21b055ccb7d2ce358e8b947fb
+$ docker pull jetty@sha256:5eebb8497325ef7f4f9faae24cd74b2a63fea2693532ae990db90e68f9f6a194
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **246.5 MB (246506183 bytes)**  
+-	Total Size: **252.7 MB (252696317 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bfc5d3fe731ff4e5bc2ee57ea7f9021d180ee5d69b9257b659b801aff4fd415`
+-	Image ID: `sha256:9bce8bf3c6f3b5c7c5fa793c9b1c59d3707fd9ae2a3c27c0135f983b77842206`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -2709,53 +2709,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -2768,63 +2768,63 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aaaec399a796dcb485791eb7fe841e3b7044be7aedc14a1d1dc1cee40ea4710`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 36.5 MB (36453483 bytes)  
+	-	`sha256:d599cfa6375acc38bc972c737d34ee0e262dc70d28b873a9d97213ea0dec4b96`  
+		Last Modified: Mon, 30 Nov 2026 19:53:49 GMT  
+		Size: 36.5 MB (36453694 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5908519bf4c1808873692aa148c2e510e53393fd2304d4784e3d431d801db5ea`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:d28a952b49000c7144326d1b9afedf3b0fbfaebe6eeee9af4631ec489a27fc21
+$ docker pull jetty@sha256:0ad20bebf645b02e5c44f911da8c779f2c2cd0f3d33629aad3f20311d916a137
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5897537 bytes)**  
+-	Total Size: **5.9 MB (5897579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1aba832c7d34f3f51970574990b66a6d1b24850e33e9eba63035997575ef39cc`
+-	Image ID: `sha256:bbce61b97c59fc91043b949cf1d074e73057bf73afddb7f0bae450865465e213`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3944d82217c9ea424b31cf7befadc0f754845b9222f0dd60bbb3dcc3b66e0d91`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 5.9 MB (5874721 bytes)  
+	-	`sha256:94a27a7b8a211ece2ca0dbff64ed3e90510128b4ab7c5cf8eabd46189df4bbe8`  
+		Last Modified: Mon, 30 Nov 2026 19:53:48 GMT  
+		Size: 5.9 MB (5874761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9d8ec761c61d88741e41e901612b0f25b9a6c02bed4fdf51ca9d24d02806d03`  
-		Last Modified: Thu, 12 Nov 2026 00:37:11 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:5d954efcb8ddb18609a14bf7db529d2d33d35ae5276676249f56d0d590770802`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12-jdk21`
 
 ```console
-$ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba91df492d6203
+$ docker pull jetty@sha256:5172e2696fdb3ee30a324e43763cf19693c1d72b3e1a24ca0168569db230d834
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2837,13 +2837,13 @@ $ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba9
 ### `jetty:12-jdk21` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:5abd536a987a754bb00188405146425221be75d111b4cb19696e12ef3be6ea93
+$ docker pull jetty@sha256:46aa6cab61b689c82d8ea4be7a69ae17be930e9655b6ac97d944450541cb9d09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **267.4 MB (267441997 bytes)**  
+-	Total Size: **267.5 MB (267455500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a89a846a537f83ca349723858727909cbd55f678c17c8921c313ac2a7f3f0564`
+-	Image ID: `sha256:6617670a6cc5ecdd0111e6bbde4312c4e992e9ef9507a34c465fc07e146b7e9d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -2874,53 +2874,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -2933,69 +2933,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110b47ced27d2a047e30383c233ea28ce0762d32c02c7be536cb82c7d52dc03`  
-		Last Modified: Fri, 20 Nov 2026 17:57:26 GMT  
-		Size: 36.5 MB (36453196 bytes)  
+	-	`sha256:449ce94c49efb2fe2ca4dd773a13d7e5da04917dccb8c42627980fbd594b5d3c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:03 GMT  
+		Size: 36.5 MB (36453206 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76370cdac13820839cf2e9c722aa884b41a494bdf1db599f8c60000002c1e00b`  
-		Last Modified: Fri, 20 Nov 2026 17:57:10 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:594ea2e6458d3c2a145f865e5532801ad0f525a27cdee29acef83846bb481479`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7165a96f82709d3a4cf087d4152a12756c5e0adf54173e5415d86e3b979b0d7a
+$ docker pull jetty@sha256:46a79975d39112082481efc41bb9f94b3fcab0e4cee1a7c49db9ee1a612a51d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5711831 bytes)**  
+-	Total Size: **5.7 MB (5711863 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a82738a091c61e90ae84340823f8b750553074f1ff182a158513693b4a16c269`
+-	Image ID: `sha256:d083b2fc6a3e947fa6e4241bb04f44dfaee2d4b67cfe1f481ec2fe86104e55ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e9aefb8c017813d5e83fb19fad27a7da26c854948cf8cccbee1d4ff3cf53199`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
-		Size: 5.7 MB (5689153 bytes)  
+	-	`sha256:85760157f67fa8ccb0e57f9598f75aec720db76b7a26271017539a908fbc189e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 5.7 MB (5689185 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f47676037b2c2777ba8a1b02ca79eec146a760ffe8a8b09d10e677f96086c396`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
+	-	`sha256:c7e9c56b5625cb1813d75a96e11bb0d149749062f17958271206172d638ed4e4`  
+		Last Modified: Mon, 30 Nov 2026 19:58:01 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12-jdk21` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:1060d06186c9d0d32a6a7ce10487904282af477ed7b4847ca6b1c76c44f350e1
+$ docker pull jetty@sha256:887f8d29614805b809a8cee1721f76ff9b4184a3cfb817db87b0afa16931b147
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **258.2 MB (258237671 bytes)**  
+-	Total Size: **264.4 MB (264420233 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d3ef27e8baf9625182ed90d57f20365929a97613f45a012ca459daec04c245f`
+-	Image ID: `sha256:72e4b42eb26f08494f68505e43463cfde349e9f4aa30e82f1bfbb4269dcc9bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -3026,53 +3026,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -3085,57 +3085,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0cba7cf5e5a02656b36f1f56ae977c667da4e4f1b246b6be3e683c79dc7a032`  
-		Last Modified: Thu, 12 Nov 2026 00:37:10 GMT  
-		Size: 36.5 MB (36453466 bytes)  
+	-	`sha256:b860d94009ab7ce3f8eadd6821f20d65b4bf411d320aef006bc5914c6f51ff60`  
+		Last Modified: Mon, 30 Nov 2026 19:53:46 GMT  
+		Size: 36.5 MB (36453660 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:56593f8337f8791372db7d68fffe1aeda31ed3c46028a7ac7c457d6c3ce4db19`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:469dc64f238482463ebad09882699ec4c09f00b57833a5c6bdb9ba21e088eeee
+$ docker pull jetty@sha256:57b49e7f0c01c2d32d77dd01203a547aff413890896fe5bd09dcc432492be22e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5899389 bytes)**  
+-	Total Size: **5.9 MB (5899431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:525202fa0a1c2d96f31ea1577b88b506c7973e76300606881a96e936525749d8`
+-	Image ID: `sha256:5df9db400ffb84a16b112cce0695624436eddd0fe941082ca487163e694c9a59`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3eab4a0c1386110ff6389f1bac17c4ac6575ed53860384aebc7b702ef5cc80fb`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 5.9 MB (5876573 bytes)  
+	-	`sha256:40d82773eba42690717f956f73015ae4e80ac147c99d8270c307bec0b55568c3`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 5.9 MB (5876613 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:49c3ae600de1366c5fd777c1296fcbbb847e7aaa7fe59372f4e79f2ad51ce0d6`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:f9e4397ff360b3ff9916f0749d667f55d8bc3af92fba7b15fd0f2103de9cd55f`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12-jdk21-al2023-amazoncorretto`
@@ -4092,7 +4092,7 @@ $ docker pull jetty@sha256:84af6b927bd9c2b0a72e74090f4fd1b02a6c02fc99c0e5edb7d48
 ## `jetty:12-jdk21-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba91df492d6203
+$ docker pull jetty@sha256:5172e2696fdb3ee30a324e43763cf19693c1d72b3e1a24ca0168569db230d834
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4105,13 +4105,13 @@ $ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba9
 ### `jetty:12-jdk21-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:5abd536a987a754bb00188405146425221be75d111b4cb19696e12ef3be6ea93
+$ docker pull jetty@sha256:46aa6cab61b689c82d8ea4be7a69ae17be930e9655b6ac97d944450541cb9d09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **267.4 MB (267441997 bytes)**  
+-	Total Size: **267.5 MB (267455500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a89a846a537f83ca349723858727909cbd55f678c17c8921c313ac2a7f3f0564`
+-	Image ID: `sha256:6617670a6cc5ecdd0111e6bbde4312c4e992e9ef9507a34c465fc07e146b7e9d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -4142,53 +4142,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -4201,69 +4201,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110b47ced27d2a047e30383c233ea28ce0762d32c02c7be536cb82c7d52dc03`  
-		Last Modified: Fri, 20 Nov 2026 17:57:26 GMT  
-		Size: 36.5 MB (36453196 bytes)  
+	-	`sha256:449ce94c49efb2fe2ca4dd773a13d7e5da04917dccb8c42627980fbd594b5d3c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:03 GMT  
+		Size: 36.5 MB (36453206 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76370cdac13820839cf2e9c722aa884b41a494bdf1db599f8c60000002c1e00b`  
-		Last Modified: Fri, 20 Nov 2026 17:57:10 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:594ea2e6458d3c2a145f865e5532801ad0f525a27cdee29acef83846bb481479`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7165a96f82709d3a4cf087d4152a12756c5e0adf54173e5415d86e3b979b0d7a
+$ docker pull jetty@sha256:46a79975d39112082481efc41bb9f94b3fcab0e4cee1a7c49db9ee1a612a51d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5711831 bytes)**  
+-	Total Size: **5.7 MB (5711863 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a82738a091c61e90ae84340823f8b750553074f1ff182a158513693b4a16c269`
+-	Image ID: `sha256:d083b2fc6a3e947fa6e4241bb04f44dfaee2d4b67cfe1f481ec2fe86104e55ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e9aefb8c017813d5e83fb19fad27a7da26c854948cf8cccbee1d4ff3cf53199`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
-		Size: 5.7 MB (5689153 bytes)  
+	-	`sha256:85760157f67fa8ccb0e57f9598f75aec720db76b7a26271017539a908fbc189e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 5.7 MB (5689185 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f47676037b2c2777ba8a1b02ca79eec146a760ffe8a8b09d10e677f96086c396`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
+	-	`sha256:c7e9c56b5625cb1813d75a96e11bb0d149749062f17958271206172d638ed4e4`  
+		Last Modified: Mon, 30 Nov 2026 19:58:01 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12-jdk21-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:1060d06186c9d0d32a6a7ce10487904282af477ed7b4847ca6b1c76c44f350e1
+$ docker pull jetty@sha256:887f8d29614805b809a8cee1721f76ff9b4184a3cfb817db87b0afa16931b147
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **258.2 MB (258237671 bytes)**  
+-	Total Size: **264.4 MB (264420233 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d3ef27e8baf9625182ed90d57f20365929a97613f45a012ca459daec04c245f`
+-	Image ID: `sha256:72e4b42eb26f08494f68505e43463cfde349e9f4aa30e82f1bfbb4269dcc9bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -4294,53 +4294,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -4353,57 +4353,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0cba7cf5e5a02656b36f1f56ae977c667da4e4f1b246b6be3e683c79dc7a032`  
-		Last Modified: Thu, 12 Nov 2026 00:37:10 GMT  
-		Size: 36.5 MB (36453466 bytes)  
+	-	`sha256:b860d94009ab7ce3f8eadd6821f20d65b4bf411d320aef006bc5914c6f51ff60`  
+		Last Modified: Mon, 30 Nov 2026 19:53:46 GMT  
+		Size: 36.5 MB (36453660 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:56593f8337f8791372db7d68fffe1aeda31ed3c46028a7ac7c457d6c3ce4db19`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:469dc64f238482463ebad09882699ec4c09f00b57833a5c6bdb9ba21e088eeee
+$ docker pull jetty@sha256:57b49e7f0c01c2d32d77dd01203a547aff413890896fe5bd09dcc432492be22e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5899389 bytes)**  
+-	Total Size: **5.9 MB (5899431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:525202fa0a1c2d96f31ea1577b88b506c7973e76300606881a96e936525749d8`
+-	Image ID: `sha256:5df9db400ffb84a16b112cce0695624436eddd0fe941082ca487163e694c9a59`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3eab4a0c1386110ff6389f1bac17c4ac6575ed53860384aebc7b702ef5cc80fb`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 5.9 MB (5876573 bytes)  
+	-	`sha256:40d82773eba42690717f956f73015ae4e80ac147c99d8270c307bec0b55568c3`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 5.9 MB (5876613 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:49c3ae600de1366c5fd777c1296fcbbb847e7aaa7fe59372f4e79f2ad51ce0d6`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:f9e4397ff360b3ff9916f0749d667f55d8bc3af92fba7b15fd0f2103de9cd55f`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12-jdk25`
@@ -7082,7 +7082,7 @@ $ docker pull jetty@sha256:d56d04a5548635014566a8151344da8d7087aa76d756b27c6be98
 ## `jetty:12.0-jdk17`
 
 ```console
-$ docker pull jetty@sha256:1975bbdc8a623e56a289cd5c08eb8f568a701a458772fc6823eb3637f1d576c8
+$ docker pull jetty@sha256:8fd0631e643c6091ae98c906e17f8cdbb976b6bb51cc21e0a16055874b0a0e2c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7095,13 +7095,13 @@ $ docker pull jetty@sha256:1975bbdc8a623e56a289cd5c08eb8f568a701a458772fc6823eb3
 ### `jetty:12.0-jdk17` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b723f7e0c01f2ca890e8954763bcb4c59a5dcde82c3bc1bcbfe98f2668d484ad
+$ docker pull jetty@sha256:64a6a852bc00825c75be488d912c136190286d5a639b1779b8d334792ab56fbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **253.9 MB (253887355 bytes)**  
+-	Total Size: **253.9 MB (253900539 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:008a67b830ee0205d67c8a60810be409753cf9c14127d9d0692bb55da88d360d`
+-	Image ID: `sha256:8fde99b81b656d6afef31197fd705d04c92cbeb46f90b8c746de4f3255b392c0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -7132,53 +7132,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -7191,69 +7191,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69cbbfb9dc4d2133142cd204ecf9089939c0da1cbc346171c7d34e0e9c721d42`  
-		Last Modified: Fri, 20 Nov 2026 17:58:17 GMT  
-		Size: 35.2 MB (35228161 bytes)  
+	-	`sha256:96ac686177a0ee4431ed98c3983099e01de2160dab3bcc0225a002c7736543c2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:30 GMT  
+		Size: 35.2 MB (35228167 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dfb3b6b8e73c0126fee5734880adfb21a0806cca3eab38176cdac7e4b975ff5`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:7fead96674c8495e1eb218a2aa9e0b93a34267667dfb7f484167f78ec93e1c91`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b47a866a8415ba4243c92c0738e210fefe6492a2821eb583e7a858f356586d89
+$ docker pull jetty@sha256:2d32cb437d93c8e84d846c30341c8d83bf623142b1defb7fe2cd512f9ccc70e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5648123 bytes)**  
+-	Total Size: **5.6 MB (5648156 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f0dee315643f3196ed0d2c330f847f9ffcb7d6c67bbf397a8d6585d0384b0e9f`
+-	Image ID: `sha256:0f4f08b7883ae0d5a238801076e546bec3826ce2a94990362ab509430eb93616`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b309b82acd456213f1804f1c63eb6ad6e45f4ed6fd788c241382fe74829537ad`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 5.6 MB (5626372 bytes)  
+	-	`sha256:2875bd6bfd0f5b49c964bd8ee988008383addd7b06e45ecda9aea7f07fe2e2e7`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 5.6 MB (5626404 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cdf337a00f045f5ef3a242e4ca434537c55cb5430f536890a05850e68301f843`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 21.8 KB (21751 bytes)  
+	-	`sha256:df80a0bad357764e27543be4198b9c2f2689a8ad1e341b0c00bfc0953df251b2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 21.8 KB (21752 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jdk17` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:67e5fc851f4b9aa763b873480ca38a17a6a14e4aa952ea7d5d91f34784b4d9ac
+$ docker pull jetty@sha256:ec1db89313f44884554c8c850ec39595e333e090d98640b75d080f520f81b2dd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **245.3 MB (245281077 bytes)**  
+-	Total Size: **251.5 MB (251471265 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7e9730e4f70117a41e4ac1b0e5ef79f7bd58e3b28cdd621c31617a1b446d3d21`
+-	Image ID: `sha256:4d6993c8e6a4230cca73ae237b0e08a00d6057eddd12df0f52faa6f749cfd3f6`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -7284,53 +7284,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -7343,57 +7343,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e2fabf35ce3409a9ed87c716d68ee5e5058ecd082b6f7cf81767b02b1025e4f`  
-		Last Modified: Thu, 12 Nov 2026 00:37:39 GMT  
-		Size: 35.2 MB (35228376 bytes)  
+	-	`sha256:d0240b0c684dd212248f8a6f2050e7ad292318d898e4f840255b3fe13c25c600`  
+		Last Modified: Mon, 30 Nov 2026 19:54:02 GMT  
+		Size: 35.2 MB (35228642 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9335a10ac956aa2b2a67a938f9015c9e9bf4515d50ded3aabf154bf17a531dd9`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
+	-	`sha256:2f29ffb1606250f30aba328ebf9603126405896566a4e18ffea4f5b992bfe2f6`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:506d306e022bf72c42960e95a1adcd92b421e9d62606daef348582546e4aa51a
+$ docker pull jetty@sha256:0d196b10de9370c0d8d62eb4df1b297e9541886cc1c5fa99b77dc35ae2cc68d9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5835610 bytes)**  
+-	Total Size: **5.8 MB (5835651 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0ccbfeb89008a590048886768ee615c95c344fbc31826a9bb33c405743fb377`
+-	Image ID: `sha256:aa33ddced4048a15a844c0a6dfad22ab9eb3e155c70e6e910f0d0d3779d5edfc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:809c3836bb4ac317374a83ebfda9cdffa7158f16e120b13cb9ff39d0a911fd7b`  
-		Last Modified: Thu, 12 Nov 2026 00:37:38 GMT  
-		Size: 5.8 MB (5813756 bytes)  
+	-	`sha256:9eb4e956ff0bfb980ab4fc534a9c407a8cc19753b1f8ae869c632d95ce6516ee`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
+		Size: 5.8 MB (5813796 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f1bd2e1826a2efcbd3b846c0dc55f27fa74e11927333921ea67464f829cb75fc`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 21.9 KB (21854 bytes)  
+	-	`sha256:317c96f12ecdd0d8dc641145a48b4844573764b403d6d6cdbe84e98a44f4e3d8`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
+		Size: 21.9 KB (21855 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-jdk17-al2023-amazoncorretto`
@@ -8350,7 +8350,7 @@ $ docker pull jetty@sha256:453bbdd861a6cdae260c97cbb35bb3863e29a7f33acdd7675c2e1
 ## `jetty:12.0-jdk17-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:1975bbdc8a623e56a289cd5c08eb8f568a701a458772fc6823eb3637f1d576c8
+$ docker pull jetty@sha256:8fd0631e643c6091ae98c906e17f8cdbb976b6bb51cc21e0a16055874b0a0e2c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8363,13 +8363,13 @@ $ docker pull jetty@sha256:1975bbdc8a623e56a289cd5c08eb8f568a701a458772fc6823eb3
 ### `jetty:12.0-jdk17-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b723f7e0c01f2ca890e8954763bcb4c59a5dcde82c3bc1bcbfe98f2668d484ad
+$ docker pull jetty@sha256:64a6a852bc00825c75be488d912c136190286d5a639b1779b8d334792ab56fbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **253.9 MB (253887355 bytes)**  
+-	Total Size: **253.9 MB (253900539 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:008a67b830ee0205d67c8a60810be409753cf9c14127d9d0692bb55da88d360d`
+-	Image ID: `sha256:8fde99b81b656d6afef31197fd705d04c92cbeb46f90b8c746de4f3255b392c0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -8400,53 +8400,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -8459,69 +8459,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69cbbfb9dc4d2133142cd204ecf9089939c0da1cbc346171c7d34e0e9c721d42`  
-		Last Modified: Fri, 20 Nov 2026 17:58:17 GMT  
-		Size: 35.2 MB (35228161 bytes)  
+	-	`sha256:96ac686177a0ee4431ed98c3983099e01de2160dab3bcc0225a002c7736543c2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:30 GMT  
+		Size: 35.2 MB (35228167 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dfb3b6b8e73c0126fee5734880adfb21a0806cca3eab38176cdac7e4b975ff5`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:7fead96674c8495e1eb218a2aa9e0b93a34267667dfb7f484167f78ec93e1c91`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b47a866a8415ba4243c92c0738e210fefe6492a2821eb583e7a858f356586d89
+$ docker pull jetty@sha256:2d32cb437d93c8e84d846c30341c8d83bf623142b1defb7fe2cd512f9ccc70e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5648123 bytes)**  
+-	Total Size: **5.6 MB (5648156 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f0dee315643f3196ed0d2c330f847f9ffcb7d6c67bbf397a8d6585d0384b0e9f`
+-	Image ID: `sha256:0f4f08b7883ae0d5a238801076e546bec3826ce2a94990362ab509430eb93616`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b309b82acd456213f1804f1c63eb6ad6e45f4ed6fd788c241382fe74829537ad`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 5.6 MB (5626372 bytes)  
+	-	`sha256:2875bd6bfd0f5b49c964bd8ee988008383addd7b06e45ecda9aea7f07fe2e2e7`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 5.6 MB (5626404 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cdf337a00f045f5ef3a242e4ca434537c55cb5430f536890a05850e68301f843`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 21.8 KB (21751 bytes)  
+	-	`sha256:df80a0bad357764e27543be4198b9c2f2689a8ad1e341b0c00bfc0953df251b2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 21.8 KB (21752 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jdk17-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:67e5fc851f4b9aa763b873480ca38a17a6a14e4aa952ea7d5d91f34784b4d9ac
+$ docker pull jetty@sha256:ec1db89313f44884554c8c850ec39595e333e090d98640b75d080f520f81b2dd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **245.3 MB (245281077 bytes)**  
+-	Total Size: **251.5 MB (251471265 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7e9730e4f70117a41e4ac1b0e5ef79f7bd58e3b28cdd621c31617a1b446d3d21`
+-	Image ID: `sha256:4d6993c8e6a4230cca73ae237b0e08a00d6057eddd12df0f52faa6f749cfd3f6`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -8552,53 +8552,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -8611,63 +8611,63 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e2fabf35ce3409a9ed87c716d68ee5e5058ecd082b6f7cf81767b02b1025e4f`  
-		Last Modified: Thu, 12 Nov 2026 00:37:39 GMT  
-		Size: 35.2 MB (35228376 bytes)  
+	-	`sha256:d0240b0c684dd212248f8a6f2050e7ad292318d898e4f840255b3fe13c25c600`  
+		Last Modified: Mon, 30 Nov 2026 19:54:02 GMT  
+		Size: 35.2 MB (35228642 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9335a10ac956aa2b2a67a938f9015c9e9bf4515d50ded3aabf154bf17a531dd9`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
+	-	`sha256:2f29ffb1606250f30aba328ebf9603126405896566a4e18ffea4f5b992bfe2f6`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:506d306e022bf72c42960e95a1adcd92b421e9d62606daef348582546e4aa51a
+$ docker pull jetty@sha256:0d196b10de9370c0d8d62eb4df1b297e9541886cc1c5fa99b77dc35ae2cc68d9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5835610 bytes)**  
+-	Total Size: **5.8 MB (5835651 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0ccbfeb89008a590048886768ee615c95c344fbc31826a9bb33c405743fb377`
+-	Image ID: `sha256:aa33ddced4048a15a844c0a6dfad22ab9eb3e155c70e6e910f0d0d3779d5edfc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:809c3836bb4ac317374a83ebfda9cdffa7158f16e120b13cb9ff39d0a911fd7b`  
-		Last Modified: Thu, 12 Nov 2026 00:37:38 GMT  
-		Size: 5.8 MB (5813756 bytes)  
+	-	`sha256:9eb4e956ff0bfb980ab4fc534a9c407a8cc19753b1f8ae869c632d95ce6516ee`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
+		Size: 5.8 MB (5813796 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f1bd2e1826a2efcbd3b846c0dc55f27fa74e11927333921ea67464f829cb75fc`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 21.9 KB (21854 bytes)  
+	-	`sha256:317c96f12ecdd0d8dc641145a48b4844573764b403d6d6cdbe84e98a44f4e3d8`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
+		Size: 21.9 KB (21855 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-jdk21`
 
 ```console
-$ docker pull jetty@sha256:6f99e27be0e39b9192f44b8da7091a47252c99bf1311469277931e27c3e66d9c
+$ docker pull jetty@sha256:961c80fe3331d31f89278289edb02964a7a74e40252f1317e269d7c7bfbe7dcc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8680,13 +8680,13 @@ $ docker pull jetty@sha256:6f99e27be0e39b9192f44b8da7091a47252c99bf1311469277931
 ### `jetty:12.0-jdk21` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:2d1f57b3c162434ddd6a4f756c13834d26f46b60d5f539ae17dadf6984cfe703
+$ docker pull jetty@sha256:135bcb18ad8dde24b42984dd18d246d0cc1b7acd50038ff93cb11eb104e137f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **266.2 MB (266216906 bytes)**  
+-	Total Size: **266.2 MB (266230403 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5bb70cc2c1d4aa94f7e06be2c284262e6e682abb58f6045ce31eaaef2efd4316`
+-	Image ID: `sha256:f9dd124ae2338c553980c78edeb6d24195da3ff5d7ee65a4dca18ae0fdf13779`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -8717,53 +8717,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -8776,69 +8776,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a03435f286754303b4b07cb4ed7a852ed72b6e3a47ce518ffa5c47671896663`  
-		Last Modified: Fri, 20 Nov 2026 17:58:02 GMT  
-		Size: 35.2 MB (35228106 bytes)  
+	-	`sha256:cc9b1566a27fb45d3f6973470d03b2275796745e0aaa3cc93babe3de283ec96a`  
+		Last Modified: Mon, 30 Nov 2026 19:58:25 GMT  
+		Size: 35.2 MB (35228112 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff3049b33fb45c7913f080027c72d056522371277fe0b24fab024f86b9a9caea`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:5c5251aafb6128a0f7514dda0e160ceeda18cd9eb893a5d4d6f1e6b678cbc10a`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
+		Size: 1.8 KB (1842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:ef722f1b8a8ed59ac4c03719f862b01905729193f06ce9f883548908aa0596ec
+$ docker pull jetty@sha256:b2e1b0723695cbfb0b4bcd0918d85ed92c0d6f2bb45ebb4e6b6e92d66598b8b3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5649976 bytes)**  
+-	Total Size: **5.7 MB (5650008 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0831ce4a18e480834fd3a444baa4553f7a55e5c0961199ec34cfe23a2df2fbeb`
+-	Image ID: `sha256:85ca54a4eca1effcec827b2f014c557093e7baec7387c9469b0667aca5fcb174`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d077e07d1ee303a1f97c5fcfc08df3331d53339b24c1e2af12800ab7de0af93e`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
-		Size: 5.6 MB (5628224 bytes)  
+	-	`sha256:5972676f83ceea847b8b8ae8da92735b3d93e15856710bd0e3f5649058e9c3c2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
+		Size: 5.6 MB (5628256 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:671c4297aa786c79a17d8e1550bc0c5ef6c80cf8b301afcf05ce17da49cf98ec`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
+	-	`sha256:96620038af26a8513056ee033c0f0d7ad21488afbe023e537feb81be3ae759d2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
 		Size: 21.8 KB (21752 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jdk21` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a2b54a598d1a981a8ae5ec6258262d62835eb00d0b185ae4123e57cd1c0abc22
+$ docker pull jetty@sha256:5cd3a2a3d938cc14aaf9fe508c63885100cee17e99e71af8158e7fabd116ea96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **257.0 MB (257012566 bytes)**  
+-	Total Size: **263.2 MB (263195177 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0974ff2467184d2b964293cf2a551475cc5a3d8a979232792886fa919fcd4a87`
+-	Image ID: `sha256:19000b048b100e95aee8d57329118fa9323b10a067b9e8b792175ba59324a785`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -8869,53 +8869,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -8928,57 +8928,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6353956635c540fc5038a2062901ac5f42e18fd572d4930ad927927dfda099d4`  
-		Last Modified: Thu, 12 Nov 2026 00:37:38 GMT  
-		Size: 35.2 MB (35228360 bytes)  
+	-	`sha256:1a4bdb20e3ba5f16e27afa2d8aea0abe4ed42c61c8f5f232f71dc7ee21ac8e69`  
+		Last Modified: Mon, 30 Nov 2026 19:54:00 GMT  
+		Size: 35.2 MB (35228605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9335a10ac956aa2b2a67a938f9015c9e9bf4515d50ded3aabf154bf17a531dd9`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:e0ae2f730f4e7153e618aee2f39b69868e4ea7883fb8db1234d518c49013a686`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:c597bb7222e2a624558a4428ca300061d8e3eafa6b5c02c45b4f1dd9c7b43b3a
+$ docker pull jetty@sha256:24787d29fbff60aa5ec4d078d1ffd35d7617a630beedc4d4d4dd2c90ce5753fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5837462 bytes)**  
+-	Total Size: **5.8 MB (5837504 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fcd88b253b6f89dc23e95694cfd88c60dbb783c9d57a9e1d761de2d6a8259558`
+-	Image ID: `sha256:50901d11927bc4a4a87d7ef8e0dbacfbc0a729e1a4a3e9a47117ff6ccf60de35`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c217a6c03027013918b9c5490892071742d8c797f23bf9eae46d62bdd8b3e7f`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 5.8 MB (5815608 bytes)  
+	-	`sha256:80ad84eec37be9689dc5995aa24065432e390a3362b37dc8f7fd187e5099756d`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 5.8 MB (5815648 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5d7f83727ab88fa570be3bd25bb91bc4fc294592621302cc554bb440fa23994`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 21.9 KB (21854 bytes)  
+	-	`sha256:d6586671b9b2eaf26a78f256ce5fb3046df78e2577b6db8ca6c12b1633a463e4`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 21.9 KB (21856 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-jdk21-al2023-amazoncorretto`
@@ -9935,7 +9935,7 @@ $ docker pull jetty@sha256:32040477ee1e99d1b4177a7997f045704569e5ba7f48fe7fd615e
 ## `jetty:12.0-jdk21-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:6f99e27be0e39b9192f44b8da7091a47252c99bf1311469277931e27c3e66d9c
+$ docker pull jetty@sha256:961c80fe3331d31f89278289edb02964a7a74e40252f1317e269d7c7bfbe7dcc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9948,13 +9948,13 @@ $ docker pull jetty@sha256:6f99e27be0e39b9192f44b8da7091a47252c99bf1311469277931
 ### `jetty:12.0-jdk21-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:2d1f57b3c162434ddd6a4f756c13834d26f46b60d5f539ae17dadf6984cfe703
+$ docker pull jetty@sha256:135bcb18ad8dde24b42984dd18d246d0cc1b7acd50038ff93cb11eb104e137f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **266.2 MB (266216906 bytes)**  
+-	Total Size: **266.2 MB (266230403 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5bb70cc2c1d4aa94f7e06be2c284262e6e682abb58f6045ce31eaaef2efd4316`
+-	Image ID: `sha256:f9dd124ae2338c553980c78edeb6d24195da3ff5d7ee65a4dca18ae0fdf13779`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -9985,53 +9985,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -10044,69 +10044,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a03435f286754303b4b07cb4ed7a852ed72b6e3a47ce518ffa5c47671896663`  
-		Last Modified: Fri, 20 Nov 2026 17:58:02 GMT  
-		Size: 35.2 MB (35228106 bytes)  
+	-	`sha256:cc9b1566a27fb45d3f6973470d03b2275796745e0aaa3cc93babe3de283ec96a`  
+		Last Modified: Mon, 30 Nov 2026 19:58:25 GMT  
+		Size: 35.2 MB (35228112 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff3049b33fb45c7913f080027c72d056522371277fe0b24fab024f86b9a9caea`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:5c5251aafb6128a0f7514dda0e160ceeda18cd9eb893a5d4d6f1e6b678cbc10a`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
+		Size: 1.8 KB (1842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:ef722f1b8a8ed59ac4c03719f862b01905729193f06ce9f883548908aa0596ec
+$ docker pull jetty@sha256:b2e1b0723695cbfb0b4bcd0918d85ed92c0d6f2bb45ebb4e6b6e92d66598b8b3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5649976 bytes)**  
+-	Total Size: **5.7 MB (5650008 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0831ce4a18e480834fd3a444baa4553f7a55e5c0961199ec34cfe23a2df2fbeb`
+-	Image ID: `sha256:85ca54a4eca1effcec827b2f014c557093e7baec7387c9469b0667aca5fcb174`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d077e07d1ee303a1f97c5fcfc08df3331d53339b24c1e2af12800ab7de0af93e`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
-		Size: 5.6 MB (5628224 bytes)  
+	-	`sha256:5972676f83ceea847b8b8ae8da92735b3d93e15856710bd0e3f5649058e9c3c2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
+		Size: 5.6 MB (5628256 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:671c4297aa786c79a17d8e1550bc0c5ef6c80cf8b301afcf05ce17da49cf98ec`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
+	-	`sha256:96620038af26a8513056ee033c0f0d7ad21488afbe023e537feb81be3ae759d2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
 		Size: 21.8 KB (21752 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jdk21-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a2b54a598d1a981a8ae5ec6258262d62835eb00d0b185ae4123e57cd1c0abc22
+$ docker pull jetty@sha256:5cd3a2a3d938cc14aaf9fe508c63885100cee17e99e71af8158e7fabd116ea96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **257.0 MB (257012566 bytes)**  
+-	Total Size: **263.2 MB (263195177 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0974ff2467184d2b964293cf2a551475cc5a3d8a979232792886fa919fcd4a87`
+-	Image ID: `sha256:19000b048b100e95aee8d57329118fa9323b10a067b9e8b792175ba59324a785`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -10137,53 +10137,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -10196,57 +10196,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6353956635c540fc5038a2062901ac5f42e18fd572d4930ad927927dfda099d4`  
-		Last Modified: Thu, 12 Nov 2026 00:37:38 GMT  
-		Size: 35.2 MB (35228360 bytes)  
+	-	`sha256:1a4bdb20e3ba5f16e27afa2d8aea0abe4ed42c61c8f5f232f71dc7ee21ac8e69`  
+		Last Modified: Mon, 30 Nov 2026 19:54:00 GMT  
+		Size: 35.2 MB (35228605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9335a10ac956aa2b2a67a938f9015c9e9bf4515d50ded3aabf154bf17a531dd9`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:e0ae2f730f4e7153e618aee2f39b69868e4ea7883fb8db1234d518c49013a686`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:c597bb7222e2a624558a4428ca300061d8e3eafa6b5c02c45b4f1dd9c7b43b3a
+$ docker pull jetty@sha256:24787d29fbff60aa5ec4d078d1ffd35d7617a630beedc4d4d4dd2c90ce5753fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5837462 bytes)**  
+-	Total Size: **5.8 MB (5837504 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fcd88b253b6f89dc23e95694cfd88c60dbb783c9d57a9e1d761de2d6a8259558`
+-	Image ID: `sha256:50901d11927bc4a4a87d7ef8e0dbacfbc0a729e1a4a3e9a47117ff6ccf60de35`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c217a6c03027013918b9c5490892071742d8c797f23bf9eae46d62bdd8b3e7f`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 5.8 MB (5815608 bytes)  
+	-	`sha256:80ad84eec37be9689dc5995aa24065432e390a3362b37dc8f7fd187e5099756d`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 5.8 MB (5815648 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5d7f83727ab88fa570be3bd25bb91bc4fc294592621302cc554bb440fa23994`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 21.9 KB (21854 bytes)  
+	-	`sha256:d6586671b9b2eaf26a78f256ce5fb3046df78e2577b6db8ca6c12b1633a463e4`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 21.9 KB (21856 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-jdk25`
@@ -11837,7 +11837,7 @@ $ docker pull jetty@sha256:d56d04a5548635014566a8151344da8d7087aa76d756b27c6be98
 ## `jetty:12.0-jre17`
 
 ```console
-$ docker pull jetty@sha256:7169ad8694d7fc7401af7f33208d850e47647f5fd1671ccf09a332957909cebe
+$ docker pull jetty@sha256:41b989634a2838356b304be2ab261d78912f5d94986ab0cc042fd0edc1d6d2fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11850,13 +11850,13 @@ $ docker pull jetty@sha256:7169ad8694d7fc7401af7f33208d850e47647f5fd1671ccf09a33
 ### `jetty:12.0-jre17` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:ce4cc702aa54549d0419a2fc8795ff5205fcfcda18bbafa1d5c615bc7abf0b72
+$ docker pull jetty@sha256:7c8963521e855805ff3a15dece6ccaf130d1026d64d0b2f63c6bc76ac8484203
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **151.5 MB (151466131 bytes)**  
+-	Total Size: **151.5 MB (151488069 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:68eb8331edd5276e6f75daef5240ea40d1c9dbd531a0fdb28f4b58a3c21e5816`
+-	Image ID: `sha256:424586b96ffd13b3608e967f2d41997e35d4ca07bac01f1dc858ec5ef31622f8`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -11887,51 +11887,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:43:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='ed968eb2cde06ba38c3d957956cab7faced9181aaeebed4904f89e2e6efa8d11';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:51 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -11944,69 +11944,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:522f6aedf535a2624394396fd6086bbf820eacf7df161d44ec49787fc6b08004`  
-		Last Modified: Fri, 20 Nov 2026 17:43:25 GMT  
-		Size: 26.4 MB (26442211 bytes)  
+	-	`sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6`  
+		Last Modified: Mon, 30 Nov 2026 19:48:06 GMT  
+		Size: 26.5 MB (26464186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d15c844d90ee692294b9bde4ed01abf4f4c8ff0235d6b2689a9bf506d18c6143`  
-		Last Modified: Fri, 20 Nov 2026 17:43:26 GMT  
-		Size: 47.6 MB (47628508 bytes)  
+	-	`sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5`  
+		Last Modified: Mon, 30 Nov 2026 19:48:06 GMT  
+		Size: 47.6 MB (47628499 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:376b3b5df9dd3eedf00e44364f9f7c16cd38ffa71a9c20261f9bb9b52c1ff501`  
-		Last Modified: Fri, 20 Nov 2026 17:43:24 GMT  
-		Size: 159.0 B  
+	-	`sha256:fed51de5515efe24b0758d6d1708fd08756a8ccf74d4a95e2e9d6fe3a2a96fbd`  
+		Last Modified: Mon, 30 Nov 2026 19:48:05 GMT  
+		Size: 157.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33db05a8da6d70cfc877d5e1fe3c6945d38ae601f3f38adca6be745639473051`  
-		Last Modified: Fri, 20 Nov 2026 17:43:24 GMT  
+	-	`sha256:e0c7c1cc49535aa86329d04d35c5abc67e145003cdf4dbae7669e0229f6ce9cc`  
+		Last Modified: Mon, 30 Nov 2026 19:48:05 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18557fe3eab169237b2ca6a8f18eb0dd2daca4f7fd29559fa65164bfcaff6fbf`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
-		Size: 35.2 MB (35223946 bytes)  
+	-	`sha256:fed2093f8a2730b06fc22c8029ef305f2b664055e4c5b95e51c3469b2bc0cccf`  
+		Last Modified: Mon, 30 Nov 2026 19:58:18 GMT  
+		Size: 35.2 MB (35223918 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0c1f26107e5c53428c4f6035640eba08eb42fbc229f8341846db538b84deb2f`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:4e044de70307e6057198206a360a5b547887299d5bb90d393fd6aafca16ea8fd`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jre17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7975f64fa085e730cc16ca676fb960a332f4870bfdb9334e22ba1fd12ab00111
+$ docker pull jetty@sha256:0ba2efac4e1a32cecc0f845e418c8e63b848cbb3c8091fec5d846847c38b8361
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.4 MB (5382352 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5541d42176e85a08bc85d6941138644fb4fa0d33c9a294b0156662e8c23a3527`
+-	Image ID: `sha256:477351cce51cd2244d0924a3d79bfc4033934a280f7c570c6944ea6e85aa961d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:42296659ca58fab7565179939c16d9cd983ac163938a992edadc749252b12eb4`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
+	-	`sha256:80cab7f3cf1ecf54aa4acde3ac3bd48e846e60ca09e90612d6e7ce3fecfa7c21`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
 		Size: 5.4 MB (5360604 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f88018b5071c9c045ea0ca586fd33dab4a4daec43da0bac25e3377c0360afb41`  
-		Last Modified: Fri, 20 Nov 2026 17:57:49 GMT  
+	-	`sha256:ab3c00f132822e98c3fc7cfde0b8281610c62628a1acf4ed222740864f9ef289`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 21.7 KB (21748 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jre17` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:d5df8a27979dca95c250eab0912f6b561784e49c1a76ae869908368167fa4029
+$ docker pull jetty@sha256:32bed89256b9ac6d423aaed7d6fabfbdf11af6535562754bed2ec6badfa197cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **143.5 MB (143451181 bytes)**  
+-	Total Size: **149.6 MB (149614717 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4cc47a17f75125c8c705ccbc58548a6204d1049e23d4ceeddf6fec8af34c322e`
+-	Image ID: `sha256:98efc82641fad3bd0a93575908114726744affb6150804a711e5396d1bab7004`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -12037,51 +12037,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:20:35 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='9f41bf88c7900c7097444a1bdeb84146ae692bc08842490ab098063c74bf9a8a';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='1114f09d6174f54270c3117410b5e4022b43ebc0b43b751af08b927c55ed7bb5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='a1f61c0a9a76af31e6954f93ba329650ce16e556d0508227a50c6203ff012357';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='7836a98346529939fc1149a59c7159d0ea721c2028fbfade620d60e58293d65f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='c2f8f6c55b09a5bb9c26fbdc85cad41e10860a396da447e2ce7a182480e74945';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:45:19 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='ed968eb2cde06ba38c3d957956cab7faced9181aaeebed4904f89e2e6efa8d11';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:19 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:19 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:19 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -12094,57 +12094,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ce8b0952abfda0ab0066605585563ddfa830885dd04f9cdda3762784a0489ac`  
-		Last Modified: Wed, 11 Nov 2026 23:20:52 GMT  
-		Size: 19.9 MB (19947801 bytes)  
+	-	`sha256:e2438c64bad21bd3bfd305d788b4e002a5fc921148d9d411999b842852a903fd`  
+		Last Modified: Mon, 30 Nov 2026 19:45:36 GMT  
+		Size: 26.1 MB (26097065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c652db35befabe82bf2151910a89d69b5cc146fae703b6d16c3ac01a92ffd4c8`  
-		Last Modified: Wed, 11 Nov 2026 23:21:54 GMT  
-		Size: 47.1 MB (47128332 bytes)  
+	-	`sha256:bf85fcc1f1c1139559b11195e36646994418dde5f66aa3246097ad823f129559`  
+		Last Modified: Mon, 30 Nov 2026 19:45:37 GMT  
+		Size: 47.1 MB (47142407 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a052009d8a3420f57af6f8e8d93e59bd7e5d30e49b1739469165fc2e90ce4dc`  
-		Last Modified: Wed, 11 Nov 2026 23:21:53 GMT  
-		Size: 158.0 B  
+	-	`sha256:cf0a6552600c709256d19a77315654ad9d8a10afb02ea02be42f30f401853d13`  
+		Last Modified: Mon, 30 Nov 2026 19:45:34 GMT  
+		Size: 155.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa01b5d84de9ba8e2eeaf95c5c6aefdd2340cfc4db3ba7d5759f7a134ac6118c`  
-		Last Modified: Wed, 11 Nov 2026 23:21:53 GMT  
-		Size: 2.5 KB (2465 bytes)  
+	-	`sha256:c7bb1618a9653ba64d006f6bd4dd83374d10884e06d3c1646cac2bc1133fb762`  
+		Last Modified: Mon, 30 Nov 2026 19:45:13 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa8fb3f1e774576ea7bbc23ddde4e1059224febf755a3f21d8e572fab8826418`  
-		Last Modified: Thu, 12 Nov 2026 00:37:23 GMT  
-		Size: 35.2 MB (35224350 bytes)  
+	-	`sha256:7064b8d9e732c18a720a95c67be92c730b4c53ceed9c44e0aaa0ba8cf595d62c`  
+		Last Modified: Mon, 30 Nov 2026 19:53:55 GMT  
+		Size: 35.2 MB (35224551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a0749e650cd4b2410188c25cf569342de98a6c21f6b0e48d8e1c1b41964da35`  
-		Last Modified: Thu, 12 Nov 2026 00:37:22 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:4c57d93cac3cde0725d0551132c305ad2dc7df504168ca35776f7447c796cb0b`  
+		Last Modified: Mon, 30 Nov 2026 19:53:54 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jre17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:8f6fc2a9900d906db854c4f50324d49675750ff8a7fc5bdd4f1183ca456193ea
+$ docker pull jetty@sha256:cb00d21d8779f189a8aa789e7c863e3cc681bb3be4ec9194d623044831eb95ee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5382115 bytes)**  
+-	Total Size: **5.4 MB (5382125 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5705c92f35ab0d84999834aa3e5b015bcacdca7d8f8919e221dd50a6be8e221d`
+-	Image ID: `sha256:8640a5bcfa175532233c154e6f831b401d91ffd7e4f85a3d7cc12acc50ba28a2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5109bc57130a955ba61bed81274328b2d8be2c7884dc71e4982dce77b587b47e`  
-		Last Modified: Thu, 12 Nov 2026 00:37:22 GMT  
-		Size: 5.4 MB (5360265 bytes)  
+	-	`sha256:910655ba8594b1ec28b6bdcd563ace850ea475715b7380d09d63ffb9a60cbf15`  
+		Last Modified: Mon, 30 Nov 2026 19:53:55 GMT  
+		Size: 5.4 MB (5360273 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd5e8da50ad0a46e3ee6e7544f67e662744aea62827591828abd5c25315e8de7`  
-		Last Modified: Thu, 12 Nov 2026 00:37:21 GMT  
-		Size: 21.9 KB (21850 bytes)  
+	-	`sha256:b3de6c8beeacd4e2f6569d71b994076412a17d7d1d0ec6659ee3a7c8778a9fb6`  
+		Last Modified: Mon, 30 Nov 2026 19:53:54 GMT  
+		Size: 21.9 KB (21852 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-jre17-alpine`
@@ -12420,7 +12420,7 @@ $ docker pull jetty@sha256:df2080efe7a49585129536b687180f95ece585cbd2058f6f81c58
 ## `jetty:12.0-jre17-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:7169ad8694d7fc7401af7f33208d850e47647f5fd1671ccf09a332957909cebe
+$ docker pull jetty@sha256:41b989634a2838356b304be2ab261d78912f5d94986ab0cc042fd0edc1d6d2fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12433,13 +12433,13 @@ $ docker pull jetty@sha256:7169ad8694d7fc7401af7f33208d850e47647f5fd1671ccf09a33
 ### `jetty:12.0-jre17-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:ce4cc702aa54549d0419a2fc8795ff5205fcfcda18bbafa1d5c615bc7abf0b72
+$ docker pull jetty@sha256:7c8963521e855805ff3a15dece6ccaf130d1026d64d0b2f63c6bc76ac8484203
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **151.5 MB (151466131 bytes)**  
+-	Total Size: **151.5 MB (151488069 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:68eb8331edd5276e6f75daef5240ea40d1c9dbd531a0fdb28f4b58a3c21e5816`
+-	Image ID: `sha256:424586b96ffd13b3608e967f2d41997e35d4ca07bac01f1dc858ec5ef31622f8`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -12470,51 +12470,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:43:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='ed968eb2cde06ba38c3d957956cab7faced9181aaeebed4904f89e2e6efa8d11';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:51 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -12527,69 +12527,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:522f6aedf535a2624394396fd6086bbf820eacf7df161d44ec49787fc6b08004`  
-		Last Modified: Fri, 20 Nov 2026 17:43:25 GMT  
-		Size: 26.4 MB (26442211 bytes)  
+	-	`sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6`  
+		Last Modified: Mon, 30 Nov 2026 19:48:06 GMT  
+		Size: 26.5 MB (26464186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d15c844d90ee692294b9bde4ed01abf4f4c8ff0235d6b2689a9bf506d18c6143`  
-		Last Modified: Fri, 20 Nov 2026 17:43:26 GMT  
-		Size: 47.6 MB (47628508 bytes)  
+	-	`sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5`  
+		Last Modified: Mon, 30 Nov 2026 19:48:06 GMT  
+		Size: 47.6 MB (47628499 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:376b3b5df9dd3eedf00e44364f9f7c16cd38ffa71a9c20261f9bb9b52c1ff501`  
-		Last Modified: Fri, 20 Nov 2026 17:43:24 GMT  
-		Size: 159.0 B  
+	-	`sha256:fed51de5515efe24b0758d6d1708fd08756a8ccf74d4a95e2e9d6fe3a2a96fbd`  
+		Last Modified: Mon, 30 Nov 2026 19:48:05 GMT  
+		Size: 157.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33db05a8da6d70cfc877d5e1fe3c6945d38ae601f3f38adca6be745639473051`  
-		Last Modified: Fri, 20 Nov 2026 17:43:24 GMT  
+	-	`sha256:e0c7c1cc49535aa86329d04d35c5abc67e145003cdf4dbae7669e0229f6ce9cc`  
+		Last Modified: Mon, 30 Nov 2026 19:48:05 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18557fe3eab169237b2ca6a8f18eb0dd2daca4f7fd29559fa65164bfcaff6fbf`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
-		Size: 35.2 MB (35223946 bytes)  
+	-	`sha256:fed2093f8a2730b06fc22c8029ef305f2b664055e4c5b95e51c3469b2bc0cccf`  
+		Last Modified: Mon, 30 Nov 2026 19:58:18 GMT  
+		Size: 35.2 MB (35223918 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0c1f26107e5c53428c4f6035640eba08eb42fbc229f8341846db538b84deb2f`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:4e044de70307e6057198206a360a5b547887299d5bb90d393fd6aafca16ea8fd`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jre17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7975f64fa085e730cc16ca676fb960a332f4870bfdb9334e22ba1fd12ab00111
+$ docker pull jetty@sha256:0ba2efac4e1a32cecc0f845e418c8e63b848cbb3c8091fec5d846847c38b8361
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.4 MB (5382352 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5541d42176e85a08bc85d6941138644fb4fa0d33c9a294b0156662e8c23a3527`
+-	Image ID: `sha256:477351cce51cd2244d0924a3d79bfc4033934a280f7c570c6944ea6e85aa961d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:42296659ca58fab7565179939c16d9cd983ac163938a992edadc749252b12eb4`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
+	-	`sha256:80cab7f3cf1ecf54aa4acde3ac3bd48e846e60ca09e90612d6e7ce3fecfa7c21`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
 		Size: 5.4 MB (5360604 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f88018b5071c9c045ea0ca586fd33dab4a4daec43da0bac25e3377c0360afb41`  
-		Last Modified: Fri, 20 Nov 2026 17:57:49 GMT  
+	-	`sha256:ab3c00f132822e98c3fc7cfde0b8281610c62628a1acf4ed222740864f9ef289`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 21.7 KB (21748 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jre17-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:d5df8a27979dca95c250eab0912f6b561784e49c1a76ae869908368167fa4029
+$ docker pull jetty@sha256:32bed89256b9ac6d423aaed7d6fabfbdf11af6535562754bed2ec6badfa197cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **143.5 MB (143451181 bytes)**  
+-	Total Size: **149.6 MB (149614717 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4cc47a17f75125c8c705ccbc58548a6204d1049e23d4ceeddf6fec8af34c322e`
+-	Image ID: `sha256:98efc82641fad3bd0a93575908114726744affb6150804a711e5396d1bab7004`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -12620,51 +12620,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:20:35 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='9f41bf88c7900c7097444a1bdeb84146ae692bc08842490ab098063c74bf9a8a';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='1114f09d6174f54270c3117410b5e4022b43ebc0b43b751af08b927c55ed7bb5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='a1f61c0a9a76af31e6954f93ba329650ce16e556d0508227a50c6203ff012357';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='7836a98346529939fc1149a59c7159d0ea721c2028fbfade620d60e58293d65f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='c2f8f6c55b09a5bb9c26fbdc85cad41e10860a396da447e2ce7a182480e74945';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:45:19 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='ed968eb2cde06ba38c3d957956cab7faced9181aaeebed4904f89e2e6efa8d11';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:19 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:19 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:19 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -12677,63 +12677,63 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ce8b0952abfda0ab0066605585563ddfa830885dd04f9cdda3762784a0489ac`  
-		Last Modified: Wed, 11 Nov 2026 23:20:52 GMT  
-		Size: 19.9 MB (19947801 bytes)  
+	-	`sha256:e2438c64bad21bd3bfd305d788b4e002a5fc921148d9d411999b842852a903fd`  
+		Last Modified: Mon, 30 Nov 2026 19:45:36 GMT  
+		Size: 26.1 MB (26097065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c652db35befabe82bf2151910a89d69b5cc146fae703b6d16c3ac01a92ffd4c8`  
-		Last Modified: Wed, 11 Nov 2026 23:21:54 GMT  
-		Size: 47.1 MB (47128332 bytes)  
+	-	`sha256:bf85fcc1f1c1139559b11195e36646994418dde5f66aa3246097ad823f129559`  
+		Last Modified: Mon, 30 Nov 2026 19:45:37 GMT  
+		Size: 47.1 MB (47142407 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a052009d8a3420f57af6f8e8d93e59bd7e5d30e49b1739469165fc2e90ce4dc`  
-		Last Modified: Wed, 11 Nov 2026 23:21:53 GMT  
-		Size: 158.0 B  
+	-	`sha256:cf0a6552600c709256d19a77315654ad9d8a10afb02ea02be42f30f401853d13`  
+		Last Modified: Mon, 30 Nov 2026 19:45:34 GMT  
+		Size: 155.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa01b5d84de9ba8e2eeaf95c5c6aefdd2340cfc4db3ba7d5759f7a134ac6118c`  
-		Last Modified: Wed, 11 Nov 2026 23:21:53 GMT  
-		Size: 2.5 KB (2465 bytes)  
+	-	`sha256:c7bb1618a9653ba64d006f6bd4dd83374d10884e06d3c1646cac2bc1133fb762`  
+		Last Modified: Mon, 30 Nov 2026 19:45:13 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa8fb3f1e774576ea7bbc23ddde4e1059224febf755a3f21d8e572fab8826418`  
-		Last Modified: Thu, 12 Nov 2026 00:37:23 GMT  
-		Size: 35.2 MB (35224350 bytes)  
+	-	`sha256:7064b8d9e732c18a720a95c67be92c730b4c53ceed9c44e0aaa0ba8cf595d62c`  
+		Last Modified: Mon, 30 Nov 2026 19:53:55 GMT  
+		Size: 35.2 MB (35224551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a0749e650cd4b2410188c25cf569342de98a6c21f6b0e48d8e1c1b41964da35`  
-		Last Modified: Thu, 12 Nov 2026 00:37:22 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:4c57d93cac3cde0725d0551132c305ad2dc7df504168ca35776f7447c796cb0b`  
+		Last Modified: Mon, 30 Nov 2026 19:53:54 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jre17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:8f6fc2a9900d906db854c4f50324d49675750ff8a7fc5bdd4f1183ca456193ea
+$ docker pull jetty@sha256:cb00d21d8779f189a8aa789e7c863e3cc681bb3be4ec9194d623044831eb95ee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5382115 bytes)**  
+-	Total Size: **5.4 MB (5382125 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5705c92f35ab0d84999834aa3e5b015bcacdca7d8f8919e221dd50a6be8e221d`
+-	Image ID: `sha256:8640a5bcfa175532233c154e6f831b401d91ffd7e4f85a3d7cc12acc50ba28a2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5109bc57130a955ba61bed81274328b2d8be2c7884dc71e4982dce77b587b47e`  
-		Last Modified: Thu, 12 Nov 2026 00:37:22 GMT  
-		Size: 5.4 MB (5360265 bytes)  
+	-	`sha256:910655ba8594b1ec28b6bdcd563ace850ea475715b7380d09d63ffb9a60cbf15`  
+		Last Modified: Mon, 30 Nov 2026 19:53:55 GMT  
+		Size: 5.4 MB (5360273 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd5e8da50ad0a46e3ee6e7544f67e662744aea62827591828abd5c25315e8de7`  
-		Last Modified: Thu, 12 Nov 2026 00:37:21 GMT  
-		Size: 21.9 KB (21850 bytes)  
+	-	`sha256:b3de6c8beeacd4e2f6569d71b994076412a17d7d1d0ec6659ee3a7c8778a9fb6`  
+		Last Modified: Mon, 30 Nov 2026 19:53:54 GMT  
+		Size: 21.9 KB (21852 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-jre21`
 
 ```console
-$ docker pull jetty@sha256:d7001b76eb743b18ea3aacb5bf5351c7a109723ecefe926997d3ee67fe00e151
+$ docker pull jetty@sha256:c6c8f82d0e324f70e98c9da153f6726155230d9b80a07d080b6ddaec557d7989
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12746,13 +12746,13 @@ $ docker pull jetty@sha256:d7001b76eb743b18ea3aacb5bf5351c7a109723ecefe926997d3e
 ### `jetty:12.0-jre21` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:a2dd34ef05a782653d35b38ec861a0372b7e3136273acf1713ecf299fc33b977
+$ docker pull jetty@sha256:35b836de8b48c7ca67093989c4889f8e6008ce2bc83b25d9ed6311d7dfaddb71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **157.1 MB (157064690 bytes)**  
+-	Total Size: **157.1 MB (157086950 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a8eb08687adfc58b357e51e5e1fc62b0c9ceee53e07400c53a1bb978017d3392`
+-	Image ID: `sha256:9b47a3da54636a31ccdd948cdd2871092134c2e3c11d5792b204e52786b5bc9b`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -12783,51 +12783,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:44:08 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:48:21 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -12840,69 +12840,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:41197c198435d8a20a29e734257e67292ebe00353dbae3124adccd20b6c8fcbf`  
-		Last Modified: Fri, 20 Nov 2026 17:44:23 GMT  
-		Size: 26.4 MB (26441949 bytes)  
+	-	`sha256:cc3bc74e066f5e404140a68d7d311d498264e443f3793c6f78437da683c4af51`  
+		Last Modified: Mon, 30 Nov 2026 19:48:37 GMT  
+		Size: 26.5 MB (26464229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3207819a70b07cdbd757426078528dbd3602328738fe4d3132694ab95ab8716f`  
-		Last Modified: Fri, 20 Nov 2026 17:44:24 GMT  
-		Size: 53.2 MB (53227361 bytes)  
+	-	`sha256:e68efa85ef519a256d9fd2b027a60331b95090b8c91a4423b4074a71e5a58b41`  
+		Last Modified: Mon, 30 Nov 2026 19:48:38 GMT  
+		Size: 53.2 MB (53227321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76721611b88652592d1caeca7a310f79e8de96fea5406aabb75f3fb46c6a3f15`  
-		Last Modified: Fri, 20 Nov 2026 17:44:22 GMT  
-		Size: 159.0 B  
+	-	`sha256:fb130d937967c0e6199626653cc71659101562e4292f4dd7c0ea8bb2ffbc2662`  
+		Last Modified: Mon, 30 Nov 2026 19:48:36 GMT  
+		Size: 156.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9135916154f20dbd8d50c8e554188f80275ffa954abee6aca394db4a1015bc5`  
-		Last Modified: Fri, 20 Nov 2026 17:44:22 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:a9bed36c5e659f8c426961c500e81eddb6bda1d23ef94b9bc4ec7fded60d9d98`  
+		Last Modified: Mon, 30 Nov 2026 19:48:36 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:037dda6dbee42983b2138dd744098bab42255a62ae05ac1aa1c392d02afcb739`  
-		Last Modified: Fri, 20 Nov 2026 17:57:41 GMT  
-		Size: 35.2 MB (35223914 bytes)  
+	-	`sha256:248b0975bd1c3a35989caac63437cb1f1e75ba576ce440da647e320524b7765e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 35.2 MB (35223936 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abb52da5ba4c21fd0c2432604cee83f8f07d02ce43f3a75c4e7ad6808a373aa8`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:62097311d8d29b0a62840a8388f7926277f4149e695df10128838c09ad2cb82e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jre21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:c30784837fd3043d0d233c6e4906569f880d045a0ccfac79f3f95c39de9eb473
+$ docker pull jetty@sha256:61cad523fe037171556a98a4d164e1b47f152714f3335015aaacb3cff18aebbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.4 MB (5383600 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cd280649b6639d07c178d9c3eaec2a1eb648c935b20318057c09cae0d77f2c05`
+-	Image ID: `sha256:5e945e48d699654c95cb4db974ff82569585245baee86203dc9c3e692fb201ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:76f4a58c2f519b3ca91da5f6776a3d5dbda30e97e5f068566651369a0c965c50`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:633d7041730f4840799bc2971127eae9211160d9d037bebeb36e8fcb899d0b32`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 5.4 MB (5361852 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f49e1522f90dfa2b1f42d8b11f02aae9c29b0f53656c28d3a9ffb4fd1c1a458`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:a183e94da7f8f0f43093debdbe2449d0086eb85bbe3b62bfd4ef205ebd8f308c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 21.7 KB (21748 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jre21` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:833a6240244fdebf89625daee8c9ccbbb77629e5f9df243af52447b62af8161e
+$ docker pull jetty@sha256:455eeeb1c1eeff2a28f9d12bb13d0b87956d79ee89830c67f1bb7f3df91d58b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **148.7 MB (148713607 bytes)**  
+-	Total Size: **154.9 MB (154884561 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:32c7e6da0f56edd388e5f5533d226d14ffb408ff111e999d7cd72373b7a9f42f`
+-	Image ID: `sha256:96e0b99519ca758b20dc52ea1a8aba344a6e43460da78fcb0f14173e5b4f7bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -12933,51 +12933,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:18 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='a535a1df9c6284d9618872984e026ae0352d1f7e9e0605425c0e6114f47351dd';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='b1734db7ade49c3f6acc6ae06233b8c2dd90e3e2f00f67000ae1c972aaa64d8c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='4994d5bf70a58b683c86158dc1c19c973551cc225956893f91008c6180469c6c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='f4722f400e7fce6e6d80c86d5ef68d0007694670a0a2b0bb569ad0e83dd5f996';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:49 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:49 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:49 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:49 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -12990,57 +12990,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38`  
-		Last Modified: Wed, 11 Nov 2026 23:21:36 GMT  
-		Size: 19.9 MB (19947789 bytes)  
+	-	`sha256:93c9b995065d8ae0fd83cb5cc47b1d94433ab0ac0077a7d8a224c8821075245d`  
+		Last Modified: Mon, 30 Nov 2026 19:46:08 GMT  
+		Size: 26.1 MB (26097076 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca`  
-		Last Modified: Wed, 11 Nov 2026 23:22:27 GMT  
-		Size: 52.4 MB (52390816 bytes)  
+	-	`sha256:2d060c786d1df879b2af239777dc4c1b556aeaa32b836cbc262d75eef8538413`  
+		Last Modified: Mon, 30 Nov 2026 19:46:14 GMT  
+		Size: 52.4 MB (52412228 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43ab484bff077aab5377166f418354e991752806cd2aca44c3c0fc7bea33f4b3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:25 GMT  
-		Size: 160.0 B  
+	-	`sha256:b5b925f3272bbb975103b99ecfaf671fa0dd871232390e17bf0065fcdc5b51a5`  
+		Last Modified: Mon, 30 Nov 2026 19:46:07 GMT  
+		Size: 157.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:731e0020a2fd6fdc710baf40611fe7144d87c8aa3c1b2eebc6d2e56f1bdcfbe5`  
-		Last Modified: Wed, 11 Nov 2026 23:22:25 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7818db99cc7954fb6ad5c09264c02157dd8740057a60ceb5702abffcea1f2a62`  
+		Last Modified: Mon, 30 Nov 2026 19:46:07 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb8d673bd2466413160088177e4a217b7ec909a3b6197dc4132dd4176db5840b`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 35.2 MB (35224303 bytes)  
+	-	`sha256:bbd2816e9e0c5408d996f42f7fd068697c1854d1e1e4c28f4df096d82614d15f`  
+		Last Modified: Mon, 30 Nov 2026 20:11:19 GMT  
+		Size: 35.2 MB (35224559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2db6677536b96370eb816597e93560f2348ccdf670bed92277a862438275d43`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5097ca6fa009b170e9c93f3c4da82b9ce172d1a6034ade57fac6ffaa81fb0923`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jre21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7b9acd403ba9fa511263cb27b47ed1884c96cc20d50ceb15d1ff6c255af29db8
+$ docker pull jetty@sha256:807b94a1e4a9fd5f0230e88c141b2291e2a591036bdc3c656b3887ee0eac097b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5383363 bytes)**  
+-	Total Size: **5.4 MB (5383373 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:38bf8c51025d184b7aa4b11083aa5bcab56250f32478ac5790a0cb32a9f287b2`
+-	Image ID: `sha256:9ad167026d7d76da046683a78c02cc9e2f1b019821f7f038c43c0dadd6b103ad`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:86631869607df5c603a8ef7b2a7cfaa752efb83215051e4a32cf3bec2fea37e0`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 5.4 MB (5361513 bytes)  
+	-	`sha256:f594b72dc5006a86af11d9733ce1dce33b9dcef23773983fbc4d5b5c4573c33f`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 5.4 MB (5361521 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:29bc129aae6c0c5af2eb8fbc7b67599a6f5dca0e6c2b146268317c4602dc7c0d`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 21.9 KB (21850 bytes)  
+	-	`sha256:cd4bf16d36dc7b3f404e95ce359724dfe796a31503c81cbf14f6153f5196cac4`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 21.9 KB (21852 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-jre21-alpine`
@@ -13316,7 +13316,7 @@ $ docker pull jetty@sha256:83ad6ddeb3d3a52d1d2a840f540ed19ee3c0ff59fd4cc99f0ff3e
 ## `jetty:12.0-jre21-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:d7001b76eb743b18ea3aacb5bf5351c7a109723ecefe926997d3ee67fe00e151
+$ docker pull jetty@sha256:c6c8f82d0e324f70e98c9da153f6726155230d9b80a07d080b6ddaec557d7989
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13329,13 +13329,13 @@ $ docker pull jetty@sha256:d7001b76eb743b18ea3aacb5bf5351c7a109723ecefe926997d3e
 ### `jetty:12.0-jre21-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:a2dd34ef05a782653d35b38ec861a0372b7e3136273acf1713ecf299fc33b977
+$ docker pull jetty@sha256:35b836de8b48c7ca67093989c4889f8e6008ce2bc83b25d9ed6311d7dfaddb71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **157.1 MB (157064690 bytes)**  
+-	Total Size: **157.1 MB (157086950 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a8eb08687adfc58b357e51e5e1fc62b0c9ceee53e07400c53a1bb978017d3392`
+-	Image ID: `sha256:9b47a3da54636a31ccdd948cdd2871092134c2e3c11d5792b204e52786b5bc9b`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -13366,51 +13366,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:44:08 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:48:21 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -13423,69 +13423,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:41197c198435d8a20a29e734257e67292ebe00353dbae3124adccd20b6c8fcbf`  
-		Last Modified: Fri, 20 Nov 2026 17:44:23 GMT  
-		Size: 26.4 MB (26441949 bytes)  
+	-	`sha256:cc3bc74e066f5e404140a68d7d311d498264e443f3793c6f78437da683c4af51`  
+		Last Modified: Mon, 30 Nov 2026 19:48:37 GMT  
+		Size: 26.5 MB (26464229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3207819a70b07cdbd757426078528dbd3602328738fe4d3132694ab95ab8716f`  
-		Last Modified: Fri, 20 Nov 2026 17:44:24 GMT  
-		Size: 53.2 MB (53227361 bytes)  
+	-	`sha256:e68efa85ef519a256d9fd2b027a60331b95090b8c91a4423b4074a71e5a58b41`  
+		Last Modified: Mon, 30 Nov 2026 19:48:38 GMT  
+		Size: 53.2 MB (53227321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76721611b88652592d1caeca7a310f79e8de96fea5406aabb75f3fb46c6a3f15`  
-		Last Modified: Fri, 20 Nov 2026 17:44:22 GMT  
-		Size: 159.0 B  
+	-	`sha256:fb130d937967c0e6199626653cc71659101562e4292f4dd7c0ea8bb2ffbc2662`  
+		Last Modified: Mon, 30 Nov 2026 19:48:36 GMT  
+		Size: 156.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9135916154f20dbd8d50c8e554188f80275ffa954abee6aca394db4a1015bc5`  
-		Last Modified: Fri, 20 Nov 2026 17:44:22 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:a9bed36c5e659f8c426961c500e81eddb6bda1d23ef94b9bc4ec7fded60d9d98`  
+		Last Modified: Mon, 30 Nov 2026 19:48:36 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:037dda6dbee42983b2138dd744098bab42255a62ae05ac1aa1c392d02afcb739`  
-		Last Modified: Fri, 20 Nov 2026 17:57:41 GMT  
-		Size: 35.2 MB (35223914 bytes)  
+	-	`sha256:248b0975bd1c3a35989caac63437cb1f1e75ba576ce440da647e320524b7765e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 35.2 MB (35223936 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abb52da5ba4c21fd0c2432604cee83f8f07d02ce43f3a75c4e7ad6808a373aa8`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:62097311d8d29b0a62840a8388f7926277f4149e695df10128838c09ad2cb82e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jre21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:c30784837fd3043d0d233c6e4906569f880d045a0ccfac79f3f95c39de9eb473
+$ docker pull jetty@sha256:61cad523fe037171556a98a4d164e1b47f152714f3335015aaacb3cff18aebbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.4 MB (5383600 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cd280649b6639d07c178d9c3eaec2a1eb648c935b20318057c09cae0d77f2c05`
+-	Image ID: `sha256:5e945e48d699654c95cb4db974ff82569585245baee86203dc9c3e692fb201ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:76f4a58c2f519b3ca91da5f6776a3d5dbda30e97e5f068566651369a0c965c50`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:633d7041730f4840799bc2971127eae9211160d9d037bebeb36e8fcb899d0b32`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 5.4 MB (5361852 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f49e1522f90dfa2b1f42d8b11f02aae9c29b0f53656c28d3a9ffb4fd1c1a458`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:a183e94da7f8f0f43093debdbe2449d0086eb85bbe3b62bfd4ef205ebd8f308c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 21.7 KB (21748 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jre21-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:833a6240244fdebf89625daee8c9ccbbb77629e5f9df243af52447b62af8161e
+$ docker pull jetty@sha256:455eeeb1c1eeff2a28f9d12bb13d0b87956d79ee89830c67f1bb7f3df91d58b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **148.7 MB (148713607 bytes)**  
+-	Total Size: **154.9 MB (154884561 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:32c7e6da0f56edd388e5f5533d226d14ffb408ff111e999d7cd72373b7a9f42f`
+-	Image ID: `sha256:96e0b99519ca758b20dc52ea1a8aba344a6e43460da78fcb0f14173e5b4f7bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -13516,51 +13516,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:18 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='a535a1df9c6284d9618872984e026ae0352d1f7e9e0605425c0e6114f47351dd';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='b1734db7ade49c3f6acc6ae06233b8c2dd90e3e2f00f67000ae1c972aaa64d8c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='4994d5bf70a58b683c86158dc1c19c973551cc225956893f91008c6180469c6c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='f4722f400e7fce6e6d80c86d5ef68d0007694670a0a2b0bb569ad0e83dd5f996';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:49 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:49 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:49 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:49 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -13573,57 +13573,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38`  
-		Last Modified: Wed, 11 Nov 2026 23:21:36 GMT  
-		Size: 19.9 MB (19947789 bytes)  
+	-	`sha256:93c9b995065d8ae0fd83cb5cc47b1d94433ab0ac0077a7d8a224c8821075245d`  
+		Last Modified: Mon, 30 Nov 2026 19:46:08 GMT  
+		Size: 26.1 MB (26097076 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca`  
-		Last Modified: Wed, 11 Nov 2026 23:22:27 GMT  
-		Size: 52.4 MB (52390816 bytes)  
+	-	`sha256:2d060c786d1df879b2af239777dc4c1b556aeaa32b836cbc262d75eef8538413`  
+		Last Modified: Mon, 30 Nov 2026 19:46:14 GMT  
+		Size: 52.4 MB (52412228 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43ab484bff077aab5377166f418354e991752806cd2aca44c3c0fc7bea33f4b3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:25 GMT  
-		Size: 160.0 B  
+	-	`sha256:b5b925f3272bbb975103b99ecfaf671fa0dd871232390e17bf0065fcdc5b51a5`  
+		Last Modified: Mon, 30 Nov 2026 19:46:07 GMT  
+		Size: 157.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:731e0020a2fd6fdc710baf40611fe7144d87c8aa3c1b2eebc6d2e56f1bdcfbe5`  
-		Last Modified: Wed, 11 Nov 2026 23:22:25 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7818db99cc7954fb6ad5c09264c02157dd8740057a60ceb5702abffcea1f2a62`  
+		Last Modified: Mon, 30 Nov 2026 19:46:07 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb8d673bd2466413160088177e4a217b7ec909a3b6197dc4132dd4176db5840b`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 35.2 MB (35224303 bytes)  
+	-	`sha256:bbd2816e9e0c5408d996f42f7fd068697c1854d1e1e4c28f4df096d82614d15f`  
+		Last Modified: Mon, 30 Nov 2026 20:11:19 GMT  
+		Size: 35.2 MB (35224559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2db6677536b96370eb816597e93560f2348ccdf670bed92277a862438275d43`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5097ca6fa009b170e9c93f3c4da82b9ce172d1a6034ade57fac6ffaa81fb0923`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jre21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7b9acd403ba9fa511263cb27b47ed1884c96cc20d50ceb15d1ff6c255af29db8
+$ docker pull jetty@sha256:807b94a1e4a9fd5f0230e88c141b2291e2a591036bdc3c656b3887ee0eac097b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5383363 bytes)**  
+-	Total Size: **5.4 MB (5383373 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:38bf8c51025d184b7aa4b11083aa5bcab56250f32478ac5790a0cb32a9f287b2`
+-	Image ID: `sha256:9ad167026d7d76da046683a78c02cc9e2f1b019821f7f038c43c0dadd6b103ad`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:86631869607df5c603a8ef7b2a7cfaa752efb83215051e4a32cf3bec2fea37e0`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 5.4 MB (5361513 bytes)  
+	-	`sha256:f594b72dc5006a86af11d9733ce1dce33b9dcef23773983fbc4d5b5c4573c33f`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 5.4 MB (5361521 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:29bc129aae6c0c5af2eb8fbc7b67599a6f5dca0e6c2b146268317c4602dc7c0d`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 21.9 KB (21850 bytes)  
+	-	`sha256:cd4bf16d36dc7b3f404e95ce359724dfe796a31503c81cbf14f6153f5196cac4`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 21.9 KB (21852 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.41`
@@ -14717,7 +14717,7 @@ $ docker pull jetty@sha256:d56d04a5548635014566a8151344da8d7087aa76d756b27c6be98
 ## `jetty:12.0.41-jdk17`
 
 ```console
-$ docker pull jetty@sha256:1975bbdc8a623e56a289cd5c08eb8f568a701a458772fc6823eb3637f1d576c8
+$ docker pull jetty@sha256:8fd0631e643c6091ae98c906e17f8cdbb976b6bb51cc21e0a16055874b0a0e2c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14730,13 +14730,13 @@ $ docker pull jetty@sha256:1975bbdc8a623e56a289cd5c08eb8f568a701a458772fc6823eb3
 ### `jetty:12.0.41-jdk17` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b723f7e0c01f2ca890e8954763bcb4c59a5dcde82c3bc1bcbfe98f2668d484ad
+$ docker pull jetty@sha256:64a6a852bc00825c75be488d912c136190286d5a639b1779b8d334792ab56fbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **253.9 MB (253887355 bytes)**  
+-	Total Size: **253.9 MB (253900539 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:008a67b830ee0205d67c8a60810be409753cf9c14127d9d0692bb55da88d360d`
+-	Image ID: `sha256:8fde99b81b656d6afef31197fd705d04c92cbeb46f90b8c746de4f3255b392c0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -14767,53 +14767,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -14826,69 +14826,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69cbbfb9dc4d2133142cd204ecf9089939c0da1cbc346171c7d34e0e9c721d42`  
-		Last Modified: Fri, 20 Nov 2026 17:58:17 GMT  
-		Size: 35.2 MB (35228161 bytes)  
+	-	`sha256:96ac686177a0ee4431ed98c3983099e01de2160dab3bcc0225a002c7736543c2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:30 GMT  
+		Size: 35.2 MB (35228167 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dfb3b6b8e73c0126fee5734880adfb21a0806cca3eab38176cdac7e4b975ff5`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:7fead96674c8495e1eb218a2aa9e0b93a34267667dfb7f484167f78ec93e1c91`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b47a866a8415ba4243c92c0738e210fefe6492a2821eb583e7a858f356586d89
+$ docker pull jetty@sha256:2d32cb437d93c8e84d846c30341c8d83bf623142b1defb7fe2cd512f9ccc70e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5648123 bytes)**  
+-	Total Size: **5.6 MB (5648156 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f0dee315643f3196ed0d2c330f847f9ffcb7d6c67bbf397a8d6585d0384b0e9f`
+-	Image ID: `sha256:0f4f08b7883ae0d5a238801076e546bec3826ce2a94990362ab509430eb93616`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b309b82acd456213f1804f1c63eb6ad6e45f4ed6fd788c241382fe74829537ad`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 5.6 MB (5626372 bytes)  
+	-	`sha256:2875bd6bfd0f5b49c964bd8ee988008383addd7b06e45ecda9aea7f07fe2e2e7`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 5.6 MB (5626404 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cdf337a00f045f5ef3a242e4ca434537c55cb5430f536890a05850e68301f843`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 21.8 KB (21751 bytes)  
+	-	`sha256:df80a0bad357764e27543be4198b9c2f2689a8ad1e341b0c00bfc0953df251b2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 21.8 KB (21752 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.41-jdk17` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:67e5fc851f4b9aa763b873480ca38a17a6a14e4aa952ea7d5d91f34784b4d9ac
+$ docker pull jetty@sha256:ec1db89313f44884554c8c850ec39595e333e090d98640b75d080f520f81b2dd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **245.3 MB (245281077 bytes)**  
+-	Total Size: **251.5 MB (251471265 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7e9730e4f70117a41e4ac1b0e5ef79f7bd58e3b28cdd621c31617a1b446d3d21`
+-	Image ID: `sha256:4d6993c8e6a4230cca73ae237b0e08a00d6057eddd12df0f52faa6f749cfd3f6`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -14919,53 +14919,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -14978,57 +14978,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e2fabf35ce3409a9ed87c716d68ee5e5058ecd082b6f7cf81767b02b1025e4f`  
-		Last Modified: Thu, 12 Nov 2026 00:37:39 GMT  
-		Size: 35.2 MB (35228376 bytes)  
+	-	`sha256:d0240b0c684dd212248f8a6f2050e7ad292318d898e4f840255b3fe13c25c600`  
+		Last Modified: Mon, 30 Nov 2026 19:54:02 GMT  
+		Size: 35.2 MB (35228642 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9335a10ac956aa2b2a67a938f9015c9e9bf4515d50ded3aabf154bf17a531dd9`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
+	-	`sha256:2f29ffb1606250f30aba328ebf9603126405896566a4e18ffea4f5b992bfe2f6`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:506d306e022bf72c42960e95a1adcd92b421e9d62606daef348582546e4aa51a
+$ docker pull jetty@sha256:0d196b10de9370c0d8d62eb4df1b297e9541886cc1c5fa99b77dc35ae2cc68d9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5835610 bytes)**  
+-	Total Size: **5.8 MB (5835651 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0ccbfeb89008a590048886768ee615c95c344fbc31826a9bb33c405743fb377`
+-	Image ID: `sha256:aa33ddced4048a15a844c0a6dfad22ab9eb3e155c70e6e910f0d0d3779d5edfc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:809c3836bb4ac317374a83ebfda9cdffa7158f16e120b13cb9ff39d0a911fd7b`  
-		Last Modified: Thu, 12 Nov 2026 00:37:38 GMT  
-		Size: 5.8 MB (5813756 bytes)  
+	-	`sha256:9eb4e956ff0bfb980ab4fc534a9c407a8cc19753b1f8ae869c632d95ce6516ee`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
+		Size: 5.8 MB (5813796 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f1bd2e1826a2efcbd3b846c0dc55f27fa74e11927333921ea67464f829cb75fc`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 21.9 KB (21854 bytes)  
+	-	`sha256:317c96f12ecdd0d8dc641145a48b4844573764b403d6d6cdbe84e98a44f4e3d8`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
+		Size: 21.9 KB (21855 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.41-jdk17-al2023-amazoncorretto`
@@ -15985,7 +15985,7 @@ $ docker pull jetty@sha256:453bbdd861a6cdae260c97cbb35bb3863e29a7f33acdd7675c2e1
 ## `jetty:12.0.41-jdk17-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:1975bbdc8a623e56a289cd5c08eb8f568a701a458772fc6823eb3637f1d576c8
+$ docker pull jetty@sha256:8fd0631e643c6091ae98c906e17f8cdbb976b6bb51cc21e0a16055874b0a0e2c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15998,13 +15998,13 @@ $ docker pull jetty@sha256:1975bbdc8a623e56a289cd5c08eb8f568a701a458772fc6823eb3
 ### `jetty:12.0.41-jdk17-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b723f7e0c01f2ca890e8954763bcb4c59a5dcde82c3bc1bcbfe98f2668d484ad
+$ docker pull jetty@sha256:64a6a852bc00825c75be488d912c136190286d5a639b1779b8d334792ab56fbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **253.9 MB (253887355 bytes)**  
+-	Total Size: **253.9 MB (253900539 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:008a67b830ee0205d67c8a60810be409753cf9c14127d9d0692bb55da88d360d`
+-	Image ID: `sha256:8fde99b81b656d6afef31197fd705d04c92cbeb46f90b8c746de4f3255b392c0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -16035,53 +16035,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:58:02 GMT
+# Mon, 30 Nov 2026 19:58:18 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -16094,69 +16094,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69cbbfb9dc4d2133142cd204ecf9089939c0da1cbc346171c7d34e0e9c721d42`  
-		Last Modified: Fri, 20 Nov 2026 17:58:17 GMT  
-		Size: 35.2 MB (35228161 bytes)  
+	-	`sha256:96ac686177a0ee4431ed98c3983099e01de2160dab3bcc0225a002c7736543c2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:30 GMT  
+		Size: 35.2 MB (35228167 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dfb3b6b8e73c0126fee5734880adfb21a0806cca3eab38176cdac7e4b975ff5`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:7fead96674c8495e1eb218a2aa9e0b93a34267667dfb7f484167f78ec93e1c91`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b47a866a8415ba4243c92c0738e210fefe6492a2821eb583e7a858f356586d89
+$ docker pull jetty@sha256:2d32cb437d93c8e84d846c30341c8d83bf623142b1defb7fe2cd512f9ccc70e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5648123 bytes)**  
+-	Total Size: **5.6 MB (5648156 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f0dee315643f3196ed0d2c330f847f9ffcb7d6c67bbf397a8d6585d0384b0e9f`
+-	Image ID: `sha256:0f4f08b7883ae0d5a238801076e546bec3826ce2a94990362ab509430eb93616`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b309b82acd456213f1804f1c63eb6ad6e45f4ed6fd788c241382fe74829537ad`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 5.6 MB (5626372 bytes)  
+	-	`sha256:2875bd6bfd0f5b49c964bd8ee988008383addd7b06e45ecda9aea7f07fe2e2e7`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 5.6 MB (5626404 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cdf337a00f045f5ef3a242e4ca434537c55cb5430f536890a05850e68301f843`  
-		Last Modified: Fri, 20 Nov 2026 17:58:16 GMT  
-		Size: 21.8 KB (21751 bytes)  
+	-	`sha256:df80a0bad357764e27543be4198b9c2f2689a8ad1e341b0c00bfc0953df251b2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:29 GMT  
+		Size: 21.8 KB (21752 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.41-jdk17-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:67e5fc851f4b9aa763b873480ca38a17a6a14e4aa952ea7d5d91f34784b4d9ac
+$ docker pull jetty@sha256:ec1db89313f44884554c8c850ec39595e333e090d98640b75d080f520f81b2dd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **245.3 MB (245281077 bytes)**  
+-	Total Size: **251.5 MB (251471265 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7e9730e4f70117a41e4ac1b0e5ef79f7bd58e3b28cdd621c31617a1b446d3d21`
+-	Image ID: `sha256:4d6993c8e6a4230cca73ae237b0e08a00d6057eddd12df0f52faa6f749cfd3f6`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -16187,53 +16187,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:47 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -16246,63 +16246,63 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e2fabf35ce3409a9ed87c716d68ee5e5058ecd082b6f7cf81767b02b1025e4f`  
-		Last Modified: Thu, 12 Nov 2026 00:37:39 GMT  
-		Size: 35.2 MB (35228376 bytes)  
+	-	`sha256:d0240b0c684dd212248f8a6f2050e7ad292318d898e4f840255b3fe13c25c600`  
+		Last Modified: Mon, 30 Nov 2026 19:54:02 GMT  
+		Size: 35.2 MB (35228642 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9335a10ac956aa2b2a67a938f9015c9e9bf4515d50ded3aabf154bf17a531dd9`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
+	-	`sha256:2f29ffb1606250f30aba328ebf9603126405896566a4e18ffea4f5b992bfe2f6`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:506d306e022bf72c42960e95a1adcd92b421e9d62606daef348582546e4aa51a
+$ docker pull jetty@sha256:0d196b10de9370c0d8d62eb4df1b297e9541886cc1c5fa99b77dc35ae2cc68d9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5835610 bytes)**  
+-	Total Size: **5.8 MB (5835651 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0ccbfeb89008a590048886768ee615c95c344fbc31826a9bb33c405743fb377`
+-	Image ID: `sha256:aa33ddced4048a15a844c0a6dfad22ab9eb3e155c70e6e910f0d0d3779d5edfc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:809c3836bb4ac317374a83ebfda9cdffa7158f16e120b13cb9ff39d0a911fd7b`  
-		Last Modified: Thu, 12 Nov 2026 00:37:38 GMT  
-		Size: 5.8 MB (5813756 bytes)  
+	-	`sha256:9eb4e956ff0bfb980ab4fc534a9c407a8cc19753b1f8ae869c632d95ce6516ee`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
+		Size: 5.8 MB (5813796 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f1bd2e1826a2efcbd3b846c0dc55f27fa74e11927333921ea67464f829cb75fc`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 21.9 KB (21854 bytes)  
+	-	`sha256:317c96f12ecdd0d8dc641145a48b4844573764b403d6d6cdbe84e98a44f4e3d8`  
+		Last Modified: Mon, 30 Nov 2026 19:54:01 GMT  
+		Size: 21.9 KB (21855 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.41-jdk21`
 
 ```console
-$ docker pull jetty@sha256:6f99e27be0e39b9192f44b8da7091a47252c99bf1311469277931e27c3e66d9c
+$ docker pull jetty@sha256:961c80fe3331d31f89278289edb02964a7a74e40252f1317e269d7c7bfbe7dcc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16315,13 +16315,13 @@ $ docker pull jetty@sha256:6f99e27be0e39b9192f44b8da7091a47252c99bf1311469277931
 ### `jetty:12.0.41-jdk21` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:2d1f57b3c162434ddd6a4f756c13834d26f46b60d5f539ae17dadf6984cfe703
+$ docker pull jetty@sha256:135bcb18ad8dde24b42984dd18d246d0cc1b7acd50038ff93cb11eb104e137f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **266.2 MB (266216906 bytes)**  
+-	Total Size: **266.2 MB (266230403 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5bb70cc2c1d4aa94f7e06be2c284262e6e682abb58f6045ce31eaaef2efd4316`
+-	Image ID: `sha256:f9dd124ae2338c553980c78edeb6d24195da3ff5d7ee65a4dca18ae0fdf13779`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -16352,53 +16352,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -16411,69 +16411,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a03435f286754303b4b07cb4ed7a852ed72b6e3a47ce518ffa5c47671896663`  
-		Last Modified: Fri, 20 Nov 2026 17:58:02 GMT  
-		Size: 35.2 MB (35228106 bytes)  
+	-	`sha256:cc9b1566a27fb45d3f6973470d03b2275796745e0aaa3cc93babe3de283ec96a`  
+		Last Modified: Mon, 30 Nov 2026 19:58:25 GMT  
+		Size: 35.2 MB (35228112 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff3049b33fb45c7913f080027c72d056522371277fe0b24fab024f86b9a9caea`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:5c5251aafb6128a0f7514dda0e160ceeda18cd9eb893a5d4d6f1e6b678cbc10a`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
+		Size: 1.8 KB (1842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:ef722f1b8a8ed59ac4c03719f862b01905729193f06ce9f883548908aa0596ec
+$ docker pull jetty@sha256:b2e1b0723695cbfb0b4bcd0918d85ed92c0d6f2bb45ebb4e6b6e92d66598b8b3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5649976 bytes)**  
+-	Total Size: **5.7 MB (5650008 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0831ce4a18e480834fd3a444baa4553f7a55e5c0961199ec34cfe23a2df2fbeb`
+-	Image ID: `sha256:85ca54a4eca1effcec827b2f014c557093e7baec7387c9469b0667aca5fcb174`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d077e07d1ee303a1f97c5fcfc08df3331d53339b24c1e2af12800ab7de0af93e`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
-		Size: 5.6 MB (5628224 bytes)  
+	-	`sha256:5972676f83ceea847b8b8ae8da92735b3d93e15856710bd0e3f5649058e9c3c2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
+		Size: 5.6 MB (5628256 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:671c4297aa786c79a17d8e1550bc0c5ef6c80cf8b301afcf05ce17da49cf98ec`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
+	-	`sha256:96620038af26a8513056ee033c0f0d7ad21488afbe023e537feb81be3ae759d2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
 		Size: 21.8 KB (21752 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.41-jdk21` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a2b54a598d1a981a8ae5ec6258262d62835eb00d0b185ae4123e57cd1c0abc22
+$ docker pull jetty@sha256:5cd3a2a3d938cc14aaf9fe508c63885100cee17e99e71af8158e7fabd116ea96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **257.0 MB (257012566 bytes)**  
+-	Total Size: **263.2 MB (263195177 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0974ff2467184d2b964293cf2a551475cc5a3d8a979232792886fa919fcd4a87`
+-	Image ID: `sha256:19000b048b100e95aee8d57329118fa9323b10a067b9e8b792175ba59324a785`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -16504,53 +16504,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -16563,57 +16563,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6353956635c540fc5038a2062901ac5f42e18fd572d4930ad927927dfda099d4`  
-		Last Modified: Thu, 12 Nov 2026 00:37:38 GMT  
-		Size: 35.2 MB (35228360 bytes)  
+	-	`sha256:1a4bdb20e3ba5f16e27afa2d8aea0abe4ed42c61c8f5f232f71dc7ee21ac8e69`  
+		Last Modified: Mon, 30 Nov 2026 19:54:00 GMT  
+		Size: 35.2 MB (35228605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9335a10ac956aa2b2a67a938f9015c9e9bf4515d50ded3aabf154bf17a531dd9`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:e0ae2f730f4e7153e618aee2f39b69868e4ea7883fb8db1234d518c49013a686`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:c597bb7222e2a624558a4428ca300061d8e3eafa6b5c02c45b4f1dd9c7b43b3a
+$ docker pull jetty@sha256:24787d29fbff60aa5ec4d078d1ffd35d7617a630beedc4d4d4dd2c90ce5753fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5837462 bytes)**  
+-	Total Size: **5.8 MB (5837504 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fcd88b253b6f89dc23e95694cfd88c60dbb783c9d57a9e1d761de2d6a8259558`
+-	Image ID: `sha256:50901d11927bc4a4a87d7ef8e0dbacfbc0a729e1a4a3e9a47117ff6ccf60de35`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c217a6c03027013918b9c5490892071742d8c797f23bf9eae46d62bdd8b3e7f`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 5.8 MB (5815608 bytes)  
+	-	`sha256:80ad84eec37be9689dc5995aa24065432e390a3362b37dc8f7fd187e5099756d`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 5.8 MB (5815648 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5d7f83727ab88fa570be3bd25bb91bc4fc294592621302cc554bb440fa23994`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 21.9 KB (21854 bytes)  
+	-	`sha256:d6586671b9b2eaf26a78f256ce5fb3046df78e2577b6db8ca6c12b1633a463e4`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 21.9 KB (21856 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.41-jdk21-al2023-amazoncorretto`
@@ -17570,7 +17570,7 @@ $ docker pull jetty@sha256:32040477ee1e99d1b4177a7997f045704569e5ba7f48fe7fd615e
 ## `jetty:12.0.41-jdk21-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:6f99e27be0e39b9192f44b8da7091a47252c99bf1311469277931e27c3e66d9c
+$ docker pull jetty@sha256:961c80fe3331d31f89278289edb02964a7a74e40252f1317e269d7c7bfbe7dcc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17583,13 +17583,13 @@ $ docker pull jetty@sha256:6f99e27be0e39b9192f44b8da7091a47252c99bf1311469277931
 ### `jetty:12.0.41-jdk21-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:2d1f57b3c162434ddd6a4f756c13834d26f46b60d5f539ae17dadf6984cfe703
+$ docker pull jetty@sha256:135bcb18ad8dde24b42984dd18d246d0cc1b7acd50038ff93cb11eb104e137f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **266.2 MB (266216906 bytes)**  
+-	Total Size: **266.2 MB (266230403 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5bb70cc2c1d4aa94f7e06be2c284262e6e682abb58f6045ce31eaaef2efd4316`
+-	Image ID: `sha256:f9dd124ae2338c553980c78edeb6d24195da3ff5d7ee65a4dca18ae0fdf13779`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -17620,53 +17620,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:48 GMT
+# Mon, 30 Nov 2026 19:58:12 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -17679,69 +17679,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a03435f286754303b4b07cb4ed7a852ed72b6e3a47ce518ffa5c47671896663`  
-		Last Modified: Fri, 20 Nov 2026 17:58:02 GMT  
-		Size: 35.2 MB (35228106 bytes)  
+	-	`sha256:cc9b1566a27fb45d3f6973470d03b2275796745e0aaa3cc93babe3de283ec96a`  
+		Last Modified: Mon, 30 Nov 2026 19:58:25 GMT  
+		Size: 35.2 MB (35228112 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff3049b33fb45c7913f080027c72d056522371277fe0b24fab024f86b9a9caea`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:5c5251aafb6128a0f7514dda0e160ceeda18cd9eb893a5d4d6f1e6b678cbc10a`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
+		Size: 1.8 KB (1842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:ef722f1b8a8ed59ac4c03719f862b01905729193f06ce9f883548908aa0596ec
+$ docker pull jetty@sha256:b2e1b0723695cbfb0b4bcd0918d85ed92c0d6f2bb45ebb4e6b6e92d66598b8b3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5649976 bytes)**  
+-	Total Size: **5.7 MB (5650008 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0831ce4a18e480834fd3a444baa4553f7a55e5c0961199ec34cfe23a2df2fbeb`
+-	Image ID: `sha256:85ca54a4eca1effcec827b2f014c557093e7baec7387c9469b0667aca5fcb174`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d077e07d1ee303a1f97c5fcfc08df3331d53339b24c1e2af12800ab7de0af93e`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
-		Size: 5.6 MB (5628224 bytes)  
+	-	`sha256:5972676f83ceea847b8b8ae8da92735b3d93e15856710bd0e3f5649058e9c3c2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
+		Size: 5.6 MB (5628256 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:671c4297aa786c79a17d8e1550bc0c5ef6c80cf8b301afcf05ce17da49cf98ec`  
-		Last Modified: Fri, 20 Nov 2026 17:58:01 GMT  
+	-	`sha256:96620038af26a8513056ee033c0f0d7ad21488afbe023e537feb81be3ae759d2`  
+		Last Modified: Mon, 30 Nov 2026 19:58:24 GMT  
 		Size: 21.8 KB (21752 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.41-jdk21-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a2b54a598d1a981a8ae5ec6258262d62835eb00d0b185ae4123e57cd1c0abc22
+$ docker pull jetty@sha256:5cd3a2a3d938cc14aaf9fe508c63885100cee17e99e71af8158e7fabd116ea96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **257.0 MB (257012566 bytes)**  
+-	Total Size: **263.2 MB (263195177 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0974ff2467184d2b964293cf2a551475cc5a3d8a979232792886fa919fcd4a87`
+-	Image ID: `sha256:19000b048b100e95aee8d57329118fa9323b10a067b9e8b792175ba59324a785`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -17772,53 +17772,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:24 GMT
+# Mon, 30 Nov 2026 19:53:46 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -17831,57 +17831,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6353956635c540fc5038a2062901ac5f42e18fd572d4930ad927927dfda099d4`  
-		Last Modified: Thu, 12 Nov 2026 00:37:38 GMT  
-		Size: 35.2 MB (35228360 bytes)  
+	-	`sha256:1a4bdb20e3ba5f16e27afa2d8aea0abe4ed42c61c8f5f232f71dc7ee21ac8e69`  
+		Last Modified: Mon, 30 Nov 2026 19:54:00 GMT  
+		Size: 35.2 MB (35228605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9335a10ac956aa2b2a67a938f9015c9e9bf4515d50ded3aabf154bf17a531dd9`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:e0ae2f730f4e7153e618aee2f39b69868e4ea7883fb8db1234d518c49013a686`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:c597bb7222e2a624558a4428ca300061d8e3eafa6b5c02c45b4f1dd9c7b43b3a
+$ docker pull jetty@sha256:24787d29fbff60aa5ec4d078d1ffd35d7617a630beedc4d4d4dd2c90ce5753fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5837462 bytes)**  
+-	Total Size: **5.8 MB (5837504 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fcd88b253b6f89dc23e95694cfd88c60dbb783c9d57a9e1d761de2d6a8259558`
+-	Image ID: `sha256:50901d11927bc4a4a87d7ef8e0dbacfbc0a729e1a4a3e9a47117ff6ccf60de35`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c217a6c03027013918b9c5490892071742d8c797f23bf9eae46d62bdd8b3e7f`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 5.8 MB (5815608 bytes)  
+	-	`sha256:80ad84eec37be9689dc5995aa24065432e390a3362b37dc8f7fd187e5099756d`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 5.8 MB (5815648 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5d7f83727ab88fa570be3bd25bb91bc4fc294592621302cc554bb440fa23994`  
-		Last Modified: Thu, 12 Nov 2026 00:37:37 GMT  
-		Size: 21.9 KB (21854 bytes)  
+	-	`sha256:d6586671b9b2eaf26a78f256ce5fb3046df78e2577b6db8ca6c12b1633a463e4`  
+		Last Modified: Mon, 30 Nov 2026 19:53:59 GMT  
+		Size: 21.9 KB (21856 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.41-jdk25`
@@ -19472,7 +19472,7 @@ $ docker pull jetty@sha256:d56d04a5548635014566a8151344da8d7087aa76d756b27c6be98
 ## `jetty:12.0.41-jre17`
 
 ```console
-$ docker pull jetty@sha256:7169ad8694d7fc7401af7f33208d850e47647f5fd1671ccf09a332957909cebe
+$ docker pull jetty@sha256:41b989634a2838356b304be2ab261d78912f5d94986ab0cc042fd0edc1d6d2fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -19485,13 +19485,13 @@ $ docker pull jetty@sha256:7169ad8694d7fc7401af7f33208d850e47647f5fd1671ccf09a33
 ### `jetty:12.0.41-jre17` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:ce4cc702aa54549d0419a2fc8795ff5205fcfcda18bbafa1d5c615bc7abf0b72
+$ docker pull jetty@sha256:7c8963521e855805ff3a15dece6ccaf130d1026d64d0b2f63c6bc76ac8484203
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **151.5 MB (151466131 bytes)**  
+-	Total Size: **151.5 MB (151488069 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:68eb8331edd5276e6f75daef5240ea40d1c9dbd531a0fdb28f4b58a3c21e5816`
+-	Image ID: `sha256:424586b96ffd13b3608e967f2d41997e35d4ca07bac01f1dc858ec5ef31622f8`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -19522,51 +19522,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:43:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='ed968eb2cde06ba38c3d957956cab7faced9181aaeebed4904f89e2e6efa8d11';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:51 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -19579,69 +19579,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:522f6aedf535a2624394396fd6086bbf820eacf7df161d44ec49787fc6b08004`  
-		Last Modified: Fri, 20 Nov 2026 17:43:25 GMT  
-		Size: 26.4 MB (26442211 bytes)  
+	-	`sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6`  
+		Last Modified: Mon, 30 Nov 2026 19:48:06 GMT  
+		Size: 26.5 MB (26464186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d15c844d90ee692294b9bde4ed01abf4f4c8ff0235d6b2689a9bf506d18c6143`  
-		Last Modified: Fri, 20 Nov 2026 17:43:26 GMT  
-		Size: 47.6 MB (47628508 bytes)  
+	-	`sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5`  
+		Last Modified: Mon, 30 Nov 2026 19:48:06 GMT  
+		Size: 47.6 MB (47628499 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:376b3b5df9dd3eedf00e44364f9f7c16cd38ffa71a9c20261f9bb9b52c1ff501`  
-		Last Modified: Fri, 20 Nov 2026 17:43:24 GMT  
-		Size: 159.0 B  
+	-	`sha256:fed51de5515efe24b0758d6d1708fd08756a8ccf74d4a95e2e9d6fe3a2a96fbd`  
+		Last Modified: Mon, 30 Nov 2026 19:48:05 GMT  
+		Size: 157.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33db05a8da6d70cfc877d5e1fe3c6945d38ae601f3f38adca6be745639473051`  
-		Last Modified: Fri, 20 Nov 2026 17:43:24 GMT  
+	-	`sha256:e0c7c1cc49535aa86329d04d35c5abc67e145003cdf4dbae7669e0229f6ce9cc`  
+		Last Modified: Mon, 30 Nov 2026 19:48:05 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18557fe3eab169237b2ca6a8f18eb0dd2daca4f7fd29559fa65164bfcaff6fbf`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
-		Size: 35.2 MB (35223946 bytes)  
+	-	`sha256:fed2093f8a2730b06fc22c8029ef305f2b664055e4c5b95e51c3469b2bc0cccf`  
+		Last Modified: Mon, 30 Nov 2026 19:58:18 GMT  
+		Size: 35.2 MB (35223918 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0c1f26107e5c53428c4f6035640eba08eb42fbc229f8341846db538b84deb2f`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:4e044de70307e6057198206a360a5b547887299d5bb90d393fd6aafca16ea8fd`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jre17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7975f64fa085e730cc16ca676fb960a332f4870bfdb9334e22ba1fd12ab00111
+$ docker pull jetty@sha256:0ba2efac4e1a32cecc0f845e418c8e63b848cbb3c8091fec5d846847c38b8361
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.4 MB (5382352 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5541d42176e85a08bc85d6941138644fb4fa0d33c9a294b0156662e8c23a3527`
+-	Image ID: `sha256:477351cce51cd2244d0924a3d79bfc4033934a280f7c570c6944ea6e85aa961d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:42296659ca58fab7565179939c16d9cd983ac163938a992edadc749252b12eb4`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
+	-	`sha256:80cab7f3cf1ecf54aa4acde3ac3bd48e846e60ca09e90612d6e7ce3fecfa7c21`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
 		Size: 5.4 MB (5360604 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f88018b5071c9c045ea0ca586fd33dab4a4daec43da0bac25e3377c0360afb41`  
-		Last Modified: Fri, 20 Nov 2026 17:57:49 GMT  
+	-	`sha256:ab3c00f132822e98c3fc7cfde0b8281610c62628a1acf4ed222740864f9ef289`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 21.7 KB (21748 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.41-jre17` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:d5df8a27979dca95c250eab0912f6b561784e49c1a76ae869908368167fa4029
+$ docker pull jetty@sha256:32bed89256b9ac6d423aaed7d6fabfbdf11af6535562754bed2ec6badfa197cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **143.5 MB (143451181 bytes)**  
+-	Total Size: **149.6 MB (149614717 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4cc47a17f75125c8c705ccbc58548a6204d1049e23d4ceeddf6fec8af34c322e`
+-	Image ID: `sha256:98efc82641fad3bd0a93575908114726744affb6150804a711e5396d1bab7004`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -19672,51 +19672,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:20:35 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='9f41bf88c7900c7097444a1bdeb84146ae692bc08842490ab098063c74bf9a8a';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='1114f09d6174f54270c3117410b5e4022b43ebc0b43b751af08b927c55ed7bb5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='a1f61c0a9a76af31e6954f93ba329650ce16e556d0508227a50c6203ff012357';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='7836a98346529939fc1149a59c7159d0ea721c2028fbfade620d60e58293d65f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='c2f8f6c55b09a5bb9c26fbdc85cad41e10860a396da447e2ce7a182480e74945';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:45:19 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='ed968eb2cde06ba38c3d957956cab7faced9181aaeebed4904f89e2e6efa8d11';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:19 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:19 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:19 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -19729,57 +19729,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ce8b0952abfda0ab0066605585563ddfa830885dd04f9cdda3762784a0489ac`  
-		Last Modified: Wed, 11 Nov 2026 23:20:52 GMT  
-		Size: 19.9 MB (19947801 bytes)  
+	-	`sha256:e2438c64bad21bd3bfd305d788b4e002a5fc921148d9d411999b842852a903fd`  
+		Last Modified: Mon, 30 Nov 2026 19:45:36 GMT  
+		Size: 26.1 MB (26097065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c652db35befabe82bf2151910a89d69b5cc146fae703b6d16c3ac01a92ffd4c8`  
-		Last Modified: Wed, 11 Nov 2026 23:21:54 GMT  
-		Size: 47.1 MB (47128332 bytes)  
+	-	`sha256:bf85fcc1f1c1139559b11195e36646994418dde5f66aa3246097ad823f129559`  
+		Last Modified: Mon, 30 Nov 2026 19:45:37 GMT  
+		Size: 47.1 MB (47142407 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a052009d8a3420f57af6f8e8d93e59bd7e5d30e49b1739469165fc2e90ce4dc`  
-		Last Modified: Wed, 11 Nov 2026 23:21:53 GMT  
-		Size: 158.0 B  
+	-	`sha256:cf0a6552600c709256d19a77315654ad9d8a10afb02ea02be42f30f401853d13`  
+		Last Modified: Mon, 30 Nov 2026 19:45:34 GMT  
+		Size: 155.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa01b5d84de9ba8e2eeaf95c5c6aefdd2340cfc4db3ba7d5759f7a134ac6118c`  
-		Last Modified: Wed, 11 Nov 2026 23:21:53 GMT  
-		Size: 2.5 KB (2465 bytes)  
+	-	`sha256:c7bb1618a9653ba64d006f6bd4dd83374d10884e06d3c1646cac2bc1133fb762`  
+		Last Modified: Mon, 30 Nov 2026 19:45:13 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa8fb3f1e774576ea7bbc23ddde4e1059224febf755a3f21d8e572fab8826418`  
-		Last Modified: Thu, 12 Nov 2026 00:37:23 GMT  
-		Size: 35.2 MB (35224350 bytes)  
+	-	`sha256:7064b8d9e732c18a720a95c67be92c730b4c53ceed9c44e0aaa0ba8cf595d62c`  
+		Last Modified: Mon, 30 Nov 2026 19:53:55 GMT  
+		Size: 35.2 MB (35224551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a0749e650cd4b2410188c25cf569342de98a6c21f6b0e48d8e1c1b41964da35`  
-		Last Modified: Thu, 12 Nov 2026 00:37:22 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:4c57d93cac3cde0725d0551132c305ad2dc7df504168ca35776f7447c796cb0b`  
+		Last Modified: Mon, 30 Nov 2026 19:53:54 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jre17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:8f6fc2a9900d906db854c4f50324d49675750ff8a7fc5bdd4f1183ca456193ea
+$ docker pull jetty@sha256:cb00d21d8779f189a8aa789e7c863e3cc681bb3be4ec9194d623044831eb95ee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5382115 bytes)**  
+-	Total Size: **5.4 MB (5382125 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5705c92f35ab0d84999834aa3e5b015bcacdca7d8f8919e221dd50a6be8e221d`
+-	Image ID: `sha256:8640a5bcfa175532233c154e6f831b401d91ffd7e4f85a3d7cc12acc50ba28a2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5109bc57130a955ba61bed81274328b2d8be2c7884dc71e4982dce77b587b47e`  
-		Last Modified: Thu, 12 Nov 2026 00:37:22 GMT  
-		Size: 5.4 MB (5360265 bytes)  
+	-	`sha256:910655ba8594b1ec28b6bdcd563ace850ea475715b7380d09d63ffb9a60cbf15`  
+		Last Modified: Mon, 30 Nov 2026 19:53:55 GMT  
+		Size: 5.4 MB (5360273 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd5e8da50ad0a46e3ee6e7544f67e662744aea62827591828abd5c25315e8de7`  
-		Last Modified: Thu, 12 Nov 2026 00:37:21 GMT  
-		Size: 21.9 KB (21850 bytes)  
+	-	`sha256:b3de6c8beeacd4e2f6569d71b994076412a17d7d1d0ec6659ee3a7c8778a9fb6`  
+		Last Modified: Mon, 30 Nov 2026 19:53:54 GMT  
+		Size: 21.9 KB (21852 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.41-jre17-alpine`
@@ -20055,7 +20055,7 @@ $ docker pull jetty@sha256:df2080efe7a49585129536b687180f95ece585cbd2058f6f81c58
 ## `jetty:12.0.41-jre17-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:7169ad8694d7fc7401af7f33208d850e47647f5fd1671ccf09a332957909cebe
+$ docker pull jetty@sha256:41b989634a2838356b304be2ab261d78912f5d94986ab0cc042fd0edc1d6d2fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20068,13 +20068,13 @@ $ docker pull jetty@sha256:7169ad8694d7fc7401af7f33208d850e47647f5fd1671ccf09a33
 ### `jetty:12.0.41-jre17-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:ce4cc702aa54549d0419a2fc8795ff5205fcfcda18bbafa1d5c615bc7abf0b72
+$ docker pull jetty@sha256:7c8963521e855805ff3a15dece6ccaf130d1026d64d0b2f63c6bc76ac8484203
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **151.5 MB (151466131 bytes)**  
+-	Total Size: **151.5 MB (151488069 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:68eb8331edd5276e6f75daef5240ea40d1c9dbd531a0fdb28f4b58a3c21e5816`
+-	Image ID: `sha256:424586b96ffd13b3608e967f2d41997e35d4ca07bac01f1dc858ec5ef31622f8`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -20105,51 +20105,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:08 GMT
+# Mon, 30 Nov 2026 19:47:47 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:43:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='ed968eb2cde06ba38c3d957956cab7faced9181aaeebed4904f89e2e6efa8d11';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:51 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:10 GMT
+# Mon, 30 Nov 2026 19:47:51 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:38 GMT
+# Mon, 30 Nov 2026 19:58:06 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -20162,69 +20162,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:522f6aedf535a2624394396fd6086bbf820eacf7df161d44ec49787fc6b08004`  
-		Last Modified: Fri, 20 Nov 2026 17:43:25 GMT  
-		Size: 26.4 MB (26442211 bytes)  
+	-	`sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6`  
+		Last Modified: Mon, 30 Nov 2026 19:48:06 GMT  
+		Size: 26.5 MB (26464186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d15c844d90ee692294b9bde4ed01abf4f4c8ff0235d6b2689a9bf506d18c6143`  
-		Last Modified: Fri, 20 Nov 2026 17:43:26 GMT  
-		Size: 47.6 MB (47628508 bytes)  
+	-	`sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5`  
+		Last Modified: Mon, 30 Nov 2026 19:48:06 GMT  
+		Size: 47.6 MB (47628499 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:376b3b5df9dd3eedf00e44364f9f7c16cd38ffa71a9c20261f9bb9b52c1ff501`  
-		Last Modified: Fri, 20 Nov 2026 17:43:24 GMT  
-		Size: 159.0 B  
+	-	`sha256:fed51de5515efe24b0758d6d1708fd08756a8ccf74d4a95e2e9d6fe3a2a96fbd`  
+		Last Modified: Mon, 30 Nov 2026 19:48:05 GMT  
+		Size: 157.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33db05a8da6d70cfc877d5e1fe3c6945d38ae601f3f38adca6be745639473051`  
-		Last Modified: Fri, 20 Nov 2026 17:43:24 GMT  
+	-	`sha256:e0c7c1cc49535aa86329d04d35c5abc67e145003cdf4dbae7669e0229f6ce9cc`  
+		Last Modified: Mon, 30 Nov 2026 19:48:05 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18557fe3eab169237b2ca6a8f18eb0dd2daca4f7fd29559fa65164bfcaff6fbf`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
-		Size: 35.2 MB (35223946 bytes)  
+	-	`sha256:fed2093f8a2730b06fc22c8029ef305f2b664055e4c5b95e51c3469b2bc0cccf`  
+		Last Modified: Mon, 30 Nov 2026 19:58:18 GMT  
+		Size: 35.2 MB (35223918 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0c1f26107e5c53428c4f6035640eba08eb42fbc229f8341846db538b84deb2f`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
-		Size: 1.8 KB (1843 bytes)  
+	-	`sha256:4e044de70307e6057198206a360a5b547887299d5bb90d393fd6aafca16ea8fd`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jre17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7975f64fa085e730cc16ca676fb960a332f4870bfdb9334e22ba1fd12ab00111
+$ docker pull jetty@sha256:0ba2efac4e1a32cecc0f845e418c8e63b848cbb3c8091fec5d846847c38b8361
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.4 MB (5382352 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5541d42176e85a08bc85d6941138644fb4fa0d33c9a294b0156662e8c23a3527`
+-	Image ID: `sha256:477351cce51cd2244d0924a3d79bfc4033934a280f7c570c6944ea6e85aa961d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:42296659ca58fab7565179939c16d9cd983ac163938a992edadc749252b12eb4`  
-		Last Modified: Fri, 20 Nov 2026 17:57:50 GMT  
+	-	`sha256:80cab7f3cf1ecf54aa4acde3ac3bd48e846e60ca09e90612d6e7ce3fecfa7c21`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
 		Size: 5.4 MB (5360604 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f88018b5071c9c045ea0ca586fd33dab4a4daec43da0bac25e3377c0360afb41`  
-		Last Modified: Fri, 20 Nov 2026 17:57:49 GMT  
+	-	`sha256:ab3c00f132822e98c3fc7cfde0b8281610c62628a1acf4ed222740864f9ef289`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 21.7 KB (21748 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.41-jre17-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:d5df8a27979dca95c250eab0912f6b561784e49c1a76ae869908368167fa4029
+$ docker pull jetty@sha256:32bed89256b9ac6d423aaed7d6fabfbdf11af6535562754bed2ec6badfa197cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **143.5 MB (143451181 bytes)**  
+-	Total Size: **149.6 MB (149614717 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4cc47a17f75125c8c705ccbc58548a6204d1049e23d4ceeddf6fec8af34c322e`
+-	Image ID: `sha256:98efc82641fad3bd0a93575908114726744affb6150804a711e5396d1bab7004`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -20255,51 +20255,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:20:35 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:20:35 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='9f41bf88c7900c7097444a1bdeb84146ae692bc08842490ab098063c74bf9a8a';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='1114f09d6174f54270c3117410b5e4022b43ebc0b43b751af08b927c55ed7bb5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='a1f61c0a9a76af31e6954f93ba329650ce16e556d0508227a50c6203ff012357';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='7836a98346529939fc1149a59c7159d0ea721c2028fbfade620d60e58293d65f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='c2f8f6c55b09a5bb9c26fbdc85cad41e10860a396da447e2ce7a182480e74945';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:17 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:45:19 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='ed968eb2cde06ba38c3d957956cab7faced9181aaeebed4904f89e2e6efa8d11';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:19 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:19 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:19 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:10 GMT
+# Mon, 30 Nov 2026 19:53:42 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -20312,63 +20312,63 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ce8b0952abfda0ab0066605585563ddfa830885dd04f9cdda3762784a0489ac`  
-		Last Modified: Wed, 11 Nov 2026 23:20:52 GMT  
-		Size: 19.9 MB (19947801 bytes)  
+	-	`sha256:e2438c64bad21bd3bfd305d788b4e002a5fc921148d9d411999b842852a903fd`  
+		Last Modified: Mon, 30 Nov 2026 19:45:36 GMT  
+		Size: 26.1 MB (26097065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c652db35befabe82bf2151910a89d69b5cc146fae703b6d16c3ac01a92ffd4c8`  
-		Last Modified: Wed, 11 Nov 2026 23:21:54 GMT  
-		Size: 47.1 MB (47128332 bytes)  
+	-	`sha256:bf85fcc1f1c1139559b11195e36646994418dde5f66aa3246097ad823f129559`  
+		Last Modified: Mon, 30 Nov 2026 19:45:37 GMT  
+		Size: 47.1 MB (47142407 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a052009d8a3420f57af6f8e8d93e59bd7e5d30e49b1739469165fc2e90ce4dc`  
-		Last Modified: Wed, 11 Nov 2026 23:21:53 GMT  
-		Size: 158.0 B  
+	-	`sha256:cf0a6552600c709256d19a77315654ad9d8a10afb02ea02be42f30f401853d13`  
+		Last Modified: Mon, 30 Nov 2026 19:45:34 GMT  
+		Size: 155.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa01b5d84de9ba8e2eeaf95c5c6aefdd2340cfc4db3ba7d5759f7a134ac6118c`  
-		Last Modified: Wed, 11 Nov 2026 23:21:53 GMT  
-		Size: 2.5 KB (2465 bytes)  
+	-	`sha256:c7bb1618a9653ba64d006f6bd4dd83374d10884e06d3c1646cac2bc1133fb762`  
+		Last Modified: Mon, 30 Nov 2026 19:45:13 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa8fb3f1e774576ea7bbc23ddde4e1059224febf755a3f21d8e572fab8826418`  
-		Last Modified: Thu, 12 Nov 2026 00:37:23 GMT  
-		Size: 35.2 MB (35224350 bytes)  
+	-	`sha256:7064b8d9e732c18a720a95c67be92c730b4c53ceed9c44e0aaa0ba8cf595d62c`  
+		Last Modified: Mon, 30 Nov 2026 19:53:55 GMT  
+		Size: 35.2 MB (35224551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a0749e650cd4b2410188c25cf569342de98a6c21f6b0e48d8e1c1b41964da35`  
-		Last Modified: Thu, 12 Nov 2026 00:37:22 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:4c57d93cac3cde0725d0551132c305ad2dc7df504168ca35776f7447c796cb0b`  
+		Last Modified: Mon, 30 Nov 2026 19:53:54 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jre17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:8f6fc2a9900d906db854c4f50324d49675750ff8a7fc5bdd4f1183ca456193ea
+$ docker pull jetty@sha256:cb00d21d8779f189a8aa789e7c863e3cc681bb3be4ec9194d623044831eb95ee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5382115 bytes)**  
+-	Total Size: **5.4 MB (5382125 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5705c92f35ab0d84999834aa3e5b015bcacdca7d8f8919e221dd50a6be8e221d`
+-	Image ID: `sha256:8640a5bcfa175532233c154e6f831b401d91ffd7e4f85a3d7cc12acc50ba28a2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5109bc57130a955ba61bed81274328b2d8be2c7884dc71e4982dce77b587b47e`  
-		Last Modified: Thu, 12 Nov 2026 00:37:22 GMT  
-		Size: 5.4 MB (5360265 bytes)  
+	-	`sha256:910655ba8594b1ec28b6bdcd563ace850ea475715b7380d09d63ffb9a60cbf15`  
+		Last Modified: Mon, 30 Nov 2026 19:53:55 GMT  
+		Size: 5.4 MB (5360273 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd5e8da50ad0a46e3ee6e7544f67e662744aea62827591828abd5c25315e8de7`  
-		Last Modified: Thu, 12 Nov 2026 00:37:21 GMT  
-		Size: 21.9 KB (21850 bytes)  
+	-	`sha256:b3de6c8beeacd4e2f6569d71b994076412a17d7d1d0ec6659ee3a7c8778a9fb6`  
+		Last Modified: Mon, 30 Nov 2026 19:53:54 GMT  
+		Size: 21.9 KB (21852 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.41-jre21`
 
 ```console
-$ docker pull jetty@sha256:d7001b76eb743b18ea3aacb5bf5351c7a109723ecefe926997d3ee67fe00e151
+$ docker pull jetty@sha256:c6c8f82d0e324f70e98c9da153f6726155230d9b80a07d080b6ddaec557d7989
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20381,13 +20381,13 @@ $ docker pull jetty@sha256:d7001b76eb743b18ea3aacb5bf5351c7a109723ecefe926997d3e
 ### `jetty:12.0.41-jre21` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:a2dd34ef05a782653d35b38ec861a0372b7e3136273acf1713ecf299fc33b977
+$ docker pull jetty@sha256:35b836de8b48c7ca67093989c4889f8e6008ce2bc83b25d9ed6311d7dfaddb71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **157.1 MB (157064690 bytes)**  
+-	Total Size: **157.1 MB (157086950 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a8eb08687adfc58b357e51e5e1fc62b0c9ceee53e07400c53a1bb978017d3392`
+-	Image ID: `sha256:9b47a3da54636a31ccdd948cdd2871092134c2e3c11d5792b204e52786b5bc9b`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -20418,51 +20418,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:44:08 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:48:21 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -20475,69 +20475,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:41197c198435d8a20a29e734257e67292ebe00353dbae3124adccd20b6c8fcbf`  
-		Last Modified: Fri, 20 Nov 2026 17:44:23 GMT  
-		Size: 26.4 MB (26441949 bytes)  
+	-	`sha256:cc3bc74e066f5e404140a68d7d311d498264e443f3793c6f78437da683c4af51`  
+		Last Modified: Mon, 30 Nov 2026 19:48:37 GMT  
+		Size: 26.5 MB (26464229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3207819a70b07cdbd757426078528dbd3602328738fe4d3132694ab95ab8716f`  
-		Last Modified: Fri, 20 Nov 2026 17:44:24 GMT  
-		Size: 53.2 MB (53227361 bytes)  
+	-	`sha256:e68efa85ef519a256d9fd2b027a60331b95090b8c91a4423b4074a71e5a58b41`  
+		Last Modified: Mon, 30 Nov 2026 19:48:38 GMT  
+		Size: 53.2 MB (53227321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76721611b88652592d1caeca7a310f79e8de96fea5406aabb75f3fb46c6a3f15`  
-		Last Modified: Fri, 20 Nov 2026 17:44:22 GMT  
-		Size: 159.0 B  
+	-	`sha256:fb130d937967c0e6199626653cc71659101562e4292f4dd7c0ea8bb2ffbc2662`  
+		Last Modified: Mon, 30 Nov 2026 19:48:36 GMT  
+		Size: 156.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9135916154f20dbd8d50c8e554188f80275ffa954abee6aca394db4a1015bc5`  
-		Last Modified: Fri, 20 Nov 2026 17:44:22 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:a9bed36c5e659f8c426961c500e81eddb6bda1d23ef94b9bc4ec7fded60d9d98`  
+		Last Modified: Mon, 30 Nov 2026 19:48:36 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:037dda6dbee42983b2138dd744098bab42255a62ae05ac1aa1c392d02afcb739`  
-		Last Modified: Fri, 20 Nov 2026 17:57:41 GMT  
-		Size: 35.2 MB (35223914 bytes)  
+	-	`sha256:248b0975bd1c3a35989caac63437cb1f1e75ba576ce440da647e320524b7765e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 35.2 MB (35223936 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abb52da5ba4c21fd0c2432604cee83f8f07d02ce43f3a75c4e7ad6808a373aa8`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:62097311d8d29b0a62840a8388f7926277f4149e695df10128838c09ad2cb82e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jre21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:c30784837fd3043d0d233c6e4906569f880d045a0ccfac79f3f95c39de9eb473
+$ docker pull jetty@sha256:61cad523fe037171556a98a4d164e1b47f152714f3335015aaacb3cff18aebbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.4 MB (5383600 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cd280649b6639d07c178d9c3eaec2a1eb648c935b20318057c09cae0d77f2c05`
+-	Image ID: `sha256:5e945e48d699654c95cb4db974ff82569585245baee86203dc9c3e692fb201ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:76f4a58c2f519b3ca91da5f6776a3d5dbda30e97e5f068566651369a0c965c50`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:633d7041730f4840799bc2971127eae9211160d9d037bebeb36e8fcb899d0b32`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 5.4 MB (5361852 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f49e1522f90dfa2b1f42d8b11f02aae9c29b0f53656c28d3a9ffb4fd1c1a458`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:a183e94da7f8f0f43093debdbe2449d0086eb85bbe3b62bfd4ef205ebd8f308c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 21.7 KB (21748 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.41-jre21` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:833a6240244fdebf89625daee8c9ccbbb77629e5f9df243af52447b62af8161e
+$ docker pull jetty@sha256:455eeeb1c1eeff2a28f9d12bb13d0b87956d79ee89830c67f1bb7f3df91d58b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **148.7 MB (148713607 bytes)**  
+-	Total Size: **154.9 MB (154884561 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:32c7e6da0f56edd388e5f5533d226d14ffb408ff111e999d7cd72373b7a9f42f`
+-	Image ID: `sha256:96e0b99519ca758b20dc52ea1a8aba344a6e43460da78fcb0f14173e5b4f7bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -20568,51 +20568,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:18 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='a535a1df9c6284d9618872984e026ae0352d1f7e9e0605425c0e6114f47351dd';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='b1734db7ade49c3f6acc6ae06233b8c2dd90e3e2f00f67000ae1c972aaa64d8c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='4994d5bf70a58b683c86158dc1c19c973551cc225956893f91008c6180469c6c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='f4722f400e7fce6e6d80c86d5ef68d0007694670a0a2b0bb569ad0e83dd5f996';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:49 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:49 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:49 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:49 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -20625,57 +20625,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38`  
-		Last Modified: Wed, 11 Nov 2026 23:21:36 GMT  
-		Size: 19.9 MB (19947789 bytes)  
+	-	`sha256:93c9b995065d8ae0fd83cb5cc47b1d94433ab0ac0077a7d8a224c8821075245d`  
+		Last Modified: Mon, 30 Nov 2026 19:46:08 GMT  
+		Size: 26.1 MB (26097076 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca`  
-		Last Modified: Wed, 11 Nov 2026 23:22:27 GMT  
-		Size: 52.4 MB (52390816 bytes)  
+	-	`sha256:2d060c786d1df879b2af239777dc4c1b556aeaa32b836cbc262d75eef8538413`  
+		Last Modified: Mon, 30 Nov 2026 19:46:14 GMT  
+		Size: 52.4 MB (52412228 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43ab484bff077aab5377166f418354e991752806cd2aca44c3c0fc7bea33f4b3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:25 GMT  
-		Size: 160.0 B  
+	-	`sha256:b5b925f3272bbb975103b99ecfaf671fa0dd871232390e17bf0065fcdc5b51a5`  
+		Last Modified: Mon, 30 Nov 2026 19:46:07 GMT  
+		Size: 157.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:731e0020a2fd6fdc710baf40611fe7144d87c8aa3c1b2eebc6d2e56f1bdcfbe5`  
-		Last Modified: Wed, 11 Nov 2026 23:22:25 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7818db99cc7954fb6ad5c09264c02157dd8740057a60ceb5702abffcea1f2a62`  
+		Last Modified: Mon, 30 Nov 2026 19:46:07 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb8d673bd2466413160088177e4a217b7ec909a3b6197dc4132dd4176db5840b`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 35.2 MB (35224303 bytes)  
+	-	`sha256:bbd2816e9e0c5408d996f42f7fd068697c1854d1e1e4c28f4df096d82614d15f`  
+		Last Modified: Mon, 30 Nov 2026 20:11:19 GMT  
+		Size: 35.2 MB (35224559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2db6677536b96370eb816597e93560f2348ccdf670bed92277a862438275d43`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5097ca6fa009b170e9c93f3c4da82b9ce172d1a6034ade57fac6ffaa81fb0923`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jre21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7b9acd403ba9fa511263cb27b47ed1884c96cc20d50ceb15d1ff6c255af29db8
+$ docker pull jetty@sha256:807b94a1e4a9fd5f0230e88c141b2291e2a591036bdc3c656b3887ee0eac097b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5383363 bytes)**  
+-	Total Size: **5.4 MB (5383373 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:38bf8c51025d184b7aa4b11083aa5bcab56250f32478ac5790a0cb32a9f287b2`
+-	Image ID: `sha256:9ad167026d7d76da046683a78c02cc9e2f1b019821f7f038c43c0dadd6b103ad`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:86631869607df5c603a8ef7b2a7cfaa752efb83215051e4a32cf3bec2fea37e0`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 5.4 MB (5361513 bytes)  
+	-	`sha256:f594b72dc5006a86af11d9733ce1dce33b9dcef23773983fbc4d5b5c4573c33f`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 5.4 MB (5361521 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:29bc129aae6c0c5af2eb8fbc7b67599a6f5dca0e6c2b146268317c4602dc7c0d`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 21.9 KB (21850 bytes)  
+	-	`sha256:cd4bf16d36dc7b3f404e95ce359724dfe796a31503c81cbf14f6153f5196cac4`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 21.9 KB (21852 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.41-jre21-alpine`
@@ -20951,7 +20951,7 @@ $ docker pull jetty@sha256:83ad6ddeb3d3a52d1d2a840f540ed19ee3c0ff59fd4cc99f0ff3e
 ## `jetty:12.0.41-jre21-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:d7001b76eb743b18ea3aacb5bf5351c7a109723ecefe926997d3ee67fe00e151
+$ docker pull jetty@sha256:c6c8f82d0e324f70e98c9da153f6726155230d9b80a07d080b6ddaec557d7989
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20964,13 +20964,13 @@ $ docker pull jetty@sha256:d7001b76eb743b18ea3aacb5bf5351c7a109723ecefe926997d3e
 ### `jetty:12.0.41-jre21-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:a2dd34ef05a782653d35b38ec861a0372b7e3136273acf1713ecf299fc33b977
+$ docker pull jetty@sha256:35b836de8b48c7ca67093989c4889f8e6008ce2bc83b25d9ed6311d7dfaddb71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **157.1 MB (157064690 bytes)**  
+-	Total Size: **157.1 MB (157086950 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a8eb08687adfc58b357e51e5e1fc62b0c9ceee53e07400c53a1bb978017d3392`
+-	Image ID: `sha256:9b47a3da54636a31ccdd948cdd2871092134c2e3c11d5792b204e52786b5bc9b`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -21001,51 +21001,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:44:05 GMT
+# Mon, 30 Nov 2026 19:48:18 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:44:08 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:48:21 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:44:08 GMT
+# Mon, 30 Nov 2026 19:48:21 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_VERSION=12.0.41
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:27 GMT
+# Mon, 30 Nov 2026 19:58:04 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -21058,69 +21058,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:41197c198435d8a20a29e734257e67292ebe00353dbae3124adccd20b6c8fcbf`  
-		Last Modified: Fri, 20 Nov 2026 17:44:23 GMT  
-		Size: 26.4 MB (26441949 bytes)  
+	-	`sha256:cc3bc74e066f5e404140a68d7d311d498264e443f3793c6f78437da683c4af51`  
+		Last Modified: Mon, 30 Nov 2026 19:48:37 GMT  
+		Size: 26.5 MB (26464229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3207819a70b07cdbd757426078528dbd3602328738fe4d3132694ab95ab8716f`  
-		Last Modified: Fri, 20 Nov 2026 17:44:24 GMT  
-		Size: 53.2 MB (53227361 bytes)  
+	-	`sha256:e68efa85ef519a256d9fd2b027a60331b95090b8c91a4423b4074a71e5a58b41`  
+		Last Modified: Mon, 30 Nov 2026 19:48:38 GMT  
+		Size: 53.2 MB (53227321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76721611b88652592d1caeca7a310f79e8de96fea5406aabb75f3fb46c6a3f15`  
-		Last Modified: Fri, 20 Nov 2026 17:44:22 GMT  
-		Size: 159.0 B  
+	-	`sha256:fb130d937967c0e6199626653cc71659101562e4292f4dd7c0ea8bb2ffbc2662`  
+		Last Modified: Mon, 30 Nov 2026 19:48:36 GMT  
+		Size: 156.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9135916154f20dbd8d50c8e554188f80275ffa954abee6aca394db4a1015bc5`  
-		Last Modified: Fri, 20 Nov 2026 17:44:22 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:a9bed36c5e659f8c426961c500e81eddb6bda1d23ef94b9bc4ec7fded60d9d98`  
+		Last Modified: Mon, 30 Nov 2026 19:48:36 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:037dda6dbee42983b2138dd744098bab42255a62ae05ac1aa1c392d02afcb739`  
-		Last Modified: Fri, 20 Nov 2026 17:57:41 GMT  
-		Size: 35.2 MB (35223914 bytes)  
+	-	`sha256:248b0975bd1c3a35989caac63437cb1f1e75ba576ce440da647e320524b7765e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 35.2 MB (35223936 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abb52da5ba4c21fd0c2432604cee83f8f07d02ce43f3a75c4e7ad6808a373aa8`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:62097311d8d29b0a62840a8388f7926277f4149e695df10128838c09ad2cb82e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jre21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:c30784837fd3043d0d233c6e4906569f880d045a0ccfac79f3f95c39de9eb473
+$ docker pull jetty@sha256:61cad523fe037171556a98a4d164e1b47f152714f3335015aaacb3cff18aebbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.4 MB (5383600 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cd280649b6639d07c178d9c3eaec2a1eb648c935b20318057c09cae0d77f2c05`
+-	Image ID: `sha256:5e945e48d699654c95cb4db974ff82569585245baee86203dc9c3e692fb201ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:76f4a58c2f519b3ca91da5f6776a3d5dbda30e97e5f068566651369a0c965c50`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:633d7041730f4840799bc2971127eae9211160d9d037bebeb36e8fcb899d0b32`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 5.4 MB (5361852 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f49e1522f90dfa2b1f42d8b11f02aae9c29b0f53656c28d3a9ffb4fd1c1a458`  
-		Last Modified: Fri, 20 Nov 2026 17:57:40 GMT  
+	-	`sha256:a183e94da7f8f0f43093debdbe2449d0086eb85bbe3b62bfd4ef205ebd8f308c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:15 GMT  
 		Size: 21.7 KB (21748 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.41-jre21-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:833a6240244fdebf89625daee8c9ccbbb77629e5f9df243af52447b62af8161e
+$ docker pull jetty@sha256:455eeeb1c1eeff2a28f9d12bb13d0b87956d79ee89830c67f1bb7f3df91d58b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **148.7 MB (148713607 bytes)**  
+-	Total Size: **154.9 MB (154884561 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:32c7e6da0f56edd388e5f5533d226d14ffb408ff111e999d7cd72373b7a9f42f`
+-	Image ID: `sha256:96e0b99519ca758b20dc52ea1a8aba344a6e43460da78fcb0f14173e5b4f7bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -21151,51 +21151,51 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:18 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:18 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='a535a1df9c6284d9618872984e026ae0352d1f7e9e0605425c0e6114f47351dd';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='b1734db7ade49c3f6acc6ae06233b8c2dd90e3e2f00f67000ae1c972aaa64d8c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='4994d5bf70a58b683c86158dc1c19c973551cc225956893f91008c6180469c6c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='f4722f400e7fce6e6d80c86d5ef68d0007694670a0a2b0bb569ad0e83dd5f996';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:45 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:49 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:49 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:49 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:10 GMT
+# Mon, 30 Nov 2026 19:45:49 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_VERSION=12.0.41
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.41/jetty-home-12.0.41.tar.gz
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:37:01 GMT
+# Mon, 30 Nov 2026 20:11:06 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -21208,57 +21208,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38`  
-		Last Modified: Wed, 11 Nov 2026 23:21:36 GMT  
-		Size: 19.9 MB (19947789 bytes)  
+	-	`sha256:93c9b995065d8ae0fd83cb5cc47b1d94433ab0ac0077a7d8a224c8821075245d`  
+		Last Modified: Mon, 30 Nov 2026 19:46:08 GMT  
+		Size: 26.1 MB (26097076 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca`  
-		Last Modified: Wed, 11 Nov 2026 23:22:27 GMT  
-		Size: 52.4 MB (52390816 bytes)  
+	-	`sha256:2d060c786d1df879b2af239777dc4c1b556aeaa32b836cbc262d75eef8538413`  
+		Last Modified: Mon, 30 Nov 2026 19:46:14 GMT  
+		Size: 52.4 MB (52412228 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43ab484bff077aab5377166f418354e991752806cd2aca44c3c0fc7bea33f4b3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:25 GMT  
-		Size: 160.0 B  
+	-	`sha256:b5b925f3272bbb975103b99ecfaf671fa0dd871232390e17bf0065fcdc5b51a5`  
+		Last Modified: Mon, 30 Nov 2026 19:46:07 GMT  
+		Size: 157.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:731e0020a2fd6fdc710baf40611fe7144d87c8aa3c1b2eebc6d2e56f1bdcfbe5`  
-		Last Modified: Wed, 11 Nov 2026 23:22:25 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7818db99cc7954fb6ad5c09264c02157dd8740057a60ceb5702abffcea1f2a62`  
+		Last Modified: Mon, 30 Nov 2026 19:46:07 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb8d673bd2466413160088177e4a217b7ec909a3b6197dc4132dd4176db5840b`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 35.2 MB (35224303 bytes)  
+	-	`sha256:bbd2816e9e0c5408d996f42f7fd068697c1854d1e1e4c28f4df096d82614d15f`  
+		Last Modified: Mon, 30 Nov 2026 20:11:19 GMT  
+		Size: 35.2 MB (35224559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2db6677536b96370eb816597e93560f2348ccdf670bed92277a862438275d43`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5097ca6fa009b170e9c93f3c4da82b9ce172d1a6034ade57fac6ffaa81fb0923`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.41-jre21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7b9acd403ba9fa511263cb27b47ed1884c96cc20d50ceb15d1ff6c255af29db8
+$ docker pull jetty@sha256:807b94a1e4a9fd5f0230e88c141b2291e2a591036bdc3c656b3887ee0eac097b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5383363 bytes)**  
+-	Total Size: **5.4 MB (5383373 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:38bf8c51025d184b7aa4b11083aa5bcab56250f32478ac5790a0cb32a9f287b2`
+-	Image ID: `sha256:9ad167026d7d76da046683a78c02cc9e2f1b019821f7f038c43c0dadd6b103ad`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:86631869607df5c603a8ef7b2a7cfaa752efb83215051e4a32cf3bec2fea37e0`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 5.4 MB (5361513 bytes)  
+	-	`sha256:f594b72dc5006a86af11d9733ce1dce33b9dcef23773983fbc4d5b5c4573c33f`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 5.4 MB (5361521 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:29bc129aae6c0c5af2eb8fbc7b67599a6f5dca0e6c2b146268317c4602dc7c0d`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 21.9 KB (21850 bytes)  
+	-	`sha256:cd4bf16d36dc7b3f404e95ce359724dfe796a31503c81cbf14f6153f5196cac4`  
+		Last Modified: Mon, 30 Nov 2026 20:11:18 GMT  
+		Size: 21.9 KB (21852 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1`
@@ -22352,7 +22352,7 @@ $ docker pull jetty@sha256:55f90e9dd16801e546b5a16047386dca6ee52fda70a23e1f418c3
 ## `jetty:12.1-jdk17`
 
 ```console
-$ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a0ed9a71c1ac
+$ docker pull jetty@sha256:65cb1b855ae8d35bed7a17e32f76151329096ff448b642997eb8d789f0563845
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22365,13 +22365,13 @@ $ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a
 ### `jetty:12.1-jdk17` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:709fedfd4c842f2d182e7c637ba43a5fc87cfc4c9843deb33d7f892afdaa71cb
+$ docker pull jetty@sha256:a902b993d1618e1b84e44d488f06592023ada4da00abe9b65e3310ebe3c791cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **255.1 MB (255112375 bytes)**  
+-	Total Size: **255.1 MB (255125588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7df70fb28620f355fb33180d076f3a2cd332b75e56bebe0cde8a78254e4b9340`
+-	Image ID: `sha256:18684088264a9f4e9de10d52fae89db24d9eaf0ad37f416bb188297b72bfaef0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -22402,53 +22402,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -22461,69 +22461,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57d0d76ccd7e29a0ed324f1197661968d0d24e73c9f0e4b14f966c35663df45c`  
-		Last Modified: Fri, 20 Nov 2026 17:57:32 GMT  
-		Size: 36.5 MB (36453180 bytes)  
+	-	`sha256:fb1e013faab981ee0fc47e985cd72304644b6a58e0877c8340be1213f960edf5`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
+		Size: 36.5 MB (36453215 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201423572387001e942dd0c6b5a5568148e01ecf8097eb7840c297e57fead549`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:7b332771d132c0c634b1a53351d8301b415fbe9c90e62b345b0c8c659ce45415`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53578a4c085df914a1d6f1c11c6ac0d04e2899ebd2744d6d55ae11f128bf69b8
+$ docker pull jetty@sha256:cf2d524f4b2efe5b49a2590ec606426b788d23e9f638bcd23256198cadd1d8e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5709979 bytes)**  
+-	Total Size: **5.7 MB (5710011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20ce50fff2b84f9dc494eb36d5c1eb836252caa24a2afc65f96177ccaac9802f`
+-	Image ID: `sha256:6d448826f22667f7ef577df03ab0f36486a9c23f38f0231aacff04b89afbe132`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97d8cf8f4b59bf67d98976b3e42027837eb1d05f90bcf2fca81bc44c5c8bc863`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 5.7 MB (5687301 bytes)  
+	-	`sha256:16084260ec0bc0719e6a8419ca090c284ecdb9e0cd0cba619ef754f3c7e180b8`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 5.7 MB (5687333 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d932d70bfb6930eac9c1a4fda11ff299b203639e0db3e0bdae015c43c06764e`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
+	-	`sha256:9689f0c46acd2ca2a59cdfac236657fdc8fc16334b9cb56522747a17e200507d`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1-jdk17` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a0afc523dd7d370ac8cf0921e69bb5500c68fed21b055ccb7d2ce358e8b947fb
+$ docker pull jetty@sha256:5eebb8497325ef7f4f9faae24cd74b2a63fea2693532ae990db90e68f9f6a194
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **246.5 MB (246506183 bytes)**  
+-	Total Size: **252.7 MB (252696317 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bfc5d3fe731ff4e5bc2ee57ea7f9021d180ee5d69b9257b659b801aff4fd415`
+-	Image ID: `sha256:9bce8bf3c6f3b5c7c5fa793c9b1c59d3707fd9ae2a3c27c0135f983b77842206`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -22554,53 +22554,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -22613,57 +22613,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aaaec399a796dcb485791eb7fe841e3b7044be7aedc14a1d1dc1cee40ea4710`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 36.5 MB (36453483 bytes)  
+	-	`sha256:d599cfa6375acc38bc972c737d34ee0e262dc70d28b873a9d97213ea0dec4b96`  
+		Last Modified: Mon, 30 Nov 2026 19:53:49 GMT  
+		Size: 36.5 MB (36453694 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5908519bf4c1808873692aa148c2e510e53393fd2304d4784e3d431d801db5ea`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:d28a952b49000c7144326d1b9afedf3b0fbfaebe6eeee9af4631ec489a27fc21
+$ docker pull jetty@sha256:0ad20bebf645b02e5c44f911da8c779f2c2cd0f3d33629aad3f20311d916a137
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5897537 bytes)**  
+-	Total Size: **5.9 MB (5897579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1aba832c7d34f3f51970574990b66a6d1b24850e33e9eba63035997575ef39cc`
+-	Image ID: `sha256:bbce61b97c59fc91043b949cf1d074e73057bf73afddb7f0bae450865465e213`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3944d82217c9ea424b31cf7befadc0f754845b9222f0dd60bbb3dcc3b66e0d91`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 5.9 MB (5874721 bytes)  
+	-	`sha256:94a27a7b8a211ece2ca0dbff64ed3e90510128b4ab7c5cf8eabd46189df4bbe8`  
+		Last Modified: Mon, 30 Nov 2026 19:53:48 GMT  
+		Size: 5.9 MB (5874761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9d8ec761c61d88741e41e901612b0f25b9a6c02bed4fdf51ca9d24d02806d03`  
-		Last Modified: Thu, 12 Nov 2026 00:37:11 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:5d954efcb8ddb18609a14bf7db529d2d33d35ae5276676249f56d0d590770802`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1-jdk17-al2023-amazoncorretto`
@@ -23620,7 +23620,7 @@ $ docker pull jetty@sha256:5b95d86f1c07d8845bb46512c60049286c850e20ec45de8c158d4
 ## `jetty:12.1-jdk17-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a0ed9a71c1ac
+$ docker pull jetty@sha256:65cb1b855ae8d35bed7a17e32f76151329096ff448b642997eb8d789f0563845
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23633,13 +23633,13 @@ $ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a
 ### `jetty:12.1-jdk17-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:709fedfd4c842f2d182e7c637ba43a5fc87cfc4c9843deb33d7f892afdaa71cb
+$ docker pull jetty@sha256:a902b993d1618e1b84e44d488f06592023ada4da00abe9b65e3310ebe3c791cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **255.1 MB (255112375 bytes)**  
+-	Total Size: **255.1 MB (255125588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7df70fb28620f355fb33180d076f3a2cd332b75e56bebe0cde8a78254e4b9340`
+-	Image ID: `sha256:18684088264a9f4e9de10d52fae89db24d9eaf0ad37f416bb188297b72bfaef0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -23670,53 +23670,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -23729,69 +23729,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57d0d76ccd7e29a0ed324f1197661968d0d24e73c9f0e4b14f966c35663df45c`  
-		Last Modified: Fri, 20 Nov 2026 17:57:32 GMT  
-		Size: 36.5 MB (36453180 bytes)  
+	-	`sha256:fb1e013faab981ee0fc47e985cd72304644b6a58e0877c8340be1213f960edf5`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
+		Size: 36.5 MB (36453215 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201423572387001e942dd0c6b5a5568148e01ecf8097eb7840c297e57fead549`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:7b332771d132c0c634b1a53351d8301b415fbe9c90e62b345b0c8c659ce45415`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53578a4c085df914a1d6f1c11c6ac0d04e2899ebd2744d6d55ae11f128bf69b8
+$ docker pull jetty@sha256:cf2d524f4b2efe5b49a2590ec606426b788d23e9f638bcd23256198cadd1d8e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5709979 bytes)**  
+-	Total Size: **5.7 MB (5710011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20ce50fff2b84f9dc494eb36d5c1eb836252caa24a2afc65f96177ccaac9802f`
+-	Image ID: `sha256:6d448826f22667f7ef577df03ab0f36486a9c23f38f0231aacff04b89afbe132`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97d8cf8f4b59bf67d98976b3e42027837eb1d05f90bcf2fca81bc44c5c8bc863`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 5.7 MB (5687301 bytes)  
+	-	`sha256:16084260ec0bc0719e6a8419ca090c284ecdb9e0cd0cba619ef754f3c7e180b8`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 5.7 MB (5687333 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d932d70bfb6930eac9c1a4fda11ff299b203639e0db3e0bdae015c43c06764e`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
+	-	`sha256:9689f0c46acd2ca2a59cdfac236657fdc8fc16334b9cb56522747a17e200507d`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1-jdk17-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a0afc523dd7d370ac8cf0921e69bb5500c68fed21b055ccb7d2ce358e8b947fb
+$ docker pull jetty@sha256:5eebb8497325ef7f4f9faae24cd74b2a63fea2693532ae990db90e68f9f6a194
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **246.5 MB (246506183 bytes)**  
+-	Total Size: **252.7 MB (252696317 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bfc5d3fe731ff4e5bc2ee57ea7f9021d180ee5d69b9257b659b801aff4fd415`
+-	Image ID: `sha256:9bce8bf3c6f3b5c7c5fa793c9b1c59d3707fd9ae2a3c27c0135f983b77842206`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -23822,53 +23822,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -23881,63 +23881,63 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aaaec399a796dcb485791eb7fe841e3b7044be7aedc14a1d1dc1cee40ea4710`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 36.5 MB (36453483 bytes)  
+	-	`sha256:d599cfa6375acc38bc972c737d34ee0e262dc70d28b873a9d97213ea0dec4b96`  
+		Last Modified: Mon, 30 Nov 2026 19:53:49 GMT  
+		Size: 36.5 MB (36453694 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5908519bf4c1808873692aa148c2e510e53393fd2304d4784e3d431d801db5ea`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:d28a952b49000c7144326d1b9afedf3b0fbfaebe6eeee9af4631ec489a27fc21
+$ docker pull jetty@sha256:0ad20bebf645b02e5c44f911da8c779f2c2cd0f3d33629aad3f20311d916a137
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5897537 bytes)**  
+-	Total Size: **5.9 MB (5897579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1aba832c7d34f3f51970574990b66a6d1b24850e33e9eba63035997575ef39cc`
+-	Image ID: `sha256:bbce61b97c59fc91043b949cf1d074e73057bf73afddb7f0bae450865465e213`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3944d82217c9ea424b31cf7befadc0f754845b9222f0dd60bbb3dcc3b66e0d91`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 5.9 MB (5874721 bytes)  
+	-	`sha256:94a27a7b8a211ece2ca0dbff64ed3e90510128b4ab7c5cf8eabd46189df4bbe8`  
+		Last Modified: Mon, 30 Nov 2026 19:53:48 GMT  
+		Size: 5.9 MB (5874761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9d8ec761c61d88741e41e901612b0f25b9a6c02bed4fdf51ca9d24d02806d03`  
-		Last Modified: Thu, 12 Nov 2026 00:37:11 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:5d954efcb8ddb18609a14bf7db529d2d33d35ae5276676249f56d0d590770802`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1-jdk21`
 
 ```console
-$ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba91df492d6203
+$ docker pull jetty@sha256:5172e2696fdb3ee30a324e43763cf19693c1d72b3e1a24ca0168569db230d834
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23950,13 +23950,13 @@ $ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba9
 ### `jetty:12.1-jdk21` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:5abd536a987a754bb00188405146425221be75d111b4cb19696e12ef3be6ea93
+$ docker pull jetty@sha256:46aa6cab61b689c82d8ea4be7a69ae17be930e9655b6ac97d944450541cb9d09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **267.4 MB (267441997 bytes)**  
+-	Total Size: **267.5 MB (267455500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a89a846a537f83ca349723858727909cbd55f678c17c8921c313ac2a7f3f0564`
+-	Image ID: `sha256:6617670a6cc5ecdd0111e6bbde4312c4e992e9ef9507a34c465fc07e146b7e9d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -23987,53 +23987,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -24046,69 +24046,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110b47ced27d2a047e30383c233ea28ce0762d32c02c7be536cb82c7d52dc03`  
-		Last Modified: Fri, 20 Nov 2026 17:57:26 GMT  
-		Size: 36.5 MB (36453196 bytes)  
+	-	`sha256:449ce94c49efb2fe2ca4dd773a13d7e5da04917dccb8c42627980fbd594b5d3c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:03 GMT  
+		Size: 36.5 MB (36453206 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76370cdac13820839cf2e9c722aa884b41a494bdf1db599f8c60000002c1e00b`  
-		Last Modified: Fri, 20 Nov 2026 17:57:10 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:594ea2e6458d3c2a145f865e5532801ad0f525a27cdee29acef83846bb481479`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7165a96f82709d3a4cf087d4152a12756c5e0adf54173e5415d86e3b979b0d7a
+$ docker pull jetty@sha256:46a79975d39112082481efc41bb9f94b3fcab0e4cee1a7c49db9ee1a612a51d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5711831 bytes)**  
+-	Total Size: **5.7 MB (5711863 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a82738a091c61e90ae84340823f8b750553074f1ff182a158513693b4a16c269`
+-	Image ID: `sha256:d083b2fc6a3e947fa6e4241bb04f44dfaee2d4b67cfe1f481ec2fe86104e55ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e9aefb8c017813d5e83fb19fad27a7da26c854948cf8cccbee1d4ff3cf53199`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
-		Size: 5.7 MB (5689153 bytes)  
+	-	`sha256:85760157f67fa8ccb0e57f9598f75aec720db76b7a26271017539a908fbc189e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 5.7 MB (5689185 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f47676037b2c2777ba8a1b02ca79eec146a760ffe8a8b09d10e677f96086c396`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
+	-	`sha256:c7e9c56b5625cb1813d75a96e11bb0d149749062f17958271206172d638ed4e4`  
+		Last Modified: Mon, 30 Nov 2026 19:58:01 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1-jdk21` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:1060d06186c9d0d32a6a7ce10487904282af477ed7b4847ca6b1c76c44f350e1
+$ docker pull jetty@sha256:887f8d29614805b809a8cee1721f76ff9b4184a3cfb817db87b0afa16931b147
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **258.2 MB (258237671 bytes)**  
+-	Total Size: **264.4 MB (264420233 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d3ef27e8baf9625182ed90d57f20365929a97613f45a012ca459daec04c245f`
+-	Image ID: `sha256:72e4b42eb26f08494f68505e43463cfde349e9f4aa30e82f1bfbb4269dcc9bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -24139,53 +24139,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -24198,57 +24198,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0cba7cf5e5a02656b36f1f56ae977c667da4e4f1b246b6be3e683c79dc7a032`  
-		Last Modified: Thu, 12 Nov 2026 00:37:10 GMT  
-		Size: 36.5 MB (36453466 bytes)  
+	-	`sha256:b860d94009ab7ce3f8eadd6821f20d65b4bf411d320aef006bc5914c6f51ff60`  
+		Last Modified: Mon, 30 Nov 2026 19:53:46 GMT  
+		Size: 36.5 MB (36453660 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:56593f8337f8791372db7d68fffe1aeda31ed3c46028a7ac7c457d6c3ce4db19`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:469dc64f238482463ebad09882699ec4c09f00b57833a5c6bdb9ba21e088eeee
+$ docker pull jetty@sha256:57b49e7f0c01c2d32d77dd01203a547aff413890896fe5bd09dcc432492be22e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5899389 bytes)**  
+-	Total Size: **5.9 MB (5899431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:525202fa0a1c2d96f31ea1577b88b506c7973e76300606881a96e936525749d8`
+-	Image ID: `sha256:5df9db400ffb84a16b112cce0695624436eddd0fe941082ca487163e694c9a59`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3eab4a0c1386110ff6389f1bac17c4ac6575ed53860384aebc7b702ef5cc80fb`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 5.9 MB (5876573 bytes)  
+	-	`sha256:40d82773eba42690717f956f73015ae4e80ac147c99d8270c307bec0b55568c3`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 5.9 MB (5876613 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:49c3ae600de1366c5fd777c1296fcbbb847e7aaa7fe59372f4e79f2ad51ce0d6`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:f9e4397ff360b3ff9916f0749d667f55d8bc3af92fba7b15fd0f2103de9cd55f`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1-jdk21-al2023-amazoncorretto`
@@ -25205,7 +25205,7 @@ $ docker pull jetty@sha256:84af6b927bd9c2b0a72e74090f4fd1b02a6c02fc99c0e5edb7d48
 ## `jetty:12.1-jdk21-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba91df492d6203
+$ docker pull jetty@sha256:5172e2696fdb3ee30a324e43763cf19693c1d72b3e1a24ca0168569db230d834
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25218,13 +25218,13 @@ $ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba9
 ### `jetty:12.1-jdk21-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:5abd536a987a754bb00188405146425221be75d111b4cb19696e12ef3be6ea93
+$ docker pull jetty@sha256:46aa6cab61b689c82d8ea4be7a69ae17be930e9655b6ac97d944450541cb9d09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **267.4 MB (267441997 bytes)**  
+-	Total Size: **267.5 MB (267455500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a89a846a537f83ca349723858727909cbd55f678c17c8921c313ac2a7f3f0564`
+-	Image ID: `sha256:6617670a6cc5ecdd0111e6bbde4312c4e992e9ef9507a34c465fc07e146b7e9d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -25255,53 +25255,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -25314,69 +25314,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110b47ced27d2a047e30383c233ea28ce0762d32c02c7be536cb82c7d52dc03`  
-		Last Modified: Fri, 20 Nov 2026 17:57:26 GMT  
-		Size: 36.5 MB (36453196 bytes)  
+	-	`sha256:449ce94c49efb2fe2ca4dd773a13d7e5da04917dccb8c42627980fbd594b5d3c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:03 GMT  
+		Size: 36.5 MB (36453206 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76370cdac13820839cf2e9c722aa884b41a494bdf1db599f8c60000002c1e00b`  
-		Last Modified: Fri, 20 Nov 2026 17:57:10 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:594ea2e6458d3c2a145f865e5532801ad0f525a27cdee29acef83846bb481479`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7165a96f82709d3a4cf087d4152a12756c5e0adf54173e5415d86e3b979b0d7a
+$ docker pull jetty@sha256:46a79975d39112082481efc41bb9f94b3fcab0e4cee1a7c49db9ee1a612a51d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5711831 bytes)**  
+-	Total Size: **5.7 MB (5711863 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a82738a091c61e90ae84340823f8b750553074f1ff182a158513693b4a16c269`
+-	Image ID: `sha256:d083b2fc6a3e947fa6e4241bb04f44dfaee2d4b67cfe1f481ec2fe86104e55ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e9aefb8c017813d5e83fb19fad27a7da26c854948cf8cccbee1d4ff3cf53199`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
-		Size: 5.7 MB (5689153 bytes)  
+	-	`sha256:85760157f67fa8ccb0e57f9598f75aec720db76b7a26271017539a908fbc189e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 5.7 MB (5689185 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f47676037b2c2777ba8a1b02ca79eec146a760ffe8a8b09d10e677f96086c396`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
+	-	`sha256:c7e9c56b5625cb1813d75a96e11bb0d149749062f17958271206172d638ed4e4`  
+		Last Modified: Mon, 30 Nov 2026 19:58:01 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1-jdk21-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:1060d06186c9d0d32a6a7ce10487904282af477ed7b4847ca6b1c76c44f350e1
+$ docker pull jetty@sha256:887f8d29614805b809a8cee1721f76ff9b4184a3cfb817db87b0afa16931b147
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **258.2 MB (258237671 bytes)**  
+-	Total Size: **264.4 MB (264420233 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d3ef27e8baf9625182ed90d57f20365929a97613f45a012ca459daec04c245f`
+-	Image ID: `sha256:72e4b42eb26f08494f68505e43463cfde349e9f4aa30e82f1bfbb4269dcc9bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -25407,53 +25407,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -25466,57 +25466,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0cba7cf5e5a02656b36f1f56ae977c667da4e4f1b246b6be3e683c79dc7a032`  
-		Last Modified: Thu, 12 Nov 2026 00:37:10 GMT  
-		Size: 36.5 MB (36453466 bytes)  
+	-	`sha256:b860d94009ab7ce3f8eadd6821f20d65b4bf411d320aef006bc5914c6f51ff60`  
+		Last Modified: Mon, 30 Nov 2026 19:53:46 GMT  
+		Size: 36.5 MB (36453660 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:56593f8337f8791372db7d68fffe1aeda31ed3c46028a7ac7c457d6c3ce4db19`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:469dc64f238482463ebad09882699ec4c09f00b57833a5c6bdb9ba21e088eeee
+$ docker pull jetty@sha256:57b49e7f0c01c2d32d77dd01203a547aff413890896fe5bd09dcc432492be22e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5899389 bytes)**  
+-	Total Size: **5.9 MB (5899431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:525202fa0a1c2d96f31ea1577b88b506c7973e76300606881a96e936525749d8`
+-	Image ID: `sha256:5df9db400ffb84a16b112cce0695624436eddd0fe941082ca487163e694c9a59`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3eab4a0c1386110ff6389f1bac17c4ac6575ed53860384aebc7b702ef5cc80fb`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 5.9 MB (5876573 bytes)  
+	-	`sha256:40d82773eba42690717f956f73015ae4e80ac147c99d8270c307bec0b55568c3`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 5.9 MB (5876613 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:49c3ae600de1366c5fd777c1296fcbbb847e7aaa7fe59372f4e79f2ad51ce0d6`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:f9e4397ff360b3ff9916f0749d667f55d8bc3af92fba7b15fd0f2103de9cd55f`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1-jdk25`
@@ -28195,7 +28195,7 @@ $ docker pull jetty@sha256:55f90e9dd16801e546b5a16047386dca6ee52fda70a23e1f418c3
 ## `jetty:12.1.15-jdk17`
 
 ```console
-$ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a0ed9a71c1ac
+$ docker pull jetty@sha256:65cb1b855ae8d35bed7a17e32f76151329096ff448b642997eb8d789f0563845
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28208,13 +28208,13 @@ $ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a
 ### `jetty:12.1.15-jdk17` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:709fedfd4c842f2d182e7c637ba43a5fc87cfc4c9843deb33d7f892afdaa71cb
+$ docker pull jetty@sha256:a902b993d1618e1b84e44d488f06592023ada4da00abe9b65e3310ebe3c791cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **255.1 MB (255112375 bytes)**  
+-	Total Size: **255.1 MB (255125588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7df70fb28620f355fb33180d076f3a2cd332b75e56bebe0cde8a78254e4b9340`
+-	Image ID: `sha256:18684088264a9f4e9de10d52fae89db24d9eaf0ad37f416bb188297b72bfaef0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -28245,53 +28245,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -28304,69 +28304,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57d0d76ccd7e29a0ed324f1197661968d0d24e73c9f0e4b14f966c35663df45c`  
-		Last Modified: Fri, 20 Nov 2026 17:57:32 GMT  
-		Size: 36.5 MB (36453180 bytes)  
+	-	`sha256:fb1e013faab981ee0fc47e985cd72304644b6a58e0877c8340be1213f960edf5`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
+		Size: 36.5 MB (36453215 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201423572387001e942dd0c6b5a5568148e01ecf8097eb7840c297e57fead549`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:7b332771d132c0c634b1a53351d8301b415fbe9c90e62b345b0c8c659ce45415`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.15-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53578a4c085df914a1d6f1c11c6ac0d04e2899ebd2744d6d55ae11f128bf69b8
+$ docker pull jetty@sha256:cf2d524f4b2efe5b49a2590ec606426b788d23e9f638bcd23256198cadd1d8e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5709979 bytes)**  
+-	Total Size: **5.7 MB (5710011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20ce50fff2b84f9dc494eb36d5c1eb836252caa24a2afc65f96177ccaac9802f`
+-	Image ID: `sha256:6d448826f22667f7ef577df03ab0f36486a9c23f38f0231aacff04b89afbe132`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97d8cf8f4b59bf67d98976b3e42027837eb1d05f90bcf2fca81bc44c5c8bc863`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 5.7 MB (5687301 bytes)  
+	-	`sha256:16084260ec0bc0719e6a8419ca090c284ecdb9e0cd0cba619ef754f3c7e180b8`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 5.7 MB (5687333 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d932d70bfb6930eac9c1a4fda11ff299b203639e0db3e0bdae015c43c06764e`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
+	-	`sha256:9689f0c46acd2ca2a59cdfac236657fdc8fc16334b9cb56522747a17e200507d`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1.15-jdk17` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a0afc523dd7d370ac8cf0921e69bb5500c68fed21b055ccb7d2ce358e8b947fb
+$ docker pull jetty@sha256:5eebb8497325ef7f4f9faae24cd74b2a63fea2693532ae990db90e68f9f6a194
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **246.5 MB (246506183 bytes)**  
+-	Total Size: **252.7 MB (252696317 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bfc5d3fe731ff4e5bc2ee57ea7f9021d180ee5d69b9257b659b801aff4fd415`
+-	Image ID: `sha256:9bce8bf3c6f3b5c7c5fa793c9b1c59d3707fd9ae2a3c27c0135f983b77842206`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -28397,53 +28397,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -28456,57 +28456,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aaaec399a796dcb485791eb7fe841e3b7044be7aedc14a1d1dc1cee40ea4710`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 36.5 MB (36453483 bytes)  
+	-	`sha256:d599cfa6375acc38bc972c737d34ee0e262dc70d28b873a9d97213ea0dec4b96`  
+		Last Modified: Mon, 30 Nov 2026 19:53:49 GMT  
+		Size: 36.5 MB (36453694 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5908519bf4c1808873692aa148c2e510e53393fd2304d4784e3d431d801db5ea`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.15-jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:d28a952b49000c7144326d1b9afedf3b0fbfaebe6eeee9af4631ec489a27fc21
+$ docker pull jetty@sha256:0ad20bebf645b02e5c44f911da8c779f2c2cd0f3d33629aad3f20311d916a137
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5897537 bytes)**  
+-	Total Size: **5.9 MB (5897579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1aba832c7d34f3f51970574990b66a6d1b24850e33e9eba63035997575ef39cc`
+-	Image ID: `sha256:bbce61b97c59fc91043b949cf1d074e73057bf73afddb7f0bae450865465e213`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3944d82217c9ea424b31cf7befadc0f754845b9222f0dd60bbb3dcc3b66e0d91`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 5.9 MB (5874721 bytes)  
+	-	`sha256:94a27a7b8a211ece2ca0dbff64ed3e90510128b4ab7c5cf8eabd46189df4bbe8`  
+		Last Modified: Mon, 30 Nov 2026 19:53:48 GMT  
+		Size: 5.9 MB (5874761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9d8ec761c61d88741e41e901612b0f25b9a6c02bed4fdf51ca9d24d02806d03`  
-		Last Modified: Thu, 12 Nov 2026 00:37:11 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:5d954efcb8ddb18609a14bf7db529d2d33d35ae5276676249f56d0d590770802`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1.15-jdk17-al2023-amazoncorretto`
@@ -29463,7 +29463,7 @@ $ docker pull jetty@sha256:5b95d86f1c07d8845bb46512c60049286c850e20ec45de8c158d4
 ## `jetty:12.1.15-jdk17-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a0ed9a71c1ac
+$ docker pull jetty@sha256:65cb1b855ae8d35bed7a17e32f76151329096ff448b642997eb8d789f0563845
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29476,13 +29476,13 @@ $ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a
 ### `jetty:12.1.15-jdk17-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:709fedfd4c842f2d182e7c637ba43a5fc87cfc4c9843deb33d7f892afdaa71cb
+$ docker pull jetty@sha256:a902b993d1618e1b84e44d488f06592023ada4da00abe9b65e3310ebe3c791cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **255.1 MB (255112375 bytes)**  
+-	Total Size: **255.1 MB (255125588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7df70fb28620f355fb33180d076f3a2cd332b75e56bebe0cde8a78254e4b9340`
+-	Image ID: `sha256:18684088264a9f4e9de10d52fae89db24d9eaf0ad37f416bb188297b72bfaef0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -29513,53 +29513,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -29572,69 +29572,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57d0d76ccd7e29a0ed324f1197661968d0d24e73c9f0e4b14f966c35663df45c`  
-		Last Modified: Fri, 20 Nov 2026 17:57:32 GMT  
-		Size: 36.5 MB (36453180 bytes)  
+	-	`sha256:fb1e013faab981ee0fc47e985cd72304644b6a58e0877c8340be1213f960edf5`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
+		Size: 36.5 MB (36453215 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201423572387001e942dd0c6b5a5568148e01ecf8097eb7840c297e57fead549`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:7b332771d132c0c634b1a53351d8301b415fbe9c90e62b345b0c8c659ce45415`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.15-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53578a4c085df914a1d6f1c11c6ac0d04e2899ebd2744d6d55ae11f128bf69b8
+$ docker pull jetty@sha256:cf2d524f4b2efe5b49a2590ec606426b788d23e9f638bcd23256198cadd1d8e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5709979 bytes)**  
+-	Total Size: **5.7 MB (5710011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20ce50fff2b84f9dc494eb36d5c1eb836252caa24a2afc65f96177ccaac9802f`
+-	Image ID: `sha256:6d448826f22667f7ef577df03ab0f36486a9c23f38f0231aacff04b89afbe132`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97d8cf8f4b59bf67d98976b3e42027837eb1d05f90bcf2fca81bc44c5c8bc863`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 5.7 MB (5687301 bytes)  
+	-	`sha256:16084260ec0bc0719e6a8419ca090c284ecdb9e0cd0cba619ef754f3c7e180b8`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 5.7 MB (5687333 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d932d70bfb6930eac9c1a4fda11ff299b203639e0db3e0bdae015c43c06764e`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
+	-	`sha256:9689f0c46acd2ca2a59cdfac236657fdc8fc16334b9cb56522747a17e200507d`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1.15-jdk17-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a0afc523dd7d370ac8cf0921e69bb5500c68fed21b055ccb7d2ce358e8b947fb
+$ docker pull jetty@sha256:5eebb8497325ef7f4f9faae24cd74b2a63fea2693532ae990db90e68f9f6a194
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **246.5 MB (246506183 bytes)**  
+-	Total Size: **252.7 MB (252696317 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bfc5d3fe731ff4e5bc2ee57ea7f9021d180ee5d69b9257b659b801aff4fd415`
+-	Image ID: `sha256:9bce8bf3c6f3b5c7c5fa793c9b1c59d3707fd9ae2a3c27c0135f983b77842206`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -29665,53 +29665,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -29724,63 +29724,63 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aaaec399a796dcb485791eb7fe841e3b7044be7aedc14a1d1dc1cee40ea4710`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 36.5 MB (36453483 bytes)  
+	-	`sha256:d599cfa6375acc38bc972c737d34ee0e262dc70d28b873a9d97213ea0dec4b96`  
+		Last Modified: Mon, 30 Nov 2026 19:53:49 GMT  
+		Size: 36.5 MB (36453694 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5908519bf4c1808873692aa148c2e510e53393fd2304d4784e3d431d801db5ea`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.15-jdk17-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:d28a952b49000c7144326d1b9afedf3b0fbfaebe6eeee9af4631ec489a27fc21
+$ docker pull jetty@sha256:0ad20bebf645b02e5c44f911da8c779f2c2cd0f3d33629aad3f20311d916a137
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5897537 bytes)**  
+-	Total Size: **5.9 MB (5897579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1aba832c7d34f3f51970574990b66a6d1b24850e33e9eba63035997575ef39cc`
+-	Image ID: `sha256:bbce61b97c59fc91043b949cf1d074e73057bf73afddb7f0bae450865465e213`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3944d82217c9ea424b31cf7befadc0f754845b9222f0dd60bbb3dcc3b66e0d91`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 5.9 MB (5874721 bytes)  
+	-	`sha256:94a27a7b8a211ece2ca0dbff64ed3e90510128b4ab7c5cf8eabd46189df4bbe8`  
+		Last Modified: Mon, 30 Nov 2026 19:53:48 GMT  
+		Size: 5.9 MB (5874761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9d8ec761c61d88741e41e901612b0f25b9a6c02bed4fdf51ca9d24d02806d03`  
-		Last Modified: Thu, 12 Nov 2026 00:37:11 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:5d954efcb8ddb18609a14bf7db529d2d33d35ae5276676249f56d0d590770802`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1.15-jdk21`
 
 ```console
-$ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba91df492d6203
+$ docker pull jetty@sha256:5172e2696fdb3ee30a324e43763cf19693c1d72b3e1a24ca0168569db230d834
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29793,13 +29793,13 @@ $ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba9
 ### `jetty:12.1.15-jdk21` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:5abd536a987a754bb00188405146425221be75d111b4cb19696e12ef3be6ea93
+$ docker pull jetty@sha256:46aa6cab61b689c82d8ea4be7a69ae17be930e9655b6ac97d944450541cb9d09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **267.4 MB (267441997 bytes)**  
+-	Total Size: **267.5 MB (267455500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a89a846a537f83ca349723858727909cbd55f678c17c8921c313ac2a7f3f0564`
+-	Image ID: `sha256:6617670a6cc5ecdd0111e6bbde4312c4e992e9ef9507a34c465fc07e146b7e9d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -29830,53 +29830,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -29889,69 +29889,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110b47ced27d2a047e30383c233ea28ce0762d32c02c7be536cb82c7d52dc03`  
-		Last Modified: Fri, 20 Nov 2026 17:57:26 GMT  
-		Size: 36.5 MB (36453196 bytes)  
+	-	`sha256:449ce94c49efb2fe2ca4dd773a13d7e5da04917dccb8c42627980fbd594b5d3c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:03 GMT  
+		Size: 36.5 MB (36453206 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76370cdac13820839cf2e9c722aa884b41a494bdf1db599f8c60000002c1e00b`  
-		Last Modified: Fri, 20 Nov 2026 17:57:10 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:594ea2e6458d3c2a145f865e5532801ad0f525a27cdee29acef83846bb481479`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.15-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7165a96f82709d3a4cf087d4152a12756c5e0adf54173e5415d86e3b979b0d7a
+$ docker pull jetty@sha256:46a79975d39112082481efc41bb9f94b3fcab0e4cee1a7c49db9ee1a612a51d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5711831 bytes)**  
+-	Total Size: **5.7 MB (5711863 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a82738a091c61e90ae84340823f8b750553074f1ff182a158513693b4a16c269`
+-	Image ID: `sha256:d083b2fc6a3e947fa6e4241bb04f44dfaee2d4b67cfe1f481ec2fe86104e55ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e9aefb8c017813d5e83fb19fad27a7da26c854948cf8cccbee1d4ff3cf53199`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
-		Size: 5.7 MB (5689153 bytes)  
+	-	`sha256:85760157f67fa8ccb0e57f9598f75aec720db76b7a26271017539a908fbc189e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 5.7 MB (5689185 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f47676037b2c2777ba8a1b02ca79eec146a760ffe8a8b09d10e677f96086c396`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
+	-	`sha256:c7e9c56b5625cb1813d75a96e11bb0d149749062f17958271206172d638ed4e4`  
+		Last Modified: Mon, 30 Nov 2026 19:58:01 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1.15-jdk21` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:1060d06186c9d0d32a6a7ce10487904282af477ed7b4847ca6b1c76c44f350e1
+$ docker pull jetty@sha256:887f8d29614805b809a8cee1721f76ff9b4184a3cfb817db87b0afa16931b147
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **258.2 MB (258237671 bytes)**  
+-	Total Size: **264.4 MB (264420233 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d3ef27e8baf9625182ed90d57f20365929a97613f45a012ca459daec04c245f`
+-	Image ID: `sha256:72e4b42eb26f08494f68505e43463cfde349e9f4aa30e82f1bfbb4269dcc9bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -29982,53 +29982,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -30041,57 +30041,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0cba7cf5e5a02656b36f1f56ae977c667da4e4f1b246b6be3e683c79dc7a032`  
-		Last Modified: Thu, 12 Nov 2026 00:37:10 GMT  
-		Size: 36.5 MB (36453466 bytes)  
+	-	`sha256:b860d94009ab7ce3f8eadd6821f20d65b4bf411d320aef006bc5914c6f51ff60`  
+		Last Modified: Mon, 30 Nov 2026 19:53:46 GMT  
+		Size: 36.5 MB (36453660 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:56593f8337f8791372db7d68fffe1aeda31ed3c46028a7ac7c457d6c3ce4db19`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.15-jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:469dc64f238482463ebad09882699ec4c09f00b57833a5c6bdb9ba21e088eeee
+$ docker pull jetty@sha256:57b49e7f0c01c2d32d77dd01203a547aff413890896fe5bd09dcc432492be22e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5899389 bytes)**  
+-	Total Size: **5.9 MB (5899431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:525202fa0a1c2d96f31ea1577b88b506c7973e76300606881a96e936525749d8`
+-	Image ID: `sha256:5df9db400ffb84a16b112cce0695624436eddd0fe941082ca487163e694c9a59`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3eab4a0c1386110ff6389f1bac17c4ac6575ed53860384aebc7b702ef5cc80fb`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 5.9 MB (5876573 bytes)  
+	-	`sha256:40d82773eba42690717f956f73015ae4e80ac147c99d8270c307bec0b55568c3`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 5.9 MB (5876613 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:49c3ae600de1366c5fd777c1296fcbbb847e7aaa7fe59372f4e79f2ad51ce0d6`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:f9e4397ff360b3ff9916f0749d667f55d8bc3af92fba7b15fd0f2103de9cd55f`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1.15-jdk21-al2023-amazoncorretto`
@@ -31048,7 +31048,7 @@ $ docker pull jetty@sha256:84af6b927bd9c2b0a72e74090f4fd1b02a6c02fc99c0e5edb7d48
 ## `jetty:12.1.15-jdk21-eclipse-temurin`
 
 ```console
-$ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba91df492d6203
+$ docker pull jetty@sha256:5172e2696fdb3ee30a324e43763cf19693c1d72b3e1a24ca0168569db230d834
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -31061,13 +31061,13 @@ $ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba9
 ### `jetty:12.1.15-jdk21-eclipse-temurin` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:5abd536a987a754bb00188405146425221be75d111b4cb19696e12ef3be6ea93
+$ docker pull jetty@sha256:46aa6cab61b689c82d8ea4be7a69ae17be930e9655b6ac97d944450541cb9d09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **267.4 MB (267441997 bytes)**  
+-	Total Size: **267.5 MB (267455500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a89a846a537f83ca349723858727909cbd55f678c17c8921c313ac2a7f3f0564`
+-	Image ID: `sha256:6617670a6cc5ecdd0111e6bbde4312c4e992e9ef9507a34c465fc07e146b7e9d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -31098,53 +31098,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -31157,69 +31157,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110b47ced27d2a047e30383c233ea28ce0762d32c02c7be536cb82c7d52dc03`  
-		Last Modified: Fri, 20 Nov 2026 17:57:26 GMT  
-		Size: 36.5 MB (36453196 bytes)  
+	-	`sha256:449ce94c49efb2fe2ca4dd773a13d7e5da04917dccb8c42627980fbd594b5d3c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:03 GMT  
+		Size: 36.5 MB (36453206 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76370cdac13820839cf2e9c722aa884b41a494bdf1db599f8c60000002c1e00b`  
-		Last Modified: Fri, 20 Nov 2026 17:57:10 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:594ea2e6458d3c2a145f865e5532801ad0f525a27cdee29acef83846bb481479`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.15-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7165a96f82709d3a4cf087d4152a12756c5e0adf54173e5415d86e3b979b0d7a
+$ docker pull jetty@sha256:46a79975d39112082481efc41bb9f94b3fcab0e4cee1a7c49db9ee1a612a51d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5711831 bytes)**  
+-	Total Size: **5.7 MB (5711863 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a82738a091c61e90ae84340823f8b750553074f1ff182a158513693b4a16c269`
+-	Image ID: `sha256:d083b2fc6a3e947fa6e4241bb04f44dfaee2d4b67cfe1f481ec2fe86104e55ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e9aefb8c017813d5e83fb19fad27a7da26c854948cf8cccbee1d4ff3cf53199`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
-		Size: 5.7 MB (5689153 bytes)  
+	-	`sha256:85760157f67fa8ccb0e57f9598f75aec720db76b7a26271017539a908fbc189e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 5.7 MB (5689185 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f47676037b2c2777ba8a1b02ca79eec146a760ffe8a8b09d10e677f96086c396`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
+	-	`sha256:c7e9c56b5625cb1813d75a96e11bb0d149749062f17958271206172d638ed4e4`  
+		Last Modified: Mon, 30 Nov 2026 19:58:01 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1.15-jdk21-eclipse-temurin` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:1060d06186c9d0d32a6a7ce10487904282af477ed7b4847ca6b1c76c44f350e1
+$ docker pull jetty@sha256:887f8d29614805b809a8cee1721f76ff9b4184a3cfb817db87b0afa16931b147
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **258.2 MB (258237671 bytes)**  
+-	Total Size: **264.4 MB (264420233 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d3ef27e8baf9625182ed90d57f20365929a97613f45a012ca459daec04c245f`
+-	Image ID: `sha256:72e4b42eb26f08494f68505e43463cfde349e9f4aa30e82f1bfbb4269dcc9bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -31250,53 +31250,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -31309,57 +31309,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0cba7cf5e5a02656b36f1f56ae977c667da4e4f1b246b6be3e683c79dc7a032`  
-		Last Modified: Thu, 12 Nov 2026 00:37:10 GMT  
-		Size: 36.5 MB (36453466 bytes)  
+	-	`sha256:b860d94009ab7ce3f8eadd6821f20d65b4bf411d320aef006bc5914c6f51ff60`  
+		Last Modified: Mon, 30 Nov 2026 19:53:46 GMT  
+		Size: 36.5 MB (36453660 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:56593f8337f8791372db7d68fffe1aeda31ed3c46028a7ac7c457d6c3ce4db19`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.15-jdk21-eclipse-temurin` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:469dc64f238482463ebad09882699ec4c09f00b57833a5c6bdb9ba21e088eeee
+$ docker pull jetty@sha256:57b49e7f0c01c2d32d77dd01203a547aff413890896fe5bd09dcc432492be22e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5899389 bytes)**  
+-	Total Size: **5.9 MB (5899431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:525202fa0a1c2d96f31ea1577b88b506c7973e76300606881a96e936525749d8`
+-	Image ID: `sha256:5df9db400ffb84a16b112cce0695624436eddd0fe941082ca487163e694c9a59`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3eab4a0c1386110ff6389f1bac17c4ac6575ed53860384aebc7b702ef5cc80fb`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 5.9 MB (5876573 bytes)  
+	-	`sha256:40d82773eba42690717f956f73015ae4e80ac147c99d8270c307bec0b55568c3`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 5.9 MB (5876613 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:49c3ae600de1366c5fd777c1296fcbbb847e7aaa7fe59372f4e79f2ad51ce0d6`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:f9e4397ff360b3ff9916f0749d667f55d8bc3af92fba7b15fd0f2103de9cd55f`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1.15-jdk25`
@@ -32950,7 +32950,7 @@ $ docker pull jetty@sha256:55f90e9dd16801e546b5a16047386dca6ee52fda70a23e1f418c3
 ## `jetty:jdk17`
 
 ```console
-$ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a0ed9a71c1ac
+$ docker pull jetty@sha256:65cb1b855ae8d35bed7a17e32f76151329096ff448b642997eb8d789f0563845
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -32963,13 +32963,13 @@ $ docker pull jetty@sha256:bd8b1db50da6c01b1c577d97249134dabc545948fed67ad49925a
 ### `jetty:jdk17` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:709fedfd4c842f2d182e7c637ba43a5fc87cfc4c9843deb33d7f892afdaa71cb
+$ docker pull jetty@sha256:a902b993d1618e1b84e44d488f06592023ada4da00abe9b65e3310ebe3c791cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **255.1 MB (255112375 bytes)**  
+-	Total Size: **255.1 MB (255125588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7df70fb28620f355fb33180d076f3a2cd332b75e56bebe0cde8a78254e4b9340`
+-	Image ID: `sha256:18684088264a9f4e9de10d52fae89db24d9eaf0ad37f416bb188297b72bfaef0`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -33000,53 +33000,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:42:43 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Fri, 20 Nov 2026 17:42:48 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:17 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:42:49 GMT
+# Mon, 30 Nov 2026 19:47:17 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:18 GMT
+# Mon, 30 Nov 2026 19:58:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -33059,69 +33059,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e217e46bb7d1e3f7da7ed69ebace742b8178ca4e2f5dbea7f657986b16e396c8`  
-		Last Modified: Fri, 20 Nov 2026 17:43:08 GMT  
-		Size: 30.4 MB (30367211 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96240aff235ec8c1f1c604258e88978c651c09ada12662242a43ea47c6aff810`  
-		Last Modified: Fri, 20 Nov 2026 17:43:11 GMT  
-		Size: 146.1 MB (146120522 bytes)  
+	-	`sha256:975604c73714291cfc4f98f3fb9efa8cb0dd4e7a71c8bd700dddb18aee5ce27a`  
+		Last Modified: Mon, 30 Nov 2026 19:47:41 GMT  
+		Size: 146.1 MB (146120293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cd4be9e373833ebc660e4715570f3cec2b139c0b083b508b59877e310e26645`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 158.0 B  
+	-	`sha256:ddd75c5fe8828cdf6c636ff30f2c3c4cce47f063517d770d88eddb6398fb5c20`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c48e8ab499103e6f69e5ba383ff8c4e1a82a6fe3780902b19e655de465f7c602`  
-		Last Modified: Fri, 20 Nov 2026 17:43:07 GMT  
-		Size: 2.5 KB (2460 bytes)  
+	-	`sha256:1785fc2a53238a4b302a16818f2c9bd8e1c190f0b3a1cd5a9a3ad41be7596e17`  
+		Last Modified: Mon, 30 Nov 2026 19:47:37 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57d0d76ccd7e29a0ed324f1197661968d0d24e73c9f0e4b14f966c35663df45c`  
-		Last Modified: Fri, 20 Nov 2026 17:57:32 GMT  
-		Size: 36.5 MB (36453180 bytes)  
+	-	`sha256:fb1e013faab981ee0fc47e985cd72304644b6a58e0877c8340be1213f960edf5`  
+		Last Modified: Mon, 30 Nov 2026 19:58:17 GMT  
+		Size: 36.5 MB (36453215 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201423572387001e942dd0c6b5a5568148e01ecf8097eb7840c297e57fead549`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:7b332771d132c0c634b1a53351d8301b415fbe9c90e62b345b0c8c659ce45415`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53578a4c085df914a1d6f1c11c6ac0d04e2899ebd2744d6d55ae11f128bf69b8
+$ docker pull jetty@sha256:cf2d524f4b2efe5b49a2590ec606426b788d23e9f638bcd23256198cadd1d8e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5709979 bytes)**  
+-	Total Size: **5.7 MB (5710011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20ce50fff2b84f9dc494eb36d5c1eb836252caa24a2afc65f96177ccaac9802f`
+-	Image ID: `sha256:6d448826f22667f7ef577df03ab0f36486a9c23f38f0231aacff04b89afbe132`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97d8cf8f4b59bf67d98976b3e42027837eb1d05f90bcf2fca81bc44c5c8bc863`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
-		Size: 5.7 MB (5687301 bytes)  
+	-	`sha256:16084260ec0bc0719e6a8419ca090c284ecdb9e0cd0cba619ef754f3c7e180b8`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
+		Size: 5.7 MB (5687333 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d932d70bfb6930eac9c1a4fda11ff299b203639e0db3e0bdae015c43c06764e`  
-		Last Modified: Fri, 20 Nov 2026 17:57:31 GMT  
+	-	`sha256:9689f0c46acd2ca2a59cdfac236657fdc8fc16334b9cb56522747a17e200507d`  
+		Last Modified: Mon, 30 Nov 2026 19:58:16 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:jdk17` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:a0afc523dd7d370ac8cf0921e69bb5500c68fed21b055ccb7d2ce358e8b947fb
+$ docker pull jetty@sha256:5eebb8497325ef7f4f9faae24cd74b2a63fea2693532ae990db90e68f9f6a194
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **246.5 MB (246506183 bytes)**  
+-	Total Size: **252.7 MB (252696317 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bfc5d3fe731ff4e5bc2ee57ea7f9021d180ee5d69b9257b659b801aff4fd415`
+-	Image ID: `sha256:9bce8bf3c6f3b5c7c5fa793c9b1c59d3707fd9ae2a3c27c0135f983b77842206`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -33152,53 +33152,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:21:32 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:21:32 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 11 Nov 2026 23:21:38 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        arm64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        armhf)          ESUM='7f7aa599ab9d0a594c70e82c7c67fc97b6eb28750d0843a4db8e6fa41252fbe5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64el)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:44:53 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='f953d9c38eea3906c04e44bc434c34a503275b19be2c2b2a61939522828ba64e';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:01 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:21:39 GMT
+# Mon, 30 Nov 2026 19:45:01 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:57 GMT
+# Mon, 30 Nov 2026 19:53:34 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -33211,63 +33211,63 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d729b69ee2ed75f2a9b816d3305e6cc218460f9b6e1b49c7625c1039c63f934e`  
-		Last Modified: Wed, 11 Nov 2026 23:22:01 GMT  
-		Size: 23.9 MB (23933794 bytes)  
+	-	`sha256:ca4391ab81596c827868268960bab253ceb22a87a65d3afd4e7a60f4c19b2bdc`  
+		Last Modified: Mon, 30 Nov 2026 19:45:22 GMT  
+		Size: 30.1 MB (30089253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9f47a5eab62f4d10679c1c5d5d6620dbd8ea5a24f07c2790dc46c4a8391d0d3`  
-		Last Modified: Wed, 11 Nov 2026 23:22:03 GMT  
-		Size: 145.0 MB (144968209 bytes)  
+	-	`sha256:c4d06b6cf7a338b0d6e186837ee88ec96fc5fd10ef69fe3acfa8eaabd8eb50a9`  
+		Last Modified: Mon, 30 Nov 2026 19:45:25 GMT  
+		Size: 145.0 MB (145002673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f8e0d523c7ef7b9faaeda7fb6b17e5d14477d1df21d5aa4bd3ba9701712697b`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
+	-	`sha256:c308f04ca4da5d417015d738d2604b0e9401c0bbb956b6efbb99788a1fff928d`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
 		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:880b809a0edde95df53437f0e11718db941aab87209195fbbb28219923b03c99`  
-		Last Modified: Wed, 11 Nov 2026 23:21:59 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:616397239373a92edeb5ac78048b1bf806d2968b2c07ae8dfeb30e74714e9a6b`  
+		Last Modified: Mon, 30 Nov 2026 19:45:21 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aaaec399a796dcb485791eb7fe841e3b7044be7aedc14a1d1dc1cee40ea4710`  
-		Last Modified: Thu, 12 Nov 2026 00:37:13 GMT  
-		Size: 36.5 MB (36453483 bytes)  
+	-	`sha256:d599cfa6375acc38bc972c737d34ee0e262dc70d28b873a9d97213ea0dec4b96`  
+		Last Modified: Mon, 30 Nov 2026 19:53:49 GMT  
+		Size: 36.5 MB (36453694 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:5908519bf4c1808873692aa148c2e510e53393fd2304d4784e3d431d801db5ea`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:jdk17` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:d28a952b49000c7144326d1b9afedf3b0fbfaebe6eeee9af4631ec489a27fc21
+$ docker pull jetty@sha256:0ad20bebf645b02e5c44f911da8c779f2c2cd0f3d33629aad3f20311d916a137
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5897537 bytes)**  
+-	Total Size: **5.9 MB (5897579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1aba832c7d34f3f51970574990b66a6d1b24850e33e9eba63035997575ef39cc`
+-	Image ID: `sha256:bbce61b97c59fc91043b949cf1d074e73057bf73afddb7f0bae450865465e213`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3944d82217c9ea424b31cf7befadc0f754845b9222f0dd60bbb3dcc3b66e0d91`  
-		Last Modified: Thu, 12 Nov 2026 00:37:12 GMT  
-		Size: 5.9 MB (5874721 bytes)  
+	-	`sha256:94a27a7b8a211ece2ca0dbff64ed3e90510128b4ab7c5cf8eabd46189df4bbe8`  
+		Last Modified: Mon, 30 Nov 2026 19:53:48 GMT  
+		Size: 5.9 MB (5874761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9d8ec761c61d88741e41e901612b0f25b9a6c02bed4fdf51ca9d24d02806d03`  
-		Last Modified: Thu, 12 Nov 2026 00:37:11 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:5d954efcb8ddb18609a14bf7db529d2d33d35ae5276676249f56d0d590770802`  
+		Last Modified: Mon, 30 Nov 2026 19:53:47 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:jdk21`
 
 ```console
-$ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba91df492d6203
+$ docker pull jetty@sha256:5172e2696fdb3ee30a324e43763cf19693c1d72b3e1a24ca0168569db230d834
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -33280,13 +33280,13 @@ $ docker pull jetty@sha256:c437c4c8b7e0a77895846f994cd1dc598494ab59d38534bf14ba9
 ### `jetty:jdk21` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:5abd536a987a754bb00188405146425221be75d111b4cb19696e12ef3be6ea93
+$ docker pull jetty@sha256:46aa6cab61b689c82d8ea4be7a69ae17be930e9655b6ac97d944450541cb9d09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **267.4 MB (267441997 bytes)**  
+-	Total Size: **267.5 MB (267455500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a89a846a537f83ca349723858727909cbd55f678c17c8921c313ac2a7f3f0564`
+-	Image ID: `sha256:6617670a6cc5ecdd0111e6bbde4312c4e992e9ef9507a34c465fc07e146b7e9d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -33317,53 +33317,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:33 GMT
+# Mon, 30 Nov 2026 19:47:10 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:40 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:52 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:47:53 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:41 GMT
+# Mon, 30 Nov 2026 19:47:53 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_VERSION=12.1.15
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV TMPDIR=/tmp/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 WORKDIR /var/lib/jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 USER jetty
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 17:57:13 GMT
+# Mon, 30 Nov 2026 19:57:51 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -33376,69 +33376,69 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7964e5268394e2ab8baf230ff8dc092d03c04653044d1f757d233d1ccc97b8e9`  
-		Last Modified: Fri, 20 Nov 2026 17:44:03 GMT  
-		Size: 30.4 MB (30367164 bytes)  
+	-	`sha256:36d37f64dfe06a3454ab3b0b8a2807e3387128514ad5c7d220895a5717800ea8`  
+		Last Modified: Mon, 30 Nov 2026 19:47:38 GMT  
+		Size: 30.4 MB (30380612 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0eba11033ba7dd8c58b6076f234d857a445263bb488fd4d1d152b306e2f7c4fb`  
-		Last Modified: Fri, 20 Nov 2026 17:44:05 GMT  
-		Size: 158.5 MB (158450171 bytes)  
+	-	`sha256:12d469306b63250116c672a994d0228ec508936bda299b1480f93427d6f24c9e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:15 GMT  
+		Size: 158.5 MB (158450213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a52c47a9390d78dda3614f9b943907fc983e397108c6f10b813c88b8f1796a4d`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
+	-	`sha256:4e725d62de4ab5c5a37019537b55814b82f295e51b8966e9e8fd4e40af9d6b1e`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a1656eb72f99b8a72f322801bd1f1e685ad2a953a873c28e91131878743c119`  
-		Last Modified: Fri, 20 Nov 2026 17:44:01 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:ad23053bedc061b02272376f3ebe90be7c5ec3e8a19b89fbad1f56e93a4d5b85`  
+		Last Modified: Mon, 30 Nov 2026 19:48:12 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110b47ced27d2a047e30383c233ea28ce0762d32c02c7be536cb82c7d52dc03`  
-		Last Modified: Fri, 20 Nov 2026 17:57:26 GMT  
-		Size: 36.5 MB (36453196 bytes)  
+	-	`sha256:449ce94c49efb2fe2ca4dd773a13d7e5da04917dccb8c42627980fbd594b5d3c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:03 GMT  
+		Size: 36.5 MB (36453206 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76370cdac13820839cf2e9c722aa884b41a494bdf1db599f8c60000002c1e00b`  
-		Last Modified: Fri, 20 Nov 2026 17:57:10 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:594ea2e6458d3c2a145f865e5532801ad0f525a27cdee29acef83846bb481479`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:7165a96f82709d3a4cf087d4152a12756c5e0adf54173e5415d86e3b979b0d7a
+$ docker pull jetty@sha256:46a79975d39112082481efc41bb9f94b3fcab0e4cee1a7c49db9ee1a612a51d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5711831 bytes)**  
+-	Total Size: **5.7 MB (5711863 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a82738a091c61e90ae84340823f8b750553074f1ff182a158513693b4a16c269`
+-	Image ID: `sha256:d083b2fc6a3e947fa6e4241bb04f44dfaee2d4b67cfe1f481ec2fe86104e55ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e9aefb8c017813d5e83fb19fad27a7da26c854948cf8cccbee1d4ff3cf53199`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
-		Size: 5.7 MB (5689153 bytes)  
+	-	`sha256:85760157f67fa8ccb0e57f9598f75aec720db76b7a26271017539a908fbc189e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:02 GMT  
+		Size: 5.7 MB (5689185 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f47676037b2c2777ba8a1b02ca79eec146a760ffe8a8b09d10e677f96086c396`  
-		Last Modified: Fri, 20 Nov 2026 17:57:25 GMT  
+	-	`sha256:c7e9c56b5625cb1813d75a96e11bb0d149749062f17958271206172d638ed4e4`  
+		Last Modified: Mon, 30 Nov 2026 19:58:01 GMT  
 		Size: 22.7 KB (22678 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:jdk21` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:1060d06186c9d0d32a6a7ce10487904282af477ed7b4847ca6b1c76c44f350e1
+$ docker pull jetty@sha256:887f8d29614805b809a8cee1721f76ff9b4184a3cfb817db87b0afa16931b147
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **258.2 MB (258237671 bytes)**  
+-	Total Size: **264.4 MB (264420233 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d3ef27e8baf9625182ed90d57f20365929a97613f45a012ca459daec04c245f`
+-	Image ID: `sha256:72e4b42eb26f08494f68505e43463cfde349e9f4aa30e82f1bfbb4269dcc9bef`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
@@ -33469,53 +33469,53 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 11 Nov 2026 23:22:03 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:22:03 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Wed, 11 Nov 2026 23:22:10 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:27 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:35 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:22:11 GMT
+# Mon, 30 Nov 2026 19:45:35 GMT
 CMD ["jshell"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_VERSION=12.1.15
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV TMPDIR=/tmp/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV PATH=/usr/local/jetty/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 RUN set -xe ; 	export savedAptMark="$(apt-mark showmanual)" ; 	mkdir -p $TMPDIR ; 	apt-get update ; 	apt-get install -y --no-install-recommends 		ca-certificates 		p11-kit 		gnupg2 		curl 		; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	gpgconf --kill all ; 	apt-mark auto '.*' > /dev/null ; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null ; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false ; 	rm -rf /var/lib/apt/lists/* ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 WORKDIR /var/lib/jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 USER jetty
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:36:56 GMT
+# Mon, 30 Nov 2026 19:53:32 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
@@ -33528,57 +33528,57 @@ CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33`  
-		Last Modified: Wed, 11 Nov 2026 23:22:32 GMT  
-		Size: 23.9 MB (23933740 bytes)  
+	-	`sha256:e1d113cdc35ca9ecd17a58890a908866448ebc062bb4843b17615130ac874950`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 30.1 MB (30089081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f`  
-		Last Modified: Wed, 11 Nov 2026 23:22:34 GMT  
-		Size: 156.7 MB (156699766 bytes)  
+	-	`sha256:aa8c9186161b4694a38639c7c4e6d164a4a2394632b9e39acb52987a7eade3b8`  
+		Last Modified: Mon, 30 Nov 2026 19:45:59 GMT  
+		Size: 156.7 MB (156726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 160.0 B  
+	-	`sha256:59568309d10c7139e17bdab94654948b084822735f824ee1406aaa470b85bdcf`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 158.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520`  
-		Last Modified: Wed, 11 Nov 2026 23:22:31 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:7d0b385e80cf6d51e702ea7c9664085dc92e0de244351803112a741aec67dbae`  
+		Last Modified: Mon, 30 Nov 2026 19:45:56 GMT  
+		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0cba7cf5e5a02656b36f1f56ae977c667da4e4f1b246b6be3e683c79dc7a032`  
-		Last Modified: Thu, 12 Nov 2026 00:37:10 GMT  
-		Size: 36.5 MB (36453466 bytes)  
+	-	`sha256:b860d94009ab7ce3f8eadd6821f20d65b4bf411d320aef006bc5914c6f51ff60`  
+		Last Modified: Mon, 30 Nov 2026 19:53:46 GMT  
+		Size: 36.5 MB (36453660 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1f493b8c1138ae70e7948c5c433e0adfec8348b303e0011fe49977e7f094f23`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:56593f8337f8791372db7d68fffe1aeda31ed3c46028a7ac7c457d6c3ce4db19`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:jdk21` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:469dc64f238482463ebad09882699ec4c09f00b57833a5c6bdb9ba21e088eeee
+$ docker pull jetty@sha256:57b49e7f0c01c2d32d77dd01203a547aff413890896fe5bd09dcc432492be22e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 MB (5899389 bytes)**  
+-	Total Size: **5.9 MB (5899431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:525202fa0a1c2d96f31ea1577b88b506c7973e76300606881a96e936525749d8`
+-	Image ID: `sha256:5df9db400ffb84a16b112cce0695624436eddd0fe941082ca487163e694c9a59`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3eab4a0c1386110ff6389f1bac17c4ac6575ed53860384aebc7b702ef5cc80fb`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 5.9 MB (5876573 bytes)  
+	-	`sha256:40d82773eba42690717f956f73015ae4e80ac147c99d8270c307bec0b55568c3`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 5.9 MB (5876613 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:49c3ae600de1366c5fd777c1296fcbbb847e7aaa7fe59372f4e79f2ad51ce0d6`  
-		Last Modified: Thu, 12 Nov 2026 00:37:09 GMT  
-		Size: 22.8 KB (22816 bytes)  
+	-	`sha256:f9e4397ff360b3ff9916f0749d667f55d8bc3af92fba7b15fd0f2103de9cd55f`  
+		Last Modified: Mon, 30 Nov 2026 19:53:45 GMT  
+		Size: 22.8 KB (22818 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:jdk25`
