@@ -1,7 +1,7 @@
 ## `spark:scala`
 
 ```console
-$ docker pull spark@sha256:bb7f57a38e428462d450577653d5f7368ab854a7137398daa5927addac92ec04
+$ docker pull spark@sha256:5c33bfa137c7a457e181eccc03af505b75ac6eddc02cfaa4fbe43b7411d90850
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,13 +14,13 @@ $ docker pull spark@sha256:bb7f57a38e428462d450577653d5f7368ab854a7137398daa5927
 ### `spark:scala` - linux; amd64
 
 ```console
-$ docker pull spark@sha256:07a940a0003589d0e9dac29cb53b6518263f323bd6960483f3402e6c8440acc2
+$ docker pull spark@sha256:e31b2c129b2e4ce25302a8042122c6a70a4d8470282a3b922e96a42a88a3dc92
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **695.1 MB (695055269 bytes)**  
+-	Total Size: **695.6 MB (695644279 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ceaa6736b080a76829d857cb8df0c9e247500ba9ebc2d1ec7a54db34af952b12`
+-	Image ID: `sha256:fb6d1e9110424c08406c9e434e7d379b0f8fc3e197f8a25955b0516a0e595fd9`
 -	Entrypoint: `["\/opt\/entrypoint.sh"]`
 
 ```dockerfile
@@ -34,48 +34,48 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
 # Tue, 17 Nov 2026 09:18:27 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 17:43:45 GMT
+# Mon, 30 Nov 2026 19:48:05 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 17:43:45 GMT
+# Mon, 30 Nov 2026 19:48:05 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 17:43:45 GMT
+# Mon, 30 Nov 2026 19:48:05 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 17:43:45 GMT
+# Mon, 30 Nov 2026 19:48:05 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 17:43:45 GMT
+# Mon, 30 Nov 2026 19:48:05 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:43:52 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:43:53 GMT
+# Mon, 30 Nov 2026 19:48:13 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:48:14 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:43:53 GMT
+# Mon, 30 Nov 2026 19:48:14 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:43:53 GMT
+# Mon, 30 Nov 2026 19:48:14 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 17:43:53 GMT
+# Mon, 30 Nov 2026 19:48:14 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 18:01:02 GMT
+# Mon, 30 Nov 2026 20:04:01 GMT
 ARG spark_uid=185
-# Fri, 20 Nov 2026 18:01:02 GMT
+# Mon, 30 Nov 2026 20:04:01 GMT
 # ARGS: spark_uid=185
 RUN groupadd --system --gid=${spark_uid} spark &&     useradd --system --uid=${spark_uid} --gid=spark -d /nonexistent spark # buildkit
-# Fri, 20 Nov 2026 18:01:09 GMT
+# Mon, 30 Nov 2026 20:04:09 GMT
 # ARGS: spark_uid=185
 RUN set -ex;     apt-get update;     apt-get install -y gnupg2 wget bash tini libc6 libpam-modules krb5-user libnss3 procps net-tools gosu libnss-wrapper libjemalloc2;     mkdir -p /opt/spark;     mkdir /opt/spark/python;     mkdir -p /opt/spark/examples;     mkdir -p /opt/spark/work-dir;     chmod g+w /opt/spark/work-dir;     touch /opt/spark/RELEASE;     chown -R spark:spark /opt/spark;     echo "auth required pam_wheel.so use_uid" >> /etc/pam.d/su;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 18:01:09 GMT
+# Mon, 30 Nov 2026 20:04:09 GMT
 ENV SPARK_TGZ_URL=https://www.apache.org/dyn/closer.lua/spark/spark-4.3.0/spark-4.3.0-bin-hadoop3.tgz?action=download SPARK_TGZ_ASC_URL=https://www.apache.org/dyn/closer.lua/spark/spark-4.3.0/spark-4.3.0-bin-hadoop3.tgz.asc?action=download GPG_KEY=FD3E84942E5E6106235A1D25BD356A9F8740E4FF
-# Fri, 20 Nov 2026 18:01:36 GMT
+# Mon, 30 Nov 2026 20:04:36 GMT
 # ARGS: spark_uid=185
 RUN set -ex;     export SPARK_TMP="$(mktemp -d)";     cd $SPARK_TMP;     wget -nv -O spark.tgz "$SPARK_TGZ_URL";     wget -nv -O spark.tgz.asc "$SPARK_TGZ_ASC_URL";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-key "$GPG_KEY" ||     gpg --batch --keyserver hkps://keyserver.ubuntu.com --recv-keys "$GPG_KEY";     gpg --batch --verify spark.tgz.asc spark.tgz;     gpgconf --kill all;     rm -rf "$GNUPGHOME" spark.tgz.asc;         tar -xf spark.tgz --strip-components=1;     chown -R spark:spark .;     mv jars /opt/spark/;     mv RELEASE /opt/spark/;     mv bin /opt/spark/;     mv sbin /opt/spark/;     mv kubernetes/dockerfiles/spark/decom.sh /opt/;     mv examples /opt/spark/;     ln -s "$(basename /opt/spark/examples/jars/spark-examples_*.jar)" /opt/spark/examples/jars/spark-examples.jar;     mv kubernetes/tests /opt/spark/;     mv data /opt/spark/;     mv python/pyspark /opt/spark/python/pyspark/;     mv python/lib /opt/spark/python/lib/;     mv R /opt/spark/;     chmod a+x /opt/decom.sh;     cd ..;     rm -rf "$SPARK_TMP"; # buildkit
-# Fri, 20 Nov 2026 18:01:36 GMT
+# Mon, 30 Nov 2026 20:04:36 GMT
 COPY entrypoint.sh /opt/ # buildkit
-# Fri, 20 Nov 2026 18:01:36 GMT
+# Mon, 30 Nov 2026 20:04:36 GMT
 ENV SPARK_HOME=/opt/spark
-# Fri, 20 Nov 2026 18:01:36 GMT
+# Mon, 30 Nov 2026 20:04:36 GMT
 WORKDIR /opt/spark/work-dir
-# Fri, 20 Nov 2026 18:01:36 GMT
+# Mon, 30 Nov 2026 20:04:36 GMT
 USER spark
-# Fri, 20 Nov 2026 18:01:36 GMT
+# Mon, 30 Nov 2026 20:04:36 GMT
 ENTRYPOINT ["/opt/entrypoint.sh"]
 ```
 
@@ -84,37 +84,37 @@ ENTRYPOINT ["/opt/entrypoint.sh"]
 		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
 		Size: 30.1 MB (30069815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:668f8279d49ca422aa6a12e8d7bdf5e486dc14bd5afff40e24497201619903d1`  
-		Last Modified: Fri, 20 Nov 2026 17:44:10 GMT  
-		Size: 20.7 MB (20664534 bytes)  
+	-	`sha256:4b0a6805994e4df2f380395001d47c01591dbffdd18765176552c2280c50b0ec`  
+		Last Modified: Mon, 30 Nov 2026 19:48:31 GMT  
+		Size: 20.7 MB (20682163 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b2945bacad52aeff54058f00e6265b820b7e31c030b51721457bcb053e692775`  
-		Last Modified: Fri, 20 Nov 2026 17:44:13 GMT  
-		Size: 158.5 MB (158450238 bytes)  
+	-	`sha256:4a990258e2c945a5bdd41ad262aa091d3a937cf32f41d7fa636752cb5f5cad42`  
+		Last Modified: Mon, 30 Nov 2026 19:48:34 GMT  
+		Size: 158.5 MB (158450154 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:572115d6c04739ba4631076ba35563d75d016a32c1a6e0ebbb231d99fd174d80`  
-		Last Modified: Fri, 20 Nov 2026 17:44:09 GMT  
-		Size: 156.0 B  
+	-	`sha256:ca2be608e48ec54ebf63d723cf4f131f2b7c7e71b2e294371957fba52f8e77a3`  
+		Last Modified: Mon, 30 Nov 2026 19:48:29 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0063936fdf843ba3a1a4b0a9bf09d45f1d9dedbaf5b049208cc1c0aeb9fe0673`  
-		Last Modified: Fri, 20 Nov 2026 17:44:09 GMT  
-		Size: 2.5 KB (2463 bytes)  
+	-	`sha256:c49994785283d1dc5939e875bf90d5f4181410a1a4821362e3493d53f636e2d2`  
+		Last Modified: Mon, 30 Nov 2026 19:48:29 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e49df2254ad0cbc82fe19f76f0a490026e9a2a7d7bc2769c4dfa5efbe435ed6`  
-		Last Modified: Fri, 20 Nov 2026 18:02:03 GMT  
-		Size: 1.4 KB (1417 bytes)  
+	-	`sha256:70b23033fa051697f5d094bb3db15c078b929a3104a1b4c337de1babd118131b`  
+		Last Modified: Mon, 30 Nov 2026 20:05:04 GMT  
+		Size: 1.4 KB (1423 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36c905bdeaf3e753f71ff73452f3a0a221876bf3d3e867e153d4f933e88309c9`  
-		Last Modified: Fri, 20 Nov 2026 18:02:04 GMT  
-		Size: 22.1 MB (22148186 bytes)  
+	-	`sha256:f49f11dd58453d91c2bbdf6a7b7f5742c61a5dc5751a5082274e3100e32481ce`  
+		Last Modified: Mon, 30 Nov 2026 20:05:05 GMT  
+		Size: 22.7 MB (22719662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b58b3682a443083af4c4ce9e7bdb5a266945a214befe0166e62d4f0c750ef3ac`  
-		Last Modified: Fri, 20 Nov 2026 18:02:11 GMT  
-		Size: 463.7 MB (463716223 bytes)  
+	-	`sha256:3d0c655dabd58d56002f4e9a1741d9f2519564eb8212b45b6a32beeefc8dc188`  
+		Last Modified: Mon, 30 Nov 2026 20:05:13 GMT  
+		Size: 463.7 MB (463716199 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7eb5510394e88887514d704f1d9646099cdf126051da160c109467c05d58b1a`  
-		Last Modified: Fri, 20 Nov 2026 18:02:03 GMT  
-		Size: 2.2 KB (2205 bytes)  
+	-	`sha256:33c52ca178c8f40ac039cf32319ad4ec89ce8af6140cd1dec62f8d9bb922f0b5`  
+		Last Modified: Mon, 30 Nov 2026 20:05:04 GMT  
+		Size: 2.2 KB (2208 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -124,37 +124,37 @@ ENTRYPOINT ["/opt/entrypoint.sh"]
 ### `spark:scala` - unknown; unknown
 
 ```console
-$ docker pull spark@sha256:00848b8cb9f099e576eec5bcdb6a0ae978d2818de4319105d4e26966f1c30606
+$ docker pull spark@sha256:b0c989b527ed9938eaa0d6750400365f17981e65de6959a94c603db7ed1def7b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.0 MB (4990168 bytes)**  
+-	Total Size: **5.0 MB (4991705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8b26be160c97c087eeb36f28b4461ecb548a2cc878ee1464c11956613efdb32a`
+-	Image ID: `sha256:103d710c3bcb2c2d7c99da856f2fc89b0895d18606e8d1ab49c0f3a42c15612d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ba32fb21bbf6def7cffe92a81f60ea434a74cd0ba837fa0afb85e2f86006ae9c`  
-		Last Modified: Fri, 20 Nov 2026 18:02:03 GMT  
-		Size: 5.0 MB (4966571 bytes)  
+	-	`sha256:dfd4b9aca69a97931ac5726dcc3735fb00011c816e0a0d4e4f817face17fd56b`  
+		Last Modified: Mon, 30 Nov 2026 20:05:04 GMT  
+		Size: 5.0 MB (4968108 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:60c532892dc657a545c86275b6a9cf49675e4b91a16324c7fc39f446135fa28e`  
-		Last Modified: Fri, 20 Nov 2026 18:02:03 GMT  
+	-	`sha256:308c841ef31245146f35ebebd67e19742116e4db698a47f52a05766bc6f06d13`  
+		Last Modified: Mon, 30 Nov 2026 20:05:04 GMT  
 		Size: 23.6 KB (23597 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `spark:scala` - linux; arm64 variant v8
 
 ```console
-$ docker pull spark@sha256:79277f5958e971aec55239ead611152a7c520ccde9a0ecb16f3214ac0d61a637
+$ docker pull spark@sha256:8ad5058bc7f3123b9a58c5e91fa9ebc5cd6af6f602b212dac1f494aa15e52bdf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **692.3 MB (692262969 bytes)**  
+-	Total Size: **692.9 MB (692888265 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bdb9447eb8135bbdae470df7eab5379d8d2206abae069eb9ccc10a8e90b25bcf`
+-	Image ID: `sha256:e935ea6a76bedb368a6e521f2216336d2e955eff98712c6aaaa10c71538b9b83`
 -	Entrypoint: `["\/opt\/entrypoint.sh"]`
 
 ```dockerfile
@@ -168,48 +168,48 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
 # Tue, 17 Nov 2026 09:20:01 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:17:24 GMT
+# Mon, 30 Nov 2026 19:45:30 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 03:17:24 GMT
+# Mon, 30 Nov 2026 19:45:30 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 03:17:24 GMT
+# Mon, 30 Nov 2026 19:45:30 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 03:17:24 GMT
+# Mon, 30 Nov 2026 19:45:30 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:17:24 GMT
-ENV JAVA_VERSION=jdk-21.0.13+9
-# Fri, 20 Nov 2026 03:17:37 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz';          ;;        arm64)          ESUM='e3522e707fc7dbe2a72c30746b1e7068301a0213ecd213d4491f35a14eb55578';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz';          ;;        ppc64el)          ESUM='cfaedcc659213833ead9c2a50987d8dcbd0e7a2d82217abb43acb64c0dd3d8cc';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13_9.tar.gz';          ;;        s390x)          ESUM='597271ef81f7e4d0e2b86aa6e4d484af194253bdf238908a8394b78970dff713';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 03:17:38 GMT
+# Mon, 30 Nov 2026 19:45:30 GMT
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+# Mon, 30 Nov 2026 19:45:38 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:45:40 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 03:17:38 GMT
+# Mon, 30 Nov 2026 19:45:40 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 03:17:38 GMT
+# Mon, 30 Nov 2026 19:45:40 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 03:17:38 GMT
+# Mon, 30 Nov 2026 19:45:40 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 04:31:53 GMT
+# Mon, 30 Nov 2026 19:57:31 GMT
 ARG spark_uid=185
-# Fri, 20 Nov 2026 04:31:53 GMT
+# Mon, 30 Nov 2026 19:57:31 GMT
 # ARGS: spark_uid=185
 RUN groupadd --system --gid=${spark_uid} spark &&     useradd --system --uid=${spark_uid} --gid=spark -d /nonexistent spark # buildkit
-# Fri, 20 Nov 2026 04:32:12 GMT
+# Mon, 30 Nov 2026 19:57:39 GMT
 # ARGS: spark_uid=185
 RUN set -ex;     apt-get update;     apt-get install -y gnupg2 wget bash tini libc6 libpam-modules krb5-user libnss3 procps net-tools gosu libnss-wrapper libjemalloc2;     mkdir -p /opt/spark;     mkdir /opt/spark/python;     mkdir -p /opt/spark/examples;     mkdir -p /opt/spark/work-dir;     chmod g+w /opt/spark/work-dir;     touch /opt/spark/RELEASE;     chown -R spark:spark /opt/spark;     echo "auth required pam_wheel.so use_uid" >> /etc/pam.d/su;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:32:12 GMT
+# Mon, 30 Nov 2026 19:57:39 GMT
 ENV SPARK_TGZ_URL=https://www.apache.org/dyn/closer.lua/spark/spark-4.3.0/spark-4.3.0-bin-hadoop3.tgz?action=download SPARK_TGZ_ASC_URL=https://www.apache.org/dyn/closer.lua/spark/spark-4.3.0/spark-4.3.0-bin-hadoop3.tgz.asc?action=download GPG_KEY=FD3E84942E5E6106235A1D25BD356A9F8740E4FF
-# Fri, 20 Nov 2026 04:32:28 GMT
+# Mon, 30 Nov 2026 19:58:08 GMT
 # ARGS: spark_uid=185
 RUN set -ex;     export SPARK_TMP="$(mktemp -d)";     cd $SPARK_TMP;     wget -nv -O spark.tgz "$SPARK_TGZ_URL";     wget -nv -O spark.tgz.asc "$SPARK_TGZ_ASC_URL";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-key "$GPG_KEY" ||     gpg --batch --keyserver hkps://keyserver.ubuntu.com --recv-keys "$GPG_KEY";     gpg --batch --verify spark.tgz.asc spark.tgz;     gpgconf --kill all;     rm -rf "$GNUPGHOME" spark.tgz.asc;         tar -xf spark.tgz --strip-components=1;     chown -R spark:spark .;     mv jars /opt/spark/;     mv RELEASE /opt/spark/;     mv bin /opt/spark/;     mv sbin /opt/spark/;     mv kubernetes/dockerfiles/spark/decom.sh /opt/;     mv examples /opt/spark/;     ln -s "$(basename /opt/spark/examples/jars/spark-examples_*.jar)" /opt/spark/examples/jars/spark-examples.jar;     mv kubernetes/tests /opt/spark/;     mv data /opt/spark/;     mv python/pyspark /opt/spark/python/pyspark/;     mv python/lib /opt/spark/python/lib/;     mv R /opt/spark/;     chmod a+x /opt/decom.sh;     cd ..;     rm -rf "$SPARK_TMP"; # buildkit
-# Fri, 20 Nov 2026 04:32:28 GMT
+# Mon, 30 Nov 2026 19:58:08 GMT
 COPY entrypoint.sh /opt/ # buildkit
-# Fri, 20 Nov 2026 04:32:28 GMT
+# Mon, 30 Nov 2026 19:58:08 GMT
 ENV SPARK_HOME=/opt/spark
-# Fri, 20 Nov 2026 04:32:28 GMT
+# Mon, 30 Nov 2026 19:58:08 GMT
 WORKDIR /opt/spark/work-dir
-# Fri, 20 Nov 2026 04:32:28 GMT
+# Mon, 30 Nov 2026 19:58:08 GMT
 USER spark
-# Fri, 20 Nov 2026 04:32:28 GMT
+# Mon, 30 Nov 2026 19:58:08 GMT
 ENTRYPOINT ["/opt/entrypoint.sh"]
 ```
 
@@ -218,36 +218,36 @@ ENTRYPOINT ["/opt/entrypoint.sh"]
 		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
 		Size: 28.0 MB (28001401 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:17d5f41944e7c26ff86012725668b1f33bc6142ca773cc733a66b30ec5bbefa9`  
-		Last Modified: Fri, 20 Nov 2026 03:17:57 GMT  
-		Size: 22.1 MB (22080656 bytes)  
+	-	`sha256:9120df6b9863ef90e5e8d2080324c8f506e5384c6cc5705b82f2e3b060f005de`  
+		Last Modified: Mon, 30 Nov 2026 19:46:00 GMT  
+		Size: 22.1 MB (22104074 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bd48ffa453c5f5a82cdcc188709a96da68fa3cdcefe6a519550da643c91067ac`  
-		Last Modified: Fri, 20 Nov 2026 03:17:59 GMT  
-		Size: 156.7 MB (156699398 bytes)  
+	-	`sha256:32fbde362eb6164551838677059adc4ed8af1ea9d18986a6cd015a564fedca33`  
+		Last Modified: Mon, 30 Nov 2026 19:46:09 GMT  
+		Size: 156.7 MB (156726625 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2eb8af90ac559d9065b4f7dfb9fc6940d08c7e8f8b63820f49cf1a27b2dd47f3`  
-		Last Modified: Fri, 20 Nov 2026 03:17:56 GMT  
-		Size: 160.0 B  
+	-	`sha256:6a53da4a9ffa138fe7d9c92254aab5f7257b24cd73aeb2a6e6d235bb14d7ad4e`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff75ba61adaf2a47149bae71a6f622c7f47b647be8843faa1d291bc16736f3d`  
-		Last Modified: Fri, 20 Nov 2026 03:17:56 GMT  
+	-	`sha256:438775bb4093c0b8c480ad73e905834c2a4861960e1112210e64839c6c847caa`  
+		Last Modified: Mon, 30 Nov 2026 19:45:57 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffcb8c41a7ebbd537bc18914247db2ac5a136f7766a13211eb7e7c066b32c0fe`  
-		Last Modified: Fri, 20 Nov 2026 04:32:57 GMT  
-		Size: 1.4 KB (1419 bytes)  
+	-	`sha256:493e903c93beacdaac88ba80722764479b495490e504c5ad8676f62cd8c0875c`  
+		Last Modified: Mon, 30 Nov 2026 19:58:38 GMT  
+		Size: 1.4 KB (1425 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f8cc55992f9bc8a4f98c4feced4b1ebb6b7d8d5ea7394fa8cac3b4e5215d35dc`  
-		Last Modified: Fri, 20 Nov 2026 04:32:58 GMT  
-		Size: 21.8 MB (21759048 bytes)  
+	-	`sha256:6ebb4cf817d413dd2a080d5ac94592467299c00cb8a3346bf7777058e5e85198`  
+		Last Modified: Mon, 30 Nov 2026 19:58:39 GMT  
+		Size: 22.3 MB (22333676 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:34820056b6fbb55b762f2954a0b8409e58e6ac5bc8175eca2088f847d233a6ee`  
-		Last Modified: Fri, 20 Nov 2026 04:33:06 GMT  
-		Size: 463.7 MB (463716183 bytes)  
+	-	`sha256:c3c5bc3aa500b7be48c248037e39a8830dd69055f610811aa393d90625dd02cf`  
+		Last Modified: Mon, 30 Nov 2026 19:58:46 GMT  
+		Size: 463.7 MB (463716201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0c331f09a0b747f7747523126f1c46764bfd4f15cf8b47351a7ba4fe89569af2`  
-		Last Modified: Fri, 20 Nov 2026 04:32:57 GMT  
+	-	`sha256:4493a120f678e89d71712f8e062bf07a1c8d2a856920d5edaa101dea534e7046`  
+		Last Modified: Mon, 30 Nov 2026 19:58:38 GMT  
 		Size: 2.2 KB (2208 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -258,23 +258,23 @@ ENTRYPOINT ["/opt/entrypoint.sh"]
 ### `spark:scala` - unknown; unknown
 
 ```console
-$ docker pull spark@sha256:eaf810a5cc76ae28b8979816fcf0c39abc6ceba9c05a280e4a7286ad0beb5a49
+$ docker pull spark@sha256:365c3cd21d9e51498d8874b82f4cde968e16d8d9586ba986f53da6de12865bfc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5085817 bytes)**  
+-	Total Size: **5.1 MB (5087368 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1da9be4d96ab8ae29850212e570039d9eae54229ea7beda2468d9d3aab3e8c7f`
+-	Image ID: `sha256:c91af5f1a23ed7f12c3d93cf3084c58699124136a69bf8d5fa2a241483709e26`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c74798497aaf0cbc7dc876868437e9a9a880d79258cdc187da21833eecd163dd`  
-		Last Modified: Fri, 20 Nov 2026 04:32:57 GMT  
-		Size: 5.1 MB (5062091 bytes)  
+	-	`sha256:fcd60fb7395b4e9e7a20cd76f5e509bc10a83ad15db24986aa18308b4c4da36e`  
+		Last Modified: Mon, 30 Nov 2026 19:58:38 GMT  
+		Size: 5.1 MB (5063636 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4319ad498777d4ccd18add8646c254f13ac3c9cc7775d8e5087fcb4f722e020e`  
-		Last Modified: Fri, 20 Nov 2026 04:32:57 GMT  
-		Size: 23.7 KB (23726 bytes)  
+	-	`sha256:7d40cfaf10f7c3f87526ebc3129288d8e3591508409e8d07217b6ce1591149a5`  
+		Last Modified: Mon, 30 Nov 2026 19:58:37 GMT  
+		Size: 23.7 KB (23732 bytes)  
 		MIME: application/vnd.in-toto+json
