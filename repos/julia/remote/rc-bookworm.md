@@ -1,7 +1,7 @@
 ## `julia:rc-bookworm`
 
 ```console
-$ docker pull julia@sha256:515863725ea58da0149fb3a4ecf6a3a3fb4de9fa200e77b3b011f4b40cb56307
+$ docker pull julia@sha256:1aaaac8faf34bebf6f405af6b96f44718ffc2d43266d16e9d895bbcc0b236ed1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16,36 +16,36 @@ $ docker pull julia@sha256:515863725ea58da0149fb3a4ecf6a3a3fb4de9fa200e77b3b011f
 ### `julia:rc-bookworm` - linux; amd64
 
 ```console
-$ docker pull julia@sha256:ebafe610c07eda1d178c16155cd999729fc94940f21730b2e42e15c0f5a80da7
+$ docker pull julia@sha256:aa3349d60e109a1f8ff3faffef3a8addc9ca83e562da9b8b547a7be9633b4265
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **257.8 MB (257822928 bytes)**  
+-	Total Size: **259.0 MB (259041584 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6e285524d1466217b02197f5a86c2b05ff573e0f78cf3e7ada9a5745675f9310`
+-	Image ID: `sha256:3fbf14d9efc7c1cea383054cd192c6c63e1cbc554f9f7b38ee8d39ed749a3319`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["julia"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:15:47 GMT
+# Tue, 01 Dec 2026 18:32:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:17:40 GMT
+# Tue, 01 Dec 2026 18:32:36 GMT
 ENV JULIA_PATH=/usr/local/julia
-# Tue, 24 Nov 2026 04:17:40 GMT
+# Tue, 01 Dec 2026 18:32:36 GMT
 ENV PATH=/usr/local/julia/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:17:40 GMT
+# Tue, 01 Dec 2026 18:32:36 GMT
 ENV JULIA_GPG=64B779A570972FFF7BFC2B54EAD471E1A1F2C10A
-# Tue, 24 Nov 2026 04:17:40 GMT
-ENV JULIA_VERSION=1.14.0-beta1
-# Tue, 24 Nov 2026 04:17:40 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 	; 	rm -rf /var/lib/apt/lists/*; 		arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') 			url='https://julialang-s3.julialang.org/bin/linux/x64/1.14/julia-1.14.0-beta1-linux-x86_64.tar.gz'; 			sha256='c13cfca1ab9a8682319fb2b9a40106602390d0f7452553f8c0bf22551589101a'; 			;; 		'i386') 			url='https://julialang-s3.julialang.org/bin/linux/x86/1.14/julia-1.14.0-beta1-linux-i686.tar.gz'; 			sha256='1ee8ca55c63da5ffc789f2eb4a7069fab0d1db45cceb572ec2192b605882c5ee'; 			;; 		'arm64') 			url='https://julialang-s3.julialang.org/bin/linux/aarch64/1.14/julia-1.14.0-beta1-linux-aarch64.tar.gz'; 			sha256='3e10c730dfa021ef3a0715b9e9eb3c41b9cd7a0883072f551a5c23641e62ab45'; 			;; 		*) 			echo >&2 "error: current architecture ($arch) does not have a corresponding Julia binary release"; 			exit 1; 			;; 	esac; 		curl -fL -o julia.tar.gz.asc "$url.asc"; 	curl -fL -o julia.tar.gz "$url"; 		echo "$sha256 *julia.tar.gz" | sha256sum --strict --check -; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$JULIA_GPG"; 	gpg --batch --verify julia.tar.gz.asc julia.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" julia.tar.gz.asc; 		mkdir "$JULIA_PATH"; 	tar -xzf julia.tar.gz -C "$JULIA_PATH" --strip-components 1; 	rm julia.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		julia --version # buildkit
-# Tue, 24 Nov 2026 04:17:40 GMT
+# Tue, 01 Dec 2026 18:32:36 GMT
+ENV JULIA_VERSION=1.14.0-beta2
+# Tue, 01 Dec 2026 18:32:36 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 	; 	rm -rf /var/lib/apt/lists/*; 		arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') 			url='https://julialang-s3.julialang.org/bin/linux/x64/1.14/julia-1.14.0-beta2-linux-x86_64.tar.gz'; 			sha256='6f92c296e1f55745fdaadbaf593206ae3d39cf986843a7153a314498257fcc4a'; 			;; 		'i386') 			url='https://julialang-s3.julialang.org/bin/linux/x86/1.14/julia-1.14.0-beta2-linux-i686.tar.gz'; 			sha256='d67d8b8493b8d2270d74d3bba3aff45769ecc0520c78fa55299a96700260ecf9'; 			;; 		'arm64') 			url='https://julialang-s3.julialang.org/bin/linux/aarch64/1.14/julia-1.14.0-beta2-linux-aarch64.tar.gz'; 			sha256='07e417f14c84b2c327eb393e32c7f117a981163daf86c8d942060e65a0a30fe2'; 			;; 		*) 			echo >&2 "error: current architecture ($arch) does not have a corresponding Julia binary release"; 			exit 1; 			;; 	esac; 		curl -fL -o julia.tar.gz.asc "$url.asc"; 	curl -fL -o julia.tar.gz "$url"; 		echo "$sha256 *julia.tar.gz" | sha256sum --strict --check -; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$JULIA_GPG"; 	gpg --batch --verify julia.tar.gz.asc julia.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" julia.tar.gz.asc; 		mkdir "$JULIA_PATH"; 	tar -xzf julia.tar.gz -C "$JULIA_PATH" --strip-components 1; 	rm julia.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		julia --version # buildkit
+# Tue, 01 Dec 2026 18:32:36 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:17:40 GMT
+# Tue, 01 Dec 2026 18:32:36 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:17:40 GMT
+# Tue, 01 Dec 2026 18:32:36 GMT
 CMD ["julia"]
 ```
 
@@ -54,76 +54,76 @@ CMD ["julia"]
 		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
 		Size: 28.2 MB (28247960 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eafaf6317d82000ed62f1a06fee5d57ef4097c8d795ecb362d12809a0fd595f8`  
-		Last Modified: Tue, 24 Nov 2026 04:17:00 GMT  
-		Size: 5.5 MB (5543338 bytes)  
+	-	`sha256:ee32fbd6ddd08b309034ba3d060f5d3105e5c8503a3b99c54815cf0b9bafb51f`  
+		Last Modified: Tue, 01 Dec 2026 18:33:06 GMT  
+		Size: 5.5 MB (5543426 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f743a696fe063471f5c4cacb78284a770077bf3b6abfede4c604dbc1a064261e`  
-		Last Modified: Tue, 24 Nov 2026 04:18:15 GMT  
-		Size: 224.0 MB (224031263 bytes)  
+	-	`sha256:0395bef07ac357b54b07ef328fcf0020934656e63242f4c61b7bd960a45ec197`  
+		Last Modified: Tue, 01 Dec 2026 18:33:10 GMT  
+		Size: 225.2 MB (225249827 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f951190f86f71ced13b7b9ce08e8de1ecf918f81e9fa469c80efbd1edd7f9363`  
-		Last Modified: Tue, 24 Nov 2026 04:18:10 GMT  
-		Size: 367.0 B  
+	-	`sha256:629c381ca246ab2a937d5c2ddd8408ae1ef9547afdaf4d8c5b6ba61885c2a141`  
+		Last Modified: Tue, 01 Dec 2026 18:33:06 GMT  
+		Size: 371.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `julia:rc-bookworm` - unknown; unknown
 
 ```console
-$ docker pull julia@sha256:9ce24798863e82449f53724c22d4d156f5cb5d73f25bc4e0ba773dffd2c70ed5
+$ docker pull julia@sha256:ab26700c2004608a00ba95dce07fac31ac1291505a35b08c771b2aea236cb6af
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.6 MB (2589077 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:839ed62a59de7b5601d5592ba90b788674852c09441c11ee86892e207c18b26c`
+-	Image ID: `sha256:08b5b2b6e2fc92ca894e8b86747c2dc5d4b6546408e2a1e80ec276d6d668a6be`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:183d52ac57ff80cf96c8ef6b7c7803e2cb448fc82ec186e2d49aad6f496109f8`  
-		Last Modified: Tue, 24 Nov 2026 04:18:10 GMT  
+	-	`sha256:4e4ed51d561004e1fe1e8c717d0c1b0781ecb93089c618fe1dc27f446e532e14`  
+		Last Modified: Tue, 01 Dec 2026 18:33:06 GMT  
 		Size: 2.6 MB (2572750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c03c44b6e4fb8346e37fdae7a5014075227dc3dd7ac6e84c9c2a24af4e8d4f25`  
-		Last Modified: Tue, 24 Nov 2026 04:18:10 GMT  
+	-	`sha256:63036346bcc0ef30df37760a93f0964b305a5b3722779e527ed0cef259d1e05d`  
+		Last Modified: Tue, 01 Dec 2026 18:33:06 GMT  
 		Size: 16.3 KB (16327 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `julia:rc-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull julia@sha256:faf0201b80f63ee11c34e5a461edc1c62ab478920d05421d95dfb587049b551a
+$ docker pull julia@sha256:b93357070e5dde20a6a6214d53b38a8c0b4baeea8f392cf5bfd7d017e1a094db
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **270.0 MB (270038077 bytes)**  
+-	Total Size: **270.8 MB (270821397 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:830d388d478a61d5fdbf4ef57cd81be1956271cec7d7bf7c390e5e3c1366d173`
+-	Image ID: `sha256:2a053c3a7468db4f49ddeaf648e10b95e696abb238b69e8b1610353ee5076b2b`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["julia"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Tue, 01 Dec 2026 18:32:55 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:17:38 GMT
+# Tue, 01 Dec 2026 18:33:15 GMT
 ENV JULIA_PATH=/usr/local/julia
-# Tue, 24 Nov 2026 04:17:38 GMT
+# Tue, 01 Dec 2026 18:33:15 GMT
 ENV PATH=/usr/local/julia/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:17:38 GMT
+# Tue, 01 Dec 2026 18:33:15 GMT
 ENV JULIA_GPG=64B779A570972FFF7BFC2B54EAD471E1A1F2C10A
-# Tue, 24 Nov 2026 04:17:38 GMT
-ENV JULIA_VERSION=1.14.0-beta1
-# Tue, 24 Nov 2026 04:17:38 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 	; 	rm -rf /var/lib/apt/lists/*; 		arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') 			url='https://julialang-s3.julialang.org/bin/linux/x64/1.14/julia-1.14.0-beta1-linux-x86_64.tar.gz'; 			sha256='c13cfca1ab9a8682319fb2b9a40106602390d0f7452553f8c0bf22551589101a'; 			;; 		'i386') 			url='https://julialang-s3.julialang.org/bin/linux/x86/1.14/julia-1.14.0-beta1-linux-i686.tar.gz'; 			sha256='1ee8ca55c63da5ffc789f2eb4a7069fab0d1db45cceb572ec2192b605882c5ee'; 			;; 		'arm64') 			url='https://julialang-s3.julialang.org/bin/linux/aarch64/1.14/julia-1.14.0-beta1-linux-aarch64.tar.gz'; 			sha256='3e10c730dfa021ef3a0715b9e9eb3c41b9cd7a0883072f551a5c23641e62ab45'; 			;; 		*) 			echo >&2 "error: current architecture ($arch) does not have a corresponding Julia binary release"; 			exit 1; 			;; 	esac; 		curl -fL -o julia.tar.gz.asc "$url.asc"; 	curl -fL -o julia.tar.gz "$url"; 		echo "$sha256 *julia.tar.gz" | sha256sum --strict --check -; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$JULIA_GPG"; 	gpg --batch --verify julia.tar.gz.asc julia.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" julia.tar.gz.asc; 		mkdir "$JULIA_PATH"; 	tar -xzf julia.tar.gz -C "$JULIA_PATH" --strip-components 1; 	rm julia.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		julia --version # buildkit
-# Tue, 24 Nov 2026 04:17:38 GMT
+# Tue, 01 Dec 2026 18:33:15 GMT
+ENV JULIA_VERSION=1.14.0-beta2
+# Tue, 01 Dec 2026 18:33:15 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 	; 	rm -rf /var/lib/apt/lists/*; 		arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') 			url='https://julialang-s3.julialang.org/bin/linux/x64/1.14/julia-1.14.0-beta2-linux-x86_64.tar.gz'; 			sha256='6f92c296e1f55745fdaadbaf593206ae3d39cf986843a7153a314498257fcc4a'; 			;; 		'i386') 			url='https://julialang-s3.julialang.org/bin/linux/x86/1.14/julia-1.14.0-beta2-linux-i686.tar.gz'; 			sha256='d67d8b8493b8d2270d74d3bba3aff45769ecc0520c78fa55299a96700260ecf9'; 			;; 		'arm64') 			url='https://julialang-s3.julialang.org/bin/linux/aarch64/1.14/julia-1.14.0-beta2-linux-aarch64.tar.gz'; 			sha256='07e417f14c84b2c327eb393e32c7f117a981163daf86c8d942060e65a0a30fe2'; 			;; 		*) 			echo >&2 "error: current architecture ($arch) does not have a corresponding Julia binary release"; 			exit 1; 			;; 	esac; 		curl -fL -o julia.tar.gz.asc "$url.asc"; 	curl -fL -o julia.tar.gz "$url"; 		echo "$sha256 *julia.tar.gz" | sha256sum --strict --check -; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$JULIA_GPG"; 	gpg --batch --verify julia.tar.gz.asc julia.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" julia.tar.gz.asc; 		mkdir "$JULIA_PATH"; 	tar -xzf julia.tar.gz -C "$JULIA_PATH" --strip-components 1; 	rm julia.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		julia --version # buildkit
+# Tue, 01 Dec 2026 18:33:15 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:17:38 GMT
+# Tue, 01 Dec 2026 18:33:15 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:17:38 GMT
+# Tue, 01 Dec 2026 18:33:15 GMT
 CMD ["julia"]
 ```
 
@@ -132,76 +132,76 @@ CMD ["julia"]
 		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
 		Size: 28.1 MB (28144305 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c56c9da0d5b95c79140d3ea63d6a8e4b3e0856aa323c44198383ed1be22e09d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:09 GMT  
-		Size: 5.4 MB (5387868 bytes)  
+	-	`sha256:b0e1b482bdaf82d1a716dc6ce1cb49c94e791d5d00194195e58565cdd8de0338`  
+		Last Modified: Tue, 01 Dec 2026 18:33:46 GMT  
+		Size: 5.4 MB (5387912 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40a34d2a42c4a311a07b01b449392597c602ba733980364d7bb793ee7b3f00a2`  
-		Last Modified: Tue, 24 Nov 2026 04:18:14 GMT  
-		Size: 236.5 MB (236505536 bytes)  
+	-	`sha256:46a2e85bb711c4b10c41488780a3a71c8db11f62cc2165d7836aab2863f1fbf3`  
+		Last Modified: Tue, 01 Dec 2026 18:33:51 GMT  
+		Size: 237.3 MB (237288810 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:967894f9d2f7f5984136b56cc499998a58d96e4da919e6b2ecf01be9cc70da03`  
-		Last Modified: Tue, 24 Nov 2026 04:18:09 GMT  
-		Size: 368.0 B  
+	-	`sha256:ea5861149ff388b3441f662245b9d00cd6d4a0cc4fcbd94257f57bd6aac2c85e`  
+		Last Modified: Tue, 01 Dec 2026 18:33:45 GMT  
+		Size: 370.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `julia:rc-bookworm` - unknown; unknown
 
 ```console
-$ docker pull julia@sha256:daca2e6cf5358f1ecbac89431eb865f78e697b04441a6f268da3e61a2e2981e0
+$ docker pull julia@sha256:765a19a80fc96079187b224d3a6ca7556abfc3a47d1146069ca5a1ab1d88bf67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.6 MB (2589447 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d7bba1451fce5e429afd6f7cae13acfb02e87c227a62ae272523a09ea933d03`
+-	Image ID: `sha256:7fe85338f48c318024f8c2d768fd686bcfa004dcaa31d4e4986675a9705a908b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:14c14dacb738d6bdc4163e93269b8845b5727ead994e7e2a5714c4bd3dfd4173`  
-		Last Modified: Tue, 24 Nov 2026 04:18:09 GMT  
+	-	`sha256:9713b0c69a1cf23d568f3f5d044cfe3fe266762a3c3490e1bdcbb63274124c57`  
+		Last Modified: Tue, 01 Dec 2026 18:33:46 GMT  
 		Size: 2.6 MB (2573013 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b1087dbc6acbe472bfde3ce6a1347d384e829c50e7751329c3dbc732267977d`  
-		Last Modified: Tue, 24 Nov 2026 04:18:09 GMT  
+	-	`sha256:007f3e6847d6c0f67b8a699d15d6fc1ab62258e859b46b5145e750510222935f`  
+		Last Modified: Tue, 01 Dec 2026 18:33:46 GMT  
 		Size: 16.4 KB (16434 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `julia:rc-bookworm` - linux; 386
 
 ```console
-$ docker pull julia@sha256:24a485ff82a917ec47eddce51f61dc6fcff6187d8bcf6608c17b16f2eb259a92
+$ docker pull julia@sha256:abb1b2891b5c6e0a4ee9e7746b6559d2798b8e0add8eceb590c8146bdd67d9be
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **223.8 MB (223783376 bytes)**  
+-	Total Size: **225.1 MB (225114621 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b03dc2410eee5a6b1decbd14f7bad742470a84aa618e1c8634582163fd51573d`
+-	Image ID: `sha256:d624954d5f146eba29ff73ea1a07d08100c79fa5843b5eadd84c8de54f2a281f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["julia"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:15:14 GMT
+# Tue, 01 Dec 2026 18:31:46 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:15:28 GMT
+# Tue, 01 Dec 2026 18:32:02 GMT
 ENV JULIA_PATH=/usr/local/julia
-# Tue, 24 Nov 2026 04:15:28 GMT
+# Tue, 01 Dec 2026 18:32:02 GMT
 ENV PATH=/usr/local/julia/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:15:28 GMT
+# Tue, 01 Dec 2026 18:32:02 GMT
 ENV JULIA_GPG=64B779A570972FFF7BFC2B54EAD471E1A1F2C10A
-# Tue, 24 Nov 2026 04:15:28 GMT
-ENV JULIA_VERSION=1.14.0-beta1
-# Tue, 24 Nov 2026 04:15:28 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 	; 	rm -rf /var/lib/apt/lists/*; 		arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') 			url='https://julialang-s3.julialang.org/bin/linux/x64/1.14/julia-1.14.0-beta1-linux-x86_64.tar.gz'; 			sha256='c13cfca1ab9a8682319fb2b9a40106602390d0f7452553f8c0bf22551589101a'; 			;; 		'i386') 			url='https://julialang-s3.julialang.org/bin/linux/x86/1.14/julia-1.14.0-beta1-linux-i686.tar.gz'; 			sha256='1ee8ca55c63da5ffc789f2eb4a7069fab0d1db45cceb572ec2192b605882c5ee'; 			;; 		'arm64') 			url='https://julialang-s3.julialang.org/bin/linux/aarch64/1.14/julia-1.14.0-beta1-linux-aarch64.tar.gz'; 			sha256='3e10c730dfa021ef3a0715b9e9eb3c41b9cd7a0883072f551a5c23641e62ab45'; 			;; 		*) 			echo >&2 "error: current architecture ($arch) does not have a corresponding Julia binary release"; 			exit 1; 			;; 	esac; 		curl -fL -o julia.tar.gz.asc "$url.asc"; 	curl -fL -o julia.tar.gz "$url"; 		echo "$sha256 *julia.tar.gz" | sha256sum --strict --check -; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$JULIA_GPG"; 	gpg --batch --verify julia.tar.gz.asc julia.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" julia.tar.gz.asc; 		mkdir "$JULIA_PATH"; 	tar -xzf julia.tar.gz -C "$JULIA_PATH" --strip-components 1; 	rm julia.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		julia --version # buildkit
-# Tue, 24 Nov 2026 04:15:28 GMT
+# Tue, 01 Dec 2026 18:32:02 GMT
+ENV JULIA_VERSION=1.14.0-beta2
+# Tue, 01 Dec 2026 18:32:02 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 	; 	rm -rf /var/lib/apt/lists/*; 		arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') 			url='https://julialang-s3.julialang.org/bin/linux/x64/1.14/julia-1.14.0-beta2-linux-x86_64.tar.gz'; 			sha256='6f92c296e1f55745fdaadbaf593206ae3d39cf986843a7153a314498257fcc4a'; 			;; 		'i386') 			url='https://julialang-s3.julialang.org/bin/linux/x86/1.14/julia-1.14.0-beta2-linux-i686.tar.gz'; 			sha256='d67d8b8493b8d2270d74d3bba3aff45769ecc0520c78fa55299a96700260ecf9'; 			;; 		'arm64') 			url='https://julialang-s3.julialang.org/bin/linux/aarch64/1.14/julia-1.14.0-beta2-linux-aarch64.tar.gz'; 			sha256='07e417f14c84b2c327eb393e32c7f117a981163daf86c8d942060e65a0a30fe2'; 			;; 		*) 			echo >&2 "error: current architecture ($arch) does not have a corresponding Julia binary release"; 			exit 1; 			;; 	esac; 		curl -fL -o julia.tar.gz.asc "$url.asc"; 	curl -fL -o julia.tar.gz "$url"; 		echo "$sha256 *julia.tar.gz" | sha256sum --strict --check -; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$JULIA_GPG"; 	gpg --batch --verify julia.tar.gz.asc julia.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" julia.tar.gz.asc; 		mkdir "$JULIA_PATH"; 	tar -xzf julia.tar.gz -C "$JULIA_PATH" --strip-components 1; 	rm julia.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		julia --version # buildkit
+# Tue, 01 Dec 2026 18:32:02 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:15:28 GMT
+# Tue, 01 Dec 2026 18:32:02 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:15:28 GMT
+# Tue, 01 Dec 2026 18:32:02 GMT
 CMD ["julia"]
 ```
 
@@ -210,39 +210,39 @@ CMD ["julia"]
 		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
 		Size: 29.2 MB (29239212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8932e3614651b02182664e985d008782a1a4e57ad20e3fc68d6d97eeb427ef54`  
-		Last Modified: Tue, 24 Nov 2026 04:15:53 GMT  
-		Size: 5.7 MB (5701085 bytes)  
+	-	`sha256:59cb351ccf15e279ba0e045bbc2ff6ab662fc7e821e3cfad89be12a4fa6bb6b3`  
+		Last Modified: Tue, 01 Dec 2026 18:32:29 GMT  
+		Size: 5.7 MB (5701094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f90855e8784dd6e5202db16a816e06c6905da72f3dc7b66de6a6c3630dde51f8`  
-		Last Modified: Tue, 24 Nov 2026 04:15:57 GMT  
-		Size: 188.8 MB (188842709 bytes)  
+	-	`sha256:3a55ff97179840da45694e352f685974cc293c000412727728a3cca5fdd4c07b`  
+		Last Modified: Tue, 01 Dec 2026 18:32:33 GMT  
+		Size: 190.2 MB (190173947 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f3c4b3d4c87f3bfa2b1d7ddae5bfb0706b9a4eb0f0cd5ced0043830895dfff2c`  
-		Last Modified: Tue, 24 Nov 2026 04:15:53 GMT  
-		Size: 370.0 B  
+	-	`sha256:4e07936120b7d5c963a7b2c2d15460602e6a2c1d6a331bd502a297569d424889`  
+		Last Modified: Tue, 01 Dec 2026 18:32:29 GMT  
+		Size: 368.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `julia:rc-bookworm` - unknown; unknown
 
 ```console
-$ docker pull julia@sha256:6812fc63ce9d6d10bbdc6f4c9a693024102c46919c608b6f6afb1640f6872025
+$ docker pull julia@sha256:4df18bfe03ab42fea9fcd925abe3d2bc0b3e814a9e783d3dac838577059080d5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.6 MB (2586200 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f3b9d15648872359a91c752c5ad33cee9c75a1b55f6e62f7391fd5e82b39946`
+-	Image ID: `sha256:e34701d795daf419b095f92fc2471eeeb2a562b24ba39368ce0051355b3f26a4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:986b8f090e4d20ed813d57241dbf4f917fdcda46e3a0f14a8125a33911ace80b`  
-		Last Modified: Tue, 24 Nov 2026 04:15:53 GMT  
+	-	`sha256:d90691cd09f9aec308de6e9ecd94530e621ef43185eee5cd3abe322470c2ab15`  
+		Last Modified: Tue, 01 Dec 2026 18:32:29 GMT  
 		Size: 2.6 MB (2569902 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4a96adde56219053ad4d6ebf6fe8228df9237594825af8ac95512a087f6d4718`  
-		Last Modified: Tue, 24 Nov 2026 04:15:53 GMT  
+	-	`sha256:a8f12c37c273c4d524d5345f69e5abb6e1185db692ebc6c43e20ec6ca8050bfa`  
+		Last Modified: Tue, 01 Dec 2026 18:32:29 GMT  
 		Size: 16.3 KB (16298 bytes)  
 		MIME: application/vnd.in-toto+json
