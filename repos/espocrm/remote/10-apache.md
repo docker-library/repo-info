@@ -1,7 +1,7 @@
 ## `espocrm:10-apache`
 
 ```console
-$ docker pull espocrm@sha256:653292c0445fb2c99c8d8d8adf6c253bd9a3acbf666e4de83b3381a8d42fcf7f
+$ docker pull espocrm@sha256:fcf1ed32e5c9c333adeb95875bb56f1e3ad455437b1a368f773536ec4437c95b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20,13 +20,13 @@ $ docker pull espocrm@sha256:653292c0445fb2c99c8d8d8adf6c253bd9a3acbf666e4de83b3
 ### `espocrm:10-apache` - linux; amd64
 
 ```console
-$ docker pull espocrm@sha256:87c237f65a168e7764e645318514c0facd8dc5069435c212e77167467235b15a
+$ docker pull espocrm@sha256:dc64feb52a1c994a278a842a91e7dff99fb3c41ea7fde30b3ad90ca014fc2f4c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **260.0 MB (259971432 bytes)**  
+-	Total Size: **260.0 MB (259977017 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b49cb346ad85fbb3745a546397a3afd335ee68417ec9ea7e799850ee63950708`
+-	Image ID: `sha256:d0537eae2241b9d2a6708c1cf21d0c0562d1a7bbc713bc41c6d63dc64bbe3e9d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -91,31 +91,31 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:25:07 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:24:26 GMT
+# Mon, 30 Nov 2026 21:39:19 GMT
 LABEL org.opencontainers.image.source=https://github.com/espocrm/espocrm
-# Tue, 24 Nov 2026 05:24:26 GMT
+# Mon, 30 Nov 2026 21:39:19 GMT
 LABEL org.opencontainers.image.description=EspoCRM is a free and open-source CRM platform.
-# Tue, 24 Nov 2026 05:24:26 GMT
+# Mon, 30 Nov 2026 21:39:19 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends         unzip         libldap-common 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:25:23 GMT
+# Mon, 30 Nov 2026 21:40:22 GMT
 RUN set -eux;         aptMarkList="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libpq-dev         libpng-dev         libjpeg-dev         libwebp-dev         libfreetype6-dev         libzip-dev         libxml2-dev         libldap2-dev         libzmq5-dev         zlib1g-dev     ;             cd /usr;         curl -fSL https://github.com/zeromq/php-zmq/archive/616b6c64ffd3866ed038615494306dd464ab53fc.tar.gz -o php-zmq.tar.gz;         tar -zxf php-zmq.tar.gz;         cd php-zmq*;         phpize && ./configure;         make;         make install;         cd .. && rm -rf php-zmq*;         pecl install         ev         redis     ;         docker-php-ext-configure ldap         --with-libdir="lib/$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"     ;     docker-php-ext-configure gd         --with-freetype         --with-jpeg=/usr         --with-webp     ;         docker-php-ext-install -j$(nproc)         gd         pdo_pgsql         pdo_mysql         zip         ldap         exif         pcntl         bcmath     ;     docker-php-ext-enable         zmq         ev         redis     ;         rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null; 	apt-mark manual $aptMarkList; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query -S 		| cut -d: -f1 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:25:23 GMT
+# Mon, 30 Nov 2026 21:40:22 GMT
 RUN {     echo 'expose_php = Off';     echo 'error_reporting = E_ALL & ~E_NOTICE & ~E_DEPRECATED';     echo 'display_errors = Off';     echo 'display_startup_errors = Off';     echo 'log_errors = On';     echo 'memory_limit=256M';     echo 'max_execution_time=180';     echo 'max_input_time=180';     echo 'post_max_size=50M';     echo 'upload_max_filesize=50M';     echo 'date.timezone=UTC'; } > ${PHP_INI_DIR}/conf.d/espocrm.ini # buildkit
-# Tue, 24 Nov 2026 05:25:23 GMT
+# Mon, 30 Nov 2026 21:40:22 GMT
 RUN set -eux; 	a2enmod rewrite ssl proxy proxy_wstunnel # buildkit
-# Tue, 24 Nov 2026 05:25:23 GMT
-ENV ESPOCRM_VERSION=10.1.4
-# Tue, 24 Nov 2026 05:25:23 GMT
-ENV ESPOCRM_SHA256=0beeacbd3f0d6bf591038f8e6edf5b976fcb4a89dfae2c58df64f1a0672478ab
-# Tue, 24 Nov 2026 05:25:23 GMT
+# Mon, 30 Nov 2026 21:40:22 GMT
+ENV ESPOCRM_VERSION=10.1.5
+# Mon, 30 Nov 2026 21:40:22 GMT
+ENV ESPOCRM_SHA256=51e07fbe89d1ed2a449dfc11256bc07b7fecd4f98548aef7180cdd297e2b7d22
+# Mon, 30 Nov 2026 21:40:22 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 05:25:31 GMT
-RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.4.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
-# Tue, 24 Nov 2026 05:25:31 GMT
+# Mon, 30 Nov 2026 21:40:30 GMT
+RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.5.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
+# Mon, 30 Nov 2026 21:40:30 GMT
 COPY ./docker-*.sh ./entrypoint-utils.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 05:25:31 GMT
+# Mon, 30 Nov 2026 21:40:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 05:25:31 GMT
+# Mon, 30 Nov 2026 21:40:30 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -180,65 +180,65 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d9614f17a38d72be49b6556554b1b650216bc16fe9f7d0e31152b6e859fc045`  
-		Last Modified: Tue, 24 Nov 2026 05:25:41 GMT  
-		Size: 288.5 KB (288533 bytes)  
+	-	`sha256:c64bebac5b49b68549f37190d29bf748b3eef82e70434308934c70a7682e6fca`  
+		Last Modified: Mon, 30 Nov 2026 21:40:40 GMT  
+		Size: 288.6 KB (288564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39bd0f17fc5442cea9433008b611bab6c64994efae3bb0bf33dfc4807ff69ae5`  
-		Last Modified: Tue, 24 Nov 2026 05:25:41 GMT  
-		Size: 4.2 MB (4164009 bytes)  
+	-	`sha256:91547617267ddb574453cc656edfaff68f7d8d5eaf82a86b8473de8342edea7c`  
+		Last Modified: Mon, 30 Nov 2026 21:40:41 GMT  
+		Size: 4.2 MB (4163984 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d5d1450cd11bb4cf8fd4c951153c0d4dba23280ef2d9d118be741b2da43574`  
-		Last Modified: Tue, 24 Nov 2026 05:25:41 GMT  
-		Size: 386.0 B  
+	-	`sha256:b81ed80c8edebca9d88a58253baf47716022b1a391cdb9af18bb75e639d50c6a`  
+		Last Modified: Mon, 30 Nov 2026 21:40:40 GMT  
+		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8c10797b194f3b590a1dc66005e1f9061c7bad0ecbd14c06fedb96be749383b8`  
-		Last Modified: Tue, 24 Nov 2026 05:25:41 GMT  
-		Size: 487.0 B  
+	-	`sha256:baacdac5942c5c7837fc1cee99decf3eb8efe9101835a10f46712718c1e82f78`  
+		Last Modified: Mon, 30 Nov 2026 21:40:40 GMT  
+		Size: 492.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a596060ed45b049292136f6f9c0528d9dd10c0bbc9da03ef1b2378eea6110b6`  
-		Last Modified: Tue, 24 Nov 2026 05:25:44 GMT  
-		Size: 75.7 MB (75736859 bytes)  
+	-	`sha256:7801391cd2782d046c5621a34b99f6471b1c38833e3164ff58e0ec8057e93f5f`  
+		Last Modified: Mon, 30 Nov 2026 21:40:43 GMT  
+		Size: 75.7 MB (75742428 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c6b377854b0d00812348892ff786e71baf63347ca988d4aeea3be1d4119a9d0`  
-		Last Modified: Tue, 24 Nov 2026 05:25:42 GMT  
-		Size: 3.4 KB (3408 bytes)  
+	-	`sha256:2b54ed2071e6558cbcae8480677cee5c8724989716254c61b65676ebf8664420`  
+		Last Modified: Mon, 30 Nov 2026 21:40:42 GMT  
+		Size: 3.4 KB (3410 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `espocrm:10-apache` - unknown; unknown
 
 ```console
-$ docker pull espocrm@sha256:4cb44a630795b6e711f505f5942fd32e0ad90972cadd7bb1bc65a1c79a323f5d
+$ docker pull espocrm@sha256:c86450a485130602373eb01728524b400410c7b0cecc3d979c392e9b462b64b5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **51.3 KB (51332 bytes)**  
+-	Total Size: **51.3 KB (51333 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e4c120785879e6ed8a74ce70f4ea723d4b923ed726afd1d565262af031578d6`
+-	Image ID: `sha256:286d7811c6d743d427915f78523e8e5cb57b7d070a005fc3def1654b650924fd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:79e5867403e53f6f9d301be957e413ee06500835670c7371cddae653a178374e`  
-		Last Modified: Tue, 24 Nov 2026 05:25:41 GMT  
-		Size: 51.3 KB (51332 bytes)  
+	-	`sha256:7a18c4a287e404300713fa0401428576577833fccf8e6d6ec46449075b557ac7`  
+		Last Modified: Mon, 30 Nov 2026 21:40:40 GMT  
+		Size: 51.3 KB (51333 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `espocrm:10-apache` - linux; arm variant v5
 
 ```console
-$ docker pull espocrm@sha256:a2fc5cc02a3632c5b6fc00508474137c3e08b8c5612ba9361956d1622d5d47f0
+$ docker pull espocrm@sha256:2f5c4a691f2f5daefec36620fe88e7110cdf0b24089cdc4f39d312874f96eade
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **233.3 MB (233307885 bytes)**  
+-	Total Size: **233.3 MB (233313581 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9f204bc87fadc1214f3635abac5a1efab9fb32775944aea26213ee71acf989a5`
+-	Image ID: `sha256:c14e249fe039bca714f15276e580662684d861e7b1ee380fa1ddacf35b618e4b`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -303,31 +303,31 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:24:59 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 06:00:43 GMT
+# Mon, 30 Nov 2026 21:27:17 GMT
 LABEL org.opencontainers.image.source=https://github.com/espocrm/espocrm
-# Tue, 24 Nov 2026 06:00:43 GMT
+# Mon, 30 Nov 2026 21:27:17 GMT
 LABEL org.opencontainers.image.description=EspoCRM is a free and open-source CRM platform.
-# Tue, 24 Nov 2026 06:00:43 GMT
+# Mon, 30 Nov 2026 21:27:17 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends         unzip         libldap-common 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:02:18 GMT
+# Mon, 30 Nov 2026 21:28:58 GMT
 RUN set -eux;         aptMarkList="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libpq-dev         libpng-dev         libjpeg-dev         libwebp-dev         libfreetype6-dev         libzip-dev         libxml2-dev         libldap2-dev         libzmq5-dev         zlib1g-dev     ;             cd /usr;         curl -fSL https://github.com/zeromq/php-zmq/archive/616b6c64ffd3866ed038615494306dd464ab53fc.tar.gz -o php-zmq.tar.gz;         tar -zxf php-zmq.tar.gz;         cd php-zmq*;         phpize && ./configure;         make;         make install;         cd .. && rm -rf php-zmq*;         pecl install         ev         redis     ;         docker-php-ext-configure ldap         --with-libdir="lib/$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"     ;     docker-php-ext-configure gd         --with-freetype         --with-jpeg=/usr         --with-webp     ;         docker-php-ext-install -j$(nproc)         gd         pdo_pgsql         pdo_mysql         zip         ldap         exif         pcntl         bcmath     ;     docker-php-ext-enable         zmq         ev         redis     ;         rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null; 	apt-mark manual $aptMarkList; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query -S 		| cut -d: -f1 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:02:18 GMT
+# Mon, 30 Nov 2026 21:28:59 GMT
 RUN {     echo 'expose_php = Off';     echo 'error_reporting = E_ALL & ~E_NOTICE & ~E_DEPRECATED';     echo 'display_errors = Off';     echo 'display_startup_errors = Off';     echo 'log_errors = On';     echo 'memory_limit=256M';     echo 'max_execution_time=180';     echo 'max_input_time=180';     echo 'post_max_size=50M';     echo 'upload_max_filesize=50M';     echo 'date.timezone=UTC'; } > ${PHP_INI_DIR}/conf.d/espocrm.ini # buildkit
-# Tue, 24 Nov 2026 06:02:18 GMT
+# Mon, 30 Nov 2026 21:28:59 GMT
 RUN set -eux; 	a2enmod rewrite ssl proxy proxy_wstunnel # buildkit
-# Tue, 24 Nov 2026 06:02:18 GMT
-ENV ESPOCRM_VERSION=10.1.4
-# Tue, 24 Nov 2026 06:02:18 GMT
-ENV ESPOCRM_SHA256=0beeacbd3f0d6bf591038f8e6edf5b976fcb4a89dfae2c58df64f1a0672478ab
-# Tue, 24 Nov 2026 06:02:18 GMT
+# Mon, 30 Nov 2026 21:28:59 GMT
+ENV ESPOCRM_VERSION=10.1.5
+# Mon, 30 Nov 2026 21:28:59 GMT
+ENV ESPOCRM_SHA256=51e07fbe89d1ed2a449dfc11256bc07b7fecd4f98548aef7180cdd297e2b7d22
+# Mon, 30 Nov 2026 21:28:59 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 06:02:26 GMT
-RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.4.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
-# Tue, 24 Nov 2026 06:02:27 GMT
+# Mon, 30 Nov 2026 21:29:07 GMT
+RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.5.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
+# Mon, 30 Nov 2026 21:29:08 GMT
 COPY ./docker-*.sh ./entrypoint-utils.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 06:02:27 GMT
+# Mon, 30 Nov 2026 21:29:08 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 06:02:27 GMT
+# Mon, 30 Nov 2026 21:29:08 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -392,65 +392,65 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab9477c6acbe63631453b6ca6aafb39cc0ae0e2c026ee0b0c3a7ae9227270ea5`  
-		Last Modified: Tue, 24 Nov 2026 06:02:37 GMT  
-		Size: 279.8 KB (279812 bytes)  
+	-	`sha256:10294a6cc9843595de683c3c468703bc2da23d613364f500fdf2ff3bb127c712`  
+		Last Modified: Mon, 30 Nov 2026 21:29:19 GMT  
+		Size: 279.8 KB (279836 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:563a311cd9c9dab7e41dd1639a7c6651c448230a893153bf64d4b471baca8e7f`  
-		Last Modified: Tue, 24 Nov 2026 06:02:37 GMT  
-		Size: 3.8 MB (3843317 bytes)  
+	-	`sha256:7298f7d193194e32e279ab688155f3b4f58a1099ee401eb4582bca8b329f6cd1`  
+		Last Modified: Mon, 30 Nov 2026 21:29:19 GMT  
+		Size: 3.8 MB (3843397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b2c32596737bb31af757e5f928e8d1347cc5d2c434322c7505c138583bd53d30`  
-		Last Modified: Tue, 24 Nov 2026 06:02:37 GMT  
-		Size: 389.0 B  
+	-	`sha256:b97b8fff3c34e2f4f710cbde414d3c5e0c793367429ba8fd031c984edc97b980`  
+		Last Modified: Mon, 30 Nov 2026 21:29:19 GMT  
+		Size: 390.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:584e2b69b704cd50a1f94a25948e28e8269363e7a112599e6ba391d7fcfa36c3`  
-		Last Modified: Tue, 24 Nov 2026 06:02:37 GMT  
-		Size: 489.0 B  
+	-	`sha256:74b7a38e17e438d4527fc446791db2687ac323f87e0bbe82d91568d8fa7a76db`  
+		Last Modified: Mon, 30 Nov 2026 21:29:19 GMT  
+		Size: 495.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d38bb68905ba70706c2196e0cd228a02d990dc308a52aceeb02fd56e962cad34`  
-		Last Modified: Tue, 24 Nov 2026 06:02:40 GMT  
-		Size: 75.7 MB (75736857 bytes)  
+	-	`sha256:6d8be43a1e67a393d5d86e7dced6f5fb4c3720be9074b4c75c2995a24bcad71a`  
+		Last Modified: Mon, 30 Nov 2026 21:29:22 GMT  
+		Size: 75.7 MB (75742441 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:45d3d80aa55b994a489b1f4acd822dfb56cafa2259381211f16b671e37f2928a`  
-		Last Modified: Tue, 24 Nov 2026 06:02:38 GMT  
-		Size: 3.4 KB (3412 bytes)  
+	-	`sha256:85bd59c1930c19d80b822d1d1399887d2774563ff3e5c1682202aa4f7543cc94`  
+		Last Modified: Mon, 30 Nov 2026 21:29:20 GMT  
+		Size: 3.4 KB (3413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `espocrm:10-apache` - unknown; unknown
 
 ```console
-$ docker pull espocrm@sha256:266ab4fb2bae02191ab5ddcfc0c615553c30c09a0f76e63f9eb322116f92eb80
+$ docker pull espocrm@sha256:4e42ecbb46a6a3e65bc1ba0c13a13c8bcd26fa2d5c05ba4960deec6ae766ae51
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **51.5 KB (51521 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5d033748ce1ae834784a006e1cb574bc926ea7c63e1ff8a810b4d007168d82bb`
+-	Image ID: `sha256:b8352215c2b5f329a3b7ed3c66f8a6d3395158df0b6d9cc03bac576904d20ac4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:63bc5c9d25aa817f115b82a5f8cdd87310928a0f448dc7dfdf09f645ceceb69b`  
-		Last Modified: Tue, 24 Nov 2026 06:02:37 GMT  
+	-	`sha256:5e84ee4e604f01af4e54c68e0e3cfaa72ee51f8c099aa2ca2e5a8419cfe9b13e`  
+		Last Modified: Mon, 30 Nov 2026 21:29:19 GMT  
 		Size: 51.5 KB (51521 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `espocrm:10-apache` - linux; arm variant v7
 
 ```console
-$ docker pull espocrm@sha256:7ffd9dc4cd2738b0e07cd0c172e86657b93636a6fd52482f4dc28ab2300debf4
+$ docker pull espocrm@sha256:3f49da5211986c85eb9d78ee24eded7c5bd9fed4831a693a1a34651f3cc6e094
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **221.8 MB (221787830 bytes)**  
+-	Total Size: **221.8 MB (221793625 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a2b891d79151bab211d7fdff94487d529a576256ac426afc2ec7f34e91b5c87e`
+-	Image ID: `sha256:b121b815438c48fb2a9a67c3cce6a2850920ff5164f61106e395f916dd847366`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -515,31 +515,31 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:39:00 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 06:26:08 GMT
+# Mon, 30 Nov 2026 21:32:48 GMT
 LABEL org.opencontainers.image.source=https://github.com/espocrm/espocrm
-# Tue, 24 Nov 2026 06:26:08 GMT
+# Mon, 30 Nov 2026 21:32:48 GMT
 LABEL org.opencontainers.image.description=EspoCRM is a free and open-source CRM platform.
-# Tue, 24 Nov 2026 06:26:08 GMT
+# Mon, 30 Nov 2026 21:32:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends         unzip         libldap-common 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:27:32 GMT
+# Mon, 30 Nov 2026 21:34:12 GMT
 RUN set -eux;         aptMarkList="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libpq-dev         libpng-dev         libjpeg-dev         libwebp-dev         libfreetype6-dev         libzip-dev         libxml2-dev         libldap2-dev         libzmq5-dev         zlib1g-dev     ;             cd /usr;         curl -fSL https://github.com/zeromq/php-zmq/archive/616b6c64ffd3866ed038615494306dd464ab53fc.tar.gz -o php-zmq.tar.gz;         tar -zxf php-zmq.tar.gz;         cd php-zmq*;         phpize && ./configure;         make;         make install;         cd .. && rm -rf php-zmq*;         pecl install         ev         redis     ;         docker-php-ext-configure ldap         --with-libdir="lib/$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"     ;     docker-php-ext-configure gd         --with-freetype         --with-jpeg=/usr         --with-webp     ;         docker-php-ext-install -j$(nproc)         gd         pdo_pgsql         pdo_mysql         zip         ldap         exif         pcntl         bcmath     ;     docker-php-ext-enable         zmq         ev         redis     ;         rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null; 	apt-mark manual $aptMarkList; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query -S 		| cut -d: -f1 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:27:32 GMT
+# Mon, 30 Nov 2026 21:34:12 GMT
 RUN {     echo 'expose_php = Off';     echo 'error_reporting = E_ALL & ~E_NOTICE & ~E_DEPRECATED';     echo 'display_errors = Off';     echo 'display_startup_errors = Off';     echo 'log_errors = On';     echo 'memory_limit=256M';     echo 'max_execution_time=180';     echo 'max_input_time=180';     echo 'post_max_size=50M';     echo 'upload_max_filesize=50M';     echo 'date.timezone=UTC'; } > ${PHP_INI_DIR}/conf.d/espocrm.ini # buildkit
-# Tue, 24 Nov 2026 06:27:33 GMT
+# Mon, 30 Nov 2026 21:34:12 GMT
 RUN set -eux; 	a2enmod rewrite ssl proxy proxy_wstunnel # buildkit
-# Tue, 24 Nov 2026 06:27:33 GMT
-ENV ESPOCRM_VERSION=10.1.4
-# Tue, 24 Nov 2026 06:27:33 GMT
-ENV ESPOCRM_SHA256=0beeacbd3f0d6bf591038f8e6edf5b976fcb4a89dfae2c58df64f1a0672478ab
-# Tue, 24 Nov 2026 06:27:33 GMT
+# Mon, 30 Nov 2026 21:34:12 GMT
+ENV ESPOCRM_VERSION=10.1.5
+# Mon, 30 Nov 2026 21:34:12 GMT
+ENV ESPOCRM_SHA256=51e07fbe89d1ed2a449dfc11256bc07b7fecd4f98548aef7180cdd297e2b7d22
+# Mon, 30 Nov 2026 21:34:12 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 06:27:41 GMT
-RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.4.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
-# Tue, 24 Nov 2026 06:27:41 GMT
+# Mon, 30 Nov 2026 21:34:20 GMT
+RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.5.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
+# Mon, 30 Nov 2026 21:34:21 GMT
 COPY ./docker-*.sh ./entrypoint-utils.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 06:27:41 GMT
+# Mon, 30 Nov 2026 21:34:21 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 06:27:41 GMT
+# Mon, 30 Nov 2026 21:34:21 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -604,65 +604,65 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d714497e7f9f1da8601b67d91ff713cc2350c752016f7f40c47b3d46631eec60`  
-		Last Modified: Tue, 24 Nov 2026 06:27:52 GMT  
-		Size: 267.2 KB (267155 bytes)  
+	-	`sha256:4d62077ab675c5a442d2f4d8c69388442f167db53e35332ae019992e3834c446`  
+		Last Modified: Mon, 30 Nov 2026 21:34:32 GMT  
+		Size: 267.2 KB (267178 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c69c1047be6a346e2fc89e058b1b410228dfba5f5a70cbab2ed132ed6c84c6e`  
-		Last Modified: Tue, 24 Nov 2026 06:27:52 GMT  
-		Size: 3.6 MB (3640211 bytes)  
+	-	`sha256:368359c70951931a06f21bf889dad13e4a16f300705e79ed32fa2c72c1eeb4d5`  
+		Last Modified: Mon, 30 Nov 2026 21:34:32 GMT  
+		Size: 3.6 MB (3640431 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9968db9bb722eef0dffb5eae593ad0c762ea45a693b11c65694275fe68b798cd`  
-		Last Modified: Tue, 24 Nov 2026 06:27:52 GMT  
-		Size: 388.0 B  
+	-	`sha256:b42c0e535d1def1b78219b8c42da4ca8d3bdf01b20f8bbf20ca23c71b77c06d2`  
+		Last Modified: Mon, 30 Nov 2026 21:34:32 GMT  
+		Size: 391.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bcef8ca214053406031ea39a8799689ed9bbb56af0cf1e6f21282e8fdbb02934`  
-		Last Modified: Tue, 24 Nov 2026 06:27:52 GMT  
-		Size: 493.0 B  
+	-	`sha256:dc1e8f10b489ba20fe3d33a87cebe77e376405dc484706a22b186709d69b0c3e`  
+		Last Modified: Mon, 30 Nov 2026 21:34:32 GMT  
+		Size: 492.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b72188ed16f3bf32851f4fb5e8be18d1d5db323728668da8950e447b50401053`  
-		Last Modified: Tue, 24 Nov 2026 06:27:55 GMT  
-		Size: 75.7 MB (75736886 bytes)  
+	-	`sha256:aaf1c0ab40b98746bdbd9698b485be67dc51653bdf8e95c195866f72903a62c9`  
+		Last Modified: Mon, 30 Nov 2026 21:34:35 GMT  
+		Size: 75.7 MB (75742435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1796b3aa8fd9a99648d3b4f6312af92d6c59ca7e88a6774daceeb5629ef2fbf`  
-		Last Modified: Tue, 24 Nov 2026 06:27:53 GMT  
-		Size: 3.4 KB (3411 bytes)  
+	-	`sha256:bc4ee84e7978c0bd97fe5be9483fc7dbe31f3a1880292687f42ce9519c93f4a6`  
+		Last Modified: Mon, 30 Nov 2026 21:34:33 GMT  
+		Size: 3.4 KB (3412 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `espocrm:10-apache` - unknown; unknown
 
 ```console
-$ docker pull espocrm@sha256:92ba27f626a3617b49ff77f7d245626ecd0d4bdc75b5a66fc9f0a5dee8f49aa1
+$ docker pull espocrm@sha256:527eba21df4ca2f429693e5fc5ed2fbb60d154180e00e7233065300cc1fac340
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **51.5 KB (51521 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f2769927cd5f29d0069d46aaea0f9788b52e6cab4335b6204c17ab70ea97b94`
+-	Image ID: `sha256:812f41fad57585d84361fa9f21f0062f85027b9be4c4a6e6b078ec2c73e6f4b5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:43e0a77af444aad17e3bfd1abbc274f75b616a0408fcf202f721bb98a4715ec5`  
-		Last Modified: Tue, 24 Nov 2026 06:27:51 GMT  
+	-	`sha256:23f240c7520993d590dee351d38f84c7a8d7cf514ecef6c39f0baa535dbc2f52`  
+		Last Modified: Mon, 30 Nov 2026 21:34:31 GMT  
 		Size: 51.5 KB (51521 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `espocrm:10-apache` - linux; arm64 variant v8
 
 ```console
-$ docker pull espocrm@sha256:8b80e08aa6a609e596e12f3d2a46dc59a7016aa3d15463eca0b3229b108e8ada
+$ docker pull espocrm@sha256:4e3f338e54ddad24a4f1f3a9e1f9b89efba5f0cd3772b3e317c20f48e625c70d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **252.3 MB (252300986 bytes)**  
+-	Total Size: **252.3 MB (252306542 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f1aee3057f7e1126a3a0e1f157a2eba2fa16a399cf2de2210954b22fd422bda9`
+-	Image ID: `sha256:846435bf8e1130418d504dfd7a8e00f519c97657af7e0908937e47ab2f8f8245`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -727,31 +727,31 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:26:05 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:36:30 GMT
+# Mon, 30 Nov 2026 21:27:06 GMT
 LABEL org.opencontainers.image.source=https://github.com/espocrm/espocrm
-# Tue, 24 Nov 2026 05:36:30 GMT
+# Mon, 30 Nov 2026 21:27:06 GMT
 LABEL org.opencontainers.image.description=EspoCRM is a free and open-source CRM platform.
-# Tue, 24 Nov 2026 05:36:30 GMT
+# Mon, 30 Nov 2026 21:27:06 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends         unzip         libldap-common 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:37:55 GMT
+# Mon, 30 Nov 2026 21:28:29 GMT
 RUN set -eux;         aptMarkList="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libpq-dev         libpng-dev         libjpeg-dev         libwebp-dev         libfreetype6-dev         libzip-dev         libxml2-dev         libldap2-dev         libzmq5-dev         zlib1g-dev     ;             cd /usr;         curl -fSL https://github.com/zeromq/php-zmq/archive/616b6c64ffd3866ed038615494306dd464ab53fc.tar.gz -o php-zmq.tar.gz;         tar -zxf php-zmq.tar.gz;         cd php-zmq*;         phpize && ./configure;         make;         make install;         cd .. && rm -rf php-zmq*;         pecl install         ev         redis     ;         docker-php-ext-configure ldap         --with-libdir="lib/$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"     ;     docker-php-ext-configure gd         --with-freetype         --with-jpeg=/usr         --with-webp     ;         docker-php-ext-install -j$(nproc)         gd         pdo_pgsql         pdo_mysql         zip         ldap         exif         pcntl         bcmath     ;     docker-php-ext-enable         zmq         ev         redis     ;         rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null; 	apt-mark manual $aptMarkList; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query -S 		| cut -d: -f1 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:37:56 GMT
+# Mon, 30 Nov 2026 21:28:29 GMT
 RUN {     echo 'expose_php = Off';     echo 'error_reporting = E_ALL & ~E_NOTICE & ~E_DEPRECATED';     echo 'display_errors = Off';     echo 'display_startup_errors = Off';     echo 'log_errors = On';     echo 'memory_limit=256M';     echo 'max_execution_time=180';     echo 'max_input_time=180';     echo 'post_max_size=50M';     echo 'upload_max_filesize=50M';     echo 'date.timezone=UTC'; } > ${PHP_INI_DIR}/conf.d/espocrm.ini # buildkit
-# Tue, 24 Nov 2026 05:37:56 GMT
+# Mon, 30 Nov 2026 21:28:29 GMT
 RUN set -eux; 	a2enmod rewrite ssl proxy proxy_wstunnel # buildkit
-# Tue, 24 Nov 2026 05:37:56 GMT
-ENV ESPOCRM_VERSION=10.1.4
-# Tue, 24 Nov 2026 05:37:56 GMT
-ENV ESPOCRM_SHA256=0beeacbd3f0d6bf591038f8e6edf5b976fcb4a89dfae2c58df64f1a0672478ab
-# Tue, 24 Nov 2026 05:37:56 GMT
+# Mon, 30 Nov 2026 21:28:29 GMT
+ENV ESPOCRM_VERSION=10.1.5
+# Mon, 30 Nov 2026 21:28:29 GMT
+ENV ESPOCRM_SHA256=51e07fbe89d1ed2a449dfc11256bc07b7fecd4f98548aef7180cdd297e2b7d22
+# Mon, 30 Nov 2026 21:28:29 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 05:38:04 GMT
-RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.4.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
-# Tue, 24 Nov 2026 05:38:04 GMT
+# Mon, 30 Nov 2026 21:28:37 GMT
+RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.5.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
+# Mon, 30 Nov 2026 21:28:38 GMT
 COPY ./docker-*.sh ./entrypoint-utils.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 05:38:04 GMT
+# Mon, 30 Nov 2026 21:28:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 05:38:04 GMT
+# Mon, 30 Nov 2026 21:28:38 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -816,65 +816,65 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:11c157e5d3a7aaed534470a3e36188b28392d1a7066be2a4da154d066e9205b8`  
-		Last Modified: Tue, 24 Nov 2026 05:38:14 GMT  
-		Size: 284.6 KB (284583 bytes)  
+	-	`sha256:8cf3f9f92534d5fcc6feab84e9672577f2e072ccc000c99affdc9ed3c3ecbffc`  
+		Last Modified: Mon, 30 Nov 2026 21:28:48 GMT  
+		Size: 284.6 KB (284615 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff0f5c652281068803605991a05852d518b4d73528f7ceae9575e06db96d4198`  
-		Last Modified: Tue, 24 Nov 2026 05:38:15 GMT  
-		Size: 4.1 MB (4072029 bytes)  
+	-	`sha256:7347417c47fcb6b3b1f7b3c9e250705c7d1390ebc3a0d5ec137d044962e5f8a5`  
+		Last Modified: Mon, 30 Nov 2026 21:28:48 GMT  
+		Size: 4.1 MB (4071968 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d7acd21f95d6732f7e2cb63379f8490786cbe5a3d65011154e26bc6a1323435`  
-		Last Modified: Tue, 24 Nov 2026 05:38:14 GMT  
-		Size: 390.0 B  
+	-	`sha256:52a82f3b5adea39e884354191b5fbf30ecff2591d79e50348f40452d87d10766`  
+		Last Modified: Mon, 30 Nov 2026 21:28:48 GMT  
+		Size: 391.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bcb27fe84bc6f8d4c3548cc2e534d0a1d87d38f7f03c3d0659583d17dd87d0ca`  
-		Last Modified: Tue, 24 Nov 2026 05:38:14 GMT  
-		Size: 490.0 B  
+	-	`sha256:55bc587e50a1744b2db0ae9f6317b764347898d2d078000aea2653051a0b5139`  
+		Last Modified: Mon, 30 Nov 2026 21:28:48 GMT  
+		Size: 493.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:12eaf62a61d77e8e4dda017d7b0f336ff04d2856e5730a75df2d7836b0a657cc`  
-		Last Modified: Tue, 24 Nov 2026 05:38:17 GMT  
-		Size: 75.7 MB (75736870 bytes)  
+	-	`sha256:817334e6cb4176cd9603e202052348ca3cca5f42a6591ee979c0e53f5b77b75c`  
+		Last Modified: Mon, 30 Nov 2026 21:28:51 GMT  
+		Size: 75.7 MB (75742447 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd79d7e0c015ee4f872aee058df2800cad37b02f580952ca5382b1c68aff500`  
-		Last Modified: Tue, 24 Nov 2026 05:38:16 GMT  
-		Size: 3.4 KB (3408 bytes)  
+	-	`sha256:e1013c739225ae74eadf66056074cc519c04f9acf4239feff291658623011180`  
+		Last Modified: Mon, 30 Nov 2026 21:28:49 GMT  
+		Size: 3.4 KB (3412 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `espocrm:10-apache` - unknown; unknown
 
 ```console
-$ docker pull espocrm@sha256:bad667905a0746eab0818829a3dfa1b0f8997f041ffe0b0abd014a1ae23272c3
+$ docker pull espocrm@sha256:abb0a440a0236cecff4648a6a6f3d13c9a7d19d8ba2bdd105797664ef0c41253
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **51.6 KB (51592 bytes)**  
+-	Total Size: **51.6 KB (51593 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:57c0e4ed5d38b95f941aad39383b272a1b3e45304cafc363a8deeb96c0012da3`
+-	Image ID: `sha256:f40a02e9b59ee03032dd16d3da909a8dcffe31dcd1276165152d3745a462f44f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b0c095a5be7c9e41e1dcd837564f2cef07b22327c3758fa00a6d03ef2b53ca61`  
-		Last Modified: Tue, 24 Nov 2026 05:38:14 GMT  
-		Size: 51.6 KB (51592 bytes)  
+	-	`sha256:2568b962e41cda21ecfdaf773fd2a6f3c01004782d4430fa4a79347f1498b6d6`  
+		Last Modified: Mon, 30 Nov 2026 21:28:48 GMT  
+		Size: 51.6 KB (51593 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `espocrm:10-apache` - linux; 386
 
 ```console
-$ docker pull espocrm@sha256:1f6a7de0fe46f59c78324d72a8d9ae80891dab333bca2a361d1afa24a2f547b8
+$ docker pull espocrm@sha256:71e504aa7411b169f3af29fb9817b17aeafbd2cbaa4b6c937ee39bbffc99d8c1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **260.5 MB (260453045 bytes)**  
+-	Total Size: **260.5 MB (260458652 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1bc007a31b02bfd8d9ec6895193c4caea2dfa1c030035d912a11c40806d9de78`
+-	Image ID: `sha256:673d5dd2d7a96b27297c4939ced7a20471ec40f025d98cff674a1ab94368d7fe`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -939,31 +939,31 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:25:40 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:28:39 GMT
+# Mon, 30 Nov 2026 21:26:23 GMT
 LABEL org.opencontainers.image.source=https://github.com/espocrm/espocrm
-# Tue, 24 Nov 2026 05:28:39 GMT
+# Mon, 30 Nov 2026 21:26:23 GMT
 LABEL org.opencontainers.image.description=EspoCRM is a free and open-source CRM platform.
-# Tue, 24 Nov 2026 05:28:39 GMT
+# Mon, 30 Nov 2026 21:26:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends         unzip         libldap-common 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:29:45 GMT
+# Mon, 30 Nov 2026 21:27:36 GMT
 RUN set -eux;         aptMarkList="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libpq-dev         libpng-dev         libjpeg-dev         libwebp-dev         libfreetype6-dev         libzip-dev         libxml2-dev         libldap2-dev         libzmq5-dev         zlib1g-dev     ;             cd /usr;         curl -fSL https://github.com/zeromq/php-zmq/archive/616b6c64ffd3866ed038615494306dd464ab53fc.tar.gz -o php-zmq.tar.gz;         tar -zxf php-zmq.tar.gz;         cd php-zmq*;         phpize && ./configure;         make;         make install;         cd .. && rm -rf php-zmq*;         pecl install         ev         redis     ;         docker-php-ext-configure ldap         --with-libdir="lib/$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"     ;     docker-php-ext-configure gd         --with-freetype         --with-jpeg=/usr         --with-webp     ;         docker-php-ext-install -j$(nproc)         gd         pdo_pgsql         pdo_mysql         zip         ldap         exif         pcntl         bcmath     ;     docker-php-ext-enable         zmq         ev         redis     ;         rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null; 	apt-mark manual $aptMarkList; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query -S 		| cut -d: -f1 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:29:45 GMT
+# Mon, 30 Nov 2026 21:27:36 GMT
 RUN {     echo 'expose_php = Off';     echo 'error_reporting = E_ALL & ~E_NOTICE & ~E_DEPRECATED';     echo 'display_errors = Off';     echo 'display_startup_errors = Off';     echo 'log_errors = On';     echo 'memory_limit=256M';     echo 'max_execution_time=180';     echo 'max_input_time=180';     echo 'post_max_size=50M';     echo 'upload_max_filesize=50M';     echo 'date.timezone=UTC'; } > ${PHP_INI_DIR}/conf.d/espocrm.ini # buildkit
-# Tue, 24 Nov 2026 05:29:45 GMT
+# Mon, 30 Nov 2026 21:27:36 GMT
 RUN set -eux; 	a2enmod rewrite ssl proxy proxy_wstunnel # buildkit
-# Tue, 24 Nov 2026 05:29:45 GMT
-ENV ESPOCRM_VERSION=10.1.4
-# Tue, 24 Nov 2026 05:29:45 GMT
-ENV ESPOCRM_SHA256=0beeacbd3f0d6bf591038f8e6edf5b976fcb4a89dfae2c58df64f1a0672478ab
-# Tue, 24 Nov 2026 05:29:45 GMT
+# Mon, 30 Nov 2026 21:27:36 GMT
+ENV ESPOCRM_VERSION=10.1.5
+# Mon, 30 Nov 2026 21:27:36 GMT
+ENV ESPOCRM_SHA256=51e07fbe89d1ed2a449dfc11256bc07b7fecd4f98548aef7180cdd297e2b7d22
+# Mon, 30 Nov 2026 21:27:36 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 05:29:53 GMT
-RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.4.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
-# Tue, 24 Nov 2026 05:29:53 GMT
+# Mon, 30 Nov 2026 21:27:44 GMT
+RUN set -eux;     curl -fSL "https://www.espocrm.com/downloads/EspoCRM-10.1.5.zip" -o EspoCRM.zip;     echo "${ESPOCRM_SHA256} *EspoCRM.zip" | sha256sum -c -;     unzip -q EspoCRM.zip -d /usr/src;     cp -a "/usr/src/EspoCRM-${ESPOCRM_VERSION}/." /var/www/html/;     rm -rf /usr/src/EspoCRM*;     mkdir -p /usr/src/espocrm;     cp -a ./client/ /usr/src/espocrm/;     cp -a ./public/ /usr/src/espocrm/;     rm -rf ./install;     find . -type d -exec chmod 755 {} +;     find . -type f -exec chmod 644 {} +;     chown -R root:root . /usr/src/espocrm;     chown -R www-data:www-data ./data ./custom ./client/custom;     chmod +x ./bin/command # buildkit
+# Mon, 30 Nov 2026 21:27:44 GMT
 COPY ./docker-*.sh ./entrypoint-utils.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 05:29:53 GMT
+# Mon, 30 Nov 2026 21:27:44 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 05:29:53 GMT
+# Mon, 30 Nov 2026 21:27:44 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -1028,51 +1028,51 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:690d3e92b0e70e50acd6a60c4ee0a06868ae0f8ede69858233d65ecb4c7566aa`  
-		Last Modified: Tue, 24 Nov 2026 05:30:03 GMT  
-		Size: 292.0 KB (291963 bytes)  
+	-	`sha256:71c82996af8edb329d06df55d81653e5ffa74492c0bec25b2c9a2130368c852f`  
+		Last Modified: Mon, 30 Nov 2026 21:27:54 GMT  
+		Size: 292.0 KB (291999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a14d78313a5473473e199f1dcd411b0a860adb1d968bf209a8eae5453c6d26f8`  
-		Last Modified: Tue, 24 Nov 2026 05:30:03 GMT  
-		Size: 4.2 MB (4216429 bytes)  
+	-	`sha256:c81675d2dc3882980a50a7bae2fb49aa7bd5eb538eb62d417b39fec44e187a41`  
+		Last Modified: Mon, 30 Nov 2026 21:27:55 GMT  
+		Size: 4.2 MB (4216412 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:008d7b2ebcfe8f34d96474a3b06f3c9540282f9446c2f0c1e05cb495f332a4b9`  
-		Last Modified: Tue, 24 Nov 2026 05:30:03 GMT  
-		Size: 388.0 B  
+	-	`sha256:2c7b46ee89d8abbcb2c78a23af18696f6595ed8c01415009aba85107bcdac76e`  
+		Last Modified: Mon, 30 Nov 2026 21:27:54 GMT  
+		Size: 390.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2fb4b117c5dabc5af749d18a90be453e052eda3658aae9bc1dd13a86250d525a`  
-		Last Modified: Tue, 24 Nov 2026 05:30:03 GMT  
+	-	`sha256:05601e04d3356e5dd72df4646da7c3540a615fa4badd53195d75107bf31fbcf0`  
+		Last Modified: Mon, 30 Nov 2026 21:27:54 GMT  
 		Size: 493.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a777dcae8c704760b782f370fe589ccc22623274a00cf10f9da6e5c5ff9ec1e`  
-		Last Modified: Tue, 24 Nov 2026 05:30:06 GMT  
-		Size: 75.7 MB (75736871 bytes)  
+	-	`sha256:e6028cc6e1e8dcdfa5df8df03cea07c1c6d2e0acca6482a406f5b3baf4ea22e0`  
+		Last Modified: Mon, 30 Nov 2026 21:27:58 GMT  
+		Size: 75.7 MB (75742453 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1c285aec69b484972ac5356c8e81500af0361b205f5cb7231b61c0b9ebc0c3a`  
-		Last Modified: Tue, 24 Nov 2026 05:30:04 GMT  
-		Size: 3.4 KB (3407 bytes)  
+	-	`sha256:689378ff0b1507932574a6e9293578e5a7cfccb48fcdb07d1784f6310ed068db`  
+		Last Modified: Mon, 30 Nov 2026 21:27:56 GMT  
+		Size: 3.4 KB (3411 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `espocrm:10-apache` - unknown; unknown
 
 ```console
-$ docker pull espocrm@sha256:2ad9488c1ca423c3af26754c83697cb7241d611e7d0ea9294755dbd28ae0b5a5
+$ docker pull espocrm@sha256:0a5fbbb02387fbb19a0f37874371722fb9858e4acc2c94483f2be843becb3cfb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **51.3 KB (51253 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1a31044b23de186cb1f370aa5575ce7e595529b50200d281edd5f8fdadbc4aa1`
+-	Image ID: `sha256:e30eb8c31e513bbb415a1749ac273db2d1ceec43deae1152e9044703bee26a03`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:de2fef771320c6141563af1cfb3d6c6d158c1c84399ce55430831c1ff43448fd`  
-		Last Modified: Tue, 24 Nov 2026 05:30:02 GMT  
+	-	`sha256:9c792a92edb54ce7a097f4011532db775e59815d3052c2b3fa0ad035d17f2eaf`  
+		Last Modified: Mon, 30 Nov 2026 21:27:54 GMT  
 		Size: 51.3 KB (51253 bytes)  
 		MIME: application/vnd.in-toto+json
