@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:6f003ec4dad72fca66a93831de8874d887d18170984c110a259638595699f4fa`
-- Created: `2026-11-24T07:57:45.841382479Z`
+- Image ID: `sha256:1fb99f56cb542dd9926df08c23dee497262fac10fd9cbed69ead81cadb499984`
+- Created: `2026-11-30T20:18:25.254724856Z`
 - Virtual Size: ~ 1.67 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -12,7 +12,7 @@
   - `PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `RUSTUP_HOME=/usr/local/rustup`
   - `CARGO_HOME=/usr/local/cargo`
-  - `RUST_VERSION=1.100.0`
+  - `RUST_VERSION=1.100.1`
 - Labels:
   - `org.opencontainers.image.source=https://github.com/rust-lang/docker-rust`
 
