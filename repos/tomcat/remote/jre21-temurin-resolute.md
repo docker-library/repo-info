@@ -1,7 +1,7 @@
 ## `tomcat:jre21-temurin-resolute`
 
 ```console
-$ docker pull tomcat@sha256:8b4db5fce96f88a45eed993dcc1ee5f997f527f96eb0346181c8c682c1e3ede5
+$ docker pull tomcat@sha256:ebdebf3ab02b405b6f9457d82e03de191229d56f2979c479b96e37b665d2e3a8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -336,13 +336,13 @@ $ docker pull tomcat@sha256:aecf48d5eb8a491fc7ff4e762a1728d0661d5c3f08f5d1becaf3
 ### `tomcat:jre21-temurin-resolute` - linux; ppc64le
 
 ```console
-$ docker pull tomcat@sha256:b5b25e9218456f3ec140b70172560b68c82dd7c6a82118860f07a404a70c4f20
+$ docker pull tomcat@sha256:8515990bcfdbda5d758df4577db04cbd5c01ad0d4228d0f11fa5e1e23be78900
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **144.4 MB (144434864 bytes)**  
+-	Total Size: **144.4 MB (144434915 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6197328f5e72107554e82a12b978ac926fae05f036a50e738e476d80341a236a`
+-	Image ID: `sha256:76631a5dba52da69febabab4c25e641a52ecbefdd62203b431f84cb40cca67f7`
 -	Default Command: `["catalina.sh","run"]`
 
 ```dockerfile
@@ -382,43 +382,43 @@ ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
 # Fri, 20 Nov 2026 17:49:57 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Fri, 20 Nov 2026 17:54:41 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 20 Nov 2026 17:54:42 GMT
+# Mon, 30 Nov 2026 19:58:26 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+# Mon, 30 Nov 2026 19:58:27 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 20 Nov 2026 17:54:43 GMT
+# Mon, 30 Nov 2026 19:58:28 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 17:54:43 GMT
+# Mon, 30 Nov 2026 19:58:28 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 20 Nov 2026 20:34:45 GMT
+# Tue, 01 Dec 2026 01:36:20 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Fri, 20 Nov 2026 20:34:45 GMT
+# Tue, 01 Dec 2026 01:36:20 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 20:34:45 GMT
+# Tue, 01 Dec 2026 01:36:20 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Fri, 20 Nov 2026 20:34:46 GMT
+# Tue, 01 Dec 2026 01:36:20 GMT
 WORKDIR /usr/local/tomcat
-# Fri, 20 Nov 2026 20:34:46 GMT
+# Tue, 01 Dec 2026 01:36:20 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Fri, 20 Nov 2026 20:34:46 GMT
+# Tue, 01 Dec 2026 01:36:20 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Fri, 20 Nov 2026 20:34:46 GMT
+# Tue, 01 Dec 2026 01:36:20 GMT
 ENV TOMCAT_MAJOR=11
-# Fri, 20 Nov 2026 20:34:46 GMT
+# Tue, 01 Dec 2026 01:36:20 GMT
 ENV TOMCAT_VERSION=11.0.29
-# Fri, 20 Nov 2026 20:34:46 GMT
+# Tue, 01 Dec 2026 01:36:20 GMT
 ENV TOMCAT_SHA512=be277ce58876a584653f980fd695c82e6708029f05fc7ad9fcfbdcede3836ae6ffa4f858eac26de6ff938f130f31158be8a54b5f546393ea1ad5da0cd202873c
-# Fri, 20 Nov 2026 20:34:49 GMT
+# Tue, 01 Dec 2026 01:36:21 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Fri, 20 Nov 2026 20:34:57 GMT
+# Tue, 01 Dec 2026 01:36:30 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 20:35:01 GMT
+# Tue, 01 Dec 2026 01:36:33 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Fri, 20 Nov 2026 20:35:01 GMT
+# Tue, 01 Dec 2026 01:36:33 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 20:35:01 GMT
+# Tue, 01 Dec 2026 01:36:33 GMT
 ENTRYPOINT []
-# Fri, 20 Nov 2026 20:35:01 GMT
+# Tue, 01 Dec 2026 01:36:33 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -435,33 +435,33 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Fri, 20 Nov 2026 17:50:41 GMT  
 		Size: 29.4 MB (29386418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6358ae511d26ad697f6f271dc869610223e8b57fe399777331327efb90d854a4`  
-		Last Modified: Fri, 20 Nov 2026 17:55:32 GMT  
-		Size: 52.7 MB (52742832 bytes)  
+	-	`sha256:425ec1da49073f47c14730a0b5c9e40dbea74c88ffdeee6d5b277723c5d7ddc5`  
+		Last Modified: Mon, 30 Nov 2026 19:59:16 GMT  
+		Size: 52.7 MB (52742889 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad05960c86a3f92ee57c39f49ae07538c0a284e94b2bc2c8b392eb8f39d6b578`  
-		Last Modified: Fri, 20 Nov 2026 17:55:30 GMT  
+	-	`sha256:84432a2e29eb9b87a6fabf5956ebc38d95cd7e682b0bdb6019144ccb84aa80de`  
+		Last Modified: Mon, 30 Nov 2026 19:59:14 GMT  
 		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46a75ef227fd30f2f926e8b12e9320095d8d2088c4ee242423193852d76f5c40`  
-		Last Modified: Fri, 20 Nov 2026 17:55:30 GMT  
-		Size: 2.5 KB (2464 bytes)  
+	-	`sha256:200c78407e12f568f375e98b317dac89077e35a32a7e5049db04f530f41e16ef`  
+		Last Modified: Mon, 30 Nov 2026 19:59:14 GMT  
+		Size: 2.5 KB (2461 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d0c2f3e0677a7070cf04c07ee735ce0d525c3570719ecac570a40f3434cb0c8`  
-		Last Modified: Fri, 20 Nov 2026 20:35:37 GMT  
-		Size: 139.0 B  
+	-	`sha256:1301bdacd3459b880c21709707656b3142a13974664cccfbbfadd2301d9f169c`  
+		Last Modified: Tue, 01 Dec 2026 01:37:01 GMT  
+		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7db722a67d1c6e2b4666a29e7123f778e6c18bdbb530563515b40576bb905e64`  
-		Last Modified: Fri, 20 Nov 2026 20:35:37 GMT  
-		Size: 14.8 MB (14757948 bytes)  
+	-	`sha256:ab4331cb806542157eb7418f31e6d4947e706d6f51022e24612a2a1af66aeca0`  
+		Last Modified: Tue, 01 Dec 2026 01:37:02 GMT  
+		Size: 14.8 MB (14757933 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ddb5ee17e1b8847ca5673cd7837100fc55f8f9c99f2491a4e92c1e5095defaa`  
-		Last Modified: Fri, 20 Nov 2026 20:35:37 GMT  
-		Size: 263.2 KB (263229 bytes)  
+	-	`sha256:c432ce9a51ff0b4816c313ef4455649bdc2de31085d6d2d5f5378b33ba9b7a9c`  
+		Last Modified: Tue, 01 Dec 2026 01:37:01 GMT  
+		Size: 263.2 KB (263240 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -471,24 +471,24 @@ CMD ["catalina.sh" "run"]
 ### `tomcat:jre21-temurin-resolute` - unknown; unknown
 
 ```console
-$ docker pull tomcat@sha256:8cbfa42ed61b97af93601db7cee5cce15a6ac90f0a92e3ffb4a04c16a5af9a43
+$ docker pull tomcat@sha256:3e68bb278d953cce81171245158c2b32e6d0954bfa05e9b1e1c1be9bc29578cb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.2 MB (5230222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:234ddaae280241ae1a60d4fbd440e915ecc2519e1fa34e4378b56a6ddca2f53e`
+-	Image ID: `sha256:2371283a87a8909510fd93cff6babf481a93bc0617abcd5eff5ba79de33d409b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7ce9a644b4e3ec53584f09b2f4caf733131d79e46322b7a129284a0f600ff849`  
-		Last Modified: Fri, 20 Nov 2026 20:35:37 GMT  
+	-	`sha256:4db77e8023d26b9bc275ee8cbb40ac7e162acc515864714a56a1391cf61195b7`  
+		Last Modified: Tue, 01 Dec 2026 01:37:01 GMT  
 		Size: 5.2 MB (5204947 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3bb1253dfe79a62fcc9e08baa72a3b29eae07dc1edec389914ea49b95d3617f3`  
-		Last Modified: Fri, 20 Nov 2026 20:35:37 GMT  
+	-	`sha256:dbfa3f3db823fb6382c60905564195bd44c4d88a8e63e96eba595a9322bdffd4`  
+		Last Modified: Tue, 01 Dec 2026 01:37:01 GMT  
 		Size: 25.3 KB (25275 bytes)  
 		MIME: application/vnd.in-toto+json
 
