@@ -1,7 +1,7 @@
 ## `lightstreamer:7-jdk8-temurin-base`
 
 ```console
-$ docker pull lightstreamer@sha256:85b75c8c004ccf37455986612d1eb8bf808ab53127b6a4a1d2a8c4a02bf9c94e
+$ docker pull lightstreamer@sha256:d8ceeffee46c01b13d250fec74aeb15fa18539c2e2d8871b80a19f4afddecf45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,13 +14,13 @@ $ docker pull lightstreamer@sha256:85b75c8c004ccf37455986612d1eb8bf808ab53127b6a
 ### `lightstreamer:7-jdk8-temurin-base` - linux; amd64
 
 ```console
-$ docker pull lightstreamer@sha256:49a04fe73d178dfe4887442af4d0ff64885a375c0bd27a90a78713a8c63fc8bf
+$ docker pull lightstreamer@sha256:28e494a01038c5eb1571b381d669f76b21681e8fc104ba4c2ae7b9c75026cf77
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **178.1 MB (178122408 bytes)**  
+-	Total Size: **178.1 MB (178146839 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ce7f4f2492f7e6f2e61b01665f61e2775a8e07303076676a19fc8817006cf10`
+-	Image ID: `sha256:33026cb7a7b58b5af47b09384f936a62e723e2ade9bc745b1d8ba737171bc83c`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `[".\/LS.sh","run"]`
 
@@ -51,44 +51,44 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:28:50 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Mon, 16 Nov 2026 19:46:21 GMT
+# Mon, 30 Nov 2026 19:43:13 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 16 Nov 2026 19:46:21 GMT
+# Mon, 30 Nov 2026 19:43:13 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 16 Nov 2026 19:46:21 GMT
+# Mon, 30 Nov 2026 19:43:13 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Mon, 16 Nov 2026 19:46:21 GMT
-RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 16 Nov 2026 19:46:21 GMT
-ENV JAVA_VERSION=jdk8u512-b09
-# Mon, 16 Nov 2026 19:46:24 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='fb3bfa869012419b562bb4235d0d83ec4f8c1dda62ae432ba20c6c3a7e43f7e4';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_x64_linux_hotspot_8u512b09.tar.gz';          ;;        arm64)          ESUM='01263df22c4553f63146bbae807e70cd4628dd0d9ec7582f01cb2453f7c69aaa';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_aarch64_linux_hotspot_8u512b09.tar.gz';          ;;        armhf)          ESUM='ff18c5421f350fa59b956f763720431c8f861094ec76c06f83a3dfdf502a6bd1';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_arm_linux_hotspot_8u512b09.tar.gz';          apt-get update;          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libatomic1;          rm -rf /var/lib/apt/lists/*;          ;;        ppc64el)          ESUM='8a1e67cdb014b924ddd4775cef3089b065aea2a73e9d540e938586319c73a4e1';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_ppc64le_linux_hotspot_8u512b09.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig; # buildkit
-# Mon, 16 Nov 2026 19:46:25 GMT
+# Mon, 30 Nov 2026 19:43:13 GMT
+RUN set -eux;     apt-get update;     arch="$(dpkg --print-architecture)";     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales         $(if [ "$arch" = armhf ]; then echo libatomic1; fi)     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
+# Mon, 30 Nov 2026 19:43:13 GMT
+ENV JAVA_VERSION=jdk8u514-b01
+# Mon, 30 Nov 2026 19:43:16 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='27eda854481d20806d918b30cdd417c6bed4fd15882e24f3595dc8ae7fb5d095';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz';          ;;        arm64)          ESUM='41e3284f630ba8d3543e7f7395ae433406bedff926c23ce70a97373aa8930f92';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_aarch64_linux_hotspot_8u514b01.tar.gz';          ;;        armhf)          ESUM='41f8991f2625089500a51f9c78a5e25369fc71de857bb35ebb47767b44c26d4d';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_arm_linux_hotspot_8u514b01.tar.gz';          ;;        ppc64el)          ESUM='75c11f9a1d6dff3748d12f214405883b6271f1fde02e582a0816306a67ba6ff1';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_ppc64le_linux_hotspot_8u514b01.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig; # buildkit
+# Mon, 30 Nov 2026 19:43:16 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac -version;     echo "java -version"; java -version;     echo "Complete." # buildkit
-# Mon, 16 Nov 2026 19:46:25 GMT
+# Mon, 30 Nov 2026 19:43:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 16 Nov 2026 19:46:25 GMT
+# Mon, 30 Nov 2026 19:43:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 16 Nov 2026 20:07:52 GMT
+# Mon, 30 Nov 2026 19:51:11 GMT
 LABEL org.opencontainers.image.authors=Lightstreamer Server Development Team <support@lightstreamer.com>
-# Mon, 16 Nov 2026 20:07:52 GMT
+# Mon, 30 Nov 2026 19:51:11 GMT
 ENV LIGHTSTREAMER_VERSION=7.4.9
-# Mon, 16 Nov 2026 20:07:52 GMT
+# Mon, 30 Nov 2026 19:51:11 GMT
 ARG LIGHTSTREAMER_URL_DOWNLOAD=https://lightstreamer.com/distros/ls-server/7.4.9/Lightstreamer-7.4.9.tar.gz
-# Mon, 16 Nov 2026 20:07:52 GMT
+# Mon, 30 Nov 2026 19:51:11 GMT
 ARG FINGERPRINT=9B90BFD14309C7DA5EF58D7D4A8C08966F29B4D2
-# Mon, 16 Nov 2026 20:07:52 GMT
+# Mon, 30 Nov 2026 19:51:11 GMT
 WORKDIR /lightstreamer
-# Mon, 16 Nov 2026 20:08:26 GMT
+# Mon, 30 Nov 2026 19:51:15 GMT
 # ARGS: LIGHTSTREAMER_URL_DOWNLOAD=https://lightstreamer.com/distros/ls-server/7.4.9/Lightstreamer-7.4.9.tar.gz FINGERPRINT=9B90BFD14309C7DA5EF58D7D4A8C08966F29B4D2
 RUN set -eux;         apt-get update && apt-get install -y --no-install-recommends curl gnupg;         curl -fSL -o Lightstreamer.tar.gz ${LIGHTSTREAMER_URL_DOWNLOAD};         curl -fSL -o Lightstreamer.tar.gz.asc ${LIGHTSTREAMER_URL_DOWNLOAD}.asc;         GNUPGHOME="$(mktemp -d)";         export GNUPGHOME;         gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "${FINGERPRINT}";         gpg --batch --verify Lightstreamer.tar.gz.asc Lightstreamer.tar.gz;         tar -xf Lightstreamer.tar.gz --strip-components=1;         rm -rf docs examples;         rm -f conf/*.xml;         rm -rf bin/unix-like/install;         rm -rf bin/windows;         rm Lightstreamer.tar.gz Lightstreamer.tar.gz.asc;         gpgconf --kill all;         rm -rf "$GNUPGHOME";         rm -rf /var/lib/apt/lists/*;         groupadd -g 10000 lightstreamer;         useradd --no-log-init -M -s /usr/sbin/nologin -g lightstreamer -u 10000 lightstreamer;         chown -R lightstreamer:root /lightstreamer;         chmod -R g=u /lightstreamer # buildkit
-# Mon, 16 Nov 2026 20:08:26 GMT
+# Mon, 30 Nov 2026 19:51:15 GMT
 USER 10000:10000
-# Mon, 16 Nov 2026 20:08:26 GMT
+# Mon, 30 Nov 2026 19:51:15 GMT
 EXPOSE map[8080/tcp:{}]
-# Mon, 16 Nov 2026 20:08:26 GMT
+# Mon, 30 Nov 2026 19:51:15 GMT
 WORKDIR /lightstreamer/bin/unix-like
-# Mon, 16 Nov 2026 20:08:26 GMT
+# Mon, 30 Nov 2026 19:51:15 GMT
 CMD ["./LS.sh" "run"]
 ```
 
@@ -101,29 +101,29 @@ CMD ["./LS.sh" "run"]
 		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:89b08bde1cc34ea32ea324cec646c509578ec147b34d82b167874d0ebd348def`  
-		Last Modified: Mon, 16 Nov 2026 19:46:40 GMT  
-		Size: 26.4 MB (26442159 bytes)  
+	-	`sha256:975d1ef738b09c6888eadf37f3d2846d1b4f5d96443fef5a1222b510cd2b9969`  
+		Last Modified: Mon, 30 Nov 2026 19:43:32 GMT  
+		Size: 26.5 MB (26464190 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ade8d13c1a43b60cc329609bc390ca6d7c4e39c1c1cf1b0582e141ec8fa7bc89`  
-		Last Modified: Mon, 16 Nov 2026 19:46:40 GMT  
-		Size: 55.2 MB (55210308 bytes)  
+	-	`sha256:02ff1fb0dbfeea7246fdc98077f0ca750fa50547dd3cf0028d7b8f16dd24e7d8`  
+		Last Modified: Mon, 30 Nov 2026 19:43:33 GMT  
+		Size: 55.2 MB (55212699 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:025fd8f0fc32b54c5c913f53db300636c6c674d11d65fb339616490eb1b2bd9a`  
-		Last Modified: Mon, 16 Nov 2026 19:46:38 GMT  
-		Size: 128.0 B  
+	-	`sha256:95fa7ce7db3f50fa733d02e49a5665a983adff2d2013c247b6d3c54447b54bb1`  
+		Last Modified: Mon, 30 Nov 2026 19:43:27 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9be18d864e62f34e02269f454dd761d7ca0fa3d4220cb5a52df5141c85c787a0`  
-		Last Modified: Mon, 16 Nov 2026 19:42:01 GMT  
-		Size: 2.5 KB (2486 bytes)  
+	-	`sha256:1f45de626734eca3147b5c20f549f362888ce6f42c3ae3890f1c45ec95b95364`  
+		Last Modified: Mon, 30 Nov 2026 19:43:31 GMT  
+		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:beace0d1cb0ba0f86751a5b71e67e86ad4bb011e01f182896a057c8913855311`  
-		Last Modified: Mon, 16 Nov 2026 20:08:32 GMT  
-		Size: 103.0 B  
+	-	`sha256:8332ec972d8762b23700810cbe6e81097b028ad26bdb8f9495d027e2987789b6`  
+		Last Modified: Mon, 30 Nov 2026 19:51:20 GMT  
+		Size: 101.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:09b02d259f072c07e2bea9e3882dab7ffc98ee9d6481b6a1aef0cc177732a893`  
-		Last Modified: Mon, 16 Nov 2026 20:08:33 GMT  
-		Size: 54.3 MB (54300224 bytes)  
+	-	`sha256:27189b7df52ad650e8616fb268dfe55fcf81c2035a7b05c2bda96939236e78bc`  
+		Last Modified: Mon, 30 Nov 2026 19:51:22 GMT  
+		Size: 54.3 MB (54300237 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -133,33 +133,33 @@ CMD ["./LS.sh" "run"]
 ### `lightstreamer:7-jdk8-temurin-base` - unknown; unknown
 
 ```console
-$ docker pull lightstreamer@sha256:6151d9c4402bcec94b7b79158259d1a2ac6702c1072fc301a8d570086c982338
+$ docker pull lightstreamer@sha256:30ffb1f460dcc180d9945a43400232404d2f40d2cebb19964d15af3d22434d91
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **18.1 KB (18067 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d207db7631102e066f14e6a454e0be5cc81373009b945c195ca57d46a26690`
+-	Image ID: `sha256:93f7af2b3d3163f1ac206a71324aa7a138049c1af9c0b642063f5aa4c77d591a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:60bb0a96b9169918c14586e42d373f2da5d2c6241319247697e21667ffc2a34d`  
-		Last Modified: Mon, 16 Nov 2026 20:08:32 GMT  
+	-	`sha256:0df7eaa623de1e754b04e897a58ee7b733a100e163d32619e92d895f9b9df2f1`  
+		Last Modified: Mon, 30 Nov 2026 19:51:20 GMT  
 		Size: 18.1 KB (18067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `lightstreamer:7-jdk8-temurin-base` - linux; arm64 variant v8
 
 ```console
-$ docker pull lightstreamer@sha256:5da1abe2f7d70b1d374b655f981f751b7ee941dd4db452087698073cb1473193
+$ docker pull lightstreamer@sha256:170258351b4f5e583f51f66745dece878b208d3cfe030e51e0bc9a13393e299e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **175.8 MB (175813005 bytes)**  
+-	Total Size: **175.9 MB (175855684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a9e1fd26acd24e0cdfc49dbbee6937c3980e76b69e78cc03d9c5ea6996488bf0`
+-	Image ID: `sha256:b981407e5d6d78fd20a8ca6852c444457ecf516de2066330220b8ee6bca10740`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `[".\/LS.sh","run"]`
 
@@ -190,44 +190,44 @@ Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
 # Fri, 06 Nov 2026 10:31:00 GMT
 RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Mon, 16 Nov 2026 19:46:09 GMT
+# Mon, 30 Nov 2026 19:41:38 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 16 Nov 2026 19:46:09 GMT
+# Mon, 30 Nov 2026 19:41:38 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 16 Nov 2026 19:46:09 GMT
+# Mon, 30 Nov 2026 19:41:38 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Mon, 16 Nov 2026 19:46:09 GMT
-RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 16 Nov 2026 19:46:09 GMT
-ENV JAVA_VERSION=jdk8u512-b09
-# Mon, 16 Nov 2026 19:46:12 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='fb3bfa869012419b562bb4235d0d83ec4f8c1dda62ae432ba20c6c3a7e43f7e4';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_x64_linux_hotspot_8u512b09.tar.gz';          ;;        arm64)          ESUM='01263df22c4553f63146bbae807e70cd4628dd0d9ec7582f01cb2453f7c69aaa';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_aarch64_linux_hotspot_8u512b09.tar.gz';          ;;        armhf)          ESUM='ff18c5421f350fa59b956f763720431c8f861094ec76c06f83a3dfdf502a6bd1';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_arm_linux_hotspot_8u512b09.tar.gz';          apt-get update;          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libatomic1;          rm -rf /var/lib/apt/lists/*;          ;;        ppc64el)          ESUM='8a1e67cdb014b924ddd4775cef3089b065aea2a73e9d540e938586319c73a4e1';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_ppc64le_linux_hotspot_8u512b09.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig; # buildkit
-# Mon, 16 Nov 2026 19:46:12 GMT
+# Mon, 30 Nov 2026 19:41:38 GMT
+RUN set -eux;     apt-get update;     arch="$(dpkg --print-architecture)";     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales         $(if [ "$arch" = armhf ]; then echo libatomic1; fi)     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
+# Mon, 30 Nov 2026 19:41:38 GMT
+ENV JAVA_VERSION=jdk8u514-b01
+# Mon, 30 Nov 2026 19:41:41 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='27eda854481d20806d918b30cdd417c6bed4fd15882e24f3595dc8ae7fb5d095';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz';          ;;        arm64)          ESUM='41e3284f630ba8d3543e7f7395ae433406bedff926c23ce70a97373aa8930f92';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_aarch64_linux_hotspot_8u514b01.tar.gz';          ;;        armhf)          ESUM='41f8991f2625089500a51f9c78a5e25369fc71de857bb35ebb47767b44c26d4d';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_arm_linux_hotspot_8u514b01.tar.gz';          ;;        ppc64el)          ESUM='75c11f9a1d6dff3748d12f214405883b6271f1fde02e582a0816306a67ba6ff1';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_ppc64le_linux_hotspot_8u514b01.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig; # buildkit
+# Mon, 30 Nov 2026 19:41:41 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac -version;     echo "java -version"; java -version;     echo "Complete." # buildkit
-# Mon, 16 Nov 2026 19:46:12 GMT
+# Mon, 30 Nov 2026 19:41:41 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 16 Nov 2026 19:46:12 GMT
+# Mon, 30 Nov 2026 19:41:41 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 16 Nov 2026 19:58:10 GMT
+# Mon, 30 Nov 2026 19:55:25 GMT
 LABEL org.opencontainers.image.authors=Lightstreamer Server Development Team <support@lightstreamer.com>
-# Mon, 16 Nov 2026 19:58:10 GMT
+# Mon, 30 Nov 2026 19:55:25 GMT
 ENV LIGHTSTREAMER_VERSION=7.4.9
-# Mon, 16 Nov 2026 19:58:10 GMT
+# Mon, 30 Nov 2026 19:55:25 GMT
 ARG LIGHTSTREAMER_URL_DOWNLOAD=https://lightstreamer.com/distros/ls-server/7.4.9/Lightstreamer-7.4.9.tar.gz
-# Mon, 16 Nov 2026 19:58:10 GMT
+# Mon, 30 Nov 2026 19:55:25 GMT
 ARG FINGERPRINT=9B90BFD14309C7DA5EF58D7D4A8C08966F29B4D2
-# Mon, 16 Nov 2026 19:58:10 GMT
+# Mon, 30 Nov 2026 19:55:25 GMT
 WORKDIR /lightstreamer
-# Mon, 16 Nov 2026 19:58:17 GMT
+# Mon, 30 Nov 2026 19:55:30 GMT
 # ARGS: LIGHTSTREAMER_URL_DOWNLOAD=https://lightstreamer.com/distros/ls-server/7.4.9/Lightstreamer-7.4.9.tar.gz FINGERPRINT=9B90BFD14309C7DA5EF58D7D4A8C08966F29B4D2
 RUN set -eux;         apt-get update && apt-get install -y --no-install-recommends curl gnupg;         curl -fSL -o Lightstreamer.tar.gz ${LIGHTSTREAMER_URL_DOWNLOAD};         curl -fSL -o Lightstreamer.tar.gz.asc ${LIGHTSTREAMER_URL_DOWNLOAD}.asc;         GNUPGHOME="$(mktemp -d)";         export GNUPGHOME;         gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "${FINGERPRINT}";         gpg --batch --verify Lightstreamer.tar.gz.asc Lightstreamer.tar.gz;         tar -xf Lightstreamer.tar.gz --strip-components=1;         rm -rf docs examples;         rm -f conf/*.xml;         rm -rf bin/unix-like/install;         rm -rf bin/windows;         rm Lightstreamer.tar.gz Lightstreamer.tar.gz.asc;         gpgconf --kill all;         rm -rf "$GNUPGHOME";         rm -rf /var/lib/apt/lists/*;         groupadd -g 10000 lightstreamer;         useradd --no-log-init -M -s /usr/sbin/nologin -g lightstreamer -u 10000 lightstreamer;         chown -R lightstreamer:root /lightstreamer;         chmod -R g=u /lightstreamer # buildkit
-# Mon, 16 Nov 2026 19:58:17 GMT
+# Mon, 30 Nov 2026 19:55:30 GMT
 USER 10000:10000
-# Mon, 16 Nov 2026 19:58:17 GMT
+# Mon, 30 Nov 2026 19:55:30 GMT
 EXPOSE map[8080/tcp:{}]
-# Mon, 16 Nov 2026 19:58:17 GMT
+# Mon, 30 Nov 2026 19:55:30 GMT
 WORKDIR /lightstreamer/bin/unix-like
-# Mon, 16 Nov 2026 19:58:17 GMT
+# Mon, 30 Nov 2026 19:55:30 GMT
 CMD ["./LS.sh" "run"]
 ```
 
@@ -240,29 +240,29 @@ CMD ["./LS.sh" "run"]
 		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
 		Size: 386.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a395ec95e824f4faaa6248c7d619d5dc0565a8a3ea740f3763c544080493162f`  
-		Last Modified: Mon, 16 Nov 2026 19:46:28 GMT  
-		Size: 26.1 MB (26082592 bytes)  
+	-	`sha256:2d839aa18897cab3b90dfcb53f8f803803dcd42c9c7e55f462b7cce538201b5a`  
+		Last Modified: Mon, 30 Nov 2026 19:41:58 GMT  
+		Size: 26.1 MB (26097065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cff6bd93855ba1c69f5001f5649b288a64d24b22d8605e798bd9001d76dcb9cf`  
-		Last Modified: Mon, 16 Nov 2026 19:46:29 GMT  
-		Size: 54.3 MB (54281247 bytes)  
+	-	`sha256:ed53af483297e1a0ceb365c7c2e7a1c70c7d2c84d16be41ae7d029948d26bcad`  
+		Last Modified: Mon, 30 Nov 2026 19:41:58 GMT  
+		Size: 54.3 MB (54309429 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d737a61402af9dc97994319aba62b8c1eed2b2f75616d11fed109c8be380e1fe`  
-		Last Modified: Mon, 16 Nov 2026 19:46:25 GMT  
-		Size: 128.0 B  
+	-	`sha256:d8efe6b96b9a9282a0d7572f29fda47fc3fb7abbcf4f1d1407685e81cefd40da`  
+		Last Modified: Mon, 30 Nov 2026 19:41:56 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fedb616ab059a0ea4f8a9643194da64fed18bbef2250fe6222928f1cadb0940a`  
-		Last Modified: Mon, 16 Nov 2026 19:46:27 GMT  
-		Size: 2.5 KB (2485 bytes)  
+	-	`sha256:3b607c2a2981089b5aa4b18060e11923b17173850b646e62d55443a980a96d5e`  
+		Last Modified: Mon, 30 Nov 2026 19:41:56 GMT  
+		Size: 2.5 KB (2486 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:878f216595cffde8347e3143c9b65c7e94f7b53cccca06c139cbdfa4a12af02a`  
-		Last Modified: Mon, 16 Nov 2026 19:58:23 GMT  
-		Size: 101.0 B  
+	-	`sha256:51e44a870caae83c91e760702cf418485f8f1dc4ce79e8066917b44c0243898c`  
+		Last Modified: Mon, 30 Nov 2026 19:55:36 GMT  
+		Size: 103.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d6a02c6699dfb5656e170c6860667b57f1fdc675858796605cb59ede8ff0ba1`  
-		Last Modified: Mon, 16 Nov 2026 19:58:24 GMT  
-		Size: 54.3 MB (54300221 bytes)  
+	-	`sha256:7f963033f866087f59ab1d672eb97c26496c42275afe3595c0d1bc97952f949d`  
+		Last Modified: Mon, 30 Nov 2026 19:55:37 GMT  
+		Size: 54.3 MB (54300243 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -272,19 +272,19 @@ CMD ["./LS.sh" "run"]
 ### `lightstreamer:7-jdk8-temurin-base` - unknown; unknown
 
 ```console
-$ docker pull lightstreamer@sha256:77d044d0913803eaa278b5a86422fc1d50e0b76c9e2a44ded7c6444117ac5b06
+$ docker pull lightstreamer@sha256:561c9c8772755e050dbd2b2f7c04cd8ff5dd5b8cc2feb72a15c5d7ad2aca6297
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **18.2 KB (18195 bytes)**  
+-	Total Size: **18.2 KB (18193 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cd2168d27bcc5d31518536cd2908f27968ce07a6d61aa52776c94181eb65d45a`
+-	Image ID: `sha256:d6be28e1c854f5f229ff27dc5dc00f81a0ace562fe2d906c4b5151bad3a2a646`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d38aee26d612f47c556a2df95f44b011bf6db2b833a918121936d9913323f7af`  
-		Last Modified: Mon, 16 Nov 2026 19:58:23 GMT  
-		Size: 18.2 KB (18195 bytes)  
+	-	`sha256:653e2bad877632d8fec6b4c6a95a93a070c41be4642121b668de20b320c7bfa2`  
+		Last Modified: Mon, 30 Nov 2026 19:55:36 GMT  
+		Size: 18.2 KB (18193 bytes)  
 		MIME: application/vnd.in-toto+json
