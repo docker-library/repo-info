@@ -1,7 +1,7 @@
 ## `maven:3-amazoncorretto-27-alpine`
 
 ```console
-$ docker pull maven@sha256:663fa4319c8b753837c68942bd4dad141664f5e021548ad4185e5da13be2b90e
+$ docker pull maven@sha256:d8834e4fce7f60531b01f032a45effce7e70c26fc331d6ecc1bba5962d9ed923
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,13 +14,13 @@ $ docker pull maven@sha256:663fa4319c8b753837c68942bd4dad141664f5e021548ad4185e5
 ### `maven:3-amazoncorretto-27-alpine` - linux; amd64
 
 ```console
-$ docker pull maven@sha256:646cecbe51035384aef14b9762f3904d5aa22e8ca8a02229c7d23232848255d4
+$ docker pull maven@sha256:46270cca34a08fa523ee5a310c1371c980605d1d67d90765ff410efabb5c8839
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **198.9 MB (198875195 bytes)**  
+-	Total Size: **198.9 MB (198875154 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49b45ec6bd11e5c7438d94140a6be1db007f51b91a84acd32db0f3d3687ac4eb`
+-	Image ID: `sha256:42bbc7342c787836c0d146e7f6d0e4bbde8c4c8723e753bc04a0eb1157fb0872`
 -	Entrypoint: `["\/usr\/local\/bin\/mvn-entrypoint.sh"]`
 -	Default Command: `["mvn"]`
 
@@ -40,31 +40,31 @@ ENV LANG=C.UTF-8
 ENV JAVA_HOME=/usr/lib/jvm/default-jvm
 # Tue, 17 Nov 2026 21:35:32 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/default-jvm/bin
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 RUN apk add --no-cache bash openssh-client # buildkit
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 LABEL org.opencontainers.image.title=Apache Maven
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 LABEL org.opencontainers.image.source=https://github.com/carlossg/docker-maven
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 LABEL org.opencontainers.image.url=https://github.com/carlossg/docker-maven
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 LABEL org.opencontainers.image.description=Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 ENV MAVEN_HOME=/usr/share/maven
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 COPY /usr/share/maven /usr/share/maven # buildkit
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 COPY /usr/local/bin/mvn-entrypoint.sh /usr/local/bin/mvn-entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 RUN ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn # buildkit
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 ARG USER_HOME_DIR=/root
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 ENV MAVEN_CONFIG=/root/.m2
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 ENTRYPOINT ["/usr/local/bin/mvn-entrypoint.sh"]
-# Mon, 23 Nov 2026 20:12:52 GMT
+# Mon, 30 Nov 2026 22:38:18 GMT
 CMD ["mvn"]
 ```
 
@@ -77,57 +77,57 @@ CMD ["mvn"]
 		Last Modified: Tue, 17 Nov 2026 21:35:52 GMT  
 		Size: 183.5 MB (183452194 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6cd8401798b186d11780d999a8d322dc170f2a0d7eee28ad03f379f6a939b50`  
-		Last Modified: Mon, 23 Nov 2026 20:12:59 GMT  
-		Size: 2.2 MB (2217032 bytes)  
+	-	`sha256:6e0d437c69894508febf9b7f3a5bdc0d7db016aa7f9c84b13c0b72a3ba33252f`  
+		Last Modified: Mon, 30 Nov 2026 22:38:27 GMT  
+		Size: 2.2 MB (2217005 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4911e611075b8afe9db22d27932ca6ae18cd0c5660584cd900097d8d1af389c3`  
-		Last Modified: Mon, 23 Nov 2026 20:13:00 GMT  
-		Size: 9.4 MB (9351292 bytes)  
+	-	`sha256:e0480824600a9f3695ed48377745cf69e2ec7aad3bc2cbf3be1c165285ede0bc`  
+		Last Modified: Mon, 30 Nov 2026 22:38:27 GMT  
+		Size: 9.4 MB (9351276 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bbb4e5f8ce66e8eddfdeb6704125b8de1d9957dadde2ea7c977920058c1e6360`  
-		Last Modified: Mon, 23 Nov 2026 20:12:59 GMT  
-		Size: 849.0 B  
+	-	`sha256:d05f4284c8519111a282dc834bccff44b62197851549961d56855388ce352840`  
+		Last Modified: Mon, 30 Nov 2026 22:38:27 GMT  
+		Size: 851.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74ee92dbd49074309d56ce28845ee1714d1334b8b66fd3dcc8391e90d966149a`  
-		Last Modified: Mon, 23 Nov 2026 20:12:59 GMT  
+	-	`sha256:1a952a778052cac6968aa706152f1184a3df2bf8a1bb006e078256542bbc11e6`  
+		Last Modified: Mon, 30 Nov 2026 22:38:27 GMT  
 		Size: 155.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `maven:3-amazoncorretto-27-alpine` - unknown; unknown
 
 ```console
-$ docker pull maven@sha256:5857b6ee7dfc15e6d5c19c837c918abc5ae50032f14643a22b3fba9eefbcde4d
+$ docker pull maven@sha256:1dcd3b824b60a06f2e2e62989da7d423439366bb734211289c997d3f9e56ff2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **736.3 KB (736265 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:78a8e5813251cb45dc9863c9031f374d759c6f9fd511533cfe0c01ab77146ea1`
+-	Image ID: `sha256:b8728d98e23d9c62d776303101e81a8cfb7a3ac0e8522b236dedf777785ecbd9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e4e86fa43bcc7f655c2c170c5f60e848aceaf7e561ebc974a1c4234ddf6122f2`  
-		Last Modified: Mon, 23 Nov 2026 20:12:59 GMT  
+	-	`sha256:e97249d48dbd7807af09772a900371273bc1a80c86fe6e9dd7c67e2a58dcebd5`  
+		Last Modified: Mon, 30 Nov 2026 22:38:27 GMT  
 		Size: 721.7 KB (721737 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:eda3c07563953cf62628447f0f265d0b8a972d5997449ddf50cbd49f81c2e49f`  
-		Last Modified: Mon, 23 Nov 2026 20:12:59 GMT  
+	-	`sha256:1b842b12f3ca4d620e9165f93600477186c82029b7d93696daf74249f2913a70`  
+		Last Modified: Mon, 30 Nov 2026 22:38:27 GMT  
 		Size: 14.5 KB (14528 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `maven:3-amazoncorretto-27-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull maven@sha256:0d755e1411ee87f92b35c81ba96babf6a51a4fe48dc37f4bb4919caf7825f7c5
+$ docker pull maven@sha256:08eceee23a2f157c888b9fe96065662374d15f089d336c9fd12d96e090c66976
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **197.6 MB (197597223 bytes)**  
+-	Total Size: **196.9 MB (196889496 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ccce95d0cc8ffd1a0a3abe4ce4ebdfd8c1a34d551effadf18ee048a8e0d78ff`
+-	Image ID: `sha256:cda6627e62890763a792bb87861b4abdcc87ec8822d5c2610c8bf693a593d3fc`
 -	Entrypoint: `["\/usr\/local\/bin\/mvn-entrypoint.sh"]`
 -	Default Command: `["mvn"]`
 
@@ -147,31 +147,31 @@ ENV LANG=C.UTF-8
 ENV JAVA_HOME=/usr/lib/jvm/default-jvm
 # Tue, 17 Nov 2026 21:35:35 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/default-jvm/bin
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 RUN apk add --no-cache bash openssh-client # buildkit
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 LABEL org.opencontainers.image.title=Apache Maven
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 LABEL org.opencontainers.image.source=https://github.com/carlossg/docker-maven
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 LABEL org.opencontainers.image.url=https://github.com/carlossg/docker-maven
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 LABEL org.opencontainers.image.description=Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 ENV MAVEN_HOME=/usr/share/maven
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 COPY /usr/share/maven /usr/share/maven # buildkit
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 COPY /usr/local/bin/mvn-entrypoint.sh /usr/local/bin/mvn-entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 RUN ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn # buildkit
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 ARG USER_HOME_DIR=/root
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 ENV MAVEN_CONFIG=/root/.m2
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 ENTRYPOINT ["/usr/local/bin/mvn-entrypoint.sh"]
-# Fri, 20 Nov 2026 06:14:29 GMT
+# Mon, 30 Nov 2026 21:39:47 GMT
 CMD ["mvn"]
 ```
 
@@ -184,43 +184,43 @@ CMD ["mvn"]
 		Last Modified: Tue, 17 Nov 2026 21:35:57 GMT  
 		Size: 181.1 MB (181090334 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:766794fd1962af484faa0ed2bff94517a35bb56464504d38780df7a673278f1c`  
-		Last Modified: Fri, 20 Nov 2026 06:14:37 GMT  
-		Size: 2.3 MB (2256278 bytes)  
+	-	`sha256:2b814f0605505c782924a64c90d2566ebdea108bf496cee3497bb13e5f1559a9`  
+		Last Modified: Mon, 30 Nov 2026 21:39:55 GMT  
+		Size: 2.3 MB (2256275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9bb1266188ca1288c7d175c453df3b109c3fb77d4857527dc2346fb8ba8b6b7d`  
-		Last Modified: Fri, 20 Nov 2026 06:14:37 GMT  
-		Size: 10.1 MB (10059013 bytes)  
+	-	`sha256:8877791254cfe462c16ebc23ea3f6294517880352bae246b5329cca2bb258ec5`  
+		Last Modified: Mon, 30 Nov 2026 21:39:55 GMT  
+		Size: 9.4 MB (9351285 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52b07704eb233f07bc0a79b728cd128ef6123effdffbf2553a666a4a61377072`  
-		Last Modified: Fri, 20 Nov 2026 06:14:36 GMT  
-		Size: 849.0 B  
+	-	`sha256:532404f36deeeecc45040ee853ecd8a4fea30b0f359c1e343d15b58e79ff9ef2`  
+		Last Modified: Mon, 30 Nov 2026 21:39:55 GMT  
+		Size: 851.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d570792a1a4974a7737ba231b8b61c6b15c6a1dcb9de578ac05dbc0b848a451c`  
-		Last Modified: Fri, 20 Nov 2026 06:14:36 GMT  
-		Size: 154.0 B  
+	-	`sha256:13eaf477de566695b3003d954272365882b86e9eb3057a7b4eaa82abf2d75671`  
+		Last Modified: Mon, 30 Nov 2026 21:39:55 GMT  
+		Size: 156.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `maven:3-amazoncorretto-27-alpine` - unknown; unknown
 
 ```console
-$ docker pull maven@sha256:39cb73a0531d0f81375766b9d60bfcd0ad33aeae3e32b246def449c01f3a82fd
+$ docker pull maven@sha256:e61e733e66fcad6980c49031e9c027812d2c73e8d1d606c1f15a6748d525eaab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **741.5 KB (741461 bytes)**  
+-	Total Size: **735.2 KB (735152 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c6c6a3f71f0d92663172c883401ca786f66bc836e8325d34d9462e84a4c7eae9`
+-	Image ID: `sha256:1741f34551aa2298a300d5c876ca97743c7435056edc1a3c2779e88406b892e2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d5e60146a60b19697b3dd7447e2dc80334dbe452b2f6014c4bdd3b14c6af6df7`  
-		Last Modified: Fri, 20 Nov 2026 06:14:36 GMT  
-		Size: 726.8 KB (726797 bytes)  
+	-	`sha256:188390873875354d3aee2cfff56619c4a98dc919027a15b319de9832c6823f15`  
+		Last Modified: Mon, 30 Nov 2026 21:39:55 GMT  
+		Size: 720.5 KB (720491 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e031b3e4b921639f73124cae756c4509f159a455b6810c64af01cc9f53fe469d`  
-		Last Modified: Fri, 20 Nov 2026 06:14:36 GMT  
-		Size: 14.7 KB (14664 bytes)  
+	-	`sha256:41494fb05e84b24151733809745ed8943c8edaf8f122675a45e39e371a119e44`  
+		Last Modified: Mon, 30 Nov 2026 21:39:55 GMT  
+		Size: 14.7 KB (14661 bytes)  
 		MIME: application/vnd.in-toto+json
