@@ -1,7 +1,7 @@
 ## `maven:3-sapmachine-25`
 
 ```console
-$ docker pull maven@sha256:0e51bb81fea2a67a262a13c38c5e8c42c761c37e9150ad5d562f6dd8bd46bb5a
+$ docker pull maven@sha256:33b59768c3bfa87fa10903afc5adb0bc869f4f79e9d34482ac2c8b1c36695bed
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -232,13 +232,13 @@ $ docker pull maven@sha256:92cb52c348f9aed6a38659776eb3c8f336c4e4abbba62442bf21b
 ### `maven:3-sapmachine-25` - linux; ppc64le
 
 ```console
-$ docker pull maven@sha256:bca0597e4c31c75c50ecec42e7cc52d31c582adeae44a00150fed0370c33a060
+$ docker pull maven@sha256:81776735ceac281fa6c49fbb13472961537c7380524d589fe16da339dd7fa8bc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **210.4 MB (210427973 bytes)**  
+-	Total Size: **210.4 MB (210399773 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2a0b27411e7375a94933eb5b2ed8203c3cddc7a63a2e32d1dab979c767202a8a`
+-	Image ID: `sha256:7b8fcd5da25a00dbfaa6321fd75173d0aec95452f5814e7a66aaa1e81e668681`
 -	Entrypoint: `["\/usr\/local\/bin\/mvn-entrypoint.sh"]`
 -	Default Command: `["mvn"]`
 
@@ -259,31 +259,31 @@ RUN apt-get update &&     apt-get -y --no-install-recommends install ca-certific
 ENV JAVA_HOME=/usr/lib/jvm/sapmachine-25
 # Fri, 20 Nov 2026 04:22:26 GMT
 CMD ["jshell"]
-# Fri, 20 Nov 2026 09:28:44 GMT
+# Tue, 01 Dec 2026 02:20:21 GMT
 RUN apt-get update   && apt-get install -y ca-certificates curl git openssh-client --no-install-recommends   && rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 23 Nov 2026 20:32:29 GMT
+# Tue, 01 Dec 2026 02:20:21 GMT
 LABEL org.opencontainers.image.title=Apache Maven
-# Mon, 23 Nov 2026 20:32:29 GMT
+# Tue, 01 Dec 2026 02:20:21 GMT
 LABEL org.opencontainers.image.source=https://github.com/carlossg/docker-maven
-# Mon, 23 Nov 2026 20:32:29 GMT
+# Tue, 01 Dec 2026 02:20:21 GMT
 LABEL org.opencontainers.image.url=https://github.com/carlossg/docker-maven
-# Mon, 23 Nov 2026 20:32:29 GMT
+# Tue, 01 Dec 2026 02:20:21 GMT
 LABEL org.opencontainers.image.description=Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
-# Mon, 23 Nov 2026 20:32:29 GMT
+# Tue, 01 Dec 2026 02:20:21 GMT
 ENV MAVEN_HOME=/usr/share/maven
-# Mon, 23 Nov 2026 20:32:29 GMT
+# Tue, 01 Dec 2026 02:20:21 GMT
 COPY /usr/share/maven /usr/share/maven # buildkit
-# Mon, 23 Nov 2026 20:32:30 GMT
+# Tue, 01 Dec 2026 02:20:22 GMT
 COPY /usr/local/bin/mvn-entrypoint.sh /usr/local/bin/mvn-entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 20:32:30 GMT
+# Tue, 01 Dec 2026 02:20:22 GMT
 RUN ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn # buildkit
-# Mon, 23 Nov 2026 20:32:30 GMT
+# Tue, 01 Dec 2026 02:20:22 GMT
 ARG USER_HOME_DIR=/root
-# Mon, 23 Nov 2026 20:32:30 GMT
+# Tue, 01 Dec 2026 02:20:22 GMT
 ENV MAVEN_CONFIG=/root/.m2
-# Mon, 23 Nov 2026 20:32:30 GMT
+# Tue, 01 Dec 2026 02:20:22 GMT
 ENTRYPOINT ["/usr/local/bin/mvn-entrypoint.sh"]
-# Mon, 23 Nov 2026 20:32:30 GMT
+# Tue, 01 Dec 2026 02:20:22 GMT
 CMD ["mvn"]
 ```
 
@@ -296,43 +296,43 @@ CMD ["mvn"]
 		Last Modified: Fri, 20 Nov 2026 04:23:06 GMT  
 		Size: 136.7 MB (136689466 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:981426aa83f0eef4dd278591acba1fd07338c3135021927d8854892460d4728b`  
-		Last Modified: Fri, 20 Nov 2026 09:29:31 GMT  
-		Size: 30.0 MB (29979989 bytes)  
+	-	`sha256:e16d77f64d7129a047bb9ebf5ef26d1071e97d4f5088b07df92450038b55c23c`  
+		Last Modified: Tue, 01 Dec 2026 02:21:01 GMT  
+		Size: 30.0 MB (29951783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6cd329e73606ab7eacd5080c6af6cc3312a13353253a3c4e8082b6e06405a4db`  
-		Last Modified: Mon, 23 Nov 2026 20:32:56 GMT  
-		Size: 9.4 MB (9351273 bytes)  
+	-	`sha256:c26cb096e3e7ec19d239e77c8fef2b5cdeced395d1482860a890f35ffd3c07ee`  
+		Last Modified: Tue, 01 Dec 2026 02:21:00 GMT  
+		Size: 9.4 MB (9351275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9230bddb7e0539a68dab80a890a16611d20e61cc433c1715cf330ed4cd66ebfb`  
-		Last Modified: Mon, 23 Nov 2026 20:32:56 GMT  
-		Size: 851.0 B  
+	-	`sha256:ecd3382bae76d2c904253a88a388c42c2b6b54bc78a24158f593ffa4e1005ed7`  
+		Last Modified: Tue, 01 Dec 2026 02:20:59 GMT  
+		Size: 853.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee37f195713127a696f4460fab361515bae14da735677dd7eafb26f87962750e`  
-		Last Modified: Mon, 23 Nov 2026 20:32:56 GMT  
-		Size: 155.0 B  
+	-	`sha256:19be3005a44901285712cff84afdda9ce0d76a19f462b641eab7668c58f989cf`  
+		Last Modified: Tue, 01 Dec 2026 02:21:00 GMT  
+		Size: 157.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `maven:3-sapmachine-25` - unknown; unknown
 
 ```console
-$ docker pull maven@sha256:4356621a5a1eb78e201b3d0e71852d062d4bc34d3e0fea973f38934f5f6c3068
+$ docker pull maven@sha256:a5e9155af6dcffc549be645443c2630a901dda432d9e506671a8845cb1e5287c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4266966 bytes)**  
+-	Total Size: **4.3 MB (4261809 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4b257cd703a7d144f6f1c20f7de000b84de5c5de6041c37a516a1b3f0e6e684a`
+-	Image ID: `sha256:c8c9c78a61a38be6d971304fc55be8ec4f4d65280e2c5004f0b9a3d5adf52f70`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c7b2299e235dd9a00ee571d62eff70372790981c5e39aa77912ee8d181677425`  
-		Last Modified: Mon, 23 Nov 2026 20:32:56 GMT  
-		Size: 4.3 MB (4252249 bytes)  
+	-	`sha256:12ca0f790aba9d6406a6d1d13b8c2d68e2a567b5bd2fb1e6062423b406e1a073`  
+		Last Modified: Tue, 01 Dec 2026 02:21:00 GMT  
+		Size: 4.2 MB (4247092 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:67509399c6082dee30f402576e3db9139666c5417c1cec3a78fe1198ae9e5ed6`  
-		Last Modified: Mon, 23 Nov 2026 20:32:55 GMT  
+	-	`sha256:3748a91a9a90d9b9496c6734eafe6856d952cabcf99c7de98c0fbbe96d25295e`  
+		Last Modified: Tue, 01 Dec 2026 02:20:59 GMT  
 		Size: 14.7 KB (14717 bytes)  
 		MIME: application/vnd.in-toto+json
