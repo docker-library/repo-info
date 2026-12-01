@@ -1,7 +1,7 @@
 ## `gradle:jdk17-ubi10`
 
 ```console
-$ docker pull gradle@sha256:68857f6f8f6fcc3cb0b1dfc8240395ffa923f728dfa7ed6fb23d25a6e5d0bd17
+$ docker pull gradle@sha256:0b8d13a9f3bee5017b927be59d0ba9e5c78e5f0be5ab31192d85195ddef1c6ec
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18,13 +18,13 @@ $ docker pull gradle@sha256:68857f6f8f6fcc3cb0b1dfc8240395ffa923f728dfa7ed6fb23d
 ### `gradle:jdk17-ubi10` - linux; amd64
 
 ```console
-$ docker pull gradle@sha256:b57c2b410856ae244734797a2b038c97674b0f2467a6f8c1a1083674d8c4fd19
+$ docker pull gradle@sha256:a0035c35ecb4e79bcb1812669bbe9b665a708a7ff8c3c31ef484a909f46e799a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **394.3 MB (394312298 bytes)**  
+-	Total Size: **394.3 MB (394312371 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9615fcccdb83fc6def4d9f8bed4dd5830650caae30101eb7bfbc5b03f44fc806`
+-	Image ID: `sha256:3df6d0cf234f77aa3a3158f6c26019f918cd76f84f43bb93d6bb38bb3bd4a085`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["gradle"]`
 
@@ -65,51 +65,51 @@ COPY dir:9facee0b5cdcedad16ad4e0b1c536c91a058e00f974062e8ebf605fae2363b30 in /us
 COPY dir:9facee0b5cdcedad16ad4e0b1c536c91a058e00f974062e8ebf605fae2363b30 in /root/buildinfo/      
 # Fri, 20 Nov 2026 17:51:18 GMT
 LABEL "org.opencontainers.image.created"="2026-11-20T17:50:47Z" "org.opencontainers.image.revision"="0b769d32f2673a0a3230de4ecb28b42ea251c690" "build-date"="2026-11-20T17:50:47Z" "architecture"="x86_64" "vcs-ref"="0b769d32f2673a0a3230de4ecb28b42ea251c690" "vcs-type"="git" "release"="1795196920"org.opencontainers.image.created=2026-11-20T17:50:47Z,org.opencontainers.image.revision=0b769d32f2673a0a3230de4ecb28b42ea251c690
-# Mon, 23 Nov 2026 22:08:23 GMT
+# Mon, 30 Nov 2026 19:47:25 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 23 Nov 2026 22:08:23 GMT
+# Mon, 30 Nov 2026 19:47:25 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 23 Nov 2026 22:08:23 GMT
+# Mon, 30 Nov 2026 19:47:25 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Mon, 23 Nov 2026 22:08:23 GMT
+# Mon, 30 Nov 2026 19:47:25 GMT
 RUN set -eux;     microdnf install -y         gzip         tar         binutils         tzdata         wget         ca-certificates         openssl         fontconfig         glibc-langpack-en         gnupg2     ;     microdnf clean all # buildkit
-# Mon, 23 Nov 2026 22:08:23 GMT
+# Mon, 30 Nov 2026 19:47:25 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Mon, 23 Nov 2026 22:08:31 GMT
-RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64le)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        x86_64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip; # buildkit
-# Mon, 23 Nov 2026 22:08:32 GMT
+# Mon, 30 Nov 2026 19:47:32 GMT
+RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64le)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        x86_64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip; # buildkit
+# Mon, 30 Nov 2026 19:47:33 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Mon, 23 Nov 2026 22:08:32 GMT
+# Mon, 30 Nov 2026 19:47:33 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 22:08:32 GMT
+# Mon, 30 Nov 2026 19:47:33 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 23 Nov 2026 22:08:32 GMT
+# Mon, 30 Nov 2026 19:47:33 GMT
 CMD ["jshell"]
-# Mon, 23 Nov 2026 23:09:41 GMT
+# Mon, 30 Nov 2026 21:42:10 GMT
 CMD ["gradle"]
-# Mon, 23 Nov 2026 23:09:41 GMT
+# Mon, 30 Nov 2026 21:42:10 GMT
 ENV GRADLE_HOME=/opt/gradle
-# Mon, 23 Nov 2026 23:09:41 GMT
+# Mon, 30 Nov 2026 21:42:10 GMT
 RUN set -o errexit -o nounset     && echo "Adding gradle user and group"     && groupadd --system --gid 101 gradle     && useradd --system --gid gradle --uid 101 --shell /bin/bash --create-home gradle     && mkdir /home/gradle/.gradle     && chown --recursive gradle:gradle /home/gradle     && chmod --recursive o+rwx /home/gradle         && echo "Symlinking root Gradle cache to gradle Gradle cache"     && ln --symbolic /home/gradle/.gradle /root/.gradle # buildkit
-# Mon, 23 Nov 2026 23:09:41 GMT
+# Mon, 30 Nov 2026 21:42:10 GMT
 VOLUME [/home/gradle/.gradle]
-# Mon, 23 Nov 2026 23:09:41 GMT
+# Mon, 30 Nov 2026 21:42:10 GMT
 WORKDIR /home/gradle
-# Mon, 23 Nov 2026 23:09:46 GMT
+# Mon, 30 Nov 2026 21:42:20 GMT
 RUN set -o errexit -o nounset     && microdnf install -y         make         curl-minimal         wget         tar                 findutils                 unzip         which                 git         git-lfs         subversion     && microdnf clean all         && echo "Testing common utilities"     && which awk     && which curl     && which cut     && which grep     && which gunzip     && which sha256sum     && which sed     && which tar     && which tr     && which unzip     && which wget         && echo "Testing VCSes"     && which git     && which git-lfs     && which svn # buildkit
-# Mon, 23 Nov 2026 23:09:46 GMT
-ENV GRADLE_VERSION=9.9.2
-# Mon, 23 Nov 2026 23:09:46 GMT
-ARG GRADLE_DOWNLOAD_SHA256=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b
-# Mon, 23 Nov 2026 23:09:50 GMT
-# ARGS: GRADLE_DOWNLOAD_SHA256=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b
+# Mon, 30 Nov 2026 21:42:20 GMT
+ENV GRADLE_VERSION=9.9.3
+# Mon, 30 Nov 2026 21:42:20 GMT
+ARG GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
+# Mon, 30 Nov 2026 21:42:22 GMT
+# ARGS: GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
 RUN set -o errexit -o nounset     && echo "Downloading Gradle"     && wget --no-verbose --output-document=gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"         && echo "Checking Gradle download hash"     && echo "${GRADLE_DOWNLOAD_SHA256} *gradle.zip" | sha256sum --check -         && echo "Installing Gradle"     && unzip gradle.zip     && rm gradle.zip     && mv "gradle-${GRADLE_VERSION}" "${GRADLE_HOME}/"     && ln --symbolic "${GRADLE_HOME}/bin/gradle" /usr/bin/gradle # buildkit
-# Mon, 23 Nov 2026 23:09:50 GMT
+# Mon, 30 Nov 2026 21:42:22 GMT
 USER gradle
-# Mon, 23 Nov 2026 23:09:51 GMT
-# ARGS: GRADLE_DOWNLOAD_SHA256=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b
+# Mon, 30 Nov 2026 21:42:23 GMT
+# ARGS: GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
 RUN set -o errexit -o nounset     && echo "Testing Gradle installation"     && gradle --stacktrace --debug --version # buildkit
-# Mon, 23 Nov 2026 23:09:51 GMT
+# Mon, 30 Nov 2026 21:42:23 GMT
 USER root
 ```
 
@@ -118,229 +118,229 @@ USER root
 		Last Modified: Fri, 20 Nov 2026 19:50:01 GMT  
 		Size: 35.0 MB (34957031 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4b6792332f6091ab6177a85fdba7b4913a729c050b6d10d8b191292e32d8414`  
-		Last Modified: Mon, 23 Nov 2026 22:08:49 GMT  
-		Size: 38.0 MB (38038235 bytes)  
+	-	`sha256:06dc57f2aa2f2a7273780634df71f49d96e210b3ffb835a3a9f294f590b695aa`  
+		Last Modified: Mon, 30 Nov 2026 19:47:51 GMT  
+		Size: 38.0 MB (38038277 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db8ac330a15ce64e6d9af614521072a97bf2c7a79f40686e1dd45c7e27614b51`  
-		Last Modified: Mon, 23 Nov 2026 22:08:51 GMT  
-		Size: 146.1 MB (146119271 bytes)  
+	-	`sha256:1bc3218753dcb2a8bee9fad7cb37421f3f5357ed3224f0180146ed6a2df5fee9`  
+		Last Modified: Mon, 30 Nov 2026 19:47:53 GMT  
+		Size: 146.1 MB (146119290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5507d277a12f770f487c96500647eddf06f083f71e388b12ed3b25220582a1e1`  
-		Last Modified: Mon, 23 Nov 2026 22:08:48 GMT  
-		Size: 130.0 B  
+	-	`sha256:c70759a3671f36a3e9b1ff21a94e8962a72699962bec99e96f9456f1805cddd9`  
+		Last Modified: Mon, 30 Nov 2026 19:47:49 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bad3ee483bd05d3d0f9499815c0ac0545a7acb017e9ada2429b6a989720e1af0`  
-		Last Modified: Mon, 23 Nov 2026 22:08:46 GMT  
-		Size: 2.5 KB (2471 bytes)  
+	-	`sha256:b1783c42e12468b91d5fc218551f83d3d7d35e9282368b78309f8459e14b2001`  
+		Last Modified: Mon, 30 Nov 2026 19:47:49 GMT  
+		Size: 2.5 KB (2470 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b444612945150ba7bfe274ccdad3f77767e861d5f958f1b77d2e319270f8034f`  
-		Last Modified: Mon, 23 Nov 2026 23:10:07 GMT  
-		Size: 1.6 KB (1585 bytes)  
+	-	`sha256:269ce89e39f1ce7401226c596c45037c71a873598a3d7d73413969bc047c19e6`  
+		Last Modified: Mon, 30 Nov 2026 21:42:42 GMT  
+		Size: 1.6 KB (1583 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea71fa6f6e9fcc30ed696cf53f0de25e06c5c6631b515ef60333f4ce1e256b28`  
-		Last Modified: Mon, 23 Nov 2026 23:10:09 GMT  
-		Size: 40.3 MB (40297176 bytes)  
+	-	`sha256:d562d4f288739fb0a6de0ce2d7ce2d0ae0b7f9d854e689525409ca91478102b3`  
+		Last Modified: Mon, 30 Nov 2026 21:42:44 GMT  
+		Size: 40.3 MB (40297308 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eac5cb1b1cff8da49935a40aa3b12c4a1a617616aa20deb8444c96b2269006d3`  
-		Last Modified: Mon, 23 Nov 2026 23:10:11 GMT  
-		Size: 134.9 MB (134870752 bytes)  
+	-	`sha256:ea57d6f71e76589827d782fe9df1910282c433a5cb1cc87792d61dc281d35648`  
+		Last Modified: Mon, 30 Nov 2026 21:42:46 GMT  
+		Size: 134.9 MB (134870638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9be92e0f4e36dfa4a2651cd3b5b19abc61e99c7047e0ea4ff5692d0eeaf0f1ea`  
-		Last Modified: Mon, 23 Nov 2026 23:10:07 GMT  
+	-	`sha256:f4529b427b2fffeac2be5796f0b4d6036af87f774fef247efaa948670bb6e3e6`  
+		Last Modified: Mon, 30 Nov 2026 21:42:42 GMT  
 		Size: 25.6 KB (25615 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `gradle:jdk17-ubi10` - unknown; unknown
 
 ```console
-$ docker pull gradle@sha256:783082bcd349e8a605422238ef1110f0604f87d290794f0ce0f1bf1b6fa04ff7
+$ docker pull gradle@sha256:e99fc903b37535a21942d375c33f230021ee92ae8e96710d2dfc68818b563c2e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.1 MB (7110582 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f62a830378132ee19a4096a024b10cd8ba493fa6dbd0a3e98f462ff17a35a4e5`
+-	Image ID: `sha256:9265df280fc41097ec72d4edf3685b493837e9c04cd27adc74d6174f45d220e0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:615af008d9987fbe77deb9cd2da5173373045ff2b8733900b68fac6176d74e6e`  
-		Last Modified: Mon, 23 Nov 2026 23:10:08 GMT  
+	-	`sha256:40c283501ea09cb6b0ed1b6de493bb2993f298cedb7146939287b85d16680fd1`  
+		Last Modified: Mon, 30 Nov 2026 21:42:43 GMT  
 		Size: 7.1 MB (7086123 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:12787d9eccfb38c72135d4ae69a6813e7490ee735dc1c608e5035c920348f1f2`  
-		Last Modified: Mon, 23 Nov 2026 23:10:07 GMT  
+	-	`sha256:76401153084be339991bf4e3bfbd1e362aaf4358b6ad2718c4e7f356df075452`  
+		Last Modified: Mon, 30 Nov 2026 21:42:42 GMT  
 		Size: 24.5 KB (24459 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `gradle:jdk17-ubi10` - linux; arm64 variant v8
 
 ```console
-$ docker pull gradle@sha256:a0086785774f62ccd21b1a5302a5a41bd95d011df3b8597813077ad13bc583d8
+$ docker pull gradle@sha256:4eeef46836925a47e405f004de23de4d664d77fe12f50a815fc430145187fab4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **390.6 MB (390610854 bytes)**  
+-	Total Size: **390.7 MB (390659844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3e482701b4a35d6f28659056370a08957647ede919a231d3139657baa0e7dcef`
+-	Image ID: `sha256:9116d605629dcf97796fe3acaf8ea69ed7c77d7b18e54618e098fdc38be6ddaa`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["gradle"]`
 
 ```dockerfile
-# Wed, 18 Nov 2026 11:59:01 GMT
+# Fri, 20 Nov 2026 17:53:38 GMT
 LABEL maintainer="Red Hat, Inc."
-# Wed, 18 Nov 2026 11:59:01 GMT
+# Fri, 20 Nov 2026 17:53:38 GMT
 LABEL vendor="Red Hat, Inc."
-# Wed, 18 Nov 2026 11:59:01 GMT
+# Fri, 20 Nov 2026 17:53:38 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Wed, 18 Nov 2026 11:59:01 GMT
+# Fri, 20 Nov 2026 17:53:38 GMT
 LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
-# Wed, 18 Nov 2026 11:59:01 GMT
+# Fri, 20 Nov 2026 17:53:38 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Wed, 18 Nov 2026 11:59:02 GMT
+# Fri, 20 Nov 2026 17:53:38 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
-# Wed, 18 Nov 2026 11:59:02 GMT
+# Fri, 20 Nov 2026 17:53:38 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Wed, 18 Nov 2026 11:59:02 GMT
+# Fri, 20 Nov 2026 17:53:38 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Wed, 18 Nov 2026 11:59:02 GMT
+# Fri, 20 Nov 2026 17:53:39 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
-# Wed, 18 Nov 2026 11:59:02 GMT
+# Fri, 20 Nov 2026 17:53:39 GMT
 LABEL io.openshift.expose-services=""
-# Wed, 18 Nov 2026 11:59:02 GMT
+# Fri, 20 Nov 2026 17:53:39 GMT
 LABEL io.openshift.tags="minimal rhel10"
-# Wed, 18 Nov 2026 11:59:02 GMT
+# Fri, 20 Nov 2026 17:53:39 GMT
 ENV container oci
-# Wed, 18 Nov 2026 11:59:03 GMT
-COPY dir:cba0a29178cb01f0e8886e995f006d94e84274213d296eea68a1603a610a2bcd in /      
-# Wed, 18 Nov 2026 11:59:03 GMT
+# Fri, 20 Nov 2026 17:53:40 GMT
+COPY dir:3393e986fa09bafe58a0c8dda4610ca6bdfcdf4191fc82a2323e5c063224307b in /      
+# Fri, 20 Nov 2026 17:53:40 GMT
 COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
-# Wed, 18 Nov 2026 11:59:04 GMT
+# Fri, 20 Nov 2026 17:53:40 GMT
 CMD ["/bin/bash"]
-# Wed, 18 Nov 2026 11:59:04 GMT
-COPY dir:b10dbabee6740c846f8fe8b20f789e990069a84b35afd1d7aa4d17552f9deafa in /usr/share/buildinfo/      
-# Wed, 18 Nov 2026 11:59:04 GMT
-COPY dir:b10dbabee6740c846f8fe8b20f789e990069a84b35afd1d7aa4d17552f9deafa in /root/buildinfo/      
-# Wed, 18 Nov 2026 11:59:05 GMT
-LABEL "org.opencontainers.image.created"="2026-11-18T11:58:28Z" "org.opencontainers.image.revision"="abb4a79265edbba658fcae1aeec48135facd6dcb" "build-date"="2026-11-18T11:58:28Z" "architecture"="aarch64" "vcs-ref"="abb4a79265edbba658fcae1aeec48135facd6dcb" "vcs-type"="git" "release"="1795002774"org.opencontainers.image.created=2026-11-18T11:58:28Z,org.opencontainers.image.revision=abb4a79265edbba658fcae1aeec48135facd6dcb
-# Wed, 18 Nov 2026 21:41:13 GMT
+# Fri, 20 Nov 2026 17:53:41 GMT
+COPY dir:49c56089b2ac1702df93cb0b5cda1a4916a11c8c990bbba3f067ed09e9f3883f in /usr/share/buildinfo/      
+# Fri, 20 Nov 2026 17:53:41 GMT
+COPY dir:49c56089b2ac1702df93cb0b5cda1a4916a11c8c990bbba3f067ed09e9f3883f in /root/buildinfo/      
+# Fri, 20 Nov 2026 17:53:41 GMT
+LABEL "org.opencontainers.image.created"="2026-11-20T17:53:10Z" "org.opencontainers.image.revision"="0b769d32f2673a0a3230de4ecb28b42ea251c690" "build-date"="2026-11-20T17:53:10Z" "architecture"="aarch64" "vcs-ref"="0b769d32f2673a0a3230de4ecb28b42ea251c690" "vcs-type"="git" "release"="1795196920"org.opencontainers.image.created=2026-11-20T17:53:10Z,org.opencontainers.image.revision=0b769d32f2673a0a3230de4ecb28b42ea251c690
+# Mon, 30 Nov 2026 19:42:14 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 18 Nov 2026 21:41:13 GMT
+# Mon, 30 Nov 2026 19:42:14 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 18 Nov 2026 21:41:13 GMT
+# Mon, 30 Nov 2026 19:42:14 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 18 Nov 2026 21:41:13 GMT
+# Mon, 30 Nov 2026 19:42:14 GMT
 RUN set -eux;     microdnf install -y         gzip         tar         binutils         tzdata         wget         ca-certificates         openssl         fontconfig         glibc-langpack-en         gnupg2     ;     microdnf clean all # buildkit
-# Wed, 18 Nov 2026 21:41:13 GMT
-ENV JAVA_VERSION=jdk-17.0.21+9
-# Wed, 18 Nov 2026 21:41:20 GMT
-RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          ESUM='3e4eca7ead088f080af1476007decf010a240a1eb4e1e78c54fa32fbcc347084';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21_9.tar.gz';          ;;        ppc64le)          ESUM='9f031f48f66350b0b976354738eac984e4863f7205cb7a1a2130272a84bb64e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21_9.tar.gz';          ;;        s390x)          ESUM='5e64213ad83d6f8bbdf565050b1d8f623b46cab18efe8143a2177c4ceb7a6083';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21_9.tar.gz';          ;;        x86_64)          ESUM='8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip; # buildkit
-# Wed, 18 Nov 2026 21:41:21 GMT
+# Mon, 30 Nov 2026 19:42:14 GMT
+ENV JAVA_VERSION=jdk-17.0.21.1+2
+# Mon, 30 Nov 2026 19:44:31 GMT
+RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64le)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        x86_64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip; # buildkit
+# Mon, 30 Nov 2026 19:44:32 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 18 Nov 2026 21:41:21 GMT
+# Mon, 30 Nov 2026 19:44:32 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 18 Nov 2026 21:41:21 GMT
+# Mon, 30 Nov 2026 19:44:32 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 18 Nov 2026 21:41:21 GMT
+# Mon, 30 Nov 2026 19:44:32 GMT
 CMD ["jshell"]
-# Wed, 18 Nov 2026 21:53:00 GMT
+# Mon, 30 Nov 2026 21:31:41 GMT
 CMD ["gradle"]
-# Wed, 18 Nov 2026 21:53:00 GMT
+# Mon, 30 Nov 2026 21:31:41 GMT
 ENV GRADLE_HOME=/opt/gradle
-# Wed, 18 Nov 2026 21:53:00 GMT
+# Mon, 30 Nov 2026 21:31:41 GMT
 RUN set -o errexit -o nounset     && echo "Adding gradle user and group"     && groupadd --system --gid 101 gradle     && useradd --system --gid gradle --uid 101 --shell /bin/bash --create-home gradle     && mkdir /home/gradle/.gradle     && chown --recursive gradle:gradle /home/gradle     && chmod --recursive o+rwx /home/gradle         && echo "Symlinking root Gradle cache to gradle Gradle cache"     && ln --symbolic /home/gradle/.gradle /root/.gradle # buildkit
-# Wed, 18 Nov 2026 21:53:00 GMT
+# Mon, 30 Nov 2026 21:31:41 GMT
 VOLUME [/home/gradle/.gradle]
-# Wed, 18 Nov 2026 21:53:00 GMT
+# Mon, 30 Nov 2026 21:31:41 GMT
 WORKDIR /home/gradle
-# Wed, 18 Nov 2026 21:53:05 GMT
+# Mon, 30 Nov 2026 21:31:51 GMT
 RUN set -o errexit -o nounset     && microdnf install -y         make         curl-minimal         wget         tar                 findutils                 unzip         which                 git         git-lfs         subversion     && microdnf clean all         && echo "Testing common utilities"     && which awk     && which curl     && which cut     && which grep     && which gunzip     && which sha256sum     && which sed     && which tar     && which tr     && which unzip     && which wget         && echo "Testing VCSes"     && which git     && which git-lfs     && which svn # buildkit
-# Wed, 18 Nov 2026 21:53:05 GMT
-ENV GRADLE_VERSION=9.9.1
-# Wed, 18 Nov 2026 21:53:05 GMT
-ARG GRADLE_DOWNLOAD_SHA256=d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228
-# Wed, 18 Nov 2026 21:53:08 GMT
-# ARGS: GRADLE_DOWNLOAD_SHA256=d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228
+# Mon, 30 Nov 2026 21:31:51 GMT
+ENV GRADLE_VERSION=9.9.3
+# Mon, 30 Nov 2026 21:31:51 GMT
+ARG GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
+# Mon, 30 Nov 2026 21:31:55 GMT
+# ARGS: GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
 RUN set -o errexit -o nounset     && echo "Downloading Gradle"     && wget --no-verbose --output-document=gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"         && echo "Checking Gradle download hash"     && echo "${GRADLE_DOWNLOAD_SHA256} *gradle.zip" | sha256sum --check -         && echo "Installing Gradle"     && unzip gradle.zip     && rm gradle.zip     && mv "gradle-${GRADLE_VERSION}" "${GRADLE_HOME}/"     && ln --symbolic "${GRADLE_HOME}/bin/gradle" /usr/bin/gradle # buildkit
-# Wed, 18 Nov 2026 21:53:08 GMT
+# Mon, 30 Nov 2026 21:31:55 GMT
 USER gradle
-# Wed, 18 Nov 2026 21:53:08 GMT
-# ARGS: GRADLE_DOWNLOAD_SHA256=d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228
+# Mon, 30 Nov 2026 21:31:55 GMT
+# ARGS: GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
 RUN set -o errexit -o nounset     && echo "Testing Gradle installation"     && gradle --stacktrace --debug --version # buildkit
-# Wed, 18 Nov 2026 21:53:08 GMT
+# Mon, 30 Nov 2026 21:31:55 GMT
 USER root
 ```
 
 -	Layers:
-	-	`sha256:6f85c5180a9a251e7d4c9d164a6aa67da866626553b8733b92ea6191f8d7f9f7`  
-		Last Modified: Wed, 18 Nov 2026 16:46:54 GMT  
-		Size: 33.1 MB (33105939 bytes)  
+	-	`sha256:16a7622b10038f372ff7d46da684e3e1ab3565f4760320adfafdae2b1af5e869`  
+		Last Modified: Sat, 21 Nov 2026 00:28:05 GMT  
+		Size: 33.0 MB (33048313 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4acf0ab2156b43634ad806003dc4d92153ef23b8e8777336a44fdb8b92bd19a3`  
-		Last Modified: Wed, 18 Nov 2026 21:41:40 GMT  
-		Size: 38.0 MB (37956256 bytes)  
+	-	`sha256:f056a2977ff6afcf2864ad81e8a00050d96b85eb2fc3862e50ebeaee819f3454`  
+		Last Modified: Mon, 30 Nov 2026 19:42:37 GMT  
+		Size: 38.0 MB (37960485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:751df661cb20453fc15c527551a7cde34c92f42ced6d4bc0ace4f51e2ab200dc`  
-		Last Modified: Wed, 18 Nov 2026 21:41:42 GMT  
-		Size: 145.0 MB (144966400 bytes)  
+	-	`sha256:064ebcb5f89bfa129357a55ccc23f0e6e2c873c1e1dd2223ba1cdc7b06d4f3bb`  
+		Last Modified: Mon, 30 Nov 2026 19:44:52 GMT  
+		Size: 145.0 MB (144999653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9bca679fd4f97711c0d93f29a563375455fec42d4b2ab828c203610b13f05f37`  
-		Last Modified: Wed, 18 Nov 2026 21:41:38 GMT  
-		Size: 128.0 B  
+	-	`sha256:24ee0bea592935c1480d9cd5ae8adf382279c18498e8363119f81001f09b8b6a`  
+		Last Modified: Mon, 30 Nov 2026 19:44:49 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e6788fe8029b3050d39665d84e7ebc1cd62ef59222ff507ad8e671e7c2595f7`  
-		Last Modified: Wed, 18 Nov 2026 21:41:38 GMT  
-		Size: 2.5 KB (2472 bytes)  
+	-	`sha256:ad58204ad1886ca72b7b8c1d6431c713c6f075dc710193c62d13e585bd6ef71e`  
+		Last Modified: Mon, 30 Nov 2026 19:44:49 GMT  
+		Size: 2.5 KB (2471 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:31cfd764a2d86a8d1db3c5fc6e95b0c3ff26c0adc550419a981663fc96ef28d0`  
-		Last Modified: Wed, 18 Nov 2026 21:53:27 GMT  
-		Size: 1.6 KB (1584 bytes)  
+	-	`sha256:b1e86322af43ad81be40edbc5ff3307ab37de4b4489540167649c526a359cd07`  
+		Last Modified: Mon, 30 Nov 2026 21:32:14 GMT  
+		Size: 1.6 KB (1585 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba2fc2f2a61441afdfaf453f9f406378dd98cae0bd98d297726e5346767df0aa`  
-		Last Modified: Wed, 18 Nov 2026 21:53:29 GMT  
-		Size: 39.7 MB (39727803 bytes)  
+	-	`sha256:bf8a84302b87d3dee99600ebf9018cadf631d4a97b092d74c39de30a66f27277`  
+		Last Modified: Mon, 30 Nov 2026 21:32:16 GMT  
+		Size: 39.7 MB (39747202 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eec6c0eba16178dd6d294bb0b3d36aea5b5fd9066c5d37154278620217925b37`  
-		Last Modified: Wed, 18 Nov 2026 21:53:32 GMT  
-		Size: 134.8 MB (134820905 bytes)  
+	-	`sha256:680491295486a7adab13091210aed6f3d255077547240c33ad5b8b52a8d169f4`  
+		Last Modified: Mon, 30 Nov 2026 21:32:19 GMT  
+		Size: 134.9 MB (134870641 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7651c013a3d09b1e18eeb3e317d3b47e7bb0473650d442c12beaff67995ec57`  
-		Last Modified: Wed, 18 Nov 2026 21:53:27 GMT  
+	-	`sha256:20741a72c132da57d90c6d9c33d4e678ff98dbba3ff312aa4875e74f9ea6eee5`  
+		Last Modified: Mon, 30 Nov 2026 21:32:14 GMT  
 		Size: 29.3 KB (29335 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `gradle:jdk17-ubi10` - unknown; unknown
 
 ```console
-$ docker pull gradle@sha256:cf70da59c6b2afaab2617fe653449c886e88945ebfcc9a6ad0e508623f6631a8
+$ docker pull gradle@sha256:a3afbab824930ee60a4eba81163ea4616efe343666276c3f63d651887b31e336
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7109007 bytes)**  
+-	Total Size: **7.1 MB (7109035 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5a067e0dc9d0a13d9b5ac8b36e4cafb4a20515b7c3bb7dd47c08b9282b47d764`
+-	Image ID: `sha256:5858183aad446b90cee23b699a3d2e5d7eb586fedea30619ee5902729abe0214`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:63d105dd1a00d8ab17617fbf8dc2e26515c7d0dbb97c28f8b2b89e6b0e5013aa`  
-		Last Modified: Wed, 18 Nov 2026 21:53:27 GMT  
-		Size: 7.1 MB (7084359 bytes)  
+	-	`sha256:e46fbf08ec0a39931a2cb881ffcc9e9a5e2979335e37217a2bb18401534f6461`  
+		Last Modified: Mon, 30 Nov 2026 21:32:15 GMT  
+		Size: 7.1 MB (7084379 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:89c3d2269fc7b53f6781a88530a218d7152a4f290306c728d937f7312d2352f6`  
-		Last Modified: Wed, 18 Nov 2026 21:53:27 GMT  
-		Size: 24.6 KB (24648 bytes)  
+	-	`sha256:ce257b77115402134a285e484d35e8850ebe91f4e55405897d77477831557db9`  
+		Last Modified: Mon, 30 Nov 2026 21:32:14 GMT  
+		Size: 24.7 KB (24656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `gradle:jdk17-ubi10` - linux; ppc64le
@@ -510,13 +510,13 @@ $ docker pull gradle@sha256:d4a8cc8ead6bf7607276002f3ece81a443230747c1cc270c8528
 ### `gradle:jdk17-ubi10` - linux; s390x
 
 ```console
-$ docker pull gradle@sha256:4ee4852c6535516a6c62a35505bb99b49bb641549b7b0a185da4855f0c7506a9
+$ docker pull gradle@sha256:dac9983c2d81d63e9ab1e50a3a981c1de34bc78a678ea6c3399fa7a08d46b12c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **386.0 MB (386020204 bytes)**  
+-	Total Size: **386.0 MB (386031329 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aabbbddd2d76ee32754f8f1e468d547f724f7f6025b06eb7a2f2023df4d9eda2`
+-	Image ID: `sha256:7cb825d4f9527c29c750095e4cc0348f10941ddeeb3d1fb3dfb4460749a560bb`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["gradle"]`
 
@@ -557,51 +557,51 @@ COPY dir:ce8c7616fd3133801f989904333a38e0250534168adf63c4608906babe0ddb07 in /us
 COPY dir:ce8c7616fd3133801f989904333a38e0250534168adf63c4608906babe0ddb07 in /root/buildinfo/      
 # Fri, 20 Nov 2026 18:41:37 GMT
 LABEL "org.opencontainers.image.created"="2026-11-20T18:40:13Z" "org.opencontainers.image.revision"="0b769d32f2673a0a3230de4ecb28b42ea251c690" "build-date"="2026-11-20T18:40:13Z" "architecture"="s390x" "vcs-ref"="0b769d32f2673a0a3230de4ecb28b42ea251c690" "vcs-type"="git" "release"="1795196920"org.opencontainers.image.created=2026-11-20T18:40:13Z,org.opencontainers.image.revision=0b769d32f2673a0a3230de4ecb28b42ea251c690
-# Mon, 23 Nov 2026 22:05:53 GMT
+# Mon, 23 Nov 2026 22:06:53 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 23 Nov 2026 22:05:53 GMT
+# Mon, 23 Nov 2026 22:06:53 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 23 Nov 2026 22:05:53 GMT
+# Mon, 23 Nov 2026 22:06:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Mon, 23 Nov 2026 22:05:53 GMT
+# Mon, 23 Nov 2026 22:06:53 GMT
 RUN set -eux;     microdnf install -y         gzip         tar         binutils         tzdata         wget         ca-certificates         openssl         fontconfig         glibc-langpack-en         gnupg2     ;     microdnf clean all # buildkit
-# Mon, 23 Nov 2026 22:05:53 GMT
+# Mon, 23 Nov 2026 22:06:53 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Mon, 23 Nov 2026 22:06:00 GMT
-RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          echo "Temurin ${JAVA_VERSION} binary for ${ARCH} is not available yet; retry after it is published upstream.";          exit 1;          ;;        ppc64le)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        x86_64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip; # buildkit
-# Mon, 23 Nov 2026 22:06:01 GMT
+# Mon, 30 Nov 2026 19:42:24 GMT
+RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          ESUM='1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64le)          ESUM='63cc39d8a774a913126117b78ae937e14be148784d48ee374e73b9ae100f2226';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='5eb485f9c907d87aab0523cf8c08a68648ebafe102d0076fed87ce5cf95ee1e2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        x86_64)          ESUM='0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip; # buildkit
+# Mon, 30 Nov 2026 19:42:25 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Mon, 23 Nov 2026 22:06:01 GMT
+# Mon, 30 Nov 2026 19:42:25 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 22:06:01 GMT
+# Mon, 30 Nov 2026 19:42:25 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 23 Nov 2026 22:06:01 GMT
+# Mon, 30 Nov 2026 19:42:25 GMT
 CMD ["jshell"]
-# Mon, 23 Nov 2026 22:10:20 GMT
+# Mon, 30 Nov 2026 21:25:58 GMT
 CMD ["gradle"]
-# Mon, 23 Nov 2026 22:10:20 GMT
+# Mon, 30 Nov 2026 21:25:58 GMT
 ENV GRADLE_HOME=/opt/gradle
-# Mon, 23 Nov 2026 22:10:20 GMT
+# Mon, 30 Nov 2026 21:25:58 GMT
 RUN set -o errexit -o nounset     && echo "Adding gradle user and group"     && groupadd --system --gid 101 gradle     && useradd --system --gid gradle --uid 101 --shell /bin/bash --create-home gradle     && mkdir /home/gradle/.gradle     && chown --recursive gradle:gradle /home/gradle     && chmod --recursive o+rwx /home/gradle         && echo "Symlinking root Gradle cache to gradle Gradle cache"     && ln --symbolic /home/gradle/.gradle /root/.gradle # buildkit
-# Mon, 23 Nov 2026 22:10:20 GMT
+# Mon, 30 Nov 2026 21:25:58 GMT
 VOLUME [/home/gradle/.gradle]
-# Mon, 23 Nov 2026 22:10:20 GMT
+# Mon, 30 Nov 2026 21:25:58 GMT
 WORKDIR /home/gradle
-# Mon, 23 Nov 2026 22:10:27 GMT
+# Mon, 30 Nov 2026 21:26:03 GMT
 RUN set -o errexit -o nounset     && microdnf install -y         make         curl-minimal         wget         tar                 findutils                 unzip         which                 git         git-lfs         subversion     && microdnf clean all         && echo "Testing common utilities"     && which awk     && which curl     && which cut     && which grep     && which gunzip     && which sha256sum     && which sed     && which tar     && which tr     && which unzip     && which wget         && echo "Testing VCSes"     && which git     && which git-lfs     && which svn # buildkit
-# Mon, 23 Nov 2026 22:10:27 GMT
-ENV GRADLE_VERSION=9.9.2
-# Mon, 23 Nov 2026 22:10:27 GMT
-ARG GRADLE_DOWNLOAD_SHA256=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b
-# Mon, 23 Nov 2026 22:10:32 GMT
-# ARGS: GRADLE_DOWNLOAD_SHA256=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b
+# Mon, 30 Nov 2026 21:26:03 GMT
+ENV GRADLE_VERSION=9.9.3
+# Mon, 30 Nov 2026 21:26:03 GMT
+ARG GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
+# Mon, 30 Nov 2026 21:26:08 GMT
+# ARGS: GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
 RUN set -o errexit -o nounset     && echo "Downloading Gradle"     && wget --no-verbose --output-document=gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"         && echo "Checking Gradle download hash"     && echo "${GRADLE_DOWNLOAD_SHA256} *gradle.zip" | sha256sum --check -         && echo "Installing Gradle"     && unzip gradle.zip     && rm gradle.zip     && mv "gradle-${GRADLE_VERSION}" "${GRADLE_HOME}/"     && ln --symbolic "${GRADLE_HOME}/bin/gradle" /usr/bin/gradle # buildkit
-# Mon, 23 Nov 2026 22:10:32 GMT
+# Mon, 30 Nov 2026 21:26:08 GMT
 USER gradle
-# Mon, 23 Nov 2026 22:10:33 GMT
-# ARGS: GRADLE_DOWNLOAD_SHA256=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b
+# Mon, 30 Nov 2026 21:26:09 GMT
+# ARGS: GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
 RUN set -o errexit -o nounset     && echo "Testing Gradle installation"     && gradle --stacktrace --debug --version # buildkit
-# Mon, 23 Nov 2026 22:10:33 GMT
+# Mon, 30 Nov 2026 21:26:09 GMT
 USER root
 ```
 
@@ -610,63 +610,63 @@ USER root
 		Last Modified: Sat, 21 Nov 2026 00:28:14 GMT  
 		Size: 34.8 MB (34842541 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e4aeb8656adda87810d5ef682d1a2066b8164851f5776e9090e516f6c3aef11`  
-		Last Modified: Mon, 23 Nov 2026 22:06:29 GMT  
-		Size: 38.4 MB (38420595 bytes)  
+	-	`sha256:8f5a6d0a137058e9c22a1c0df2019f4a23a8db91465d2beb28c3972ee5f0f5f3`  
+		Last Modified: Mon, 23 Nov 2026 22:07:19 GMT  
+		Size: 38.4 MB (38420525 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f007e6e9d7be331904798473a2a6aab9b785544d8c13ecb1355b7874b2718c4b`  
-		Last Modified: Mon, 23 Nov 2026 22:06:32 GMT  
-		Size: 135.4 MB (135418900 bytes)  
+	-	`sha256:2fdcef492ddb9659a55119a724bf147fa7963fa08c70524e26eeb56ae7ecaded`  
+		Last Modified: Mon, 30 Nov 2026 19:42:51 GMT  
+		Size: 135.4 MB (135418911 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:af0a71054b3f9ce2253e31abbc1e5e9bf672b52c4eeeb893d3ed6e19ab82b700`  
-		Last Modified: Mon, 23 Nov 2026 22:06:23 GMT  
-		Size: 130.0 B  
+	-	`sha256:080814b56e97d71aac93be37b0ce3f7ea9df668e3b2e20fbb29e03bfdcfee3d8`  
+		Last Modified: Mon, 30 Nov 2026 19:42:48 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:156c502e41a657ec9825b1e2f0f517490b409f2339211503b83e486301a7a762`  
-		Last Modified: Mon, 23 Nov 2026 22:06:28 GMT  
-		Size: 2.5 KB (2471 bytes)  
+	-	`sha256:18ec808a409538c89b5c279cb1170f35be8f2cfc91a33ba9d103502efa0a8e72`  
+		Last Modified: Mon, 30 Nov 2026 19:42:48 GMT  
+		Size: 2.5 KB (2472 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32e310002629f6931865b922a62cd3805458954634763e864eac1a7a90b4eaab`  
-		Last Modified: Mon, 23 Nov 2026 22:11:03 GMT  
-		Size: 1.6 KB (1584 bytes)  
+	-	`sha256:9b83d9c5629c78c26daf35b4e79549c3410fd04f8029f7f526c8bbb8ae6020d0`  
+		Last Modified: Mon, 30 Nov 2026 21:26:40 GMT  
+		Size: 1.6 KB (1587 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a226dd46a1fe5a8a9a49b5fab3b88d3555e2ff8e3454f896a9e57fe85fdae64`  
-		Last Modified: Mon, 23 Nov 2026 22:11:05 GMT  
-		Size: 42.5 MB (42462819 bytes)  
+	-	`sha256:0dfccf2d4aabc6ce0b2229e491bc5a808463198aba473d1fe677cecd1c5f165c`  
+		Last Modified: Mon, 30 Nov 2026 21:26:42 GMT  
+		Size: 42.5 MB (42474115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ebd7d6a39be328867f97a90fb5b1226ec8a4b4cb09b74ae8aac96ae1e1fe040e`  
-		Last Modified: Mon, 23 Nov 2026 22:11:07 GMT  
-		Size: 134.9 MB (134870756 bytes)  
+	-	`sha256:3fa5e69b3577880ec075949013996361515274fe32be6cd2e45690546087fa48`  
+		Last Modified: Mon, 30 Nov 2026 21:26:43 GMT  
+		Size: 134.9 MB (134870643 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dca0c356095edee42057a52363929c6959052d92e8b539524afb29bf250ef901`  
-		Last Modified: Mon, 23 Nov 2026 22:11:03 GMT  
-		Size: 376.0 B  
+	-	`sha256:9daba2a414115f06eb9c766cf4a594ad1c528f908b9549c45de8163870aea269`  
+		Last Modified: Mon, 30 Nov 2026 21:26:40 GMT  
+		Size: 375.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `gradle:jdk17-ubi10` - unknown; unknown
 
 ```console
-$ docker pull gradle@sha256:9bd83de63996d7bf3aa1ef77d093171f58fb601d5f907ffa13b631e2f282f45d
+$ docker pull gradle@sha256:b64f17b77c4178d734ccab82977b28771c833292d383145a09b72ca44e303f3f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7089979 bytes)**  
+-	Total Size: **7.1 MB (7092373 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:43ab451e9b8593a10d2de6126e608c1dfcf6b070393fe33efa073ede1c4c704a`
+-	Image ID: `sha256:bd8fde19797862b4de884dffa83c1c97cfdf8cf974057a08eec0295bb3b8a503`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f2c120bd6b826636393a13af337776df2bdea946b1eea4d1c8e0d9e79bc9a00d`  
-		Last Modified: Mon, 23 Nov 2026 22:11:04 GMT  
-		Size: 7.1 MB (7065524 bytes)  
+	-	`sha256:0387a996f426590643154b7a5e0167bfd80f4bb41557c7e6710b65df0732577b`  
+		Last Modified: Mon, 30 Nov 2026 21:26:40 GMT  
+		Size: 7.1 MB (7067916 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:99ee6ed2e463dfe0ed75c55e442cd8d22808394d9efd1c0d3acc89122d791798`  
-		Last Modified: Mon, 23 Nov 2026 22:11:03 GMT  
-		Size: 24.5 KB (24455 bytes)  
+	-	`sha256:c0513be9555e5e960aa0a7686a2da68b5ab5a5c3d4ed03f8c6e65d72ac3767f2`  
+		Last Modified: Mon, 30 Nov 2026 21:26:40 GMT  
+		Size: 24.5 KB (24457 bytes)  
 		MIME: application/vnd.in-toto+json
