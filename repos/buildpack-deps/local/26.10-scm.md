@@ -273,13 +273,9 @@ Licenses: (parsed from: `/usr/share/doc/ca-certificates/copyright`)
 - `GPL-2+`
 - `MPL-2.0`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris ca-certificates=20260816ubuntu0.26.10.2
-'http://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.26.10.2.tar.xz' ca-certificates_20260816ubuntu0.26.10.2.tar.xz 272412 SHA512:5437719e9c7df261d2ed735b3b24d59cffd40dfdf51ff682b1eba3b9078b4384e94789378bf8a66c87ab6f8310aa00ea5c26fd26a9a60c0b570feec07649aca1
-'http://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.26.10.2.dsc' ca-certificates_20260816ubuntu0.26.10.2.dsc 1876 SHA512:93e91c6058d552279123b30eb1f341a8f13ef72dca173bb765e2cbe474f360747c6e14d566a908060ef71d3f67f19c043ca960a867524dfdccc034b842eb67eb
-```
 
 ### `dpkg` source package: `cdebconf=0.280ubuntu1`
 

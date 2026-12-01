@@ -269,19 +269,13 @@ Licenses: (parsed from: `/usr/share/doc/ca-certificates/copyright`)
 - `GPL-2+`
 - `MPL-2.0`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris ca-certificates=20261123
-'http://deb.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20261123.dsc' ca-certificates_20261123.dsc 1766 SHA256:7f734df07a2a5ff08c8382b275299a2b4b8e1f9a89a23a414b04517cabccbc8a
-'http://deb.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20261123.tar.xz' ca-certificates_20261123.tar.xz 269920 SHA256:ca7c16b757f342d34248874edf40e15a85d6dcf221b7e2ef2fe026e4fa4c6a51
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/ca-certificates/20261123/
 
-- https://sources.debian.net/src/ca-certificates/20261123/ (for browsing the source)
-- https://sources.debian.net/src/ca-certificates/20261123/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/ca-certificates/20261123/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `cdebconf=0.283`
 
@@ -362,21 +356,13 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris curl=8.24.0~rc1-1
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc1-1.dsc' curl_8.24.0~rc1-1.dsc 3601 SHA256:62355c6b52e3f663e02a2762b279018f765e95d3a49433331dd1758a2f4b452a
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc1.orig.tar.xz' curl_8.24.0~rc1.orig.tar.xz 3002820 SHA256:ce1bb9e406e13232034cc48e75b7b9577cc195cfbbe927374222b62b71946022
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc1.orig.tar.xz.asc' curl_8.24.0~rc1.orig.tar.xz.asc 488 SHA256:30c5ab360c963c1f5200bc65d05a62f59c7c335973d2c809f084f0c5698daa8b
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc1-1.debian.tar.xz' curl_8.24.0~rc1-1.debian.tar.xz 65592 SHA256:50dc6cead7f44221ff92c76ee9a6340f1c5277811b3cec33f1dc8f06497a1b88
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/curl/8.24.0~rc1-1/
 
-- https://sources.debian.net/src/curl/8.24.0~rc1-1/ (for browsing the source)
-- https://sources.debian.net/src/curl/8.24.0~rc1-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/curl/8.24.0~rc1-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-12`
 
@@ -404,20 +390,13 @@ Licenses: (parsed from: `/usr/share/doc/libsasl2-2/copyright`, `/usr/share/doc/l
 - `OpenLDAP`
 - `RSA-MD`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris cyrus-sasl2=2.1.28+dfsg1-12
-'http://deb.debian.org/debian/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1-12.dsc' cyrus-sasl2_2.1.28+dfsg1-12.dsc 3484 SHA256:caf1da13a075f72af055d3f2c658bec5d9e484202cb0e7c85755e7b6cdc9eb7d
-'http://deb.debian.org/debian/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1.orig.tar.xz' cyrus-sasl2_2.1.28+dfsg1.orig.tar.xz 794540 SHA256:e796a5d85d1a85e1b433d43504e467f9075c7ebc0b45730a3996cf11b1deada4
-'http://deb.debian.org/debian/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1-12.debian.tar.xz' cyrus-sasl2_2.1.28+dfsg1-12.debian.tar.xz 104996 SHA256:5aef55aa41fad421aed3fa1cf1f79ecb9db82534220c6211d64383ae5f39e20f
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/cyrus-sasl2/2.1.28+dfsg1-12/
 
-- https://sources.debian.net/src/cyrus-sasl2/2.1.28+dfsg1-12/ (for browsing the source)
-- https://sources.debian.net/src/cyrus-sasl2/2.1.28+dfsg1-12/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/cyrus-sasl2/2.1.28+dfsg1-12/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `dash=0.5.12-13`
 

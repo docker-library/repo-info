@@ -2022,20 +2022,13 @@ Licenses: (parsed from: `/usr/share/doc/imagemagick/copyright`, `/usr/share/doc/
 - `TatcherUlrichPublicDomain`
 - `aclocal`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris imagemagick=8:6.9.11.60+dfsg-1.6+deb12u15
-'http://deb.debian.org/debian-security/pool/updates/main/i/imagemagick/imagemagick_6.9.11.60%2bdfsg-1.6%2bdeb12u15.dsc' imagemagick_6.9.11.60+dfsg-1.6+deb12u15.dsc 5134 SHA256:c8fb538194c75c508295e9aeabcce8f217fd8c81e8459e22a29115f5eb5c0882
-'http://deb.debian.org/debian-security/pool/updates/main/i/imagemagick/imagemagick_6.9.11.60%2bdfsg.orig.tar.xz' imagemagick_6.9.11.60+dfsg.orig.tar.xz 9395144 SHA256:472fb516df842ee9c819ed80099c188463b9e961303511c36ae24d0eaa8959c4
-'http://deb.debian.org/debian-security/pool/updates/main/i/imagemagick/imagemagick_6.9.11.60%2bdfsg-1.6%2bdeb12u15.debian.tar.xz' imagemagick_6.9.11.60+dfsg-1.6+deb12u15.debian.tar.xz 435396 SHA256:0b282be6c747d29034dcb6b0b817a1d2023bedfba99a611dda73f0b0af7accb5
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/imagemagick/8:6.9.11.60+dfsg-1.6+deb12u15/
 
-- https://sources.debian.net/src/imagemagick/8:6.9.11.60+dfsg-1.6+deb12u15/ (for browsing the source)
-- https://sources.debian.net/src/imagemagick/8:6.9.11.60+dfsg-1.6+deb12u15/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/imagemagick/8:6.9.11.60+dfsg-1.6+deb12u15/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `imath=3.1.6-1`
 
@@ -2490,20 +2483,13 @@ Licenses: (parsed from: `/usr/share/doc/libde265-0/copyright`)
 - `other-1`
 - `public-domain-1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libde265=1.0.11-1+deb12u3
-'http://deb.debian.org/debian-security/pool/updates/main/libd/libde265/libde265_1.0.11-1%2bdeb12u3.dsc' libde265_1.0.11-1+deb12u3.dsc 2221 SHA256:16f23e3613dae4a6d5a25be5a884448d61963628118d0508111052b715a48544
-'http://deb.debian.org/debian-security/pool/updates/main/libd/libde265/libde265_1.0.11.orig.tar.gz' libde265_1.0.11.orig.tar.gz 845996 SHA256:2f8f12cabbdb15e53532b7c1eb964d4e15d444db1be802505e6ac97a25035bab
-'http://deb.debian.org/debian-security/pool/updates/main/libd/libde265/libde265_1.0.11-1%2bdeb12u3.debian.tar.xz' libde265_1.0.11-1+deb12u3.debian.tar.xz 28308 SHA256:ccdd55e4bf2aa04155de5d00fbc677e4cf620d961fd4584a43a37f13993d0f94
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libde265/1.0.11-1+deb12u3/
 
-- https://sources.debian.net/src/libde265/1.0.11-1+deb12u3/ (for browsing the source)
-- https://sources.debian.net/src/libde265/1.0.11-1+deb12u3/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libde265/1.0.11-1+deb12u3/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libdeflate=1.14-1`
 

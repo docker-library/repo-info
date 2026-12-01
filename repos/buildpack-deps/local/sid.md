@@ -489,19 +489,13 @@ Licenses: (parsed from: `/usr/share/doc/ca-certificates/copyright`)
 - `GPL-2+`
 - `MPL-2.0`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris ca-certificates=20261123
-'http://deb.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20261123.dsc' ca-certificates_20261123.dsc 1766 SHA256:7f734df07a2a5ff08c8382b275299a2b4b8e1f9a89a23a414b04517cabccbc8a
-'http://deb.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20261123.tar.xz' ca-certificates_20261123.tar.xz 269920 SHA256:ca7c16b757f342d34248874edf40e15a85d6dcf221b7e2ef2fe026e4fa4c6a51
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/ca-certificates/20261123/
 
-- https://sources.debian.net/src/ca-certificates/20261123/ (for browsing the source)
-- https://sources.debian.net/src/ca-certificates/20261123/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/ca-certificates/20261123/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `cairo=1.18.6-1`
 
@@ -609,21 +603,13 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris curl=8.24.0~rc1-1
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc1-1.dsc' curl_8.24.0~rc1-1.dsc 3601 SHA256:62355c6b52e3f663e02a2762b279018f765e95d3a49433331dd1758a2f4b452a
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc1.orig.tar.xz' curl_8.24.0~rc1.orig.tar.xz 3002820 SHA256:ce1bb9e406e13232034cc48e75b7b9577cc195cfbbe927374222b62b71946022
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc1.orig.tar.xz.asc' curl_8.24.0~rc1.orig.tar.xz.asc 488 SHA256:30c5ab360c963c1f5200bc65d05a62f59c7c335973d2c809f084f0c5698daa8b
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc1-1.debian.tar.xz' curl_8.24.0~rc1-1.debian.tar.xz 65592 SHA256:50dc6cead7f44221ff92c76ee9a6340f1c5277811b3cec33f1dc8f06497a1b88
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/curl/8.24.0~rc1-1/
 
-- https://sources.debian.net/src/curl/8.24.0~rc1-1/ (for browsing the source)
-- https://sources.debian.net/src/curl/8.24.0~rc1-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/curl/8.24.0~rc1-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-12`
 
@@ -651,20 +637,13 @@ Licenses: (parsed from: `/usr/share/doc/libsasl2-2/copyright`, `/usr/share/doc/l
 - `OpenLDAP`
 - `RSA-MD`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris cyrus-sasl2=2.1.28+dfsg1-12
-'http://deb.debian.org/debian/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1-12.dsc' cyrus-sasl2_2.1.28+dfsg1-12.dsc 3484 SHA256:caf1da13a075f72af055d3f2c658bec5d9e484202cb0e7c85755e7b6cdc9eb7d
-'http://deb.debian.org/debian/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1.orig.tar.xz' cyrus-sasl2_2.1.28+dfsg1.orig.tar.xz 794540 SHA256:e796a5d85d1a85e1b433d43504e467f9075c7ebc0b45730a3996cf11b1deada4
-'http://deb.debian.org/debian/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1-12.debian.tar.xz' cyrus-sasl2_2.1.28+dfsg1-12.debian.tar.xz 104996 SHA256:5aef55aa41fad421aed3fa1cf1f79ecb9db82534220c6211d64383ae5f39e20f
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/cyrus-sasl2/2.1.28+dfsg1-12/
 
-- https://sources.debian.net/src/cyrus-sasl2/2.1.28+dfsg1-12/ (for browsing the source)
-- https://sources.debian.net/src/cyrus-sasl2/2.1.28+dfsg1-12/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/cyrus-sasl2/2.1.28+dfsg1-12/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `dash=0.5.12-13`
 
@@ -906,20 +885,13 @@ Licenses: (parsed from: `/usr/share/doc/libdjvulibre-dev/copyright`, `/usr/share
 
 - `GPL-2`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris djvulibre=3.5.30.1-1
-'http://deb.debian.org/debian/pool/main/d/djvulibre/djvulibre_3.5.30.1-1.dsc' djvulibre_3.5.30.1-1.dsc 1797 SHA256:bb4ec42df6bb08caefdc375e25e37a95c92e3aa87d12d7666a1b813c38a5e4fc
-'http://deb.debian.org/debian/pool/main/d/djvulibre/djvulibre_3.5.30.1.orig.tar.xz' djvulibre_3.5.30.1.orig.tar.xz 2959780 SHA256:e38eae20427fa7b17787482f1dd00e88b173913d59f5f8bc5175ee40a02872f2
-'http://deb.debian.org/debian/pool/main/d/djvulibre/djvulibre_3.5.30.1-1.debian.tar.xz' djvulibre_3.5.30.1-1.debian.tar.xz 20084 SHA256:f3db4b2e9b533e834ae6793b96fdf0c2deeca1d6f8dad4ab05679865ab89432e
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/djvulibre/3.5.30.1-1/
 
-- https://sources.debian.net/src/djvulibre/3.5.30.1-1/ (for browsing the source)
-- https://sources.debian.net/src/djvulibre/3.5.30.1-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/djvulibre/3.5.30.1-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `dpkg=1.23.12`
 
@@ -1036,20 +1008,13 @@ Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`)
 
 - `MIT`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris expat=2.11.0-1
-'http://deb.debian.org/debian/pool/main/e/expat/expat_2.11.0-1.dsc' expat_2.11.0-1.dsc 1977 SHA256:2a206f0229fb60ecc35675e0a78a8e94213a1d09c4777f905851b37ab2462aa5
-'http://deb.debian.org/debian/pool/main/e/expat/expat_2.11.0.orig.tar.gz' expat_2.11.0.orig.tar.gz 8519306 SHA256:4b85df712560046e50a272887c0d558ad0c58528dd49fd40cae3630993d4e813
-'http://deb.debian.org/debian/pool/main/e/expat/expat_2.11.0-1.debian.tar.xz' expat_2.11.0-1.debian.tar.xz 14604 SHA256:e2d54528a3f2dbc534cdf918b4b7933cf47b81c2dfe69bae5f15a1c471db8748
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/expat/2.11.0-1/
 
-- https://sources.debian.net/src/expat/2.11.0-1/ (for browsing the source)
-- https://sources.debian.net/src/expat/2.11.0-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/expat/2.11.0-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `fftw3=3.3.11-1`
 
@@ -1925,20 +1890,13 @@ Licenses: (parsed from: `/usr/share/doc/imagemagick/copyright`, `/usr/share/doc/
 - `Perllikelicence`
 - `aclocal`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris imagemagick=8:7.1.2.36+dfsg1-1
-'http://deb.debian.org/debian/pool/main/i/imagemagick/imagemagick_7.1.2.36%2bdfsg1-1.dsc' imagemagick_7.1.2.36+dfsg1-1.dsc 5227 SHA256:afb7d9720e1ce78ced2479fab5dd49f98cb4d2a14eb566015967b606c0bc3891
-'http://deb.debian.org/debian/pool/main/i/imagemagick/imagemagick_7.1.2.36%2bdfsg1.orig.tar.xz' imagemagick_7.1.2.36+dfsg1.orig.tar.xz 10304880 SHA256:5c5fef84cd3c98fe39d61ec40b6dcbc5392b9e9cca390fd82d36fe675d6eb2a2
-'http://deb.debian.org/debian/pool/main/i/imagemagick/imagemagick_7.1.2.36%2bdfsg1-1.debian.tar.xz' imagemagick_7.1.2.36+dfsg1-1.debian.tar.xz 295508 SHA256:058f9e5602dea03c83b009d5b3fcec74f88450bc3805f2fcded66dc9182af153
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/imagemagick/8:7.1.2.36+dfsg1-1/
 
-- https://sources.debian.net/src/imagemagick/8:7.1.2.36+dfsg1-1/ (for browsing the source)
-- https://sources.debian.net/src/imagemagick/8:7.1.2.36+dfsg1-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/imagemagick/8:7.1.2.36+dfsg1-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `imath=3.2.3-5`
 
@@ -3725,20 +3683,13 @@ Licenses: (parsed from: `/usr/share/doc/libyaml-0-2/copyright`, `/usr/share/doc/
 - `Expat`
 - `permissive`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libyaml=0.2.6-1
-'http://deb.debian.org/debian/pool/main/liby/libyaml/libyaml_0.2.6-1.dsc' libyaml_0.2.6-1.dsc 2040 SHA256:b307b939e294b84344a889d1426d2e2a47329ce7a8319ccaea9e594ebd46e65f
-'http://deb.debian.org/debian/pool/main/liby/libyaml/libyaml_0.2.6.orig.tar.gz' libyaml_0.2.6.orig.tar.gz 121818 SHA256:d872e14e3439245919bc0ec2793182e89b4dc6dcc156ef7db47fe3510dee8bc7
-'http://deb.debian.org/debian/pool/main/liby/libyaml/libyaml_0.2.6-1.debian.tar.xz' libyaml_0.2.6-1.debian.tar.xz 6160 SHA256:e2514022e2030f9fca03ce37c7a2babe07d5f3101bb5643b198ceeb22ac8b87c
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libyaml/0.2.6-1/
 
-- https://sources.debian.net/src/libyaml/0.2.6-1/ (for browsing the source)
-- https://sources.debian.net/src/libyaml/0.2.6-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libyaml/0.2.6-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libzstd=1.5.7+dfsg-4`
 
