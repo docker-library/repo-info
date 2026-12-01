@@ -3,14 +3,13 @@
 # Tags of `mageia`
 
 -	[`mageia:10`](#mageia10)
--	[`mageia:9`](#mageia9)
 -	[`mageia:cauldron`](#mageiacauldron)
 -	[`mageia:latest`](#mageialatest)
 
 ## `mageia:10`
 
 ```console
-$ docker pull mageia@sha256:d7e96eb4e2f3ac6b7bdf0caecf673836323ae409b304f195a98d22ab126217d9
+$ docker pull mageia@sha256:384eb924d1eea66f835e87aaed1463316da5e8c4b58fdf96831060e783b3db0c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25,316 +24,154 @@ $ docker pull mageia@sha256:d7e96eb4e2f3ac6b7bdf0caecf673836323ae409b304f195a98d
 ### `mageia:10` - linux; amd64
 
 ```console
-$ docker pull mageia@sha256:02f573f2e61ab1da7c61cb7a2cdeb3a859a000b13515a20127a3ed59ab434d08
+$ docker pull mageia@sha256:6adddfa004f6edf887e6c938e52d899b16696bd87dd34cdbad103818f96d9e0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **125.2 MB (125239250 bytes)**  
+-	Total Size: **125.2 MB (125219448 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c796db9ea3468bc0edb06c80836dff1e9db50d96615282771ef921d0b1156c51`
+-	Image ID: `sha256:eaa14afa8e2658b8c69a97107532894fdc058167f2c3b5927439de3d3a5698ff`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 21 Oct 2026 21:49:02 GMT
+# Tue, 01 Dec 2026 18:13:58 GMT
 ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 21:49:02 GMT
+# Tue, 01 Dec 2026 18:13:58 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:04b4486d07eff1bf148a6ef717bab0f50586bc32abaa45d4d281921b212b5617`  
-		Last Modified: Wed, 21 Oct 2026 21:49:25 GMT  
-		Size: 125.2 MB (125239250 bytes)  
+	-	`sha256:cada3a9e73d8d4a375f967ccc9a11aa00a0e9a9c59eb8c2d8ef06b55c45afd3a`  
+		Last Modified: Tue, 01 Dec 2026 18:14:23 GMT  
+		Size: 125.2 MB (125219448 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mageia:10` - unknown; unknown
 
 ```console
-$ docker pull mageia@sha256:d5c5db00fc51c39a43d30cd6fd38160910cdc7903e62a6c1dbf07f1f6ac53c1e
+$ docker pull mageia@sha256:91d51be6055466cfa5bd627f6dccd3880eff54bd3fc300c575fff2245a644d80
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636763 bytes)**  
+-	Total Size: **6.3 MB (6262156 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c4a123375d995fd6fbf858acb9eb366aa4f30784772d5ed5d68a8ea2941c20b`
+-	Image ID: `sha256:f973503c2a5f212fe453db5d1c762fcb0c3a652d56fb43897707c8d0841c2df4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1838f1a295680aa869987c5af87eb1f9564bf667ea88d5de3ba9c3793f331a09`  
-		Last Modified: Wed, 21 Oct 2026 21:49:22 GMT  
-		Size: 6.6 MB (6631517 bytes)  
+	-	`sha256:1d6e5c06c70ba0560bf45db8d89613e0ab76b87f4256660653995e5fe2fef9ed`  
+		Last Modified: Tue, 01 Dec 2026 18:14:20 GMT  
+		Size: 6.3 MB (6256910 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:adff21ac719fef33e3736119a267eed163780587b93744054667d6f5a178b533`  
-		Last Modified: Wed, 21 Oct 2026 21:49:22 GMT  
+	-	`sha256:5c430e53899e216d3ba996b2a30ae55255a9453ef65ce5f23f2f0bfa6ebbefba`  
+		Last Modified: Tue, 01 Dec 2026 18:14:19 GMT  
 		Size: 5.2 KB (5246 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mageia:10` - linux; arm variant v7
 
 ```console
-$ docker pull mageia@sha256:8676947daf5c8394a1ad6d78f3f1dfa0ed59e17b3bb40afeff2ac7167c57f458
+$ docker pull mageia@sha256:4cb6714b6240f20116df54eb2126e94266d1453bf150b87c8c529853a9353784
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **113.9 MB (113881509 bytes)**  
+-	Total Size: **113.8 MB (113836327 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62e17cee76fb6b19897911cbc4704ef5ee3712eaa9844736e9b4aa649f7c8b01`
+-	Image ID: `sha256:b7c2506d78235141bb1ac9acf1ea3fabcb094388fe1587c14b7686e30f4008ad`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 21 Oct 2026 22:00:58 GMT
+# Tue, 01 Dec 2026 18:13:45 GMT
 ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 22:00:58 GMT
+# Tue, 01 Dec 2026 18:13:45 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:139691f63f339ca167c4a3869596fcedb50272ee817cf2d082524e2827825baf`  
-		Last Modified: Wed, 21 Oct 2026 22:01:21 GMT  
-		Size: 113.9 MB (113881509 bytes)  
+	-	`sha256:4caae6685914dbedbd471bf0fa013f5be7945b6cd4fdbde7e52cc4fba6ea1c0b`  
+		Last Modified: Tue, 01 Dec 2026 18:14:09 GMT  
+		Size: 113.8 MB (113836327 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mageia:10` - unknown; unknown
 
 ```console
-$ docker pull mageia@sha256:f80a9770dc35156864fc0a7c3b19084e5f1032650833cbbc19dc9492b371b8ff
+$ docker pull mageia@sha256:3a0f19420fe4cfa524b7f5c263729fd37341f74f4c582d81a42d5ee805ccc1e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6611891 bytes)**  
+-	Total Size: **6.2 MB (6237284 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:13a45192da61a938a0d4a658399239b806efba14e67d1ca9eb77ebaa3a751692`
+-	Image ID: `sha256:7d0324d7c51328866a90c8e6b846f96578fdcb287ada33fa1398e5867c89c7bd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:38c9d10a4928451084c7f97b21440e10b041cc7a80c1817a68b5ecb4ca91ba02`  
-		Last Modified: Wed, 21 Oct 2026 22:01:19 GMT  
-		Size: 6.6 MB (6606613 bytes)  
+	-	`sha256:61126db9c9e1d5e8e6a0de1d30720eb2dcd5e35904ea8a11a830fe0dadb7115b`  
+		Last Modified: Tue, 01 Dec 2026 18:14:06 GMT  
+		Size: 6.2 MB (6232006 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62b50685fba5bfd59ba7ca8f8e3f9636b24648c29f0e83a5dfc15ead5e4ab4df`  
-		Last Modified: Wed, 21 Oct 2026 22:01:18 GMT  
+	-	`sha256:7f1a62542decddcd30bd2aa13e167903cd7774584e1ba936fecb2be37ce85955`  
+		Last Modified: Tue, 01 Dec 2026 18:14:06 GMT  
 		Size: 5.3 KB (5278 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mageia:10` - linux; arm64 variant v8
 
 ```console
-$ docker pull mageia@sha256:1a00f3beb3949ad2f244214d1fda6d9a49e113db5193b35a14957c2b8c8963b8
+$ docker pull mageia@sha256:905f91e308e37a723a2813d0069148b1b90bb993c714983c7e1dccca59de4ff0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **119.4 MB (119357373 bytes)**  
+-	Total Size: **119.4 MB (119355694 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3c8c6c2ded77e679fa76c74fdeb52abbf7731324ddb66702e6cd9e24a1ba3174`
+-	Image ID: `sha256:d46c5dca76802d856726ff5fad6db4c51d8642a9168c26402c6347bd625d8665`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 21 Oct 2026 22:17:40 GMT
+# Tue, 01 Dec 2026 18:14:10 GMT
 ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 22:17:40 GMT
+# Tue, 01 Dec 2026 18:14:10 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:abe2f6a81a424419648d73e09db78760717a9e74a0615b1f79e43abddc192acb`  
-		Last Modified: Wed, 21 Oct 2026 22:18:04 GMT  
-		Size: 119.4 MB (119357373 bytes)  
+	-	`sha256:c0c98435bdde56dbe7501009da63791d5f9a4563f6fa8d9eb4a439a7783cb530`  
+		Last Modified: Tue, 01 Dec 2026 18:14:35 GMT  
+		Size: 119.4 MB (119355694 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mageia:10` - unknown; unknown
 
 ```console
-$ docker pull mageia@sha256:36718e8f61dcc4f6210e7adf59947c8aabe742d59bbddbce78148c0de2793ba3
+$ docker pull mageia@sha256:85efaefcfce311ccfba94e7ce08fa3c98b452155903a683a2557175bfc9eebad
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6619482 bytes)**  
+-	Total Size: **6.2 MB (6244875 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4cb1ab2173747174152a95bcd6128b605d5859be501024708dff64106f6aa5f3`
+-	Image ID: `sha256:1c774856337deabeac818356f1dc06cf9329c5bdb8238676141298bc0dd42832`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f91d4e5ac0abe290f68524d677f8985c8992329ab3ce1fae00aac26463ad00ea`  
-		Last Modified: Wed, 21 Oct 2026 22:18:02 GMT  
-		Size: 6.6 MB (6614194 bytes)  
+	-	`sha256:c575568286827eb65b7221272e436408b151ba40842314aff63969b4a5301cef`  
+		Last Modified: Tue, 01 Dec 2026 18:14:32 GMT  
+		Size: 6.2 MB (6239587 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:60a54adb8a6774726df97a894b83bcaaf24c7a816a0afe31d84ed8c713e46553`  
-		Last Modified: Wed, 21 Oct 2026 22:18:01 GMT  
+	-	`sha256:2a640b4c16ffa6499d59864d5dd10f79d73e1eba725fbcbcbcf7d24156c25632`  
+		Last Modified: Tue, 01 Dec 2026 18:14:32 GMT  
 		Size: 5.3 KB (5288 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `mageia:9`
-
-```console
-$ docker pull mageia@sha256:a2fc9d2077dd746a26096d6e90bfd99a30e56ade04105e1ff7eb249930e92f66
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 6
-	-	linux; amd64
-	-	unknown; unknown
-	-	linux; arm variant v7
-	-	unknown; unknown
-	-	linux; arm64 variant v8
-	-	unknown; unknown
-
-### `mageia:9` - linux; amd64
-
-```console
-$ docker pull mageia@sha256:44e38e65b70f9d7b0a72a870960cd93129f4f2251c03e2f96d0adf764f48e461
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **108.3 MB (108293315 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:792ed9658401fdf827914f1d910e4c0817be76c2edb15f1a34977f74e9f7920a`
--	Default Command: `["\/bin\/bash"]`
-
-```dockerfile
-# Wed, 21 Oct 2026 21:49:05 GMT
-ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 21:49:05 GMT
-CMD ["/bin/bash"]
-```
-
--	Layers:
-	-	`sha256:9f4fc4dc4bcca295982105eac03509299a6ce221ea42ec25752fb3cb2dd1c134`  
-		Last Modified: Wed, 21 Oct 2026 21:49:28 GMT  
-		Size: 108.3 MB (108293315 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `mageia:9` - unknown; unknown
-
-```console
-$ docker pull mageia@sha256:614bfb015a5dbd8f14cb50682999dad1d5de3c9a3288e8e910dbd1f4cf54fc5f
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.8 MB (8842328 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a24bce2c2331e3c590723c621f50925de59f32b8be221a6909d06f60f270c31`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:a3c5b8dc454eb8ef04b860fb04c8f4be66861a687b2b515a32a5b8bea1bdfc04`  
-		Last Modified: Wed, 21 Oct 2026 21:49:26 GMT  
-		Size: 8.8 MB (8837386 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:4f9363c6dc59d296618be2df5e41adba5468ad7f454570c4cf003727405671e8`  
-		Last Modified: Wed, 21 Oct 2026 21:49:26 GMT  
-		Size: 4.9 KB (4942 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `mageia:9` - linux; arm variant v7
-
-```console
-$ docker pull mageia@sha256:d613343deba3f1a28422bbd75dc6f0c7f65e161e33da282c0e48173d80fd666b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **98.2 MB (98167795 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7df7be58d42ab9031f58b1465b2a8bf5bf65617d46f1749bd76eefdf151e2f28`
--	Default Command: `["\/bin\/bash"]`
-
-```dockerfile
-# Wed, 21 Oct 2026 22:01:48 GMT
-ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 22:01:48 GMT
-CMD ["/bin/bash"]
-```
-
--	Layers:
-	-	`sha256:1073ff4397f4ef856455509f5910341c120fe3b645b87ead69b5026107d8cf9c`  
-		Last Modified: Wed, 21 Oct 2026 22:02:17 GMT  
-		Size: 98.2 MB (98167795 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `mageia:9` - unknown; unknown
-
-```console
-$ docker pull mageia@sha256:11c6bc2f6c5ac652c407401a51c30c7835ccbd013043bd86046bc99a78ab4d5b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.8 MB (8803444 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:049423972083a4f93d95aff2543294a7ef8d10d781f032529fb900f7a2283f5b`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:52341ff4aebafaba0c3b948f1c4a6fa66366828ad7511bcbc4deb8f4026e9f0a`  
-		Last Modified: Wed, 21 Oct 2026 22:02:10 GMT  
-		Size: 8.8 MB (8798478 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:795872443afe1f6f208fbd16738b0f56a4e44da32473165989f9fefea7525b26`  
-		Last Modified: Wed, 21 Oct 2026 22:02:10 GMT  
-		Size: 5.0 KB (4966 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `mageia:9` - linux; arm64 variant v8
-
-```console
-$ docker pull mageia@sha256:070f08b6e149726777fa798f6080634e79e4f41ff8dfdca8ea8a69c7ded83f25
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **104.1 MB (104058662 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d5e251efe7af4b75a2b8a35948017fea66ebb355bd1b324290cf0ef2f3251bd`
--	Default Command: `["\/bin\/bash"]`
-
-```dockerfile
-# Wed, 21 Oct 2026 22:17:15 GMT
-ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 22:17:15 GMT
-CMD ["/bin/bash"]
-```
-
--	Layers:
-	-	`sha256:d6300d569707661aa8d68df6b98a3dbb6bd7ea653d35fd900dc55496d408bc07`  
-		Last Modified: Wed, 21 Oct 2026 22:17:40 GMT  
-		Size: 104.1 MB (104058662 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `mageia:9` - unknown; unknown
-
-```console
-$ docker pull mageia@sha256:a90776320f7167688d9da9e3264deab099c590d7fc55f921e48d79aaee0a0b6b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.8 MB (8827338 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8977c48ce35078be1251ad2ab8d51b5330e19aeb5fa9cfb82799c171c59a5220`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:d2b83514368def3a2161273e1cdc9c7ce02b08ef3ffcbd6c9f821b8fff5b69e1`  
-		Last Modified: Wed, 21 Oct 2026 22:17:38 GMT  
-		Size: 8.8 MB (8822365 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:258438670fe71725bcac56540bea958b99f63bdb37fde854e7053e332145b7dd`  
-		Last Modified: Wed, 21 Oct 2026 22:17:38 GMT  
-		Size: 5.0 KB (4973 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mageia:cauldron`
 
 ```console
-$ docker pull mageia@sha256:cc6b84463776d473dd600b280432550879e711661462d868fed68b6e9d9a83eb
+$ docker pull mageia@sha256:623e0bbb5a10c223edb8d2e773237b856456d92f8950961c5705480268dfb22a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -349,154 +186,154 @@ $ docker pull mageia@sha256:cc6b84463776d473dd600b280432550879e711661462d868fed6
 ### `mageia:cauldron` - linux; amd64
 
 ```console
-$ docker pull mageia@sha256:1aa9e7cb6bf0a0a4d9c79b8b44b5d65f58c11bc42b49ba9b575b5440c0d56a71
+$ docker pull mageia@sha256:a6eb51d05e38eee7878201cdc68b825f0a69790cd0c8c6e2ace23b14a39b7c10
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **129.2 MB (129193569 bytes)**  
+-	Total Size: **130.2 MB (130204200 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0997cda7fdb7ea93bb3f3b3e3f0f76c6e7dcbe1579cf622fe8b7f7de11752715`
+-	Image ID: `sha256:6ea8cc8b2ee8c98ccc9927925e61d22b5fc2d985bfb58564674fa633da3c8a14`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 21 Oct 2026 21:49:08 GMT
+# Tue, 01 Dec 2026 18:14:34 GMT
 ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 21:49:08 GMT
+# Tue, 01 Dec 2026 18:14:34 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:730953e97b17cffc20b94bb72c6654af6cbeb96e3609980df5e3be564f3ebfd2`  
-		Last Modified: Wed, 21 Oct 2026 21:49:31 GMT  
-		Size: 129.2 MB (129193569 bytes)  
+	-	`sha256:758b7c4ddacdd4956503a3bbd5a8e38d59ca1149b79565045fa6d045487726b6`  
+		Last Modified: Tue, 01 Dec 2026 18:14:59 GMT  
+		Size: 130.2 MB (130204200 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mageia:cauldron` - unknown; unknown
 
 ```console
-$ docker pull mageia@sha256:22c0f99a7bd5c59a09bcb4c92e5d209477dcde38768806d32aca590c0184a163
+$ docker pull mageia@sha256:66b6be144a8e7e3fe56fda7ac9928616b1fdd159213b892d260fd06f142afaa9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.3 MB (6346479 bytes)**  
+-	Total Size: **6.4 MB (6358876 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27532b55e0df28676dfc9836123213481aaa389f8c20ba02ebdf3a7eaad4237d`
+-	Image ID: `sha256:ce3c32768fde6967ef89c7a6fdb71b5e3887132c34593363ad13b98e11bf3caf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8d19218f801ee04f932b037ad798491959201da2f93e67b808f017476f500626`  
-		Last Modified: Wed, 21 Oct 2026 21:49:28 GMT  
-		Size: 6.3 MB (6341493 bytes)  
+	-	`sha256:727a78f6833e8b259069a9c1cf45d5fc3239352006f2f2d148f163e33873ed2e`  
+		Last Modified: Tue, 01 Dec 2026 18:14:56 GMT  
+		Size: 6.4 MB (6353890 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ad2d0db1c312516d5713cb995f6d015335f475c288c73489ea6cdee3d642ffba`  
-		Last Modified: Wed, 21 Oct 2026 21:49:28 GMT  
+	-	`sha256:c537ef5249b811942550f51ac77f478e09405c56354093b83f405167f2829a4f`  
+		Last Modified: Tue, 01 Dec 2026 18:14:56 GMT  
 		Size: 5.0 KB (4986 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mageia:cauldron` - linux; arm variant v7
 
 ```console
-$ docker pull mageia@sha256:4277740f6a43e8591a725d95744451bd2577c9096852de2660299355785fae3e
+$ docker pull mageia@sha256:a1f71bd4e2e7b9719480e1812009b06a357e59215388b838b44d4c26955e7733
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **115.4 MB (115428639 bytes)**  
+-	Total Size: **115.7 MB (115724373 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3da4697629619e8cbf353f85ce4c4a2624eb695f7a9870ff6aba8360d9d1bfa0`
+-	Image ID: `sha256:81ffba7a401d911bbc741eb87bcc035838a4118d4e32d46f8097dab3887fa547`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 21 Oct 2026 22:01:46 GMT
+# Tue, 01 Dec 2026 18:14:45 GMT
 ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 22:01:46 GMT
+# Tue, 01 Dec 2026 18:14:45 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:b84802e9ffe75c750970e6b10ba2eeaf662359b09a91a101312338669d8fb884`  
-		Last Modified: Wed, 21 Oct 2026 22:02:10 GMT  
-		Size: 115.4 MB (115428639 bytes)  
+	-	`sha256:da389709c5771c893b0b58084875cdc06ac2909cee0c1c68ac4178ecabd7821a`  
+		Last Modified: Tue, 01 Dec 2026 18:15:09 GMT  
+		Size: 115.7 MB (115724373 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mageia:cauldron` - unknown; unknown
 
 ```console
-$ docker pull mageia@sha256:11f83f55b88b3099a6e2e9e7305be45ec6924e3d5c7664b8320b209d5b813d65
+$ docker pull mageia@sha256:71976cde9a58267aa0047dd7e9df0d484589b224c08732d99290c6ccb442668a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.3 MB (6321079 bytes)**  
+-	Total Size: **6.3 MB (6333470 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0ac16e0041ba01d372471a5d8cee4454bfea10da33549909586302a93c7a2f5`
+-	Image ID: `sha256:3381da68c753a93aba12e1aa9e94a62cd379224b5c5d87f4bdf3f777496b6ea6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b2ec02eb3f89037e9424e7c168f43cf0149f0f631b96e3a0077ca80e78232d3`  
-		Last Modified: Wed, 21 Oct 2026 22:02:08 GMT  
-		Size: 6.3 MB (6316069 bytes)  
+	-	`sha256:a55646f8503acfc2debd52bb53957bd1819589094afe0bc394a93564bbe7302b`  
+		Last Modified: Tue, 01 Dec 2026 18:15:07 GMT  
+		Size: 6.3 MB (6328460 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ababfa4ac658e9b0ea266c97fe66681e02d72e83d134838367bebbb9b8305c50`  
-		Last Modified: Wed, 21 Oct 2026 22:02:07 GMT  
+	-	`sha256:46d783827deb79a35e342e567ab14ee2841cfc406af8215f59dae8979b55ddc1`  
+		Last Modified: Tue, 01 Dec 2026 18:15:06 GMT  
 		Size: 5.0 KB (5010 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mageia:cauldron` - linux; arm64 variant v8
 
 ```console
-$ docker pull mageia@sha256:df4d31c96ea5951466fe297ec2286ad5ba558df56ef87f8850d94a52ce03d318
+$ docker pull mageia@sha256:da5819d212722cbef5f7ac95888bd3c4b2824cd52563ab28ed48a7f8aa7eb268
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **120.8 MB (120800390 bytes)**  
+-	Total Size: **121.3 MB (121299415 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b61461ad389fa15f435b670ee36bb5bf645dca3063a463c2f70db3b09a3228be`
+-	Image ID: `sha256:173f34ddb9542be37ab6c23a15c1248126e3f1fb2d9330327bef5fbc597b564d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 21 Oct 2026 22:17:11 GMT
+# Tue, 01 Dec 2026 18:14:48 GMT
 ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 22:17:11 GMT
+# Tue, 01 Dec 2026 18:14:48 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:6b243e3ab83878b8e3d76a154dd7348f926a774539fe49278d1f0c46b362835a`  
-		Last Modified: Wed, 21 Oct 2026 22:17:37 GMT  
-		Size: 120.8 MB (120800390 bytes)  
+	-	`sha256:ee7a882ea5aa90155fb4c1d8c7c473f0f16a3088fef26ae5ee11c266308a2735`  
+		Last Modified: Tue, 01 Dec 2026 18:15:13 GMT  
+		Size: 121.3 MB (121299415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mageia:cauldron` - unknown; unknown
 
 ```console
-$ docker pull mageia@sha256:fcb6b6ce7b72332290f3b59949226d52c3f9b3cda0aab8be15b779f68aa98b6a
+$ docker pull mageia@sha256:68172eea431d35d9d4ba69b586b7e79685529c477a245041c362c55923401e5b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.3 MB (6328664 bytes)**  
+-	Total Size: **6.3 MB (6341060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:80b6cb825eb0ceace8dd0b826fe8cef2d2a9c2150c3388c4cfd246ab4b876097`
+-	Image ID: `sha256:bd9c7e982f1454afd66b4650dff106d17ab50ee95f649dc4c550502518f96a16`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:766dc7bbec9c97eaeb6ec77a5e660bd62f80ea0f2a3455ffbf5d98a33c449742`  
-		Last Modified: Wed, 21 Oct 2026 22:17:34 GMT  
-		Size: 6.3 MB (6323648 bytes)  
+	-	`sha256:2fe208005c3f135b23b7ca6f4c2502d498959acbc590a583d264fc2da02b3256`  
+		Last Modified: Tue, 01 Dec 2026 18:15:11 GMT  
+		Size: 6.3 MB (6336045 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70ab4cfb44edf2d13b2b0842f9266fab9ae85b725bf67e5044b916ee713dfed5`  
-		Last Modified: Wed, 21 Oct 2026 22:17:33 GMT  
-		Size: 5.0 KB (5016 bytes)  
+	-	`sha256:90fe54a588ea92d84d0630c366a51da87705e285dbf357fa60247fdc5b983b39`  
+		Last Modified: Tue, 01 Dec 2026 18:15:10 GMT  
+		Size: 5.0 KB (5015 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mageia:latest`
 
 ```console
-$ docker pull mageia@sha256:d7e96eb4e2f3ac6b7bdf0caecf673836323ae409b304f195a98d22ab126217d9
+$ docker pull mageia@sha256:384eb924d1eea66f835e87aaed1463316da5e8c4b58fdf96831060e783b3db0c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -511,146 +348,146 @@ $ docker pull mageia@sha256:d7e96eb4e2f3ac6b7bdf0caecf673836323ae409b304f195a98d
 ### `mageia:latest` - linux; amd64
 
 ```console
-$ docker pull mageia@sha256:02f573f2e61ab1da7c61cb7a2cdeb3a859a000b13515a20127a3ed59ab434d08
+$ docker pull mageia@sha256:6adddfa004f6edf887e6c938e52d899b16696bd87dd34cdbad103818f96d9e0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **125.2 MB (125239250 bytes)**  
+-	Total Size: **125.2 MB (125219448 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c796db9ea3468bc0edb06c80836dff1e9db50d96615282771ef921d0b1156c51`
+-	Image ID: `sha256:eaa14afa8e2658b8c69a97107532894fdc058167f2c3b5927439de3d3a5698ff`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 21 Oct 2026 21:49:02 GMT
+# Tue, 01 Dec 2026 18:13:58 GMT
 ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 21:49:02 GMT
+# Tue, 01 Dec 2026 18:13:58 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:04b4486d07eff1bf148a6ef717bab0f50586bc32abaa45d4d281921b212b5617`  
-		Last Modified: Wed, 21 Oct 2026 21:49:25 GMT  
-		Size: 125.2 MB (125239250 bytes)  
+	-	`sha256:cada3a9e73d8d4a375f967ccc9a11aa00a0e9a9c59eb8c2d8ef06b55c45afd3a`  
+		Last Modified: Tue, 01 Dec 2026 18:14:23 GMT  
+		Size: 125.2 MB (125219448 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mageia:latest` - unknown; unknown
 
 ```console
-$ docker pull mageia@sha256:d5c5db00fc51c39a43d30cd6fd38160910cdc7903e62a6c1dbf07f1f6ac53c1e
+$ docker pull mageia@sha256:91d51be6055466cfa5bd627f6dccd3880eff54bd3fc300c575fff2245a644d80
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636763 bytes)**  
+-	Total Size: **6.3 MB (6262156 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c4a123375d995fd6fbf858acb9eb366aa4f30784772d5ed5d68a8ea2941c20b`
+-	Image ID: `sha256:f973503c2a5f212fe453db5d1c762fcb0c3a652d56fb43897707c8d0841c2df4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1838f1a295680aa869987c5af87eb1f9564bf667ea88d5de3ba9c3793f331a09`  
-		Last Modified: Wed, 21 Oct 2026 21:49:22 GMT  
-		Size: 6.6 MB (6631517 bytes)  
+	-	`sha256:1d6e5c06c70ba0560bf45db8d89613e0ab76b87f4256660653995e5fe2fef9ed`  
+		Last Modified: Tue, 01 Dec 2026 18:14:20 GMT  
+		Size: 6.3 MB (6256910 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:adff21ac719fef33e3736119a267eed163780587b93744054667d6f5a178b533`  
-		Last Modified: Wed, 21 Oct 2026 21:49:22 GMT  
+	-	`sha256:5c430e53899e216d3ba996b2a30ae55255a9453ef65ce5f23f2f0bfa6ebbefba`  
+		Last Modified: Tue, 01 Dec 2026 18:14:19 GMT  
 		Size: 5.2 KB (5246 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mageia:latest` - linux; arm variant v7
 
 ```console
-$ docker pull mageia@sha256:8676947daf5c8394a1ad6d78f3f1dfa0ed59e17b3bb40afeff2ac7167c57f458
+$ docker pull mageia@sha256:4cb6714b6240f20116df54eb2126e94266d1453bf150b87c8c529853a9353784
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **113.9 MB (113881509 bytes)**  
+-	Total Size: **113.8 MB (113836327 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62e17cee76fb6b19897911cbc4704ef5ee3712eaa9844736e9b4aa649f7c8b01`
+-	Image ID: `sha256:b7c2506d78235141bb1ac9acf1ea3fabcb094388fe1587c14b7686e30f4008ad`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 21 Oct 2026 22:00:58 GMT
+# Tue, 01 Dec 2026 18:13:45 GMT
 ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 22:00:58 GMT
+# Tue, 01 Dec 2026 18:13:45 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:139691f63f339ca167c4a3869596fcedb50272ee817cf2d082524e2827825baf`  
-		Last Modified: Wed, 21 Oct 2026 22:01:21 GMT  
-		Size: 113.9 MB (113881509 bytes)  
+	-	`sha256:4caae6685914dbedbd471bf0fa013f5be7945b6cd4fdbde7e52cc4fba6ea1c0b`  
+		Last Modified: Tue, 01 Dec 2026 18:14:09 GMT  
+		Size: 113.8 MB (113836327 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mageia:latest` - unknown; unknown
 
 ```console
-$ docker pull mageia@sha256:f80a9770dc35156864fc0a7c3b19084e5f1032650833cbbc19dc9492b371b8ff
+$ docker pull mageia@sha256:3a0f19420fe4cfa524b7f5c263729fd37341f74f4c582d81a42d5ee805ccc1e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6611891 bytes)**  
+-	Total Size: **6.2 MB (6237284 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:13a45192da61a938a0d4a658399239b806efba14e67d1ca9eb77ebaa3a751692`
+-	Image ID: `sha256:7d0324d7c51328866a90c8e6b846f96578fdcb287ada33fa1398e5867c89c7bd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:38c9d10a4928451084c7f97b21440e10b041cc7a80c1817a68b5ecb4ca91ba02`  
-		Last Modified: Wed, 21 Oct 2026 22:01:19 GMT  
-		Size: 6.6 MB (6606613 bytes)  
+	-	`sha256:61126db9c9e1d5e8e6a0de1d30720eb2dcd5e35904ea8a11a830fe0dadb7115b`  
+		Last Modified: Tue, 01 Dec 2026 18:14:06 GMT  
+		Size: 6.2 MB (6232006 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62b50685fba5bfd59ba7ca8f8e3f9636b24648c29f0e83a5dfc15ead5e4ab4df`  
-		Last Modified: Wed, 21 Oct 2026 22:01:18 GMT  
+	-	`sha256:7f1a62542decddcd30bd2aa13e167903cd7774584e1ba936fecb2be37ce85955`  
+		Last Modified: Tue, 01 Dec 2026 18:14:06 GMT  
 		Size: 5.3 KB (5278 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mageia:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull mageia@sha256:1a00f3beb3949ad2f244214d1fda6d9a49e113db5193b35a14957c2b8c8963b8
+$ docker pull mageia@sha256:905f91e308e37a723a2813d0069148b1b90bb993c714983c7e1dccca59de4ff0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **119.4 MB (119357373 bytes)**  
+-	Total Size: **119.4 MB (119355694 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3c8c6c2ded77e679fa76c74fdeb52abbf7731324ddb66702e6cd9e24a1ba3174`
+-	Image ID: `sha256:d46c5dca76802d856726ff5fad6db4c51d8642a9168c26402c6347bd625d8665`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 21 Oct 2026 22:17:40 GMT
+# Tue, 01 Dec 2026 18:14:10 GMT
 ADD rootfs.tar.xz / # buildkit
-# Wed, 21 Oct 2026 22:17:40 GMT
+# Tue, 01 Dec 2026 18:14:10 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:abe2f6a81a424419648d73e09db78760717a9e74a0615b1f79e43abddc192acb`  
-		Last Modified: Wed, 21 Oct 2026 22:18:04 GMT  
-		Size: 119.4 MB (119357373 bytes)  
+	-	`sha256:c0c98435bdde56dbe7501009da63791d5f9a4563f6fa8d9eb4a439a7783cb530`  
+		Last Modified: Tue, 01 Dec 2026 18:14:35 GMT  
+		Size: 119.4 MB (119355694 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mageia:latest` - unknown; unknown
 
 ```console
-$ docker pull mageia@sha256:36718e8f61dcc4f6210e7adf59947c8aabe742d59bbddbce78148c0de2793ba3
+$ docker pull mageia@sha256:85efaefcfce311ccfba94e7ce08fa3c98b452155903a683a2557175bfc9eebad
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6619482 bytes)**  
+-	Total Size: **6.2 MB (6244875 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4cb1ab2173747174152a95bcd6128b605d5859be501024708dff64106f6aa5f3`
+-	Image ID: `sha256:1c774856337deabeac818356f1dc06cf9329c5bdb8238676141298bc0dd42832`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f91d4e5ac0abe290f68524d677f8985c8992329ab3ce1fae00aac26463ad00ea`  
-		Last Modified: Wed, 21 Oct 2026 22:18:02 GMT  
-		Size: 6.6 MB (6614194 bytes)  
+	-	`sha256:c575568286827eb65b7221272e436408b151ba40842314aff63969b4a5301cef`  
+		Last Modified: Tue, 01 Dec 2026 18:14:32 GMT  
+		Size: 6.2 MB (6239587 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:60a54adb8a6774726df97a894b83bcaaf24c7a816a0afe31d84ed8c713e46553`  
-		Last Modified: Wed, 21 Oct 2026 22:18:01 GMT  
+	-	`sha256:2a640b4c16ffa6499d59864d5dd10f79d73e1eba725fbcbcbcf7d24156c25632`  
+		Last Modified: Tue, 01 Dec 2026 18:14:32 GMT  
 		Size: 5.3 KB (5288 bytes)  
 		MIME: application/vnd.in-toto+json
