@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:2a2ebcab403be1ec5ff737952fde3dcc224c501dde1c1d746c50cd3d74ed4dac`
-- Created: `2026-11-24T07:19:19.990273108Z`
+- Image ID: `sha256:0b49478e042b71e0a71cae1b90fedfeed9f88f88b122c8a9edb7207c82ad8ce4`
+- Created: `2026-12-01T00:20:31.446796399Z`
 - Virtual Size: ~ 1.23 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -11,7 +11,7 @@
 - Command: `["node"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `NODE_VERSION=24.22.3`
+  - `NODE_VERSION=24.23.0`
   - `YARN_VERSION=1.22.22`
 
 ## `dpkg` (`.deb`-based packages)

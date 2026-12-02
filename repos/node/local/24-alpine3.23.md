@@ -2,16 +2,16 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:322a6e51216bd9905de6ad18f9b90a22761d85dcf846fe0ccb997bcca3443b0a`
-- Created: `2026-11-11T18:42:46.389510593Z`
-- Virtual Size: ~ 171.88 Mb  
+- Image ID: `sha256:ad5aee60c1a6e02da331cc3232acb3e47af7701c7dcc5cfa40cdc256dfc720e2`
+- Created: `2026-12-01T00:19:59.028919832Z`
+- Virtual Size: ~ 172.03 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["node"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `NODE_VERSION=24.22.3`
+  - `NODE_VERSION=24.23.0`
   - `YARN_VERSION=1.22.22`
 
 ## `apk` (`.apk`-based packages)
