@@ -1,10 +1,10 @@
-# `golang:tip-20261122-bookworm`
+# `golang:tip-20261127-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:07934d9bf5f9730ff2e99361c0f719d75de88254b60b33cd39ca5f06a31fe9ab`
-- Created: `2026-11-24T07:18:14.127091493Z`
-- Virtual Size: ~ 888.73 Mb  
+- Image ID: `sha256:85e1d47ce9137b53b235bc12e3735463dadcb6fc7fc2cc924b27339e865ce9cf`
+- Created: `2026-12-01T18:34:57.758451877Z`
+- Virtual Size: ~ 892.84 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
@@ -2152,11 +2152,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libzstd/1.5.4+dfsg2-5/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libzstd/1.5.4+dfsg2-5/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `linux=6.1.192-2`
+### `dpkg` source package: `linux=6.1.192-3`
 
 Binary Packages:
 
-- `linux-libc-dev:amd64=6.1.192-2`
+- `linux-libc-dev:amd64=6.1.192-3`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
@@ -2171,17 +2171,17 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris linux=6.1.192-2
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192-2.dsc' linux_6.1.192-2.dsc 399396 SHA256:1cf1a217edefedc94aef60612ebc1b14b1598e3fe86b20b7969c8b0c18194652
+$ apt-get source -qq --print-uris linux=6.1.192-3
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192-3.dsc' linux_6.1.192-3.dsc 399396 SHA256:935ea63f59b054c1b1f686f2ed5812c240ee7455959627157c872df57bd9c122
 'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192.orig.tar.xz' linux_6.1.192.orig.tar.xz 138014500 SHA256:22c0dd635fead7dcba91baf1893e6569634df86ffe6b7b96a201624cc0e88efe
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192-2.debian.tar.xz' linux_6.1.192-2.debian.tar.xz 1975532 SHA256:df8401c4e0b56139ad3605b417fe473dbefc892536749745b7f928aa560ab86d
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192-3.debian.tar.xz' linux_6.1.192-3.debian.tar.xz 1977048 SHA256:1a93e6c24ac6ac14f757dc4dc103b908b5f77eb9727ed5664551479482c91aa8
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/linux/6.1.192-2/ (for browsing the source)
-- https://sources.debian.net/src/linux/6.1.192-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/linux/6.1.192-2/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/linux/6.1.192-3/ (for browsing the source)
+- https://sources.debian.net/src/linux/6.1.192-3/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/linux/6.1.192-3/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `lz4=1.9.4-1`
 

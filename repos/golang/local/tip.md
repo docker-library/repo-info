@@ -1,10 +1,10 @@
-# `golang:tip-20261122-trixie`
+# `golang:tip-20261127-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:f757d34dbbb59f7a6e36ad18ab10f409f15abad68b1b46937ad8a5e28b8a77f1`
-- Created: `2026-11-24T07:18:04.650918188Z`
-- Virtual Size: ~ 930 Mb  
+- Image ID: `sha256:f1b6d7d86240778ec3a2078f3a5e855336c24e632f39bdd07e23ab171f005041`
+- Created: `2026-12-01T18:33:56.722335635Z`
+- Virtual Size: ~ 934.11 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
