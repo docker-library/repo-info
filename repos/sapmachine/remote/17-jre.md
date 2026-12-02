@@ -1,7 +1,7 @@
 ## `sapmachine:17-jre`
 
 ```console
-$ docker pull sapmachine@sha256:d6b82a8bc08d9c6119f07a666c81e1a78236f4bcda1e1ac062aef7d2749d4e13
+$ docker pull sapmachine@sha256:1336fb79e9279c48a19898e5c2d582d0af93212fa02939ce8e8badef9747b64d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12,64 +12,64 @@ $ docker pull sapmachine@sha256:d6b82a8bc08d9c6119f07a666c81e1a78236f4bcda1e1ac0
 ### `sapmachine:17-jre` - linux; amd64
 
 ```console
-$ docker pull sapmachine@sha256:d24bf0b0423eba11c183a2476a0c1fb90addf24221bc37ca294389656368ecf6
+$ docker pull sapmachine@sha256:76457cf652222ccb7ed44e7661770689d4b351ba6d6ef046cba60d1a272be332
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **87.8 MB (87783072 bytes)**  
+-	Total Size: **90.2 MB (90209473 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ce26b6407b4d8fbad0f2f01aeb185802c0a4f80bae3f1b270ba1484b1103a926`
+-	Image ID: `sha256:a6c25648ca7a875df52c9d9bd083ea593eb84d9dc8e6ea6c37243e630d8bdba7`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Tue, 10 Nov 2026 18:35:15 GMT
+# Mon, 23 Nov 2026 10:52:26 GMT
 ARG RELEASE
-# Tue, 10 Nov 2026 18:35:15 GMT
+# Mon, 23 Nov 2026 10:52:26 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 10 Nov 2026 18:35:15 GMT
+# Mon, 23 Nov 2026 10:52:26 GMT
 LABEL org.opencontainers.image.version=24.04
-# Tue, 10 Nov 2026 18:35:17 GMT
-ADD file:54dafd97985c3ec227e2c96be9290657cf2ab456885b5fc8a24c9278bca65e60 in / 
-# Tue, 10 Nov 2026 18:35:18 GMT
+# Mon, 23 Nov 2026 10:52:29 GMT
+ADD file:99999b0090aa60eb32b002ac67315dd17be1a25f6e9314695ee8096a19cd8146 in / 
+# Mon, 23 Nov 2026 10:52:29 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:33:53 GMT
+# Wed, 02 Dec 2026 05:23:42 GMT
 RUN apt-get update &&     apt-get -y --no-install-recommends install ca-certificates gnupg &&     export GNUPGHOME="$(mktemp -d)" &&     gpg --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/sapmachine.gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys CACB9FE09150307D1D22D82962754C3B3ABCFE23 &&     chmod 644 /usr/share/keyrings/sapmachine.gpg &&     {         echo 'Types: deb';         echo 'URIs: https://dist.sapmachine.io/debian';         echo 'Suites: stable';         echo 'Components: main';         echo 'Architectures: amd64';         echo 'Signed-By: /usr/share/keyrings/sapmachine.gpg';     } > /etc/apt/sources.list.d/sapmachine.sources &&     apt-get update &&     apt-get -y --no-install-recommends install sapmachine-17-jre=17.0.21.1 &&     apt-get remove -y --purge --autoremove ca-certificates gnupg &&     rm -rf "$GNUPGHOME" /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:33:53 GMT
+# Wed, 02 Dec 2026 05:23:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/sapmachine-17
-# Fri, 20 Nov 2026 03:33:53 GMT
+# Wed, 02 Dec 2026 05:23:42 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050`  
-		Last Modified: Tue, 10 Nov 2026 20:09:19 GMT  
-		Size: 29.8 MB (29793297 bytes)  
+	-	`sha256:245c91b0e5fdf53496508e0512203aedfb2d8e88a84e17c78745832cfec9fa71`  
+		Last Modified: Mon, 23 Nov 2026 11:43:28 GMT  
+		Size: 29.8 MB (29793821 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac458fe64b76b34aef8b1c3fd2cc61e290eb97b79aa3b64ec320c64de5499e27`  
-		Last Modified: Fri, 20 Nov 2026 03:34:05 GMT  
-		Size: 58.0 MB (57989775 bytes)  
+	-	`sha256:5524f8dea3af019fd7822845854f64d69130a78b3d2923249bae7034ff0b9908`  
+		Last Modified: Wed, 02 Dec 2026 05:23:56 GMT  
+		Size: 60.4 MB (60415652 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `sapmachine:17-jre` - unknown; unknown
 
 ```console
-$ docker pull sapmachine@sha256:79367492b7fd53831dc0721c6d8bd49dcdee8959eca728d832e2c570afe22ecb
+$ docker pull sapmachine@sha256:dd93764a285a18d1b368a71bfa7509f54bfdbeb03597a23964ae90f5576b8be6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2532840 bytes)**  
+-	Total Size: **2.5 MB (2532873 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a30d4f91cb3a99bfd81d4c02f829ab3f8bda11ac8e5a37e78468a8ec89136113`
+-	Image ID: `sha256:3ac960b708674675bcf91f420b1f7feb9248f460c7f7502d9e6aefacd9d719a3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:387eadcd6ef363f3314cb8b52745fe33afcd75d9cfb6e7f4f7e0182d870096b1`  
-		Last Modified: Fri, 20 Nov 2026 03:34:04 GMT  
-		Size: 2.5 MB (2522072 bytes)  
+	-	`sha256:0c5c579a807b558464627d9bf03785bf43968a5f03a9860a266dfb6f6c01becc`  
+		Last Modified: Wed, 02 Dec 2026 05:23:54 GMT  
+		Size: 2.5 MB (2522106 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce73aa5b40fd1526585093d5797e7b8d6b3cc75c74e116cb170061ef31116c45`  
-		Last Modified: Fri, 20 Nov 2026 03:34:04 GMT  
-		Size: 10.8 KB (10768 bytes)  
+	-	`sha256:400aa38e0d502b7b788e5a3a421f9c1fc9cfd6dd973534194d6b510c2a49ddc2`  
+		Last Modified: Wed, 02 Dec 2026 05:23:54 GMT  
+		Size: 10.8 KB (10767 bytes)  
 		MIME: application/vnd.in-toto+json
