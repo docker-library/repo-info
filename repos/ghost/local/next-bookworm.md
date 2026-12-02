@@ -1,10 +1,10 @@
-# `ghost:6.79.0-next-bookworm`
+# `ghost:6.80.0-next-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:66b669eaccc871625c74a9d89a1f643a41c8155756b7629d06c9eea9b7e1b909`
-- Created: `2026-11-24T21:18:21.34553564Z`
-- Virtual Size: ~ 546.45 Mb  
+- Image ID: `sha256:63add099633ad6eb6da8ab879aa13e85e016e44870a04e6c5b35d5feb9b439f3`
+- Created: `2026-12-01T18:30:36.509204779Z`
+- Virtual Size: ~ 547.4 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -17,9 +17,9 @@
   - `NODE_ENV=production`
   - `GHOST_INSTALL=/home/ghost`
   - `GHOST_CONTENT=/home/ghost/content`
-  - `GHOST_VERSION=6.79.0`
-  - `GHOST_TARBALL=https://github.com/TryGhost/Ghost/releases/download/v6.79.0/ghost-6.79.0.tgz`
-  - `GHOST_SHA256=f349cde4ec8ae672c6bfca74b829059a536de04279a130c52f34396a912a370c`
+  - `GHOST_VERSION=6.80.0`
+  - `GHOST_TARBALL=https://github.com/TryGhost/Ghost/releases/download/v6.80.0/ghost-6.80.0.tgz`
+  - `GHOST_SHA256=3c234fbb9eeefef8fa39fcb07b8d58f268dfb290f4349363aff70e7ee618a17a`
 
 ## `dpkg` (`.deb`-based packages)
 

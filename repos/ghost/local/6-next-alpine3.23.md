@@ -1,10 +1,10 @@
-# `ghost:6.79.0-next-alpine3.23`
+# `ghost:6.80.0-next-alpine3.23`
 
 ## Docker Metadata
 
-- Image ID: `sha256:c2c27cbf8f652e0dc61d3391fd5c43c1c5a090fd53b899f2132d549b38a00b2b`
-- Created: `2026-11-24T21:18:17.754158732Z`
-- Virtual Size: ~ 476.76 Mb  
+- Image ID: `sha256:26f61aa728c6c36c3d3bd77c5fe2ac7b32c80982b3a392599106cae8b057cc45`
+- Created: `2026-12-01T18:31:24.038033316Z`
+- Virtual Size: ~ 477.7 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -17,9 +17,9 @@
   - `NODE_ENV=production`
   - `GHOST_INSTALL=/home/ghost`
   - `GHOST_CONTENT=/home/ghost/content`
-  - `GHOST_VERSION=6.79.0`
-  - `GHOST_TARBALL=https://github.com/TryGhost/Ghost/releases/download/v6.79.0/ghost-6.79.0.tgz`
-  - `GHOST_SHA256=f349cde4ec8ae672c6bfca74b829059a536de04279a130c52f34396a912a370c`
+  - `GHOST_VERSION=6.80.0`
+  - `GHOST_TARBALL=https://github.com/TryGhost/Ghost/releases/download/v6.80.0/ghost-6.80.0.tgz`
+  - `GHOST_SHA256=3c234fbb9eeefef8fa39fcb07b8d58f268dfb290f4349363aff70e7ee618a17a`
 
 ## `apk` (`.apk`-based packages)
 
