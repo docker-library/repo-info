@@ -1,7 +1,7 @@
 ## `groovy:6-jdk25-noble`
 
 ```console
-$ docker pull groovy@sha256:ee39ec270f0e89d96bbb6053e5e5c542c0fceb62135115264cd6d1260f0e3068
+$ docker pull groovy@sha256:aece4cf3d3113197c3fc046adc653c4e2c112cd7a428d9fa9612b1cca7fabfc4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -284,132 +284,132 @@ $ docker pull groovy@sha256:74d6ec5d2d75fba9f603b5d6af3465a8b9eb6dfe782b56a9d35c
 ### `groovy:6-jdk25-noble` - linux; ppc64le
 
 ```console
-$ docker pull groovy@sha256:d5843bce7c8d5cf64111c8f228505c68aa8b2a7feda744c1af43c26d20531656
+$ docker pull groovy@sha256:742bb9f1cd309687669d0b3ad652a81110b1fe2b53404b79e000659f4f8b2c33
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **202.8 MB (202773431 bytes)**  
+-	Total Size: **198.6 MB (198566518 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a2b780f9cb6d849615ab036197be0bbefe4b9ebf559c18ecbcf8e64ec99c761`
+-	Image ID: `sha256:b881ae172c9abde13d30d2c875e294b427acbd69fead0e4d22b430ed2e88b043`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["groovysh"]`
 
 ```dockerfile
-# Tue, 10 Nov 2026 18:32:30 GMT
+# Mon, 23 Nov 2026 10:51:47 GMT
 ARG RELEASE
-# Tue, 10 Nov 2026 18:32:30 GMT
+# Mon, 23 Nov 2026 10:51:47 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 10 Nov 2026 18:32:30 GMT
+# Mon, 23 Nov 2026 10:51:47 GMT
 LABEL org.opencontainers.image.version=24.04
-# Tue, 10 Nov 2026 18:32:33 GMT
-ADD file:9fc87f5d4993c1f29848a41be6f1c74d6ab81fed009749aa0f9d0206b6b19eb0 in / 
-# Tue, 10 Nov 2026 18:32:34 GMT
+# Mon, 23 Nov 2026 10:51:50 GMT
+ADD file:919222065eeb9f17fc6f294aa5c8def031d5da8933592cf8349e405ab619f174 in / 
+# Mon, 23 Nov 2026 10:51:51 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:27:34 GMT
+# Wed, 02 Dec 2026 05:15:27 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 03:27:34 GMT
+# Wed, 02 Dec 2026 05:15:27 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 03:27:34 GMT
+# Wed, 02 Dec 2026 05:15:27 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 03:27:34 GMT
+# Wed, 02 Dec 2026 05:15:27 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:27:34 GMT
+# Wed, 02 Dec 2026 05:15:27 GMT
 ENV JAVA_VERSION=jdk-25.0.5.1+2
-# Mon, 30 Nov 2026 20:02:04 GMT
+# Wed, 02 Dec 2026 05:15:58 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        arm64)          ESUM='c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        ppc64el)          ESUM='cfffd074eb1fb7a7b38cae9341363c1c35094a5b5f7d49c08b406159dae65872';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_ppc64le_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        riscv64)          ESUM='9da409a595a4ff2ea1159b61a3380b9c3926527a9cecf57220fd621b86150cea';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_riscv64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        s390x)          ESUM='01da4a2bbc08b3d7afb44de5bb83e2fbd838e06b83aabf3ca0204f916438e339';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_s390x_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     savedAptMark="$(apt-mark showmanual)";     apt-get update;     apt-get install -y --no-install-recommends wget gnupg;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark > /dev/null;     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     rm -rf /var/lib/apt/lists/*;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Mon, 30 Nov 2026 20:02:08 GMT
+# Wed, 02 Dec 2026 05:16:02 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Mon, 30 Nov 2026 20:02:08 GMT
+# Wed, 02 Dec 2026 05:16:03 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 30 Nov 2026 20:02:08 GMT
+# Wed, 02 Dec 2026 05:16:03 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 30 Nov 2026 20:02:08 GMT
+# Wed, 02 Dec 2026 05:16:03 GMT
 CMD ["jshell"]
-# Mon, 30 Nov 2026 21:27:42 GMT
+# Wed, 02 Dec 2026 06:49:25 GMT
 CMD ["groovysh"]
-# Mon, 30 Nov 2026 21:27:42 GMT
+# Wed, 02 Dec 2026 06:49:25 GMT
 ENV GROOVY_HOME=/opt/groovy
-# Mon, 30 Nov 2026 21:27:42 GMT
+# Wed, 02 Dec 2026 06:49:25 GMT
 RUN set -o errexit -o nounset     && echo "Renaming ubuntu user and group to groovy"     && groupmod --new-name groovy ubuntu     && mkdir /home/groovy     && usermod --login groovy --home /home/groovy --groups groovy ubuntu     && chown groovy /home/groovy     && mkdir --parents /home/groovy/.groovy/grapes     && chown --recursive groovy:groovy /home/groovy     && chmod --recursive 1777 /home/groovy         && echo "Symlinking root .groovy to groovy .groovy"     && ln --symbolic /home/groovy/.groovy /root/.groovy # buildkit
-# Mon, 30 Nov 2026 21:27:42 GMT
+# Wed, 02 Dec 2026 06:49:25 GMT
 VOLUME [/home/groovy/.groovy/grapes]
-# Mon, 30 Nov 2026 21:27:42 GMT
+# Wed, 02 Dec 2026 06:49:26 GMT
 WORKDIR /home/groovy
-# Mon, 30 Nov 2026 21:27:56 GMT
+# Wed, 02 Dec 2026 06:49:39 GMT
 RUN set -o errexit -o nounset     && apt-get update     && echo "Installing build dependencies"     && apt-get install --yes --no-install-recommends         dirmngr         gnupg         unzip         wget     && rm --recursive --force /var/lib/apt/lists/* # buildkit
-# Mon, 30 Nov 2026 21:27:56 GMT
+# Wed, 02 Dec 2026 06:49:39 GMT
 ENV GROOVY_VERSION=6.0.0
-# Mon, 30 Nov 2026 21:28:06 GMT
+# Wed, 02 Dec 2026 06:51:32 GMT
 RUN set -o errexit -o nounset     && echo "Downloading Groovy"     && wget --no-verbose --output-document=groovy.zip "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip"         && echo "Importing keys listed in http://www.apache.org/dist/groovy/KEYS from key server"     && export GNUPGHOME="$(mktemp -d)"     && gpg --batch --no-tty --keyserver keyserver.ubuntu.com --recv-keys         7FAA0F2206DE228F0DB01AD741321490758AAD6F         331224E1D7BE883D16E8A685825C06C827AF6B66         34441E504A937F43EB0DAEF96A65176A0FB1CD0B         9A810E3B766E089FFB27C70F11B595CEDC4AEBB5         81CABC23EECA0790E8989B361FF96E10F0E13706         && echo "Checking download signature"     && wget --no-verbose --output-document=groovy.zip.asc "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip.asc"     && gpg --batch --no-tty --verify groovy.zip.asc groovy.zip     && rm --recursive --force "${GNUPGHOME}"     && rm groovy.zip.asc         && echo "Installing Groovy"     && unzip groovy.zip     && rm groovy.zip     && mv "groovy-${GROOVY_VERSION}" "${GROOVY_HOME}/"     && rm --force "${GROOVY_HOME}/lib/groovy-raw-${GROOVY_VERSION}-raw.jar"     && ln --symbolic "${GROOVY_HOME}/bin/grape" /usr/bin/grape     && ln --symbolic "${GROOVY_HOME}/bin/groovy" /usr/bin/groovy     && ln --symbolic "${GROOVY_HOME}/bin/groovyc" /usr/bin/groovyc     && ln --symbolic "${GROOVY_HOME}/bin/groovyConsole" /usr/bin/groovyConsole     && ln --symbolic "${GROOVY_HOME}/bin/groovydoc" /usr/bin/groovydoc     && ln --symbolic "${GROOVY_HOME}/bin/groovysh" /usr/bin/groovysh     && ln --symbolic "${GROOVY_HOME}/bin/java2groovy" /usr/bin/java2groovy         && echo "Editing startGroovy to include java.xml.bind module"     && sed --in-place 's|startGroovy ( ) {|startGroovy ( ) {\n    JAVA_OPTS="$JAVA_OPTS --add-modules=ALL-SYSTEM"|' "${GROOVY_HOME}/bin/startGroovy" # buildkit
-# Mon, 30 Nov 2026 21:28:06 GMT
+# Wed, 02 Dec 2026 06:51:32 GMT
 USER 1000:1000
-# Mon, 30 Nov 2026 21:28:07 GMT
+# Wed, 02 Dec 2026 06:51:35 GMT
 RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && groovy --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6c769a4f95bc536aae313c2bf7fcbf46e8cc18ed65fefad2a8ccfc1b5b7a63b4`  
-		Last Modified: Tue, 10 Nov 2026 20:09:39 GMT  
-		Size: 34.4 MB (34406239 bytes)  
+	-	`sha256:6e570f26e207769606ea78a680e6edcd45ff3ba9a050b8de50890511ab46817a`  
+		Last Modified: Mon, 23 Nov 2026 11:43:49 GMT  
+		Size: 34.4 MB (34409785 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8734fe1a0c87357688d7367bdc2cb74a7ff2ef439f8a29f0deb04d91f74d47ec`  
-		Last Modified: Fri, 20 Nov 2026 03:28:52 GMT  
-		Size: 24.2 MB (24181439 bytes)  
+	-	`sha256:dd8cb3e02f8d0ece23b9d41aef8c4fcd1fb1c95281f4febdaf365e28f83549ed`  
+		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
+		Size: 20.0 MB (19971210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eb17e39d0e91bcefca47030b65e66cb4ab220fdde7e3998d4e7a734e71008d52`  
-		Last Modified: Mon, 30 Nov 2026 20:02:51 GMT  
-		Size: 90.3 MB (90256823 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38220f4c390f386b06423db9ddcb7a2613e07202711b3f1e89f14c1498849ffb`  
-		Last Modified: Mon, 30 Nov 2026 20:02:49 GMT  
-		Size: 2.5 KB (2463 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8a194fe64bc1ab5e2c9a8c2ea67b1fc2df57567a4051c77954a2ae7be4dadfd`  
-		Last Modified: Mon, 30 Nov 2026 21:28:38 GMT  
-		Size: 1.3 KB (1311 bytes)  
+	-	`sha256:1fad6b3150f23e556b9f2495b03ee6d36fc4a535cc34b3469cf1e099ffde12ab`  
+		Last Modified: Wed, 02 Dec 2026 05:16:42 GMT  
+		Size: 90.3 MB (90256605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:64a45fcd2df469f2e4aacfce2a0e1784376f49b0c3c9c6d7fd3f15e160774687`  
-		Last Modified: Mon, 30 Nov 2026 21:28:38 GMT  
-		Size: 4.9 MB (4934876 bytes)  
+	-	`sha256:7effe7be1debb24eb4146791e92a9b531b08ffe6ced16257c717e1ae53bbac23`  
+		Last Modified: Wed, 02 Dec 2026 05:16:39 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9137c0a7c084ba90eabd6b68170876879b35245cf53034c075878507b808bdaa`  
-		Last Modified: Mon, 30 Nov 2026 21:28:39 GMT  
-		Size: 49.0 MB (48990078 bytes)  
+	-	`sha256:4e0d1c81e046bac952493b524341ac0489a7fe17eab4d3594cea66e22c2c40b3`  
+		Last Modified: Wed, 02 Dec 2026 06:51:59 GMT  
+		Size: 1.3 KB (1308 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82625c087c48fbc4fa60ecebe94109b91144f1ad2db7a667280876dfa6910516`  
-		Last Modified: Mon, 30 Nov 2026 21:28:38 GMT  
-		Size: 138.0 B  
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bb597d50ee5c45e43b38997e99e4953e29a0a72d043ccac06aa6a0fe7b6e3d74`  
+		Last Modified: Wed, 02 Dec 2026 06:51:59 GMT  
+		Size: 4.9 MB (4934868 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:59d68e86d25226de992520703409d4fb97dbedeb9fa0f1c1a4d2c7fda3a0e3d2`  
+		Last Modified: Wed, 02 Dec 2026 06:52:01 GMT  
+		Size: 49.0 MB (48990075 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3a9c0adcc4ea46b03e6e3acd61138661703627ed41a9a3a506836869125b0f95`  
+		Last Modified: Wed, 02 Dec 2026 06:51:59 GMT  
+		Size: 139.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `groovy:6-jdk25-noble` - unknown; unknown
 
 ```console
-$ docker pull groovy@sha256:e0467e8df409c4e8845b10ae0fbdef39d0e92e54c56e58c30a394825dd89ae2c
+$ docker pull groovy@sha256:4522f8b2baa15542e090f22933b550734e42bdabbc7c7b53957ca6682cb805e9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3647680 bytes)**  
+-	Total Size: **3.6 MB (3642523 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e6141243652e83529e6f70566c95491bc0765ecaa6286cb18a9c131798180b7a`
+-	Image ID: `sha256:47d29c784a5bcd00855f06f7b80111130423437e4496a3302ec54266270a33ba`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e7ae8ca028e780909a7d63ea92e9ee19cf3ee8ad66f0acd7017b1edee1a63a7e`  
-		Last Modified: Mon, 30 Nov 2026 21:28:38 GMT  
-		Size: 3.6 MB (3621186 bytes)  
+	-	`sha256:7310e65a4c503ea76cf59243d701c36b4f708ba4c56078adcbd011710f622649`  
+		Last Modified: Wed, 02 Dec 2026 06:51:59 GMT  
+		Size: 3.6 MB (3616029 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b326f61577ba6b724337b2f20b45c2ddca6ef9312b55ed540e5efd30ef7e037`  
-		Last Modified: Mon, 30 Nov 2026 21:28:38 GMT  
+	-	`sha256:4d9ce39bee448267c77e2aeb0b8185d128187a574918fe7b6bc3d567a971d503`  
+		Last Modified: Wed, 02 Dec 2026 06:51:59 GMT  
 		Size: 26.5 KB (26494 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -548,131 +548,131 @@ $ docker pull groovy@sha256:fb1bcbae20868d67fdedfc49f1ef4a8ece87a6e454e3d645e4e8
 ### `groovy:6-jdk25-noble` - linux; s390x
 
 ```console
-$ docker pull groovy@sha256:b2850bb3ecf61937dec75b5fe5fa717b2e22656a6446496512bfeacb7e088399
+$ docker pull groovy@sha256:7c436d5ec5ca0efcbcb76eb44fd652c6bebd3041c9fd3f2a927a410be4b1e2ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **193.0 MB (192969389 bytes)**  
+-	Total Size: **189.8 MB (189834151 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fb3355a655cc3d5ec49c0cf03ada5e762002741dd05fc1e5d01c4f92690955d9`
+-	Image ID: `sha256:b0c20d479f2cd3b1078507b3a75ddd2e062742f7e83cefa47b3a93102f4e0454`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["groovysh"]`
 
 ```dockerfile
-# Tue, 10 Nov 2026 18:30:54 GMT
+# Mon, 23 Nov 2026 10:51:25 GMT
 ARG RELEASE
-# Tue, 10 Nov 2026 18:30:54 GMT
+# Mon, 23 Nov 2026 10:51:25 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 10 Nov 2026 18:30:54 GMT
+# Mon, 23 Nov 2026 10:51:25 GMT
 LABEL org.opencontainers.image.version=24.04
-# Tue, 10 Nov 2026 18:30:56 GMT
-ADD file:f57d73889514e35770bca8a6b376ae28a49d35f7eca0530120c0e5edda118257 in / 
-# Tue, 10 Nov 2026 18:30:56 GMT
+# Mon, 23 Nov 2026 10:51:26 GMT
+ADD file:7f7afeaf9dcc91eb4ea279e527398d51b4ca403be49ee34714e4d5b3a2501b8e in / 
+# Mon, 23 Nov 2026 10:51:26 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:11:58 GMT
+# Wed, 02 Dec 2026 05:06:29 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 03:11:58 GMT
+# Wed, 02 Dec 2026 05:06:29 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 03:11:58 GMT
+# Wed, 02 Dec 2026 05:06:29 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 03:11:58 GMT
+# Wed, 02 Dec 2026 05:06:29 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:11:58 GMT
+# Wed, 02 Dec 2026 05:06:29 GMT
 ENV JAVA_VERSION=jdk-25.0.5.1+2
-# Mon, 30 Nov 2026 19:45:53 GMT
+# Wed, 02 Dec 2026 05:06:40 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        arm64)          ESUM='c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        ppc64el)          ESUM='cfffd074eb1fb7a7b38cae9341363c1c35094a5b5f7d49c08b406159dae65872';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_ppc64le_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        riscv64)          ESUM='9da409a595a4ff2ea1159b61a3380b9c3926527a9cecf57220fd621b86150cea';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_riscv64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        s390x)          ESUM='01da4a2bbc08b3d7afb44de5bb83e2fbd838e06b83aabf3ca0204f916438e339';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_s390x_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     savedAptMark="$(apt-mark showmanual)";     apt-get update;     apt-get install -y --no-install-recommends wget gnupg;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark > /dev/null;     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     rm -rf /var/lib/apt/lists/*;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Mon, 30 Nov 2026 19:45:55 GMT
+# Wed, 02 Dec 2026 05:06:42 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Mon, 30 Nov 2026 19:45:55 GMT
+# Wed, 02 Dec 2026 05:06:42 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 30 Nov 2026 19:45:55 GMT
+# Wed, 02 Dec 2026 05:06:42 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 30 Nov 2026 19:45:55 GMT
+# Wed, 02 Dec 2026 05:06:42 GMT
 CMD ["jshell"]
-# Mon, 30 Nov 2026 19:54:08 GMT
+# Wed, 02 Dec 2026 06:13:15 GMT
 CMD ["groovysh"]
-# Mon, 30 Nov 2026 19:54:08 GMT
+# Wed, 02 Dec 2026 06:13:15 GMT
 ENV GROOVY_HOME=/opt/groovy
-# Mon, 30 Nov 2026 19:54:08 GMT
+# Wed, 02 Dec 2026 06:13:15 GMT
 RUN set -o errexit -o nounset     && echo "Renaming ubuntu user and group to groovy"     && groupmod --new-name groovy ubuntu     && mkdir /home/groovy     && usermod --login groovy --home /home/groovy --groups groovy ubuntu     && chown groovy /home/groovy     && mkdir --parents /home/groovy/.groovy/grapes     && chown --recursive groovy:groovy /home/groovy     && chmod --recursive 1777 /home/groovy         && echo "Symlinking root .groovy to groovy .groovy"     && ln --symbolic /home/groovy/.groovy /root/.groovy # buildkit
-# Mon, 30 Nov 2026 19:54:08 GMT
+# Wed, 02 Dec 2026 06:13:15 GMT
 VOLUME [/home/groovy/.groovy/grapes]
-# Mon, 30 Nov 2026 19:54:08 GMT
+# Wed, 02 Dec 2026 06:13:15 GMT
 WORKDIR /home/groovy
-# Mon, 30 Nov 2026 19:54:12 GMT
+# Wed, 02 Dec 2026 06:13:19 GMT
 RUN set -o errexit -o nounset     && apt-get update     && echo "Installing build dependencies"     && apt-get install --yes --no-install-recommends         dirmngr         gnupg         unzip         wget     && rm --recursive --force /var/lib/apt/lists/* # buildkit
-# Mon, 30 Nov 2026 19:54:12 GMT
+# Wed, 02 Dec 2026 06:13:19 GMT
 ENV GROOVY_VERSION=6.0.0
-# Mon, 30 Nov 2026 19:54:57 GMT
+# Wed, 02 Dec 2026 06:13:28 GMT
 RUN set -o errexit -o nounset     && echo "Downloading Groovy"     && wget --no-verbose --output-document=groovy.zip "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip"         && echo "Importing keys listed in http://www.apache.org/dist/groovy/KEYS from key server"     && export GNUPGHOME="$(mktemp -d)"     && gpg --batch --no-tty --keyserver keyserver.ubuntu.com --recv-keys         7FAA0F2206DE228F0DB01AD741321490758AAD6F         331224E1D7BE883D16E8A685825C06C827AF6B66         34441E504A937F43EB0DAEF96A65176A0FB1CD0B         9A810E3B766E089FFB27C70F11B595CEDC4AEBB5         81CABC23EECA0790E8989B361FF96E10F0E13706         && echo "Checking download signature"     && wget --no-verbose --output-document=groovy.zip.asc "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip.asc"     && gpg --batch --no-tty --verify groovy.zip.asc groovy.zip     && rm --recursive --force "${GNUPGHOME}"     && rm groovy.zip.asc         && echo "Installing Groovy"     && unzip groovy.zip     && rm groovy.zip     && mv "groovy-${GROOVY_VERSION}" "${GROOVY_HOME}/"     && rm --force "${GROOVY_HOME}/lib/groovy-raw-${GROOVY_VERSION}-raw.jar"     && ln --symbolic "${GROOVY_HOME}/bin/grape" /usr/bin/grape     && ln --symbolic "${GROOVY_HOME}/bin/groovy" /usr/bin/groovy     && ln --symbolic "${GROOVY_HOME}/bin/groovyc" /usr/bin/groovyc     && ln --symbolic "${GROOVY_HOME}/bin/groovyConsole" /usr/bin/groovyConsole     && ln --symbolic "${GROOVY_HOME}/bin/groovydoc" /usr/bin/groovydoc     && ln --symbolic "${GROOVY_HOME}/bin/groovysh" /usr/bin/groovysh     && ln --symbolic "${GROOVY_HOME}/bin/java2groovy" /usr/bin/java2groovy         && echo "Editing startGroovy to include java.xml.bind module"     && sed --in-place 's|startGroovy ( ) {|startGroovy ( ) {\n    JAVA_OPTS="$JAVA_OPTS --add-modules=ALL-SYSTEM"|' "${GROOVY_HOME}/bin/startGroovy" # buildkit
-# Mon, 30 Nov 2026 19:54:57 GMT
+# Wed, 02 Dec 2026 06:13:28 GMT
 USER 1000:1000
-# Mon, 30 Nov 2026 19:54:58 GMT
+# Wed, 02 Dec 2026 06:13:29 GMT
 RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && groovy --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:d6a4828736418640f88890fd03d6d03e5c40e83e24d598ed323f41ba7e349b4f`  
-		Last Modified: Tue, 10 Nov 2026 20:09:53 GMT  
-		Size: 30.0 MB (29967433 bytes)  
+	-	`sha256:1a4b1bfe97fe99ce992fe834545cb274caa10d85cb337ad66064ba6ea85ea565`  
+		Last Modified: Mon, 23 Nov 2026 11:44:04 GMT  
+		Size: 30.0 MB (29969368 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14267e72c6345766ae4254f4c1fcf69cda6cf2593161db64dc8acc1d3d9d6722`  
-		Last Modified: Fri, 20 Nov 2026 03:12:35 GMT  
-		Size: 21.5 MB (21512683 bytes)  
+	-	`sha256:2c5814229d5801a262b790ea2da41395874731bccedd1a793f27f9e6e835259c`  
+		Last Modified: Wed, 02 Dec 2026 05:07:03 GMT  
+		Size: 18.4 MB (18375506 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0160208260feeec1a16b91411a5d72b6066e19d8758e870f7b02db628ce4753`  
-		Last Modified: Mon, 30 Nov 2026 19:46:18 GMT  
-		Size: 88.2 MB (88194726 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:12adf3d07f07c9dd69fbc1882f8805baaa5b299675ffacdeeff73611b56427d2`  
-		Last Modified: Mon, 30 Nov 2026 19:46:13 GMT  
-		Size: 2.5 KB (2463 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5577555285c5e0b1f79bc4380857e342f11c38fdb6fdfbbf876a1170fde8440b`  
-		Last Modified: Mon, 30 Nov 2026 19:55:14 GMT  
-		Size: 1.3 KB (1309 bytes)  
+	-	`sha256:e46285712739808092b5d4dca9a205138acfb8b34676812a1066edc903aa378c`  
+		Last Modified: Wed, 02 Dec 2026 05:07:04 GMT  
+		Size: 88.2 MB (88194658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7c732e59b3fe200840269076f15d73a247e61fb60f5705ee50040ac71149001`  
-		Last Modified: Mon, 30 Nov 2026 19:55:14 GMT  
-		Size: 4.3 MB (4300493 bytes)  
+	-	`sha256:2675c5a2f09b5226b3b4f7c450e11c09630d4a6c413356ba61089b418ad83fec`  
+		Last Modified: Wed, 02 Dec 2026 05:07:03 GMT  
+		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ced063d956854250c82e798eed3fc4b09638459190d7b09009ddb5f30b4972b`  
-		Last Modified: Mon, 30 Nov 2026 19:55:15 GMT  
-		Size: 49.0 MB (48990079 bytes)  
+	-	`sha256:36d2e725810a19cdbcef6b7f070f42e3fce6ecb6be3a08a0083d2af6241d6f42`  
+		Last Modified: Wed, 02 Dec 2026 06:13:42 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cc7bf16f9a7f3ca0f737b79e4df990bd2299b8492e11e84360f87cc160c52e0`  
-		Last Modified: Mon, 30 Nov 2026 19:55:14 GMT  
-		Size: 139.0 B  
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8a2befc1d4924e90625e68359847377aec683249ede3cbbd7403c28ed60f5e9f`  
+		Last Modified: Wed, 02 Dec 2026 06:13:42 GMT  
+		Size: 4.3 MB (4300596 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e28320d44f6a3b8e495921de63651801cc3eda1cc04e14a4d6ce8ff2aa93bbab`  
+		Last Modified: Wed, 02 Dec 2026 06:13:43 GMT  
+		Size: 49.0 MB (48990053 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2bda6c4ce650db96e059a88d6196dc9c5d7a07ba887ecd28f0c9cf9166355721`  
+		Last Modified: Wed, 02 Dec 2026 06:13:42 GMT  
+		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `groovy:6-jdk25-noble` - unknown; unknown
 
 ```console
-$ docker pull groovy@sha256:bebef57c1a41cbd731bb4b6ce93bb184aad3250c564abd154ffc6dc1bfe452ec
+$ docker pull groovy@sha256:8431421820ec87afdf4d630cbb245a3a8b5f4e288e909d8968cbd05114da21bb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.5 MB (3546967 bytes)**  
+-	Total Size: **3.5 MB (3541810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3d3d6b6a9a69895d14ef113b8af486769be00fe978b6c0f881a4d94022056840`
+-	Image ID: `sha256:d0a9965b465e2dfb830e5c1c062d4aa3f4c76dae7d3df55865e6883c899a29a8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b034175de3b2f029d8396f1700725ac9c824aae96747b657705ad8a1281632c`  
-		Last Modified: Mon, 30 Nov 2026 19:55:14 GMT  
-		Size: 3.5 MB (3520547 bytes)  
+	-	`sha256:c0e811cf53b0b74970b56b33e9689fd1857b74fb7df18806e86d9dcf76b3f954`  
+		Last Modified: Wed, 02 Dec 2026 06:13:41 GMT  
+		Size: 3.5 MB (3515390 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e998965336be4e469f6bc6b0160803f9862d021b9d9eb3d55c4abd6a3b405b40`  
-		Last Modified: Mon, 30 Nov 2026 19:55:14 GMT  
+	-	`sha256:76db80e9e734f9fc01840174589971c1c6b9925d99c1ed87839e26867454bc96`  
+		Last Modified: Wed, 02 Dec 2026 06:13:41 GMT  
 		Size: 26.4 KB (26420 bytes)  
 		MIME: application/vnd.in-toto+json
