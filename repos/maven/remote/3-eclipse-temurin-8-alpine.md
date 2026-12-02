@@ -1,7 +1,7 @@
 ## `maven:3-eclipse-temurin-8-alpine`
 
 ```console
-$ docker pull maven@sha256:f32979c2143cba374034a58523e8b692b343017b90d70fb83cea75acf38b8608
+$ docker pull maven@sha256:608119ce41e9c5a5b8d327109139db16c24db51b59e328d05291bd620659a5c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12,13 +12,13 @@ $ docker pull maven@sha256:f32979c2143cba374034a58523e8b692b343017b90d70fb83cea7
 ### `maven:3-eclipse-temurin-8-alpine` - linux; amd64
 
 ```console
-$ docker pull maven@sha256:f82d4ff9422a0fff4c1b9323ae306c8b9b595e997a2376fffc45b9c2347629ab
+$ docker pull maven@sha256:2d47cc76324675c3a67ee93c78fcd146769b7d3582a1bf860184f602c87c4d1d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **89.1 MB (89082039 bytes)**  
+-	Total Size: **89.1 MB (89082048 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:25f4a28ce3334b513600bffc0ce30a9a3e11dbc2796d86886a23f29eb953a00f`
+-	Image ID: `sha256:2329f8877210689e8b974eab1b46190f58966bf1738d91dba2fc0e25863695be`
 -	Entrypoint: `["\/usr\/local\/bin\/mvn-entrypoint.sh"]`
 -	Default Command: `["mvn"]`
 
@@ -45,31 +45,31 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Mon, 30 Nov 2026 19:42:37 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:16 GMT
 RUN apk add --no-cache bash procps curl tar openssh-client # buildkit
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:16 GMT
 LABEL org.opencontainers.image.title=Apache Maven
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:16 GMT
 LABEL org.opencontainers.image.source=https://github.com/carlossg/docker-maven
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:16 GMT
 LABEL org.opencontainers.image.url=https://github.com/carlossg/docker-maven
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:16 GMT
 LABEL org.opencontainers.image.description=Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:16 GMT
 ENV MAVEN_HOME=/usr/share/maven
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:16 GMT
 COPY /usr/share/maven /usr/share/maven # buildkit
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:16 GMT
 COPY /usr/local/bin/mvn-entrypoint.sh /usr/local/bin/mvn-entrypoint.sh # buildkit
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:17 GMT
 RUN ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn # buildkit
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:17 GMT
 ARG USER_HOME_DIR=/root
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:17 GMT
 ENV MAVEN_CONFIG=/root/.m2
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:17 GMT
 ENTRYPOINT ["/usr/local/bin/mvn-entrypoint.sh"]
-# Mon, 30 Nov 2026 22:36:20 GMT
+# Wed, 02 Dec 2026 08:36:17 GMT
 CMD ["mvn"]
 ```
 
@@ -94,43 +94,43 @@ CMD ["mvn"]
 		Last Modified: Mon, 30 Nov 2026 19:42:47 GMT  
 		Size: 2.5 KB (2483 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26121d6d289f91854ea6fb0a54290fa71773efee57abfd960abc796b318f074f`  
-		Last Modified: Mon, 30 Nov 2026 22:36:28 GMT  
-		Size: 3.3 MB (3335463 bytes)  
+	-	`sha256:e0462b71f8127c0c36895164db53d67cfe231b85f4ec53e1ef6a8355b46eafc1`  
+		Last Modified: Wed, 02 Dec 2026 08:36:25 GMT  
+		Size: 3.3 MB (3335465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bcd19385269918eabd8e92ab01af756fba968cf12745e48300c6e98cae03f241`  
-		Last Modified: Mon, 30 Nov 2026 22:36:28 GMT  
-		Size: 9.4 MB (9351267 bytes)  
+	-	`sha256:7345bf2b3cdb21cecbb7c8ba4cf969dfd707106bff5731418f956d857c1e93c8`  
+		Last Modified: Wed, 02 Dec 2026 08:36:25 GMT  
+		Size: 9.4 MB (9351274 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b149319b6bad43314024bc65bf78370a8de5e6ea24c9130cb81cfec06cc4145`  
-		Last Modified: Mon, 30 Nov 2026 22:36:28 GMT  
-		Size: 858.0 B  
+	-	`sha256:e1365359ffd2a5ed0811ba7adc6151167724fe1b1400d91376de09a07e25e6f1`  
+		Last Modified: Wed, 02 Dec 2026 08:36:25 GMT  
+		Size: 857.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc0e6963667aebb59a22baf2635eb853b9e0018f14cb6cf85f86872d0a2617e5`  
-		Last Modified: Mon, 30 Nov 2026 22:36:28 GMT  
-		Size: 153.0 B  
+	-	`sha256:8108532fa3538dd542d01909b390b886778554751e0f405ec5f943a7ced4d486`  
+		Last Modified: Wed, 02 Dec 2026 08:36:25 GMT  
+		Size: 154.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `maven:3-eclipse-temurin-8-alpine` - unknown; unknown
 
 ```console
-$ docker pull maven@sha256:8364760babceb4cd235c88eb20dc36770133380e41a6b6921e4deac841980d82
+$ docker pull maven@sha256:531ad76f672fad64802860b2d9b7734f5378f971865e71a82a2f5ca952094c12
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 MB (1240791 bytes)**  
+-	Total Size: **1.2 MB (1240792 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0bc174718cde9b2f864591a09ce83e1b4fd6939fbd1c45626005b7a8b604a13f`
+-	Image ID: `sha256:f320c1370b1830366f581622c048e57890ea98f717cdbc92bd993aebe9e649ff`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:810f2bb0bc26ea626cca3a84669d08837f9d44b571b6bb4aa761d5067d803653`  
-		Last Modified: Mon, 30 Nov 2026 22:36:28 GMT  
+	-	`sha256:52ad0d7ac095b2fda84480cd87247a6f9d8d5e61a78a9ce2e9afba99c4c542c1`  
+		Last Modified: Wed, 02 Dec 2026 08:36:25 GMT  
 		Size: 1.2 MB (1223767 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cdde75c7e541a27ffb14c173b421ef42d7d33b5cad140d8faaab75f4870b376b`  
-		Last Modified: Mon, 30 Nov 2026 22:36:28 GMT  
-		Size: 17.0 KB (17024 bytes)  
+	-	`sha256:6eb3816fec0a70b5aa24b8a6c129f0fc523a5be668c7bd89402dbce530a609ea`  
+		Last Modified: Wed, 02 Dec 2026 08:36:24 GMT  
+		Size: 17.0 KB (17025 bytes)  
 		MIME: application/vnd.in-toto+json
