@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:be4871fef65aa044776eb8baa68e6fc339c14f5937f66ec45efe75cfcc47d2c8`
-- Created: `2026-11-24T05:11:48.019152366Z`
+- Image ID: `sha256:1a09d75a09801d62ef74c8c9013970130c80853bfe55f64c99478b14c76fd354`
+- Created: `2026-12-02T06:33:56.493864151Z`
 - Virtual Size: ~ 604.23 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -2518,11 +2518,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/pam/1.5.2-6+deb12u2/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/pam/1.5.2-6+deb12u2/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `patch=2.7.6-7`
+### `dpkg` source package: `patch=2.7.6-7+deb12u1`
 
 Binary Packages:
 
-- `patch=2.7.6-7`
+- `patch=2.7.6-7+deb12u1`
 
 Licenses: (parsed from: `/usr/share/doc/patch/copyright`)
 
@@ -2531,17 +2531,17 @@ Licenses: (parsed from: `/usr/share/doc/patch/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris patch=2.7.6-7
-'http://deb.debian.org/debian/pool/main/p/patch/patch_2.7.6-7.dsc' patch_2.7.6-7.dsc 1706 SHA256:d954fd576d935ac54b7d44d4976eb52d0da84a57f7bad90c6e5bd5e33595030a
-'http://deb.debian.org/debian/pool/main/p/patch/patch_2.7.6.orig.tar.xz' patch_2.7.6.orig.tar.xz 783756 SHA256:ac610bda97abe0d9f6b7c963255a11dcb196c25e337c61f94e4778d632f1d8fd
-'http://deb.debian.org/debian/pool/main/p/patch/patch_2.7.6-7.debian.tar.xz' patch_2.7.6-7.debian.tar.xz 15084 SHA256:7725f30b042d8cf63516e480036e93ca2ff0ce5ad3754db4a4e69d33e96a2624
+$ apt-get source -qq --print-uris patch=2.7.6-7+deb12u1
+'http://deb.debian.org/debian-security/pool/updates/main/p/patch/patch_2.7.6-7%2bdeb12u1.dsc' patch_2.7.6-7+deb12u1.dsc 1738 SHA256:349b8f08974af3b706b4ea2dd8b18beb6e81549a176a42bd6a8d9b2dd4db746b
+'http://deb.debian.org/debian-security/pool/updates/main/p/patch/patch_2.7.6.orig.tar.xz' patch_2.7.6.orig.tar.xz 783756 SHA256:ac610bda97abe0d9f6b7c963255a11dcb196c25e337c61f94e4778d632f1d8fd
+'http://deb.debian.org/debian-security/pool/updates/main/p/patch/patch_2.7.6-7%2bdeb12u1.debian.tar.xz' patch_2.7.6-7+deb12u1.debian.tar.xz 16056 SHA256:96f851771199bfb8a0ee5769d099f1f34fea5cee2a8aef551d3379fd91b3304d
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/patch/2.7.6-7/ (for browsing the source)
-- https://sources.debian.net/src/patch/2.7.6-7/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/patch/2.7.6-7/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/patch/2.7.6-7+deb12u1/ (for browsing the source)
+- https://sources.debian.net/src/patch/2.7.6-7+deb12u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/patch/2.7.6-7+deb12u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `pcre2=10.42-1+deb12u2`
 
