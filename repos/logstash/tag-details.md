@@ -9,7 +9,7 @@
 ## `logstash:8.19.26`
 
 ```console
-$ docker pull logstash@sha256:5f80ddd17655b7c9e184729b1850acbf99aec1ee4292563631b42ab261dea193
+$ docker pull logstash@sha256:e3c4eb3c24815a7a18b64892c0251cebf79c3a64b6eb3c3b0227aed1f054fa2d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22,120 +22,120 @@ $ docker pull logstash@sha256:5f80ddd17655b7c9e184729b1850acbf99aec1ee4292563631
 ### `logstash:8.19.26` - linux; amd64
 
 ```console
-$ docker pull logstash@sha256:e6256e938108633af74c3af91fab74fb916a1bb89a206b0c6007fd8f694478a0
+$ docker pull logstash@sha256:a1dd76dde8de8ccd27e908ad7d719ef179399d64585ff1b81c45fa7ba01287e2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **536.8 MB (536790714 bytes)**  
+-	Total Size: **532.6 MB (532562375 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8956385166d678b33276c61f0d1b2c2b4d7289ae5fe2aa5903ba0682f9437f7f`
+-	Image ID: `sha256:1b2967f813f18ba77e2be993e6962d53efb8aa15a967301e1175ecf85d949755`
 -	Entrypoint: `["\/usr\/local\/bin\/docker-entrypoint"]`
 
 ```dockerfile
-# Tue, 10 Nov 2026 18:35:15 GMT
+# Mon, 23 Nov 2026 10:52:26 GMT
 ARG RELEASE
-# Tue, 10 Nov 2026 18:35:15 GMT
+# Mon, 23 Nov 2026 10:52:26 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 10 Nov 2026 18:35:15 GMT
+# Mon, 23 Nov 2026 10:52:26 GMT
 LABEL org.opencontainers.image.version=24.04
-# Tue, 10 Nov 2026 18:35:17 GMT
-ADD file:54dafd97985c3ec227e2c96be9290657cf2ab456885b5fc8a24c9278bca65e60 in / 
-# Tue, 10 Nov 2026 18:35:18 GMT
+# Mon, 23 Nov 2026 10:52:29 GMT
+ADD file:99999b0090aa60eb32b002ac67315dd17be1a25f6e9314695ee8096a19cd8146 in / 
+# Mon, 23 Nov 2026 10:52:29 GMT
 CMD ["/bin/bash"]
-# Wed, 25 Nov 2026 23:46:24 GMT
+# Wed, 02 Dec 2026 05:16:31 GMT
 RUN for iter in {1..10}; do       export DEBIAN_FRONTEND=noninteractive &&     apt-get update -y &&   apt-get upgrade -y &&   apt-get install -y procps findutils tar gzip &&         apt-get install -y locales &&         apt-get install -y curl &&     apt-get clean all &&       locale-gen 'en_US.UTF-8' &&     apt-get clean metadata &&   exit_code=0 && break || exit_code=$? && echo "packaging error: retry $iter in 10s" && apt-get clean all &&   apt-get clean metadata && sleep 10; done; (exit $exit_code) # buildkit
-# Wed, 25 Nov 2026 23:46:24 GMT
+# Wed, 02 Dec 2026 05:16:32 GMT
 RUN userdel -r ubuntu && groupadd --gid 1000 logstash &&   useradd --uid 1000 --gid 1000 --home /usr/share/logstash --no-create-home logstash # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 RUN curl -Lo - https://artifacts.elastic.co/downloads/logstash/logstash-8.19.26-linux-$(arch).tar.gz |   tar zxf - -C /usr/share &&   mv /usr/share/logstash-8.19.26 /usr/share/logstash &&   chown --recursive logstash:logstash /usr/share/logstash/ &&   chown -R logstash:root /usr/share/logstash &&   chmod -R g=u /usr/share/logstash &&   mkdir /licenses/ &&   mv /usr/share/logstash/NOTICE.TXT /licenses/NOTICE.TXT &&   mv /usr/share/logstash/LICENSE.txt /licenses/LICENSE.txt &&   find /usr/share/logstash -type d -exec chmod g+s {} \; &&   ln -s /usr/share/logstash /opt/logstash # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 WORKDIR /usr/share/logstash
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENV ELASTIC_CONTAINER=true
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENV PATH=/usr/share/logstash/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 COPY config/logstash-full.yml config/logstash.yml # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 COPY config/pipelines.yml config/log4j2.properties config/log4j2.file.properties config/ # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 COPY pipeline/default.conf pipeline/logstash.conf # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 RUN chown --recursive logstash:root config/ pipeline/ # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENV LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 COPY --chown=logstash:root env2yaml/classes /usr/share/logstash/env2yaml/classes/ # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 COPY --chown=logstash:root env2yaml/lib /usr/share/logstash/env2yaml/lib/ # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 COPY --chmod=0755 env2yaml/env2yaml /usr/local/bin/env2yaml # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 COPY bin/docker-entrypoint /usr/local/bin/ # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 RUN chmod 0755 /usr/local/bin/docker-entrypoint # buildkit
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 USER 1000
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 EXPOSE map[5044/tcp:{} 9600/tcp:{}]
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 LABEL org.label-schema.schema-version=1.0 org.label-schema.vendor=Elastic org.opencontainers.image.vendor=Elastic org.label-schema.name=logstash org.opencontainers.image.title=logstash org.label-schema.version=8.19.26 org.opencontainers.image.version=8.19.26 org.label-schema.url=https://www.elastic.co/products/logstash org.label-schema.vcs-url=https://github.com/elastic/logstash org.label-schema.license=Elastic License org.opencontainers.image.licenses=Elastic License org.opencontainers.image.description=Logstash is a free and open server-side data processing pipeline that ingests data from a multitude of sources, transforms it, and then sends it to your favorite 'stash.' org.label-schema.build-date=2026-11-18T21:52:01+00:00 org.opencontainers.image.created=2026-11-18T21:52:01+00:00
-# Wed, 25 Nov 2026 23:46:56 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint"]
 ```
 
 -	Layers:
-	-	`sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050`  
-		Last Modified: Tue, 10 Nov 2026 20:09:19 GMT  
-		Size: 29.8 MB (29793297 bytes)  
+	-	`sha256:245c91b0e5fdf53496508e0512203aedfb2d8e88a84e17c78745832cfec9fa71`  
+		Last Modified: Mon, 23 Nov 2026 11:43:28 GMT  
+		Size: 29.8 MB (29793821 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:25ad89ddd1c9e87424e15397776e3bb3eb2dec9c94f65b483dc8126139391ba0`  
-		Last Modified: Wed, 25 Nov 2026 23:47:37 GMT  
-		Size: 55.7 MB (55732022 bytes)  
+	-	`sha256:46a49270a7e7a0211235e09589a76474a814c72196dc0c1ad3eff3c396ab51a4`  
+		Last Modified: Wed, 02 Dec 2026 05:17:49 GMT  
+		Size: 51.5 MB (51503126 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de8ac2a08708a7efcfe3f659ed4901c14e915537db138c8dde147c9ce61e2658`  
-		Last Modified: Wed, 25 Nov 2026 23:47:34 GMT  
-		Size: 1.2 KB (1224 bytes)  
+	-	`sha256:efd33a5cc828c1b198c397579d8d31721f4f64df82a97c2b64801984e7a6e4dc`  
+		Last Modified: Wed, 02 Dec 2026 05:17:46 GMT  
+		Size: 1.2 KB (1225 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c98aa4d74413e391b4682204640460bc935e7205b7954ae38f6d204f09691a6c`  
-		Last Modified: Wed, 25 Nov 2026 23:47:46 GMT  
-		Size: 451.0 MB (450997643 bytes)  
+	-	`sha256:e814f6e68dc9eaf212627004e69d01164eff79e0e6a40f9a05b7d8ba210e6287`  
+		Last Modified: Wed, 02 Dec 2026 05:17:55 GMT  
+		Size: 451.0 MB (450997690 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38d8ba92613deae9f7eb9c11e22fb485a65b9fd4171b0b7789422bf054eb4932`  
-		Last Modified: Wed, 25 Nov 2026 23:47:34 GMT  
-		Size: 280.0 B  
+	-	`sha256:8154c76e21bcf1b76e8e2db502c3c1620ffb8dff1ccc657b76b23e552159e20a`  
+		Last Modified: Wed, 02 Dec 2026 05:17:46 GMT  
+		Size: 279.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:268667a351220dadeb265a25f13992a2826689e418124b9f6834d71245ecd22b`  
-		Last Modified: Wed, 25 Nov 2026 23:47:35 GMT  
-		Size: 1.6 KB (1583 bytes)  
+	-	`sha256:ecdbda9f7934cf8c85fab4fd93f43309aacf7839fbcb63c4f56f26ef0b583c71`  
+		Last Modified: Wed, 02 Dec 2026 05:17:47 GMT  
+		Size: 1.6 KB (1581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df50eaea811df5dfbe5d80f5936bb54c869e987d8a1ce49d920de9b8dab3e72e`  
-		Last Modified: Wed, 25 Nov 2026 23:47:36 GMT  
-		Size: 278.0 B  
+	-	`sha256:b34d522da17192e02ed19b38c6c474e358cf63140ba622f9c4cc02113d9c0f30`  
+		Last Modified: Wed, 02 Dec 2026 05:17:47 GMT  
+		Size: 279.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac5eee488f7c592a31bba3302831f91d03a8d14380ad5656b4a958c20d8f420d`  
-		Last Modified: Wed, 25 Nov 2026 23:47:37 GMT  
-		Size: 1.8 KB (1767 bytes)  
+	-	`sha256:8994f16b85ddc403b8b56cd32684afe9abae5fe4afe0972274e80dd085411052`  
+		Last Modified: Wed, 02 Dec 2026 05:17:48 GMT  
+		Size: 1.8 KB (1765 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40c59d152ce610e545100cd117f7b88e78af2c65ca82b0cf564f4ed622a3dcf0`  
-		Last Modified: Wed, 25 Nov 2026 23:47:37 GMT  
-		Size: 6.3 KB (6298 bytes)  
+	-	`sha256:65f2e5dfe5950a0dc94d7b4739d9e77f740e1bfe16860a6abad606186c991118`  
+		Last Modified: Wed, 02 Dec 2026 05:17:49 GMT  
+		Size: 6.3 KB (6297 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d75deef5f39cb6f9aaf1ff5d04a37028bdb555734f185412f7b230cde63128ee`  
-		Last Modified: Wed, 25 Nov 2026 23:47:38 GMT  
-		Size: 255.2 KB (255187 bytes)  
+	-	`sha256:cb9218cef22ec9b3de68c29ca3cc316ac6e98745a88b930d5bd52c87bb2e33b4`  
+		Last Modified: Wed, 02 Dec 2026 05:17:50 GMT  
+		Size: 255.2 KB (255184 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9e27150c29e469e1f6f21040ca09a1c9ae9770d4194563ec9abf0796630ba6ee`  
-		Last Modified: Wed, 25 Nov 2026 23:47:38 GMT  
-		Size: 356.0 B  
+	-	`sha256:57746ce0d014497f5fa1398aaf3ad547c5f548cd25e7f478fe924ac16f088d87`  
+		Last Modified: Wed, 02 Dec 2026 05:17:50 GMT  
+		Size: 353.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8958eb5755b94fea6bc279ae2d6c26d229da3b8ce4a814d04b6b46236e8c0e51`  
-		Last Modified: Wed, 25 Nov 2026 23:47:38 GMT  
-		Size: 715.0 B  
+	-	`sha256:d54c5f4eace72d2870d1c2a89ca11c228d23ce2d41777dd94abca4f0e2150d3d`  
+		Last Modified: Wed, 02 Dec 2026 05:17:50 GMT  
+		Size: 711.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -145,144 +145,144 @@ ENTRYPOINT ["/usr/local/bin/docker-entrypoint"]
 ### `logstash:8.19.26` - unknown; unknown
 
 ```console
-$ docker pull logstash@sha256:62755d8508489d5917d03b99fdf9ee54c5ef9bc6f9540c3b50931098f9a92c23
+$ docker pull logstash@sha256:ba101e414216a0aac3da1ded926e6a493dedbe47bdb62b7c07975c061895c73f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3639108 bytes)**  
+-	Total Size: **3.6 MB (3633951 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7bc2aebd174e0f796cf2fbaa5941a063d7395fd4a83f533bca7aef75c2cf195e`
+-	Image ID: `sha256:fec6ff2e3e7de312b058008bdb8c10962d32fcab77eff0f72550a6a1794df258`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8ce1191f3d7f12638bce6c36ed0b9f4e5505c3650d49ad46d0d7be8d21e4e20a`  
-		Last Modified: Wed, 25 Nov 2026 23:47:35 GMT  
-		Size: 3.6 MB (3603259 bytes)  
+	-	`sha256:b68e8658c27ece3baf432f6e3dc0fa215777da43e7250c2d52b73f0520317eb0`  
+		Last Modified: Wed, 02 Dec 2026 05:17:46 GMT  
+		Size: 3.6 MB (3598102 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:69f2a1c211e0f4d340408240784dbf9bcae8e8d5dc72fc69ac66f5a89d72dd22`  
-		Last Modified: Wed, 25 Nov 2026 23:47:34 GMT  
+	-	`sha256:effffa0fbf89a150b3667ab0de951e2e9085c778f53a323225d7589ee7697e20`  
+		Last Modified: Wed, 02 Dec 2026 05:17:46 GMT  
 		Size: 35.8 KB (35849 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `logstash:8.19.26` - linux; arm64 variant v8
 
 ```console
-$ docker pull logstash@sha256:5fa0a15b4338bc74717a1e48a927119734b68bf2bab62a35d9dbbffe18c0fd67
+$ docker pull logstash@sha256:ab428bfbe1623ee29071f24e019464912b624d630900c660625a2266a92a932e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **536.5 MB (536533928 bytes)**  
+-	Total Size: **532.5 MB (532528283 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f63b974e53efe1bffd85cb6f1c42d05b2020cfdfc09bbe8244f07f4c630ac5d`
+-	Image ID: `sha256:994e58d6c57e88d1eea2d0056dea093808345976e46ccf8d57cac6de87363c09`
 -	Entrypoint: `["\/usr\/local\/bin\/docker-entrypoint"]`
 
 ```dockerfile
-# Tue, 10 Nov 2026 18:31:19 GMT
+# Mon, 23 Nov 2026 10:53:45 GMT
 ARG RELEASE
-# Tue, 10 Nov 2026 18:31:19 GMT
+# Mon, 23 Nov 2026 10:53:45 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 10 Nov 2026 18:31:19 GMT
+# Mon, 23 Nov 2026 10:53:45 GMT
 LABEL org.opencontainers.image.version=24.04
-# Tue, 10 Nov 2026 18:31:22 GMT
-ADD file:2a6d7d3511af5b48de2ccdad66ef2aa7544bf264ce928935ad4469c76a66169b in / 
-# Tue, 10 Nov 2026 18:31:22 GMT
+# Mon, 23 Nov 2026 10:53:48 GMT
+ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
+# Mon, 23 Nov 2026 10:53:48 GMT
 CMD ["/bin/bash"]
-# Wed, 25 Nov 2026 23:46:08 GMT
+# Wed, 02 Dec 2026 05:16:26 GMT
 RUN for iter in {1..10}; do       export DEBIAN_FRONTEND=noninteractive &&     apt-get update -y &&   apt-get upgrade -y &&   apt-get install -y procps findutils tar gzip &&         apt-get install -y locales &&         apt-get install -y curl &&     apt-get clean all &&       locale-gen 'en_US.UTF-8' &&     apt-get clean metadata &&   exit_code=0 && break || exit_code=$? && echo "packaging error: retry $iter in 10s" && apt-get clean all &&   apt-get clean metadata && sleep 10; done; (exit $exit_code) # buildkit
-# Wed, 25 Nov 2026 23:46:09 GMT
+# Wed, 02 Dec 2026 05:16:27 GMT
 RUN userdel -r ubuntu && groupadd --gid 1000 logstash &&   useradd --uid 1000 --gid 1000 --home /usr/share/logstash --no-create-home logstash # buildkit
-# Wed, 25 Nov 2026 23:46:29 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 RUN curl -Lo - https://artifacts.elastic.co/downloads/logstash/logstash-8.19.26-linux-$(arch).tar.gz |   tar zxf - -C /usr/share &&   mv /usr/share/logstash-8.19.26 /usr/share/logstash &&   chown --recursive logstash:logstash /usr/share/logstash/ &&   chown -R logstash:root /usr/share/logstash &&   chmod -R g=u /usr/share/logstash &&   mkdir /licenses/ &&   mv /usr/share/logstash/NOTICE.TXT /licenses/NOTICE.TXT &&   mv /usr/share/logstash/LICENSE.txt /licenses/LICENSE.txt &&   find /usr/share/logstash -type d -exec chmod g+s {} \; &&   ln -s /usr/share/logstash /opt/logstash # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 WORKDIR /usr/share/logstash
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 ENV ELASTIC_CONTAINER=true
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 ENV PATH=/usr/share/logstash/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 COPY config/logstash-full.yml config/logstash.yml # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 COPY config/pipelines.yml config/log4j2.properties config/log4j2.file.properties config/ # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 COPY pipeline/default.conf pipeline/logstash.conf # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 RUN chown --recursive logstash:root config/ pipeline/ # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 ENV LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 COPY --chown=logstash:root env2yaml/classes /usr/share/logstash/env2yaml/classes/ # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 COPY --chown=logstash:root env2yaml/lib /usr/share/logstash/env2yaml/lib/ # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 COPY --chmod=0755 env2yaml/env2yaml /usr/local/bin/env2yaml # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 COPY bin/docker-entrypoint /usr/local/bin/ # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 RUN chmod 0755 /usr/local/bin/docker-entrypoint # buildkit
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 USER 1000
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 EXPOSE map[5044/tcp:{} 9600/tcp:{}]
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 LABEL org.label-schema.schema-version=1.0 org.label-schema.vendor=Elastic org.opencontainers.image.vendor=Elastic org.label-schema.name=logstash org.opencontainers.image.title=logstash org.label-schema.version=8.19.26 org.opencontainers.image.version=8.19.26 org.label-schema.url=https://www.elastic.co/products/logstash org.label-schema.vcs-url=https://github.com/elastic/logstash org.label-schema.license=Elastic License org.opencontainers.image.licenses=Elastic License org.opencontainers.image.description=Logstash is a free and open server-side data processing pipeline that ingests data from a multitude of sources, transforms it, and then sends it to your favorite 'stash.' org.label-schema.build-date=2026-11-18T21:52:01+00:00 org.opencontainers.image.created=2026-11-18T21:52:01+00:00
-# Wed, 25 Nov 2026 23:46:30 GMT
+# Wed, 02 Dec 2026 05:16:46 GMT
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint"]
 ```
 
 -	Layers:
-	-	`sha256:6542099f24f28e8effaa18375a01b636d7898b6807da55b7c2d7a7a8d9eb103c`  
-		Last Modified: Tue, 10 Nov 2026 20:09:25 GMT  
-		Size: 29.0 MB (28965318 bytes)  
+	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
+		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
+		Size: 29.0 MB (28964379 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb45895f67f6fd25c8faaa7bbd2aab6b0b03ce056816ef8e3dc6350265f7127`  
-		Last Modified: Wed, 25 Nov 2026 23:47:11 GMT  
-		Size: 58.0 MB (58007774 bytes)  
+	-	`sha256:d8a18222f0b6812d00370765efdb38770694bd080820c5a9707e775fbcb14d20`  
+		Last Modified: Wed, 02 Dec 2026 05:17:28 GMT  
+		Size: 54.0 MB (54003061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3953a78a5c4e133596632d6ad9873ea90672243e230f9902fb7b6118fe8de518`  
-		Last Modified: Wed, 25 Nov 2026 23:47:09 GMT  
-		Size: 1.2 KB (1227 bytes)  
+	-	`sha256:7edcf864e6286c5b9671a7a1b77153afbc1de5b24c4a341c417d46b1aa433c1f`  
+		Last Modified: Wed, 02 Dec 2026 05:17:25 GMT  
+		Size: 1.2 KB (1224 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dd1f0712b761c55f595af2777296ab6b1a9294a0eada4667dfc909c4c5c2ae4`  
-		Last Modified: Wed, 25 Nov 2026 23:47:17 GMT  
-		Size: 449.3 MB (449293090 bytes)  
+	-	`sha256:584660251afdd19fb4092e76f136570380c7bf9a0db69802c326af8e5b3ac80c`  
+		Last Modified: Wed, 02 Dec 2026 05:17:36 GMT  
+		Size: 449.3 MB (449293133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9e0585054e08a69be4f8478eb5dbfcddece819f5bc47fcae4b5ee8f7b1cd0b57`  
-		Last Modified: Wed, 25 Nov 2026 23:47:09 GMT  
-		Size: 280.0 B  
+	-	`sha256:effa02ea6057c8f2a6c9725acc4f021acead2877f40a1f2c9003a1d5086733c1`  
+		Last Modified: Wed, 02 Dec 2026 05:17:25 GMT  
+		Size: 275.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fef6d56558c8849ce957ed2b936a822d34f97b506037c72423395b20c929bb10`  
-		Last Modified: Wed, 25 Nov 2026 23:47:10 GMT  
-		Size: 1.6 KB (1584 bytes)  
+	-	`sha256:071eb798dfffc77bfb4afc0d1a8e27b77023b6e8a4b2333f96d1ee1326b0ad4a`  
+		Last Modified: Wed, 02 Dec 2026 05:17:26 GMT  
+		Size: 1.6 KB (1576 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a685116ef6a8c65e500dab0aa7ee423b0ff2a95f445537003173fcc492a2d12c`  
-		Last Modified: Wed, 25 Nov 2026 23:47:10 GMT  
-		Size: 278.0 B  
+	-	`sha256:894b8b61bd50821ab2b0f3bc05c22b27cfb168d36e66a4ca8780c2d148acc881`  
+		Last Modified: Wed, 02 Dec 2026 05:17:26 GMT  
+		Size: 276.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ea59994fdddf8bad58ac04399f514e2ea5cab3c89346915c8d3e06aafc9b967`  
-		Last Modified: Wed, 25 Nov 2026 23:47:11 GMT  
-		Size: 1.8 KB (1767 bytes)  
+	-	`sha256:151cfb55978eb24cdfbeee5448612453c187a14e2378771005c8f354a00c1341`  
+		Last Modified: Wed, 02 Dec 2026 05:17:28 GMT  
+		Size: 1.8 KB (1762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bab1b7ff49df47298e7ce5c757367516b534b1223ac7fa2d67efe76308c7da73`  
-		Last Modified: Wed, 25 Nov 2026 23:47:11 GMT  
-		Size: 6.3 KB (6295 bytes)  
+	-	`sha256:3e5e1dbcb29fc771f6e0957c5df2c16eceb2a0680dd9b7112b6067a25589890b`  
+		Last Modified: Wed, 02 Dec 2026 05:17:28 GMT  
+		Size: 6.3 KB (6291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5729d7cd9246f0ede0d657bea7c23386b3da96cd0afb10fd51b779e45147b8fc`  
-		Last Modified: Wed, 25 Nov 2026 23:47:12 GMT  
-		Size: 255.2 KB (255182 bytes)  
+	-	`sha256:29a05896fc80c91bb24507ca24bcce78490abf030d88dd70b485c091f6bc2be0`  
+		Last Modified: Wed, 02 Dec 2026 05:17:29 GMT  
+		Size: 255.2 KB (255184 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:308cad0910abc81dde0fa1e8ca84698fa3e6cff6dd72973f75b0c1ce6eaa6640`  
-		Last Modified: Wed, 25 Nov 2026 23:47:12 GMT  
-		Size: 356.0 B  
+	-	`sha256:795bf4f6648f06b1101745f1da57027fb7db8a6ba3f6e295be4e361a879140b3`  
+		Last Modified: Wed, 02 Dec 2026 05:17:29 GMT  
+		Size: 350.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d5db5c8f49d7ac08d5ef4b323aeb7237c4187947bd5b6645d75ea178add55a8`  
-		Last Modified: Wed, 25 Nov 2026 23:47:13 GMT  
-		Size: 713.0 B  
+	-	`sha256:e61bf0378639e83669b48db82d9a1ea1a4f34b0303f7190860fa2882108c21bd`  
+		Last Modified: Wed, 02 Dec 2026 05:17:30 GMT  
+		Size: 708.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -292,25 +292,25 @@ ENTRYPOINT ["/usr/local/bin/docker-entrypoint"]
 ### `logstash:8.19.26` - unknown; unknown
 
 ```console
-$ docker pull logstash@sha256:a1c8130a961e2fb23cae3b1a5fa369a9b2e9597b770774b06f8b70b1bbc3d606
+$ docker pull logstash@sha256:fe9d250dd675ed0b13747b3efe1b4525d65b9f0627c5681469909361fa332d6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3639659 bytes)**  
+-	Total Size: **3.6 MB (3634504 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1d3414aefab7596d0d0f6c4a0ad707ac192eb66cef7e10dd276e43d94b7980a8`
+-	Image ID: `sha256:68cb7a72b0556e0bc260bacf97b30b6b202fba5a71a5c01c7ac0ea900c6cf91d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e18fd2bbd30b0d6a9050846a53b8c52af332f8b2b83b85c21f71e005597c9ce`  
-		Last Modified: Wed, 25 Nov 2026 23:47:09 GMT  
-		Size: 3.6 MB (3603684 bytes)  
+	-	`sha256:bb9ff518ffe65f9ee37db9ff564883d5e71195605199adbbda92d973fd5d8a34`  
+		Last Modified: Wed, 02 Dec 2026 05:17:25 GMT  
+		Size: 3.6 MB (3598527 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:863db2b8cf014a12e84ee366334cec6e7c845b6dc9d8decd728f5b4ce6a7ef50`  
-		Last Modified: Wed, 25 Nov 2026 23:47:09 GMT  
-		Size: 36.0 KB (35975 bytes)  
+	-	`sha256:1a145d30ec69e103ec590c8ea3371ed13a5e46a90082717dc9c0996cafa43a37`  
+		Last Modified: Wed, 02 Dec 2026 05:17:25 GMT  
+		Size: 36.0 KB (35977 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `logstash:9.4.10`
