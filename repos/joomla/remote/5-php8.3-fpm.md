@@ -1,7 +1,7 @@
 ## `joomla:5-php8.3-fpm`
 
 ```console
-$ docker pull joomla@sha256:2704f9757ea8e44aed82682b9af4fee3ce373c2699cc7bf34b11d34bb2d5df6e
+$ docker pull joomla@sha256:11082e52b1c01878af2666e6573376df97db00f385be00e65ed3140205b58144
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26,13 +26,13 @@ $ docker pull joomla@sha256:2704f9757ea8e44aed82682b9af4fee3ce373c2699cc7bf34b11
 ### `joomla:5-php8.3-fpm` - linux; amd64
 
 ```console
-$ docker pull joomla@sha256:5516349168c6afbee12b943ed07dfa8ab23950ab48c99c153cc2846bf4763e63
+$ docker pull joomla@sha256:eb7dbd015a433be21b9c8362e4c23c630ce8b1487291a5d401ff6e991f666839
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **254.2 MB (254233369 bytes)**  
+-	Total Size: **255.2 MB (255167693 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5caec2c4444390dc85205f01d832b0d1bb04f7e02ad9ec88e42afe4150ade27b`
+-	Image ID: `sha256:4220b1963f9ca397898717e2976dde55dc48637cba72724214f4a90bc1a250f3`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -87,40 +87,40 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:27:13 GMT
 CMD ["php-fpm"]
-# Tue, 24 Nov 2026 05:30:08 GMT
+# Tue, 01 Dec 2026 21:48:30 GMT
 LABEL org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)
-# Tue, 24 Nov 2026 05:30:08 GMT
+# Tue, 01 Dec 2026 21:48:30 GMT
 ENV JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1
-# Tue, 24 Nov 2026 05:30:08 GMT
+# Tue, 01 Dec 2026 21:48:30 GMT
 ARG PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar
-# Tue, 24 Nov 2026 05:30:08 GMT
+# Tue, 01 Dec 2026 21:48:30 GMT
 ARG PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
-# Tue, 24 Nov 2026 05:30:08 GMT
+# Tue, 01 Dec 2026 21:48:30 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ghostscript; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get install -y --no-install-recommends $PHPIZE_DEPS 		libbz2-dev 		libgmp-dev 		libicu-dev 		libfreetype6-dev 		libjpeg-dev 		libldap2-dev 		libmemcached-dev 		libmagickwand-dev 		libpq-dev 		libpng-dev 		libwebp-dev 		libzip-dev 		automake 		libtool 		zlib1g-dev 		unzip; 	DEB_BUILD_MULTIARCH="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; 	docker-php-ext-configure ldap --with-libdir=lib/"${DEB_BUILD_MULTIARCH}"; 	docker-php-ext-install -j "$(nproc)" 		bz2 		bcmath 		exif 		gd 		gmp 		intl 		ldap 		mysqli 		pdo_mysql 		pdo_pgsql 		pgsql 		zip; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$PIE_URL" --output /tmp/pie; 	printf '%s *%s\n' "$PIE_SHA256" /tmp/pie | sha256sum -c -; 	chmod 0755 /tmp/pie; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" apcu/apcu:5.1.27; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" imagick/imagick:3.8.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" php-memcached/php-memcached:3.4.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" phpredis/phpredis:6.3.0; 	docker-php-ext-enable 		opcache; 	rm -rf /tmp/pie /tmp/joomla-pie /tmp/joomla-npm /tmp/pear /root/.cache; 	extDir="$(php-config --extension-dir)"; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$extDir"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print "*" so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:30:09 GMT
+# Tue, 01 Dec 2026 21:48:30 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	mkdir -p 		/usr/local/etc/php 		/usr/local/etc/php/conf.d; 	printf '%s\n' 		'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR' 		'display_errors = Off' 		'display_startup_errors = Off' 		'log_errors = On' 		'error_log = /dev/stderr' 		'ignore_repeated_errors = On' 		'ignore_repeated_source = Off' 		'html_errors = Off' 		> /usr/local/etc/php/conf.d/error-logging.ini; 	printf '%s\n' 		'expose_php = Off' 		> /usr/local/etc/php/conf.d/expose-php.ini; 	printf '%s\n' 		opcache.memory_consumption=128 		opcache.interned_strings_buffer=8 		opcache.max_accelerated_files=4000 		opcache.revalidate_freq=2 		> /usr/local/etc/php/conf.d/opcache-recommended.ini; 	printf '%s\n' 		'; Opt-in PHP hardening.' 		'; Retained outside conf.d; the entrypoint copies it when JOOMLA_SECURITY_HARDENED=true.' 		'expose_php = Off' 		'session.cookie_httponly = On' 		'session.cookie_secure = On' 		'session.use_strict_mode = On' 		'session.use_cookies = On' 		'session.use_only_cookies = On' 		'session.cookie_samesite = Lax' 		'allow_url_include = Off' 		'zend.exception_ignore_args = On' 		'session.upload_progress.enabled = Off' 		> /usr/local/etc/php/joomla-hardening.ini; 	if ! php --version 2> /tmp/php-startup-errors.txt; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	if [ -s /tmp/php-startup-errors.txt ]; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	php --ri 'Zend OPcache' > /dev/null; 	php --ri apcu > /dev/null; 	php --ri bcmath > /dev/null; 	php --ri bz2 > /dev/null; 	php --ri exif > /dev/null; 	php --ri gd > /dev/null; 	php --ri gmp > /dev/null; 	php --ri imagick > /dev/null; 	php --ri intl > /dev/null; 	php --ri ldap > /dev/null; 	php --ri memcached > /dev/null; 	php --ri mysqli > /dev/null; 	php --ri pdo_mysql > /dev/null; 	php --ri pdo_pgsql > /dev/null; 	php --ri pgsql > /dev/null; 	php --ri redis > /dev/null; 	php --ri zip > /dev/null; 	rm -f /tmp/php-startup-errors.txt; 	php-fpm -t # buildkit
-# Tue, 24 Nov 2026 05:30:09 GMT
-ENV JOOMLA_VERSION=5.4.10
-# Tue, 24 Nov 2026 05:30:09 GMT
-ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
-# Tue, 24 Nov 2026 05:30:09 GMT
-ENV JOOMLA_SHA512=31a29996d6234aa8d73384abd9ad91a1b7865cef79a17e747c389164ecf5f7c47deefcb38cd18ebf57eb409d10f531152c390caf7da50e6ad403acc32c791832
-# Tue, 24 Nov 2026 05:30:15 GMT
-# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:48:30 GMT
+ENV JOOMLA_VERSION=5.4.12
+# Tue, 01 Dec 2026 21:48:30 GMT
+ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:48:30 GMT
+ENV JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f
+# Tue, 01 Dec 2026 21:48:36 GMT
+# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		zstd; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$JOOMLA_URL" --output /tmp/joomla.tar.zst; 	printf '%s *%s\n' "$JOOMLA_SHA512" /tmp/joomla.tar.zst | sha512sum -c -; 	mkdir -p /usr/src/joomla; 	tar --zstd -xf /tmp/joomla.tar.zst -C /usr/src/joomla --no-same-owner; 	test -s /usr/src/joomla/index.php; 	test -s /usr/src/joomla/cli/joomla.php; 	chown -R www-data:www-data /usr/src/joomla; 	rm -f /tmp/joomla.tar.zst; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:30:15 GMT
+# Tue, 01 Dec 2026 21:48:36 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:30:15 GMT
+# Tue, 01 Dec 2026 21:48:36 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 05:30:15 GMT
+# Tue, 01 Dec 2026 21:48:36 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 05:30:15 GMT
+# Tue, 01 Dec 2026 21:48:36 GMT
 COPY makedb.php /makedb.php # buildkit
-# Tue, 24 Nov 2026 05:30:15 GMT
+# Tue, 01 Dec 2026 21:48:36 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:30:15 GMT
+# Tue, 01 Dec 2026 21:48:36 GMT
 CMD ["php-fpm"]
 ```
 
@@ -173,61 +173,61 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 24 Nov 2026 04:27:24 GMT  
 		Size: 9.3 KB (9254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62582df794444f3581ffcb1de61acfe219ae97eb58538ae2121cf213fa38249e`  
-		Last Modified: Tue, 24 Nov 2026 05:30:25 GMT  
-		Size: 53.9 MB (53900780 bytes)  
+	-	`sha256:5b616f4deae929d7c2400d437af61f2b7e0b9a5e0c7ba679660b79fb6f45578e`  
+		Last Modified: Tue, 01 Dec 2026 21:48:47 GMT  
+		Size: 54.3 MB (54270615 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f33c25fcf72110f87f4ed4fd72ac876a3d43d58596cd97dc7a2d13a61a21efb6`  
-		Last Modified: Tue, 24 Nov 2026 05:30:23 GMT  
-		Size: 749.0 B  
+	-	`sha256:cb5f93f8c35e4309f182244c0c92bd9367e452ee21dbd04a45e7574bbd40229c`  
+		Last Modified: Tue, 01 Dec 2026 21:48:45 GMT  
+		Size: 752.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95815b941d74467fe2dea5fa1a0842caefcf92f9c0e07e806fe212b310e4ec2a`  
-		Last Modified: Tue, 24 Nov 2026 05:30:24 GMT  
-		Size: 27.8 MB (27846458 bytes)  
+	-	`sha256:0249c0eba7eb48f9b44b6985d3beec0d1bab94d1fae4c43f6ce9fb1f2e888fac`  
+		Last Modified: Tue, 01 Dec 2026 21:48:46 GMT  
+		Size: 28.4 MB (28410946 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:180ddeff86520a66b0988e81621b36c90c23e71cd6d6f7b085f7c2752e2d2261`  
-		Last Modified: Tue, 24 Nov 2026 05:30:23 GMT  
+	-	`sha256:ebb2f1ea71bf74c28c10f7005316477f8ad5937ef6f22d0bfc838fac7959353a`  
+		Last Modified: Tue, 01 Dec 2026 21:48:45 GMT  
 		Size: 5.5 KB (5514 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71532c730d10026efe6a8b80e75705c08d42c664db0d26ab76d9ff5750322f82`  
-		Last Modified: Tue, 24 Nov 2026 05:30:24 GMT  
-		Size: 1.3 KB (1268 bytes)  
+	-	`sha256:31edd9aafd28a0b4f7253a5c14a2afcd84296aa124a309906f2cd7e94303c5a3`  
+		Last Modified: Tue, 01 Dec 2026 21:48:46 GMT  
+		Size: 1.3 KB (1266 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `joomla:5-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull joomla@sha256:ce6fb3b56393e6c9a0d65600d0d20bd08f74146f9e118b015dab02ca1e5072cf
+$ docker pull joomla@sha256:fbb365ed104f2140f427b37386718fef1f53e85b0039bccb14a8e4e5f14e04a8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **47.5 KB (47498 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cd9f5c0fbc7d54433e4878da188e7f0d2d88a1643aafed30b98192dd8ce28726`
+-	Image ID: `sha256:152585a3b83cad7fa91721959f6e67724e596601d0f41643e8a920f1ecba5ee7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:52b0e5fc1ced0ff6f2187ee2b6da1b8c33b891f7e9dda41142dd1c3d7f00397e`  
-		Last Modified: Tue, 24 Nov 2026 05:30:23 GMT  
+	-	`sha256:025f74bbab366ea36f5fb445b8078d406ae8e41681dd771d35cc2725cb644a17`  
+		Last Modified: Tue, 01 Dec 2026 21:48:45 GMT  
 		Size: 47.5 KB (47498 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `joomla:5-php8.3-fpm` - linux; arm variant v5
 
 ```console
-$ docker pull joomla@sha256:9fa7229cf7c1650a5840237809b76c8db79e383a8c568ef7cf7c8934df2cbc5e
+$ docker pull joomla@sha256:daed2f35ef802e3a54e3c96186064af5f8ab2ea015bb11578613ee5f429cd6a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **226.7 MB (226703812 bytes)**  
+-	Total Size: **227.6 MB (227628627 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:40190a922448004cd4ab55c8c8e19fc180c91fcc2b005e4b00bad373668e93e9`
+-	Image ID: `sha256:0f138cac65e776d62e4714aa1091590c391b9e78a47c2752e9b9bdfcfbb897cb`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -282,40 +282,40 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:28:03 GMT
 CMD ["php-fpm"]
-# Tue, 24 Nov 2026 06:08:43 GMT
+# Tue, 01 Dec 2026 21:53:33 GMT
 LABEL org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)
-# Tue, 24 Nov 2026 06:08:43 GMT
+# Tue, 01 Dec 2026 21:53:33 GMT
 ENV JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1
-# Tue, 24 Nov 2026 06:08:43 GMT
+# Tue, 01 Dec 2026 21:53:33 GMT
 ARG PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar
-# Tue, 24 Nov 2026 06:08:43 GMT
+# Tue, 01 Dec 2026 21:53:33 GMT
 ARG PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
-# Tue, 24 Nov 2026 06:08:43 GMT
+# Tue, 01 Dec 2026 21:53:33 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ghostscript; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get install -y --no-install-recommends $PHPIZE_DEPS 		libbz2-dev 		libgmp-dev 		libicu-dev 		libfreetype6-dev 		libjpeg-dev 		libldap2-dev 		libmemcached-dev 		libmagickwand-dev 		libpq-dev 		libpng-dev 		libwebp-dev 		libzip-dev 		automake 		libtool 		zlib1g-dev 		unzip; 	DEB_BUILD_MULTIARCH="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; 	docker-php-ext-configure ldap --with-libdir=lib/"${DEB_BUILD_MULTIARCH}"; 	docker-php-ext-install -j "$(nproc)" 		bz2 		bcmath 		exif 		gd 		gmp 		intl 		ldap 		mysqli 		pdo_mysql 		pdo_pgsql 		pgsql 		zip; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$PIE_URL" --output /tmp/pie; 	printf '%s *%s\n' "$PIE_SHA256" /tmp/pie | sha256sum -c -; 	chmod 0755 /tmp/pie; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" apcu/apcu:5.1.27; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" imagick/imagick:3.8.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" php-memcached/php-memcached:3.4.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" phpredis/phpredis:6.3.0; 	docker-php-ext-enable 		opcache; 	rm -rf /tmp/pie /tmp/joomla-pie /tmp/joomla-npm /tmp/pear /root/.cache; 	extDir="$(php-config --extension-dir)"; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$extDir"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print "*" so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:08:44 GMT
+# Tue, 01 Dec 2026 21:53:34 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	mkdir -p 		/usr/local/etc/php 		/usr/local/etc/php/conf.d; 	printf '%s\n' 		'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR' 		'display_errors = Off' 		'display_startup_errors = Off' 		'log_errors = On' 		'error_log = /dev/stderr' 		'ignore_repeated_errors = On' 		'ignore_repeated_source = Off' 		'html_errors = Off' 		> /usr/local/etc/php/conf.d/error-logging.ini; 	printf '%s\n' 		'expose_php = Off' 		> /usr/local/etc/php/conf.d/expose-php.ini; 	printf '%s\n' 		opcache.memory_consumption=128 		opcache.interned_strings_buffer=8 		opcache.max_accelerated_files=4000 		opcache.revalidate_freq=2 		> /usr/local/etc/php/conf.d/opcache-recommended.ini; 	printf '%s\n' 		'; Opt-in PHP hardening.' 		'; Retained outside conf.d; the entrypoint copies it when JOOMLA_SECURITY_HARDENED=true.' 		'expose_php = Off' 		'session.cookie_httponly = On' 		'session.cookie_secure = On' 		'session.use_strict_mode = On' 		'session.use_cookies = On' 		'session.use_only_cookies = On' 		'session.cookie_samesite = Lax' 		'allow_url_include = Off' 		'zend.exception_ignore_args = On' 		'session.upload_progress.enabled = Off' 		> /usr/local/etc/php/joomla-hardening.ini; 	if ! php --version 2> /tmp/php-startup-errors.txt; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	if [ -s /tmp/php-startup-errors.txt ]; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	php --ri 'Zend OPcache' > /dev/null; 	php --ri apcu > /dev/null; 	php --ri bcmath > /dev/null; 	php --ri bz2 > /dev/null; 	php --ri exif > /dev/null; 	php --ri gd > /dev/null; 	php --ri gmp > /dev/null; 	php --ri imagick > /dev/null; 	php --ri intl > /dev/null; 	php --ri ldap > /dev/null; 	php --ri memcached > /dev/null; 	php --ri mysqli > /dev/null; 	php --ri pdo_mysql > /dev/null; 	php --ri pdo_pgsql > /dev/null; 	php --ri pgsql > /dev/null; 	php --ri redis > /dev/null; 	php --ri zip > /dev/null; 	rm -f /tmp/php-startup-errors.txt; 	php-fpm -t # buildkit
-# Tue, 24 Nov 2026 06:08:44 GMT
-ENV JOOMLA_VERSION=5.4.10
-# Tue, 24 Nov 2026 06:08:44 GMT
-ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
-# Tue, 24 Nov 2026 06:08:44 GMT
-ENV JOOMLA_SHA512=31a29996d6234aa8d73384abd9ad91a1b7865cef79a17e747c389164ecf5f7c47deefcb38cd18ebf57eb409d10f531152c390caf7da50e6ad403acc32c791832
-# Tue, 24 Nov 2026 06:08:56 GMT
-# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:53:34 GMT
+ENV JOOMLA_VERSION=5.4.12
+# Tue, 01 Dec 2026 21:53:34 GMT
+ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:53:34 GMT
+ENV JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f
+# Tue, 01 Dec 2026 21:53:47 GMT
+# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		zstd; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$JOOMLA_URL" --output /tmp/joomla.tar.zst; 	printf '%s *%s\n' "$JOOMLA_SHA512" /tmp/joomla.tar.zst | sha512sum -c -; 	mkdir -p /usr/src/joomla; 	tar --zstd -xf /tmp/joomla.tar.zst -C /usr/src/joomla --no-same-owner; 	test -s /usr/src/joomla/index.php; 	test -s /usr/src/joomla/cli/joomla.php; 	chown -R www-data:www-data /usr/src/joomla; 	rm -f /tmp/joomla.tar.zst; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:08:56 GMT
+# Tue, 01 Dec 2026 21:53:47 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 06:08:56 GMT
+# Tue, 01 Dec 2026 21:53:47 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 06:08:56 GMT
+# Tue, 01 Dec 2026 21:53:47 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 06:08:57 GMT
+# Tue, 01 Dec 2026 21:53:47 GMT
 COPY makedb.php /makedb.php # buildkit
-# Tue, 24 Nov 2026 06:08:57 GMT
+# Tue, 01 Dec 2026 21:53:47 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 06:08:57 GMT
+# Tue, 01 Dec 2026 21:53:47 GMT
 CMD ["php-fpm"]
 ```
 
@@ -368,61 +368,61 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 24 Nov 2026 04:28:14 GMT  
 		Size: 9.3 KB (9253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:83df333f20527deef5bdea814084050eb6f3d0de8fcb2843e0c83cc043d60a4e`  
-		Last Modified: Tue, 24 Nov 2026 06:09:07 GMT  
-		Size: 52.4 MB (52378776 bytes)  
+	-	`sha256:1aa20b77299fe78295fd79e04b0387b6480f6a83d71b51a58e8f7966bec2c14d`  
+		Last Modified: Tue, 01 Dec 2026 21:53:58 GMT  
+		Size: 52.7 MB (52739565 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc6fa657f65f520486accfb45ce638304c1e305b6eb276a1e6a9013e6b090dfc`  
-		Last Modified: Tue, 24 Nov 2026 06:09:05 GMT  
-		Size: 748.0 B  
+	-	`sha256:72a84080c310738a9622456e7f9a15ece9fd879e5bc3150c208d8c857ff25b26`  
+		Last Modified: Tue, 01 Dec 2026 21:53:56 GMT  
+		Size: 751.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:956d45d442214183a8128c850b691f9b600c4b09fd2d56da88db185fbc215be2`  
-		Last Modified: Tue, 24 Nov 2026 06:09:07 GMT  
-		Size: 27.8 MB (27844572 bytes)  
+	-	`sha256:555f46cec1c355d9225e95a099790f1319342b37c46d9072c466ae43c2f04a04`  
+		Last Modified: Tue, 01 Dec 2026 21:53:57 GMT  
+		Size: 28.4 MB (28408596 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e32e6893f1cca576a44c752cba869d6fea170a3500aec8d0b7b528a96fb5844f`  
-		Last Modified: Tue, 24 Nov 2026 06:09:05 GMT  
+	-	`sha256:faaae11b4847025d5216ebcf5674e221282fe39acc6b3820bc0130dcc1d0beb6`  
+		Last Modified: Tue, 01 Dec 2026 21:53:56 GMT  
 		Size: 5.5 KB (5516 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d07f152971bbdde3ae8dada1b5222369adae8d4f97753487754c03cafe04f480`  
-		Last Modified: Tue, 24 Nov 2026 06:09:07 GMT  
-		Size: 1.3 KB (1267 bytes)  
+	-	`sha256:2fc8a81b26ad09ffe18079f892f8b91c71f360f2ed255a96d9cb25b57d1072c1`  
+		Last Modified: Tue, 01 Dec 2026 21:53:57 GMT  
+		Size: 1.3 KB (1266 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `joomla:5-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull joomla@sha256:24c063880793cdc7685a902b9b5d19be195ec60aca9f2916e44b2718f4512b3a
+$ docker pull joomla@sha256:77d5da10009ad268502787120cbaeeb4244f559bb9b2169aa35b18ba2b8b1347
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.6 KB (47589 bytes)**  
+-	Total Size: **47.6 KB (47588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4525f2cc9e5f7a09ccd932d7a0f5004e0bce3666fa20e2c965f369468d18630c`
+-	Image ID: `sha256:91d007e54ef0acb36b81d47a816c61d6a6c9cd69a351d018fe2e33ec50a98af1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:267906abd26c02f5334abb6b1df20f24f9b0420e206d99230a9784c3c57b2ab1`  
-		Last Modified: Tue, 24 Nov 2026 06:09:05 GMT  
-		Size: 47.6 KB (47589 bytes)  
+	-	`sha256:3366cb78759ba32cc85228e9c54121545fe8f5abf02f317f9f0be001ed1a042c`  
+		Last Modified: Tue, 01 Dec 2026 21:53:56 GMT  
+		Size: 47.6 KB (47588 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `joomla:5-php8.3-fpm` - linux; arm variant v7
 
 ```console
-$ docker pull joomla@sha256:83ab3d7c6c6eacf4c0712c07f758aac3139672d5ccb3b8dac2d229585a547ece
+$ docker pull joomla@sha256:925a575da1a1706fd238725addf30971fafbbab067f5cf349fdaaa01d8caef4d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **213.5 MB (213547070 bytes)**  
+-	Total Size: **214.4 MB (214423151 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:42f5e0689cabc460711db3136b2a69d16d10c59f8e78859a41292cd3ed54bdfe`
+-	Image ID: `sha256:d53e6fe1a81620e028cf3b4760efe8cf4311869210f4e991d902585a934d55e0`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -477,40 +477,40 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:46:57 GMT
 CMD ["php-fpm"]
-# Tue, 24 Nov 2026 06:32:57 GMT
+# Tue, 01 Dec 2026 21:54:38 GMT
 LABEL org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)
-# Tue, 24 Nov 2026 06:32:57 GMT
+# Tue, 01 Dec 2026 21:54:38 GMT
 ENV JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1
-# Tue, 24 Nov 2026 06:32:57 GMT
+# Tue, 01 Dec 2026 21:54:38 GMT
 ARG PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar
-# Tue, 24 Nov 2026 06:32:57 GMT
+# Tue, 01 Dec 2026 21:54:38 GMT
 ARG PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
-# Tue, 24 Nov 2026 06:32:57 GMT
+# Tue, 01 Dec 2026 21:54:38 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ghostscript; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get install -y --no-install-recommends $PHPIZE_DEPS 		libbz2-dev 		libgmp-dev 		libicu-dev 		libfreetype6-dev 		libjpeg-dev 		libldap2-dev 		libmemcached-dev 		libmagickwand-dev 		libpq-dev 		libpng-dev 		libwebp-dev 		libzip-dev 		automake 		libtool 		zlib1g-dev 		unzip; 	DEB_BUILD_MULTIARCH="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; 	docker-php-ext-configure ldap --with-libdir=lib/"${DEB_BUILD_MULTIARCH}"; 	docker-php-ext-install -j "$(nproc)" 		bz2 		bcmath 		exif 		gd 		gmp 		intl 		ldap 		mysqli 		pdo_mysql 		pdo_pgsql 		pgsql 		zip; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$PIE_URL" --output /tmp/pie; 	printf '%s *%s\n' "$PIE_SHA256" /tmp/pie | sha256sum -c -; 	chmod 0755 /tmp/pie; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" apcu/apcu:5.1.27; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" imagick/imagick:3.8.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" php-memcached/php-memcached:3.4.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" phpredis/phpredis:6.3.0; 	docker-php-ext-enable 		opcache; 	rm -rf /tmp/pie /tmp/joomla-pie /tmp/joomla-npm /tmp/pear /root/.cache; 	extDir="$(php-config --extension-dir)"; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$extDir"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print "*" so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:32:57 GMT
+# Tue, 01 Dec 2026 21:54:38 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	mkdir -p 		/usr/local/etc/php 		/usr/local/etc/php/conf.d; 	printf '%s\n' 		'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR' 		'display_errors = Off' 		'display_startup_errors = Off' 		'log_errors = On' 		'error_log = /dev/stderr' 		'ignore_repeated_errors = On' 		'ignore_repeated_source = Off' 		'html_errors = Off' 		> /usr/local/etc/php/conf.d/error-logging.ini; 	printf '%s\n' 		'expose_php = Off' 		> /usr/local/etc/php/conf.d/expose-php.ini; 	printf '%s\n' 		opcache.memory_consumption=128 		opcache.interned_strings_buffer=8 		opcache.max_accelerated_files=4000 		opcache.revalidate_freq=2 		> /usr/local/etc/php/conf.d/opcache-recommended.ini; 	printf '%s\n' 		'; Opt-in PHP hardening.' 		'; Retained outside conf.d; the entrypoint copies it when JOOMLA_SECURITY_HARDENED=true.' 		'expose_php = Off' 		'session.cookie_httponly = On' 		'session.cookie_secure = On' 		'session.use_strict_mode = On' 		'session.use_cookies = On' 		'session.use_only_cookies = On' 		'session.cookie_samesite = Lax' 		'allow_url_include = Off' 		'zend.exception_ignore_args = On' 		'session.upload_progress.enabled = Off' 		> /usr/local/etc/php/joomla-hardening.ini; 	if ! php --version 2> /tmp/php-startup-errors.txt; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	if [ -s /tmp/php-startup-errors.txt ]; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	php --ri 'Zend OPcache' > /dev/null; 	php --ri apcu > /dev/null; 	php --ri bcmath > /dev/null; 	php --ri bz2 > /dev/null; 	php --ri exif > /dev/null; 	php --ri gd > /dev/null; 	php --ri gmp > /dev/null; 	php --ri imagick > /dev/null; 	php --ri intl > /dev/null; 	php --ri ldap > /dev/null; 	php --ri memcached > /dev/null; 	php --ri mysqli > /dev/null; 	php --ri pdo_mysql > /dev/null; 	php --ri pdo_pgsql > /dev/null; 	php --ri pgsql > /dev/null; 	php --ri redis > /dev/null; 	php --ri zip > /dev/null; 	rm -f /tmp/php-startup-errors.txt; 	php-fpm -t # buildkit
-# Tue, 24 Nov 2026 06:32:57 GMT
-ENV JOOMLA_VERSION=5.4.10
-# Tue, 24 Nov 2026 06:32:57 GMT
-ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
-# Tue, 24 Nov 2026 06:32:57 GMT
-ENV JOOMLA_SHA512=31a29996d6234aa8d73384abd9ad91a1b7865cef79a17e747c389164ecf5f7c47deefcb38cd18ebf57eb409d10f531152c390caf7da50e6ad403acc32c791832
-# Tue, 24 Nov 2026 06:33:06 GMT
-# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:54:38 GMT
+ENV JOOMLA_VERSION=5.4.12
+# Tue, 01 Dec 2026 21:54:38 GMT
+ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:54:38 GMT
+ENV JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f
+# Tue, 01 Dec 2026 21:54:48 GMT
+# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		zstd; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$JOOMLA_URL" --output /tmp/joomla.tar.zst; 	printf '%s *%s\n' "$JOOMLA_SHA512" /tmp/joomla.tar.zst | sha512sum -c -; 	mkdir -p /usr/src/joomla; 	tar --zstd -xf /tmp/joomla.tar.zst -C /usr/src/joomla --no-same-owner; 	test -s /usr/src/joomla/index.php; 	test -s /usr/src/joomla/cli/joomla.php; 	chown -R www-data:www-data /usr/src/joomla; 	rm -f /tmp/joomla.tar.zst; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:33:06 GMT
+# Tue, 01 Dec 2026 21:54:48 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 06:33:07 GMT
+# Tue, 01 Dec 2026 21:54:48 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 06:33:07 GMT
+# Tue, 01 Dec 2026 21:54:48 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 06:33:07 GMT
+# Tue, 01 Dec 2026 21:54:48 GMT
 COPY makedb.php /makedb.php # buildkit
-# Tue, 24 Nov 2026 06:33:07 GMT
+# Tue, 01 Dec 2026 21:54:48 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 06:33:07 GMT
+# Tue, 01 Dec 2026 21:54:48 GMT
 CMD ["php-fpm"]
 ```
 
@@ -563,61 +563,61 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 24 Nov 2026 04:47:08 GMT  
 		Size: 9.3 KB (9253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a31d22acb6d10f77bccc506709aa2f2dc9dd90916115e28134eff17a37e6c9e`  
-		Last Modified: Tue, 24 Nov 2026 06:33:17 GMT  
-		Size: 50.2 MB (50210350 bytes)  
+	-	`sha256:b594f87f549cf874c51d6adb48d921d1359f76733b168349f11627a909db9883`  
+		Last Modified: Tue, 01 Dec 2026 21:54:59 GMT  
+		Size: 50.5 MB (50522790 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5fa04e8152741c3b32b7b57fd8db35d213188d4b5f2ba4ef8c7b7445bb701ac`  
-		Last Modified: Tue, 24 Nov 2026 06:33:15 GMT  
-		Size: 748.0 B  
+	-	`sha256:cc6018cd2879456fe6047d776d8b25d2dec54e462d8ec8eed149ac7d8252d6ee`  
+		Last Modified: Tue, 01 Dec 2026 21:54:57 GMT  
+		Size: 751.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6c55dcad5ad649a46035042001a862c1001d6b754126da2f53f8847650ac7e`  
-		Last Modified: Tue, 24 Nov 2026 06:33:16 GMT  
-		Size: 27.8 MB (27845070 bytes)  
+	-	`sha256:d702509821b0c5aa8eb22fa7fcb0be791bc89fca78b55f8a2dcb2583c2f702ee`  
+		Last Modified: Tue, 01 Dec 2026 21:54:58 GMT  
+		Size: 28.4 MB (28408709 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:907d811fb5f5efa846880396f23c03444fc6921d3c1ccbb72d72a2aa6700405d`  
-		Last Modified: Tue, 24 Nov 2026 06:33:15 GMT  
-		Size: 5.5 KB (5516 bytes)  
+	-	`sha256:cff9544385849be9e15d4d22f1b5a4be12d128a46db6d1fb680017d0b0d68e9d`  
+		Last Modified: Tue, 01 Dec 2026 21:54:57 GMT  
+		Size: 5.5 KB (5514 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0558f39f692b84b2f8bfd3fb455018b89ca58ce37c12656444ca2221e8c46790`  
-		Last Modified: Tue, 24 Nov 2026 06:33:17 GMT  
-		Size: 1.3 KB (1267 bytes)  
+	-	`sha256:243b5103354d27f94e6e614e6dc78ca9b64b21323733391b0e8458cef1c4ca25`  
+		Last Modified: Tue, 01 Dec 2026 21:54:58 GMT  
+		Size: 1.3 KB (1268 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `joomla:5-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull joomla@sha256:d2822b3fa75934fbe912ab1f87e023224741994195a1898340490a5f59bb50b7
+$ docker pull joomla@sha256:8edbd3f37d2e80554cc038b3e3aa5e9c9bb273310aa89a2778ad371aeb2101ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **47.6 KB (47589 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e63932e08207045a5f8f827de1fd88a9b099a3c6731a256f720b0807bc8e4a63`
+-	Image ID: `sha256:4c262a7feaabeb647c91a4b541e8d5056038aa373a0d78595c60ccb6b32ecb3a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1248948212c482133736f493a74d7c2dc6054bf6fe18060ad0c9012120d107bc`  
-		Last Modified: Tue, 24 Nov 2026 06:33:15 GMT  
+	-	`sha256:f571d295c4f3c16402c2c0dc0ce4a0629b1f74b418e082b7924e267c71604e1a`  
+		Last Modified: Tue, 01 Dec 2026 21:54:56 GMT  
 		Size: 47.6 KB (47589 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `joomla:5-php8.3-fpm` - linux; arm64 variant v8
 
 ```console
-$ docker pull joomla@sha256:5cdf8bca9295033e877db7f881124d214c3978d78543a5e9c86a01abb261a8c3
+$ docker pull joomla@sha256:bc4bd27f3a6b6646409d1e5da4dbe2c7506612e44c9b62911791ea4e24e0430e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **245.7 MB (245714294 bytes)**  
+-	Total Size: **246.6 MB (246625958 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:974a30d863bb2910c921cf472c518e42752e7d8bfa13347e6b2816399d455f5d`
+-	Image ID: `sha256:59f3b57b50eb838b0a76db1f67c328a9098c84027821dec588c3656c44b698b5`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -672,40 +672,40 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:30:26 GMT
 CMD ["php-fpm"]
-# Tue, 24 Nov 2026 05:43:10 GMT
+# Tue, 01 Dec 2026 21:46:25 GMT
 LABEL org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)
-# Tue, 24 Nov 2026 05:43:10 GMT
+# Tue, 01 Dec 2026 21:46:25 GMT
 ENV JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1
-# Tue, 24 Nov 2026 05:43:10 GMT
+# Tue, 01 Dec 2026 21:46:25 GMT
 ARG PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar
-# Tue, 24 Nov 2026 05:43:10 GMT
+# Tue, 01 Dec 2026 21:46:25 GMT
 ARG PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
-# Tue, 24 Nov 2026 05:43:10 GMT
+# Tue, 01 Dec 2026 21:46:25 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ghostscript; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get install -y --no-install-recommends $PHPIZE_DEPS 		libbz2-dev 		libgmp-dev 		libicu-dev 		libfreetype6-dev 		libjpeg-dev 		libldap2-dev 		libmemcached-dev 		libmagickwand-dev 		libpq-dev 		libpng-dev 		libwebp-dev 		libzip-dev 		automake 		libtool 		zlib1g-dev 		unzip; 	DEB_BUILD_MULTIARCH="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; 	docker-php-ext-configure ldap --with-libdir=lib/"${DEB_BUILD_MULTIARCH}"; 	docker-php-ext-install -j "$(nproc)" 		bz2 		bcmath 		exif 		gd 		gmp 		intl 		ldap 		mysqli 		pdo_mysql 		pdo_pgsql 		pgsql 		zip; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$PIE_URL" --output /tmp/pie; 	printf '%s *%s\n' "$PIE_SHA256" /tmp/pie | sha256sum -c -; 	chmod 0755 /tmp/pie; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" apcu/apcu:5.1.27; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" imagick/imagick:3.8.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" php-memcached/php-memcached:3.4.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" phpredis/phpredis:6.3.0; 	docker-php-ext-enable 		opcache; 	rm -rf /tmp/pie /tmp/joomla-pie /tmp/joomla-npm /tmp/pear /root/.cache; 	extDir="$(php-config --extension-dir)"; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$extDir"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print "*" so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:43:11 GMT
+# Tue, 01 Dec 2026 21:46:25 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	mkdir -p 		/usr/local/etc/php 		/usr/local/etc/php/conf.d; 	printf '%s\n' 		'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR' 		'display_errors = Off' 		'display_startup_errors = Off' 		'log_errors = On' 		'error_log = /dev/stderr' 		'ignore_repeated_errors = On' 		'ignore_repeated_source = Off' 		'html_errors = Off' 		> /usr/local/etc/php/conf.d/error-logging.ini; 	printf '%s\n' 		'expose_php = Off' 		> /usr/local/etc/php/conf.d/expose-php.ini; 	printf '%s\n' 		opcache.memory_consumption=128 		opcache.interned_strings_buffer=8 		opcache.max_accelerated_files=4000 		opcache.revalidate_freq=2 		> /usr/local/etc/php/conf.d/opcache-recommended.ini; 	printf '%s\n' 		'; Opt-in PHP hardening.' 		'; Retained outside conf.d; the entrypoint copies it when JOOMLA_SECURITY_HARDENED=true.' 		'expose_php = Off' 		'session.cookie_httponly = On' 		'session.cookie_secure = On' 		'session.use_strict_mode = On' 		'session.use_cookies = On' 		'session.use_only_cookies = On' 		'session.cookie_samesite = Lax' 		'allow_url_include = Off' 		'zend.exception_ignore_args = On' 		'session.upload_progress.enabled = Off' 		> /usr/local/etc/php/joomla-hardening.ini; 	if ! php --version 2> /tmp/php-startup-errors.txt; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	if [ -s /tmp/php-startup-errors.txt ]; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	php --ri 'Zend OPcache' > /dev/null; 	php --ri apcu > /dev/null; 	php --ri bcmath > /dev/null; 	php --ri bz2 > /dev/null; 	php --ri exif > /dev/null; 	php --ri gd > /dev/null; 	php --ri gmp > /dev/null; 	php --ri imagick > /dev/null; 	php --ri intl > /dev/null; 	php --ri ldap > /dev/null; 	php --ri memcached > /dev/null; 	php --ri mysqli > /dev/null; 	php --ri pdo_mysql > /dev/null; 	php --ri pdo_pgsql > /dev/null; 	php --ri pgsql > /dev/null; 	php --ri redis > /dev/null; 	php --ri zip > /dev/null; 	rm -f /tmp/php-startup-errors.txt; 	php-fpm -t # buildkit
-# Tue, 24 Nov 2026 05:43:11 GMT
-ENV JOOMLA_VERSION=5.4.10
-# Tue, 24 Nov 2026 05:43:11 GMT
-ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
-# Tue, 24 Nov 2026 05:43:11 GMT
-ENV JOOMLA_SHA512=31a29996d6234aa8d73384abd9ad91a1b7865cef79a17e747c389164ecf5f7c47deefcb38cd18ebf57eb409d10f531152c390caf7da50e6ad403acc32c791832
-# Tue, 24 Nov 2026 05:43:18 GMT
-# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:46:25 GMT
+ENV JOOMLA_VERSION=5.4.12
+# Tue, 01 Dec 2026 21:46:25 GMT
+ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:46:25 GMT
+ENV JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f
+# Tue, 01 Dec 2026 21:46:58 GMT
+# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		zstd; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$JOOMLA_URL" --output /tmp/joomla.tar.zst; 	printf '%s *%s\n' "$JOOMLA_SHA512" /tmp/joomla.tar.zst | sha512sum -c -; 	mkdir -p /usr/src/joomla; 	tar --zstd -xf /tmp/joomla.tar.zst -C /usr/src/joomla --no-same-owner; 	test -s /usr/src/joomla/index.php; 	test -s /usr/src/joomla/cli/joomla.php; 	chown -R www-data:www-data /usr/src/joomla; 	rm -f /tmp/joomla.tar.zst; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:43:18 GMT
+# Tue, 01 Dec 2026 21:46:58 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:43:19 GMT
+# Tue, 01 Dec 2026 21:46:59 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 05:43:19 GMT
+# Tue, 01 Dec 2026 21:46:59 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 05:43:19 GMT
+# Tue, 01 Dec 2026 21:46:59 GMT
 COPY makedb.php /makedb.php # buildkit
-# Tue, 24 Nov 2026 05:43:19 GMT
+# Tue, 01 Dec 2026 21:46:59 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:43:19 GMT
+# Tue, 01 Dec 2026 21:46:59 GMT
 CMD ["php-fpm"]
 ```
 
@@ -758,61 +758,61 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 24 Nov 2026 04:30:38 GMT  
 		Size: 9.3 KB (9253 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:41abf5dd911b02c5426f39a6c5ef51c706030f1ff6b7d9eeffdbc660fc108cb3`  
-		Last Modified: Tue, 24 Nov 2026 05:43:29 GMT  
-		Size: 52.7 MB (52660536 bytes)  
+	-	`sha256:8dc0547030298ce8cbc8dbd2c18f5e6b6fd0f0bd324d3223609d47a2fe54dd25`  
+		Last Modified: Tue, 01 Dec 2026 21:46:45 GMT  
+		Size: 53.0 MB (53008940 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc751a2ff32ae3b1f91b0071dfe8aa73b6ee5b662342834be50dd983b1eb2977`  
-		Last Modified: Tue, 24 Nov 2026 05:43:27 GMT  
-		Size: 750.0 B  
+	-	`sha256:f3f30daff9dcf95eb1089a3b1cff71ebcec651bc8aa696b10d972e248095e884`  
+		Last Modified: Tue, 01 Dec 2026 21:46:43 GMT  
+		Size: 752.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:06d013d6f2800aed3f13070fb9bb9de074a59fec0b67e9b047fc1ff67d32bb3f`  
-		Last Modified: Tue, 24 Nov 2026 05:43:28 GMT  
-		Size: 27.8 MB (27847378 bytes)  
+	-	`sha256:e627c67237e77ad9032d2946da06b645b86ef179a4d1895b277fe4503923eeaf`  
+		Last Modified: Tue, 01 Dec 2026 21:47:07 GMT  
+		Size: 28.4 MB (28410637 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5c2e2f53c851184bc7db970d3f77ea9a1e3fcb12d06d8dd77fdef7a8cd6e0dd`  
-		Last Modified: Tue, 24 Nov 2026 05:43:27 GMT  
+	-	`sha256:75405779616f284087f7bda5aff9a90385c73d5bb5710b22faecac358302f12e`  
+		Last Modified: Tue, 01 Dec 2026 21:47:06 GMT  
 		Size: 5.5 KB (5514 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2677da1eb0d2c7eb8a41aaece5a5aecb930d42159e146c4b266cd610fc64babe`  
-		Last Modified: Tue, 24 Nov 2026 05:43:28 GMT  
-		Size: 1.3 KB (1267 bytes)  
+	-	`sha256:5192a14b358469b04c5bba200e087fae3e6ff105581eeb44326fd78af6e3c6cc`  
+		Last Modified: Tue, 01 Dec 2026 21:47:07 GMT  
+		Size: 1.3 KB (1266 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `joomla:5-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull joomla@sha256:5ad0114f221dd776366ba3b361b0ca1335e5757d0740898981c71e04d2c40ea8
+$ docker pull joomla@sha256:5a8549306e86e3d0564d8cf2066b2c1b36ca0c1aafb3b9d145511cb7279e856a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **47.6 KB (47620 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f279f57cf1330c91a948ffc11206a081a5baf9de0ec7df94b96f5bd2499ce5e9`
+-	Image ID: `sha256:7c1ede07a01feb832ce46072daee0481200e1d658aed68bd43f59f665cdbf1ca`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6ab752a73babfdffebb01bd77717f9aeca57ceef5cacc0fa7fcf2e84672fca2c`  
-		Last Modified: Tue, 24 Nov 2026 05:43:27 GMT  
+	-	`sha256:30a285a33d0149f7e2bbaf5fa975299dbc6e7d528f753af8139cf9f847ba2bb3`  
+		Last Modified: Tue, 01 Dec 2026 21:47:06 GMT  
 		Size: 47.6 KB (47620 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `joomla:5-php8.3-fpm` - linux; 386
 
 ```console
-$ docker pull joomla@sha256:daf4481de87e93027e03913ff55d311142247308e1e1a2140cd36377e6707ac7
+$ docker pull joomla@sha256:164be7704f1412c52d7de5fb8ee34f4a633ff56fe4210b5e4e2d23cfeb21e0ff
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **254.8 MB (254791568 bytes)**  
+-	Total Size: **255.7 MB (255736389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62b78d9c54ff5929521f2d1d7b6ee31f5b9057af80b5845f9243eddafbf5c3db`
+-	Image ID: `sha256:6dfb26491d9e8c75645c5a9a1dcd047b595b4555ac53bd16d2422468539df8da`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -867,40 +867,40 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:28:10 GMT
 CMD ["php-fpm"]
-# Tue, 24 Nov 2026 05:34:27 GMT
+# Tue, 01 Dec 2026 21:45:57 GMT
 LABEL org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)
-# Tue, 24 Nov 2026 05:34:27 GMT
+# Tue, 01 Dec 2026 21:45:57 GMT
 ENV JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1
-# Tue, 24 Nov 2026 05:34:27 GMT
+# Tue, 01 Dec 2026 21:45:57 GMT
 ARG PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar
-# Tue, 24 Nov 2026 05:34:27 GMT
+# Tue, 01 Dec 2026 21:45:57 GMT
 ARG PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
-# Tue, 24 Nov 2026 05:34:27 GMT
+# Tue, 01 Dec 2026 21:45:57 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ghostscript; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get install -y --no-install-recommends $PHPIZE_DEPS 		libbz2-dev 		libgmp-dev 		libicu-dev 		libfreetype6-dev 		libjpeg-dev 		libldap2-dev 		libmemcached-dev 		libmagickwand-dev 		libpq-dev 		libpng-dev 		libwebp-dev 		libzip-dev 		automake 		libtool 		zlib1g-dev 		unzip; 	DEB_BUILD_MULTIARCH="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; 	docker-php-ext-configure ldap --with-libdir=lib/"${DEB_BUILD_MULTIARCH}"; 	docker-php-ext-install -j "$(nproc)" 		bz2 		bcmath 		exif 		gd 		gmp 		intl 		ldap 		mysqli 		pdo_mysql 		pdo_pgsql 		pgsql 		zip; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$PIE_URL" --output /tmp/pie; 	printf '%s *%s\n' "$PIE_SHA256" /tmp/pie | sha256sum -c -; 	chmod 0755 /tmp/pie; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" apcu/apcu:5.1.27; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" imagick/imagick:3.8.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" php-memcached/php-memcached:3.4.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" phpredis/phpredis:6.3.0; 	docker-php-ext-enable 		opcache; 	rm -rf /tmp/pie /tmp/joomla-pie /tmp/joomla-npm /tmp/pear /root/.cache; 	extDir="$(php-config --extension-dir)"; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$extDir"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print "*" so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:34:27 GMT
+# Tue, 01 Dec 2026 21:45:58 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	mkdir -p 		/usr/local/etc/php 		/usr/local/etc/php/conf.d; 	printf '%s\n' 		'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR' 		'display_errors = Off' 		'display_startup_errors = Off' 		'log_errors = On' 		'error_log = /dev/stderr' 		'ignore_repeated_errors = On' 		'ignore_repeated_source = Off' 		'html_errors = Off' 		> /usr/local/etc/php/conf.d/error-logging.ini; 	printf '%s\n' 		'expose_php = Off' 		> /usr/local/etc/php/conf.d/expose-php.ini; 	printf '%s\n' 		opcache.memory_consumption=128 		opcache.interned_strings_buffer=8 		opcache.max_accelerated_files=4000 		opcache.revalidate_freq=2 		> /usr/local/etc/php/conf.d/opcache-recommended.ini; 	printf '%s\n' 		'; Opt-in PHP hardening.' 		'; Retained outside conf.d; the entrypoint copies it when JOOMLA_SECURITY_HARDENED=true.' 		'expose_php = Off' 		'session.cookie_httponly = On' 		'session.cookie_secure = On' 		'session.use_strict_mode = On' 		'session.use_cookies = On' 		'session.use_only_cookies = On' 		'session.cookie_samesite = Lax' 		'allow_url_include = Off' 		'zend.exception_ignore_args = On' 		'session.upload_progress.enabled = Off' 		> /usr/local/etc/php/joomla-hardening.ini; 	if ! php --version 2> /tmp/php-startup-errors.txt; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	if [ -s /tmp/php-startup-errors.txt ]; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	php --ri 'Zend OPcache' > /dev/null; 	php --ri apcu > /dev/null; 	php --ri bcmath > /dev/null; 	php --ri bz2 > /dev/null; 	php --ri exif > /dev/null; 	php --ri gd > /dev/null; 	php --ri gmp > /dev/null; 	php --ri imagick > /dev/null; 	php --ri intl > /dev/null; 	php --ri ldap > /dev/null; 	php --ri memcached > /dev/null; 	php --ri mysqli > /dev/null; 	php --ri pdo_mysql > /dev/null; 	php --ri pdo_pgsql > /dev/null; 	php --ri pgsql > /dev/null; 	php --ri redis > /dev/null; 	php --ri zip > /dev/null; 	rm -f /tmp/php-startup-errors.txt; 	php-fpm -t # buildkit
-# Tue, 24 Nov 2026 05:34:27 GMT
-ENV JOOMLA_VERSION=5.4.10
-# Tue, 24 Nov 2026 05:34:27 GMT
-ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
-# Tue, 24 Nov 2026 05:34:27 GMT
-ENV JOOMLA_SHA512=31a29996d6234aa8d73384abd9ad91a1b7865cef79a17e747c389164ecf5f7c47deefcb38cd18ebf57eb409d10f531152c390caf7da50e6ad403acc32c791832
-# Tue, 24 Nov 2026 05:34:34 GMT
-# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:45:58 GMT
+ENV JOOMLA_VERSION=5.4.12
+# Tue, 01 Dec 2026 21:45:58 GMT
+ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:45:58 GMT
+ENV JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f
+# Tue, 01 Dec 2026 21:46:30 GMT
+# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		zstd; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$JOOMLA_URL" --output /tmp/joomla.tar.zst; 	printf '%s *%s\n' "$JOOMLA_SHA512" /tmp/joomla.tar.zst | sha512sum -c -; 	mkdir -p /usr/src/joomla; 	tar --zstd -xf /tmp/joomla.tar.zst -C /usr/src/joomla --no-same-owner; 	test -s /usr/src/joomla/index.php; 	test -s /usr/src/joomla/cli/joomla.php; 	chown -R www-data:www-data /usr/src/joomla; 	rm -f /tmp/joomla.tar.zst; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:34:34 GMT
+# Tue, 01 Dec 2026 21:46:30 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:34:35 GMT
+# Tue, 01 Dec 2026 21:46:30 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 05:34:35 GMT
+# Tue, 01 Dec 2026 21:46:30 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 05:34:35 GMT
+# Tue, 01 Dec 2026 21:46:30 GMT
 COPY makedb.php /makedb.php # buildkit
-# Tue, 24 Nov 2026 05:34:35 GMT
+# Tue, 01 Dec 2026 21:46:30 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:34:35 GMT
+# Tue, 01 Dec 2026 21:46:30 GMT
 CMD ["php-fpm"]
 ```
 
@@ -953,61 +953,61 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 24 Nov 2026 04:28:22 GMT  
 		Size: 9.3 KB (9251 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f203b1dab960bcadd4c6b3ed8127c642bd5dba38eb42ad56d1b2947765bdcb05`  
-		Last Modified: Tue, 24 Nov 2026 05:34:45 GMT  
-		Size: 54.4 MB (54360411 bytes)  
+	-	`sha256:70f7aae17b481cb3694ec85969d5668f2e8b29fbfec749c92a0d181a4a2dc596`  
+		Last Modified: Tue, 01 Dec 2026 21:46:17 GMT  
+		Size: 54.7 MB (54741934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5079e69beb8e4fdba39d9a6a384493947a11bcd0a88d169bc68e5bf2275ad825`  
-		Last Modified: Tue, 24 Nov 2026 05:34:43 GMT  
-		Size: 750.0 B  
+	-	`sha256:09106b670fb33c216a29e53774e91c61e07042383f6aaca6ad60adda3703cba1`  
+		Last Modified: Tue, 01 Dec 2026 21:46:15 GMT  
+		Size: 749.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c80b880b0540feb585f73b4fb811d274207e4b0c02c871cdfcd3145e04cfe198`  
-		Last Modified: Tue, 24 Nov 2026 05:34:44 GMT  
-		Size: 27.8 MB (27847042 bytes)  
+	-	`sha256:a18af5c2b366652718c63498a45cb06933b1c2389919d4940d03b1a33fecbcf5`  
+		Last Modified: Tue, 01 Dec 2026 21:46:39 GMT  
+		Size: 28.4 MB (28410344 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:77296e6648abb626a6702c3696c4ddd60c7f03bdf437de819d35c66608536f6b`  
-		Last Modified: Tue, 24 Nov 2026 05:34:43 GMT  
-		Size: 5.5 KB (5516 bytes)  
+	-	`sha256:e74dbc30bc6cd925e360b74c80ff8e729b0c94c8d5ddb242f0bf49bf15c7bac1`  
+		Last Modified: Tue, 01 Dec 2026 21:46:38 GMT  
+		Size: 5.5 KB (5514 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:457710796eb4ae3e245dfe9e105a411963f14965cbc7fe73d1910c8e3728d355`  
-		Last Modified: Tue, 24 Nov 2026 05:34:44 GMT  
-		Size: 1.3 KB (1268 bytes)  
+	-	`sha256:84584e3b5209fe7d3e0bb0118706497b409652ba4d408f7dcbab66210b1eda3b`  
+		Last Modified: Tue, 01 Dec 2026 21:46:38 GMT  
+		Size: 1.3 KB (1267 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `joomla:5-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull joomla@sha256:35a9180a2a594a6117c91da2284437ac20eb2f081f20b61f4d60053a4139caa6
+$ docker pull joomla@sha256:28f995e2142d515d590b59a2f9412aae2a035339793a46f2eadb196b4f0f79d3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **47.5 KB (47467 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:efdc9364b8460049945413ef03dfa1dda0a9aa9564289a79a961848a6692cd8e`
+-	Image ID: `sha256:143e2c1dbd128b55e41e74ca754a01245677be042b35d616eea8ee03af4db2a2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7ac9f8012d18626f6b41407cb9ac088e98f8d7e57ec98d0d2f3166238175a4a3`  
-		Last Modified: Tue, 24 Nov 2026 05:34:43 GMT  
+	-	`sha256:c10d78b72a1fc1a543828e7292ba04e4b7db09870dd97228905c071ba7d48836`  
+		Last Modified: Tue, 01 Dec 2026 21:46:38 GMT  
 		Size: 47.5 KB (47467 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `joomla:5-php8.3-fpm` - linux; ppc64le
 
 ```console
-$ docker pull joomla@sha256:09526be74278a19f7bf8240266e63d7676f87e32ee20e86835acb714078e4503
+$ docker pull joomla@sha256:e15453f8f4d2fa6be55d786393c0f8f6db5647bf2bad8cafdc2dfc3a8f22e952
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **252.2 MB (252155780 bytes)**  
+-	Total Size: **253.1 MB (253129815 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:90a2a5199ad22395a0d41fd264813185817a08738828f216c8891fd351537592`
+-	Image ID: `sha256:987b85ffd3b88676427ed0449ac07fc47af78dc2eefeb66fefe50a01ce73ee9f`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -1062,40 +1062,40 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 05:50:05 GMT
 CMD ["php-fpm"]
-# Tue, 24 Nov 2026 15:32:36 GMT
+# Tue, 01 Dec 2026 22:35:17 GMT
 LABEL org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)
-# Tue, 24 Nov 2026 15:32:36 GMT
+# Tue, 01 Dec 2026 22:35:17 GMT
 ENV JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1
-# Tue, 24 Nov 2026 15:32:36 GMT
+# Tue, 01 Dec 2026 22:35:17 GMT
 ARG PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar
-# Tue, 24 Nov 2026 15:32:36 GMT
+# Tue, 01 Dec 2026 22:35:17 GMT
 ARG PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
-# Tue, 24 Nov 2026 15:32:36 GMT
+# Tue, 01 Dec 2026 22:35:17 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ghostscript; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get install -y --no-install-recommends $PHPIZE_DEPS 		libbz2-dev 		libgmp-dev 		libicu-dev 		libfreetype6-dev 		libjpeg-dev 		libldap2-dev 		libmemcached-dev 		libmagickwand-dev 		libpq-dev 		libpng-dev 		libwebp-dev 		libzip-dev 		automake 		libtool 		zlib1g-dev 		unzip; 	DEB_BUILD_MULTIARCH="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; 	docker-php-ext-configure ldap --with-libdir=lib/"${DEB_BUILD_MULTIARCH}"; 	docker-php-ext-install -j "$(nproc)" 		bz2 		bcmath 		exif 		gd 		gmp 		intl 		ldap 		mysqli 		pdo_mysql 		pdo_pgsql 		pgsql 		zip; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$PIE_URL" --output /tmp/pie; 	printf '%s *%s\n' "$PIE_SHA256" /tmp/pie | sha256sum -c -; 	chmod 0755 /tmp/pie; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" apcu/apcu:5.1.27; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" imagick/imagick:3.8.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" php-memcached/php-memcached:3.4.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" phpredis/phpredis:6.3.0; 	docker-php-ext-enable 		opcache; 	rm -rf /tmp/pie /tmp/joomla-pie /tmp/joomla-npm /tmp/pear /root/.cache; 	extDir="$(php-config --extension-dir)"; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$extDir"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print "*" so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 15:32:38 GMT
+# Tue, 01 Dec 2026 22:35:18 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	mkdir -p 		/usr/local/etc/php 		/usr/local/etc/php/conf.d; 	printf '%s\n' 		'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR' 		'display_errors = Off' 		'display_startup_errors = Off' 		'log_errors = On' 		'error_log = /dev/stderr' 		'ignore_repeated_errors = On' 		'ignore_repeated_source = Off' 		'html_errors = Off' 		> /usr/local/etc/php/conf.d/error-logging.ini; 	printf '%s\n' 		'expose_php = Off' 		> /usr/local/etc/php/conf.d/expose-php.ini; 	printf '%s\n' 		opcache.memory_consumption=128 		opcache.interned_strings_buffer=8 		opcache.max_accelerated_files=4000 		opcache.revalidate_freq=2 		> /usr/local/etc/php/conf.d/opcache-recommended.ini; 	printf '%s\n' 		'; Opt-in PHP hardening.' 		'; Retained outside conf.d; the entrypoint copies it when JOOMLA_SECURITY_HARDENED=true.' 		'expose_php = Off' 		'session.cookie_httponly = On' 		'session.cookie_secure = On' 		'session.use_strict_mode = On' 		'session.use_cookies = On' 		'session.use_only_cookies = On' 		'session.cookie_samesite = Lax' 		'allow_url_include = Off' 		'zend.exception_ignore_args = On' 		'session.upload_progress.enabled = Off' 		> /usr/local/etc/php/joomla-hardening.ini; 	if ! php --version 2> /tmp/php-startup-errors.txt; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	if [ -s /tmp/php-startup-errors.txt ]; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	php --ri 'Zend OPcache' > /dev/null; 	php --ri apcu > /dev/null; 	php --ri bcmath > /dev/null; 	php --ri bz2 > /dev/null; 	php --ri exif > /dev/null; 	php --ri gd > /dev/null; 	php --ri gmp > /dev/null; 	php --ri imagick > /dev/null; 	php --ri intl > /dev/null; 	php --ri ldap > /dev/null; 	php --ri memcached > /dev/null; 	php --ri mysqli > /dev/null; 	php --ri pdo_mysql > /dev/null; 	php --ri pdo_pgsql > /dev/null; 	php --ri pgsql > /dev/null; 	php --ri redis > /dev/null; 	php --ri zip > /dev/null; 	rm -f /tmp/php-startup-errors.txt; 	php-fpm -t # buildkit
-# Tue, 24 Nov 2026 15:32:38 GMT
-ENV JOOMLA_VERSION=5.4.10
-# Tue, 24 Nov 2026 15:32:38 GMT
-ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
-# Tue, 24 Nov 2026 15:32:38 GMT
-ENV JOOMLA_SHA512=31a29996d6234aa8d73384abd9ad91a1b7865cef79a17e747c389164ecf5f7c47deefcb38cd18ebf57eb409d10f531152c390caf7da50e6ad403acc32c791832
-# Tue, 24 Nov 2026 15:32:56 GMT
-# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 22:35:18 GMT
+ENV JOOMLA_VERSION=5.4.12
+# Tue, 01 Dec 2026 22:35:18 GMT
+ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 22:35:18 GMT
+ENV JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f
+# Tue, 01 Dec 2026 22:35:34 GMT
+# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		zstd; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$JOOMLA_URL" --output /tmp/joomla.tar.zst; 	printf '%s *%s\n' "$JOOMLA_SHA512" /tmp/joomla.tar.zst | sha512sum -c -; 	mkdir -p /usr/src/joomla; 	tar --zstd -xf /tmp/joomla.tar.zst -C /usr/src/joomla --no-same-owner; 	test -s /usr/src/joomla/index.php; 	test -s /usr/src/joomla/cli/joomla.php; 	chown -R www-data:www-data /usr/src/joomla; 	rm -f /tmp/joomla.tar.zst; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 15:32:56 GMT
+# Tue, 01 Dec 2026 22:35:34 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 15:32:57 GMT
+# Tue, 01 Dec 2026 22:35:35 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 15:32:57 GMT
+# Tue, 01 Dec 2026 22:35:35 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 15:32:57 GMT
+# Tue, 01 Dec 2026 22:35:35 GMT
 COPY makedb.php /makedb.php # buildkit
-# Tue, 24 Nov 2026 15:32:57 GMT
+# Tue, 01 Dec 2026 22:35:35 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 15:32:57 GMT
+# Tue, 01 Dec 2026 22:35:35 GMT
 CMD ["php-fpm"]
 ```
 
@@ -1148,49 +1148,49 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 24 Nov 2026 05:50:27 GMT  
 		Size: 9.3 KB (9252 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:44a62b60e553d76f0a034083d01885271da61960d53127d46d38ab81273a43e4`  
-		Last Modified: Tue, 24 Nov 2026 15:33:17 GMT  
-		Size: 55.7 MB (55689046 bytes)  
+	-	`sha256:a1e9304664dd3c166aeac559c7fd9c31268eac0b3d6d1426f7788372fc28e39f`  
+		Last Modified: Tue, 01 Dec 2026 22:35:58 GMT  
+		Size: 56.1 MB (56106662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df9aa6d77bd30af20c0e00f0af74d417467332136c2dda5e9a3dc161160b08bb`  
-		Last Modified: Tue, 24 Nov 2026 15:33:15 GMT  
-		Size: 747.0 B  
+	-	`sha256:17e8b704ead2223aa8a3dcd074c28a75bc81a949a1c81155c269214b0a136265`  
+		Last Modified: Tue, 01 Dec 2026 22:35:56 GMT  
+		Size: 749.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f419887e496c00664f2e2b7ba21f28b6b7414673eaa71dfa2388f3b7f9eea497`  
-		Last Modified: Tue, 24 Nov 2026 15:33:16 GMT  
-		Size: 27.9 MB (27854245 bytes)  
+	-	`sha256:52437153dd87cba6117a67be0f532988200ff32332e6c4b9d389f5d16b1608be`  
+		Last Modified: Tue, 01 Dec 2026 22:35:57 GMT  
+		Size: 28.4 MB (28410662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:549df5265f24f3154d98a2219ceeec0e564f327d4522c6f69d8dc8518b9d9b73`  
-		Last Modified: Tue, 24 Nov 2026 15:33:15 GMT  
+	-	`sha256:94a1df98accc5b115a1f7cfa9bf51463daf28d33448051d9bbb344f5ed1e2935`  
+		Last Modified: Tue, 01 Dec 2026 22:35:56 GMT  
 		Size: 5.5 KB (5514 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c8da68d894b30631a1f25e3385d8d5a09f7046250f0918f7bd38bfc3a04cd799`  
-		Last Modified: Tue, 24 Nov 2026 15:33:16 GMT  
+	-	`sha256:7b6864c470ba94107a69616a635b647a6f0e2b521339498d6511f78513f6dca6`  
+		Last Modified: Tue, 01 Dec 2026 22:35:57 GMT  
 		Size: 1.3 KB (1268 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `joomla:5-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull joomla@sha256:45403c53c281fb8dcf7e509b1dc84b8e84aae676e0f4d07cad8d470a679a78f8
+$ docker pull joomla@sha256:2fe83b94f53c10d82325f9fd0f37b9238c71871400acbc10e62821cfb354cf4b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.5 KB (47539 bytes)**  
+-	Total Size: **47.5 KB (47540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d17199d4b6c3026902114174266c26de8733dfeb636d5e953d28c22e1c928412`
+-	Image ID: `sha256:259006af261f7e2473e605b1684516eaaf02defc3ac8602364a10722c81e2cee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9ef4165aade003117f9a5aadce5b1d1fe4ad7a77fe77743b442aecc29dbb3128`  
-		Last Modified: Tue, 24 Nov 2026 15:33:14 GMT  
-		Size: 47.5 KB (47539 bytes)  
+	-	`sha256:bd453670fc2aa7dfd8b249b20544de6dd207bd72a9e632c8033de29a907bb511`  
+		Last Modified: Tue, 01 Dec 2026 22:35:55 GMT  
+		Size: 47.5 KB (47540 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `joomla:5-php8.3-fpm` - linux; riscv64
@@ -1391,13 +1391,13 @@ $ docker pull joomla@sha256:00196ab8cfd1e2e1ba18b0546bd619978ea0014a21b94a92cd5c
 ### `joomla:5-php8.3-fpm` - linux; s390x
 
 ```console
-$ docker pull joomla@sha256:2ac543a37118de20c36493eb83ebda0a2136450da38d4b8614858836738f9149
+$ docker pull joomla@sha256:ce98101971d1bf2e286166edc8f3f64660694b49b1bd351c6761819dcfb26223
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **228.5 MB (228544859 bytes)**  
+-	Total Size: **229.5 MB (229535071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c87693f621141f7b3a138f23b616e352dd301a1289f8d1cddd912020014cdf0a`
+-	Image ID: `sha256:e3ff3c6f42d1b3a3400bd9c59b7c2caf5621146f34b3a55d3390f2abbf8d85eb`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -1452,40 +1452,40 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:33:19 GMT
 CMD ["php-fpm"]
-# Tue, 24 Nov 2026 05:57:29 GMT
+# Tue, 01 Dec 2026 21:56:02 GMT
 LABEL org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)
-# Tue, 24 Nov 2026 05:57:29 GMT
+# Tue, 01 Dec 2026 21:56:02 GMT
 ENV JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1
-# Tue, 24 Nov 2026 05:57:29 GMT
+# Tue, 01 Dec 2026 21:56:02 GMT
 ARG PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar
-# Tue, 24 Nov 2026 05:57:29 GMT
+# Tue, 01 Dec 2026 21:56:02 GMT
 ARG PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
-# Tue, 24 Nov 2026 05:57:29 GMT
+# Tue, 01 Dec 2026 21:56:02 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ghostscript; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get install -y --no-install-recommends $PHPIZE_DEPS 		libbz2-dev 		libgmp-dev 		libicu-dev 		libfreetype6-dev 		libjpeg-dev 		libldap2-dev 		libmemcached-dev 		libmagickwand-dev 		libpq-dev 		libpng-dev 		libwebp-dev 		libzip-dev 		automake 		libtool 		zlib1g-dev 		unzip; 	DEB_BUILD_MULTIARCH="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; 	docker-php-ext-configure ldap --with-libdir=lib/"${DEB_BUILD_MULTIARCH}"; 	docker-php-ext-install -j "$(nproc)" 		bz2 		bcmath 		exif 		gd 		gmp 		intl 		ldap 		mysqli 		pdo_mysql 		pdo_pgsql 		pgsql 		zip; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$PIE_URL" --output /tmp/pie; 	printf '%s *%s\n' "$PIE_SHA256" /tmp/pie | sha256sum -c -; 	chmod 0755 /tmp/pie; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" apcu/apcu:5.1.27; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" imagick/imagick:3.8.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" php-memcached/php-memcached:3.4.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" phpredis/phpredis:6.3.0; 	docker-php-ext-enable 		opcache; 	rm -rf /tmp/pie /tmp/joomla-pie /tmp/joomla-npm /tmp/pear /root/.cache; 	extDir="$(php-config --extension-dir)"; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$extDir"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print "*" so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:57:30 GMT
+# Tue, 01 Dec 2026 21:56:03 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	mkdir -p 		/usr/local/etc/php 		/usr/local/etc/php/conf.d; 	printf '%s\n' 		'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR' 		'display_errors = Off' 		'display_startup_errors = Off' 		'log_errors = On' 		'error_log = /dev/stderr' 		'ignore_repeated_errors = On' 		'ignore_repeated_source = Off' 		'html_errors = Off' 		> /usr/local/etc/php/conf.d/error-logging.ini; 	printf '%s\n' 		'expose_php = Off' 		> /usr/local/etc/php/conf.d/expose-php.ini; 	printf '%s\n' 		opcache.memory_consumption=128 		opcache.interned_strings_buffer=8 		opcache.max_accelerated_files=4000 		opcache.revalidate_freq=2 		> /usr/local/etc/php/conf.d/opcache-recommended.ini; 	printf '%s\n' 		'; Opt-in PHP hardening.' 		'; Retained outside conf.d; the entrypoint copies it when JOOMLA_SECURITY_HARDENED=true.' 		'expose_php = Off' 		'session.cookie_httponly = On' 		'session.cookie_secure = On' 		'session.use_strict_mode = On' 		'session.use_cookies = On' 		'session.use_only_cookies = On' 		'session.cookie_samesite = Lax' 		'allow_url_include = Off' 		'zend.exception_ignore_args = On' 		'session.upload_progress.enabled = Off' 		> /usr/local/etc/php/joomla-hardening.ini; 	if ! php --version 2> /tmp/php-startup-errors.txt; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	if [ -s /tmp/php-startup-errors.txt ]; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	php --ri 'Zend OPcache' > /dev/null; 	php --ri apcu > /dev/null; 	php --ri bcmath > /dev/null; 	php --ri bz2 > /dev/null; 	php --ri exif > /dev/null; 	php --ri gd > /dev/null; 	php --ri gmp > /dev/null; 	php --ri imagick > /dev/null; 	php --ri intl > /dev/null; 	php --ri ldap > /dev/null; 	php --ri memcached > /dev/null; 	php --ri mysqli > /dev/null; 	php --ri pdo_mysql > /dev/null; 	php --ri pdo_pgsql > /dev/null; 	php --ri pgsql > /dev/null; 	php --ri redis > /dev/null; 	php --ri zip > /dev/null; 	rm -f /tmp/php-startup-errors.txt; 	php-fpm -t # buildkit
-# Tue, 24 Nov 2026 05:57:30 GMT
-ENV JOOMLA_VERSION=5.4.10
-# Tue, 24 Nov 2026 05:57:30 GMT
-ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
-# Tue, 24 Nov 2026 05:57:30 GMT
-ENV JOOMLA_SHA512=31a29996d6234aa8d73384abd9ad91a1b7865cef79a17e747c389164ecf5f7c47deefcb38cd18ebf57eb409d10f531152c390caf7da50e6ad403acc32c791832
-# Tue, 24 Nov 2026 05:57:36 GMT
-# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.10/Joomla_5.4.10-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:56:03 GMT
+ENV JOOMLA_VERSION=5.4.12
+# Tue, 01 Dec 2026 21:56:03 GMT
+ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
+# Tue, 01 Dec 2026 21:56:03 GMT
+ENV JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f
+# Tue, 01 Dec 2026 21:56:13 GMT
+# ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		zstd; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$JOOMLA_URL" --output /tmp/joomla.tar.zst; 	printf '%s *%s\n' "$JOOMLA_SHA512" /tmp/joomla.tar.zst | sha512sum -c -; 	mkdir -p /usr/src/joomla; 	tar --zstd -xf /tmp/joomla.tar.zst -C /usr/src/joomla --no-same-owner; 	test -s /usr/src/joomla/index.php; 	test -s /usr/src/joomla/cli/joomla.php; 	chown -R www-data:www-data /usr/src/joomla; 	rm -f /tmp/joomla.tar.zst; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:57:36 GMT
+# Tue, 01 Dec 2026 21:56:13 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:57:36 GMT
+# Tue, 01 Dec 2026 21:56:13 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 05:57:37 GMT
+# Tue, 01 Dec 2026 21:56:14 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 05:57:37 GMT
+# Tue, 01 Dec 2026 21:56:14 GMT
 COPY makedb.php /makedb.php # buildkit
-# Tue, 24 Nov 2026 05:57:37 GMT
+# Tue, 01 Dec 2026 21:56:14 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:57:37 GMT
+# Tue, 01 Dec 2026 21:56:14 GMT
 CMD ["php-fpm"]
 ```
 
@@ -1538,47 +1538,47 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 24 Nov 2026 04:33:36 GMT  
 		Size: 9.3 KB (9254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4044482196014a5fe230301f3434fe0de270e78bf2215d46c33a83ac38895dbc`  
-		Last Modified: Tue, 24 Nov 2026 05:57:51 GMT  
-		Size: 53.5 MB (53548155 bytes)  
+	-	`sha256:edd42ff2361650eb1bf82b2e34002382222e6a5166fbedae8b1e2765967ff7f3`  
+		Last Modified: Tue, 01 Dec 2026 21:56:33 GMT  
+		Size: 54.0 MB (53973921 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97ae17ec4de81348a391bf50a1dfb0fc91877a749634661cd2e0c8d18dc36c21`  
-		Last Modified: Tue, 24 Nov 2026 05:57:49 GMT  
-		Size: 750.0 B  
+	-	`sha256:e3e8f48b35901882eb254f910c399adc3a1e2839c0d100f099f2eba292ea84e9`  
+		Last Modified: Tue, 01 Dec 2026 21:56:31 GMT  
+		Size: 751.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:468f0bb20742eae32ffccae588d08db49ef2163f005b938fe161f23c41e4866d`  
-		Last Modified: Tue, 24 Nov 2026 05:57:50 GMT  
-		Size: 27.8 MB (27845053 bytes)  
+	-	`sha256:998a8e6d426f9651c604e92a20ae6e0271fbc1efcbc26d2d2e433a68c119f73f`  
+		Last Modified: Tue, 01 Dec 2026 21:56:32 GMT  
+		Size: 28.4 MB (28409494 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18553eb46fcc67e106e43557ef744c0ff151a3ab2bf4f194e8cda79911dee0dd`  
-		Last Modified: Tue, 24 Nov 2026 05:57:49 GMT  
-		Size: 5.5 KB (5514 bytes)  
+	-	`sha256:c92a407129ed2e288b6e99e41917d6860195b301784286d7f48dcc16f8dda4c9`  
+		Last Modified: Tue, 01 Dec 2026 21:56:31 GMT  
+		Size: 5.5 KB (5516 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de362d7e83395698669732ca3c10c4331932d52530905fa1727bc33ac88c71da`  
-		Last Modified: Tue, 24 Nov 2026 05:57:50 GMT  
-		Size: 1.3 KB (1267 bytes)  
+	-	`sha256:50f3493dc4bb5b6d70c8e4fb56d0735a2f2831ae6b88a4e54a73dfa4c39f5a95`  
+		Last Modified: Tue, 01 Dec 2026 21:56:32 GMT  
+		Size: 1.3 KB (1269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `joomla:5-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull joomla@sha256:fe71b96548134a5631986b5e7554e420e91ec510a993347ff23c367235f1457e
+$ docker pull joomla@sha256:aef6919cfa512e9fc13d219294d783461b62f0a8dadc428a509bd474bebfe24e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **47.5 KB (47491 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da91d809e8564b3545d7714a74694bd340318091efcd4633ce31ba3d885ab640`
+-	Image ID: `sha256:0fd9a8dc7a95de98d6cdd97cbefea79946793b6ab1933e99f05d880dbd7256cd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e173d6291eb7031230a0eb8026f275cebe0948c1adb383c14d84c436c230bb27`  
-		Last Modified: Tue, 24 Nov 2026 05:57:49 GMT  
+	-	`sha256:12b852d549ce7b6922ca8b820e18d9cd783aecb6a927f849e8203bb4c5e34fd7`  
+		Last Modified: Tue, 01 Dec 2026 21:56:31 GMT  
 		Size: 47.5 KB (47491 bytes)  
 		MIME: application/vnd.in-toto+json
