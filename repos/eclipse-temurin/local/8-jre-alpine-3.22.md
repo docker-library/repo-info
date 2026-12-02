@@ -1,10 +1,10 @@
-# `eclipse-temurin:8u512-b09-jre-alpine-3.22`
+# `eclipse-temurin:8u514-b01-jre-alpine-3.22`
 
 ## Docker Metadata
 
-- Image ID: `sha256:4b6b399ef2f9f6123aafdc06b45b06ecc9462c41b3f6a5638d47aa2f7de090bb`
-- Created: `2026-11-09T23:16:31.346184518Z`
-- Virtual Size: ~ 151.48 Mb  
+- Image ID: `sha256:2e48fea40aafd0974973ce6d4d56c77f53d84a277088a7f01db5918243032831`
+- Created: `2026-11-30T19:44:13.745300602Z`
+- Virtual Size: ~ 157.61 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -14,7 +14,7 @@
   - `LANG=en_US.UTF-8`
   - `LANGUAGE=en_US:en`
   - `LC_ALL=en_US.UTF-8`
-  - `JAVA_VERSION=jdk8u512-b09`
+  - `JAVA_VERSION=jdk8u514-b01`
 
 ## `apk` (`.apk`-based packages)
 
@@ -480,16 +480,16 @@ GPL-3.0-or-later
 ### `apk` package: `gnutls`
 
 ```console
-gnutls-3.8.13-r0 description:
+gnutls-3.8.14-r0 description:
 TLS protocol implementation
 
-gnutls-3.8.13-r0 webpage:
+gnutls-3.8.14-r0 webpage:
 https://www.gnutls.org/
 
-gnutls-3.8.13-r0 installed size:
-2012 KiB
+gnutls-3.8.14-r0 installed size:
+2024 KiB
 
-gnutls-3.8.13-r0 license:
+gnutls-3.8.14-r0 license:
 LGPL-2.1-or-later
 
 ```
@@ -650,16 +650,16 @@ bzip2-1.0.6
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r0 description:
+libcrypto3-3.5.9-r2 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r0 webpage:
+libcrypto3-3.5.9-r2 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r0 installed size:
+libcrypto3-3.5.9-r2 installed size:
 5107 KiB
 
-libcrypto3-3.5.9-r0 license:
+libcrypto3-3.5.9-r2 license:
 Apache-2.0
 
 ```
@@ -667,16 +667,16 @@ Apache-2.0
 ### `apk` package: `libexpat`
 
 ```console
-libexpat-2.10.0-r0 description:
+libexpat-2.11.0-r0 description:
 XML Parser library written in C (libraries)
 
-libexpat-2.10.0-r0 webpage:
+libexpat-2.11.0-r0 webpage:
 https://libexpat.github.io/
 
-libexpat-2.10.0-r0 installed size:
-141 KiB
+libexpat-2.11.0-r0 installed size:
+145 KiB
 
-libexpat-2.10.0-r0 license:
+libexpat-2.11.0-r0 license:
 MIT
 
 ```
@@ -684,16 +684,16 @@ MIT
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.4.8-r0 description:
+libffi-3.8.2-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.4.8-r0 webpage:
+libffi-3.8.2-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.4.8-r0 installed size:
-38 KiB
+libffi-3.8.2-r0 installed size:
+42 KiB
 
-libffi-3.4.8-r0 license:
+libffi-3.8.2-r0 license:
 MIT
 
 ```
@@ -701,16 +701,16 @@ MIT
 ### `apk` package: `libfontenc`
 
 ```console
-libfontenc-1.1.8-r0 description:
+libfontenc-1.1.10-r0 description:
 X11 font encoding library
 
-libfontenc-1.1.8-r0 webpage:
+libfontenc-1.1.10-r0 webpage:
 https://xorg.freedesktop.org/
 
-libfontenc-1.1.8-r0 installed size:
+libfontenc-1.1.10-r0 installed size:
 25 KiB
 
-libfontenc-1.1.8-r0 license:
+libfontenc-1.1.10-r0 license:
 MIT
 
 ```
@@ -871,16 +871,16 @@ BSD-3-Clause-Attribution AND BSD-4-Clause
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r0 description:
+libssl3-3.5.9-r2 description:
 SSL shared libraries
 
-libssl3-3.5.9-r0 webpage:
+libssl3-3.5.9-r2 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r0 installed size:
+libssl3-3.5.9-r2 installed size:
 827 KiB
 
-libssl3-3.5.9-r0 license:
+libssl3-3.5.9-r2 license:
 Apache-2.0
 
 ```
@@ -1058,16 +1058,16 @@ LGPL-2.0-or-later
 ### `apk` package: `openssl`
 
 ```console
-openssl-3.5.9-r0 description:
+openssl-3.5.9-r2 description:
 Toolkit for Transport Layer Security (TLS)
 
-openssl-3.5.9-r0 webpage:
+openssl-3.5.9-r2 webpage:
 https://www.openssl.org/
 
-openssl-3.5.9-r0 installed size:
+openssl-3.5.9-r2 installed size:
 801 KiB
 
-openssl-3.5.9-r0 license:
+openssl-3.5.9-r2 license:
 Apache-2.0
 
 ```
