@@ -1,7 +1,7 @@
 ## `clojure:temurin-25-lein-2.13.1-bookworm-slim`
 
 ```console
-$ docker pull clojure@sha256:4214119ab4b0a546fd20b48e86cb31e96fc41ff021beecca4749f7a4606a06fa
+$ docker pull clojure@sha256:f3e5b8fe8f30ed5084d872fee89c6cb87e89b70dd454dd458d5752b8275eb153
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16,44 +16,44 @@ $ docker pull clojure@sha256:4214119ab4b0a546fd20b48e86cb31e96fc41ff021beecca474
 ### `clojure:temurin-25-lein-2.13.1-bookworm-slim` - linux; amd64
 
 ```console
-$ docker pull clojure@sha256:10c628e91dd13b52be83d33d62ff376b065a6fdd790440b224c70b38a8d99d6e
+$ docker pull clojure@sha256:7ee6b7a74c30f442f12965e5218fff1bd72c1a7fb20b4f7158cc2335c5452b5b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **143.5 MB (143450431 bytes)**  
+-	Total Size: **143.5 MB (143463505 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf2e6a32ba830ef6a3c03b410cb55bbaefb73db15a1fcab00788c0e72504cd1a`
+-	Image ID: `sha256:2b6729915de25f9797b11f57eae2306a22ab6742c190d11bacf241137153550d`
 -	Entrypoint: `["entrypoint"]`
 -	Default Command: `["repl"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 05:12:15 GMT
+# Wed, 02 Dec 2026 06:34:26 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Tue, 24 Nov 2026 05:12:15 GMT
+# Wed, 02 Dec 2026 06:34:26 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Tue, 24 Nov 2026 05:12:15 GMT
+# Wed, 02 Dec 2026 06:34:26 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:12:15 GMT
+# Wed, 02 Dec 2026 06:34:26 GMT
 ENV LEIN_VERSION=2.13.1
-# Tue, 24 Nov 2026 05:12:15 GMT
+# Wed, 02 Dec 2026 06:34:26 GMT
 ENV LEIN_INSTALL=/usr/local/bin/
-# Tue, 24 Nov 2026 05:12:15 GMT
+# Wed, 02 Dec 2026 06:34:26 GMT
 WORKDIR /tmp
-# Tue, 24 Nov 2026 05:13:26 GMT
+# Wed, 02 Dec 2026 06:35:36 GMT
 RUN set -eux; apt-get update && apt-get install -y maven git gnupg && rm -rf /var/lib/apt/lists/* && export GNUPGHOME="$(mktemp -d)" && export LEIN_ROOT=1 && mkdir -p $LEIN_INSTALL /usr/share/java /root/.lein && gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys 9D13D9426A0814B3373CF5E3D8A8243577A7859F && [ "$(gpg --batch --with-colons --list-keys | awk -F: '$1 == "fpr" && prev == "pub" { print $10 } { prev = $1 }')" = "9D13D9426A0814B3373CF5E3D8A8243577A7859F" ] && git clone --depth 1 --branch $LEIN_VERSION https://codeberg.org/leiningen/leiningen.git && cd leiningen && git verify-tag $LEIN_VERSION && [ "$(git rev-parse HEAD)" = "d109a01c2bc295c1ed218ed335c36481938b745b" ] && ( cd leiningen-core && mvn -B -q -DskipTests install && mvn -B -q dependency:build-classpath -Dmdep.outputFile=.lein-bootstrap ) && bin/lein uberjar && install -m 0644 target/leiningen-$LEIN_VERSION-standalone.jar /usr/share/java/leiningen-$LEIN_VERSION-standalone.jar && install -m 0755 bin/lein-pkg $LEIN_INSTALL/lein && gpgconf --kill all && cd /tmp && rm -rf /tmp/leiningen /root/.m2 "$GNUPGHOME" && apt-get purge -y --auto-remove maven git gnupg # buildkit
-# Tue, 24 Nov 2026 05:13:26 GMT
+# Wed, 02 Dec 2026 06:35:36 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin/
-# Tue, 24 Nov 2026 05:13:26 GMT
+# Wed, 02 Dec 2026 06:35:36 GMT
 ENV LEIN_ROOT=1
-# Tue, 24 Nov 2026 05:13:27 GMT
+# Wed, 02 Dec 2026 06:35:38 GMT
 RUN echo '(defproject dummy "" :dependencies [[org.clojure/clojure "1.12.5"]])' > project.clj   && lein deps && rm project.clj # buildkit
-# Tue, 24 Nov 2026 05:13:27 GMT
+# Wed, 02 Dec 2026 06:35:38 GMT
 COPY entrypoint /usr/local/bin/entrypoint # buildkit
-# Tue, 24 Nov 2026 05:13:27 GMT
+# Wed, 02 Dec 2026 06:35:38 GMT
 ENTRYPOINT ["entrypoint"]
-# Tue, 24 Nov 2026 05:13:27 GMT
+# Wed, 02 Dec 2026 06:35:38 GMT
 CMD ["repl"]
 ```
 
@@ -62,92 +62,92 @@ CMD ["repl"]
 		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
 		Size: 28.2 MB (28247960 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a299b87900914c4ca477608f5abc5595eed6213cca660d718c57441484c4f4db`  
-		Last Modified: Tue, 24 Nov 2026 05:13:45 GMT  
+	-	`sha256:537b18ab36d31213272e1097bc639ce807f4a7d6443082a4ffaf5cae219546cb`  
+		Last Modified: Wed, 02 Dec 2026 06:35:57 GMT  
 		Size: 92.6 MB (92613957 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7cac13ca80a798a9b0924e3339a811c87f89c49b09cae199c5d882a034061484`  
-		Last Modified: Tue, 24 Nov 2026 05:13:43 GMT  
-		Size: 18.1 MB (18072412 bytes)  
+	-	`sha256:2a32aface58d1ffa7abd4482a4a6a8345520b1efc59790f1c23e62004c3a93d0`  
+		Last Modified: Wed, 02 Dec 2026 06:35:56 GMT  
+		Size: 18.1 MB (18085478 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c8ee9befd94f2b031f047a661c97b87ace4b86614a9d3b51667bf6bd1c9215b9`  
-		Last Modified: Tue, 24 Nov 2026 05:13:43 GMT  
-		Size: 4.5 MB (4515172 bytes)  
+	-	`sha256:518a52ee1372215592601ecac96306d8392855cc740139a7cd893fad6e4b19f9`  
+		Last Modified: Wed, 02 Dec 2026 06:35:55 GMT  
+		Size: 4.5 MB (4515181 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b40d3b9d7a8313acccd3aec3424f100e07516742b07cbdda092771114a95b98`  
-		Last Modified: Tue, 24 Nov 2026 05:13:42 GMT  
-		Size: 898.0 B  
+	-	`sha256:c8deae49ee7cdbf1714550907c9da4bc70ba2a7a9d4d441796687ee5c5a3414a`  
+		Last Modified: Wed, 02 Dec 2026 06:35:55 GMT  
+		Size: 897.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `clojure:temurin-25-lein-2.13.1-bookworm-slim` - unknown; unknown
 
 ```console
-$ docker pull clojure@sha256:314666755d783c82a6a67069b36ab5c6b2ac0425069cb6edc7932d6552006333
+$ docker pull clojure@sha256:23d6b7625b78b26fc593e4c415539f120071447b5828a0fecccc9c7d48cdb016
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.7 MB (2723405 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4124cc11335f7b68615e3aa07ea9cd1f8bab9265d5fb00df55e34232d499ffb6`
+-	Image ID: `sha256:64b36f2380f9f511d578e164910c890ecde247d7e109a2cdec52ed9165e5d03d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c325fd7cd8f67b6c47790eb160422df75a4457f33c9110a6cb60a33e47a2c4da`  
-		Last Modified: Tue, 24 Nov 2026 05:13:42 GMT  
+	-	`sha256:6567a0bfe1e72065582cd0944d2c57f71c82e58d98773eae5dd60c97b13fc3b1`  
+		Last Modified: Wed, 02 Dec 2026 06:35:55 GMT  
 		Size: 2.7 MB (2704381 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4afbcff7c38a72240a001f4e51719eaa6f8cf7aba49a1192d2f7124a13810e87`  
-		Last Modified: Tue, 24 Nov 2026 05:13:42 GMT  
+	-	`sha256:2ac20c01b2a8b2fd19621b808fc7a251cfaa647649488b5ba3c9d7de2f06d596`  
+		Last Modified: Wed, 02 Dec 2026 06:35:55 GMT  
 		Size: 19.0 KB (19024 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `clojure:temurin-25-lein-2.13.1-bookworm-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull clojure@sha256:d19008a99095b73a77a5e5f2e91f93252a68b05d637e39e71315831836ce3017
+$ docker pull clojure@sha256:d42d74e90b946b8ab12cf8bc92f819d0ad70173bb2ec40c77236d66e5650382f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.1 MB (142130209 bytes)**  
+-	Total Size: **142.1 MB (142130881 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:11e6e1b494f004d06c12c1f140013dbbfdbfb583a38153bfa3c28ab395436439`
+-	Image ID: `sha256:a40b6142b7e1197a7220c1235d9cb911da603e32678a351356ddc0198739ec8f`
 -	Entrypoint: `["entrypoint"]`
 -	Default Command: `["repl"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 05:18:15 GMT
+# Wed, 02 Dec 2026 06:34:48 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Tue, 24 Nov 2026 05:18:15 GMT
+# Wed, 02 Dec 2026 06:34:48 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Tue, 24 Nov 2026 05:18:15 GMT
+# Wed, 02 Dec 2026 06:34:48 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:18:15 GMT
+# Wed, 02 Dec 2026 06:34:48 GMT
 ENV LEIN_VERSION=2.13.1
-# Tue, 24 Nov 2026 05:18:15 GMT
+# Wed, 02 Dec 2026 06:34:48 GMT
 ENV LEIN_INSTALL=/usr/local/bin/
-# Tue, 24 Nov 2026 05:18:15 GMT
+# Wed, 02 Dec 2026 06:34:48 GMT
 WORKDIR /tmp
-# Tue, 24 Nov 2026 05:19:25 GMT
+# Wed, 02 Dec 2026 06:35:57 GMT
 RUN set -eux; apt-get update && apt-get install -y maven git gnupg && rm -rf /var/lib/apt/lists/* && export GNUPGHOME="$(mktemp -d)" && export LEIN_ROOT=1 && mkdir -p $LEIN_INSTALL /usr/share/java /root/.lein && gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys 9D13D9426A0814B3373CF5E3D8A8243577A7859F && [ "$(gpg --batch --with-colons --list-keys | awk -F: '$1 == "fpr" && prev == "pub" { print $10 } { prev = $1 }')" = "9D13D9426A0814B3373CF5E3D8A8243577A7859F" ] && git clone --depth 1 --branch $LEIN_VERSION https://codeberg.org/leiningen/leiningen.git && cd leiningen && git verify-tag $LEIN_VERSION && [ "$(git rev-parse HEAD)" = "d109a01c2bc295c1ed218ed335c36481938b745b" ] && ( cd leiningen-core && mvn -B -q -DskipTests install && mvn -B -q dependency:build-classpath -Dmdep.outputFile=.lein-bootstrap ) && bin/lein uberjar && install -m 0644 target/leiningen-$LEIN_VERSION-standalone.jar /usr/share/java/leiningen-$LEIN_VERSION-standalone.jar && install -m 0755 bin/lein-pkg $LEIN_INSTALL/lein && gpgconf --kill all && cd /tmp && rm -rf /tmp/leiningen /root/.m2 "$GNUPGHOME" && apt-get purge -y --auto-remove maven git gnupg # buildkit
-# Tue, 24 Nov 2026 05:19:25 GMT
+# Wed, 02 Dec 2026 06:35:57 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin/
-# Tue, 24 Nov 2026 05:19:25 GMT
+# Wed, 02 Dec 2026 06:35:57 GMT
 ENV LEIN_ROOT=1
-# Tue, 24 Nov 2026 05:19:27 GMT
+# Wed, 02 Dec 2026 06:35:59 GMT
 RUN echo '(defproject dummy "" :dependencies [[org.clojure/clojure "1.12.5"]])' > project.clj   && lein deps && rm project.clj # buildkit
-# Tue, 24 Nov 2026 05:19:27 GMT
+# Wed, 02 Dec 2026 06:35:59 GMT
 COPY entrypoint /usr/local/bin/entrypoint # buildkit
-# Tue, 24 Nov 2026 05:19:27 GMT
+# Wed, 02 Dec 2026 06:35:59 GMT
 ENTRYPOINT ["entrypoint"]
-# Tue, 24 Nov 2026 05:19:27 GMT
+# Wed, 02 Dec 2026 06:35:59 GMT
 CMD ["repl"]
 ```
 
@@ -156,48 +156,48 @@ CMD ["repl"]
 		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
 		Size: 28.1 MB (28144305 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6031cbc292d78cff5b4da61fdbecef3615f9ac9839a3edb5186042e09142d3da`  
-		Last Modified: Tue, 24 Nov 2026 05:19:46 GMT  
-		Size: 91.6 MB (91554011 bytes)  
+	-	`sha256:8328d579ee9fca510370e7683af6cde30ff85bccc782fab6529be4fefff7c4d3`  
+		Last Modified: Wed, 02 Dec 2026 06:36:18 GMT  
+		Size: 91.6 MB (91553994 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc37a0ddce18f0d49c41e5a521ae0f57528e21b071ae17d9a38cdabc2d3e5c91`  
-		Last Modified: Tue, 24 Nov 2026 05:19:44 GMT  
-		Size: 17.9 MB (17915734 bytes)  
+	-	`sha256:fbd222618af52bb770c92c86f538642bdd8d0de29ca79866c268985b03675570`  
+		Last Modified: Wed, 02 Dec 2026 06:36:16 GMT  
+		Size: 17.9 MB (17916427 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:72d68c47354e380cae116be564485e4bf32b074457359fb06133864befdb984e`  
-		Last Modified: Tue, 24 Nov 2026 05:19:43 GMT  
-		Size: 4.5 MB (4515232 bytes)  
+	-	`sha256:47c51b0433bc3435542359a9944095d6fdc9db0a85003896dc9bb1ea5cc12b6b`  
+		Last Modified: Wed, 02 Dec 2026 06:36:15 GMT  
+		Size: 4.5 MB (4515226 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:692307e2d3fd4281335d183c28b5389542151f39e3215b8a5fff0ffa8b5782eb`  
-		Last Modified: Tue, 24 Nov 2026 05:19:43 GMT  
-		Size: 895.0 B  
+	-	`sha256:d41c7fa45fdbb02594fc5b63d07f96996a3f3d67e1024196e15b6036d63b7289`  
+		Last Modified: Wed, 02 Dec 2026 06:36:15 GMT  
+		Size: 897.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `clojure:temurin-25-lein-2.13.1-bookworm-slim` - unknown; unknown
 
 ```console
-$ docker pull clojure@sha256:9232d1ad38948f889570b10a9bc999cf66805336c2f3a7451e71f3b03bfed863
+$ docker pull clojure@sha256:a0816cea0a63258149c22fce5fee582aef5cc3e70c3713a964c246aa7d10707e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.7 MB (2723186 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0043e94276e960586eee2854d7b4427ebd9ea332c13e8e2ddf11b35fd7f8366`
+-	Image ID: `sha256:5d5ae2cfe79052f2de522349174c1a330b30df6e2b8d825895d7e565ead48ab1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:717d2fb04da037caf823696f0cb4f9241b2b70deb7d59c723eb1a8591fee15ff`  
-		Last Modified: Tue, 24 Nov 2026 05:19:43 GMT  
+	-	`sha256:9de8edb0de81d57bf737c06d85a45bfbcd49ba0bbdd2899fa9c69e61bba71bbf`  
+		Last Modified: Wed, 02 Dec 2026 06:36:15 GMT  
 		Size: 2.7 MB (2704017 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9d2352e98fc3c75153582ef3f5703c5a0623ec855589183d41c4997e0fd65442`  
-		Last Modified: Tue, 24 Nov 2026 05:19:43 GMT  
+	-	`sha256:1c42ce0944c5070e0dfbd5aec810807c0bf5e0396c2f48cf76679f5384665121`  
+		Last Modified: Wed, 02 Dec 2026 06:36:15 GMT  
 		Size: 19.2 KB (19169 bytes)  
 		MIME: application/vnd.in-toto+json
 
