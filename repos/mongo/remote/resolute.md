@@ -1,7 +1,7 @@
 ## `mongo:resolute`
 
 ```console
-$ docker pull mongo@sha256:1c2e2674ed3adde7edcfe83f7a7a5cbe0204521161d4199ab34e9ec3da2db5c4
+$ docker pull mongo@sha256:0d40829ed84f1f8fe9f6ebc5d2a7839e55751bf350c22ba61306128040ba878d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,295 +14,295 @@ $ docker pull mongo@sha256:1c2e2674ed3adde7edcfe83f7a7a5cbe0204521161d4199ab34e9
 ### `mongo:resolute` - linux; amd64
 
 ```console
-$ docker pull mongo@sha256:e5964383224061a512e9a886a4beaf6ed299f0237b7239dbf9876cbc7882910d
+$ docker pull mongo@sha256:0c0ec178e3a3af9a3ba1d4364102eb8473e5498d9b1e54c2b458a3d1585834df
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.1 MB (393119172 bytes)**  
+-	Total Size: **393.2 MB (393176622 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:849c9c5dfa85b8f94eb9d11f47bb53524edab07a069a9da47652959d6988dcb6`
+-	Image ID: `sha256:30a4d5e90081452a599956051ec1630602860cb38e2289ef81c8ad8563565ddd`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Fri, 06 Nov 2026 10:28:49 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.8947.tar --tag 26.04
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-06T10:28:50.132595+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.8938.tar --tag 26.04
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-06T10:28:50.132595+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Wed, 11 Nov 2026 23:30:17 GMT
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.8938.tar
+# Wed, 02 Dec 2026 05:17:15 GMT
 RUN set -eux; 	groupadd --gid 999 --system mongodb; 	useradd --uid 999 --system --gid mongodb --home-dir /data/db mongodb; 	mkdir -p /data/db /data/configdb; 	chown -R mongodb:mongodb /data/db /data/configdb # buildkit
-# Wed, 11 Nov 2026 23:30:25 GMT
+# Wed, 02 Dec 2026 05:17:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		jq 		numactl 		procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 ENV GOSU_VERSION=1.19
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 ENV JSYAML_VERSION=3.13.1
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 ENV JSYAML_CHECKSUM=662e32319bdd378e91f67578e56a34954b0a2e33aca11d70ab9f4826af24b941
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 		mkdir -p /opt/js-yaml/; 	wget -O /opt/js-yaml/js-yaml.tgz https://registry.npmjs.org/js-yaml/-/js-yaml-${JSYAML_VERSION}.tgz; 	echo "$JSYAML_CHECKSUM */opt/js-yaml/js-yaml.tgz" | sha256sum -c -; 	tar -xz --strip-components=1 -f /opt/js-yaml/js-yaml.tgz -C /opt/js-yaml package/dist/js-yaml.js package/package.json; 	rm /opt/js-yaml/js-yaml.tgz; 	ln -s /opt/js-yaml/dist/js-yaml.js /js-yaml.js; 		export GNUPGHOME="$(mktemp -d)"; 	wget -O KEYS 'https://pgp.mongodb.com/server-9.asc'; 	gpg --batch --import KEYS; 	mkdir -p /etc/apt/keyrings; 	gpg --batch --export --armor 'B3B42B6C39E5CDDEC0A27E3CF366D55B602E502D' 'CC524D92D4374A7FDD702AC3849AF88AAC5C6694' > /etc/apt/keyrings/mongodb.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" KEYS; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 ARG MONGO_PACKAGE=mongodb-org
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 ARG MONGO_REPO=repo.mongodb.org
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 ENV MONGO_PACKAGE=mongodb-org MONGO_REPO=repo.mongodb.org
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 ENV MONGO_MAJOR=9.0
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 # ARGS: MONGO_PACKAGE=mongodb-org MONGO_REPO=repo.mongodb.org
 RUN echo "deb [ signed-by=/etc/apt/keyrings/mongodb.asc ] http://$MONGO_REPO/apt/ubuntu resolute/$MONGO_PACKAGE/$MONGO_MAJOR multiverse" | tee "/etc/apt/sources.list.d/$MONGO_PACKAGE.list" # buildkit
-# Wed, 11 Nov 2026 23:30:36 GMT
+# Wed, 02 Dec 2026 05:17:30 GMT
 ENV MONGO_VERSION=9.0.8
-# Wed, 11 Nov 2026 23:30:55 GMT
+# Wed, 02 Dec 2026 05:17:47 GMT
 # ARGS: MONGO_PACKAGE=mongodb-org MONGO_REPO=repo.mongodb.org
 RUN set -x 	&& export DEBIAN_FRONTEND=noninteractive 	&& apt-get update 	&& apt-get install -y 		${MONGO_PACKAGE}=$MONGO_VERSION 		${MONGO_PACKAGE}-server=$MONGO_VERSION 		${MONGO_PACKAGE}-shell=$MONGO_VERSION 		${MONGO_PACKAGE}-mongos=$MONGO_VERSION 		${MONGO_PACKAGE}-tools=$MONGO_VERSION 		${MONGO_PACKAGE}-database=$MONGO_VERSION 		${MONGO_PACKAGE}-database-tools-extra=$MONGO_VERSION 	&& rm -rf /var/lib/apt/lists/* 	&& rm -rf /var/lib/mongodb 	&& mv /etc/mongod.conf /etc/mongod.conf.orig # buildkit
-# Wed, 11 Nov 2026 23:30:55 GMT
+# Wed, 02 Dec 2026 05:17:47 GMT
 VOLUME [/data/db /data/configdb]
-# Wed, 11 Nov 2026 23:30:55 GMT
+# Wed, 02 Dec 2026 05:17:47 GMT
 ENV HOME=/data/db
-# Wed, 11 Nov 2026 23:30:55 GMT
+# Wed, 02 Dec 2026 05:17:47 GMT
 ENV GLIBC_TUNABLES=glibc.pthread.rseq=0
-# Wed, 11 Nov 2026 23:30:55 GMT
+# Wed, 02 Dec 2026 05:17:47 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 23:30:55 GMT
+# Wed, 02 Dec 2026 05:17:47 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 23:30:55 GMT
+# Wed, 02 Dec 2026 05:17:47 GMT
 EXPOSE map[27017/tcp:{}]
-# Wed, 11 Nov 2026 23:30:55 GMT
+# Wed, 02 Dec 2026 05:17:47 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:517b871c26eac1b24d47992388bcc20e2afba3643a89e8c4a3921bfa5e1d1d28`  
-		Last Modified: Fri, 06 Nov 2026 12:44:30 GMT  
-		Size: 42.2 MB (42166579 bytes)  
+	-	`sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f`  
+		Last Modified: Mon, 23 Nov 2026 20:05:54 GMT  
+		Size: 42.2 MB (42167406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96aae9022e0e1b310a415e7c2ff1b435d853e8eabb2711cc70f4ad4010cc81b7`  
-		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
-		Size: 389.0 B  
+	-	`sha256:061e132f606220c8d42ae98242ab863bbc69f6f6c8c843fe203da74664d22264`  
+		Last Modified: Mon, 23 Nov 2026 20:05:57 GMT  
+		Size: 407.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa809973d4d2f259e7c6ac8b0f5ee62e667e07353e3686d4ea9a9b9b2ec725ce`  
-		Last Modified: Wed, 11 Nov 2026 23:31:42 GMT  
-		Size: 1.2 KB (1214 bytes)  
+	-	`sha256:5352b10a1326b4473fc70ac744cb32f30c89cc91e812ccbaa68e99587df883bd`  
+		Last Modified: Wed, 02 Dec 2026 05:18:28 GMT  
+		Size: 1.2 KB (1213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:305c7f70d8b46b7b72db287e221883a0b372968215407b17db2663c348e1c086`  
-		Last Modified: Wed, 11 Nov 2026 23:31:42 GMT  
-		Size: 1.5 MB (1541655 bytes)  
+	-	`sha256:353928056e72484130b8159fc5413bee847e6b01b0836e0811d3b5086baf7ba6`  
+		Last Modified: Wed, 02 Dec 2026 05:18:28 GMT  
+		Size: 1.5 MB (1521330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5dbb4ecf4262f76af298ea7a34cf4e566d1e04db630bab875b0c9af45784ba85`  
-		Last Modified: Wed, 11 Nov 2026 23:31:42 GMT  
-		Size: 938.8 KB (938759 bytes)  
+	-	`sha256:2d410d62788be6dd87ef413f163457c9b51a6da7c2bfa61ea896dcc52b0669aa`  
+		Last Modified: Wed, 02 Dec 2026 05:18:28 GMT  
+		Size: 938.6 KB (938600 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dfeac3f920aefb366658e1d796ffb950fc1cf2acf041f6777dab9709029da3d4`  
-		Last Modified: Wed, 11 Nov 2026 23:31:42 GMT  
+	-	`sha256:9ae87c2a191d5717e13f2b63f929d2b366aa364b8db912b418a31f00ec1b2eb7`  
+		Last Modified: Wed, 02 Dec 2026 05:18:28 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ce4a72a46f35bacee85695f4b40a44906a1c7290bdbc722375d40d768995600`  
-		Last Modified: Wed, 11 Nov 2026 23:31:43 GMT  
-		Size: 267.0 B  
+	-	`sha256:cf46fb05256c9c207bdd5e40b17d5a62dc111a92b767cad679ec991df6d5427e`  
+		Last Modified: Wed, 02 Dec 2026 05:18:29 GMT  
+		Size: 264.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ec6dbad104f6a519e1f0e784954d923b3b00d85d5ccdc11a5be0bbeae7cb3c8`  
-		Last Modified: Wed, 11 Nov 2026 23:31:50 GMT  
-		Size: 348.5 MB (348465187 bytes)  
+	-	`sha256:a903b5d4049a09c305c627a837c09ae69f8ba58512456d4285f48783e7273b0e`  
+		Last Modified: Wed, 02 Dec 2026 05:18:37 GMT  
+		Size: 348.5 MB (348542281 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:246c7eb17a2902014266ff5f2d3a1c43c309ee4118a765caeedb87708b8d6e5f`  
-		Last Modified: Wed, 11 Nov 2026 23:31:43 GMT  
-		Size: 5.0 KB (5006 bytes)  
+	-	`sha256:49aa9769019af9e32f85d08dcc53262938482510c4778f6e2015352bb43d1274`  
+		Last Modified: Wed, 02 Dec 2026 05:18:30 GMT  
+		Size: 5.0 KB (5005 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mongo:resolute` - unknown; unknown
 
 ```console
-$ docker pull mongo@sha256:a2e8c880a47432d355b2c9022a0d1d88db73b96f1f9f6d60ba2e684223f1b292
+$ docker pull mongo@sha256:b6efadfa672d7a9ea8b17c3aaf370b76203594aa943fec23160af0131b4ece23
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.5 MB (4530600 bytes)**  
+-	Total Size: **4.5 MB (4525467 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c41d7a91009d7b05d3d509a209f699251531d92b0e66a746ee7cee0a2dbda5eb`
+-	Image ID: `sha256:7ad115b23ee3c5f685c27355ddf0cce314ca8b557d504e8560fdcfe920e615cc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1aa47f65a35926725a49330c8f546fc091cc1f63e05da2620c7f1368997579a`  
-		Last Modified: Wed, 11 Nov 2026 23:31:42 GMT  
-		Size: 4.5 MB (4500497 bytes)  
+	-	`sha256:0a764e3e87cda23d3dda400e8f5ea6d93343067053e04b4ee3e126007f9665b3`  
+		Last Modified: Wed, 02 Dec 2026 05:18:28 GMT  
+		Size: 4.5 MB (4495364 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebf6fff40909654ee84d0358381378da2144775693149a47c4335b7bf717ed98`  
-		Last Modified: Wed, 11 Nov 2026 23:31:42 GMT  
+	-	`sha256:c15fdfd93946fb55751110569ea44c45d3f565f0d64394b2edf2ab62f49dff36`  
+		Last Modified: Wed, 02 Dec 2026 05:18:28 GMT  
 		Size: 30.1 KB (30103 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mongo:resolute` - linux; arm64 variant v8
 
 ```console
-$ docker pull mongo@sha256:af17acd1d818fad97f31853e3f237fc1da536c538d3d1956d9afdb4daf6a7e89
+$ docker pull mongo@sha256:5bd67821d2ff10640f8b1ae2defcc52e199a10bdf23c289f04bb0c5721e848d3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **376.7 MB (376714241 bytes)**  
+-	Total Size: **376.8 MB (376758106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03d2e1b965a75ad7bafa9370130fc12d470af8f0f1180162b8feb5a85c405de8`
+-	Image ID: `sha256:722e7639b24d132ed95b89a11c79f80ecbf04bcde388f0e25ab4dbbcadeb471f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Fri, 06 Nov 2026 10:30:59 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.9013.tar --tag 26.04
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-06T10:31:00.336187+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:53:17 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.9016.tar --tag 26.04
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:53:18.425428+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-06T10:31:00.336187+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:53:18.425428+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:33:22 GMT
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.9016.tar
+# Wed, 02 Dec 2026 05:16:55 GMT
 RUN set -eux; 	groupadd --gid 999 --system mongodb; 	useradd --uid 999 --system --gid mongodb --home-dir /data/db mongodb; 	mkdir -p /data/db /data/configdb; 	chown -R mongodb:mongodb /data/db /data/configdb # buildkit
-# Wed, 11 Nov 2026 23:33:32 GMT
+# Wed, 02 Dec 2026 05:17:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		jq 		numactl 		procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENV GOSU_VERSION=1.19
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENV JSYAML_VERSION=3.13.1
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENV JSYAML_CHECKSUM=662e32319bdd378e91f67578e56a34954b0a2e33aca11d70ab9f4826af24b941
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 		mkdir -p /opt/js-yaml/; 	wget -O /opt/js-yaml/js-yaml.tgz https://registry.npmjs.org/js-yaml/-/js-yaml-${JSYAML_VERSION}.tgz; 	echo "$JSYAML_CHECKSUM */opt/js-yaml/js-yaml.tgz" | sha256sum -c -; 	tar -xz --strip-components=1 -f /opt/js-yaml/js-yaml.tgz -C /opt/js-yaml package/dist/js-yaml.js package/package.json; 	rm /opt/js-yaml/js-yaml.tgz; 	ln -s /opt/js-yaml/dist/js-yaml.js /js-yaml.js; 		export GNUPGHOME="$(mktemp -d)"; 	wget -O KEYS 'https://pgp.mongodb.com/server-9.asc'; 	gpg --batch --import KEYS; 	mkdir -p /etc/apt/keyrings; 	gpg --batch --export --armor 'B3B42B6C39E5CDDEC0A27E3CF366D55B602E502D' 'CC524D92D4374A7FDD702AC3849AF88AAC5C6694' > /etc/apt/keyrings/mongodb.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" KEYS; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ARG MONGO_PACKAGE=mongodb-org
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ARG MONGO_REPO=repo.mongodb.org
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENV MONGO_PACKAGE=mongodb-org MONGO_REPO=repo.mongodb.org
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENV MONGO_MAJOR=9.0
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 # ARGS: MONGO_PACKAGE=mongodb-org MONGO_REPO=repo.mongodb.org
 RUN echo "deb [ signed-by=/etc/apt/keyrings/mongodb.asc ] http://$MONGO_REPO/apt/ubuntu resolute/$MONGO_PACKAGE/$MONGO_MAJOR multiverse" | tee "/etc/apt/sources.list.d/$MONGO_PACKAGE.list" # buildkit
-# Wed, 11 Nov 2026 23:33:43 GMT
+# Wed, 02 Dec 2026 05:17:10 GMT
 ENV MONGO_VERSION=9.0.8
-# Wed, 11 Nov 2026 23:34:02 GMT
+# Wed, 02 Dec 2026 05:17:31 GMT
 # ARGS: MONGO_PACKAGE=mongodb-org MONGO_REPO=repo.mongodb.org
 RUN set -x 	&& export DEBIAN_FRONTEND=noninteractive 	&& apt-get update 	&& apt-get install -y 		${MONGO_PACKAGE}=$MONGO_VERSION 		${MONGO_PACKAGE}-server=$MONGO_VERSION 		${MONGO_PACKAGE}-shell=$MONGO_VERSION 		${MONGO_PACKAGE}-mongos=$MONGO_VERSION 		${MONGO_PACKAGE}-tools=$MONGO_VERSION 		${MONGO_PACKAGE}-database=$MONGO_VERSION 		${MONGO_PACKAGE}-database-tools-extra=$MONGO_VERSION 	&& rm -rf /var/lib/apt/lists/* 	&& rm -rf /var/lib/mongodb 	&& mv /etc/mongod.conf /etc/mongod.conf.orig # buildkit
-# Wed, 11 Nov 2026 23:34:02 GMT
+# Wed, 02 Dec 2026 05:17:31 GMT
 VOLUME [/data/db /data/configdb]
-# Wed, 11 Nov 2026 23:34:02 GMT
+# Wed, 02 Dec 2026 05:17:31 GMT
 ENV HOME=/data/db
-# Wed, 11 Nov 2026 23:34:02 GMT
+# Wed, 02 Dec 2026 05:17:31 GMT
 ENV GLIBC_TUNABLES=glibc.pthread.rseq=0
-# Wed, 11 Nov 2026 23:34:02 GMT
+# Wed, 02 Dec 2026 05:17:31 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 23:34:02 GMT
+# Wed, 02 Dec 2026 05:17:31 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 23:34:02 GMT
+# Wed, 02 Dec 2026 05:17:31 GMT
 EXPOSE map[27017/tcp:{}]
-# Wed, 11 Nov 2026 23:34:02 GMT
+# Wed, 02 Dec 2026 05:17:31 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905`  
-		Last Modified: Fri, 06 Nov 2026 12:44:39 GMT  
-		Size: 41.1 MB (41145813 bytes)  
+	-	`sha256:d9711e48cf8a570448c902531a4a78152b15f65dbcdf76b79b0234c293a89628`  
+		Last Modified: Mon, 23 Nov 2026 20:06:04 GMT  
+		Size: 41.1 MB (41147176 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cedc468d06b2395acfbe15d469c1c490e32250dfff923a25b48590254da93297`  
-		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
-		Size: 386.0 B  
+	-	`sha256:cb456b7bdd306013b3e86fd981a2e63258b4fb14dc9cd4f06ffb2a87b362c2dc`  
+		Last Modified: Mon, 23 Nov 2026 20:06:06 GMT  
+		Size: 388.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d786f38fa25b1a96d97b20b520064b4c62ed053ab14f7f5b6ca92d37c1af531`  
-		Last Modified: Wed, 11 Nov 2026 23:34:44 GMT  
-		Size: 1.2 KB (1215 bytes)  
+	-	`sha256:6065f8235c597f054a7b8fa246cb38eb8f5ff0d8079b82f1101b91d1281c0537`  
+		Last Modified: Wed, 02 Dec 2026 05:18:12 GMT  
+		Size: 1.2 KB (1213 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1303577a0e2ee1154ad9c23f7cfa74ae48831443c21d08ee3afa5327ca741b31`  
-		Last Modified: Wed, 11 Nov 2026 23:34:44 GMT  
-		Size: 1.5 MB (1517617 bytes)  
+	-	`sha256:29864453cf6ffba70a02c919ecc5bd8ad72ba82c1ed40a8c907487f86b4b450b`  
+		Last Modified: Wed, 02 Dec 2026 05:18:12 GMT  
+		Size: 1.5 MB (1503288 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a928c802005287b636fe8a723813d80477e0dd0763d141bdd45b1a661cab5b50`  
-		Last Modified: Wed, 11 Nov 2026 23:34:44 GMT  
-		Size: 892.7 KB (892720 bytes)  
+	-	`sha256:2245724c68e672ade5b482a4d3ea0947d2773358efc6e3c5e310368cf60be1a1`  
+		Last Modified: Wed, 02 Dec 2026 05:18:12 GMT  
+		Size: 892.2 KB (892183 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2135bd18514fc87c9939d735622fd71eb6dce66834eeeff62c77c3833d6181a7`  
-		Last Modified: Wed, 11 Nov 2026 23:34:44 GMT  
+	-	`sha256:63941d1b03a56104cca2827d42f97e0bfb353f9f0d08a8cb1b9685f36ae0c4fc`  
+		Last Modified: Wed, 02 Dec 2026 05:18:12 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36bdd5c252294146b8bd2fd0736a5d8c52f83e1844e04a16a732441acebd2d01`  
-		Last Modified: Wed, 11 Nov 2026 23:34:45 GMT  
-		Size: 267.0 B  
+	-	`sha256:4cdaae8574c23d81aa2c54b847494b67b7d93dc31091e2adf777b32f0741bf46`  
+		Last Modified: Wed, 02 Dec 2026 05:18:13 GMT  
+		Size: 266.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a70c6742d616e9e9865629205ae632553f881254d9fcaa44c0f716f8f44a419`  
-		Last Modified: Wed, 11 Nov 2026 23:34:52 GMT  
-		Size: 333.2 MB (333151101 bytes)  
+	-	`sha256:1e74e49fe1924d59fc9a8125452131a47097c1bb20789eba3423ec3e8dbd9819`  
+		Last Modified: Wed, 02 Dec 2026 05:18:19 GMT  
+		Size: 333.2 MB (333208467 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2c9e5e496e504a0f7654681fd474d9c34f3bfdb0fb5d49a9a87ae593872dc6d5`  
-		Last Modified: Wed, 11 Nov 2026 23:34:45 GMT  
-		Size: 5.0 KB (5006 bytes)  
+	-	`sha256:13eff57de6a77050c768704b292fa1cff5442d4f16dc0738c09603e2f336ec81`  
+		Last Modified: Wed, 02 Dec 2026 05:18:13 GMT  
+		Size: 5.0 KB (5009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mongo:resolute` - unknown; unknown
 
 ```console
-$ docker pull mongo@sha256:d697aca4b9679d072e8812685da1eaba64fc0654d3a25977b04c93eb195e2d44
+$ docker pull mongo@sha256:48f97793506a0c89c1b04cdfa69c95d4a3654720edfccf8d9d2fb161bc9bb5ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.5 MB (4531157 bytes)**  
+-	Total Size: **4.5 MB (4526026 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed6dd653dd1ba9e58e34ce25678c232fc1a2e975f17b25cc9cd90a10ecec1600`
+-	Image ID: `sha256:547ecea73bc1c730281a998496faed0d536aef8891969bfcb74fffa42fb44b50`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:be3162831e196c1846e1e703249d797fcfcbd9367748da569f113011cbab6c34`  
-		Last Modified: Wed, 11 Nov 2026 23:34:44 GMT  
-		Size: 4.5 MB (4500829 bytes)  
+	-	`sha256:00c21397ccdb40222e2c357f98120baa8323041b1112f860c1db5f9a718633b8`  
+		Last Modified: Wed, 02 Dec 2026 05:18:12 GMT  
+		Size: 4.5 MB (4495696 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:71c172d5d0ab843c2d0b3ae9c889d61c34edfcfbf4d1736dffe6fcfc749f8195`  
-		Last Modified: Wed, 11 Nov 2026 23:34:44 GMT  
-		Size: 30.3 KB (30328 bytes)  
+	-	`sha256:d6c4c900b8ab4d1b1bfc36006a2026c749b79e78c36a0f9bcd86db416e270335`  
+		Last Modified: Wed, 02 Dec 2026 05:18:12 GMT  
+		Size: 30.3 KB (30330 bytes)  
 		MIME: application/vnd.in-toto+json
