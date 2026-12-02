@@ -1583,7 +1583,12 @@ $ docker pull ubuntu@sha256:2276cb5dcedcb731c0f49c8406868c1d136c3e7b2dc4046114a9
 
 ## `ubuntu:27.04`
 
-**does not exist** (yet?)
+```console
+$ docker pull ubuntu@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ubuntu:devel`
 
@@ -3480,7 +3485,12 @@ $ docker pull ubuntu@sha256:5e00edecaa0a0bccbbf6d9f0a62565f7d0c7d2aa4f8f5f3adce2
 
 ## `ubuntu:noble-20261120.1`
 
-**does not exist** (yet?)
+```console
+$ docker pull ubuntu@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ubuntu:resolute`
 
@@ -3931,7 +3941,12 @@ $ docker pull ubuntu@sha256:63d86ddaffd748230b54d140c2a9b5d5d2e5727848d46277af50
 
 ## `ubuntu:resolute-20261123`
 
-**does not exist** (yet?)
+```console
+$ docker pull ubuntu@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ubuntu:rolling`
 
@@ -5276,8 +5291,18 @@ $ docker pull ubuntu@sha256:2276cb5dcedcb731c0f49c8406868c1d136c3e7b2dc4046114a9
 
 ## `ubuntu:tenacious`
 
-**does not exist** (yet?)
+```console
+$ docker pull ubuntu@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ubuntu:tenacious-20261129.1`
 
-**does not exist** (yet?)
+```console
+$ docker pull ubuntu@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
