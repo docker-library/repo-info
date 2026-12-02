@@ -1,7 +1,7 @@
 ## `buildpack-deps:noble-scm`
 
 ```console
-$ docker pull buildpack-deps@sha256:a43b3e17c8593d8eb8123879e4a860415ea16a7a5fccd330343affed5807bce1
+$ docker pull buildpack-deps@sha256:5b71bf69b492407ad75b076a70b036e6ae8f02db947afc4879ae13943c68dd20
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -223,68 +223,68 @@ $ docker pull buildpack-deps@sha256:73d43cd1690411c908015fc6a0b61a6e91013030e7f3
 ### `buildpack-deps:noble-scm` - linux; ppc64le
 
 ```console
-$ docker pull buildpack-deps@sha256:e7da574206f801373ce5dc6fc20e1b14757a8d774737a0a47139389167b58ced
+$ docker pull buildpack-deps@sha256:c093cf9a5fdac271c4eec096eeee3165b25b1e41c71103b7389772308f14f736
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **100.7 MB (100737675 bytes)**  
+-	Total Size: **103.5 MB (103465920 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a1135e598cc12a025ca9b89189554519afb2ebd6d53c59c6f20b5e825668dbc8`
+-	Image ID: `sha256:fec8c049cdc5c315e2f0336ad6032f3bbf9331a1ff0cfa39f25560e5c77792c8`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Tue, 10 Nov 2026 18:32:30 GMT
+# Mon, 23 Nov 2026 10:51:47 GMT
 ARG RELEASE
-# Tue, 10 Nov 2026 18:32:30 GMT
+# Mon, 23 Nov 2026 10:51:47 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 10 Nov 2026 18:32:30 GMT
+# Mon, 23 Nov 2026 10:51:47 GMT
 LABEL org.opencontainers.image.version=24.04
-# Tue, 10 Nov 2026 18:32:33 GMT
-ADD file:9fc87f5d4993c1f29848a41be6f1c74d6ab81fed009749aa0f9d0206b6b19eb0 in / 
-# Tue, 10 Nov 2026 18:32:34 GMT
+# Mon, 23 Nov 2026 10:51:50 GMT
+ADD file:919222065eeb9f17fc6f294aa5c8def031d5da8933592cf8349e405ab619f174 in / 
+# Mon, 23 Nov 2026 10:51:51 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:21:21 GMT
+# Wed, 02 Dec 2026 05:03:51 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 		tzdata 	; 	apt-get dist-clean # buildkit
-# Fri, 20 Nov 2026 04:27:44 GMT
+# Wed, 02 Dec 2026 06:36:35 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6c769a4f95bc536aae313c2bf7fcbf46e8cc18ed65fefad2a8ccfc1b5b7a63b4`  
-		Last Modified: Tue, 10 Nov 2026 20:09:39 GMT  
-		Size: 34.4 MB (34406239 bytes)  
+	-	`sha256:6e570f26e207769606ea78a680e6edcd45ff3ba9a050b8de50890511ab46817a`  
+		Last Modified: Mon, 23 Nov 2026 11:43:49 GMT  
+		Size: 34.4 MB (34409785 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6eb18f360b8722c5c837561b5d6bef697e995c3f2651d614cad3baeb75a3587`  
-		Last Modified: Fri, 20 Nov 2026 03:21:45 GMT  
-		Size: 15.9 MB (15914872 bytes)  
+	-	`sha256:e5bff1881fa4d6c97b2f75b40eec2a55634f26bf866bf1a28c08e20557e8d08f`  
+		Last Modified: Wed, 02 Dec 2026 05:04:11 GMT  
+		Size: 18.6 MB (18597536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e41f8e5d84856f139a81cbf168ab15de45efc934e32bd33f8afcf4f0adc08b29`  
-		Last Modified: Fri, 20 Nov 2026 04:28:20 GMT  
-		Size: 50.4 MB (50416564 bytes)  
+	-	`sha256:9f57d2ea182466a32ccd528d9c8ea82bea4fee5f372e7d5c5af75cc64ac0249c`  
+		Last Modified: Wed, 02 Dec 2026 06:37:08 GMT  
+		Size: 50.5 MB (50458599 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:noble-scm` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:0d36e5eb13cb485f4e61fd273eece1970d2d754fbbab5bbed5abc353085df797
+$ docker pull buildpack-deps@sha256:68dd5aea5e6c6327c6f12a7ff39c05b2a5ceb7c4ea2b7af778f767b301494c29
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.3 MB (5273580 bytes)**  
+-	Total Size: **5.3 MB (5268432 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:439353b40c93060339a866997f3cc971b1de1b6b0a8b90099a5f949b3ac250af`
+-	Image ID: `sha256:3f017f043e3838464051bdc75e8c35891f94ccaaa699656c3267a9c756ccfcb4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6e1d7f87d3e0b69077c8f7f34b9c19bb2760a1971456149e969bd91d99e95a63`  
-		Last Modified: Fri, 20 Nov 2026 04:28:18 GMT  
-		Size: 5.3 MB (5266286 bytes)  
+	-	`sha256:e6ac24fb8dade0f58a777bfbe3ec2f9627ce2b069f473e1c150bce25cc826344`  
+		Last Modified: Wed, 02 Dec 2026 06:37:07 GMT  
+		Size: 5.3 MB (5261139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5db49f3fe1188db3b178b4ca83cf70b62b67406a27e36139af4c3c90c965b93f`  
-		Last Modified: Fri, 20 Nov 2026 04:28:18 GMT  
-		Size: 7.3 KB (7294 bytes)  
+	-	`sha256:5fee65471b6b0f9d4969bae0a43831c2a3ff2fcce12ba69e743170c55466cf68`  
+		Last Modified: Wed, 02 Dec 2026 06:37:07 GMT  
+		Size: 7.3 KB (7293 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `buildpack-deps:noble-scm` - linux; riscv64
