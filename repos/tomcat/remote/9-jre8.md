@@ -1,7 +1,7 @@
 ## `tomcat:9-jre8`
 
 ```console
-$ docker pull tomcat@sha256:ae4bd0afac26ee66ab2563d6be18451b69eaacc2107b46b952bce3219c1f2c80
+$ docker pull tomcat@sha256:0741297cc064cc762f1abc69aa573ee346b1a5b98b24e8d9aa49b2982c267f0d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18,132 +18,132 @@ $ docker pull tomcat@sha256:ae4bd0afac26ee66ab2563d6be18451b69eaacc2107b46b952bc
 ### `tomcat:9-jre8` - linux; amd64
 
 ```console
-$ docker pull tomcat@sha256:5b434bd7e5042344a25d20d780c7709854f8c0506a1f8623b1897e54e00ce758
+$ docker pull tomcat@sha256:24f2a774352c0ba7bfe438feada8061753c2e0c66417ecf0466db5a658423475
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **125.4 MB (125379574 bytes)**  
+-	Total Size: **119.1 MB (119053623 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dfa34194e0a5fab11cb77eac11b97a9230a8fea90066be5f88d962d532f85b0c`
+-	Image ID: `sha256:4c8f88875e0a3ef79f454df5dc9fc536f5b7a18d022d72a2442d96a75622e627`
 -	Default Command: `["catalina.sh","run"]`
 
 ```dockerfile
-# Fri, 06 Nov 2026 10:28:49 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.8947.tar --tag 26.04
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-06T10:28:50.132595+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.8938.tar --tag 26.04
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-06T10:28:50.132595+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Mon, 30 Nov 2026 19:43:13 GMT
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.8938.tar
+# Wed, 02 Dec 2026 05:09:15 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 30 Nov 2026 19:43:13 GMT
+# Wed, 02 Dec 2026 05:09:15 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 19:43:13 GMT
+# Wed, 02 Dec 2026 05:09:15 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Mon, 30 Nov 2026 19:43:13 GMT
+# Wed, 02 Dec 2026 05:09:15 GMT
 RUN set -eux;     apt-get update;     arch="$(dpkg --print-architecture)";     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales         $(if [ "$arch" = armhf ]; then echo libatomic1; fi)     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 30 Nov 2026 19:43:13 GMT
+# Wed, 02 Dec 2026 05:09:15 GMT
 ENV JAVA_VERSION=jdk8u514-b01
-# Mon, 30 Nov 2026 19:44:15 GMT
+# Wed, 02 Dec 2026 05:09:17 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='b3e38dc60261a548fe83d297bf6faf7880f1b84f7d48e5741f3c6f3c3021cd4d';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_x64_linux_hotspot_8u514b01.tar.gz';          ;;        arm64)          ESUM='5669548cd06075421e2c1f8c9e9430f4f5c25179f1a72ed3bb25358f8070ad74';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_aarch64_linux_hotspot_8u514b01.tar.gz';          ;;        armhf)          ESUM='c682a2f8c41ec0a68bbb3ecea261621066951898c7ec8eb3276b593d039d0288';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_arm_linux_hotspot_8u514b01.tar.gz';          ;;        ppc64el)          ESUM='2aa08df60fe2bf70a278d6ba82256e2dfca61232e199e21d8efe6b09bc657238';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_ppc64le_linux_hotspot_8u514b01.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig; # buildkit
-# Mon, 30 Nov 2026 19:44:15 GMT
+# Wed, 02 Dec 2026 05:09:17 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -version;     echo "Complete." # buildkit
-# Mon, 30 Nov 2026 19:44:15 GMT
+# Wed, 02 Dec 2026 05:09:17 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 30 Nov 2026 19:44:15 GMT
+# Wed, 02 Dec 2026 05:09:17 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:16 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:16 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:16 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:16 GMT
 WORKDIR /usr/local/tomcat
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:16 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:16 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:16 GMT
 ENV TOMCAT_MAJOR=9
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:16 GMT
 ENV TOMCAT_VERSION=9.0.124
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:16 GMT
 ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Mon, 30 Nov 2026 20:24:58 GMT
+# Wed, 02 Dec 2026 07:15:57 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Mon, 30 Nov 2026 20:25:01 GMT
+# Wed, 02 Dec 2026 07:16:00 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 30 Nov 2026 20:25:02 GMT
+# Wed, 02 Dec 2026 07:16:00 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Mon, 30 Nov 2026 20:25:02 GMT
+# Wed, 02 Dec 2026 07:16:00 GMT
 EXPOSE map[8080/tcp:{}]
-# Mon, 30 Nov 2026 20:25:02 GMT
+# Wed, 02 Dec 2026 07:16:00 GMT
 ENTRYPOINT []
-# Mon, 30 Nov 2026 20:25:02 GMT
+# Wed, 02 Dec 2026 07:16:00 GMT
 CMD ["catalina.sh" "run"]
 ```
 
 -	Layers:
-	-	`sha256:517b871c26eac1b24d47992388bcc20e2afba3643a89e8c4a3921bfa5e1d1d28`  
-		Last Modified: Fri, 06 Nov 2026 12:44:30 GMT  
-		Size: 42.2 MB (42166579 bytes)  
+	-	`sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f`  
+		Last Modified: Mon, 23 Nov 2026 20:05:54 GMT  
+		Size: 42.2 MB (42167406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96aae9022e0e1b310a415e7c2ff1b435d853e8eabb2711cc70f4ad4010cc81b7`  
-		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
-		Size: 389.0 B  
+	-	`sha256:061e132f606220c8d42ae98242ab863bbc69f6f6c8c843fe203da74664d22264`  
+		Last Modified: Mon, 23 Nov 2026 20:05:57 GMT  
+		Size: 407.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975d1ef738b09c6888eadf37f3d2846d1b4f5d96443fef5a1222b510cd2b9969`  
-		Last Modified: Mon, 30 Nov 2026 19:43:32 GMT  
-		Size: 26.5 MB (26464190 bytes)  
+	-	`sha256:584422f54d73f36a1b9fe47468a355855e48403d408b1622d567a2a35f1e01d7`  
+		Last Modified: Wed, 02 Dec 2026 05:09:37 GMT  
+		Size: 20.1 MB (20137949 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba15afdbc33c85bf51181b1289b67549f8a7a5eda01b303845707e75515c8b5c`  
-		Last Modified: Mon, 30 Nov 2026 19:44:28 GMT  
-		Size: 42.4 MB (42357557 bytes)  
+	-	`sha256:c73ac9281537ffe3561f57e48facb09b2239b0e63911db9ba014ca3ef6dd7572`  
+		Last Modified: Wed, 02 Dec 2026 05:09:39 GMT  
+		Size: 42.4 MB (42357556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bef4e8223526f00dede9c726ce4db020af251e085ea88f4045d4671c474f94a5`  
-		Last Modified: Mon, 30 Nov 2026 19:44:27 GMT  
-		Size: 127.0 B  
+	-	`sha256:3cf5353f347131101e17b28395974a03a043c367517ed8fc605a9cba783d3843`  
+		Last Modified: Wed, 02 Dec 2026 05:09:31 GMT  
+		Size: 126.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f553976a1cda31d6ff5013f94fe00d85f0fcc333a24e41325114dcea30ee1669`  
-		Last Modified: Mon, 30 Nov 2026 19:44:27 GMT  
+	-	`sha256:0c2b2c2904e5c55a5cf843010bc8feb650a5dc8f80156f0c4cf0cc39daf6c115`  
+		Last Modified: Wed, 02 Dec 2026 05:09:31 GMT  
 		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b1ed0170d2818584121afe13470f2029e94a4906fea4b1906d75211c558a9fe`  
-		Last Modified: Mon, 30 Nov 2026 20:25:13 GMT  
-		Size: 140.0 B  
+	-	`sha256:ae70f6e10c524dd20ec11761e4f7e6f8478e017a7f5fad8de7363a89f479b921`  
+		Last Modified: Wed, 02 Dec 2026 07:16:11 GMT  
+		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd53cb117e677835e8f7223787e524546f2c8f55125412102e0c2c84fca77ddb`  
-		Last Modified: Mon, 30 Nov 2026 20:25:14 GMT  
-		Size: 14.2 MB (14161521 bytes)  
+	-	`sha256:c489d4a8d8795e5f04dec72efdd3f56a591f2cb359e8331a7713f3f6ea1aab05`  
+		Last Modified: Wed, 02 Dec 2026 07:16:11 GMT  
+		Size: 14.2 MB (14161511 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:241adb7e4000a650e1721c2064ab65367f55699d5d4b26e546d120e2f234d962`  
-		Last Modified: Mon, 30 Nov 2026 20:25:14 GMT  
-		Size: 226.5 KB (226544 bytes)  
+	-	`sha256:8147e10fef37e81119d4b50f3454ee1f3e2d250b662d595eef8f35762bddc1cb`  
+		Last Modified: Wed, 02 Dec 2026 07:16:11 GMT  
+		Size: 226.0 KB (226004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -153,24 +153,24 @@ CMD ["catalina.sh" "run"]
 ### `tomcat:9-jre8` - unknown; unknown
 
 ```console
-$ docker pull tomcat@sha256:43a7bcedf158f27afacf46c481fd8aa74e11780c5a71b404dc45b58e30299117
+$ docker pull tomcat@sha256:a28ad006b2ff71d3f702c0a567c5c13c7eafbeb6ab2cb999d0d662a77485bcd6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.3 MB (5251032 bytes)**  
+-	Total Size: **5.2 MB (5245887 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5bfce85a9eb0a20ae38baea545961c0dc23c4553fa4786c9b0b59f0c896f5d65`
+-	Image ID: `sha256:bb3b29981e0342f288441357ef1504c082bf91ca887d1848a979d0600b805975`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41af1a6d17a0008547ace847d9cf9acadf8bbbaf2a43c702f19e3c9a71cf7367`  
-		Last Modified: Mon, 30 Nov 2026 20:25:14 GMT  
-		Size: 5.2 MB (5226853 bytes)  
+	-	`sha256:7bee644e82530ba2bbe905527a2a0ba1846e5277f824b8d82204b151aca51610`  
+		Last Modified: Wed, 02 Dec 2026 07:16:11 GMT  
+		Size: 5.2 MB (5221708 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ec35f43ae3ee23d58eb4624ef6a5577b8095df88f3919aed80e5ad0101d8d083`  
-		Last Modified: Mon, 30 Nov 2026 20:25:13 GMT  
+	-	`sha256:ea67e9876540fb32b5e6b1c2d4c00a4d96ddb9205c3e8efd2e3aa6194bfd911a`  
+		Last Modified: Wed, 02 Dec 2026 07:16:10 GMT  
 		Size: 24.2 KB (24179 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -336,132 +336,132 @@ $ docker pull tomcat@sha256:f98eda109eb6cd8614a8bc998e4ea8e7e02c7381d04f80003e46
 ### `tomcat:9-jre8` - linux; arm64 variant v8
 
 ```console
-$ docker pull tomcat@sha256:114aa0c8e5c0eaa2c1e71eb735eccc8802e798856f4d0416d63fde9dfab8ea4b
+$ docker pull tomcat@sha256:dcb1d4d5fd51e41ce0860976ec87edfb5d0e64463efe390537ee4499b05fb75a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **123.0 MB (122982549 bytes)**  
+-	Total Size: **116.8 MB (116826623 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6d62dc02311d78732da2bb0ece7367af0f510c08fe3113ce30d3ba6f599da065`
+-	Image ID: `sha256:0d971c9d45ba335f55981b2bdc116d5c537451b86a1f883f872f8134f43cc96c`
 -	Default Command: `["catalina.sh","run"]`
 
 ```dockerfile
-# Fri, 06 Nov 2026 10:30:59 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.9013.tar --tag 26.04
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-06T10:31:00.336187+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:53:17 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.9016.tar --tag 26.04
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:53:18.425428+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-06T10:31:00.336187+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:53:18.425428+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Mon, 30 Nov 2026 19:41:38 GMT
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.9016.tar
+# Wed, 02 Dec 2026 05:09:00 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 30 Nov 2026 19:41:38 GMT
+# Wed, 02 Dec 2026 05:09:00 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 19:41:38 GMT
+# Wed, 02 Dec 2026 05:09:00 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Mon, 30 Nov 2026 19:41:38 GMT
+# Wed, 02 Dec 2026 05:09:00 GMT
 RUN set -eux;     apt-get update;     arch="$(dpkg --print-architecture)";     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales         $(if [ "$arch" = armhf ]; then echo libatomic1; fi)     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 30 Nov 2026 19:41:38 GMT
+# Wed, 02 Dec 2026 05:09:00 GMT
 ENV JAVA_VERSION=jdk8u514-b01
-# Mon, 30 Nov 2026 19:42:07 GMT
+# Wed, 02 Dec 2026 05:09:02 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='b3e38dc60261a548fe83d297bf6faf7880f1b84f7d48e5741f3c6f3c3021cd4d';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_x64_linux_hotspot_8u514b01.tar.gz';          ;;        arm64)          ESUM='5669548cd06075421e2c1f8c9e9430f4f5c25179f1a72ed3bb25358f8070ad74';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_aarch64_linux_hotspot_8u514b01.tar.gz';          ;;        armhf)          ESUM='c682a2f8c41ec0a68bbb3ecea261621066951898c7ec8eb3276b593d039d0288';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_arm_linux_hotspot_8u514b01.tar.gz';          ;;        ppc64el)          ESUM='2aa08df60fe2bf70a278d6ba82256e2dfca61232e199e21d8efe6b09bc657238';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_ppc64le_linux_hotspot_8u514b01.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig; # buildkit
-# Mon, 30 Nov 2026 19:42:07 GMT
+# Wed, 02 Dec 2026 05:09:03 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -version;     echo "Complete." # buildkit
-# Mon, 30 Nov 2026 19:42:07 GMT
+# Wed, 02 Dec 2026 05:09:03 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 30 Nov 2026 19:42:07 GMT
+# Wed, 02 Dec 2026 05:09:03 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 30 Nov 2026 20:20:30 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Mon, 30 Nov 2026 20:20:30 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 20:20:30 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Mon, 30 Nov 2026 20:20:31 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 WORKDIR /usr/local/tomcat
-# Mon, 30 Nov 2026 20:20:31 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Mon, 30 Nov 2026 20:20:31 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Mon, 30 Nov 2026 20:20:31 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 ENV TOMCAT_MAJOR=9
-# Mon, 30 Nov 2026 20:20:31 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 ENV TOMCAT_VERSION=9.0.124
-# Mon, 30 Nov 2026 20:20:31 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Mon, 30 Nov 2026 20:20:31 GMT
+# Wed, 02 Dec 2026 07:15:15 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Mon, 30 Nov 2026 20:20:35 GMT
+# Wed, 02 Dec 2026 07:15:18 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 30 Nov 2026 20:20:35 GMT
+# Wed, 02 Dec 2026 07:15:19 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Mon, 30 Nov 2026 20:20:35 GMT
+# Wed, 02 Dec 2026 07:15:19 GMT
 EXPOSE map[8080/tcp:{}]
-# Mon, 30 Nov 2026 20:20:35 GMT
+# Wed, 02 Dec 2026 07:15:19 GMT
 ENTRYPOINT []
-# Mon, 30 Nov 2026 20:20:35 GMT
+# Wed, 02 Dec 2026 07:15:19 GMT
 CMD ["catalina.sh" "run"]
 ```
 
 -	Layers:
-	-	`sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905`  
-		Last Modified: Fri, 06 Nov 2026 12:44:39 GMT  
-		Size: 41.1 MB (41145813 bytes)  
+	-	`sha256:d9711e48cf8a570448c902531a4a78152b15f65dbcdf76b79b0234c293a89628`  
+		Last Modified: Mon, 23 Nov 2026 20:06:04 GMT  
+		Size: 41.1 MB (41147176 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cedc468d06b2395acfbe15d469c1c490e32250dfff923a25b48590254da93297`  
-		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
-		Size: 386.0 B  
+	-	`sha256:cb456b7bdd306013b3e86fd981a2e63258b4fb14dc9cd4f06ffb2a87b362c2dc`  
+		Last Modified: Mon, 23 Nov 2026 20:06:06 GMT  
+		Size: 388.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d839aa18897cab3b90dfcb53f8f803803dcd42c9c7e55f462b7cce538201b5a`  
-		Last Modified: Mon, 30 Nov 2026 19:41:58 GMT  
-		Size: 26.1 MB (26097065 bytes)  
+	-	`sha256:518cd048f32da3bb01cf938d079a4292f2c4e79e7d386d09ef9009f28dcdc043`  
+		Last Modified: Wed, 02 Dec 2026 05:09:17 GMT  
+		Size: 19.9 MB (19940377 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cd1f77531b77683861adc53b71ce2234d21ffdeeae688bb24a67426f0cf57771`  
-		Last Modified: Mon, 30 Nov 2026 19:42:21 GMT  
-		Size: 41.3 MB (41345751 bytes)  
+	-	`sha256:337b74bd4bc434a8ad681250aa90a27a5e8dfc9664d00d1f790ea5ae51140b0a`  
+		Last Modified: Wed, 02 Dec 2026 05:09:17 GMT  
+		Size: 41.3 MB (41345727 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6917af428e7359b7b2297f30205b9231129a940a1b3de1dcbcbe4ac428b16a91`  
-		Last Modified: Mon, 30 Nov 2026 19:42:20 GMT  
-		Size: 127.0 B  
+	-	`sha256:294831354ef942fd1b2907351c8fb57c6b41fb82304f8a18104e8e248f6d3097`  
+		Last Modified: Wed, 02 Dec 2026 05:09:16 GMT  
+		Size: 126.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:123ead1b14b7f26eefafe05aa7daa42cbc531a1a0ab7995e21ae447af635a5d0`  
-		Last Modified: Mon, 30 Nov 2026 19:42:20 GMT  
-		Size: 2.5 KB (2465 bytes)  
+	-	`sha256:eb24e3c97174706a5a45b5cf35d1b8407ae651285b0610c551e72d38a8c17c7f`  
+		Last Modified: Wed, 02 Dec 2026 05:09:16 GMT  
+		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73d9c275f9d9e197c525bb7d3540d10f136fdc0267f82daa4a31094c40f4e49e`  
-		Last Modified: Mon, 30 Nov 2026 20:20:48 GMT  
-		Size: 139.0 B  
+	-	`sha256:079473089a2e7103ad845cc95c80f9d275ae6c339462a837e7a7fa5bc2836d43`  
+		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
+		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:987ad14fa011707a9222737a895e8bbee6cf1f1d627ba37ec73502f46a089b6d`  
-		Last Modified: Mon, 30 Nov 2026 20:20:48 GMT  
-		Size: 14.2 MB (14165440 bytes)  
+	-	`sha256:d0c092e14d3e5145bb3fcba0794772770135fbdc2a742da1d3ced49507c49e26`  
+		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
+		Size: 14.2 MB (14165473 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:520f9d7e4edb5acb353d0c8383ba7542f99fb00ca331f54de8ddd38e7aad56e4`  
-		Last Modified: Mon, 30 Nov 2026 20:20:48 GMT  
-		Size: 225.3 KB (225299 bytes)  
+	-	`sha256:f868d01c8f9854f24f1f0d80742b79e46ad5f4096a51453f22d3cafd812a7751`  
+		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
+		Size: 224.7 KB (224690 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -471,156 +471,156 @@ CMD ["catalina.sh" "run"]
 ### `tomcat:9-jre8` - unknown; unknown
 
 ```console
-$ docker pull tomcat@sha256:242c4da1ae352fffd86b5f1d5a00c8797cdbb129ca3fe57bded88f85081d6ec6
+$ docker pull tomcat@sha256:98f652895e2c23ff7129a8643ac75980fe2db3865c621336469e6ba972763db4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.3 MB (5251674 bytes)**  
+-	Total Size: **5.2 MB (5246529 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4727b477c0703da7f2d597daa10ee531031c0ed2763fc444e32959429e7a30f5`
+-	Image ID: `sha256:043ac21bae59d2153fcc32ba7fff13e0bd8ded907eca374da9bad9801f5d41af`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fea1c4467036fe16ed9f1be6eb7e3cbeee9df7cb4e5390425558c02aca0f5c2a`  
-		Last Modified: Mon, 30 Nov 2026 20:20:48 GMT  
-		Size: 5.2 MB (5227275 bytes)  
+	-	`sha256:ad49872c918fb77808c9cfc8584f1478cb9a84ef2c0a191cf33d3137f4b4750f`  
+		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
+		Size: 5.2 MB (5222130 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62344e0fd54a91ff99b7293b3e8383bff447993b41adab78ecde2e21eac01310`  
-		Last Modified: Mon, 30 Nov 2026 20:20:48 GMT  
+	-	`sha256:419d7db9ba530c78072dd4f3c532716cb99fddf49edbb39a19971819bffe0fa7`  
+		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
 		Size: 24.4 KB (24399 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `tomcat:9-jre8` - linux; ppc64le
 
 ```console
-$ docker pull tomcat@sha256:ab0d8c5a49abc19fbc4a1710d88fbca0f67e1f2dc0dec827124e3bc9ebdec15f
+$ docker pull tomcat@sha256:130dca547dc2c3027d5470f89bfc6a3f1412c9f2665bb5a47858abab3f26ae3d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **132.9 MB (132924274 bytes)**  
+-	Total Size: **126.0 MB (125962539 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e914f60cbfb931c408ab738820abc4af9246cfd15e82428ffe02632594e80d4a`
+-	Image ID: `sha256:16f795c616c8311193131981ee8e060d5b9f3556a1d75c2237c994ce4de5d601`
 -	Default Command: `["catalina.sh","run"]`
 
 ```dockerfile
-# Fri, 06 Nov 2026 10:31:02 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.8890.tar --tag 26.04
-# Fri, 06 Nov 2026 10:31:02 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
-# Fri, 06 Nov 2026 10:31:02 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
-# Fri, 06 Nov 2026 10:31:03 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 06 Nov 2026 10:31:03 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-06T10:31:03.049862+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:52:59 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.8875.tar --tag 26.04
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:53:00.878651+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:31:03 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-06T10:31:03.049862+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:53:00.878651+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:31:03 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8890.tar
-# Mon, 30 Nov 2026 19:40:50 GMT
+# Mon, 23 Nov 2026 15:53:01 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.8875.tar
+# Wed, 02 Dec 2026 05:04:58 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 30 Nov 2026 19:40:50 GMT
+# Wed, 02 Dec 2026 05:04:58 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 19:40:50 GMT
+# Wed, 02 Dec 2026 05:04:58 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Mon, 30 Nov 2026 19:40:50 GMT
+# Wed, 02 Dec 2026 05:04:58 GMT
 RUN set -eux;     apt-get update;     arch="$(dpkg --print-architecture)";     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales         $(if [ "$arch" = armhf ]; then echo libatomic1; fi)     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 30 Nov 2026 19:40:50 GMT
+# Wed, 02 Dec 2026 05:04:58 GMT
 ENV JAVA_VERSION=jdk8u514-b01
-# Mon, 30 Nov 2026 19:43:12 GMT
+# Wed, 02 Dec 2026 05:06:00 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='b3e38dc60261a548fe83d297bf6faf7880f1b84f7d48e5741f3c6f3c3021cd4d';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_x64_linux_hotspot_8u514b01.tar.gz';          ;;        arm64)          ESUM='5669548cd06075421e2c1f8c9e9430f4f5c25179f1a72ed3bb25358f8070ad74';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_aarch64_linux_hotspot_8u514b01.tar.gz';          ;;        armhf)          ESUM='c682a2f8c41ec0a68bbb3ecea261621066951898c7ec8eb3276b593d039d0288';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_arm_linux_hotspot_8u514b01.tar.gz';          ;;        ppc64el)          ESUM='2aa08df60fe2bf70a278d6ba82256e2dfca61232e199e21d8efe6b09bc657238';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_ppc64le_linux_hotspot_8u514b01.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig; # buildkit
-# Mon, 30 Nov 2026 19:43:13 GMT
+# Wed, 02 Dec 2026 05:06:01 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -version;     echo "Complete." # buildkit
-# Mon, 30 Nov 2026 19:43:14 GMT
+# Wed, 02 Dec 2026 05:06:01 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 30 Nov 2026 19:43:14 GMT
+# Wed, 02 Dec 2026 05:06:01 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 30 Nov 2026 22:31:02 GMT
+# Wed, 02 Dec 2026 09:02:09 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Mon, 30 Nov 2026 22:31:02 GMT
+# Wed, 02 Dec 2026 09:02:09 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:31:02 GMT
+# Wed, 02 Dec 2026 09:02:09 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Mon, 30 Nov 2026 22:31:03 GMT
+# Wed, 02 Dec 2026 09:02:09 GMT
 WORKDIR /usr/local/tomcat
-# Mon, 30 Nov 2026 22:31:03 GMT
+# Wed, 02 Dec 2026 09:02:09 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Mon, 30 Nov 2026 22:31:03 GMT
+# Wed, 02 Dec 2026 09:02:09 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Mon, 30 Nov 2026 22:31:03 GMT
+# Wed, 02 Dec 2026 09:02:09 GMT
 ENV TOMCAT_MAJOR=9
-# Mon, 30 Nov 2026 22:31:03 GMT
+# Wed, 02 Dec 2026 09:02:09 GMT
 ENV TOMCAT_VERSION=9.0.124
-# Mon, 30 Nov 2026 22:31:03 GMT
+# Wed, 02 Dec 2026 09:02:09 GMT
 ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Mon, 30 Nov 2026 22:31:03 GMT
+# Wed, 02 Dec 2026 09:02:10 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Mon, 30 Nov 2026 22:31:12 GMT
+# Wed, 02 Dec 2026 09:02:19 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 30 Nov 2026 22:31:15 GMT
+# Wed, 02 Dec 2026 09:02:22 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Mon, 30 Nov 2026 22:31:15 GMT
+# Wed, 02 Dec 2026 09:02:22 GMT
 EXPOSE map[8080/tcp:{}]
-# Mon, 30 Nov 2026 22:31:15 GMT
+# Wed, 02 Dec 2026 09:02:22 GMT
 ENTRYPOINT []
-# Mon, 30 Nov 2026 22:31:15 GMT
+# Wed, 02 Dec 2026 09:02:22 GMT
 CMD ["catalina.sh" "run"]
 ```
 
 -	Layers:
-	-	`sha256:3c9701fbb9a70cf7a42c70b0ed1319dc1fda04dcd07e3702eaa3b62fb99eb313`  
-		Last Modified: Fri, 06 Nov 2026 12:44:51 GMT  
-		Size: 47.3 MB (47281220 bytes)  
+	-	`sha256:b5aa7674d6c8e3b33ad5e61a4cb16513b3ed8bd500bafa8f7b9d2d507ecf3e72`  
+		Last Modified: Mon, 23 Nov 2026 20:06:13 GMT  
+		Size: 47.3 MB (47288186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:122ff67c910d027fb3961e0d1c3631321593f40c9ed77173f3af88d3e12ebe04`  
-		Last Modified: Fri, 06 Nov 2026 12:44:54 GMT  
-		Size: 391.0 B  
+	-	`sha256:ed038ec249c9c33544e354b0b7ac6dd7ebe8253881f584449a78b685ff4fff82`  
+		Last Modified: Mon, 23 Nov 2026 20:06:16 GMT  
+		Size: 392.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13e4d9c6a7feb6946027cfa775cffc3256136a51008aeba5637658f40c6e869b`  
-		Last Modified: Mon, 30 Nov 2026 19:41:43 GMT  
-		Size: 29.4 MB (29393677 bytes)  
+	-	`sha256:832fb131928def0899b39ce3cf1c68c0353e5165ef569ff94dccf66058871594`  
+		Last Modified: Wed, 02 Dec 2026 05:05:46 GMT  
+		Size: 22.4 MB (22425016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6883283867d5448040ce78d48f62aef1c704137cfb839f8fb3d9fc0d6ca102a7`  
-		Last Modified: Mon, 30 Nov 2026 19:43:50 GMT  
-		Size: 41.8 MB (41782183 bytes)  
+	-	`sha256:eb11286f4fc1783a777449b9dc245033289cb3417e65a5a508d75b3131fa262a`  
+		Last Modified: Wed, 02 Dec 2026 05:06:35 GMT  
+		Size: 41.8 MB (41782223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d20498b05802aae6edbbfbdd1cf1ad1eaf57d7a079f032d050ec6507d9e97b3`  
-		Last Modified: Mon, 30 Nov 2026 19:43:49 GMT  
-		Size: 126.0 B  
+	-	`sha256:5f6f18d0407a8b87f9d1c05afd39aac7102fb7b0dcb03a9429c2a1ff60043325`  
+		Last Modified: Wed, 02 Dec 2026 05:06:34 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6f2ed9124af83b8f3bc159817e80da57fdfbef7f0e955dd091148b25e172081`  
-		Last Modified: Mon, 30 Nov 2026 19:43:49 GMT  
+	-	`sha256:5442cfba5119ef2cb1bfbae0c05575ad998a4312d018f136d9012c9cb81f3392`  
+		Last Modified: Wed, 02 Dec 2026 05:06:34 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1be556e44dbd4f755f38cbd2b10b781d13965d94df34e4c0a1173e276258872b`  
-		Last Modified: Mon, 30 Nov 2026 22:31:45 GMT  
-		Size: 140.0 B  
+	-	`sha256:4969e01c7a9f0c1f8d872602a7ebd75b3c2460287e043998557a3baa294cbac5`  
+		Last Modified: Wed, 02 Dec 2026 09:02:54 GMT  
+		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e40b38e1249480f94cdd8190395f197cbc9ca0d5bcf43170a21e1702e2961d01`  
-		Last Modified: Mon, 30 Nov 2026 22:31:46 GMT  
-		Size: 14.2 MB (14200714 bytes)  
+	-	`sha256:faa2b9e775cd019dc4e59205de80598b39d8116177c1fe36dad1970ae8bed006`  
+		Last Modified: Wed, 02 Dec 2026 09:02:55 GMT  
+		Size: 14.2 MB (14200706 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:218816a6f953ce76676ada25de4d2c9cac9741cbeb2e2439227e5caf7ab0639e`  
-		Last Modified: Mon, 30 Nov 2026 22:31:45 GMT  
-		Size: 263.3 KB (263295 bytes)  
+	-	`sha256:82d00686c7edcf1d618dc8a350a7b0b41d262a4bfa65fe6a37b35cad81228a5d`  
+		Last Modified: Wed, 02 Dec 2026 09:02:54 GMT  
+		Size: 263.2 KB (263223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -630,23 +630,23 @@ CMD ["catalina.sh" "run"]
 ### `tomcat:9-jre8` - unknown; unknown
 
 ```console
-$ docker pull tomcat@sha256:ff1d9a6c700c1498412b6ab9a29261f2b6376f6549d9aba7c4749e664ccfead2
+$ docker pull tomcat@sha256:5fba6a2c821f401afeb9dfd14ed9a444887a62c6300da7a315dab51180400fbd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.3 MB (5255108 bytes)**  
+-	Total Size: **5.2 MB (5249964 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5873dcf34ae336d5542e47f605d910c8be29a80bea53cbebc2ab0cc3b6f04506`
+-	Image ID: `sha256:5b49a5335d175f1e3cf6a65890e0a331f154c75a8cc031faa60be2f6598d051b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83df229c86d5cca63c1a1e9e5ee7263e08e48f0f2635bd04431daec4d9610f2c`  
-		Last Modified: Mon, 30 Nov 2026 22:31:45 GMT  
-		Size: 5.2 MB (5230842 bytes)  
+	-	`sha256:fc14fd5a64bbdced9f4ac18a08d820ac89b38c057ffa48215e28fdae15a20f9e`  
+		Last Modified: Wed, 02 Dec 2026 09:02:55 GMT  
+		Size: 5.2 MB (5225697 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0a110d2ce0a61c7baf46cbafc39f89d9407529a2062c9a49951d453a5a06279f`  
-		Last Modified: Mon, 30 Nov 2026 22:31:45 GMT  
-		Size: 24.3 KB (24266 bytes)  
+	-	`sha256:9564a9aefaee78e4f24dbc56350418d0d63f94dd484356e93cedf18bb421db2b`  
+		Last Modified: Wed, 02 Dec 2026 09:02:54 GMT  
+		Size: 24.3 KB (24267 bytes)  
 		MIME: application/vnd.in-toto+json
