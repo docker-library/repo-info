@@ -1,7 +1,7 @@
 ## `ros:rolling-perception`
 
 ```console
-$ docker pull ros@sha256:04c235e0bf3175a48b22a057ebc5b9c986e4e8217b08b367332882f795727431
+$ docker pull ros@sha256:fecec76505ec249b35c79f050161c634b28101ad4312788fd87cf2a60f3a6071
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,291 +14,291 @@ $ docker pull ros@sha256:04c235e0bf3175a48b22a057ebc5b9c986e4e8217b08b367332882f
 ### `ros:rolling-perception` - linux; amd64
 
 ```console
-$ docker pull ros@sha256:c637cdd83c31a79e6013fa8bcd09ff3a1509157f80603b242f5214aa2bcbbf87
+$ docker pull ros@sha256:ef2ca88931faed8667bd87a1854161bb9082237acda9db7bd386802c9d784eea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.8 GB (1793111318 bytes)**  
+-	Total Size: **1.5 GB (1530447905 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:63c4eb406caac647ee198b3f8fb0a02f7ab3c36028dc3290541cc726f71e4164`
+-	Image ID: `sha256:0f8b72e2ea8e46b8fe7392dbd650e792861e4a53946abe6fccb34b278cb55b68`
 -	Entrypoint: `["\/ros_entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Fri, 06 Nov 2026 10:28:49 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.8947.tar --tag 26.04
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-06T10:28:50.132595+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.8938.tar --tag 26.04
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-06T10:28:50.132595+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:28:50 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.8947.tar
-# Wed, 11 Nov 2026 23:36:51 GMT
+# Mon, 23 Nov 2026 15:48:40 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.8938.tar
+# Wed, 02 Dec 2026 05:21:56 GMT
 RUN echo 'Etc/UTC' > /etc/timezone &&     ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime &&     apt-get update &&     apt-get install -q -y --no-install-recommends tzdata &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:37:07 GMT
+# Wed, 02 Dec 2026 05:22:04 GMT
 RUN apt-get update && apt-get install -q -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg2     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:37:11 GMT
+# Wed, 02 Dec 2026 05:22:07 GMT
 RUN curl -L -s -f -o /tmp/ros2-testing-apt-source.deb https://github.com/ros-infrastructure/ros-apt-source/releases/download/1.2.0/ros2-testing-apt-source_1.2.0.resolute_all.deb     && echo "da9261ca7c06244da1528e0ede44018f7bb2e24a8a077eb0202f70706b578546 */tmp/ros2-testing-apt-source.deb" | sha256sum --strict --check     && apt-get update     && apt-get install /tmp/ros2-testing-apt-source.deb     && rm -f /tmp/ros2-testing-apt-source.deb     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:39:22 GMT
+# Wed, 02 Dec 2026 05:22:52 GMT
 ENV LANG=C.UTF-8
-# Wed, 11 Nov 2026 23:39:22 GMT
+# Wed, 02 Dec 2026 05:22:52 GMT
 ENV LC_ALL=C.UTF-8
-# Wed, 11 Nov 2026 23:39:22 GMT
+# Wed, 02 Dec 2026 05:22:52 GMT
 ENV ROS_DISTRO=rolling
-# Wed, 11 Nov 2026 23:39:22 GMT
+# Wed, 02 Dec 2026 05:22:52 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-rolling-ros-core=0.13.0-2*     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:39:22 GMT
+# Wed, 02 Dec 2026 05:22:52 GMT
 COPY ./ros_entrypoint.sh / # buildkit
-# Wed, 11 Nov 2026 23:39:22 GMT
+# Wed, 02 Dec 2026 05:22:52 GMT
 ENTRYPOINT ["/ros_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:39:22 GMT
+# Wed, 02 Dec 2026 05:22:52 GMT
 CMD ["bash"]
-# Thu, 12 Nov 2026 00:30:55 GMT
+# Wed, 02 Dec 2026 06:22:05 GMT
 RUN apt-get update && apt-get install --no-install-recommends -y     build-essential     git     python3-colcon-common-extensions     python3-colcon-mixin     python3-rosdep     python3-vcstool     && rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 12 Nov 2026 00:30:57 GMT
+# Wed, 02 Dec 2026 06:22:07 GMT
 RUN rosdep init &&   rosdep update --rosdistro $ROS_DISTRO # buildkit
-# Thu, 12 Nov 2026 00:30:59 GMT
+# Wed, 02 Dec 2026 06:22:08 GMT
 RUN colcon mixin add default       https://raw.githubusercontent.com/colcon/colcon-mixin-repository/master/index.yaml &&     colcon mixin update &&     colcon metadata add default       https://raw.githubusercontent.com/colcon/colcon-metadata-repository/master/index.yaml &&     colcon metadata update # buildkit
-# Thu, 12 Nov 2026 00:31:59 GMT
+# Wed, 02 Dec 2026 06:22:26 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-rolling-ros-base=0.13.0-2*     && rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 12 Nov 2026 01:22:15 GMT
+# Wed, 02 Dec 2026 07:15:47 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-rolling-perception=0.13.0-2*     && rm -rf /var/lib/apt/lists/* # buildkit
 ```
 
 -	Layers:
-	-	`sha256:517b871c26eac1b24d47992388bcc20e2afba3643a89e8c4a3921bfa5e1d1d28`  
-		Last Modified: Fri, 06 Nov 2026 12:44:30 GMT  
-		Size: 42.2 MB (42166579 bytes)  
+	-	`sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f`  
+		Last Modified: Mon, 23 Nov 2026 20:05:54 GMT  
+		Size: 42.2 MB (42167406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96aae9022e0e1b310a415e7c2ff1b435d853e8eabb2711cc70f4ad4010cc81b7`  
-		Last Modified: Fri, 06 Nov 2026 12:44:32 GMT  
-		Size: 389.0 B  
+	-	`sha256:061e132f606220c8d42ae98242ab863bbc69f6f6c8c843fe203da74664d22264`  
+		Last Modified: Mon, 23 Nov 2026 20:05:57 GMT  
+		Size: 407.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db53a3c4c98f916474971ebb3a804c261d70b4f6b93953c2d62b052d299cf385`  
-		Last Modified: Wed, 11 Nov 2026 23:40:05 GMT  
-		Size: 741.7 KB (741743 bytes)  
+	-	`sha256:9f7905f2bb78366a9fcd3f2441ae27b647150dbd2a039c1f98604f731324e706`  
+		Last Modified: Wed, 02 Dec 2026 05:23:30 GMT  
+		Size: 741.8 KB (741843 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b57a85b36a3142818e2b277c28b50dba5fbe8547aa69dbc4ceb7516b9c665e17`  
-		Last Modified: Wed, 11 Nov 2026 23:40:06 GMT  
-		Size: 9.8 MB (9786168 bytes)  
+	-	`sha256:6439eb80d0c47e049519f35c3984e0e953cd45486c60bfa4fbe2695e1d22b9a2`  
+		Last Modified: Wed, 02 Dec 2026 05:23:30 GMT  
+		Size: 9.8 MB (9764637 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fd1bcec7a5d0186a3a974aaff9be093c8b5eed99fe60d256f67784309d24056`  
-		Last Modified: Wed, 11 Nov 2026 23:40:06 GMT  
-		Size: 92.1 KB (92071 bytes)  
+	-	`sha256:ef472a27a1a78319638a9ee77c69f13b4e137186b1afa17b51084612541ac536`  
+		Last Modified: Wed, 02 Dec 2026 05:23:30 GMT  
+		Size: 91.9 KB (91869 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9a561e1b9dcb0f6ea2f5bf16460ff4e6ed4106511e0ae3ee5b115ebf5fa563f6`  
-		Last Modified: Wed, 11 Nov 2026 23:40:09 GMT  
-		Size: 138.0 MB (138007192 bytes)  
+	-	`sha256:571db4aa318a3cdf7a320bda1bc45cb97697ea046aa6a0d54c947ba9b3182b74`  
+		Last Modified: Wed, 02 Dec 2026 05:23:33 GMT  
+		Size: 138.1 MB (138118318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b45b2d829f1414d50010395b947940a61f81fc94e18607863b046642ddeeb424`  
-		Last Modified: Wed, 11 Nov 2026 23:40:07 GMT  
-		Size: 194.0 B  
+	-	`sha256:c80c4a24503caef34ddc9d6c5b65dd6b5ff7f62a2fca519ec0bd765c37e36272`  
+		Last Modified: Wed, 02 Dec 2026 05:23:31 GMT  
+		Size: 196.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b42cd72caa67f5ffec3c1a9e59219f25dd442677c0d5d381a9156d9626067e5`  
-		Last Modified: Thu, 12 Nov 2026 00:32:58 GMT  
-		Size: 127.3 MB (127332249 bytes)  
+	-	`sha256:402c4e96f0e9effa696a2ba65147be0d97d690d23bb19a0a1607ef8fe15ab821`  
+		Last Modified: Wed, 02 Dec 2026 06:23:25 GMT  
+		Size: 124.9 MB (124908335 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cf5a49175c378fc53e7ab1248529b7f0121bbee0ead61616dbf5aa1d6bd7237`  
-		Last Modified: Thu, 12 Nov 2026 00:32:55 GMT  
-		Size: 368.6 KB (368562 bytes)  
+	-	`sha256:8fdf89793035d07bb9aeabb4bf48eddcb8ad4ddc02e29020b390242ee2690c48`  
+		Last Modified: Wed, 02 Dec 2026 06:23:21 GMT  
+		Size: 371.1 KB (371104 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ea121cc1bcd4eab49697d9944d97bfd6c0d42e9f7e1a72a6f8c2855fa190dd4`  
-		Last Modified: Thu, 12 Nov 2026 00:32:55 GMT  
-		Size: 130.9 KB (130899 bytes)  
+	-	`sha256:f1a28c4f6296299b4b52a79d101fc2cc2d342b3d48070ad6b97286292e186ee7`  
+		Last Modified: Wed, 02 Dec 2026 06:23:21 GMT  
+		Size: 130.9 KB (130892 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f08caaf4b42723a447537bbba2e1c9da4df862349be0c0298f9496160ca458f3`  
-		Last Modified: Thu, 12 Nov 2026 00:32:56 GMT  
-		Size: 26.0 MB (25962734 bytes)  
+	-	`sha256:e04fb53c539892b73b6b19c90766f1bb1089696669d41634142e36f50bd2973c`  
+		Last Modified: Wed, 02 Dec 2026 06:23:23 GMT  
+		Size: 26.0 MB (25962743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39a6a565e7a37913dea731231e7fa5200870817847c01db9cfde0ab78c56126a`  
-		Last Modified: Thu, 12 Nov 2026 01:26:50 GMT  
-		Size: 1.4 GB (1448522538 bytes)  
+	-	`sha256:ce82e4f557e96b392568e3cdacbf4e13ea1812ead404a37bfae87be267a402bc`  
+		Last Modified: Wed, 02 Dec 2026 07:20:40 GMT  
+		Size: 1.2 GB (1188190155 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ros:rolling-perception` - unknown; unknown
 
 ```console
-$ docker pull ros@sha256:bfa35ca9208b957a8f806ba25c5ba3279223e9b63bf4ebef035a4d131cd2b0a5
+$ docker pull ros@sha256:87abc7ed0371f72e33c2518d4ce91af854462b96c027d56596bb17d81ab5603b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.6 MB (64575365 bytes)**  
+-	Total Size: **64.6 MB (64571137 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:68f3a4d3ca1c6b0e4dd16c5f2e7f9c38a1035467183af6c5651b62e19e926468`
+-	Image ID: `sha256:a7fa46fb3a799fdf68546a5444d8468c6c7b475fbdf0b8711db9f4a9b6a2c442`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3374ee4860f0cf5c6ce36f6b9f69b7195fb835fd03e064570c8e602d0652c188`  
-		Last Modified: Thu, 12 Nov 2026 01:26:27 GMT  
-		Size: 64.6 MB (64565672 bytes)  
+	-	`sha256:89f8762ea9ae2b008b7fcd53b56e64973bc2ce43e466fbee538a68f2928acb94`  
+		Last Modified: Wed, 02 Dec 2026 07:20:21 GMT  
+		Size: 64.6 MB (64561444 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c3907c1821c7a4d7ae15a394271f960fd2d2516f7f4830e2d379c5e1a2f01cf5`  
-		Last Modified: Thu, 12 Nov 2026 01:26:24 GMT  
+	-	`sha256:5ed93eed57fb1d0907fe1baf30815d310916536827f996fcb91276686f39753d`  
+		Last Modified: Wed, 02 Dec 2026 07:20:18 GMT  
 		Size: 9.7 KB (9693 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ros:rolling-perception` - linux; arm64 variant v8
 
 ```console
-$ docker pull ros@sha256:22198d0429caf656a68a921a1f9f1f64da32792212b5a7dcaafabc56ca8e4843
+$ docker pull ros@sha256:ed001d67db2dc56082fb3fbc6d5bcad336cc18cddc926a5de27e44595b90608e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.7 GB (1701265604 bytes)**  
+-	Total Size: **1.5 GB (1473554813 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:393da3557c0f260b2f51f7d22fe32a87ee51eb1f76354ca08d6356f903eddfd0`
+-	Image ID: `sha256:e3e6785c2534aa1fa4ccb593c53cc8065b2e1b737ee327330bbde33123bb5011`
 -	Entrypoint: `["\/ros_entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Fri, 06 Nov 2026 10:30:59 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.9013.tar --tag 26.04
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-06T10:31:00.336187+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:53:17 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.9016.tar --tag 26.04
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:53:18.425428+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-06T10:31:00.336187+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:53:18.425428+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Fri, 06 Nov 2026 10:31:00 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-f9b0ae373a9aa61a96756fa393588993/images/.temp_layer.control_data.9013.tar
-# Wed, 11 Nov 2026 23:40:24 GMT
+# Mon, 23 Nov 2026 15:53:18 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.9016.tar
+# Wed, 02 Dec 2026 05:21:55 GMT
 RUN echo 'Etc/UTC' > /etc/timezone &&     ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime &&     apt-get update &&     apt-get install -q -y --no-install-recommends tzdata &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:40:34 GMT
+# Wed, 02 Dec 2026 05:22:03 GMT
 RUN apt-get update && apt-get install -q -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg2     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:40:38 GMT
+# Wed, 02 Dec 2026 05:22:07 GMT
 RUN curl -L -s -f -o /tmp/ros2-testing-apt-source.deb https://github.com/ros-infrastructure/ros-apt-source/releases/download/1.2.0/ros2-testing-apt-source_1.2.0.resolute_all.deb     && echo "da9261ca7c06244da1528e0ede44018f7bb2e24a8a077eb0202f70706b578546 */tmp/ros2-testing-apt-source.deb" | sha256sum --strict --check     && apt-get update     && apt-get install /tmp/ros2-testing-apt-source.deb     && rm -f /tmp/ros2-testing-apt-source.deb     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:42:27 GMT
+# Wed, 02 Dec 2026 05:22:54 GMT
 ENV LANG=C.UTF-8
-# Wed, 11 Nov 2026 23:42:27 GMT
+# Wed, 02 Dec 2026 05:22:54 GMT
 ENV LC_ALL=C.UTF-8
-# Wed, 11 Nov 2026 23:42:27 GMT
+# Wed, 02 Dec 2026 05:22:54 GMT
 ENV ROS_DISTRO=rolling
-# Wed, 11 Nov 2026 23:42:27 GMT
+# Wed, 02 Dec 2026 05:22:54 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-rolling-ros-core=0.13.0-2*     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 11 Nov 2026 23:42:27 GMT
+# Wed, 02 Dec 2026 05:22:54 GMT
 COPY ./ros_entrypoint.sh / # buildkit
-# Wed, 11 Nov 2026 23:42:27 GMT
+# Wed, 02 Dec 2026 05:22:54 GMT
 ENTRYPOINT ["/ros_entrypoint.sh"]
-# Wed, 11 Nov 2026 23:42:27 GMT
+# Wed, 02 Dec 2026 05:22:54 GMT
 CMD ["bash"]
-# Thu, 12 Nov 2026 00:46:01 GMT
+# Wed, 02 Dec 2026 06:22:28 GMT
 RUN apt-get update && apt-get install --no-install-recommends -y     build-essential     git     python3-colcon-common-extensions     python3-colcon-mixin     python3-rosdep     python3-vcstool     && rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 12 Nov 2026 00:46:04 GMT
+# Wed, 02 Dec 2026 06:22:31 GMT
 RUN rosdep init &&   rosdep update --rosdistro $ROS_DISTRO # buildkit
-# Thu, 12 Nov 2026 00:46:06 GMT
+# Wed, 02 Dec 2026 06:22:32 GMT
 RUN colcon mixin add default       https://raw.githubusercontent.com/colcon/colcon-mixin-repository/master/index.yaml &&     colcon mixin update &&     colcon metadata add default       https://raw.githubusercontent.com/colcon/colcon-metadata-repository/master/index.yaml &&     colcon metadata update # buildkit
-# Thu, 12 Nov 2026 00:47:06 GMT
+# Wed, 02 Dec 2026 06:22:50 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-rolling-ros-base=0.13.0-2*     && rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 12 Nov 2026 01:22:13 GMT
+# Wed, 02 Dec 2026 07:15:47 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-rolling-perception=0.13.0-2*     && rm -rf /var/lib/apt/lists/* # buildkit
 ```
 
 -	Layers:
-	-	`sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905`  
-		Last Modified: Fri, 06 Nov 2026 12:44:39 GMT  
-		Size: 41.1 MB (41145813 bytes)  
+	-	`sha256:d9711e48cf8a570448c902531a4a78152b15f65dbcdf76b79b0234c293a89628`  
+		Last Modified: Mon, 23 Nov 2026 20:06:04 GMT  
+		Size: 41.1 MB (41147176 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cedc468d06b2395acfbe15d469c1c490e32250dfff923a25b48590254da93297`  
-		Last Modified: Fri, 06 Nov 2026 12:44:42 GMT  
-		Size: 386.0 B  
+	-	`sha256:cb456b7bdd306013b3e86fd981a2e63258b4fb14dc9cd4f06ffb2a87b362c2dc`  
+		Last Modified: Mon, 23 Nov 2026 20:06:06 GMT  
+		Size: 388.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61fcdfb96d1f27e9e2a66bb4def4ee65e024ffb59db2d91033f43552ff507de6`  
-		Last Modified: Wed, 11 Nov 2026 23:43:08 GMT  
-		Size: 742.4 KB (742354 bytes)  
+	-	`sha256:bd39e5c88360bdf8032148769471431df02d6b77cbd9183f12c3bf249a0dccfa`  
+		Last Modified: Wed, 02 Dec 2026 05:23:32 GMT  
+		Size: 742.3 KB (742300 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6c7ddca11d3c692d805a2db41a9474bdd183367c225ff12774a3388601f4acd`  
-		Last Modified: Wed, 11 Nov 2026 23:43:08 GMT  
-		Size: 9.6 MB (9611407 bytes)  
+	-	`sha256:6d4e2b96c46932bb36b117dd256d8c8ecb69957474108cf214a0a2b70c1f12ee`  
+		Last Modified: Wed, 02 Dec 2026 05:23:33 GMT  
+		Size: 9.6 MB (9586290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ef52e62afac8bde2923ef7dffee4b58605dc5b134f354f91302333880471f9c`  
-		Last Modified: Wed, 11 Nov 2026 23:43:08 GMT  
-		Size: 92.7 KB (92691 bytes)  
+	-	`sha256:1dacfd6781f98cac1ec17a75a39ca04b1af1f67959124017db369a83726e36d7`  
+		Last Modified: Wed, 02 Dec 2026 05:23:32 GMT  
+		Size: 92.4 KB (92359 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5961256ef3d29eedc4154a535d1e9137cb3f9039369d45193a15a5a8834da8f0`  
-		Last Modified: Wed, 11 Nov 2026 23:43:11 GMT  
-		Size: 131.4 MB (131361086 bytes)  
+	-	`sha256:fa4ca07c89df4f1e5e7b930ba77416aa5cea5e999cb4edf799dc3eb1b065fef5`  
+		Last Modified: Wed, 02 Dec 2026 05:23:36 GMT  
+		Size: 131.5 MB (131450790 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b83ced8a7bd494cf748412c735857e682d543b833175c3c4359c4f355084418`  
-		Last Modified: Wed, 11 Nov 2026 23:43:09 GMT  
+	-	`sha256:59dfd4794c8480439f96ee9f96c10679d37f1e0fd649c5513614b8e30e8c1817`  
+		Last Modified: Wed, 02 Dec 2026 05:23:34 GMT  
 		Size: 195.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b2330b38e7e9b827c544f8d987d264b08e1c2eed56cd5b75166f02b97b16b60f`  
-		Last Modified: Thu, 12 Nov 2026 00:48:00 GMT  
-		Size: 120.7 MB (120712898 bytes)  
+	-	`sha256:1a766d20271d808449105d3d842bf858e589cb0b6fc26ce0fbe2eafd36f2ffd2`  
+		Last Modified: Wed, 02 Dec 2026 06:23:42 GMT  
+		Size: 118.3 MB (118328926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e640fd78987efe4f104597fce1f2d142cfcc871d648b3a3548a2c3ebe48afe0a`  
-		Last Modified: Thu, 12 Nov 2026 00:47:56 GMT  
-		Size: 368.6 KB (368555 bytes)  
+	-	`sha256:7becafe80960dd5c1706b1a408bcf8fe08295dd7a898ac5f3843833d9a355bfe`  
+		Last Modified: Wed, 02 Dec 2026 06:23:39 GMT  
+		Size: 371.1 KB (371108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae8ab6b8c7d88993ea1322813ef02b5750328c5c7c9ab4cd7a57a54b3374702e`  
-		Last Modified: Thu, 12 Nov 2026 00:47:56 GMT  
+	-	`sha256:2ec7d72fe2d0badca860e85a64c91947f568b79662649a5729973fc3a5792af1`  
+		Last Modified: Wed, 02 Dec 2026 06:23:39 GMT  
 		Size: 130.9 KB (130889 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26713c49719b44362ab3a6155f3d34c9ac753b798ef2f4eca03a45baf657da53`  
-		Last Modified: Thu, 12 Nov 2026 00:47:58 GMT  
-		Size: 24.9 MB (24906995 bytes)  
+	-	`sha256:0c1c14043f3f04ed547e06467fdb842b1b0f66da2e149a36437f56e373854140`  
+		Last Modified: Wed, 02 Dec 2026 06:23:40 GMT  
+		Size: 24.9 MB (24909859 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a90807b26f657736288f4d03237cf409df6452f4f6e95845a82365e01f3b6164`  
-		Last Modified: Thu, 12 Nov 2026 01:27:17 GMT  
-		Size: 1.4 GB (1372192335 bytes)  
+	-	`sha256:fec111127e82a390b47d2a9fa45b88ddfbe8cbdde7ff9cac8b17e1fb7b477673`  
+		Last Modified: Wed, 02 Dec 2026 07:20:40 GMT  
+		Size: 1.1 GB (1146794533 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ros:rolling-perception` - unknown; unknown
 
 ```console
-$ docker pull ros@sha256:527d4761904d606b175743bd1c87020f8d8fc8a5c1b11a951bb02a1460da2104
+$ docker pull ros@sha256:c7858b94b1400bbb06ac13f0d1b0275a0a872bc754376e07d7d7dd2cd9bfe089
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.5 MB (64489663 bytes)**  
+-	Total Size: **64.5 MB (64485435 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:108dfad8d1d4607909902cc012b2dc9fefcd6041977c06cbe1e23be0c3edf316`
+-	Image ID: `sha256:f62b30e2bec9ee22502631164b2b927d43b3d5da66592bcc324d6881c89fdf48`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ddd64ea2c602a02f1641cf36d566acc7dde269084a7304784bba08d7cf10081a`  
-		Last Modified: Thu, 12 Nov 2026 01:26:54 GMT  
-		Size: 64.5 MB (64479890 bytes)  
+	-	`sha256:8ec0dba96ce131d90a2e765a9f8e66a3a3bf05d3091389cf26ba03a0f2cc2637`  
+		Last Modified: Wed, 02 Dec 2026 07:20:21 GMT  
+		Size: 64.5 MB (64475662 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:49497628da01ed95e9e8770c8c30adda7f2c4b25d5b2919fc867c4598b87c358`  
-		Last Modified: Thu, 12 Nov 2026 01:26:51 GMT  
+	-	`sha256:d936b95062bb7d4f349eec708ec097f7029da7bebd4ffc8be24d1b0f23adcec1`  
+		Last Modified: Wed, 02 Dec 2026 07:20:18 GMT  
 		Size: 9.8 KB (9773 bytes)  
 		MIME: application/vnd.in-toto+json

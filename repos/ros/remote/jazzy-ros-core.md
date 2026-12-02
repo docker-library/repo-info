@@ -1,7 +1,7 @@
 ## `ros:jazzy-ros-core`
 
 ```console
-$ docker pull ros@sha256:d0b8e70ceecc98a1d475c6b9ca96de9c90bf4e91e7163bf4c7543b794ff7d1f2
+$ docker pull ros@sha256:7b9ccba83ab1c6128fb4c168b6ec4a46f805b509f3169fc1bc3d3b3087be7d77
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,191 +14,191 @@ $ docker pull ros@sha256:d0b8e70ceecc98a1d475c6b9ca96de9c90bf4e91e7163bf4c7543b7
 ### `ros:jazzy-ros-core` - linux; amd64
 
 ```console
-$ docker pull ros@sha256:5b662a920781379e8569ab59d5c92180fa424114020e0e42cfed7f284fb466af
+$ docker pull ros@sha256:6b984aab87f13b4edb77bb2d1ab3a20b63d548d54a5a0d4b5a76ac64a880c9c2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **164.5 MB (164542346 bytes)**  
+-	Total Size: **160.5 MB (160457823 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:28b9f404bd9d7f5ebce2436c33f5c72de93e80a0bea1ac811717ec30afcacb8d`
+-	Image ID: `sha256:e6cf1fa7c08130c4144dd5d65e3327bf3986224eddc576aa6dbcf69e5c57a3e4`
 -	Entrypoint: `["\/ros_entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Tue, 10 Nov 2026 18:35:15 GMT
+# Mon, 23 Nov 2026 10:52:26 GMT
 ARG RELEASE
-# Tue, 10 Nov 2026 18:35:15 GMT
+# Mon, 23 Nov 2026 10:52:26 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 10 Nov 2026 18:35:15 GMT
+# Mon, 23 Nov 2026 10:52:26 GMT
 LABEL org.opencontainers.image.version=24.04
-# Tue, 10 Nov 2026 18:35:17 GMT
-ADD file:54dafd97985c3ec227e2c96be9290657cf2ab456885b5fc8a24c9278bca65e60 in / 
-# Tue, 10 Nov 2026 18:35:18 GMT
+# Mon, 23 Nov 2026 10:52:29 GMT
+ADD file:99999b0090aa60eb32b002ac67315dd17be1a25f6e9314695ee8096a19cd8146 in / 
+# Mon, 23 Nov 2026 10:52:29 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:29:54 GMT
+# Wed, 02 Dec 2026 05:18:48 GMT
 RUN echo 'Etc/UTC' > /etc/timezone &&     ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime &&     apt-get update &&     apt-get install -q -y --no-install-recommends tzdata &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:30:01 GMT
+# Wed, 02 Dec 2026 05:18:55 GMT
 RUN apt-get update && apt-get install -q -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg2     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:30:05 GMT
+# Wed, 02 Dec 2026 05:18:59 GMT
 RUN curl -L -s -f -o /tmp/ros2-apt-source.deb https://github.com/ros-infrastructure/ros-apt-source/releases/download/1.2.0/ros2-apt-source_1.2.0.noble_all.deb     && echo "0804d9b13db770eb87019be414cd78378835228ad5fa801fc88758596dd8f7e5 */tmp/ros2-apt-source.deb" | sha256sum --strict --check     && apt-get update     && apt-get install /tmp/ros2-apt-source.deb     && rm -f /tmp/ros2-apt-source.deb     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:30:47 GMT
+# Wed, 02 Dec 2026 05:19:37 GMT
 ENV LANG=C.UTF-8
-# Fri, 20 Nov 2026 03:30:47 GMT
+# Wed, 02 Dec 2026 05:19:37 GMT
 ENV LC_ALL=C.UTF-8
-# Fri, 20 Nov 2026 03:30:47 GMT
+# Wed, 02 Dec 2026 05:19:37 GMT
 ENV ROS_DISTRO=jazzy
-# Fri, 20 Nov 2026 03:30:47 GMT
+# Wed, 02 Dec 2026 05:19:37 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-jazzy-ros-core=0.11.0-1*     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:30:48 GMT
+# Wed, 02 Dec 2026 05:19:37 GMT
 COPY ./ros_entrypoint.sh / # buildkit
-# Fri, 20 Nov 2026 03:30:48 GMT
+# Wed, 02 Dec 2026 05:19:37 GMT
 ENTRYPOINT ["/ros_entrypoint.sh"]
-# Fri, 20 Nov 2026 03:30:48 GMT
+# Wed, 02 Dec 2026 05:19:37 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050`  
-		Last Modified: Tue, 10 Nov 2026 20:09:19 GMT  
-		Size: 29.8 MB (29793297 bytes)  
+	-	`sha256:245c91b0e5fdf53496508e0512203aedfb2d8e88a84e17c78745832cfec9fa71`  
+		Last Modified: Mon, 23 Nov 2026 11:43:28 GMT  
+		Size: 29.8 MB (29793821 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59c825bc61bb7a569375d723d1d88dde790793b05be7f6ad998dafc7b015c29d`  
-		Last Modified: Fri, 20 Nov 2026 03:31:16 GMT  
-		Size: 683.2 KB (683233 bytes)  
+	-	`sha256:ed20268f5d16288a584877a72cd565ead48f258b7dcc76521ae4602c0a4fe6c6`  
+		Last Modified: Wed, 02 Dec 2026 05:20:04 GMT  
+		Size: 683.4 KB (683379 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e4db21acf9befd9cf5cc4cd01c77044d5b4580f72f7878fe2951a6ad68b82e09`  
-		Last Modified: Fri, 20 Nov 2026 03:31:16 GMT  
-		Size: 6.7 MB (6714049 bytes)  
+	-	`sha256:cc59e4b6026ed06857c187f224edb4b46519c184bdab5ecc8ae4cd2341da64cb`  
+		Last Modified: Wed, 02 Dec 2026 05:20:05 GMT  
+		Size: 9.1 MB (9110783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:100b8c7152d5685a8e4ecfde6681d28d928124aad9859acab83d3a88dffbb3ff`  
-		Last Modified: Fri, 20 Nov 2026 03:31:16 GMT  
-		Size: 94.6 KB (94632 bytes)  
+	-	`sha256:e2bf4e6c659b718f64ac59c1a2fcad0e7be559e581fdcf6191da6529bc803e00`  
+		Last Modified: Wed, 02 Dec 2026 05:20:04 GMT  
+		Size: 94.8 KB (94786 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78a22a3874f0958f885b71b394fc121eb676a9cec9b39f579083931e287a90f1`  
-		Last Modified: Fri, 20 Nov 2026 03:31:19 GMT  
-		Size: 127.3 MB (127256938 bytes)  
+	-	`sha256:679a9532c445256e8fbbfb403d9cdfbe0e7a86e40c6b764b6f42e1586e6eaa71`  
+		Last Modified: Wed, 02 Dec 2026 05:20:08 GMT  
+		Size: 120.8 MB (120774858 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:739a7e58dc0beb7f6a92c87655d74f38fc48c413986ca6c5c8f4b9922b2da0a0`  
-		Last Modified: Fri, 20 Nov 2026 03:31:17 GMT  
-		Size: 197.0 B  
+	-	`sha256:496e3cba336da59b133c6a7bd0e65327c8e6fc18ae9ca178b35d0d360bc89399`  
+		Last Modified: Wed, 02 Dec 2026 05:20:06 GMT  
+		Size: 196.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ros:jazzy-ros-core` - unknown; unknown
 
 ```console
-$ docker pull ros@sha256:51fc6fd4beb29ab86a8bb275212f04a7e5284e8a38dd0e02e4067a7454d1801a
+$ docker pull ros@sha256:20bab522fd5d217f071d6891e3d6d36eababb29551af3d099b9b44df5c275855
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **18.6 MB (18623258 bytes)**  
+-	Total Size: **18.6 MB (18618105 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0f7e014730b36ae473f99aaf74e00f24d3615f663aadc43fdbb1d452a5fc4b8`
+-	Image ID: `sha256:ecc4d3832c42a80a2c4eb1e306a7ef2e5defcb3536fe52042569fc4f2bfcd4db`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:444ece04a2cb563595fa2b34db28db5e26a090d0344d6b73c48c5e0d9b237123`  
-		Last Modified: Fri, 20 Nov 2026 03:31:17 GMT  
-		Size: 18.6 MB (18608650 bytes)  
+	-	`sha256:38763ff2f350567cc379f634c2d6bbaf52cccf9ec651ddb00ec26ef5588ca35b`  
+		Last Modified: Wed, 02 Dec 2026 05:20:05 GMT  
+		Size: 18.6 MB (18603497 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3dda53a10a79837c3573b553146884c9aa77833d9f63d09dccb1e3838eeedeff`  
-		Last Modified: Fri, 20 Nov 2026 03:31:16 GMT  
+	-	`sha256:bd5aa6e367656ca28d4aeec749c63eab7f78b8db1917312dd84de2a21a4f7537`  
+		Last Modified: Wed, 02 Dec 2026 05:20:04 GMT  
 		Size: 14.6 KB (14608 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ros:jazzy-ros-core` - linux; arm64 variant v8
 
 ```console
-$ docker pull ros@sha256:0b30f02c094354894ea95fd783f363f5c857f6456a24cfef06a3e3dda15b5199
+$ docker pull ros@sha256:ef9c335bd6e6cf7fccc0a8b62e4b086f724e813d725b398119a5e6454d8e6be2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **158.3 MB (158328416 bytes)**  
+-	Total Size: **154.3 MB (154326069 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9145775ae7071ca0a25105a3a95bc08922d7d37291bd49fe1c7037e28e2e2a4c`
+-	Image ID: `sha256:33495bb0473f4641ac46dc99e189cbc762f35849b075e4f5d18b2364508c5e8b`
 -	Entrypoint: `["\/ros_entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Tue, 10 Nov 2026 18:31:19 GMT
+# Mon, 23 Nov 2026 10:53:45 GMT
 ARG RELEASE
-# Tue, 10 Nov 2026 18:31:19 GMT
+# Mon, 23 Nov 2026 10:53:45 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 10 Nov 2026 18:31:19 GMT
+# Mon, 23 Nov 2026 10:53:45 GMT
 LABEL org.opencontainers.image.version=24.04
-# Tue, 10 Nov 2026 18:31:22 GMT
-ADD file:2a6d7d3511af5b48de2ccdad66ef2aa7544bf264ce928935ad4469c76a66169b in / 
-# Tue, 10 Nov 2026 18:31:22 GMT
+# Mon, 23 Nov 2026 10:53:48 GMT
+ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
+# Mon, 23 Nov 2026 10:53:48 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:30:44 GMT
+# Wed, 02 Dec 2026 05:18:34 GMT
 RUN echo 'Etc/UTC' > /etc/timezone &&     ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime &&     apt-get update &&     apt-get install -q -y --no-install-recommends tzdata &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:30:51 GMT
+# Wed, 02 Dec 2026 05:18:41 GMT
 RUN apt-get update && apt-get install -q -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg2     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:30:56 GMT
+# Wed, 02 Dec 2026 05:18:45 GMT
 RUN curl -L -s -f -o /tmp/ros2-apt-source.deb https://github.com/ros-infrastructure/ros-apt-source/releases/download/1.2.0/ros2-apt-source_1.2.0.noble_all.deb     && echo "0804d9b13db770eb87019be414cd78378835228ad5fa801fc88758596dd8f7e5 */tmp/ros2-apt-source.deb" | sha256sum --strict --check     && apt-get update     && apt-get install /tmp/ros2-apt-source.deb     && rm -f /tmp/ros2-apt-source.deb     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:32:19 GMT
+# Wed, 02 Dec 2026 05:19:23 GMT
 ENV LANG=C.UTF-8
-# Fri, 20 Nov 2026 03:32:19 GMT
+# Wed, 02 Dec 2026 05:19:23 GMT
 ENV LC_ALL=C.UTF-8
-# Fri, 20 Nov 2026 03:32:19 GMT
+# Wed, 02 Dec 2026 05:19:23 GMT
 ENV ROS_DISTRO=jazzy
-# Fri, 20 Nov 2026 03:32:19 GMT
+# Wed, 02 Dec 2026 05:19:23 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-jazzy-ros-core=0.11.0-1*     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:32:19 GMT
+# Wed, 02 Dec 2026 05:19:23 GMT
 COPY ./ros_entrypoint.sh / # buildkit
-# Fri, 20 Nov 2026 03:32:19 GMT
+# Wed, 02 Dec 2026 05:19:23 GMT
 ENTRYPOINT ["/ros_entrypoint.sh"]
-# Fri, 20 Nov 2026 03:32:19 GMT
+# Wed, 02 Dec 2026 05:19:23 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:6542099f24f28e8effaa18375a01b636d7898b6807da55b7c2d7a7a8d9eb103c`  
-		Last Modified: Tue, 10 Nov 2026 20:09:25 GMT  
-		Size: 29.0 MB (28965318 bytes)  
+	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
+		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
+		Size: 29.0 MB (28964379 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:199bbc3cc6c907600a4c87fdccf212a716f7140c0c2334de856b460527866bdc`  
-		Last Modified: Fri, 20 Nov 2026 03:32:47 GMT  
-		Size: 683.5 KB (683463 bytes)  
+	-	`sha256:991c60b8c43b7317e0b476732178cf14ae6fb5b7830c1d8d6a32f233f223c456`  
+		Last Modified: Wed, 02 Dec 2026 05:19:51 GMT  
+		Size: 683.6 KB (683598 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4c246bc906fde52bf6d9763aa74a336ed48b0efc1ef9e79353b5d72db88037`  
-		Last Modified: Fri, 20 Nov 2026 03:32:48 GMT  
-		Size: 6.7 MB (6729420 bytes)  
+	-	`sha256:af8a74f7c3e6ce58f9b2642cf12c82239b16e51a47b01320334fe393fcfcc9d4`  
+		Last Modified: Wed, 02 Dec 2026 05:19:52 GMT  
+		Size: 9.0 MB (8978825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3eb2da7dee57117e25cb53d657ce34ff7bd9916e28186f51e7b1866b85529e9`  
-		Last Modified: Fri, 20 Nov 2026 03:32:47 GMT  
-		Size: 94.9 KB (94861 bytes)  
+	-	`sha256:9731c9de8c032f15c20fad91452e1f56b1343823bb25f7aa7d329163bc2d4d99`  
+		Last Modified: Wed, 02 Dec 2026 05:19:51 GMT  
+		Size: 95.0 KB (95005 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b61250e59c47910ba100cd142c4a2cdf1a5a111df37f12664bdb2fa0c8794ee4`  
-		Last Modified: Fri, 20 Nov 2026 03:32:50 GMT  
-		Size: 121.9 MB (121855159 bytes)  
+	-	`sha256:d3a0ac6dceca6056b5113c1304c23b60e34819778ade23b48690ada64f5c99fb`  
+		Last Modified: Wed, 02 Dec 2026 05:19:55 GMT  
+		Size: 115.6 MB (115604065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d543abdf5cbec27e15e21d299b2049a172153c2c75c72ad21801658abcc94675`  
-		Last Modified: Fri, 20 Nov 2026 03:32:48 GMT  
-		Size: 195.0 B  
+	-	`sha256:21245e334633efe3d4ac8fb2e0441cb11f80233d3a003b7098edf33e9d5b19bc`  
+		Last Modified: Wed, 02 Dec 2026 05:19:52 GMT  
+		Size: 197.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ros:jazzy-ros-core` - unknown; unknown
 
 ```console
-$ docker pull ros@sha256:4648b3fd23356ed4cbba4948004f135920fe03f44e5f000e8d1ce058f7dd1b1f
+$ docker pull ros@sha256:d18870afdaeae5b81b2fb27af6935152f09c1ed3f798e5fc49708fbd4676829a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **18.6 MB (18597389 bytes)**  
+-	Total Size: **18.6 MB (18592236 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:261e847e6637793e29ce041abcbd5410eafa4fc677760a119ccbb68dbba55919`
+-	Image ID: `sha256:e827d8c4738053c2e1dedaaf452ff9ebfbf19b3c3fbf59d0d5f4175e64548fcb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:59bebf8f739a276ad6a1f80a5d53f71c2dc96b6f6570659dd0dbba7108a03d56`  
-		Last Modified: Fri, 20 Nov 2026 03:32:48 GMT  
-		Size: 18.6 MB (18582656 bytes)  
+	-	`sha256:c408c86e8d15dd3c0c5fe0a2db0b5fdd35b679e8de2234dc7dc133d4a21b1c16`  
+		Last Modified: Wed, 02 Dec 2026 05:19:52 GMT  
+		Size: 18.6 MB (18577503 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:31a0ea0328a51c8bffde1f51e289ab830b94d8fb762c9321fed3eb631062edcc`  
-		Last Modified: Fri, 20 Nov 2026 03:32:47 GMT  
+	-	`sha256:3c9d795d385218988f5a7881982f8105ab9458fa61a23ae2bf738827dab32db7`  
+		Last Modified: Wed, 02 Dec 2026 05:19:51 GMT  
 		Size: 14.7 KB (14733 bytes)  
 		MIME: application/vnd.in-toto+json
