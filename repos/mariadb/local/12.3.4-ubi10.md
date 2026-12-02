@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:8f94f7e2f7461a3b50047c0b70a004155009ed9a077eae1632db17f362d1a139`
-- Created: `2026-11-28T06:00:14.970373621Z`
-- Virtual Size: ~ 530.92 Mb  
+- Image ID: `sha256:dc47d00a8063f7acfffd5ee8e769a83da2b08841478de3735e9d39534cc5c03a`
+- Created: `2026-12-01T18:43:04.486678756Z`
+- Virtual Size: ~ 530.93 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -17,7 +17,7 @@
   - `MARIADB_VERSION=12.3.4`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-11-20T17:50:47Z`
+  - `build-date=2026-11-30T23:51:18Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -32,11 +32,11 @@
   - `name=MariaDB Server`
   - `org.opencontainers.image.authors=MariaDB Community`
   - `org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal`
-  - `org.opencontainers.image.created=2026-11-20T17:50:47Z`
+  - `org.opencontainers.image.created=2026-11-30T23:51:18Z`
   - `org.opencontainers.image.description=MariaDB Database for relational SQL`
   - `org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/`
   - `org.opencontainers.image.licenses=GPL-2.0`
-  - `org.opencontainers.image.revision=0b769d32f2673a0a3230de4ecb28b42ea251c690`
+  - `org.opencontainers.image.revision=ee9cb3eb15c9a144c3a025be7defba721ac720fe`
   - `org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker`
   - `org.opencontainers.image.title=MariaDB Database`
   - `org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker`
@@ -45,7 +45,7 @@
   - `release=Refer to Annotations org.opencontainers.image.{revision,source}`
   - `summary=MariaDB Database`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=0b769d32f2673a0a3230de4ecb28b42ea251c690`
+  - `vcs-ref=ee9cb3eb15c9a144c3a025be7defba721ac720fe`
   - `vcs-type=git`
   - `vendor=MariaDB Community`
   - `version=12.3.4`
@@ -752,12 +752,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): MIT
 
-Source:
-
-```console
-$ dnf --quiet download --source --url libmodulemd-2.15.0-12.el10
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/l/libmodulemd-2.15.0-12.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `libmount-2.40.2-23.0.1.el10_3.x86_64`
 
@@ -1443,12 +1438,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): blessing
 
-Source:
-
-```console
-$ dnf --quiet download --source --url sqlite-libs-3.46.1-6.el10_2
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.46.1-6.el10_2.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `systemd-257-33.0.1.el10.x86_64`
 

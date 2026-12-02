@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:dce99718d9bbdab18ec6bd4345a516dcea3682741dee217f775ccddd8940ba8a`
-- Created: `2026-11-28T05:59:57.901710815Z`
+- Image ID: `sha256:2d6ece90a06763358d371ec90793266424e90cae63502b3cfe1bd7d5df86eaac`
+- Created: `2026-12-01T18:43:02.705064506Z`
 - Virtual Size: ~ 532.68 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -17,7 +17,7 @@
   - `MARIADB_VERSION=13.1.2`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-11-20T17:50:47Z`
+  - `build-date=2026-11-30T23:51:18Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -32,11 +32,11 @@
   - `name=MariaDB Server`
   - `org.opencontainers.image.authors=MariaDB Community`
   - `org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal`
-  - `org.opencontainers.image.created=2026-11-20T17:50:47Z`
+  - `org.opencontainers.image.created=2026-11-30T23:51:18Z`
   - `org.opencontainers.image.description=MariaDB Database for relational SQL`
   - `org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/`
   - `org.opencontainers.image.licenses=GPL-2.0`
-  - `org.opencontainers.image.revision=0b769d32f2673a0a3230de4ecb28b42ea251c690`
+  - `org.opencontainers.image.revision=ee9cb3eb15c9a144c3a025be7defba721ac720fe`
   - `org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker`
   - `org.opencontainers.image.title=MariaDB Database`
   - `org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker`
@@ -45,7 +45,7 @@
   - `release=Refer to Annotations org.opencontainers.image.{revision,source}`
   - `summary=MariaDB Database`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=0b769d32f2673a0a3230de4ecb28b42ea251c690`
+  - `vcs-ref=ee9cb3eb15c9a144c3a025be7defba721ac720fe`
   - `vcs-type=git`
   - `vendor=MariaDB Community`
   - `version=13.1.2`
@@ -752,12 +752,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): MIT
 
-Source:
-
-```console
-$ dnf --quiet download --source --url libmodulemd-2.15.0-12.el10
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/l/libmodulemd-2.15.0-12.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `libmount-2.40.2-23.0.1.el10_3.x86_64`
 
@@ -1443,12 +1438,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): blessing
 
-Source:
-
-```console
-$ dnf --quiet download --source --url sqlite-libs-3.46.1-6.el10_2
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.46.1-6.el10_2.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `systemd-257-33.0.1.el10.x86_64`
 

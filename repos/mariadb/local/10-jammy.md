@@ -222,13 +222,9 @@ Licenses: (parsed from: `/usr/share/doc/ca-certificates/copyright`)
 - `GPL-2+`
 - `MPL-2.0`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris ca-certificates=20260816ubuntu0.22.04.2
-'http://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.22.04.2.tar.xz' ca-certificates_20260816ubuntu0.22.04.2.tar.xz 273628 SHA512:978407ed71d7ff249bc226d05eee72f4b26438491087b848955b04104dfabf5be7cc0ab2e410b83dee4931ae15f58f776cb04508da59a38057ba6e8416533b6f
-'http://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.22.04.2.dsc' ca-certificates_20260816ubuntu0.22.04.2.dsc 1878 SHA512:70ab4fdc4ec79a1aee0a93a238efce9c0e5e4ea11505b95ac402b36bb1c10036f1b97b333e8cf33006ad9058cac1fa466ec28850cd374a69471664800e192bb4
-```
 
 ### `dpkg` source package: `cdebconf=0.261ubuntu1`
 
@@ -1053,14 +1049,9 @@ Licenses: (parsed from: `/usr/share/doc/libdbi-perl/copyright`)
 - `GPL-1`
 - `GPL-1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libdbi-perl=1.643-3ubuntu0.4
-'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdbi-perl/libdbi-perl_1.643.orig.tar.gz' libdbi-perl_1.643.orig.tar.gz 612372 SHA512:03812f3eb1e43c8290dadb8cb14bbced9ec6e237228ea2a2ba91f22e52143906a91a7e82945dab30b1d1b9fc925073721111adafd9a09fac070808ab88f908b8
-'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdbi-perl/libdbi-perl_1.643-3ubuntu0.4.debian.tar.xz' libdbi-perl_1.643-3ubuntu0.4.debian.tar.xz 20980 SHA512:03d48099fb6cf8b629ff2b82146457b6d07fe432aa4b1e1c600b4ad2af03728014f07fdf5c5b119639c38e024a80ea79633ee34876554639040cb904dea298bf
-'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdbi-perl/libdbi-perl_1.643-3ubuntu0.4.dsc' libdbi-perl_1.643-3ubuntu0.4.dsc 2162 SHA512:6d0c83ce58170b6f497abd27b25ae2a3101594402effbb7691f60a2eb4d0829bd5c61cdcf4210b4c5f45403c1fc2f8ca57e3f5cb73f9646ab82c9116cd3f1f06
-```
 
 ### `dpkg` source package: `libedit=3.1-20210910-1build1`
 
@@ -1965,15 +1956,9 @@ Licenses: (parsed from: `/usr/share/doc/rsync/copyright`)
 
 - `GPL-3`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris rsync=3.2.7-0ubuntu0.22.04.7
-'http://archive.ubuntu.com/ubuntu/pool/main/r/rsync/rsync_3.2.7.orig.tar.gz' rsync_3.2.7.orig.tar.gz 1149787 SHA512:c2afba11a352fd88133f9e96e19d6df80eb864450c83eced13a7faa23df947bccf2ef093f2101df6ee30abff4cbbd39ac802e9aa5f726e42c9caff274fad8377
-'http://archive.ubuntu.com/ubuntu/pool/main/r/rsync/rsync_3.2.7.orig.tar.gz.asc' rsync_3.2.7.orig.tar.gz.asc 195 SHA512:bad9f48e033966566c6abf8cd485d35c0d9cf130eafb0c5fff9bcb928882283bbcdd2375e7c2880cf71cf81496ba6b743b61adca3d4678421c32915a2464acc3
-'http://archive.ubuntu.com/ubuntu/pool/main/r/rsync/rsync_3.2.7-0ubuntu0.22.04.7.debian.tar.xz' rsync_3.2.7-0ubuntu0.22.04.7.debian.tar.xz 117112 SHA512:101a127700ecfe11bd909431456be8f74567351d53ff2f836d489a58f89870ae5b6751071581ca6c371ca46f4aca528a645be37a0e9ce44d9de02ce59f09a5cb
-'http://archive.ubuntu.com/ubuntu/pool/main/r/rsync/rsync_3.2.7-0ubuntu0.22.04.7.dsc' rsync_3.2.7-0ubuntu0.22.04.7.dsc 2402 SHA512:f86c75b7e087fd901bb3d815a09d9a501e0dd3dffd797c2d1a1a7797a5f5bd4ea6403c53806c24b59e32bbcad1698104d51bc48bb5be6c45f3ae65fd1149aef3
-```
 
 ### `dpkg` source package: `sed=4.8-1ubuntu2.1`
 
