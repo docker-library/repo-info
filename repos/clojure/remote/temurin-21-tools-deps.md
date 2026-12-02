@@ -1,7 +1,7 @@
 ## `clojure:temurin-21-tools-deps`
 
 ```console
-$ docker pull clojure@sha256:e03afdad01376e280db0fbde8ed6f49169f73cd3ffe1aea93491ccce2dc748b0
+$ docker pull clojure@sha256:f201e17b62fb3e13bb03c0ea32d9df8778ab90ffdda498deb77a0f1dff4c8a05
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -192,7 +192,7 @@ $ docker pull clojure@sha256:c4e6e9a61a9a4f7d999044b8f7d699da7d8983d71b035d5e4bb
 ### `clojure:temurin-21-tools-deps` - linux; ppc64le
 
 ```console
-$ docker pull clojure@sha256:3edb5b216fd7a82e60dac35f317fc5cace590dc51f6e28fe52e74a97dc4c6458
+$ docker pull clojure@sha256:08c6050600b1f59c213d5a4a8ad92d40a3b3d032bb362f2b275dd781144e805a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -256,23 +256,23 @@ CMD ["-M" "--repl"]
 ### `clojure:temurin-21-tools-deps` - unknown; unknown
 
 ```console
-$ docker pull clojure@sha256:cc204afa36c7db85272872ec55624c810cf8012e7a95401b4da33b7008f2e82a
+$ docker pull clojure@sha256:06a57597dec0d0b7efefc3a60cdcea0c808b4d9896def7f078c3b0fe40e2f706
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.4 MB (7401851 bytes)**  
+-	Total Size: **7.4 MB (7401850 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5116c518cd1aa0996852e3785038726cbab22cc253ce0a314b9a9572a84e72a`
+-	Image ID: `sha256:b9b77a72557f2636448f5e216a61e3a0eac392b81b9363559cbf15c02f9e4744`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2a21a9a75f64b687429462e149950174079d7c494f6593c778c062468a813e44`  
-		Last Modified: Mon, 30 Nov 2026 23:08:26 GMT  
+	-	`sha256:30cc9f1fb7f2f124e19f15e5d18f13944b346dda117d1fd20061164dd432d240`  
+		Last Modified: Wed, 02 Dec 2026 08:20:09 GMT  
 		Size: 7.4 MB (7385175 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:71f35e65f09852a3902a70fb221cca61d3346ebe54ab491bf6c6c2075d36dcd1`  
-		Last Modified: Mon, 30 Nov 2026 23:08:26 GMT  
-		Size: 16.7 KB (16676 bytes)  
+	-	`sha256:0fd71ac9792257720da24f0fa6fa683465b8e8ce2bdf2bc7dad8d10fbcff447d`  
+		Last Modified: Wed, 02 Dec 2026 08:20:09 GMT  
+		Size: 16.7 KB (16675 bytes)  
 		MIME: application/vnd.in-toto+json

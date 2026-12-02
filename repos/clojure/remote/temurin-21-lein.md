@@ -1,7 +1,7 @@
 ## `clojure:temurin-21-lein`
 
 ```console
-$ docker pull clojure@sha256:f116b6efdb31852099148d0de9cf735d8208e513c92b626dbfedbda38f08848f
+$ docker pull clojure@sha256:a48e3d1c74c1a095871e8ad8c8add021d76122ce413c1da40ca1b81adc3bb7fc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -204,7 +204,7 @@ $ docker pull clojure@sha256:1077aae5883d94ca7d18c58b19e1ad6a6bd545f551457f39fb0
 ### `clojure:temurin-21-lein` - linux; ppc64le
 
 ```console
-$ docker pull clojure@sha256:7394c356a6b7730bf2506f3af75ac2dcfe024a74a62738f51a198a5feaea03c6
+$ docker pull clojure@sha256:db0816ba2633667e9e8cab537fd38e1c998b64e82f839ca39bdeaed52aced074
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -274,23 +274,23 @@ CMD ["repl"]
 ### `clojure:temurin-21-lein` - unknown; unknown
 
 ```console
-$ docker pull clojure@sha256:f0e863abf64a108364eabdb0b5b20fc92bdbd2e58b7d5cdb5cc1af6ee42b4e15
+$ docker pull clojure@sha256:15e05397ffe49e818ebe9b5b616f759686faa65372383de251341dd9681af90e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **4.3 MB (4310173 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6703f57e30abea2ffa6dcd020b80d6b891df48a65b48ec8f82806a34ecc05d9d`
+-	Image ID: `sha256:92095072f9c2ce82e48219ea57bfa449922fc282a2d437b7936a9494fd19258a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f3eb32bd78eceb9bee60c1f4e167593430d21315f28d5c50dacd94ddcf53b7a3`  
-		Last Modified: Mon, 30 Nov 2026 22:46:43 GMT  
+	-	`sha256:d1ea03647292477452c933381052cf5b3eef71c12a26f96fcd65c7e17b85a811`  
+		Last Modified: Wed, 02 Dec 2026 08:17:56 GMT  
 		Size: 4.3 MB (4291133 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ff2cae5f5bc7edcf17bb32400cced2b66c8aea652c2b9ab603bf1afc9311abb0`  
-		Last Modified: Mon, 30 Nov 2026 22:46:42 GMT  
+	-	`sha256:abf956be3d49ec43725858255ef40b04e64bd1376d2d5e9169e40f26064c1550`  
+		Last Modified: Wed, 02 Dec 2026 08:17:56 GMT  
 		Size: 19.0 KB (19040 bytes)  
 		MIME: application/vnd.in-toto+json
