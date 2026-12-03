@@ -1,7 +1,7 @@
 ## `wordpress:beta-php8.5-fpm`
 
 ```console
-$ docker pull wordpress@sha256:76f715a6ee4faf491d684297130e5f0ea572a759242feae9152a842b26b9b810
+$ docker pull wordpress@sha256:50909ccdb6627227cf17aacb29bdfe90574fd1b47950d18973e0d9bfb35cf3c6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1154,13 +1154,13 @@ $ docker pull wordpress@sha256:179b297ffaabd01915ef52a87a60fe1db465d3d0879bec9f8
 ### `wordpress:beta-php8.5-fpm` - linux; riscv64
 
 ```console
-$ docker pull wordpress@sha256:052b464ac6de1f7f368929e2630bf21b9004ed66496da43b1916d742f1eae4fc
+$ docker pull wordpress@sha256:67ed5206c6dcb1a12b8c40d0e2d73667d7c34ef7a9104ce1005c4be31b11ed08
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **304.4 MB (304418691 bytes)**  
+-	Total Size: **304.3 MB (304347371 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ceb38aecdfd152bbb6854b4da043959326b552a56b79327322ca41a9e3cae845`
+-	Image ID: `sha256:c814bcea6e58d0e0fe801f65e69b94b944a27ce7cefb27fa484585400fc59153`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -1221,19 +1221,19 @@ RUN set -ex; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get
 RUN set -eux; 	{ 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 	} > "$PHP_INI_DIR/conf.d/opcache-recommended.ini" # buildkit
 # Sun, 29 Nov 2026 12:46:29 GMT
 RUN set -eux; 	{ 		echo 'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR'; 		echo 'display_errors = Off'; 		echo 'display_startup_errors = Off'; 		echo 'log_errors = On'; 		echo 'error_log = /dev/stderr'; 		echo 'log_errors_max_len = 1024'; 		echo 'ignore_repeated_errors = On'; 		echo 'ignore_repeated_source = Off'; 		echo 'html_errors = Off'; 	} > "$PHP_INI_DIR/conf.d/error-logging.ini" # buildkit
-# Sun, 29 Nov 2026 13:35:34 GMT
-RUN set -eux; 	version='7.2-RC3'; 	sha1='cb8d8695a1a3c04aeb5b444b1ccd1720c175d979'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
-# Sun, 29 Nov 2026 13:35:35 GMT
+# Thu, 03 Dec 2026 05:58:31 GMT
+RUN set -eux; 	version='7.2-RC4'; 	sha1='1f242caf36c2e09e4091bc78a90781f15bf57fb0'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
+# Thu, 03 Dec 2026 05:58:31 GMT
 VOLUME [/var/www/html]
-# Sun, 29 Nov 2026 13:35:35 GMT
+# Thu, 03 Dec 2026 05:58:31 GMT
 COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/ # buildkit
-# Sun, 29 Nov 2026 13:35:35 GMT
+# Thu, 03 Dec 2026 05:58:31 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Sun, 29 Nov 2026 13:35:36 GMT
+# Thu, 03 Dec 2026 05:58:32 GMT
 RUN ln -svfT docker-entrypoint.sh /usr/local/bin/docker-ensure-installed.sh # buildkit
-# Sun, 29 Nov 2026 13:35:36 GMT
+# Thu, 03 Dec 2026 05:58:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Sun, 29 Nov 2026 13:35:36 GMT
+# Thu, 03 Dec 2026 05:58:32 GMT
 CMD ["php-fpm"]
 ```
 
@@ -1298,45 +1298,45 @@ CMD ["php-fpm"]
 		Last Modified: Sun, 29 Nov 2026 12:51:18 GMT  
 		Size: 393.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2266d901a1e243b790d635bcc91c0c5a4c6f4f55302fc40eaffcf6598a072f6d`  
-		Last Modified: Sun, 29 Nov 2026 13:40:34 GMT  
-		Size: 42.2 MB (42187754 bytes)  
+	-	`sha256:94115dfcb58154515d4faa89a3b9082df2413ee7ff64ea5773890ecb75a11950`  
+		Last Modified: Thu, 03 Dec 2026 06:03:39 GMT  
+		Size: 42.1 MB (42116433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6db6954c6125023f06a353d48c4f01521fb2b3df36b935658823a5d4717befe0`  
-		Last Modified: Sun, 29 Nov 2026 13:40:26 GMT  
+	-	`sha256:4889a7138847f86bb1742f1c1b6611ad865cec43cecbb1c07262dc742cab41f4`  
+		Last Modified: Thu, 03 Dec 2026 06:03:31 GMT  
 		Size: 2.4 KB (2439 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:21fe7e6e17394011b112b96c8f15d96f729f24090e6d70fbf37a688c09692e9b`  
-		Last Modified: Sun, 29 Nov 2026 13:40:27 GMT  
+	-	`sha256:a684d7a72bee72d6d36422e247b30444dcdd9229464abffdd4f569844f5a3032`  
+		Last Modified: Thu, 03 Dec 2026 06:03:31 GMT  
 		Size: 1.8 KB (1766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b34bef3d47901ae90edfac485d9e221e580119dbb5b872e4ee3955eed30bce16`  
-		Last Modified: Sun, 29 Nov 2026 13:40:26 GMT  
-		Size: 196.0 B  
+	-	`sha256:b1ae0502362ceb0bfed299c17635d5eabe1b35c3191dfbd0fee93da20b20ab69`  
+		Last Modified: Thu, 03 Dec 2026 06:03:31 GMT  
+		Size: 197.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `wordpress:beta-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull wordpress@sha256:2032c6ccc24d8afa6f90bc913ea9ebcd7e347035be4a5686ca04495a1a6df3d7
+$ docker pull wordpress@sha256:cead5224927e2a70ddc82c6a14080297fdabc333068e29200792975d2b768f76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.3 MB (8293445 bytes)**  
+-	Total Size: **8.3 MB (8293444 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62a2d5268b6e10aaf522861469e24b5f475525a43778a7211ddffc6b248469a4`
+-	Image ID: `sha256:0f2880c16bb8af164fda61672f5107974d63ebd53767ecec6b52a7b3e31f81ca`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b4dbd8ecc7982e1731167bee07867f2cef1299325bdb0634c21e738e59eebb3f`  
-		Last Modified: Sun, 29 Nov 2026 13:40:28 GMT  
+	-	`sha256:b78d4cd250337f1acba9981c37b125da553ee32a15602ea01eea9540b9f80906`  
+		Last Modified: Thu, 03 Dec 2026 06:03:32 GMT  
 		Size: 8.2 MB (8242289 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d6628e4d475a1f452e14b483716728c4b22b244cb2bf61df158061f3376ee780`  
-		Last Modified: Sun, 29 Nov 2026 13:40:26 GMT  
-		Size: 51.2 KB (51156 bytes)  
+	-	`sha256:158c4529e0ea88664399098746e0a7e625b3e65cd9854eefba3a91e8bec8cddf`  
+		Last Modified: Thu, 03 Dec 2026 06:03:30 GMT  
+		Size: 51.2 KB (51155 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `wordpress:beta-php8.5-fpm` - linux; s390x
