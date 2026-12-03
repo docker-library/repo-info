@@ -1,10 +1,10 @@
-# `krakend:3.0.5`
+# `krakend:3.0.6`
 
 ## Docker Metadata
 
-- Image ID: `sha256:88916f3032bfd74f4a0ae815b8403f78b3e2b2067bbd81a9d68b146d6e19e7b6`
-- Created: `2026-11-19T21:41:07.227920623Z`
-- Virtual Size: ~ 111.12 Mb  
+- Image ID: `sha256:b3b29035795e3e1b74ccadd01024357d770096c1cef2f33e072ab69386e37975`
+- Created: `2026-11-30T19:00:32.987822343Z`
+- Virtual Size: ~ 106.1 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
