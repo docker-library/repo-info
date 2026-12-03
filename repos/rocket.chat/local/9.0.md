@@ -2,16 +2,16 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:12124570b0f3535d2d14d82bd37a88e103029f126e4a57a062338cf4762dfbed`
-- Created: `2026-11-24T05:34:44.204905251Z`
-- Virtual Size: ~ 1.39 Gb  
+- Image ID: `sha256:2a92990a43d7c154615777cb209fe1b95c040fc900933539a316c3307c20c594`
+- Created: `2026-12-01T01:09:42.74760117Z`
+- Virtual Size: ~ 1.32 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["node","main.js"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `NODE_VERSION=24.22.3`
+  - `NODE_VERSION=24.23.0`
   - `YARN_VERSION=1.22.22`
   - `NODE_ENV=production`
   - `RC_VERSION=9.0.0`
