@@ -66,7 +66,7 @@
 ## `openjdk:28-ea`
 
 ```console
-$ docker pull openjdk@sha256:fa624f6a90d5d7dd74bfbe3be27547a34fd4172feb2cc968287d9da1436860bd
+$ docker pull openjdk@sha256:e936f85015ba978b6eb51c819caf4286a05fb8b5f8c6057de0a0c71ed64c02a9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -81,142 +81,142 @@ $ docker pull openjdk@sha256:fa624f6a90d5d7dd74bfbe3be27547a34fd4172feb2cc968287
 ### `openjdk:28-ea` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -393,7 +393,7 @@ CMD ["jshell"]
 ## `openjdk:28-ea-26`
 
 ```console
-$ docker pull openjdk@sha256:fa624f6a90d5d7dd74bfbe3be27547a34fd4172feb2cc968287d9da1436860bd
+$ docker pull openjdk@sha256:e936f85015ba978b6eb51c819caf4286a05fb8b5f8c6057de0a0c71ed64c02a9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -408,142 +408,142 @@ $ docker pull openjdk@sha256:fa624f6a90d5d7dd74bfbe3be27547a34fd4172feb2cc968287
 ### `openjdk:28-ea-26` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-26` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -895,7 +895,7 @@ $ docker pull openjdk@sha256:6ad73428d416ff5bf94b49ad211650280dfca124212e2774ba6
 ## `openjdk:28-ea-26-jdk`
 
 ```console
-$ docker pull openjdk@sha256:fa624f6a90d5d7dd74bfbe3be27547a34fd4172feb2cc968287d9da1436860bd
+$ docker pull openjdk@sha256:e936f85015ba978b6eb51c819caf4286a05fb8b5f8c6057de0a0c71ed64c02a9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -910,142 +910,142 @@ $ docker pull openjdk@sha256:fa624f6a90d5d7dd74bfbe3be27547a34fd4172feb2cc968287
 ### `openjdk:28-ea-26-jdk` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-jdk` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-26-jdk` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-jdk` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1744,7 +1744,7 @@ CMD ["jshell"]
 ## `openjdk:28-ea-26-jdk-oracle`
 
 ```console
-$ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473b933dc35359e7
+$ docker pull openjdk@sha256:62ff9d379a3a95d6eca7eed841a1e935e692438a7f1a2a26b023930f62ca82ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1757,149 +1757,149 @@ $ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473
 ### `openjdk:28-ea-26-jdk-oracle` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-jdk-oracle` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-26-jdk-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-jdk-oracle` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-26-jdk-oraclelinux10`
 
 ```console
-$ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473b933dc35359e7
+$ docker pull openjdk@sha256:62ff9d379a3a95d6eca7eed841a1e935e692438a7f1a2a26b023930f62ca82ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1912,149 +1912,149 @@ $ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473
 ### `openjdk:28-ea-26-jdk-oraclelinux10` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-jdk-oraclelinux10` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-26-jdk-oraclelinux10` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-jdk-oraclelinux10` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-26-jdk-oraclelinux9`
 
 ```console
-$ docker pull openjdk@sha256:f13d2a1a89b64f25e1028faf35df65f93de3fe7c1c86bd27cca885a0ad524a5f
+$ docker pull openjdk@sha256:a647abb4748f6e3be1524a7cb5564dd102d7a6e32000254ceeba3dae88d26f6c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2067,143 +2067,143 @@ $ docker pull openjdk@sha256:f13d2a1a89b64f25e1028faf35df65f93de3fe7c1c86bd27cca
 ### `openjdk:28-ea-26-jdk-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:0a698cfae286c6caa7feba0375764e62be1ce090079a95b73527ee4dc33cee81
+$ docker pull openjdk@sha256:2e11d1b423f017799d21b936ea9cf797ed20c326d5208c634697336db1d394d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.9 MB (322879262 bytes)**  
+-	Total Size: **322.9 MB (322878347 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d86a597b73451cebe8f0357e0ddc9fd4c3f34a4f81380a4a7186b76b8dd1e86a`
+-	Image ID: `sha256:64312b2337ec38a1a03d54a253e84b67cb8ab001645fbc8a97ea383abbcb1fcf`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:28:05 GMT
+# Wed, 02 Dec 2026 19:53:25 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:28:05 GMT
+# Wed, 02 Dec 2026 19:53:25 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:34:17 GMT
+# Wed, 02 Dec 2026 20:11:24 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:33862e5ceb0800fad63d1008add0a685c61ff1cfa22e73c813a4c9c69a6ad49d`  
-		Last Modified: Mon, 23 Nov 2026 23:28:16 GMT  
-		Size: 40.0 MB (39952172 bytes)  
+	-	`sha256:a10cef8c7bbc07e6fad1c088393fcda71f448a9909b530a1e3483b42bf0a2126`  
+		Last Modified: Wed, 02 Dec 2026 19:53:35 GMT  
+		Size: 40.0 MB (39953422 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:79512b23bc1c634fce3aafcd34a927a04a377f2dfe4a33f8aaa95c028a34e8b2`  
-		Last Modified: Mon, 30 Nov 2026 22:35:00 GMT  
-		Size: 38.3 MB (38303159 bytes)  
+	-	`sha256:ca34c102d01e31d50f1d2cbfdfd5f9f8f9464daa821c7357c94781a2c89129dd`  
+		Last Modified: Wed, 02 Dec 2026 20:12:00 GMT  
+		Size: 38.3 MB (38301039 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03e873f76f3758d77d4a7d96a1c84949c9c2ae215b33ff3c0986ab34678c8d87`  
-		Last Modified: Mon, 30 Nov 2026 22:35:04 GMT  
-		Size: 244.6 MB (244623931 bytes)  
+	-	`sha256:f721fb602824ca2f7adc2477132963f1e9edb1a498ef5d64d1ac8d0836f7d8b8`  
+		Last Modified: Wed, 02 Dec 2026 20:12:04 GMT  
+		Size: 244.6 MB (244623886 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-jdk-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:1c7be9538f24b91696b5286979b7531c6123e2cdb8f1f4dd21d1cc15f1aed5f7
+$ docker pull openjdk@sha256:cd2a6ddb84aee9cea651c183cecb901da8a481a1d6747d34b6f0b087eeca8ba5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.7 MB (3654203 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4e05c69eb595cf3aaba198b9c1141fe272b8f21b8a4a196438490e99dab6502`
+-	Image ID: `sha256:e6ac63e177cac0f39b728d02dcd92e13fe03fff170f5ae757541f755992ee6be`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5bcaa0a2c790a0b47672cc769b1e79e52c00ec288d1134d8f401b4a368ef4ea0`  
-		Last Modified: Mon, 30 Nov 2026 22:34:58 GMT  
+	-	`sha256:a194cf26acd4b28d3a1d644c72c5d1be92381de8cf0b10d303b4af2ed413c134`  
+		Last Modified: Wed, 02 Dec 2026 20:11:59 GMT  
 		Size: 3.6 MB (3638860 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4b408bd64569ec3b2946b78694ffd0ac2eda3d2aa159824acf3eadfc0af3c9ab`  
-		Last Modified: Mon, 30 Nov 2026 22:34:58 GMT  
+	-	`sha256:6c5fd22ea75e5a4e7a021dd4e68f62de9e0faa11ff73c4eb5cbcb8b0a4b6ea97`  
+		Last Modified: Wed, 02 Dec 2026 20:11:58 GMT  
 		Size: 15.3 KB (15343 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-26-jdk-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:941eb30a8899ca305cdcedb153869e96f15863dbe93cf2dccfa2e7444c7538ab
+$ docker pull openjdk@sha256:4e4ccd332726cb2bde516ea13b87a101814ce6cd72bddbfcf7c499973954afe3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.8 MB (319810279 bytes)**  
+-	Total Size: **319.8 MB (319806374 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e8693603edd90ced59a92cd251bc226d07c497b78c825440ce5550c7a785b3bc`
+-	Image ID: `sha256:ba80bd3ded970d0d63e8da33d668384531eaf0a7b40b9cf82a2c9de3be9ad440`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:56 GMT
+# Wed, 02 Dec 2026 19:53:12 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:56 GMT
+# Wed, 02 Dec 2026 19:53:12 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:35:34 GMT
+# Wed, 02 Dec 2026 20:09:58 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:417cdca15a600d512dcff11d2b366223724adbe60562114464784b1662bee681`  
-		Last Modified: Mon, 23 Nov 2026 23:27:06 GMT  
-		Size: 38.5 MB (38494185 bytes)  
+	-	`sha256:c3e37fcae954c257350ca6315e9f5ce6a64d0bc30a834d2916ba50b28a65bb59`  
+		Last Modified: Wed, 02 Dec 2026 19:53:23 GMT  
+		Size: 38.5 MB (38492605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac8bae388b2df6f1b2b50f039be958cd99e111228432d74d1523b2aa4dcafef4`  
-		Last Modified: Mon, 30 Nov 2026 22:36:15 GMT  
-		Size: 38.7 MB (38697220 bytes)  
+	-	`sha256:883fd5bf9ed7fadd3de9b68e585afe37a1c46934b1d21fcaae66b7b8b313b81c`  
+		Last Modified: Wed, 02 Dec 2026 20:10:41 GMT  
+		Size: 38.7 MB (38695024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f549bdf42a6e494a0dfe4f9c088f91b9b84878264653d9928ed278ebd860cccc`  
-		Last Modified: Mon, 30 Nov 2026 22:36:19 GMT  
-		Size: 242.6 MB (242618874 bytes)  
+	-	`sha256:5a19d07434a643e7976e04cafb5c756dd93a8c037ba2590beeca72f2c039c7e7`  
+		Last Modified: Wed, 02 Dec 2026 20:10:45 GMT  
+		Size: 242.6 MB (242618745 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-jdk-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:442f3a3eaf0eef2087928ed18da2274e5278546795851f0da3a9dedcbf6c4b20
+$ docker pull openjdk@sha256:80d08e04471d29c133ddc271540cae814f23f03f4b84baa48e0a64a0980db520
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3651931 bytes)**  
+-	Total Size: **3.7 MB (3651932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b3ded14016c7eb40973f99d45c2a34973e490e417f86ecd0276291fe68fae4c9`
+-	Image ID: `sha256:1e161567570775c3cd5cdf4ae0d36f569a3810786f8d564eecb2075a5d81fda9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ccb473fb5041a576116708865682766e2ca1565b14066c7ee41f38bdc12285b0`  
-		Last Modified: Mon, 30 Nov 2026 22:36:14 GMT  
+	-	`sha256:da3f1e4e48a8c49a48008c7c2d6d6e7ecd5b8b13cb99f81691f85de3174ac2f4`  
+		Last Modified: Wed, 02 Dec 2026 20:10:39 GMT  
 		Size: 3.6 MB (3636470 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:72a0665221e4fc7d87d00847871c7da9478ebcb45997ac37ed83ce0436ef624f`  
-		Last Modified: Mon, 30 Nov 2026 22:36:13 GMT  
-		Size: 15.5 KB (15461 bytes)  
+	-	`sha256:4f799f55aeedf584b5a5c8a7f3935a74b3b4ab1c7e0c413bccceedd967f9616a`  
+		Last Modified: Wed, 02 Dec 2026 20:10:39 GMT  
+		Size: 15.5 KB (15462 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-26-jdk-slim`
@@ -3555,7 +3555,7 @@ CMD ["jshell"]
 ## `openjdk:28-ea-26-oracle`
 
 ```console
-$ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473b933dc35359e7
+$ docker pull openjdk@sha256:62ff9d379a3a95d6eca7eed841a1e935e692438a7f1a2a26b023930f62ca82ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3568,149 +3568,149 @@ $ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473
 ### `openjdk:28-ea-26-oracle` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-oracle` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-26-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-oracle` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-26-oraclelinux10`
 
 ```console
-$ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473b933dc35359e7
+$ docker pull openjdk@sha256:62ff9d379a3a95d6eca7eed841a1e935e692438a7f1a2a26b023930f62ca82ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3723,149 +3723,149 @@ $ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473
 ### `openjdk:28-ea-26-oraclelinux10` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-oraclelinux10` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-26-oraclelinux10` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-oraclelinux10` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-26-oraclelinux9`
 
 ```console
-$ docker pull openjdk@sha256:f13d2a1a89b64f25e1028faf35df65f93de3fe7c1c86bd27cca885a0ad524a5f
+$ docker pull openjdk@sha256:a647abb4748f6e3be1524a7cb5564dd102d7a6e32000254ceeba3dae88d26f6c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3878,143 +3878,143 @@ $ docker pull openjdk@sha256:f13d2a1a89b64f25e1028faf35df65f93de3fe7c1c86bd27cca
 ### `openjdk:28-ea-26-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:0a698cfae286c6caa7feba0375764e62be1ce090079a95b73527ee4dc33cee81
+$ docker pull openjdk@sha256:2e11d1b423f017799d21b936ea9cf797ed20c326d5208c634697336db1d394d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.9 MB (322879262 bytes)**  
+-	Total Size: **322.9 MB (322878347 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d86a597b73451cebe8f0357e0ddc9fd4c3f34a4f81380a4a7186b76b8dd1e86a`
+-	Image ID: `sha256:64312b2337ec38a1a03d54a253e84b67cb8ab001645fbc8a97ea383abbcb1fcf`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:28:05 GMT
+# Wed, 02 Dec 2026 19:53:25 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:28:05 GMT
+# Wed, 02 Dec 2026 19:53:25 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:34:17 GMT
+# Wed, 02 Dec 2026 20:11:24 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:33862e5ceb0800fad63d1008add0a685c61ff1cfa22e73c813a4c9c69a6ad49d`  
-		Last Modified: Mon, 23 Nov 2026 23:28:16 GMT  
-		Size: 40.0 MB (39952172 bytes)  
+	-	`sha256:a10cef8c7bbc07e6fad1c088393fcda71f448a9909b530a1e3483b42bf0a2126`  
+		Last Modified: Wed, 02 Dec 2026 19:53:35 GMT  
+		Size: 40.0 MB (39953422 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:79512b23bc1c634fce3aafcd34a927a04a377f2dfe4a33f8aaa95c028a34e8b2`  
-		Last Modified: Mon, 30 Nov 2026 22:35:00 GMT  
-		Size: 38.3 MB (38303159 bytes)  
+	-	`sha256:ca34c102d01e31d50f1d2cbfdfd5f9f8f9464daa821c7357c94781a2c89129dd`  
+		Last Modified: Wed, 02 Dec 2026 20:12:00 GMT  
+		Size: 38.3 MB (38301039 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03e873f76f3758d77d4a7d96a1c84949c9c2ae215b33ff3c0986ab34678c8d87`  
-		Last Modified: Mon, 30 Nov 2026 22:35:04 GMT  
-		Size: 244.6 MB (244623931 bytes)  
+	-	`sha256:f721fb602824ca2f7adc2477132963f1e9edb1a498ef5d64d1ac8d0836f7d8b8`  
+		Last Modified: Wed, 02 Dec 2026 20:12:04 GMT  
+		Size: 244.6 MB (244623886 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:1c7be9538f24b91696b5286979b7531c6123e2cdb8f1f4dd21d1cc15f1aed5f7
+$ docker pull openjdk@sha256:cd2a6ddb84aee9cea651c183cecb901da8a481a1d6747d34b6f0b087eeca8ba5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.7 MB (3654203 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4e05c69eb595cf3aaba198b9c1141fe272b8f21b8a4a196438490e99dab6502`
+-	Image ID: `sha256:e6ac63e177cac0f39b728d02dcd92e13fe03fff170f5ae757541f755992ee6be`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5bcaa0a2c790a0b47672cc769b1e79e52c00ec288d1134d8f401b4a368ef4ea0`  
-		Last Modified: Mon, 30 Nov 2026 22:34:58 GMT  
+	-	`sha256:a194cf26acd4b28d3a1d644c72c5d1be92381de8cf0b10d303b4af2ed413c134`  
+		Last Modified: Wed, 02 Dec 2026 20:11:59 GMT  
 		Size: 3.6 MB (3638860 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4b408bd64569ec3b2946b78694ffd0ac2eda3d2aa159824acf3eadfc0af3c9ab`  
-		Last Modified: Mon, 30 Nov 2026 22:34:58 GMT  
+	-	`sha256:6c5fd22ea75e5a4e7a021dd4e68f62de9e0faa11ff73c4eb5cbcb8b0a4b6ea97`  
+		Last Modified: Wed, 02 Dec 2026 20:11:58 GMT  
 		Size: 15.3 KB (15343 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-26-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:941eb30a8899ca305cdcedb153869e96f15863dbe93cf2dccfa2e7444c7538ab
+$ docker pull openjdk@sha256:4e4ccd332726cb2bde516ea13b87a101814ce6cd72bddbfcf7c499973954afe3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.8 MB (319810279 bytes)**  
+-	Total Size: **319.8 MB (319806374 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e8693603edd90ced59a92cd251bc226d07c497b78c825440ce5550c7a785b3bc`
+-	Image ID: `sha256:ba80bd3ded970d0d63e8da33d668384531eaf0a7b40b9cf82a2c9de3be9ad440`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:56 GMT
+# Wed, 02 Dec 2026 19:53:12 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:56 GMT
+# Wed, 02 Dec 2026 19:53:12 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:35:34 GMT
+# Wed, 02 Dec 2026 20:09:58 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:417cdca15a600d512dcff11d2b366223724adbe60562114464784b1662bee681`  
-		Last Modified: Mon, 23 Nov 2026 23:27:06 GMT  
-		Size: 38.5 MB (38494185 bytes)  
+	-	`sha256:c3e37fcae954c257350ca6315e9f5ce6a64d0bc30a834d2916ba50b28a65bb59`  
+		Last Modified: Wed, 02 Dec 2026 19:53:23 GMT  
+		Size: 38.5 MB (38492605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac8bae388b2df6f1b2b50f039be958cd99e111228432d74d1523b2aa4dcafef4`  
-		Last Modified: Mon, 30 Nov 2026 22:36:15 GMT  
-		Size: 38.7 MB (38697220 bytes)  
+	-	`sha256:883fd5bf9ed7fadd3de9b68e585afe37a1c46934b1d21fcaae66b7b8b313b81c`  
+		Last Modified: Wed, 02 Dec 2026 20:10:41 GMT  
+		Size: 38.7 MB (38695024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f549bdf42a6e494a0dfe4f9c088f91b9b84878264653d9928ed278ebd860cccc`  
-		Last Modified: Mon, 30 Nov 2026 22:36:19 GMT  
-		Size: 242.6 MB (242618874 bytes)  
+	-	`sha256:5a19d07434a643e7976e04cafb5c756dd93a8c037ba2590beeca72f2c039c7e7`  
+		Last Modified: Wed, 02 Dec 2026 20:10:45 GMT  
+		Size: 242.6 MB (242618745 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-26-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:442f3a3eaf0eef2087928ed18da2274e5278546795851f0da3a9dedcbf6c4b20
+$ docker pull openjdk@sha256:80d08e04471d29c133ddc271540cae814f23f03f4b84baa48e0a64a0980db520
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3651931 bytes)**  
+-	Total Size: **3.7 MB (3651932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b3ded14016c7eb40973f99d45c2a34973e490e417f86ecd0276291fe68fae4c9`
+-	Image ID: `sha256:1e161567570775c3cd5cdf4ae0d36f569a3810786f8d564eecb2075a5d81fda9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ccb473fb5041a576116708865682766e2ca1565b14066c7ee41f38bdc12285b0`  
-		Last Modified: Mon, 30 Nov 2026 22:36:14 GMT  
+	-	`sha256:da3f1e4e48a8c49a48008c7c2d6d6e7ecd5b8b13cb99f81691f85de3174ac2f4`  
+		Last Modified: Wed, 02 Dec 2026 20:10:39 GMT  
 		Size: 3.6 MB (3636470 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:72a0665221e4fc7d87d00847871c7da9478ebcb45997ac37ed83ce0436ef624f`  
-		Last Modified: Mon, 30 Nov 2026 22:36:13 GMT  
-		Size: 15.5 KB (15461 bytes)  
+	-	`sha256:4f799f55aeedf584b5a5c8a7f3935a74b3b4ab1c7e0c413bccceedd967f9616a`  
+		Last Modified: Wed, 02 Dec 2026 20:10:39 GMT  
+		Size: 15.5 KB (15462 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-26-slim`
@@ -5194,7 +5194,7 @@ $ docker pull openjdk@sha256:6ad73428d416ff5bf94b49ad211650280dfca124212e2774ba6
 ## `openjdk:28-ea-jdk`
 
 ```console
-$ docker pull openjdk@sha256:fa624f6a90d5d7dd74bfbe3be27547a34fd4172feb2cc968287d9da1436860bd
+$ docker pull openjdk@sha256:e936f85015ba978b6eb51c819caf4286a05fb8b5f8c6057de0a0c71ed64c02a9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5209,142 +5209,142 @@ $ docker pull openjdk@sha256:fa624f6a90d5d7dd74bfbe3be27547a34fd4172feb2cc968287
 ### `openjdk:28-ea-jdk` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-jdk` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-jdk` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-jdk` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6043,7 +6043,7 @@ CMD ["jshell"]
 ## `openjdk:28-ea-jdk-oracle`
 
 ```console
-$ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473b933dc35359e7
+$ docker pull openjdk@sha256:62ff9d379a3a95d6eca7eed841a1e935e692438a7f1a2a26b023930f62ca82ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6056,149 +6056,149 @@ $ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473
 ### `openjdk:28-ea-jdk-oracle` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-jdk-oracle` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-jdk-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-jdk-oracle` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-jdk-oraclelinux10`
 
 ```console
-$ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473b933dc35359e7
+$ docker pull openjdk@sha256:62ff9d379a3a95d6eca7eed841a1e935e692438a7f1a2a26b023930f62ca82ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6211,149 +6211,149 @@ $ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473
 ### `openjdk:28-ea-jdk-oraclelinux10` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-jdk-oraclelinux10` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-jdk-oraclelinux10` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-jdk-oraclelinux10` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-jdk-oraclelinux9`
 
 ```console
-$ docker pull openjdk@sha256:f13d2a1a89b64f25e1028faf35df65f93de3fe7c1c86bd27cca885a0ad524a5f
+$ docker pull openjdk@sha256:a647abb4748f6e3be1524a7cb5564dd102d7a6e32000254ceeba3dae88d26f6c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6366,143 +6366,143 @@ $ docker pull openjdk@sha256:f13d2a1a89b64f25e1028faf35df65f93de3fe7c1c86bd27cca
 ### `openjdk:28-ea-jdk-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:0a698cfae286c6caa7feba0375764e62be1ce090079a95b73527ee4dc33cee81
+$ docker pull openjdk@sha256:2e11d1b423f017799d21b936ea9cf797ed20c326d5208c634697336db1d394d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.9 MB (322879262 bytes)**  
+-	Total Size: **322.9 MB (322878347 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d86a597b73451cebe8f0357e0ddc9fd4c3f34a4f81380a4a7186b76b8dd1e86a`
+-	Image ID: `sha256:64312b2337ec38a1a03d54a253e84b67cb8ab001645fbc8a97ea383abbcb1fcf`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:28:05 GMT
+# Wed, 02 Dec 2026 19:53:25 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:28:05 GMT
+# Wed, 02 Dec 2026 19:53:25 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:34:17 GMT
+# Wed, 02 Dec 2026 20:11:24 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:33862e5ceb0800fad63d1008add0a685c61ff1cfa22e73c813a4c9c69a6ad49d`  
-		Last Modified: Mon, 23 Nov 2026 23:28:16 GMT  
-		Size: 40.0 MB (39952172 bytes)  
+	-	`sha256:a10cef8c7bbc07e6fad1c088393fcda71f448a9909b530a1e3483b42bf0a2126`  
+		Last Modified: Wed, 02 Dec 2026 19:53:35 GMT  
+		Size: 40.0 MB (39953422 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:79512b23bc1c634fce3aafcd34a927a04a377f2dfe4a33f8aaa95c028a34e8b2`  
-		Last Modified: Mon, 30 Nov 2026 22:35:00 GMT  
-		Size: 38.3 MB (38303159 bytes)  
+	-	`sha256:ca34c102d01e31d50f1d2cbfdfd5f9f8f9464daa821c7357c94781a2c89129dd`  
+		Last Modified: Wed, 02 Dec 2026 20:12:00 GMT  
+		Size: 38.3 MB (38301039 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03e873f76f3758d77d4a7d96a1c84949c9c2ae215b33ff3c0986ab34678c8d87`  
-		Last Modified: Mon, 30 Nov 2026 22:35:04 GMT  
-		Size: 244.6 MB (244623931 bytes)  
+	-	`sha256:f721fb602824ca2f7adc2477132963f1e9edb1a498ef5d64d1ac8d0836f7d8b8`  
+		Last Modified: Wed, 02 Dec 2026 20:12:04 GMT  
+		Size: 244.6 MB (244623886 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-jdk-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:1c7be9538f24b91696b5286979b7531c6123e2cdb8f1f4dd21d1cc15f1aed5f7
+$ docker pull openjdk@sha256:cd2a6ddb84aee9cea651c183cecb901da8a481a1d6747d34b6f0b087eeca8ba5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.7 MB (3654203 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4e05c69eb595cf3aaba198b9c1141fe272b8f21b8a4a196438490e99dab6502`
+-	Image ID: `sha256:e6ac63e177cac0f39b728d02dcd92e13fe03fff170f5ae757541f755992ee6be`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5bcaa0a2c790a0b47672cc769b1e79e52c00ec288d1134d8f401b4a368ef4ea0`  
-		Last Modified: Mon, 30 Nov 2026 22:34:58 GMT  
+	-	`sha256:a194cf26acd4b28d3a1d644c72c5d1be92381de8cf0b10d303b4af2ed413c134`  
+		Last Modified: Wed, 02 Dec 2026 20:11:59 GMT  
 		Size: 3.6 MB (3638860 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4b408bd64569ec3b2946b78694ffd0ac2eda3d2aa159824acf3eadfc0af3c9ab`  
-		Last Modified: Mon, 30 Nov 2026 22:34:58 GMT  
+	-	`sha256:6c5fd22ea75e5a4e7a021dd4e68f62de9e0faa11ff73c4eb5cbcb8b0a4b6ea97`  
+		Last Modified: Wed, 02 Dec 2026 20:11:58 GMT  
 		Size: 15.3 KB (15343 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-jdk-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:941eb30a8899ca305cdcedb153869e96f15863dbe93cf2dccfa2e7444c7538ab
+$ docker pull openjdk@sha256:4e4ccd332726cb2bde516ea13b87a101814ce6cd72bddbfcf7c499973954afe3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.8 MB (319810279 bytes)**  
+-	Total Size: **319.8 MB (319806374 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e8693603edd90ced59a92cd251bc226d07c497b78c825440ce5550c7a785b3bc`
+-	Image ID: `sha256:ba80bd3ded970d0d63e8da33d668384531eaf0a7b40b9cf82a2c9de3be9ad440`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:56 GMT
+# Wed, 02 Dec 2026 19:53:12 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:56 GMT
+# Wed, 02 Dec 2026 19:53:12 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:35:34 GMT
+# Wed, 02 Dec 2026 20:09:58 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:417cdca15a600d512dcff11d2b366223724adbe60562114464784b1662bee681`  
-		Last Modified: Mon, 23 Nov 2026 23:27:06 GMT  
-		Size: 38.5 MB (38494185 bytes)  
+	-	`sha256:c3e37fcae954c257350ca6315e9f5ce6a64d0bc30a834d2916ba50b28a65bb59`  
+		Last Modified: Wed, 02 Dec 2026 19:53:23 GMT  
+		Size: 38.5 MB (38492605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac8bae388b2df6f1b2b50f039be958cd99e111228432d74d1523b2aa4dcafef4`  
-		Last Modified: Mon, 30 Nov 2026 22:36:15 GMT  
-		Size: 38.7 MB (38697220 bytes)  
+	-	`sha256:883fd5bf9ed7fadd3de9b68e585afe37a1c46934b1d21fcaae66b7b8b313b81c`  
+		Last Modified: Wed, 02 Dec 2026 20:10:41 GMT  
+		Size: 38.7 MB (38695024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f549bdf42a6e494a0dfe4f9c088f91b9b84878264653d9928ed278ebd860cccc`  
-		Last Modified: Mon, 30 Nov 2026 22:36:19 GMT  
-		Size: 242.6 MB (242618874 bytes)  
+	-	`sha256:5a19d07434a643e7976e04cafb5c756dd93a8c037ba2590beeca72f2c039c7e7`  
+		Last Modified: Wed, 02 Dec 2026 20:10:45 GMT  
+		Size: 242.6 MB (242618745 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-jdk-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:442f3a3eaf0eef2087928ed18da2274e5278546795851f0da3a9dedcbf6c4b20
+$ docker pull openjdk@sha256:80d08e04471d29c133ddc271540cae814f23f03f4b84baa48e0a64a0980db520
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3651931 bytes)**  
+-	Total Size: **3.7 MB (3651932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b3ded14016c7eb40973f99d45c2a34973e490e417f86ecd0276291fe68fae4c9`
+-	Image ID: `sha256:1e161567570775c3cd5cdf4ae0d36f569a3810786f8d564eecb2075a5d81fda9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ccb473fb5041a576116708865682766e2ca1565b14066c7ee41f38bdc12285b0`  
-		Last Modified: Mon, 30 Nov 2026 22:36:14 GMT  
+	-	`sha256:da3f1e4e48a8c49a48008c7c2d6d6e7ecd5b8b13cb99f81691f85de3174ac2f4`  
+		Last Modified: Wed, 02 Dec 2026 20:10:39 GMT  
 		Size: 3.6 MB (3636470 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:72a0665221e4fc7d87d00847871c7da9478ebcb45997ac37ed83ce0436ef624f`  
-		Last Modified: Mon, 30 Nov 2026 22:36:13 GMT  
-		Size: 15.5 KB (15461 bytes)  
+	-	`sha256:4f799f55aeedf584b5a5c8a7f3935a74b3b4ab1c7e0c413bccceedd967f9616a`  
+		Last Modified: Wed, 02 Dec 2026 20:10:39 GMT  
+		Size: 15.5 KB (15462 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-jdk-slim`
@@ -7854,7 +7854,7 @@ CMD ["jshell"]
 ## `openjdk:28-ea-oracle`
 
 ```console
-$ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473b933dc35359e7
+$ docker pull openjdk@sha256:62ff9d379a3a95d6eca7eed841a1e935e692438a7f1a2a26b023930f62ca82ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7867,149 +7867,149 @@ $ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473
 ### `openjdk:28-ea-oracle` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-oracle` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-oracle` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-oraclelinux10`
 
 ```console
-$ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473b933dc35359e7
+$ docker pull openjdk@sha256:62ff9d379a3a95d6eca7eed841a1e935e692438a7f1a2a26b023930f62ca82ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8022,149 +8022,149 @@ $ docker pull openjdk@sha256:15631efe73282e7e0cecb4fb2be97d47807c1f95c787e924473
 ### `openjdk:28-ea-oraclelinux10` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:9ddf7bb368e1bf925206f38c24b6ab5a044cb78c9eaa83ac4df9fae588e648dd
+$ docker pull openjdk@sha256:ba99cc91ea0ec73da81ac74c0ce30d4f125c1d577aa35de678b9b367e30152bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.0 MB (321951383 bytes)**  
+-	Total Size: **322.0 MB (321981353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53fdcc71708f22beb565eb435e900b3ab525c1ed7853ec1dfa5a045a38f29ebe`
+-	Image ID: `sha256:da4ebb5f16c1a67b9eca066b46d495cd515c334b118bbed8e4165da240496c6a`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 ADD oraclelinux-10-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:49 GMT
+# Wed, 02 Dec 2026 19:53:23 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:51 GMT
+# Wed, 02 Dec 2026 20:10:55 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:05 GMT
+# Wed, 02 Dec 2026 20:11:13 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:e8357e9f1788d50d2e0070e1410e6f4f83befb65112b5c98f50518b6c919f036`  
-		Last Modified: Mon, 23 Nov 2026 23:26:59 GMT  
-		Size: 37.6 MB (37634047 bytes)  
+	-	`sha256:50880b4e59f0c9db3459ff4297ad39a86b3a2ffbb51ea8e54537c260b83daa58`  
+		Last Modified: Wed, 02 Dec 2026 19:53:34 GMT  
+		Size: 37.7 MB (37655809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f89d626db29c2955288aa7e275d9a8057809d0f6402f76ca4d14d50767dba69b`  
-		Last Modified: Mon, 30 Nov 2026 22:34:45 GMT  
-		Size: 39.7 MB (39693310 bytes)  
+	-	`sha256:0e3011941f9f5bdc2a6a8e5f0aee73ea5cbb5bacd61c933be27ea8ebd0d5052f`  
+		Last Modified: Wed, 02 Dec 2026 20:11:38 GMT  
+		Size: 39.7 MB (39701491 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ee0ae329a6206ad2cb84c5b9d5e0b98a23e5dccc87eb7159fe794e0e8b186072`  
-		Last Modified: Mon, 30 Nov 2026 22:34:51 GMT  
-		Size: 244.6 MB (244624026 bytes)  
+	-	`sha256:24abb74dce44dff2fbaef6f240b72e7ed1dde6385d8216c728314f7106e0066b`  
+		Last Modified: Wed, 02 Dec 2026 20:11:43 GMT  
+		Size: 244.6 MB (244624053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-oraclelinux10` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:7240392cf17d1a606f1cd26665301cf03d18eafbd7a4116216cd56201f828aa3
+$ docker pull openjdk@sha256:1c38fe80deb55e24de555da72343c3a9aa1be8fb42306259ff4e996db9fe9ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2397044 bytes)**  
+-	Total Size: **2.4 MB (2397140 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:443c920b2aed18845cb008310771464a6cc0e6e7f1a7109550ca7fe9f6c527dc`
+-	Image ID: `sha256:509e58041d1eaff2789aee22fac993b67a5fc85f04af05df1ee78b38ad8ccb1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1d6d6b2200509bd6012e61193212fa847db24b410de4e210a3d14bc851157b1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:35 GMT  
-		Size: 2.4 MB (2378580 bytes)  
+	-	`sha256:43c640516adb872ec41badc64bffc46cd5f3c873ff5788a970aaa414247f8158`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
+		Size: 2.4 MB (2378676 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:09f9046b92932385aa1239ebc470423f08b66da9778c0727af89d6b5af5186a8`  
-		Last Modified: Mon, 30 Nov 2026 22:34:33 GMT  
+	-	`sha256:e6a2e5354d64a4554c6e57fc5c854aefa37e9c97b2cb415042ea6edc70e715e8`  
+		Last Modified: Wed, 02 Dec 2026 20:11:36 GMT  
 		Size: 18.5 KB (18464 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-oraclelinux10` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:3df9c54eb2ecb8128b78767cf09671e1c3471987d8c2a84c946718901a51a068
+$ docker pull openjdk@sha256:4b835128b18a930fdbb32f6a83a4621684572c753ab5165c2b702f736d21143a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.5 MB (318470611 bytes)**  
+-	Total Size: **318.5 MB (318517778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ade638c534a18f2fb74718b336624ae240ab35a5662b2968051e13fe3a420245`
+-	Image ID: `sha256:d29fecd87542e759bbe58d68a63d0151a43d43a4ba9f54b4e474b602c0d67666`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 ADD oraclelinux-10-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:38 GMT
+# Wed, 02 Dec 2026 19:52:36 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:33:02 GMT
+# Wed, 02 Dec 2026 20:09:13 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 		dejavu-sans-fonts 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:02 GMT
+# Wed, 02 Dec 2026 20:09:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:b8638bf1dd652500e04f45c2c4c7438e6674f38c50c59bd8901e6bb350edcd39`  
-		Last Modified: Mon, 23 Nov 2026 23:26:48 GMT  
-		Size: 36.1 MB (36097882 bytes)  
+	-	`sha256:815dd252e6cdf6fa8679f0d1961b6b6178ef991da42b1ae23fa0d63e28e615bc`  
+		Last Modified: Wed, 02 Dec 2026 19:52:47 GMT  
+		Size: 36.1 MB (36118361 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a64de8c66c2cc91f371f5a294553178d93d59a06f74565363ad458340a0c2a1`  
-		Last Modified: Mon, 30 Nov 2026 22:34:28 GMT  
-		Size: 39.8 MB (39753858 bytes)  
+	-	`sha256:17e4ff95804a67f3fd93f6b86783d6558da83054de41d87b3de8851255748d4e`  
+		Last Modified: Wed, 02 Dec 2026 20:09:53 GMT  
+		Size: 39.8 MB (39780502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:535f68753cbfce69e27947a8aca51ed9511c40ed2b73371a1e5984eb764c84a9`  
-		Last Modified: Mon, 30 Nov 2026 22:34:32 GMT  
-		Size: 242.6 MB (242618871 bytes)  
+	-	`sha256:29db4ce6ca3c8b2a30edc46873473f88e88e8d9dbe347787fd4c2358d4da4fcb`  
+		Last Modified: Wed, 02 Dec 2026 20:09:58 GMT  
+		Size: 242.6 MB (242618915 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-oraclelinux10` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:3b7214c46efa624d71e66635ded5cdf6a4b77a31ecd5f1879cf4894e9948133f
+$ docker pull openjdk@sha256:ae436918c5701445a6d81a0f39ac54f1e2c3d8da701cbe6c2e78fdce798e7cba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2396787 bytes)**  
+-	Total Size: **2.4 MB (2396883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ca78643ff358decea33d47e868046af09d137cd30ae741ce59f23b1561f07bb`
+-	Image ID: `sha256:f36e3d1c872ec9ccf197d489ffa9b0660daf640e4d6901a6433695dd3bc3a487`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0cee897f7127cbea88d4ef6448531af9bbcab7e4518686822b003540572c5d5`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
-		Size: 2.4 MB (2378108 bytes)  
+	-	`sha256:350df605ea9fd7cde940b19aa2975dd0a48c4a6361aa90f562ef4a9e77355da3`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
+		Size: 2.4 MB (2378204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d1fe40c09276afb3240f92b3a266fb8aa4e561e8b2f310f61a2b9e7b4e642667`  
-		Last Modified: Mon, 30 Nov 2026 22:34:26 GMT  
+	-	`sha256:9e7592f6f779aae2f4571a30c3152d098780e1456019f3e8af6b62ef8d45476d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:52 GMT  
 		Size: 18.7 KB (18679 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-oraclelinux9`
 
 ```console
-$ docker pull openjdk@sha256:f13d2a1a89b64f25e1028faf35df65f93de3fe7c1c86bd27cca885a0ad524a5f
+$ docker pull openjdk@sha256:a647abb4748f6e3be1524a7cb5564dd102d7a6e32000254ceeba3dae88d26f6c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8177,143 +8177,143 @@ $ docker pull openjdk@sha256:f13d2a1a89b64f25e1028faf35df65f93de3fe7c1c86bd27cca
 ### `openjdk:28-ea-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:0a698cfae286c6caa7feba0375764e62be1ce090079a95b73527ee4dc33cee81
+$ docker pull openjdk@sha256:2e11d1b423f017799d21b936ea9cf797ed20c326d5208c634697336db1d394d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.9 MB (322879262 bytes)**  
+-	Total Size: **322.9 MB (322878347 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d86a597b73451cebe8f0357e0ddc9fd4c3f34a4f81380a4a7186b76b8dd1e86a`
+-	Image ID: `sha256:64312b2337ec38a1a03d54a253e84b67cb8ab001645fbc8a97ea383abbcb1fcf`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:28:05 GMT
+# Wed, 02 Dec 2026 19:53:25 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:28:05 GMT
+# Wed, 02 Dec 2026 19:53:25 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:34:17 GMT
+# Wed, 02 Dec 2026 20:11:24 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:34:32 GMT
+# Wed, 02 Dec 2026 20:11:37 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:33862e5ceb0800fad63d1008add0a685c61ff1cfa22e73c813a4c9c69a6ad49d`  
-		Last Modified: Mon, 23 Nov 2026 23:28:16 GMT  
-		Size: 40.0 MB (39952172 bytes)  
+	-	`sha256:a10cef8c7bbc07e6fad1c088393fcda71f448a9909b530a1e3483b42bf0a2126`  
+		Last Modified: Wed, 02 Dec 2026 19:53:35 GMT  
+		Size: 40.0 MB (39953422 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:79512b23bc1c634fce3aafcd34a927a04a377f2dfe4a33f8aaa95c028a34e8b2`  
-		Last Modified: Mon, 30 Nov 2026 22:35:00 GMT  
-		Size: 38.3 MB (38303159 bytes)  
+	-	`sha256:ca34c102d01e31d50f1d2cbfdfd5f9f8f9464daa821c7357c94781a2c89129dd`  
+		Last Modified: Wed, 02 Dec 2026 20:12:00 GMT  
+		Size: 38.3 MB (38301039 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03e873f76f3758d77d4a7d96a1c84949c9c2ae215b33ff3c0986ab34678c8d87`  
-		Last Modified: Mon, 30 Nov 2026 22:35:04 GMT  
-		Size: 244.6 MB (244623931 bytes)  
+	-	`sha256:f721fb602824ca2f7adc2477132963f1e9edb1a498ef5d64d1ac8d0836f7d8b8`  
+		Last Modified: Wed, 02 Dec 2026 20:12:04 GMT  
+		Size: 244.6 MB (244623886 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:1c7be9538f24b91696b5286979b7531c6123e2cdb8f1f4dd21d1cc15f1aed5f7
+$ docker pull openjdk@sha256:cd2a6ddb84aee9cea651c183cecb901da8a481a1d6747d34b6f0b087eeca8ba5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.7 MB (3654203 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4e05c69eb595cf3aaba198b9c1141fe272b8f21b8a4a196438490e99dab6502`
+-	Image ID: `sha256:e6ac63e177cac0f39b728d02dcd92e13fe03fff170f5ae757541f755992ee6be`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5bcaa0a2c790a0b47672cc769b1e79e52c00ec288d1134d8f401b4a368ef4ea0`  
-		Last Modified: Mon, 30 Nov 2026 22:34:58 GMT  
+	-	`sha256:a194cf26acd4b28d3a1d644c72c5d1be92381de8cf0b10d303b4af2ed413c134`  
+		Last Modified: Wed, 02 Dec 2026 20:11:59 GMT  
 		Size: 3.6 MB (3638860 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4b408bd64569ec3b2946b78694ffd0ac2eda3d2aa159824acf3eadfc0af3c9ab`  
-		Last Modified: Mon, 30 Nov 2026 22:34:58 GMT  
+	-	`sha256:6c5fd22ea75e5a4e7a021dd4e68f62de9e0faa11ff73c4eb5cbcb8b0a4b6ea97`  
+		Last Modified: Wed, 02 Dec 2026 20:11:58 GMT  
 		Size: 15.3 KB (15343 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:28-ea-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:941eb30a8899ca305cdcedb153869e96f15863dbe93cf2dccfa2e7444c7538ab
+$ docker pull openjdk@sha256:4e4ccd332726cb2bde516ea13b87a101814ce6cd72bddbfcf7c499973954afe3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.8 MB (319810279 bytes)**  
+-	Total Size: **319.8 MB (319806374 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e8693603edd90ced59a92cd251bc226d07c497b78c825440ce5550c7a785b3bc`
+-	Image ID: `sha256:ba80bd3ded970d0d63e8da33d668384531eaf0a7b40b9cf82a2c9de3be9ad440`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 23:26:56 GMT
+# Wed, 02 Dec 2026 19:53:12 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 23 Nov 2026 23:26:56 GMT
+# Wed, 02 Dec 2026 19:53:12 GMT
 CMD ["/bin/bash"]
-# Mon, 30 Nov 2026 22:35:34 GMT
+# Wed, 02 Dec 2026 20:09:58 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV JAVA_HOME=/usr/java/openjdk-28
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV PATH=/usr/java/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:35:49 GMT
+# Wed, 02 Dec 2026 20:10:14 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:417cdca15a600d512dcff11d2b366223724adbe60562114464784b1662bee681`  
-		Last Modified: Mon, 23 Nov 2026 23:27:06 GMT  
-		Size: 38.5 MB (38494185 bytes)  
+	-	`sha256:c3e37fcae954c257350ca6315e9f5ce6a64d0bc30a834d2916ba50b28a65bb59`  
+		Last Modified: Wed, 02 Dec 2026 19:53:23 GMT  
+		Size: 38.5 MB (38492605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac8bae388b2df6f1b2b50f039be958cd99e111228432d74d1523b2aa4dcafef4`  
-		Last Modified: Mon, 30 Nov 2026 22:36:15 GMT  
-		Size: 38.7 MB (38697220 bytes)  
+	-	`sha256:883fd5bf9ed7fadd3de9b68e585afe37a1c46934b1d21fcaae66b7b8b313b81c`  
+		Last Modified: Wed, 02 Dec 2026 20:10:41 GMT  
+		Size: 38.7 MB (38695024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f549bdf42a6e494a0dfe4f9c088f91b9b84878264653d9928ed278ebd860cccc`  
-		Last Modified: Mon, 30 Nov 2026 22:36:19 GMT  
-		Size: 242.6 MB (242618874 bytes)  
+	-	`sha256:5a19d07434a643e7976e04cafb5c756dd93a8c037ba2590beeca72f2c039c7e7`  
+		Last Modified: Wed, 02 Dec 2026 20:10:45 GMT  
+		Size: 242.6 MB (242618745 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:442f3a3eaf0eef2087928ed18da2274e5278546795851f0da3a9dedcbf6c4b20
+$ docker pull openjdk@sha256:80d08e04471d29c133ddc271540cae814f23f03f4b84baa48e0a64a0980db520
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3651931 bytes)**  
+-	Total Size: **3.7 MB (3651932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b3ded14016c7eb40973f99d45c2a34973e490e417f86ecd0276291fe68fae4c9`
+-	Image ID: `sha256:1e161567570775c3cd5cdf4ae0d36f569a3810786f8d564eecb2075a5d81fda9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ccb473fb5041a576116708865682766e2ca1565b14066c7ee41f38bdc12285b0`  
-		Last Modified: Mon, 30 Nov 2026 22:36:14 GMT  
+	-	`sha256:da3f1e4e48a8c49a48008c7c2d6d6e7ecd5b8b13cb99f81691f85de3174ac2f4`  
+		Last Modified: Wed, 02 Dec 2026 20:10:39 GMT  
 		Size: 3.6 MB (3636470 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:72a0665221e4fc7d87d00847871c7da9478ebcb45997ac37ed83ce0436ef624f`  
-		Last Modified: Mon, 30 Nov 2026 22:36:13 GMT  
-		Size: 15.5 KB (15461 bytes)  
+	-	`sha256:4f799f55aeedf584b5a5c8a7f3935a74b3b4ab1c7e0c413bccceedd967f9616a`  
+		Last Modified: Wed, 02 Dec 2026 20:10:39 GMT  
+		Size: 15.5 KB (15462 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `openjdk:28-ea-slim`
