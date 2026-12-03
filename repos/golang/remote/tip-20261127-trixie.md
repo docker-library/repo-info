@@ -1,11 +1,11 @@
 ## `golang:tip-20261127-trixie`
 
 ```console
-$ docker pull golang@sha256:04eaf662323dc92f4813a86f6b0e3d4fb87c78bacd727f2d18e7259ad504049b
+$ docker pull golang@sha256:e98df1ff88944bfc715dcdc9384e9c2fc0dd9ceb766879822f9f2c8295be3140
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v7
@@ -15,6 +15,8 @@ $ docker pull golang@sha256:04eaf662323dc92f4813a86f6b0e3d4fb87c78bacd727f2d18e7
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -462,6 +464,95 @@ $ docker pull golang@sha256:4429e902c48b603d92258feac1ad694686b1554460a3a7e8a0e2
 	-	`sha256:1011a1b71303b506333f510404faa402d83af1cc102ea3e7a54e9b4967802ed4`  
 		Last Modified: Tue, 01 Dec 2026 18:36:00 GMT  
 		Size: 28.6 KB (28564 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `golang:tip-20261127-trixie` - linux; riscv64
+
+```console
+$ docker pull golang@sha256:839f154834ff244307ddd44daf7569eee0c01e99fe54d3b1493dc24a487fc5c7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **377.2 MB (377229198 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:0b09dfa32ca4de16832bb08e55580886daf9abaad3410da76da01ee84447fe15`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
+# Fri, 27 Nov 2026 01:31:07 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
+# Sun, 29 Nov 2026 14:05:22 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
+# Mon, 30 Nov 2026 22:45:14 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkg-config 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 03 Dec 2026 07:09:38 GMT
+ENV GOTOOLCHAIN=local
+# Thu, 03 Dec 2026 07:09:38 GMT
+ENV GOPATH=/go
+# Thu, 03 Dec 2026 07:09:38 GMT
+ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 03 Dec 2026 07:09:38 GMT
+COPY /target/ / # buildkit
+# Thu, 03 Dec 2026 07:09:57 GMT
+RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
+# Thu, 03 Dec 2026 07:09:57 GMT
+WORKDIR /go
+```
+
+-	Layers:
+	-	`sha256:7e2a264f16d9da2cf2c29cfb971a35bc9c10b3f0d4b549dcc67cdd18cd01a72c`  
+		Last Modified: Tue, 24 Nov 2026 03:55:41 GMT  
+		Size: 47.9 MB (47895133 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cb165eb7e07c013a4b9d841a7203b137b6a1f04a59aadf7c4ffec67bf25e1168`  
+		Last Modified: Fri, 27 Nov 2026 01:32:46 GMT  
+		Size: 25.0 MB (24980739 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9d10685237f843acf6b79aac581466b2aa4b9344ab3b4974d5d4902611274f2c`  
+		Last Modified: Sun, 29 Nov 2026 14:09:04 GMT  
+		Size: 66.7 MB (66711939 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b5694cf033dfb12d744b3faf52c7e4dd43436dd68f1461d96d8823d26454bc45`  
+		Last Modified: Mon, 30 Nov 2026 22:53:52 GMT  
+		Size: 132.0 MB (131994574 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a5d48f4d57bfc675b1d3cc8628ad1f12f431a76ff0094a8455c890bb337c39cf`  
+		Last Modified: Thu, 03 Dec 2026 07:17:21 GMT  
+		Size: 105.6 MB (105646655 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:746b3c67ad9f584daaae3d96b3a80ba223540861635700e1cad2ac0577c1a9c1`  
+		Last Modified: Thu, 03 Dec 2026 07:17:03 GMT  
+		Size: 126.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `golang:tip-20261127-trixie` - unknown; unknown
+
+```console
+$ docker pull golang@sha256:377cbb748137501bd91db7fde17164b7a49f062f633523d40f1029aafdf8473f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **10.9 MB (10893049 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e621e2cbdb53be83d1e413f1fb6680fcbff2e560303ae3fae661255237e63019`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:86a142a2c08a56c457be8c70881be5b3dc749582eec965ae040b79d666db6859`  
+		Last Modified: Thu, 03 Dec 2026 07:17:06 GMT  
+		Size: 10.9 MB (10864307 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:6ef97a3ff4e6d82c7e20fe99c354ef49f6a317e7cfd40394252337f74b46fd15`  
+		Last Modified: Thu, 03 Dec 2026 07:17:03 GMT  
+		Size: 28.7 KB (28742 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `golang:tip-20261127-trixie` - linux; s390x
