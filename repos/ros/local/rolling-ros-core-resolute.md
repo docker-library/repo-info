@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:1fbe7cbb4e79817f0efa7e048550e5e9b79ed225ceaf70924de29bf982b38ad8`
-- Created: `2026-11-11T23:39:22.556652041Z`
-- Virtual Size: ~ 586.43 Mb  
+- Image ID: `sha256:8d30f837e8230cc1eb54c4c1f6cdd5c13b31e9827252980d772618c63e40c9fc`
+- Created: `2026-12-02T05:22:52.321137374Z`
+- Virtual Size: ~ 586.56 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/ros_entrypoint.sh"]`
@@ -15,7 +15,7 @@
   - `LC_ALL=C.UTF-8`
   - `ROS_DISTRO=rolling`
 - Labels:
-  - `org.opencontainers.image.created=2026-11-06T10:28:50.132595+00:00`
+  - `org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00`
   - `org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
@@ -244,11 +244,11 @@ $ apt-get source -qq --print-uris bzip2=1.0.8-6ubuntu0.1
 'http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8-6ubuntu0.1.dsc' bzip2_1.0.8-6ubuntu0.1.dsc 1691 SHA512:5e52a7b104a5c4267807bcf811bb94862d25faed66398bb03190ca09be6210ae5475bce15c5fa585e20503597aad0bfd6d3f5150456eb8e2dd52bd78bcc5e2ac
 ```
 
-### `dpkg` source package: `ca-certificates=20260816ubuntu0.26.04.2`
+### `dpkg` source package: `ca-certificates=20261130ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `ca-certificates=20260816ubuntu0.26.04.2`
+- `ca-certificates=20261130ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/ca-certificates/copyright`)
 
@@ -259,9 +259,9 @@ Licenses: (parsed from: `/usr/share/doc/ca-certificates/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris ca-certificates=20260816ubuntu0.26.04.2
-'http://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.26.04.2.tar.xz' ca-certificates_20260816ubuntu0.26.04.2.tar.xz 274288 SHA512:1bebf27387b9f40d41ee9bf5fedee1456f737f6159bdd945cd597e4f8b6b4f694d27a742d353daa07269f57b25e5a5db17a889f57e4b23f899d56d880b000b08
-'http://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.26.04.2.dsc' ca-certificates_20260816ubuntu0.26.04.2.dsc 1876 SHA512:c8b1031dd352c77380e9a10f05d54475e50d6fe854b817136e243f9e229c35a9377b7d3f3c9ec1d3996aa317070c608390d5bad9e1c12c52d81865137d7c11f5
+$ apt-get source -qq --print-uris ca-certificates=20261130ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.26.04.1.tar.xz' ca-certificates_20261130ubuntu0.26.04.1.tar.xz 268772 SHA512:ab611c4c5a2e356a48a396cc32e6e9c2fc129dd84f019615c73892e8b1963a92862465118f6b89cbf4c26f2b766bab181c904c6111d0d42de38bcbb907a11344
+'http://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.26.04.1.dsc' ca-certificates_20261130ubuntu0.26.04.1.dsc 1876 SHA512:1593f286160a1b2afaaf0f236ae7532f5d778e632ca72e5056506754bcd50d2c835ebc186216cf1389e7a87ffef61b1651113141f7c8d51eeaf03b485af79768
 ```
 
 ### `dpkg` source package: `cdebconf=0.280ubuntu1`
@@ -432,12 +432,12 @@ $ apt-get source -qq --print-uris curl=8.18.0-1ubuntu2.8
 'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.8.dsc' curl_8.18.0-1ubuntu2.8.dsc 3270 SHA512:6211ab001fc394e7903b0932fe00916e2ffbf802f1df9c94378d4b819b702ed04d24a97b02aab1fe6b22a18ae81851e41ce60e3c85a34aa1f5c5156587c289f8
 ```
 
-### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-9ubuntu3`
+### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-9ubuntu3.1`
 
 Binary Packages:
 
-- `libsasl2-2:amd64=2.1.28+dfsg1-9ubuntu3`
-- `libsasl2-modules-db:amd64=2.1.28+dfsg1-9ubuntu3`
+- `libsasl2-2:amd64=2.1.28+dfsg1-9ubuntu3.1`
+- `libsasl2-modules-db:amd64=2.1.28+dfsg1-9ubuntu3.1`
 
 Licenses: (parsed from: `/usr/share/doc/libsasl2-2/copyright`, `/usr/share/doc/libsasl2-modules-db/copyright`)
 
@@ -461,10 +461,10 @@ Licenses: (parsed from: `/usr/share/doc/libsasl2-2/copyright`, `/usr/share/doc/l
 Source:
 
 ```console
-$ apt-get source -qq --print-uris cyrus-sasl2=2.1.28+dfsg1-9ubuntu3
-'http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1.orig.tar.xz' cyrus-sasl2_2.1.28+dfsg1.orig.tar.xz 794540 SHA256:e796a5d85d1a85e1b433d43504e467f9075c7ebc0b45730a3996cf11b1deada4
-'http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1-9ubuntu3.debian.tar.xz' cyrus-sasl2_2.1.28+dfsg1-9ubuntu3.debian.tar.xz 99600 SHA256:1941b432c3f4ad491b4394977a3ea3994e9d248ff4b8ffa0bcc8c0bec7c5f07f
-'http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1-9ubuntu3.dsc' cyrus-sasl2_2.1.28+dfsg1-9ubuntu3.dsc 3668 SHA256:31f3078127eb019aa785f1f32e9b0ae176738ce53e41762b18162f1d3a9d2443
+$ apt-get source -qq --print-uris cyrus-sasl2=2.1.28+dfsg1-9ubuntu3.1
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1.orig.tar.xz' cyrus-sasl2_2.1.28+dfsg1.orig.tar.xz 794540 SHA512:e94075d09b38a50138b782323de286deb7b15008064f07df4fa682e94367e829d9bfafef48d5478f730fef8fde536bcc6d54cab0452b76473a3c620b3dc18fa2
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1-9ubuntu3.1.debian.tar.xz' cyrus-sasl2_2.1.28+dfsg1-9ubuntu3.1.debian.tar.xz 100080 SHA512:20c2ee20ed92ff1e2bc52bcb66a6cd7fb00f9d6aba47caed45fb2819cc0cffd3edac8ba0b23cbf089480f42b4c967d60b2819272a0c8a9a2d5085707c07f746e
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2bdfsg1-9ubuntu3.1.dsc' cyrus-sasl2_2.1.28+dfsg1-9ubuntu3.1.dsc 3741 SHA512:a2b88fbe02426fdfb2b7bac4ad01c7eed87ccae738e5a04f84b8f5ad24f3b362a62508fc01646f1dd0a20c7d94fe773793bb2124876fd659f88b8b2679b09913
 ```
 
 ### `dpkg` source package: `dash=0.5.12-12ubuntu3`
@@ -674,20 +674,25 @@ $ apt-get source -qq --print-uris empy=4.2.1-1
 'http://archive.ubuntu.com/ubuntu/pool/universe/e/empy/empy_4.2.1-1.debian.tar.xz' empy_4.2.1-1.debian.tar.xz 12064 SHA256:008aa39c6b1d3e5f3996dd34e11323707baba2482112a40bbac0dc4166d72b77
 ```
 
-### `dpkg` source package: `expat=2.7.4-1ubuntu0.2`
+### `dpkg` source package: `expat=2.7.4-1ubuntu0.4`
 
 Binary Packages:
 
-- `libexpat1:amd64=2.7.4-1ubuntu0.2`
-- `libexpat1-dev:amd64=2.7.4-1ubuntu0.2`
+- `libexpat1:amd64=2.7.4-1ubuntu0.4`
+- `libexpat1-dev:amd64=2.7.4-1ubuntu0.4`
 
 Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`, `/usr/share/doc/libexpat1-dev/copyright`)
 
 - `MIT`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris expat=2.7.4-1ubuntu0.4
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.7.4.orig.tar.gz' expat_2.7.4.orig.tar.gz 8448897 SHA512:0e157ce875ec993b4e495e0cd04979109c1f0f0dbfa707c113d9b4ed243c668fce20e5ef79ff8df2f30587cc182a0254794b2fb9bb53f938da608ace32903820
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.7.4-1ubuntu0.4.debian.tar.xz' expat_2.7.4-1ubuntu0.4.debian.tar.xz 68128 SHA512:f52244afde9ca7a201bdb8ae489afae7ef7cd1b4bae968f7588809e35fd88414eab112e759f538d52d2a9fbba839f66f88d863b034eaad2af51a3774ed121694
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.7.4-1ubuntu0.4.dsc' expat_2.7.4-1ubuntu0.4.dsc 2085 SHA512:63a0a6a825691823b80077c0b2a34d0dfc4cfcf830175d430c5eeb64ccc0639254f2fe8970acfa5365894ebbb433b62cdf97e761c32826f235d0b4e1d906c28f
+```
 
 ### `dpkg` source package: `findutils=4.10.0-3build2`
 
@@ -936,15 +941,15 @@ $ apt-get source -qq --print-uris gcc-16=16-20260322-1ubuntu1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16-20260322-1ubuntu1.dsc' gcc-16_16-20260322-1ubuntu1.dsc 52875 SHA256:64a579a45be2dafef92bf8e0984223dd1c009df061d2890f584fd8c08f41b2f2
 ```
 
-### `dpkg` source package: `glibc=2.43-2ubuntu2.4`
+### `dpkg` source package: `glibc=2.43-2ubuntu2.7`
 
 Binary Packages:
 
-- `libc-bin=2.43-2ubuntu2.4`
-- `libc-dev-bin=2.43-2ubuntu2.4`
-- `libc-gconv-modules-extra:amd64=2.43-2ubuntu2.4`
-- `libc6:amd64=2.43-2ubuntu2.4`
-- `libc6-dev:amd64=2.43-2ubuntu2.4`
+- `libc-bin=2.43-2ubuntu2.7`
+- `libc-dev-bin=2.43-2ubuntu2.7`
+- `libc-gconv-modules-extra:amd64=2.43-2ubuntu2.7`
+- `libc6:amd64=2.43-2ubuntu2.7`
+- `libc6-dev:amd64=2.43-2ubuntu2.7`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc-dev-bin/copyright`, `/usr/share/doc/libc-gconv-modules-extra/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/libc6-dev/copyright`)
 
@@ -982,9 +987,15 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `Univ-Coimbra`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris glibc=2.43-2ubuntu2.7
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz' glibc_2.43.orig.tar.xz 20297012 SHA512:25765f86bf54a22fc69dd13023ec9be59bd7e1f9d6ea1630cf21851898df2043bb8a01538c4b5fdd06495d0163289362b0768b391b0617f709b89a777168291c
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz.asc' glibc_2.43.orig.tar.xz.asc 1018 SHA512:6e26f0edee146710bcb73c3890c455e8b479009f99d284c43ea695b73bfe45e4ba47d1460300ce8c7496689b0c21a1c77e6359e005957973648b86755160c8f5
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.7.debian.tar.xz' glibc_2.43-2ubuntu2.7.debian.tar.xz 543520 SHA512:f66a3c076d8ecc353d88e3911b29d93772166d568171a08fd1fecd893bed8dd502cc869f62b1d6f0f58639304d023c90bcc0119f6cdb90bcab941a2a430ba66d
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.7.dsc' glibc_2.43-2ubuntu2.7.dsc 9078 SHA512:e07a7964e1f288ad522af37af1608abc4ff06b6d94aa075a5835317194b9f44c497361cd2ce53c1fc5eb96ddccc62747efcfba99952c6430e8cb74d182e6c0eb
+```
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-5ubuntu2`
 
@@ -1293,22 +1304,27 @@ $ apt-get source -qq --print-uris kmod=34.2-2ubuntu2
 'http://archive.ubuntu.com/ubuntu/pool/main/k/kmod/kmod_34.2-2ubuntu2.dsc' kmod_34.2-2ubuntu2.dsc 2531 SHA256:a70cb48c8df89cd532e46bf32669bdc97b60eaa631927426cce543bbc3495f23
 ```
 
-### `dpkg` source package: `krb5=1.22.1-2ubuntu4.1`
+### `dpkg` source package: `krb5=1.22.1-2ubuntu4.3`
 
 Binary Packages:
 
-- `libgssapi-krb5-2:amd64=1.22.1-2ubuntu4.1`
-- `libk5crypto3:amd64=1.22.1-2ubuntu4.1`
-- `libkrb5-3:amd64=1.22.1-2ubuntu4.1`
-- `libkrb5support0:amd64=1.22.1-2ubuntu4.1`
+- `libgssapi-krb5-2:amd64=1.22.1-2ubuntu4.3`
+- `libk5crypto3:amd64=1.22.1-2ubuntu4.3`
+- `libkrb5-3:amd64=1.22.1-2ubuntu4.3`
+- `libkrb5support0:amd64=1.22.1-2ubuntu4.3`
 
 Licenses: (parsed from: `/usr/share/doc/libgssapi-krb5-2/copyright`, `/usr/share/doc/libk5crypto3/copyright`, `/usr/share/doc/libkrb5-3/copyright`, `/usr/share/doc/libkrb5support0/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris krb5=1.22.1-2ubuntu4.3
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1.orig.tar.gz' krb5_1.22.1.orig.tar.gz 8747101 SHA512:c33bfada5e0c035133436031d9818ad97b0ff08578691c832b743c55751a2cf9460501d3cc658ab79655ed7a0f9f4795ba94b363d6b616795d9bdca668825c52
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.3.debian.tar.xz' krb5_1.22.1-2ubuntu4.3.debian.tar.xz 128920 SHA512:b8d51b76d81628a39a5a19be0bdd7dbc3aadb64f4155108087c2af46943da2e31371f60216c2336a0f84ee41983cd57591a3c7f3f3843f16180a3a26bc0b62be
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.3.dsc' krb5_1.22.1-2ubuntu4.3.dsc 3879 SHA512:6103d3e4139d4d56d26baac18b63bd04dbbff36c40c8c8e50c8a4bae9f116647770f8d6baae0c25ae772d81616a4ea6c935071f56e24d6db0664ef0c10b03ad3
+```
 
 ### `dpkg` source package: `lapack=3.12.1-7ubuntu1`
 
@@ -1981,19 +1997,24 @@ $ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-3
 'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-3.debian.tar.xz' libzstd_1.5.7+dfsg-3.debian.tar.xz 23164 SHA256:ada18b02a46878f2f0a845fd003179ab9591f7f96f0b984db06a024ab46ae81f
 ```
 
-### `dpkg` source package: `linux=7.0.0-43.43`
+### `dpkg` source package: `linux=7.0.0-44.44`
 
 Binary Packages:
 
-- `linux-libc-dev:amd64=7.0.0-43.43`
+- `linux-libc-dev:amd64=7.0.0-44.44`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris linux=7.0.0-44.44
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0.orig.tar.gz' linux_7.0.0.orig.tar.gz 254937830 SHA512:d7906686b560bf771c919278f44285e0d646baf20e7a794b17a1759b49c122d373bdfe2069fbe0baa5b57fe49d5b7eb534939cd3cce4ca71d975d1ed1551587a
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-44.44.diff.gz' linux_7.0.0-44.44.diff.gz 6286278 SHA512:9bf7e2dd71aaa6419fdf0c0f2b46be69ba6cf3d24435d9c414895376be8585f1540021a5cbcfa8597e1b77d2e115aa4a21f94ce5ea33c3bfe2dd64ea995dadc3
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-44.44.dsc' linux_7.0.0-44.44.dsc 7845 SHA512:c3a6037cad73c78ac35de03af9956036f039cdb42501f41c9b91a2759353023274ddb0e241b488841b5a9ba70e8387c99db54a56a8bda3cf8fb92410de97abae
+```
 
 ### `dpkg` source package: `lsb-release-minimal=12.1-2build1`
 
@@ -2256,15 +2277,9 @@ Licenses: (parsed from: `/usr/share/doc/libnghttp2-14/copyright`)
 - `MIT`
 - `all-permissive`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris nghttp2=1.68.0-2ubuntu0.2
-'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0.orig.tar.gz' nghttp2_1.68.0.orig.tar.gz 2638098 SHA512:5f9204463b7a97060ff8ca2edbb1576ec194cb8c545bd4b90a3a35d72eb2a1c39bb588f85f7e21bfb31396552e90a47c5c8ecada5273d49b7e81b23d08eb0fa5
-'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0.orig.tar.gz.asc' nghttp2_1.68.0.orig.tar.gz.asc 833 SHA512:93eba11415c29789dac80874b2cb4f6341195f52d2b43ab9a00542bf7bf8c96d4ed776a0f91c8803998e6dea337a0635bc0a93835a5284e921867f6de1fa2581
-'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0-2ubuntu0.2.debian.tar.xz' nghttp2_1.68.0-2ubuntu0.2.debian.tar.xz 18304 SHA512:005674d2bd3f4304e6e3bfc06cb3c6d4a139ff1911000b39fa82b5a5402c115fa9ebcce8619314861ca5c497624897816005705360ea44ae5acf8e4370c0783d
-'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0-2ubuntu0.2.dsc' nghttp2_1.68.0-2ubuntu0.2.dsc 2868 SHA512:92a555c1d22c6fbf74e83f57f40238e5448759bd371a5b1fe1ae636bfdd8dda05fc2010cdf9fd0e74cbdf6dbe3c8e90f5620f66d1b4cf29251a3f3cf4cf56ffc
-```
 
 ### `dpkg` source package: `npth=1.8-3build1`
 
@@ -2395,15 +2410,9 @@ Licenses: (parsed from: `/usr/share/doc/libssl-dev/copyright`, `/usr/share/doc/l
 - `GPL-1`
 - `GPL-1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris openssl=3.5.5-1ubuntu3.7
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5.orig.tar.gz' openssl_3.5.5.orig.tar.gz 53104821 SHA512:7cf0eb91bac175f7fe0adcafef457790d43fe7f98e2d4bef681c2fd5ca365e1fa5b562c645a60ab602365adedf9d91c074624eea66d3d7e155639fc50d5861ec
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5.orig.tar.gz.asc' openssl_3.5.5.orig.tar.gz.asc 833 SHA512:82645f4fb427467b1e52f096ef6c6ccbdaa5aefcd28c8d3149a92f7c7711d0936e1e097f4168db6196809c19f83c1b85068d327cc1f0c5ad9f33d9d3686003d7
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5-1ubuntu3.7.debian.tar.xz' openssl_3.5.5-1ubuntu3.7.debian.tar.xz 194720 SHA512:c8c6d9131240cadab289b494baed0a8683dc51625e232931088434af38b1acb6c97e437a1741f53fc821784834a2bacef5fd8b1c347d4c0283e65e9eec78460e
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5-1ubuntu3.7.dsc' openssl_3.5.5-1ubuntu3.7.dsc 2916 SHA512:1f318111347b6e2ff701e8b9f7b742d31d6c261b7913a76e553ef6a3982d13d469811b594e299b772559231c32e331a77f4bcf78420564b4e1018c2e5f618651
-```
 
 ### `dpkg` source package: `p11-kit=0.26.2-2`
 
@@ -2492,11 +2501,11 @@ $ apt-get source -qq --print-uris pcre2=10.46-1ubuntu0.1
 'http://archive.ubuntu.com/ubuntu/pool/main/p/pcre2/pcre2_10.46-1ubuntu0.1.dsc' pcre2_10.46-1ubuntu0.1.dsc 2371 SHA512:d9863b1389f399bbd864a235a3d739e07a4ac50a5eb19c55c557a56b878054d385698e00f49d0cf1a785774860c129f016e270fbebb9baeef214febb48f0d4f6
 ```
 
-### `dpkg` source package: `perl=5.40.1-7ubuntu0.3`
+### `dpkg` source package: `perl=5.40.1-7ubuntu0.4`
 
 Binary Packages:
 
-- `perl-base=5.40.1-7ubuntu0.3`
+- `perl-base=5.40.1-7ubuntu0.4`
 
 Licenses: (parsed from: `/usr/share/doc/perl-base/copyright`)
 
@@ -2526,9 +2535,15 @@ Licenses: (parsed from: `/usr/share/doc/perl-base/copyright`)
 - `Unicode`
 - `ZLIB`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris perl=5.40.1-7ubuntu0.4
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1.orig-regen-configure.tar.xz' perl_5.40.1.orig-regen-configure.tar.xz 421056 SHA512:933261779f476b0edda581270949c92e8e7dbe4bcaf1417398e708a321cdb748fe329acb703b2e74446cdfb03c20cefcab1eb972b852418ed3ea9b870db1fa86
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1.orig.tar.xz' perl_5.40.1.orig.tar.xz 13930924 SHA512:3ff16b3462ce43ff38dab21b3dfc20f81772b8c9eac19ab96ba2d5e6cbb390e2302fa76c4879f915249357cd11c7ec0d548bcbf3ab2c156df1b9fca95da3f545
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.4.debian.tar.xz' perl_5.40.1-7ubuntu0.4.debian.tar.xz 181612 SHA512:462b62da237358c3dca9c8537d891aa49ef2e7a67cc9500298926f9e92fb73600442d47904fd9328f3ab0e35e8cfe025639c738d47707dab61cb0f166e139d11
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.4.dsc' perl_5.40.1-7ubuntu0.4.dsc 3052 SHA512:ad4cec5d64419273e8f72abe44a2eec1a072d519d48d0b413977dabe9498e66b94c036a65c79f3e6ff154915152f60195b74a612d75aacf43030d027b8f2f5b6
+```
 
 ### `dpkg` source package: `pinentry=1.3.2-3ubuntu1`
 
@@ -3459,11 +3474,11 @@ $ apt-get source -qq --print-uris ros-osrf-pycommon=2.1.7-1
 'http://archive.ubuntu.com/ubuntu/pool/universe/r/ros-osrf-pycommon/ros-osrf-pycommon_2.1.7-1.debian.tar.xz' ros-osrf-pycommon_2.1.7-1.debian.tar.xz 3004 SHA256:a50d34563dfc7fb2d20b5c1c3c0eff5fdfef91129a096a8df033470c62abb534
 ```
 
-### `dpkg` source package: `ros-rolling-action-msgs=2.5.2-1resolute.20261103.162152`
+### `dpkg` source package: `ros-rolling-action-msgs=2.5.2-1resolute.20261201.080846`
 
 Binary Packages:
 
-- `ros-rolling-action-msgs=2.5.2-1resolute.20261103.162152`
+- `ros-rolling-action-msgs=2.5.2-1resolute.20261201.080846`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-action-msgs/copyright`)
 
@@ -3795,11 +3810,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ament-cmake-ros-core/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ament-cmake-ros=0.16.1-1resolute.20261103.170234`
+### `dpkg` source package: `ros-rolling-ament-cmake-ros=0.16.1-1resolute.20261201.092325`
 
 Binary Packages:
 
-- `ros-rolling-ament-cmake-ros=0.16.1-1resolute.20261103.170234`
+- `ros-rolling-ament-cmake-ros=0.16.1-1resolute.20261201.092325`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ament-cmake-ros/copyright`)
 
@@ -4105,11 +4120,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ament-xmllint/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-builtin-interfaces=2.5.2-1resolute.20261103.155714`
+### `dpkg` source package: `ros-rolling-builtin-interfaces=2.5.2-1resolute.20261201.074852`
 
 Binary Packages:
 
-- `ros-rolling-builtin-interfaces=2.5.2-1resolute.20261103.155714`
+- `ros-rolling-builtin-interfaces=2.5.2-1resolute.20261201.074852`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-builtin-interfaces/copyright`)
 
@@ -4133,11 +4148,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-class-loader/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-common-interfaces=5.10.3-1resolute.20261103.171534`
+### `dpkg` source package: `ros-rolling-common-interfaces=5.10.3-1resolute.20261201.091244`
 
 Binary Packages:
 
-- `ros-rolling-common-interfaces=5.10.3-1resolute.20261103.171534`
+- `ros-rolling-common-interfaces=5.10.3-1resolute.20261201.091244`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-common-interfaces/copyright`)
 
@@ -4147,11 +4162,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-common-interfaces/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-composition-interfaces=2.5.2-1resolute.20261103.163719`
+### `dpkg` source package: `ros-rolling-composition-interfaces=2.5.2-1resolute.20261201.083549`
 
 Binary Packages:
 
-- `ros-rolling-composition-interfaces=2.5.2-1resolute.20261103.163719`
+- `ros-rolling-composition-interfaces=2.5.2-1resolute.20261201.083549`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-composition-interfaces/copyright`)
 
@@ -4176,11 +4191,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-console-bridge-vendor/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-diagnostic-msgs=5.10.3-1resolute.20261103.165342`
+### `dpkg` source package: `ros-rolling-diagnostic-msgs=5.10.3-1resolute.20261201.085444`
 
 Binary Packages:
 
-- `ros-rolling-diagnostic-msgs=5.10.3-1resolute.20261103.165342`
+- `ros-rolling-diagnostic-msgs=5.10.3-1resolute.20261201.085444`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-diagnostic-msgs/copyright`)
 
@@ -4190,11 +4205,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-diagnostic-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-fastcdr=2.3.7-1resolute.20261022.155923`
+### `dpkg` source package: `ros-rolling-fastcdr=2.3.8-1resolute.20261124.134015`
 
 Binary Packages:
 
-- `ros-rolling-fastcdr=2.3.7-1resolute.20261022.155923`
+- `ros-rolling-fastcdr=2.3.8-1resolute.20261124.134015`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-fastcdr/copyright`)
 
@@ -4204,15 +4219,15 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-fastcdr/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-fastdds=3.6.2-1resolute.20261022.161245`
+### `dpkg` source package: `ros-rolling-fastdds=3.6.3-1resolute.20261125.153535`
 
 Binary Packages:
 
-- `ros-rolling-fastdds=3.6.2-1resolute.20261022.161245`
+- `ros-rolling-fastdds=3.6.3-1resolute.20261125.153535`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-fastdds/copyright`)
 
-- `Apache 2.0`
+- `Apache-2.0`
 
 **WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
 This is *usually* due to a new package version being released and the old version being removed.
@@ -4233,11 +4248,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-foonathan-memory-vendor/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-geometry-msgs=5.10.3-1resolute.20261103.164553`
+### `dpkg` source package: `ros-rolling-geometry-msgs=5.10.3-1resolute.20261201.084430`
 
 Binary Packages:
 
-- `ros-rolling-geometry-msgs=5.10.3-1resolute.20261103.164553`
+- `ros-rolling-geometry-msgs=5.10.3-1resolute.20261201.084430`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-geometry-msgs/copyright`)
 
@@ -4247,11 +4262,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-geometry-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-launch-ros=0.30.3-1resolute.20261111.010552`
+### `dpkg` source package: `ros-rolling-launch-ros=0.30.3-1resolute.20261201.094749`
 
 Binary Packages:
 
-- `ros-rolling-launch-ros=0.30.3-1resolute.20261111.010552`
+- `ros-rolling-launch-ros=0.30.3-1resolute.20261201.094749`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-launch-ros/copyright`)
 
@@ -4276,11 +4291,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-launch-testing-ament-cmake/c
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-launch-testing-ros=0.30.3-1resolute.20261111.010649`
+### `dpkg` source package: `ros-rolling-launch-testing-ros=0.30.3-1resolute.20261201.101213`
 
 Binary Packages:
 
-- `ros-rolling-launch-testing-ros=0.30.3-1resolute.20261111.010649`
+- `ros-rolling-launch-testing-ros=0.30.3-1resolute.20261201.101213`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-launch-testing-ros/copyright`)
 
@@ -4361,11 +4376,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-libyaml-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-lifecycle-msgs=2.5.2-1resolute.20261103.162813`
+### `dpkg` source package: `ros-rolling-lifecycle-msgs=2.5.2-1resolute.20261201.082444`
 
 Binary Packages:
 
-- `ros-rolling-lifecycle-msgs=2.5.2-1resolute.20261103.162813`
+- `ros-rolling-lifecycle-msgs=2.5.2-1resolute.20261201.082444`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-lifecycle-msgs/copyright`)
 
@@ -4375,11 +4390,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-lifecycle-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-nav-msgs=5.10.3-1resolute.20261103.165428`
+### `dpkg` source package: `ros-rolling-nav-msgs=5.10.3-1resolute.20261201.085553`
 
 Binary Packages:
 
-- `ros-rolling-nav-msgs=5.10.3-1resolute.20261103.165428`
+- `ros-rolling-nav-msgs=5.10.3-1resolute.20261201.085553`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-nav-msgs/copyright`)
 
@@ -4403,11 +4418,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-pluginlib/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rcl-action=10.6.0-1resolute.20261111.000322`
+### `dpkg` source package: `ros-rolling-rcl-action=10.6.1-1resolute.20261201.093118`
 
 Binary Packages:
 
-- `ros-rolling-rcl-action=10.6.0-1resolute.20261111.000322`
+- `ros-rolling-rcl-action=10.6.1-1resolute.20261201.093118`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl-action/copyright`)
 
@@ -4417,11 +4432,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl-action/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rcl-interfaces=2.5.2-1resolute.20261103.162820`
+### `dpkg` source package: `ros-rolling-rcl-interfaces=2.5.2-1resolute.20261201.082517`
 
 Binary Packages:
 
-- `ros-rolling-rcl-interfaces=2.5.2-1resolute.20261103.162820`
+- `ros-rolling-rcl-interfaces=2.5.2-1resolute.20261201.082517`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl-interfaces/copyright`)
 
@@ -4431,11 +4446,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl-interfaces/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rcl-lifecycle=10.6.0-1resolute.20261111.000315`
+### `dpkg` source package: `ros-rolling-rcl-lifecycle=10.6.1-1resolute.20261201.093131`
 
 Binary Packages:
 
-- `ros-rolling-rcl-lifecycle=10.6.0-1resolute.20261111.000315`
+- `ros-rolling-rcl-lifecycle=10.6.1-1resolute.20261201.093131`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl-lifecycle/copyright`)
 
@@ -4487,11 +4502,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl-logging-spdlog/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rcl-yaml-param-parser=10.6.0-1resolute.20261110.234848`
+### `dpkg` source package: `ros-rolling-rcl-yaml-param-parser=10.6.1-1resolute.20261130.144759`
 
 Binary Packages:
 
-- `ros-rolling-rcl-yaml-param-parser=10.6.0-1resolute.20261110.234848`
+- `ros-rolling-rcl-yaml-param-parser=10.6.1-1resolute.20261130.144759`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl-yaml-param-parser/copyright`)
 
@@ -4501,11 +4516,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl-yaml-param-parser/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rcl=10.6.0-1resolute.20261110.235905`
+### `dpkg` source package: `ros-rolling-rcl=10.6.1-1resolute.20261201.092702`
 
 Binary Packages:
 
-- `ros-rolling-rcl=10.6.0-1resolute.20261110.235905`
+- `ros-rolling-rcl=10.6.1-1resolute.20261201.092702`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl/copyright`)
 
@@ -4515,11 +4530,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcl/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rclcpp-action=33.2.0-2resolute.20261111.011206`
+### `dpkg` source package: `ros-rolling-rclcpp-action=33.2.0-2resolute.20261201.094314`
 
 Binary Packages:
 
-- `ros-rolling-rclcpp-action=33.2.0-2resolute.20261111.011206`
+- `ros-rolling-rclcpp-action=33.2.0-2resolute.20261201.094314`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rclcpp-action/copyright`)
 
@@ -4529,11 +4544,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rclcpp-action/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rclcpp-components=33.2.0-2resolute.20261111.012728`
+### `dpkg` source package: `ros-rolling-rclcpp-components=33.2.0-2resolute.20261201.094403`
 
 Binary Packages:
 
-- `ros-rolling-rclcpp-components=33.2.0-2resolute.20261111.012728`
+- `ros-rolling-rclcpp-components=33.2.0-2resolute.20261201.094403`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rclcpp-components/copyright`)
 
@@ -4543,11 +4558,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rclcpp-components/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rclcpp-lifecycle=33.2.0-2resolute.20261111.011458`
+### `dpkg` source package: `ros-rolling-rclcpp-lifecycle=33.2.0-2resolute.20261201.094326`
 
 Binary Packages:
 
-- `ros-rolling-rclcpp-lifecycle=33.2.0-2resolute.20261111.011458`
+- `ros-rolling-rclcpp-lifecycle=33.2.0-2resolute.20261201.094326`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rclcpp-lifecycle/copyright`)
 
@@ -4557,11 +4572,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rclcpp-lifecycle/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rclcpp=33.2.0-2resolute.20261111.000627`
+### `dpkg` source package: `ros-rolling-rclcpp=33.2.0-2resolute.20261201.093130`
 
 Binary Packages:
 
-- `ros-rolling-rclcpp=33.2.0-2resolute.20261111.000627`
+- `ros-rolling-rclcpp=33.2.0-2resolute.20261201.093130`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rclcpp/copyright`)
 
@@ -4571,11 +4586,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rclcpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rclpy=11.0.4-1resolute.20261111.000710`
+### `dpkg` source package: `ros-rolling-rclpy=11.0.4-1resolute.20261201.093806`
 
 Binary Packages:
 
-- `ros-rolling-rclpy=11.0.4-1resolute.20261111.000710`
+- `ros-rolling-rclpy=11.0.4-1resolute.20261201.093806`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rclpy/copyright`)
 
@@ -4614,11 +4629,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rcutils/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rmw-dds-common=6.1.3-1resolute.20261103.163656`
+### `dpkg` source package: `ros-rolling-rmw-dds-common=6.1.3-1resolute.20261201.085022`
 
 Binary Packages:
 
-- `ros-rolling-rmw-dds-common=6.1.3-1resolute.20261103.163656`
+- `ros-rolling-rmw-dds-common=6.1.3-1resolute.20261201.085022`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-dds-common/copyright`)
 
@@ -4628,11 +4643,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-dds-common/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rmw-fastrtps-cpp=9.6.1-1resolute.20261103.164059`
+### `dpkg` source package: `ros-rolling-rmw-fastrtps-cpp=9.6.2-1resolute.20261201.085402`
 
 Binary Packages:
 
-- `ros-rolling-rmw-fastrtps-cpp=9.6.1-1resolute.20261103.164059`
+- `ros-rolling-rmw-fastrtps-cpp=9.6.2-1resolute.20261201.085402`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-fastrtps-cpp/copyright`)
 
@@ -4642,11 +4657,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-fastrtps-cpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rmw-implementation-cmake=7.11.3-1resolute.20261103.141346`
+### `dpkg` source package: `ros-rolling-rmw-implementation-cmake=7.11.4-1resolute.20261130.151017`
 
 Binary Packages:
 
-- `ros-rolling-rmw-implementation-cmake=7.11.3-1resolute.20261103.141346`
+- `ros-rolling-rmw-implementation-cmake=7.11.4-1resolute.20261130.151017`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-implementation-cmake/copyright`)
 
@@ -4656,11 +4671,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-implementation-cmake/cop
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rmw-implementation=3.2.2-1resolute.20261103.165122`
+### `dpkg` source package: `ros-rolling-rmw-implementation=3.2.3-1resolute.20261201.091421`
 
 Binary Packages:
 
-- `ros-rolling-rmw-implementation=3.2.2-1resolute.20261103.165122`
+- `ros-rolling-rmw-implementation=3.2.3-1resolute.20261201.091421`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-implementation/copyright`)
 
@@ -4670,11 +4685,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-implementation/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rmw-security-common=7.11.3-1resolute.20261103.143047`
+### `dpkg` source package: `ros-rolling-rmw-security-common=7.11.4-1resolute.20261130.144754`
 
 Binary Packages:
 
-- `ros-rolling-rmw-security-common=7.11.3-1resolute.20261103.143047`
+- `ros-rolling-rmw-security-common=7.11.4-1resolute.20261130.144754`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-security-common/copyright`)
 
@@ -4684,11 +4699,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-security-common/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rmw-test-fixture-implementation=0.16.1-1resolute.20261103.165759`
+### `dpkg` source package: `ros-rolling-rmw-test-fixture-implementation=0.16.1-1resolute.20261201.091932`
 
 Binary Packages:
 
-- `ros-rolling-rmw-test-fixture-implementation=0.16.1-1resolute.20261103.165759`
+- `ros-rolling-rmw-test-fixture-implementation=0.16.1-1resolute.20261201.091932`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-test-fixture-implementation/copyright`)
 
@@ -4698,11 +4713,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-test-fixture-implementat
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rmw-test-fixture=0.16.1-1resolute.20261103.142800`
+### `dpkg` source package: `ros-rolling-rmw-test-fixture=0.16.1-1resolute.20261201.071759`
 
 Binary Packages:
 
-- `ros-rolling-rmw-test-fixture=0.16.1-1resolute.20261103.142800`
+- `ros-rolling-rmw-test-fixture=0.16.1-1resolute.20261201.071759`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-test-fixture/copyright`)
 
@@ -4712,11 +4727,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw-test-fixture/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rmw=7.11.3-1resolute.20261103.142443`
+### `dpkg` source package: `ros-rolling-rmw=7.11.4-1resolute.20261130.144506`
 
 Binary Packages:
 
-- `ros-rolling-rmw=7.11.3-1resolute.20261103.142443`
+- `ros-rolling-rmw=7.11.4-1resolute.20261130.144506`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw/copyright`)
 
@@ -4726,11 +4741,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rmw/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros-core=0.13.0-2resolute.20261111.022818`
+### `dpkg` source package: `ros-rolling-ros-core=0.13.0-2resolute.20261201.112432`
 
 Binary Packages:
 
-- `ros-rolling-ros-core=0.13.0-2resolute.20261111.022818`
+- `ros-rolling-ros-core=0.13.0-2resolute.20261201.112432`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros-core/copyright`)
 
@@ -4768,11 +4783,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros-workspace/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2action=0.42.2-1resolute.20261111.010858`
+### `dpkg` source package: `ros-rolling-ros2action=0.42.2-1resolute.20261201.111405`
 
 Binary Packages:
 
-- `ros-rolling-ros2action=0.42.2-1resolute.20261111.010858`
+- `ros-rolling-ros2action=0.42.2-1resolute.20261201.111405`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2action/copyright`)
 
@@ -4782,11 +4797,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2action/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2cli-common-extensions=0.6.1-1resolute.20261111.022529`
+### `dpkg` source package: `ros-rolling-ros2cli-common-extensions=0.6.1-1resolute.20261201.112242`
 
 Binary Packages:
 
-- `ros-rolling-ros2cli-common-extensions=0.6.1-1resolute.20261111.022529`
+- `ros-rolling-ros2cli-common-extensions=0.6.1-1resolute.20261201.112242`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2cli-common-extensions/copyright`)
 
@@ -4796,11 +4811,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2cli-common-extensions/co
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2cli=0.42.2-1resolute.20261111.010801`
+### `dpkg` source package: `ros-rolling-ros2cli=0.42.2-1resolute.20261201.102446`
 
 Binary Packages:
 
-- `ros-rolling-ros2cli=0.42.2-1resolute.20261111.010801`
+- `ros-rolling-ros2cli=0.42.2-1resolute.20261201.102446`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2cli/copyright`)
 
@@ -4810,11 +4825,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2cli/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2component=0.42.2-1resolute.20261111.022130`
+### `dpkg` source package: `ros-rolling-ros2component=0.42.2-1resolute.20261201.111615`
 
 Binary Packages:
 
-- `ros-rolling-ros2component=0.42.2-1resolute.20261111.022130`
+- `ros-rolling-ros2component=0.42.2-1resolute.20261201.111615`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2component/copyright`)
 
@@ -4824,11 +4839,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2component/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2doctor=0.42.2-1resolute.20261111.010942`
+### `dpkg` source package: `ros-rolling-ros2doctor=0.42.2-1resolute.20261201.111636`
 
 Binary Packages:
 
-- `ros-rolling-ros2doctor=0.42.2-1resolute.20261111.010942`
+- `ros-rolling-ros2doctor=0.42.2-1resolute.20261201.111636`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2doctor/copyright`)
 
@@ -4838,11 +4853,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2doctor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2interface=0.42.2-1resolute.20261111.022007`
+### `dpkg` source package: `ros-rolling-ros2interface=0.42.2-1resolute.20261201.111441`
 
 Binary Packages:
 
-- `ros-rolling-ros2interface=0.42.2-1resolute.20261111.022007`
+- `ros-rolling-ros2interface=0.42.2-1resolute.20261201.111441`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2interface/copyright`)
 
@@ -4852,11 +4867,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2interface/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2launch=0.30.3-1resolute.20261111.022138`
+### `dpkg` source package: `ros-rolling-ros2launch=0.30.3-1resolute.20261201.111624`
 
 Binary Packages:
 
-- `ros-rolling-ros2launch=0.30.3-1resolute.20261111.022138`
+- `ros-rolling-ros2launch=0.30.3-1resolute.20261201.111624`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2launch/copyright`)
 
@@ -4866,11 +4881,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2launch/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2lifecycle=0.42.2-1resolute.20261111.011118`
+### `dpkg` source package: `ros-rolling-ros2lifecycle=0.42.2-1resolute.20261201.112150`
 
 Binary Packages:
 
-- `ros-rolling-ros2lifecycle=0.42.2-1resolute.20261111.011118`
+- `ros-rolling-ros2lifecycle=0.42.2-1resolute.20261201.112150`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2lifecycle/copyright`)
 
@@ -4880,11 +4895,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2lifecycle/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2log=0.42.2-1resolute.20261111.011015`
+### `dpkg` source package: `ros-rolling-ros2log=0.42.2-1resolute.20261201.102811`
 
 Binary Packages:
 
-- `ros-rolling-ros2log=0.42.2-1resolute.20261111.011015`
+- `ros-rolling-ros2log=0.42.2-1resolute.20261201.102811`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2log/copyright`)
 
@@ -4894,11 +4909,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2log/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2multicast=0.42.2-1resolute.20261111.022015`
+### `dpkg` source package: `ros-rolling-ros2multicast=0.42.2-1resolute.20261201.111447`
 
 Binary Packages:
 
-- `ros-rolling-ros2multicast=0.42.2-1resolute.20261111.022015`
+- `ros-rolling-ros2multicast=0.42.2-1resolute.20261201.111447`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2multicast/copyright`)
 
@@ -4908,11 +4923,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2multicast/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2node=0.42.2-1resolute.20261111.010930`
+### `dpkg` source package: `ros-rolling-ros2node=0.42.2-1resolute.20261201.102647`
 
 Binary Packages:
 
-- `ros-rolling-ros2node=0.42.2-1resolute.20261111.010930`
+- `ros-rolling-ros2node=0.42.2-1resolute.20261201.102647`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2node/copyright`)
 
@@ -4922,11 +4937,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2node/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2param=0.42.2-1resolute.20261111.011153`
+### `dpkg` source package: `ros-rolling-ros2param=0.42.2-1resolute.20261201.102828`
 
 Binary Packages:
 
-- `ros-rolling-ros2param=0.42.2-1resolute.20261111.011153`
+- `ros-rolling-ros2param=0.42.2-1resolute.20261201.102828`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2param/copyright`)
 
@@ -4936,11 +4951,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2param/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2pkg=0.42.2-1resolute.20261111.022020`
+### `dpkg` source package: `ros-rolling-ros2pkg=0.42.2-1resolute.20261201.111456`
 
 Binary Packages:
 
-- `ros-rolling-ros2pkg=0.42.2-1resolute.20261111.022020`
+- `ros-rolling-ros2pkg=0.42.2-1resolute.20261201.111456`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2pkg/copyright`)
 
@@ -4950,11 +4965,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2pkg/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2plugin=6.0.3-1resolute.20261111.022047`
+### `dpkg` source package: `ros-rolling-ros2plugin=6.0.3-1resolute.20261201.111511`
 
 Binary Packages:
 
-- `ros-rolling-ros2plugin=6.0.3-1resolute.20261111.022047`
+- `ros-rolling-ros2plugin=6.0.3-1resolute.20261201.111511`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2plugin/copyright`)
 
@@ -4964,11 +4979,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2plugin/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2run=0.42.2-1resolute.20261111.022204`
+### `dpkg` source package: `ros-rolling-ros2run=0.42.2-1resolute.20261201.111633`
 
 Binary Packages:
 
-- `ros-rolling-ros2run=0.42.2-1resolute.20261111.022204`
+- `ros-rolling-ros2run=0.42.2-1resolute.20261201.111633`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2run/copyright`)
 
@@ -4978,11 +4993,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2run/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2service=0.42.2-1resolute.20261111.010931`
+### `dpkg` source package: `ros-rolling-ros2service=0.42.2-1resolute.20261201.102713`
 
 Binary Packages:
 
-- `ros-rolling-ros2service=0.42.2-1resolute.20261111.010931`
+- `ros-rolling-ros2service=0.42.2-1resolute.20261201.102713`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2service/copyright`)
 
@@ -4992,11 +5007,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2service/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-ros2topic=0.42.2-1resolute.20261111.010934`
+### `dpkg` source package: `ros-rolling-ros2topic=0.42.2-1resolute.20261201.102812`
 
 Binary Packages:
 
-- `ros-rolling-ros2topic=0.42.2-1resolute.20261111.010934`
+- `ros-rolling-ros2topic=0.42.2-1resolute.20261201.102812`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2topic/copyright`)
 
@@ -5007,11 +5022,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-ros2topic/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosgraph-msgs=2.5.2-1resolute.20261103.164929`
+### `dpkg` source package: `ros-rolling-rosgraph-msgs=2.5.2-1resolute.20261201.083219`
 
 Binary Packages:
 
-- `ros-rolling-rosgraph-msgs=2.5.2-1resolute.20261103.164929`
+- `ros-rolling-rosgraph-msgs=2.5.2-1resolute.20261201.083219`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosgraph-msgs/copyright`)
 
@@ -5035,11 +5050,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-adapter/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-buffer-backend-registry=5.3.2-1resolute.20261103.143045`
+### `dpkg` source package: `ros-rolling-rosidl-buffer-backend-registry=5.3.2-1resolute.20261201.072138`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-buffer-backend-registry=5.3.2-1resolute.20261103.143045`
+- `ros-rolling-rosidl-buffer-backend-registry=5.3.2-1resolute.20261201.072138`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-buffer-backend-registry/copyright`)
 
@@ -5049,11 +5064,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-buffer-backend-regist
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-buffer-backend=5.3.2-1resolute.20261103.143005`
+### `dpkg` source package: `ros-rolling-rosidl-buffer-backend=5.3.2-1resolute.20261201.071727`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-buffer-backend=5.3.2-1resolute.20261103.143005`
+- `ros-rolling-rosidl-buffer-backend=5.3.2-1resolute.20261201.071727`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-buffer-backend/copyright`)
 
@@ -5119,11 +5134,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-core-generators=0.5.0-1resolute.20261103.150603`
+### `dpkg` source package: `ros-rolling-rosidl-core-generators=0.5.0-1resolute.20261201.072651`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-core-generators=0.5.0-1resolute.20261103.150603`
+- `ros-rolling-rosidl-core-generators=0.5.0-1resolute.20261201.072651`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-core-generators/copyright`)
 
@@ -5133,11 +5148,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-core-generators/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-core-runtime=0.5.0-1resolute.20261103.150213`
+### `dpkg` source package: `ros-rolling-rosidl-core-runtime=0.5.0-1resolute.20261201.073020`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-core-runtime=0.5.0-1resolute.20261103.150213`
+- `ros-rolling-rosidl-core-runtime=0.5.0-1resolute.20261201.073020`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-core-runtime/copyright`)
 
@@ -5147,11 +5162,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-core-runtime/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-default-generators=1.9.0-1resolute.20261103.162337`
+### `dpkg` source package: `ros-rolling-rosidl-default-generators=1.9.0-1resolute.20261201.082108`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-default-generators=1.9.0-1resolute.20261103.162337`
+- `ros-rolling-rosidl-default-generators=1.9.0-1resolute.20261201.082108`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-default-generators/copyright`)
 
@@ -5161,11 +5176,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-default-generators/co
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-default-runtime=1.9.0-1resolute.20261103.162336`
+### `dpkg` source package: `ros-rolling-rosidl-default-runtime=1.9.0-1resolute.20261201.081415`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-default-runtime=1.9.0-1resolute.20261103.162336`
+- `ros-rolling-rosidl-default-runtime=1.9.0-1resolute.20261201.081415`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-default-runtime/copyright`)
 
@@ -5175,11 +5190,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-default-runtime/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-dynamic-typesupport-fastrtps=0.6.1-1resolute.20261103.142438`
+### `dpkg` source package: `ros-rolling-rosidl-dynamic-typesupport-fastrtps=0.6.1-1resolute.20261125.161531`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-dynamic-typesupport-fastrtps=0.6.1-1resolute.20261103.142438`
+- `ros-rolling-rosidl-dynamic-typesupport-fastrtps=0.6.1-1resolute.20261125.161531`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-dynamic-typesupport-fastrtps/copyright`)
 
@@ -5231,11 +5246,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-generator-cpp/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-generator-py=0.28.1-1resolute.20261103.144306`
+### `dpkg` source package: `ros-rolling-rosidl-generator-py=0.28.1-1resolute.20261130.144820`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-generator-py=0.28.1-1resolute.20261103.144306`
+- `ros-rolling-rosidl-generator-py=0.28.1-1resolute.20261130.144820`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-generator-py/copyright`)
 
@@ -5371,11 +5386,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-typesupport-cpp/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-typesupport-fastrtps-c=3.10.2-1resolute.20261103.143830`
+### `dpkg` source package: `ros-rolling-rosidl-typesupport-fastrtps-c=3.10.2-1resolute.20261201.072406`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-typesupport-fastrtps-c=3.10.2-1resolute.20261103.143830`
+- `ros-rolling-rosidl-typesupport-fastrtps-c=3.10.2-1resolute.20261201.072406`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-typesupport-fastrtps-c/copyright`)
 
@@ -5385,11 +5400,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-typesupport-fastrtps-
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-rosidl-typesupport-fastrtps-cpp=3.10.2-1resolute.20261103.143604`
+### `dpkg` source package: `ros-rolling-rosidl-typesupport-fastrtps-cpp=3.10.2-1resolute.20261201.072140`
 
 Binary Packages:
 
-- `ros-rolling-rosidl-typesupport-fastrtps-cpp=3.10.2-1resolute.20261103.143604`
+- `ros-rolling-rosidl-typesupport-fastrtps-cpp=3.10.2-1resolute.20261201.072140`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-rosidl-typesupport-fastrtps-cpp/copyright`)
 
@@ -5455,11 +5470,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-rpyutils/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-sensor-msgs=5.10.3-1resolute.20261103.165533`
+### `dpkg` source package: `ros-rolling-sensor-msgs=5.10.3-1resolute.20261201.085650`
 
 Binary Packages:
 
-- `ros-rolling-sensor-msgs=5.10.3-1resolute.20261103.165533`
+- `ros-rolling-sensor-msgs=5.10.3-1resolute.20261201.085650`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-sensor-msgs/copyright`)
 
@@ -5469,11 +5484,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-sensor-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-service-msgs=2.5.2-1resolute.20261103.161307`
+### `dpkg` source package: `ros-rolling-service-msgs=2.5.2-1resolute.20261201.075807`
 
 Binary Packages:
 
-- `ros-rolling-service-msgs=2.5.2-1resolute.20261103.161307`
+- `ros-rolling-service-msgs=2.5.2-1resolute.20261201.075807`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-service-msgs/copyright`)
 
@@ -5483,11 +5498,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-service-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-shape-msgs=5.10.3-1resolute.20261103.170033`
+### `dpkg` source package: `ros-rolling-shape-msgs=5.10.3-1resolute.20261201.090724`
 
 Binary Packages:
 
-- `ros-rolling-shape-msgs=5.10.3-1resolute.20261103.170033`
+- `ros-rolling-shape-msgs=5.10.3-1resolute.20261201.090724`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-shape-msgs/copyright`)
 
@@ -5497,11 +5512,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-shape-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-sros2-cmake=0.17.1-1resolute.20261111.022153`
+### `dpkg` source package: `ros-rolling-sros2-cmake=0.17.1-1resolute.20261201.111659`
 
 Binary Packages:
 
-- `ros-rolling-sros2-cmake=0.17.1-1resolute.20261111.022153`
+- `ros-rolling-sros2-cmake=0.17.1-1resolute.20261201.111659`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-sros2-cmake/copyright`)
 
@@ -5511,11 +5526,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-sros2-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-sros2=0.17.1-1resolute.20261111.010938`
+### `dpkg` source package: `ros-rolling-sros2=0.17.1-1resolute.20261201.102828`
 
 Binary Packages:
 
-- `ros-rolling-sros2=0.17.1-1resolute.20261111.010938`
+- `ros-rolling-sros2=0.17.1-1resolute.20261201.102828`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-sros2/copyright`)
 
@@ -5525,11 +5540,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-sros2/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-std-msgs=5.10.3-1resolute.20261103.163300`
+### `dpkg` source package: `ros-rolling-std-msgs=5.10.3-1resolute.20261201.083211`
 
 Binary Packages:
 
-- `ros-rolling-std-msgs=5.10.3-1resolute.20261103.163300`
+- `ros-rolling-std-msgs=5.10.3-1resolute.20261201.083211`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-std-msgs/copyright`)
 
@@ -5539,11 +5554,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-std-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-std-srvs=5.10.3-1resolute.20261103.163721`
+### `dpkg` source package: `ros-rolling-std-srvs=5.10.3-1resolute.20261201.084957`
 
 Binary Packages:
 
-- `ros-rolling-std-srvs=5.10.3-1resolute.20261103.163721`
+- `ros-rolling-std-srvs=5.10.3-1resolute.20261201.084957`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-std-srvs/copyright`)
 
@@ -5553,11 +5568,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-std-srvs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-stereo-msgs=5.10.3-1resolute.20261103.171212`
+### `dpkg` source package: `ros-rolling-stereo-msgs=5.10.3-1resolute.20261201.090659`
 
 Binary Packages:
 
-- `ros-rolling-stereo-msgs=5.10.3-1resolute.20261103.171212`
+- `ros-rolling-stereo-msgs=5.10.3-1resolute.20261201.090659`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-stereo-msgs/copyright`)
 
@@ -5581,11 +5596,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-tracetools/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-trajectory-msgs=5.10.3-1resolute.20261103.165647`
+### `dpkg` source package: `ros-rolling-trajectory-msgs=5.10.3-1resolute.20261201.085731`
 
 Binary Packages:
 
-- `ros-rolling-trajectory-msgs=5.10.3-1resolute.20261103.165647`
+- `ros-rolling-trajectory-msgs=5.10.3-1resolute.20261201.085731`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-trajectory-msgs/copyright`)
 
@@ -5595,11 +5610,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-trajectory-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-type-description-interfaces=2.5.2-1resolute.20261103.162054`
+### `dpkg` source package: `ros-rolling-type-description-interfaces=2.5.2-1resolute.20261201.080653`
 
 Binary Packages:
 
-- `ros-rolling-type-description-interfaces=2.5.2-1resolute.20261103.162054`
+- `ros-rolling-type-description-interfaces=2.5.2-1resolute.20261201.080653`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-type-description-interfaces/copyright`)
 
@@ -5624,11 +5639,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-uncrustify-vendor/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-unique-identifier-msgs=2.9.1-1resolute.20261103.155734`
+### `dpkg` source package: `ros-rolling-unique-identifier-msgs=2.9.1-1resolute.20261201.074838`
 
 Binary Packages:
 
-- `ros-rolling-unique-identifier-msgs=2.9.1-1resolute.20261103.155734`
+- `ros-rolling-unique-identifier-msgs=2.9.1-1resolute.20261201.074838`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-unique-identifier-msgs/copyright`)
 
@@ -5638,11 +5653,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-rolling-unique-identifier-msgs/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-rolling-visualization-msgs=5.10.3-1resolute.20261103.170803`
+### `dpkg` source package: `ros-rolling-visualization-msgs=5.10.3-1resolute.20261201.090223`
 
 Binary Packages:
 
-- `ros-rolling-visualization-msgs=5.10.3-1resolute.20261103.170803`
+- `ros-rolling-visualization-msgs=5.10.3-1resolute.20261201.090223`
 
 Licenses: (parsed from: `/usr/share/doc/ros-rolling-visualization-msgs/copyright`)
 
@@ -5899,11 +5914,11 @@ $ apt-get source -qq --print-uris sphinx=8.2.3-12
 'http://archive.ubuntu.com/ubuntu/pool/main/s/sphinx/sphinx_8.2.3-12.debian.tar.xz' sphinx_8.2.3-12.debian.tar.xz 39400 SHA256:44f0e218adbec64ed0e3ec0e688587f899f571a43dcb908c9e52b71bd183c663
 ```
 
-### `dpkg` source package: `sqlite3=3.46.1-9ubuntu0.3`
+### `dpkg` source package: `sqlite3=3.46.1-9ubuntu0.5`
 
 Binary Packages:
 
-- `libsqlite3-0:amd64=3.46.1-9ubuntu0.3`
+- `libsqlite3-0:amd64=3.46.1-9ubuntu0.5`
 
 Licenses: (parsed from: `/usr/share/doc/libsqlite3-0/copyright`)
 
@@ -5911,9 +5926,15 @@ Licenses: (parsed from: `/usr/share/doc/libsqlite3-0/copyright`)
 - `GPL-2+`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris sqlite3=3.46.1-9ubuntu0.5
+'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.46.1.orig-www.tar.xz' sqlite3_3.46.1.orig-www.tar.xz 5861820 SHA512:a5ec0f57d014b2f33d679cfbae0ca1935eb84871376b29216ffcc286a92a363a823ca0ec729a000d702054ee90b2fcc1887c1fb4bebfabcd14894f8ef91b7ad6
+'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.46.1.orig.tar.xz' sqlite3_3.46.1.orig.tar.xz 8456776 SHA512:47d3c900d95641c89d5d807881e20e97f3b7889cf44c76d48715066ba5c1860defcd17498440d79bcc49b15c2ea28e81ed4b5b159f9e947941e5c1ee27de06ba
+'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.46.1-9ubuntu0.5.debian.tar.xz' sqlite3_3.46.1-9ubuntu0.5.debian.tar.xz 51480 SHA512:8f2c72c2df45ce3902ffc6689e0de8d4a413de89fbee05fd4f8ce3a65ba97322fb65af5602960dd69129d2a5fda537991929c2292f5b6987226b53874e943019
+'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.46.1-9ubuntu0.5.dsc' sqlite3_3.46.1-9ubuntu0.5.dsc 2756 SHA512:fa0c80864e10585210a1f670fec032713bb41b62d04f5dc18228635ede5f7c17fb0ce3aa7651b013cb6d7b65d8cb20e5dbbc54325d9a7d8526b480d18c3bacdd
+```
 
 ### `dpkg` source package: `systemd=259.9-0ubuntu0.1`
 
@@ -6016,20 +6037,26 @@ $ apt-get source -qq --print-uris tinyxml2=11.0.0+dfsg-1build1
 'http://archive.ubuntu.com/ubuntu/pool/universe/t/tinyxml2/tinyxml2_11.0.0%2bdfsg-1build1.dsc' tinyxml2_11.0.0+dfsg-1build1.dsc 2021 SHA256:ef20aeca3e2efc4082364238d1cdb2d419fcd9792365a44c8b90a5f9a37691d1
 ```
 
-### `dpkg` source package: `tzdata=2026e-0ubuntu0.26.04.1`
+### `dpkg` source package: `tzdata=2026f-0ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `tzdata=2026e-0ubuntu0.26.04.1`
+- `tzdata=2026f-0ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/tzdata/copyright`)
 
 - `ICU`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris tzdata=2026f-0ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tzdata/tzdata_2026f.orig.tar.gz' tzdata_2026f.orig.tar.gz 483310 SHA512:26189803c8b3e903dcc467404e2feefb7d190cb1870249a23577ce31e9dcbf187e4704e0b45c8d1366d1c501bb5b53a2e80f8e2828b2163be15e532f6acab52d
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tzdata/tzdata_2026f.orig.tar.gz.asc' tzdata_2026f.orig.tar.gz.asc 833 SHA512:aed0040524675722dc7315f9afb6e091c68d54b396fbb553f22954a527d028f32f0a6e4ff12dd433cbf54ccbb29370be8a26ebd5aaa1b85361f7d2184b93b2a7
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tzdata/tzdata_2026f-0ubuntu0.26.04.1.debian.tar.xz' tzdata_2026f-0ubuntu0.26.04.1.debian.tar.xz 191516 SHA512:5bf491f5eadf7394b83e203607ea39ba6572736b5c02def047b64cfcd75ea7063e098e5e6f00aa52a0c802b49c51e5d28d0ee487896dfd80ac05a77a6ed2bee7
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tzdata/tzdata_2026f-0ubuntu0.26.04.1.dsc' tzdata_2026f-0ubuntu0.26.04.1.dsc 2712 SHA512:dcfa544bf570f5354a3071bd0bde7aae6cb5033ca09e582c9c3947e83a75162945d9752182e1d57f97c65c4ce8a87ae6ccc3f19ee59d16c0fd777e5a26eee6ae
+```
 
 ### `dpkg` source package: `ubuntu-keyring=2023.11.28.1build1`
 
@@ -6139,14 +6166,9 @@ Licenses: (parsed from: `/usr/share/doc/bsdutils/copyright`, `/usr/share/doc/lib
 - `LGPL-3+`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris util-linux=2.41.3-3ubuntu2.2
-'http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.41.3.orig.tar.xz' util-linux_2.41.3.orig.tar.xz 9467224 SHA512:3d299f0e05a4c982a04dbcbaaeff1222152feedf51c56c5dbdeb75999c68269d652a994f5cdf4c1ee42bb7b28475dd0792192c299fd9bc3b45198c5b153dad00
-'http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.41.3-3ubuntu2.2.debian.tar.xz' util-linux_2.41.3-3ubuntu2.2.debian.tar.xz 125404 SHA512:8ce93c18b3402fc7cdec55c9eadfd002d20512f9b70d8bee97c399c88de22d28f00fc600c4b360ab291b9c6cde3859e15a3611c593dc1bce922de368aa1b589d
-'http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.41.3-3ubuntu2.2.dsc' util-linux_2.41.3-3ubuntu2.2.dsc 5447 SHA512:dbf45c9cbd674b3d984db65341ce3ee48987d1d96b3886d175665cc91b9ac190b8ec7630a4687842a600904be4e185a1df414d8c5cb3adc496643afcf6ad65f6
-```
 
 ### `dpkg` source package: `xml-core=0.19build1`
 
