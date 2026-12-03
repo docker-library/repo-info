@@ -1,10 +1,10 @@
-# `mediawiki:1.46.3-fpm`
+# `mediawiki:1.47.0-fpm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:a8053cfde14fde260dc6c5a149d8aae1d438bf481f01e941af5076d5817b3b16`
-- Created: `2026-11-26T06:27:43.606625743Z`
-- Virtual Size: ~ 1.1 Gb  
+- Image ID: `sha256:7d9870f0779d12def2d8e95bcf1702fc7b0a98f93d8f46e29186b1544c5e9387`
+- Created: `2026-12-03T00:52:45.678027778Z`
+- Virtual Size: ~ 1.13 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-php-entrypoint"]`
@@ -21,8 +21,8 @@
   - `PHP_URL=https://www.php.net/distributions/php-8.3.37.tar.xz`
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.3.37.tar.xz.asc`
   - `PHP_SHA256=0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb`
-  - `MEDIAWIKI_MAJOR_VERSION=1.46`
-  - `MEDIAWIKI_VERSION=1.46.3`
+  - `MEDIAWIKI_MAJOR_VERSION=1.47`
+  - `MEDIAWIKI_VERSION=1.47.0`
 
 ## `dpkg` (`.deb`-based packages)
 
