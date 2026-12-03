@@ -306,7 +306,7 @@ $ docker pull kibana@sha256:ad184ce0c3a1ba66b78431d2c565fe951927e84b90e6bae3a9e0
 ## `kibana:9.4.10`
 
 ```console
-$ docker pull kibana@sha256:7a3e65a012fe365690a0e35bcda442a3bca39061c7071b1c41aabf1d0155b2e9
+$ docker pull kibana@sha256:b8ce7864c446fa119a7f5bd8961329378a9ca2fed47aad51f8bb96784b4ed155
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -319,359 +319,359 @@ $ docker pull kibana@sha256:7a3e65a012fe365690a0e35bcda442a3bca39061c7071b1c41aa
 ### `kibana:9.4.10` - linux; amd64
 
 ```console
-$ docker pull kibana@sha256:0c601c32c7119be1c4b044794f7ecf4419f3b2b6266c6124af8185d8c2df2965
+$ docker pull kibana@sha256:bf88633a237a658a05cdde5f56907226c8d31ebb5fe62dd9332d98a18a4c9594
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **543.8 MB (543823324 bytes)**  
+-	Total Size: **543.8 MB (543825297 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:856e0949bd9827e2a4a86fbefaf1a631b0730796caa3b78e7b0919722303e112`
+-	Image ID: `sha256:116c790cf7057d8278892e037577d48c620afb5418c3e1037510f0dcde55f3fa`
 -	Entrypoint: `["\/bin\/tini","--"]`
 -	Default Command: `["\/usr\/local\/bin\/kibana-docker"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Tue, 01 Dec 2026 05:00:24 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 05:00:24 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Tue, 01 Dec 2026 05:00:24 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 ENV container oci
-# Tue, 01 Dec 2026 05:00:24 GMT
-COPY dir:a3c501da010686c881d8ec5dad8b52a94212e6f3e0768453f50ac11c3576e5f3 in /      
-# Tue, 01 Dec 2026 05:00:25 GMT
+# Tue, 01 Dec 2026 21:34:35 GMT
+COPY dir:cefea1640d0cd83c49def4d0e273690664ab18d6cc555c6b6ac5c59329f13d3e in /      
+# Tue, 01 Dec 2026 21:34:35 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 05:00:25 GMT
+# Tue, 01 Dec 2026 21:34:35 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 05:00:25 GMT
-COPY dir:7cd2819b61b122e3f542de41eb9af7204aab72e8fd454eae11547036345f1b93 in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 05:00:25 GMT
-COPY dir:7cd2819b61b122e3f542de41eb9af7204aab72e8fd454eae11547036345f1b93 in /root/buildinfo/      
-# Tue, 01 Dec 2026 05:00:25 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T04:59:56Z" "org.opencontainers.image.revision"="67e3e081d951c092fb0f7734c7972ba1c2abf7a8" "build-date"="2026-12-01T04:59:56Z" "architecture"="x86_64" "vcs-ref"="67e3e081d951c092fb0f7734c7972ba1c2abf7a8" "vcs-type"="git" "release"="1796101129"org.opencontainers.image.created=2026-12-01T04:59:56Z,org.opencontainers.image.revision=67e3e081d951c092fb0f7734c7972ba1c2abf7a8
-# Tue, 01 Dec 2026 18:41:45 GMT
+# Tue, 01 Dec 2026 21:34:35 GMT
+COPY dir:877b0093d6a5ad61a08e41aa06499ccc2ae5b34be4292b8d85cf877cc3a40721 in /usr/share/buildinfo/      
+# Tue, 01 Dec 2026 21:34:35 GMT
+COPY dir:877b0093d6a5ad61a08e41aa06499ccc2ae5b34be4292b8d85cf877cc3a40721 in /root/buildinfo/      
+# Tue, 01 Dec 2026 21:34:36 GMT
+LABEL "org.opencontainers.image.created"="2026-12-01T21:34:11Z" "org.opencontainers.image.revision"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "build-date"="2026-12-01T21:34:11Z" "architecture"="x86_64" "vcs-ref"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "vcs-type"="git" "release"="1796160797"org.opencontainers.image.created=2026-12-01T21:34:11Z,org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110
+# Wed, 02 Dec 2026 19:58:07 GMT
 EXPOSE map[5601/tcp:{}]
-# Tue, 01 Dec 2026 18:41:45 GMT
+# Wed, 02 Dec 2026 19:58:07 GMT
 RUN microdnf install --setopt=tsflags=nodocs -y       fontconfig liberation-fonts-common freetype shadow-utils nss findutils &&       microdnf clean all # buildkit
-# Tue, 01 Dec 2026 18:51:11 GMT
+# Wed, 02 Dec 2026 20:07:46 GMT
 COPY --chown=1000:0 /usr/share/kibana /usr/share/kibana # buildkit
-# Tue, 01 Dec 2026 18:51:12 GMT
+# Wed, 02 Dec 2026 20:07:46 GMT
 COPY --chown=0:0 /bin/tini /bin/tini # buildkit
-# Tue, 01 Dec 2026 18:51:12 GMT
+# Wed, 02 Dec 2026 20:07:46 GMT
 COPY --chown=0:0 /usr/share/fonts/local/NotoSansCJK-Regular.ttc /usr/share/fonts/local/NotoSansCJK-Regular.ttc # buildkit
-# Tue, 01 Dec 2026 18:51:12 GMT
+# Wed, 02 Dec 2026 20:07:47 GMT
 RUN fc-cache -v # buildkit
-# Tue, 01 Dec 2026 18:51:12 GMT
+# Wed, 02 Dec 2026 20:07:47 GMT
 WORKDIR /usr/share/kibana
-# Tue, 01 Dec 2026 18:51:12 GMT
+# Wed, 02 Dec 2026 20:07:47 GMT
 RUN ln -s /usr/share/kibana /opt/kibana # buildkit
-# Tue, 01 Dec 2026 18:51:12 GMT
+# Wed, 02 Dec 2026 20:07:47 GMT
 ENV ELASTIC_CONTAINER=true
-# Tue, 01 Dec 2026 18:51:12 GMT
+# Wed, 02 Dec 2026 20:07:47 GMT
 ENV PATH=/usr/share/kibana/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:51:12 GMT
+# Wed, 02 Dec 2026 20:07:47 GMT
 COPY --chown=1000:0 config/kibana.yml /usr/share/kibana/config/kibana.yml # buildkit
-# Tue, 01 Dec 2026 18:51:12 GMT
+# Wed, 02 Dec 2026 20:07:47 GMT
 COPY bin/kibana-docker /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 18:51:13 GMT
+# Wed, 02 Dec 2026 20:07:48 GMT
 RUN chmod g+ws /usr/share/kibana &&     find /usr/share/kibana -gid 0 -and -not -perm /g+w -exec chmod g+w {} \; # buildkit
-# Tue, 01 Dec 2026 18:51:14 GMT
+# Wed, 02 Dec 2026 20:07:49 GMT
 RUN find / -xdev -perm -4000 -exec chmod u-s {} + # buildkit
-# Tue, 01 Dec 2026 18:51:14 GMT
+# Wed, 02 Dec 2026 20:07:49 GMT
 RUN groupadd --gid 1000 kibana &&     useradd --uid 1000 --gid 1000 -G 0       --home-dir /usr/share/kibana --no-create-home       kibana # buildkit
-# Tue, 01 Dec 2026 18:51:14 GMT
+# Wed, 02 Dec 2026 20:07:49 GMT
 LABEL org.label-schema.build-date=2026-11-19T17:10:22.463Z org.label-schema.license=Elastic License org.label-schema.name=Kibana org.label-schema.schema-version=1.0 org.label-schema.url=https://www.elastic.co/products/kibana org.label-schema.usage=https://www.elastic.co/guide/en/kibana/reference/index.html org.label-schema.vcs-ref=a92eb90f4906ca1b8aaa355fa3d7fb242acc36ef org.label-schema.vcs-url=https://github.com/elastic/kibana org.label-schema.vendor=Elastic org.label-schema.version=9.4.10 org.opencontainers.image.created=2026-11-19T17:10:22.463Z org.opencontainers.image.documentation=https://www.elastic.co/guide/en/kibana/reference/index.html org.opencontainers.image.licenses=Elastic License org.opencontainers.image.revision=a92eb90f4906ca1b8aaa355fa3d7fb242acc36ef org.opencontainers.image.source=https://github.com/elastic/kibana org.opencontainers.image.title=Kibana org.opencontainers.image.url=https://www.elastic.co/products/kibana org.opencontainers.image.vendor=Elastic org.opencontainers.image.version=9.4.10
-# Tue, 01 Dec 2026 18:51:14 GMT
+# Wed, 02 Dec 2026 20:07:49 GMT
 LABEL name=Kibana maintainer=infra@elastic.co vendor=Elastic version=9.4.10 release=1 summary=Kibana description=Your window into the Elastic Stack.
-# Tue, 01 Dec 2026 18:51:14 GMT
+# Wed, 02 Dec 2026 20:07:49 GMT
 RUN mkdir /licenses && ln LICENSE.txt /licenses/LICENSE # buildkit
-# Tue, 01 Dec 2026 18:51:14 GMT
+# Wed, 02 Dec 2026 20:07:49 GMT
 ENTRYPOINT ["/bin/tini" "--"]
-# Tue, 01 Dec 2026 18:51:14 GMT
+# Wed, 02 Dec 2026 20:07:49 GMT
 CMD ["/usr/local/bin/kibana-docker"]
-# Tue, 01 Dec 2026 18:51:14 GMT
+# Wed, 02 Dec 2026 20:07:49 GMT
 USER 1000
 ```
 
 -	Layers:
-	-	`sha256:dc92b036cab8c9cda4566b937a2694e252ce35457eccaed354d329dfcf36c4ec`  
-		Last Modified: Tue, 01 Dec 2026 06:14:45 GMT  
-		Size: 40.7 MB (40664923 bytes)  
+	-	`sha256:37e6ece709553a41a568adc6b7d6d403df708d1face1f93b2dc00120a1047c16`  
+		Last Modified: Tue, 01 Dec 2026 22:44:16 GMT  
+		Size: 40.7 MB (40661795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f3774b773d7ab206c4cc50a107f4048ebba7c6e1be5dce8f190e0033f038977b`  
-		Last Modified: Tue, 01 Dec 2026 18:52:23 GMT  
-		Size: 19.3 MB (19311137 bytes)  
+	-	`sha256:3ad3f5da070e987d67798fe47934c3f729c787b3fb74571e3d39f6a8a9bb0e65`  
+		Last Modified: Wed, 02 Dec 2026 20:09:04 GMT  
+		Size: 19.3 MB (19308967 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0474b2a7c5f8908a096165e2c6727da303d405bf7e0cace4273ddb73601c7af1`  
-		Last Modified: Tue, 01 Dec 2026 18:52:32 GMT  
-		Size: 467.3 MB (467288857 bytes)  
+	-	`sha256:dcd86010dbc5b8d91954cb9e72fdccaea61595efc176d5484e22dff8471de001`  
+		Last Modified: Wed, 02 Dec 2026 20:09:11 GMT  
+		Size: 467.3 MB (467296118 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b5dcc704b3d430256e9b51d60992fe46a60eb9ce306b204ecbe5ec4f02876c0`  
-		Last Modified: Tue, 01 Dec 2026 18:52:22 GMT  
-		Size: 9.5 KB (9530 bytes)  
+	-	`sha256:3c1dad164b03e4583dc457e2b1f09158c3819bce51a092213de69087b29487c4`  
+		Last Modified: Wed, 02 Dec 2026 20:09:03 GMT  
+		Size: 9.5 KB (9532 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4d3ea33df2ade9be6cd12ed2147bca755109186a661179afebf242c113eccf2d`  
-		Last Modified: Tue, 01 Dec 2026 18:52:23 GMT  
-		Size: 16.5 MB (16460492 bytes)  
+	-	`sha256:27529f5259ec0ecbe852c2192e2f0239103c6f6dd3bdcc3017a9fec31ce0fa45`  
+		Last Modified: Wed, 02 Dec 2026 20:09:03 GMT  
+		Size: 16.5 MB (16460484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:914d5260d53f1e95eb2b7bd45387a2efe3d9e7a0e75c259420dcd457f49e7c69`  
-		Last Modified: Tue, 01 Dec 2026 18:52:24 GMT  
-		Size: 5.2 KB (5225 bytes)  
+	-	`sha256:d12526e8386d30c88962250a0db5d4e47419bc6cf63e31821325f432dbace06d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:04 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71837fc9c0ca8d8f0baef816d1c4533eaf41c40b86d7ff8584153d25758467cf`  
-		Last Modified: Tue, 01 Dec 2026 18:52:25 GMT  
-		Size: 130.0 B  
+	-	`sha256:b5e1ea9a439fdb152f0d3e34317f2259174a6c2b26b210fbc977c9ce09595c5d`  
+		Last Modified: Wed, 02 Dec 2026 20:09:05 GMT  
+		Size: 131.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:943ea3a8cfb2ac9ddf04556357d0e0657b0c8fedd048b77b87e0ca97deac5e2d`  
-		Last Modified: Tue, 01 Dec 2026 18:52:25 GMT  
-		Size: 393.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:febaf1536d757219a276e1e99599ad1b772865355286203af13c6df70195a56f`  
-		Last Modified: Tue, 01 Dec 2026 18:52:25 GMT  
-		Size: 4.9 KB (4927 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b4599f52e08a2be68f8e384c92e58571c8259837da4e0867dfe3cd10814e2333`  
-		Last Modified: Tue, 01 Dec 2026 18:52:26 GMT  
+	-	`sha256:dc466cddf2aba8562a3923abdbbd84c36bc9c76ad1112043c1551180203b7781`  
+		Last Modified: Wed, 02 Dec 2026 20:09:05 GMT  
 		Size: 397.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5a54f0ad5278b3b2c27efe76dfbb0204f14e59618f87ed59e906c253fb40806`  
-		Last Modified: Tue, 01 Dec 2026 18:52:26 GMT  
-		Size: 74.5 KB (74524 bytes)  
+	-	`sha256:59d824dffecf7b432deb7b50961e57b5ef2bf4f1b153d236ba860f638c143252`  
+		Last Modified: Wed, 02 Dec 2026 20:09:05 GMT  
+		Size: 4.9 KB (4930 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5e46057060c20f72ec9a7c00787246992d9a395171bc0d9f03f5e3891bb6895a`  
-		Last Modified: Tue, 01 Dec 2026 18:52:26 GMT  
-		Size: 1.0 KB (1046 bytes)  
+	-	`sha256:d810fb0293bee5170c4023419f19370328d38ce7186262b0648f7dfef7b30505`  
+		Last Modified: Wed, 02 Dec 2026 20:09:06 GMT  
+		Size: 399.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:04376e4bb8af4b804d300aa17b1a0152b6c4e2ac69ec72ed54c6b09c48bcd9b9`  
-		Last Modified: Tue, 01 Dec 2026 18:52:28 GMT  
-		Size: 1.7 KB (1711 bytes)  
+	-	`sha256:82420e0268da3c0562fae8ef8f93a52539ad9d913ddf0f1b11867f88eb5bbe27`  
+		Last Modified: Wed, 02 Dec 2026 20:09:06 GMT  
+		Size: 74.5 KB (74526 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2578ad292995ed64a45d3839b1aa3ec3e1fd0891679f2b4542f03ac69ab82eaf`  
+		Last Modified: Wed, 02 Dec 2026 20:09:06 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:827cac942f0ca44b99896ac021145678f0069ba7ba830215d6dbceef0192fd45`  
+		Last Modified: Wed, 02 Dec 2026 20:09:07 GMT  
+		Size: 1.7 KB (1712 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kibana:9.4.10` - unknown; unknown
 
 ```console
-$ docker pull kibana@sha256:cf3b122d0903da80d893de7bef8fbc567d370a7cc4615c1d3ccd3287e1a8ffcc
+$ docker pull kibana@sha256:c236720d0ad70593f384a9958fa15d8fc220dad8009c4b59f9720061fee590e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5682255 bytes)**  
+-	Total Size: **5.7 MB (5682259 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f8eba42d9ae7bb0e80a57aaa318978280405034e80c3b6a1b58ba26f10a4bbf5`
+-	Image ID: `sha256:f7cd2eccd8f532b55618e53154f96ec25b61186e08d4f0f8ba22e3acf1810a9f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d0a4cd21dd510b23e3367f1067b83162bb512c88d373c38b6d5e23aee1d395d2`  
-		Last Modified: Tue, 01 Dec 2026 18:52:23 GMT  
-		Size: 5.6 MB (5639022 bytes)  
+	-	`sha256:a8b824fdb4eb124b180855ed736a986b29cf8153dfcd89e77f1dba120d5451d9`  
+		Last Modified: Wed, 02 Dec 2026 20:09:03 GMT  
+		Size: 5.6 MB (5639026 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:93765253438634790fddbb0f364f36e604b11fde59e8f3f932eee7514dd8e60d`  
-		Last Modified: Tue, 01 Dec 2026 18:52:22 GMT  
+	-	`sha256:a0954c1aa8821e13b8f9aeb235eca979180707c54349f75af808476bbca71779`  
+		Last Modified: Wed, 02 Dec 2026 20:09:03 GMT  
 		Size: 43.2 KB (43233 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `kibana:9.4.10` - linux; arm64 variant v8
 
 ```console
-$ docker pull kibana@sha256:a993fc8bccca1364742000ecdfb6d59a88b4ef29016d1df1dadcef9663a2a417
+$ docker pull kibana@sha256:192e650fd5d5f8de571cfa2f0aa6c8bbc4e29554ae0e94d929888717ace1608a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **554.7 MB (554747865 bytes)**  
+-	Total Size: **554.8 MB (554787825 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9ac0bfaf65ddf0a50881fc472fa870397c8f8af3d46adf8fcc0aa5e6d1ffd2fe`
+-	Image ID: `sha256:74bd68c8002f78f10ae1bb04b6d00bc6b4a74f42844af721e25459130275e760`
 -	Entrypoint: `["\/bin\/tini","--"]`
 -	Default Command: `["\/usr\/local\/bin\/kibana-docker"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 05:02:02 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 ENV container oci
-# Tue, 01 Dec 2026 05:02:04 GMT
-COPY dir:7550f7bc2532b914c5a6d11716c73a406849bbcf14db14a4d3aaabccc169a8ce in /      
-# Tue, 01 Dec 2026 05:02:05 GMT
+# Tue, 01 Dec 2026 21:36:29 GMT
+COPY dir:200dc58724adb187a6619a367a1d93bd80017990a771b394d66154ae2fbfab55 in /      
+# Tue, 01 Dec 2026 21:36:29 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 05:02:05 GMT
+# Tue, 01 Dec 2026 21:36:29 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 05:02:05 GMT
-COPY dir:be208d47ea4744e4151e4f288f5b2fb060af196aa2d4951ac161a7763f46dc01 in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 05:02:05 GMT
-COPY dir:be208d47ea4744e4151e4f288f5b2fb060af196aa2d4951ac161a7763f46dc01 in /root/buildinfo/      
-# Tue, 01 Dec 2026 05:02:06 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T05:01:33Z" "org.opencontainers.image.revision"="67e3e081d951c092fb0f7734c7972ba1c2abf7a8" "build-date"="2026-12-01T05:01:33Z" "architecture"="aarch64" "vcs-ref"="67e3e081d951c092fb0f7734c7972ba1c2abf7a8" "vcs-type"="git" "release"="1796101129"org.opencontainers.image.created=2026-12-01T05:01:33Z,org.opencontainers.image.revision=67e3e081d951c092fb0f7734c7972ba1c2abf7a8
-# Tue, 01 Dec 2026 18:40:28 GMT
+# Tue, 01 Dec 2026 21:36:29 GMT
+COPY dir:c33ade21aa68008547b334989b4486efbcb45914f3222ecbb96170fe8a73a6dc in /usr/share/buildinfo/      
+# Tue, 01 Dec 2026 21:36:30 GMT
+COPY dir:c33ade21aa68008547b334989b4486efbcb45914f3222ecbb96170fe8a73a6dc in /root/buildinfo/      
+# Tue, 01 Dec 2026 21:36:30 GMT
+LABEL "org.opencontainers.image.created"="2026-12-01T21:35:56Z" "org.opencontainers.image.revision"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "build-date"="2026-12-01T21:35:56Z" "architecture"="aarch64" "vcs-ref"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "vcs-type"="git" "release"="1796160797"org.opencontainers.image.created=2026-12-01T21:35:56Z,org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110
+# Wed, 02 Dec 2026 19:56:03 GMT
 EXPOSE map[5601/tcp:{}]
-# Tue, 01 Dec 2026 18:40:28 GMT
+# Wed, 02 Dec 2026 19:56:03 GMT
 RUN microdnf install --setopt=tsflags=nodocs -y       fontconfig liberation-fonts-common freetype shadow-utils nss findutils &&       microdnf clean all # buildkit
-# Tue, 01 Dec 2026 18:48:30 GMT
+# Wed, 02 Dec 2026 20:03:55 GMT
 COPY --chown=1000:0 /usr/share/kibana /usr/share/kibana # buildkit
-# Tue, 01 Dec 2026 18:48:31 GMT
+# Wed, 02 Dec 2026 20:03:56 GMT
 COPY --chown=0:0 /bin/tini /bin/tini # buildkit
-# Tue, 01 Dec 2026 18:48:31 GMT
+# Wed, 02 Dec 2026 20:03:56 GMT
 COPY --chown=0:0 /usr/share/fonts/local/NotoSansCJK-Regular.ttc /usr/share/fonts/local/NotoSansCJK-Regular.ttc # buildkit
-# Tue, 01 Dec 2026 18:48:31 GMT
+# Wed, 02 Dec 2026 20:03:56 GMT
 RUN fc-cache -v # buildkit
-# Tue, 01 Dec 2026 18:48:31 GMT
+# Wed, 02 Dec 2026 20:03:56 GMT
 WORKDIR /usr/share/kibana
-# Tue, 01 Dec 2026 18:48:32 GMT
+# Wed, 02 Dec 2026 20:03:56 GMT
 RUN ln -s /usr/share/kibana /opt/kibana # buildkit
-# Tue, 01 Dec 2026 18:48:32 GMT
+# Wed, 02 Dec 2026 20:03:56 GMT
 ENV ELASTIC_CONTAINER=true
-# Tue, 01 Dec 2026 18:48:32 GMT
+# Wed, 02 Dec 2026 20:03:56 GMT
 ENV PATH=/usr/share/kibana/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:48:32 GMT
+# Wed, 02 Dec 2026 20:03:56 GMT
 COPY --chown=1000:0 config/kibana.yml /usr/share/kibana/config/kibana.yml # buildkit
-# Tue, 01 Dec 2026 18:48:32 GMT
+# Wed, 02 Dec 2026 20:03:57 GMT
 COPY bin/kibana-docker /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 18:48:33 GMT
+# Wed, 02 Dec 2026 20:03:58 GMT
 RUN chmod g+ws /usr/share/kibana &&     find /usr/share/kibana -gid 0 -and -not -perm /g+w -exec chmod g+w {} \; # buildkit
-# Tue, 01 Dec 2026 18:48:34 GMT
+# Wed, 02 Dec 2026 20:03:59 GMT
 RUN find / -xdev -perm -4000 -exec chmod u-s {} + # buildkit
-# Tue, 01 Dec 2026 18:48:34 GMT
+# Wed, 02 Dec 2026 20:03:59 GMT
 RUN groupadd --gid 1000 kibana &&     useradd --uid 1000 --gid 1000 -G 0       --home-dir /usr/share/kibana --no-create-home       kibana # buildkit
-# Tue, 01 Dec 2026 18:48:34 GMT
+# Wed, 02 Dec 2026 20:03:59 GMT
 LABEL org.label-schema.build-date=2026-11-19T17:10:22.463Z org.label-schema.license=Elastic License org.label-schema.name=Kibana org.label-schema.schema-version=1.0 org.label-schema.url=https://www.elastic.co/products/kibana org.label-schema.usage=https://www.elastic.co/guide/en/kibana/reference/index.html org.label-schema.vcs-ref=a92eb90f4906ca1b8aaa355fa3d7fb242acc36ef org.label-schema.vcs-url=https://github.com/elastic/kibana org.label-schema.vendor=Elastic org.label-schema.version=9.4.10 org.opencontainers.image.created=2026-11-19T17:10:22.463Z org.opencontainers.image.documentation=https://www.elastic.co/guide/en/kibana/reference/index.html org.opencontainers.image.licenses=Elastic License org.opencontainers.image.revision=a92eb90f4906ca1b8aaa355fa3d7fb242acc36ef org.opencontainers.image.source=https://github.com/elastic/kibana org.opencontainers.image.title=Kibana org.opencontainers.image.url=https://www.elastic.co/products/kibana org.opencontainers.image.vendor=Elastic org.opencontainers.image.version=9.4.10
-# Tue, 01 Dec 2026 18:48:34 GMT
+# Wed, 02 Dec 2026 20:03:59 GMT
 LABEL name=Kibana maintainer=infra@elastic.co vendor=Elastic version=9.4.10 release=1 summary=Kibana description=Your window into the Elastic Stack.
-# Tue, 01 Dec 2026 18:48:34 GMT
+# Wed, 02 Dec 2026 20:03:59 GMT
 RUN mkdir /licenses && ln LICENSE.txt /licenses/LICENSE # buildkit
-# Tue, 01 Dec 2026 18:48:34 GMT
+# Wed, 02 Dec 2026 20:03:59 GMT
 ENTRYPOINT ["/bin/tini" "--"]
-# Tue, 01 Dec 2026 18:48:34 GMT
+# Wed, 02 Dec 2026 20:03:59 GMT
 CMD ["/usr/local/bin/kibana-docker"]
-# Tue, 01 Dec 2026 18:48:34 GMT
+# Wed, 02 Dec 2026 20:03:59 GMT
 USER 1000
 ```
 
 -	Layers:
-	-	`sha256:e3e337ef990dfa460daa5b9e8c94a38ae44c87e8d995390394806bddb31f8ad9`  
-		Last Modified: Tue, 01 Dec 2026 06:14:53 GMT  
-		Size: 38.7 MB (38694108 bytes)  
+	-	`sha256:fe6ecc6aec5b275a2ab37dee9b2f1dc169506894a6dfd8862c2cebe9eb6f1670`  
+		Last Modified: Wed, 02 Dec 2026 00:15:13 GMT  
+		Size: 38.7 MB (38742815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d8a911049374953f3bb921b89446010741f489d125078226ce0abc9cfae6f334`  
-		Last Modified: Tue, 01 Dec 2026 18:49:56 GMT  
-		Size: 19.3 MB (19262642 bytes)  
+	-	`sha256:6d1da66905a513527688176d899b2d98fb7a217a6e0e8ff638d34fd73c49a19b`  
+		Last Modified: Wed, 02 Dec 2026 20:05:20 GMT  
+		Size: 19.3 MB (19253733 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f826242d2ecda634efc51ab0e9860ee2f80f23f3bc554a4f5aacc084cb1c9018`  
-		Last Modified: Tue, 01 Dec 2026 18:50:03 GMT  
-		Size: 480.2 MB (480234221 bytes)  
+	-	`sha256:e47bfca91c20fcee36a9cce95ba6697223f7eb7500c624ab1f7fa4976e38c1d0`  
+		Last Modified: Wed, 02 Dec 2026 20:05:28 GMT  
+		Size: 480.2 MB (480234370 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:42479a83cf8b50823b94121fe36da6bcdf915ad250d19138d7895626a52bcb36`  
-		Last Modified: Tue, 01 Dec 2026 18:49:54 GMT  
-		Size: 9.1 KB (9096 bytes)  
+	-	`sha256:f7f185f345f5048e6c1094c81a2a34988e9fbdccb33c360d767aacc113bfb30d`  
+		Last Modified: Wed, 02 Dec 2026 20:05:19 GMT  
+		Size: 9.1 KB (9100 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae2d7e1e86041155f42f94823654ec7c6cb38e16d430ac9c09859a3b116fd3d3`  
-		Last Modified: Tue, 01 Dec 2026 18:49:55 GMT  
-		Size: 16.5 MB (16460484 bytes)  
+	-	`sha256:aa88b35ee3325293851c2dabb3cf26d9dc97a156659c9688f6cc92f68560fd51`  
+		Last Modified: Wed, 02 Dec 2026 20:05:20 GMT  
+		Size: 16.5 MB (16460489 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:508a58f9418aed789db4341aad58b3caf74d4ed520fc9ef672127271448cc2fc`  
-		Last Modified: Tue, 01 Dec 2026 18:49:56 GMT  
-		Size: 5.2 KB (5222 bytes)  
+	-	`sha256:a9e195f1d6dca3f04d6fe97c2d611227a4b813726781cdc44fef3adf4400306b`  
+		Last Modified: Wed, 02 Dec 2026 20:05:20 GMT  
+		Size: 5.2 KB (5226 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02bcaac41461f634d770cb46d331125d46cb7dd57961a6803bee04910c767f9b`  
-		Last Modified: Tue, 01 Dec 2026 18:49:57 GMT  
-		Size: 132.0 B  
+	-	`sha256:e41ec2749cd459711be8cbb5b93ce48520d001c25b52e8e813f29a8ad6e9a2cb`  
+		Last Modified: Wed, 02 Dec 2026 20:05:22 GMT  
+		Size: 131.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4cc59cb464049482b11f1cb0a888e59f58f59e1452e951d4f0de5e7c626621f`  
-		Last Modified: Tue, 01 Dec 2026 18:49:57 GMT  
+	-	`sha256:5ad884508c3d02f73db12fc6432012988e32fa04861b545d09395c232745cfb3`  
+		Last Modified: Wed, 02 Dec 2026 20:05:22 GMT  
 		Size: 396.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:109973ff8e7c753aed408ebf404a13597afb3d60f5222b305b27d77e58957715`  
-		Last Modified: Tue, 01 Dec 2026 18:49:57 GMT  
-		Size: 4.9 KB (4926 bytes)  
+	-	`sha256:2590bee1fac1ff6aaf293d5b6da727f5addb1fd3d5387ec75b280784f188bc4f`  
+		Last Modified: Wed, 02 Dec 2026 20:05:22 GMT  
+		Size: 4.9 KB (4929 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc519c34a4adca31ae1112768323098ff49128b53d5b805ca2ab40adaee07614`  
-		Last Modified: Tue, 01 Dec 2026 18:49:58 GMT  
+	-	`sha256:ab2c52d9a8843c0a58f1e6465e8dc4e9cbae7bb767562006837e07eea55fb27b`  
+		Last Modified: Wed, 02 Dec 2026 20:05:23 GMT  
 		Size: 399.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:913f01ccc998415a23585c0c922147c29ea6512f7aaa35fe63f0b38e9db70dbc`  
-		Last Modified: Tue, 01 Dec 2026 18:49:58 GMT  
+	-	`sha256:3b6e1108db04cfbb131a9d20b4e5ff9115fa5a09f9a4ee1122ce06be05557b82`  
+		Last Modified: Wed, 02 Dec 2026 20:05:23 GMT  
 		Size: 73.4 KB (73448 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e697b8ee562f1b6976483d1435f2a8c2236b36c5c017c6b82dccca31ab849a38`  
-		Last Modified: Tue, 01 Dec 2026 18:49:58 GMT  
+	-	`sha256:15d5903b0203849907f2b0c1c00b939e7ba7c03a83cb7f2eca3b2722c80542b9`  
+		Last Modified: Wed, 02 Dec 2026 20:05:23 GMT  
 		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:850fd747eafd41b99208c84f9b580f440e4fd5bba1f4cddf7a26141e6822a4d2`  
-		Last Modified: Tue, 01 Dec 2026 18:49:59 GMT  
-		Size: 1.7 KB (1711 bytes)  
+	-	`sha256:a8627ed94c97d813be33700ecddc77db978faf98ca14434f781f00d7005ec72d`  
+		Last Modified: Wed, 02 Dec 2026 20:05:24 GMT  
+		Size: 1.7 KB (1709 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kibana:9.4.10` - unknown; unknown
 
 ```console
-$ docker pull kibana@sha256:7fd7fb2bda85983440ab6c711029622da133b133ad87db9b41b075d511e5da1c
+$ docker pull kibana@sha256:74decb8f51e5491c93319dcf1da1da83b80b2994397e32a1e46dbff35ff29198
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5679401 bytes)**  
+-	Total Size: **5.7 MB (5679406 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9b7b09cd59024999685397f5f0de918f44a56bbd16056c3d33cd2d5730d96014`
+-	Image ID: `sha256:61f3b763d75c9841ba1c87fc30055c21734548e033e81f9b35c85e656098c0a0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e6e602afd72813900af264ae8397bc501a66b32fdd7ab4f1eeebefbb0b18e000`  
-		Last Modified: Tue, 01 Dec 2026 18:49:55 GMT  
-		Size: 5.6 MB (5635912 bytes)  
+	-	`sha256:a101e714713e81605a95cff3cba41b25620c51d4bf7d762aad180910a7cf4c8d`  
+		Last Modified: Wed, 02 Dec 2026 20:05:19 GMT  
+		Size: 5.6 MB (5635916 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:895678959bbee8834ccdc87aafe740c207913590e8d1d2e4455232242e1af006`  
-		Last Modified: Tue, 01 Dec 2026 18:49:54 GMT  
-		Size: 43.5 KB (43489 bytes)  
+	-	`sha256:8b83e3fd01d6a5eeb95c290c46257cb4cd04f2d0ba498371f1b5461d3f59aaf6`  
+		Last Modified: Wed, 02 Dec 2026 20:05:19 GMT  
+		Size: 43.5 KB (43490 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kibana:9.5.7`
 
 ```console
-$ docker pull kibana@sha256:d275e73ca7daaf7157f38896851476e45197bd53386441f716403b06aa025344
+$ docker pull kibana@sha256:fae308901fedd4bc46f34427aff4b96584c5cf00b466b840518178ef88c718b5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -684,351 +684,351 @@ $ docker pull kibana@sha256:d275e73ca7daaf7157f38896851476e45197bd53386441f71640
 ### `kibana:9.5.7` - linux; amd64
 
 ```console
-$ docker pull kibana@sha256:ae40da726400d07eddcc85bfe9295bac7823efc663a15cc1c88962f148c86647
+$ docker pull kibana@sha256:cef11e1f26da1a762de85b558423eafa6f3d09f05540e5ac3fc33272b403c048
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **532.4 MB (532400219 bytes)**  
+-	Total Size: **532.4 MB (532393598 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a86d6b5e0b0b0450fba34d6b30fb4f292abcf334cb0922d1c5641a677f31bfec`
+-	Image ID: `sha256:575aa3618c565cd91630b6bb14d40938d097f765e2f664cd0434a33d9bcbe923`
 -	Entrypoint: `["\/bin\/tini","--"]`
 -	Default Command: `["\/usr\/local\/bin\/kibana-docker"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 05:00:23 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Tue, 01 Dec 2026 05:00:24 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 05:00:24 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Tue, 01 Dec 2026 05:00:24 GMT
+# Tue, 01 Dec 2026 21:34:34 GMT
 ENV container oci
-# Tue, 01 Dec 2026 05:00:24 GMT
-COPY dir:a3c501da010686c881d8ec5dad8b52a94212e6f3e0768453f50ac11c3576e5f3 in /      
-# Tue, 01 Dec 2026 05:00:25 GMT
+# Tue, 01 Dec 2026 21:34:35 GMT
+COPY dir:cefea1640d0cd83c49def4d0e273690664ab18d6cc555c6b6ac5c59329f13d3e in /      
+# Tue, 01 Dec 2026 21:34:35 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 05:00:25 GMT
+# Tue, 01 Dec 2026 21:34:35 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 05:00:25 GMT
-COPY dir:7cd2819b61b122e3f542de41eb9af7204aab72e8fd454eae11547036345f1b93 in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 05:00:25 GMT
-COPY dir:7cd2819b61b122e3f542de41eb9af7204aab72e8fd454eae11547036345f1b93 in /root/buildinfo/      
-# Tue, 01 Dec 2026 05:00:25 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T04:59:56Z" "org.opencontainers.image.revision"="67e3e081d951c092fb0f7734c7972ba1c2abf7a8" "build-date"="2026-12-01T04:59:56Z" "architecture"="x86_64" "vcs-ref"="67e3e081d951c092fb0f7734c7972ba1c2abf7a8" "vcs-type"="git" "release"="1796101129"org.opencontainers.image.created=2026-12-01T04:59:56Z,org.opencontainers.image.revision=67e3e081d951c092fb0f7734c7972ba1c2abf7a8
-# Tue, 01 Dec 2026 18:42:22 GMT
+# Tue, 01 Dec 2026 21:34:35 GMT
+COPY dir:877b0093d6a5ad61a08e41aa06499ccc2ae5b34be4292b8d85cf877cc3a40721 in /usr/share/buildinfo/      
+# Tue, 01 Dec 2026 21:34:35 GMT
+COPY dir:877b0093d6a5ad61a08e41aa06499ccc2ae5b34be4292b8d85cf877cc3a40721 in /root/buildinfo/      
+# Tue, 01 Dec 2026 21:34:36 GMT
+LABEL "org.opencontainers.image.created"="2026-12-01T21:34:11Z" "org.opencontainers.image.revision"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "build-date"="2026-12-01T21:34:11Z" "architecture"="x86_64" "vcs-ref"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "vcs-type"="git" "release"="1796160797"org.opencontainers.image.created=2026-12-01T21:34:11Z,org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110
+# Wed, 02 Dec 2026 19:58:08 GMT
 EXPOSE map[5601/tcp:{}]
-# Tue, 01 Dec 2026 18:42:22 GMT
+# Wed, 02 Dec 2026 19:58:08 GMT
 RUN microdnf install --setopt=tsflags=nodocs -y       fontconfig liberation-fonts-common freetype shadow-utils nss findutils &&       microdnf clean all # buildkit
-# Tue, 01 Dec 2026 18:50:21 GMT
+# Wed, 02 Dec 2026 20:06:01 GMT
 COPY --chown=1000:0 /usr/share/kibana /usr/share/kibana # buildkit
-# Tue, 01 Dec 2026 18:50:22 GMT
+# Wed, 02 Dec 2026 20:06:02 GMT
 COPY --chown=0:0 /bin/tini /bin/tini # buildkit
-# Tue, 01 Dec 2026 18:50:22 GMT
+# Wed, 02 Dec 2026 20:06:02 GMT
 COPY --chown=0:0 /usr/share/fonts/local/NotoSansCJK-Regular.ttc /usr/share/fonts/local/NotoSansCJK-Regular.ttc # buildkit
-# Tue, 01 Dec 2026 18:50:22 GMT
+# Wed, 02 Dec 2026 20:06:02 GMT
 RUN fc-cache -v # buildkit
-# Tue, 01 Dec 2026 18:50:22 GMT
+# Wed, 02 Dec 2026 20:06:02 GMT
 WORKDIR /usr/share/kibana
-# Tue, 01 Dec 2026 18:50:22 GMT
+# Wed, 02 Dec 2026 20:06:02 GMT
 RUN ln -s /usr/share/kibana /opt/kibana # buildkit
-# Tue, 01 Dec 2026 18:50:22 GMT
+# Wed, 02 Dec 2026 20:06:02 GMT
 ENV ELASTIC_CONTAINER=true
-# Tue, 01 Dec 2026 18:50:22 GMT
+# Wed, 02 Dec 2026 20:06:02 GMT
 ENV PATH=/usr/share/kibana/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:50:22 GMT
+# Wed, 02 Dec 2026 20:06:02 GMT
 COPY --chown=1000:0 config/kibana.yml /usr/share/kibana/config/kibana.yml # buildkit
-# Tue, 01 Dec 2026 18:50:22 GMT
+# Wed, 02 Dec 2026 20:06:02 GMT
 COPY bin/kibana-docker /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 18:50:23 GMT
+# Wed, 02 Dec 2026 20:06:03 GMT
 RUN chmod g+ws /usr/share/kibana &&     find /usr/share/kibana -gid 0 -and -not -perm /g+w -exec chmod g+w {} \; # buildkit
-# Tue, 01 Dec 2026 18:50:24 GMT
+# Wed, 02 Dec 2026 20:06:04 GMT
 RUN find / -xdev -perm -4000 -exec chmod u-s {} + # buildkit
-# Tue, 01 Dec 2026 18:50:24 GMT
+# Wed, 02 Dec 2026 20:06:04 GMT
 RUN groupadd --gid 1000 kibana &&     useradd --uid 1000 --gid 1000 -G 0       --home-dir /usr/share/kibana --no-create-home       kibana # buildkit
-# Tue, 01 Dec 2026 18:50:24 GMT
+# Wed, 02 Dec 2026 20:06:04 GMT
 LABEL org.label-schema.build-date=2026-11-18T23:19:31.569Z org.label-schema.license=Elastic License org.label-schema.name=Kibana org.label-schema.schema-version=1.0 org.label-schema.url=https://www.elastic.co/products/kibana org.label-schema.usage=https://www.elastic.co/guide/en/kibana/reference/index.html org.label-schema.vcs-ref=283a70653526f064a884a69eb87ed6f1903a61f5 org.label-schema.vcs-url=https://github.com/elastic/kibana org.label-schema.vendor=Elastic org.label-schema.version=9.5.7 org.opencontainers.image.created=2026-11-18T23:19:31.569Z org.opencontainers.image.documentation=https://www.elastic.co/guide/en/kibana/reference/index.html org.opencontainers.image.licenses=Elastic License org.opencontainers.image.revision=283a70653526f064a884a69eb87ed6f1903a61f5 org.opencontainers.image.source=https://github.com/elastic/kibana org.opencontainers.image.title=Kibana org.opencontainers.image.url=https://www.elastic.co/products/kibana org.opencontainers.image.vendor=Elastic org.opencontainers.image.version=9.5.7
-# Tue, 01 Dec 2026 18:50:24 GMT
+# Wed, 02 Dec 2026 20:06:04 GMT
 LABEL name=Kibana maintainer=infra@elastic.co vendor=Elastic version=9.5.7 release=1 summary=Kibana description=Your window into the Elastic Stack.
-# Tue, 01 Dec 2026 18:50:24 GMT
+# Wed, 02 Dec 2026 20:06:04 GMT
 RUN mkdir /licenses && ln LICENSE.txt /licenses/LICENSE # buildkit
-# Tue, 01 Dec 2026 18:50:24 GMT
+# Wed, 02 Dec 2026 20:06:04 GMT
 ENTRYPOINT ["/bin/tini" "--"]
-# Tue, 01 Dec 2026 18:50:24 GMT
+# Wed, 02 Dec 2026 20:06:04 GMT
 CMD ["/usr/local/bin/kibana-docker"]
-# Tue, 01 Dec 2026 18:50:24 GMT
+# Wed, 02 Dec 2026 20:06:04 GMT
 USER 1000
 ```
 
 -	Layers:
-	-	`sha256:dc92b036cab8c9cda4566b937a2694e252ce35457eccaed354d329dfcf36c4ec`  
-		Last Modified: Tue, 01 Dec 2026 06:14:45 GMT  
-		Size: 40.7 MB (40664923 bytes)  
+	-	`sha256:37e6ece709553a41a568adc6b7d6d403df708d1face1f93b2dc00120a1047c16`  
+		Last Modified: Tue, 01 Dec 2026 22:44:16 GMT  
+		Size: 40.7 MB (40661795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e1acfcf97ab80125d68e1f5d660da1f443d6ba74ff0ccc3eea7bd0a4c904e9d`  
-		Last Modified: Tue, 01 Dec 2026 18:51:36 GMT  
-		Size: 19.3 MB (19311083 bytes)  
+	-	`sha256:b4d5f48bd4b58dbaa6ffea09f8ef738395f7b639b5eaf0c3ada0a6a95f019f02`  
+		Last Modified: Wed, 02 Dec 2026 20:07:15 GMT  
+		Size: 19.3 MB (19308930 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6302ed029d8f51f0732bcdc60b2708f03535e868e16e71a342ab510abf51dc7`  
-		Last Modified: Tue, 01 Dec 2026 18:51:43 GMT  
-		Size: 455.9 MB (455865744 bytes)  
+	-	`sha256:291e50c9d2c597d793a388129dc38796a37e2b4ed713d01abb2a7c66a843b6ae`  
+		Last Modified: Wed, 02 Dec 2026 20:07:22 GMT  
+		Size: 455.9 MB (455864384 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b683fa6d4735fa49322324bf5aa96de2efc81ca8abf3a351bab4d7ab3a82f750`  
-		Last Modified: Tue, 01 Dec 2026 18:51:35 GMT  
-		Size: 9.5 KB (9530 bytes)  
+	-	`sha256:ea12977adb5fdb7d19e94a4584e360ba8825e8da376668c246f9df996d8b2614`  
+		Last Modified: Wed, 02 Dec 2026 20:07:14 GMT  
+		Size: 9.5 KB (9532 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7cc15ba72b5f378746b4d2d12cde10e15c718c10611f22dcde7910267da2475d`  
-		Last Modified: Tue, 01 Dec 2026 18:51:36 GMT  
-		Size: 16.5 MB (16460476 bytes)  
+	-	`sha256:3b9101c465dba11498f631c5900c59cc7ff82cbf89c1db66da6f7cff2a634dd8`  
+		Last Modified: Wed, 02 Dec 2026 20:07:15 GMT  
+		Size: 16.5 MB (16460487 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8998b7712d2b148c1eeefbc3db69a907ef36707e28be044fe9842bae04857c17`  
-		Last Modified: Tue, 01 Dec 2026 18:51:36 GMT  
-		Size: 5.2 KB (5225 bytes)  
+	-	`sha256:772eb88090a85570f5bdc63c7cf27b22f761d0594a710377ee8fbb9976f7b994`  
+		Last Modified: Wed, 02 Dec 2026 20:07:15 GMT  
+		Size: 5.2 KB (5224 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76d5d532f125398a24eee6be3d94508beee03efc2dc4f95010dd3ef45192a5f9`  
-		Last Modified: Tue, 01 Dec 2026 18:51:37 GMT  
-		Size: 131.0 B  
+	-	`sha256:32acac8a9b376f569593013c8ca677090c457f6b43e00e45e89300bc62791961`  
+		Last Modified: Wed, 02 Dec 2026 20:07:16 GMT  
+		Size: 130.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9e22f11170f6694d4af7e497ae8ede58ff5983d5dce72f2772153d713f4cca27`  
-		Last Modified: Tue, 01 Dec 2026 18:51:37 GMT  
-		Size: 393.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:530ce6a9bac4e1588a65d92b334e40d7ae12ecf10a65ed463c201da0a9907dda`  
-		Last Modified: Tue, 01 Dec 2026 18:51:37 GMT  
-		Size: 5.0 KB (5005 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:90cd1c633f6e9fbb3faf2e79daeb91264dfc4576e9c9545fa50187e3574e982a`  
-		Last Modified: Tue, 01 Dec 2026 18:51:38 GMT  
+	-	`sha256:f0824f29d3aa97d0a28dc6b09b501aa3c44bd6247a7a0d8c55c0f683b3d16428`  
+		Last Modified: Wed, 02 Dec 2026 20:07:16 GMT  
 		Size: 396.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73caf787a2c1e903ee4fa5579b405ecb46b1055f34fc749bcf15d314a7bd55b4`  
-		Last Modified: Tue, 01 Dec 2026 18:51:38 GMT  
+	-	`sha256:a27b750fa30100ecf4dfc6e2cbde9bf88935a6c732d1c75348844ec73e0fe91d`  
+		Last Modified: Wed, 02 Dec 2026 20:07:16 GMT  
+		Size: 5.0 KB (5009 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f9ba32d0d05e1078abd4df893d85da9797d4f7bc60910a1b11be59241218f4eb`  
+		Last Modified: Wed, 02 Dec 2026 20:07:17 GMT  
+		Size: 399.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e2ef290bf7539cf02350722001880398c6f28f7e6da329df2a8ef669a060a107`  
+		Last Modified: Wed, 02 Dec 2026 20:07:18 GMT  
 		Size: 74.5 KB (74525 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f35b84003163687ae26774618c25786a14905aada2c970837a66ff32d26248f`  
-		Last Modified: Tue, 01 Dec 2026 18:51:38 GMT  
-		Size: 1.0 KB (1045 bytes)  
+	-	`sha256:2c0d73bc140f01cf5c5399e9006854624260554fa5eb40ab923b592d8c9e38ed`  
+		Last Modified: Wed, 02 Dec 2026 20:07:18 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:72ae5033668a597df75547667d2c6bc400917e90e7daf8e9e0256a6be39befdc`  
-		Last Modified: Tue, 01 Dec 2026 18:51:39 GMT  
-		Size: 1.7 KB (1711 bytes)  
+	-	`sha256:563aa63008d50ae21d3a0fd53d72228fc459389d941214c23fb57f2bddf0e300`  
+		Last Modified: Wed, 02 Dec 2026 20:07:19 GMT  
+		Size: 1.7 KB (1708 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kibana:9.5.7` - unknown; unknown
 
 ```console
-$ docker pull kibana@sha256:d0a4d5877eb2b8121772ecdeb619b9845a14ce4a1eb9590a110de7175e7f0136
+$ docker pull kibana@sha256:f102e9eb2e2044a691ccbecc629ba1a47e66bb47661e17096969e525059311d9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5832671 bytes)**  
+-	Total Size: **5.8 MB (5832676 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6a896040f4dc80abad40ed53e230f68b2c154ae030815bfd42b32a2d4cc69a55`
+-	Image ID: `sha256:056a3cd2149bd246f9b27da3f1d67b59bc9f066674374ccfc08ab8c1300ed90e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:393e75c78d0347dd8d815ec7ebc3d020040e08893a4e3c8b1e6d9897e99944ce`  
-		Last Modified: Tue, 01 Dec 2026 18:51:35 GMT  
-		Size: 5.8 MB (5789446 bytes)  
+	-	`sha256:31aea20285f87330acb404ea1d664458df2b16bf3b74d37b1e9e6e1d2a25e084`  
+		Last Modified: Wed, 02 Dec 2026 20:07:14 GMT  
+		Size: 5.8 MB (5789450 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:78d562ebac797e48252a28064fe9f9bc467f6ef47f527e6e22cd6ba322ac5827`  
-		Last Modified: Tue, 01 Dec 2026 18:51:34 GMT  
-		Size: 43.2 KB (43225 bytes)  
+	-	`sha256:c5cf232ab6c5290e9d7c499f45ae7e4198335f92c5be7ad4d59f9a603ee609aa`  
+		Last Modified: Wed, 02 Dec 2026 20:07:14 GMT  
+		Size: 43.2 KB (43226 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `kibana:9.5.7` - linux; arm64 variant v8
 
 ```console
-$ docker pull kibana@sha256:e4759d9878549177c41983dea76097fef76643fcb3b483950bdf45bfd0fe5e1c
+$ docker pull kibana@sha256:2e205d0aa89ca958158428a46e569b06c2d4f905cece436163a9f236923c044a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **543.3 MB (543286892 bytes)**  
+-	Total Size: **543.3 MB (543324259 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2b78bfcc452098a82a26d3213f056e24c127cee845ddb595058978f3597e6dc1`
+-	Image ID: `sha256:ab2ee899496eceedf96a7e62953bc4214471051316f427ded09f288ed7bbe1cc`
 -	Entrypoint: `["\/bin\/tini","--"]`
 -	Default Command: `["\/usr\/local\/bin\/kibana-docker"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 05:02:02 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Tue, 01 Dec 2026 05:02:03 GMT
+# Tue, 01 Dec 2026 21:36:27 GMT
 ENV container oci
-# Tue, 01 Dec 2026 05:02:04 GMT
-COPY dir:7550f7bc2532b914c5a6d11716c73a406849bbcf14db14a4d3aaabccc169a8ce in /      
-# Tue, 01 Dec 2026 05:02:05 GMT
+# Tue, 01 Dec 2026 21:36:29 GMT
+COPY dir:200dc58724adb187a6619a367a1d93bd80017990a771b394d66154ae2fbfab55 in /      
+# Tue, 01 Dec 2026 21:36:29 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 05:02:05 GMT
+# Tue, 01 Dec 2026 21:36:29 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 05:02:05 GMT
-COPY dir:be208d47ea4744e4151e4f288f5b2fb060af196aa2d4951ac161a7763f46dc01 in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 05:02:05 GMT
-COPY dir:be208d47ea4744e4151e4f288f5b2fb060af196aa2d4951ac161a7763f46dc01 in /root/buildinfo/      
-# Tue, 01 Dec 2026 05:02:06 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T05:01:33Z" "org.opencontainers.image.revision"="67e3e081d951c092fb0f7734c7972ba1c2abf7a8" "build-date"="2026-12-01T05:01:33Z" "architecture"="aarch64" "vcs-ref"="67e3e081d951c092fb0f7734c7972ba1c2abf7a8" "vcs-type"="git" "release"="1796101129"org.opencontainers.image.created=2026-12-01T05:01:33Z,org.opencontainers.image.revision=67e3e081d951c092fb0f7734c7972ba1c2abf7a8
-# Tue, 01 Dec 2026 18:42:06 GMT
+# Tue, 01 Dec 2026 21:36:29 GMT
+COPY dir:c33ade21aa68008547b334989b4486efbcb45914f3222ecbb96170fe8a73a6dc in /usr/share/buildinfo/      
+# Tue, 01 Dec 2026 21:36:30 GMT
+COPY dir:c33ade21aa68008547b334989b4486efbcb45914f3222ecbb96170fe8a73a6dc in /root/buildinfo/      
+# Tue, 01 Dec 2026 21:36:30 GMT
+LABEL "org.opencontainers.image.created"="2026-12-01T21:35:56Z" "org.opencontainers.image.revision"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "build-date"="2026-12-01T21:35:56Z" "architecture"="aarch64" "vcs-ref"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "vcs-type"="git" "release"="1796160797"org.opencontainers.image.created=2026-12-01T21:35:56Z,org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110
+# Wed, 02 Dec 2026 19:56:04 GMT
 EXPOSE map[5601/tcp:{}]
-# Tue, 01 Dec 2026 18:42:06 GMT
+# Wed, 02 Dec 2026 19:56:04 GMT
 RUN microdnf install --setopt=tsflags=nodocs -y       fontconfig liberation-fonts-common freetype shadow-utils nss findutils &&       microdnf clean all # buildkit
-# Tue, 01 Dec 2026 18:48:10 GMT
+# Wed, 02 Dec 2026 20:02:29 GMT
 COPY --chown=1000:0 /usr/share/kibana /usr/share/kibana # buildkit
-# Tue, 01 Dec 2026 18:48:11 GMT
+# Wed, 02 Dec 2026 20:02:29 GMT
 COPY --chown=0:0 /bin/tini /bin/tini # buildkit
-# Tue, 01 Dec 2026 18:48:11 GMT
+# Wed, 02 Dec 2026 20:02:29 GMT
 COPY --chown=0:0 /usr/share/fonts/local/NotoSansCJK-Regular.ttc /usr/share/fonts/local/NotoSansCJK-Regular.ttc # buildkit
-# Tue, 01 Dec 2026 18:48:11 GMT
+# Wed, 02 Dec 2026 20:02:30 GMT
 RUN fc-cache -v # buildkit
-# Tue, 01 Dec 2026 18:48:11 GMT
+# Wed, 02 Dec 2026 20:02:30 GMT
 WORKDIR /usr/share/kibana
-# Tue, 01 Dec 2026 18:48:11 GMT
+# Wed, 02 Dec 2026 20:02:30 GMT
 RUN ln -s /usr/share/kibana /opt/kibana # buildkit
-# Tue, 01 Dec 2026 18:48:11 GMT
+# Wed, 02 Dec 2026 20:02:30 GMT
 ENV ELASTIC_CONTAINER=true
-# Tue, 01 Dec 2026 18:48:11 GMT
+# Wed, 02 Dec 2026 20:02:30 GMT
 ENV PATH=/usr/share/kibana/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:48:11 GMT
+# Wed, 02 Dec 2026 20:02:30 GMT
 COPY --chown=1000:0 config/kibana.yml /usr/share/kibana/config/kibana.yml # buildkit
-# Tue, 01 Dec 2026 18:48:11 GMT
+# Wed, 02 Dec 2026 20:02:30 GMT
 COPY bin/kibana-docker /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 18:48:12 GMT
+# Wed, 02 Dec 2026 20:02:31 GMT
 RUN chmod g+ws /usr/share/kibana &&     find /usr/share/kibana -gid 0 -and -not -perm /g+w -exec chmod g+w {} \; # buildkit
-# Tue, 01 Dec 2026 18:48:13 GMT
+# Wed, 02 Dec 2026 20:02:31 GMT
 RUN find / -xdev -perm -4000 -exec chmod u-s {} + # buildkit
-# Tue, 01 Dec 2026 18:48:13 GMT
+# Wed, 02 Dec 2026 20:02:32 GMT
 RUN groupadd --gid 1000 kibana &&     useradd --uid 1000 --gid 1000 -G 0       --home-dir /usr/share/kibana --no-create-home       kibana # buildkit
-# Tue, 01 Dec 2026 18:48:13 GMT
+# Wed, 02 Dec 2026 20:02:32 GMT
 LABEL org.label-schema.build-date=2026-11-18T23:19:31.569Z org.label-schema.license=Elastic License org.label-schema.name=Kibana org.label-schema.schema-version=1.0 org.label-schema.url=https://www.elastic.co/products/kibana org.label-schema.usage=https://www.elastic.co/guide/en/kibana/reference/index.html org.label-schema.vcs-ref=283a70653526f064a884a69eb87ed6f1903a61f5 org.label-schema.vcs-url=https://github.com/elastic/kibana org.label-schema.vendor=Elastic org.label-schema.version=9.5.7 org.opencontainers.image.created=2026-11-18T23:19:31.569Z org.opencontainers.image.documentation=https://www.elastic.co/guide/en/kibana/reference/index.html org.opencontainers.image.licenses=Elastic License org.opencontainers.image.revision=283a70653526f064a884a69eb87ed6f1903a61f5 org.opencontainers.image.source=https://github.com/elastic/kibana org.opencontainers.image.title=Kibana org.opencontainers.image.url=https://www.elastic.co/products/kibana org.opencontainers.image.vendor=Elastic org.opencontainers.image.version=9.5.7
-# Tue, 01 Dec 2026 18:48:13 GMT
+# Wed, 02 Dec 2026 20:02:32 GMT
 LABEL name=Kibana maintainer=infra@elastic.co vendor=Elastic version=9.5.7 release=1 summary=Kibana description=Your window into the Elastic Stack.
-# Tue, 01 Dec 2026 18:48:13 GMT
+# Wed, 02 Dec 2026 20:02:32 GMT
 RUN mkdir /licenses && ln LICENSE.txt /licenses/LICENSE # buildkit
-# Tue, 01 Dec 2026 18:48:13 GMT
+# Wed, 02 Dec 2026 20:02:32 GMT
 ENTRYPOINT ["/bin/tini" "--"]
-# Tue, 01 Dec 2026 18:48:13 GMT
+# Wed, 02 Dec 2026 20:02:32 GMT
 CMD ["/usr/local/bin/kibana-docker"]
-# Tue, 01 Dec 2026 18:48:13 GMT
+# Wed, 02 Dec 2026 20:02:32 GMT
 USER 1000
 ```
 
 -	Layers:
-	-	`sha256:e3e337ef990dfa460daa5b9e8c94a38ae44c87e8d995390394806bddb31f8ad9`  
-		Last Modified: Tue, 01 Dec 2026 06:14:53 GMT  
-		Size: 38.7 MB (38694108 bytes)  
+	-	`sha256:fe6ecc6aec5b275a2ab37dee9b2f1dc169506894a6dfd8862c2cebe9eb6f1670`  
+		Last Modified: Wed, 02 Dec 2026 00:15:13 GMT  
+		Size: 38.7 MB (38742815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3e1a2f799d8743e69e73c839e4ce7739e481432cc579e4ec1ea07b2d7c2f1f7`  
-		Last Modified: Tue, 01 Dec 2026 18:49:29 GMT  
-		Size: 19.3 MB (19262485 bytes)  
+	-	`sha256:fe077d5deb930aea3160d5e13ee8b011d26d3bad1a92d643eabcf8c6780f8994`  
+		Last Modified: Wed, 02 Dec 2026 20:03:47 GMT  
+		Size: 19.3 MB (19253824 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bffa56fdd929085b71bb8215526cec31ad6009b8c4f25c81dd40a499f837f6bc`  
-		Last Modified: Tue, 01 Dec 2026 18:49:52 GMT  
-		Size: 468.8 MB (468773335 bytes)  
+	-	`sha256:8b26c7f444327a4d55d27869fc525623c6a4d95142eaf136fc882d85936f857f`  
+		Last Modified: Wed, 02 Dec 2026 20:03:55 GMT  
+		Size: 468.8 MB (468770628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1be8cc363a6c0868a4525e95e47bcb61043e49f42a498aa6c2e6ed9ae4decac8`  
-		Last Modified: Tue, 01 Dec 2026 18:49:28 GMT  
-		Size: 9.1 KB (9101 bytes)  
+	-	`sha256:0ef6219a68a5e5d6f5a442c6659a8d846a29e2cabbb2303d545b9e2f14ffcca6`  
+		Last Modified: Wed, 02 Dec 2026 20:03:45 GMT  
+		Size: 9.1 KB (9099 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bbe32dd8d5f1ba4594cb6df496442a52845d07822e3db04beb2e7c3cab0fabab`  
-		Last Modified: Tue, 01 Dec 2026 18:49:29 GMT  
-		Size: 16.5 MB (16460475 bytes)  
+	-	`sha256:1271bee8c73e0a6a3e76721a13921c06c3aeb374498bd2d30c7e2d6c74d904f6`  
+		Last Modified: Wed, 02 Dec 2026 20:03:47 GMT  
+		Size: 16.5 MB (16460488 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:883c4c15d1c482cb6200af808198440e16dc6deea9ef21aced8241e6a90fb096`  
-		Last Modified: Tue, 01 Dec 2026 18:49:29 GMT  
+	-	`sha256:2bf4416780c1f9c82ca675dd35c2a37bd5d4aa0ca8e41fab4cc81ddb79d53109`  
+		Last Modified: Wed, 02 Dec 2026 20:03:47 GMT  
 		Size: 5.2 KB (5223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:457f7ade0841e650ee3f9a0c311be82a73a9164eeb23744be525849e5808feec`  
-		Last Modified: Tue, 01 Dec 2026 18:49:31 GMT  
-		Size: 131.0 B  
+	-	`sha256:0c29bd98ffa1a5ad2ff8b1bc4532b65d43e57aa0f89e2da6ca223ef5d4ce32a0`  
+		Last Modified: Wed, 02 Dec 2026 20:03:48 GMT  
+		Size: 132.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e995424c4c212dcff27ad6a274348f1ab84329dc8f0c1a74424204dd6511b61e`  
-		Last Modified: Tue, 01 Dec 2026 18:49:31 GMT  
-		Size: 396.0 B  
+	-	`sha256:15cba77e9d02f330698e9ce574fe6a9307966b97d969de30cc36317c406d88a2`  
+		Last Modified: Wed, 02 Dec 2026 20:03:48 GMT  
+		Size: 397.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:01407ffbf98d13cb11f48a3a191871f2fc42e12d0e34ee1b44b8cc8ad4b50f40`  
-		Last Modified: Tue, 01 Dec 2026 18:49:31 GMT  
-		Size: 5.0 KB (5006 bytes)  
+	-	`sha256:53b6a51df994d0aa165003320cfd324dc279a67459f8eba6e9eec4a5d0924dae`  
+		Last Modified: Wed, 02 Dec 2026 20:03:48 GMT  
+		Size: 5.0 KB (5010 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad51c5072d54145d7c0b75f2e62b2edf038c4a90458e989541247af069b6801e`  
-		Last Modified: Tue, 01 Dec 2026 18:49:32 GMT  
-		Size: 399.0 B  
+	-	`sha256:17d01224d8f92019fb0dbfb10673004ad09390f5af1e77385818c0381dfd5b8f`  
+		Last Modified: Wed, 02 Dec 2026 20:03:49 GMT  
+		Size: 401.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:89ca0e0784917c7ffed9a63402475733c01f5aba9a393333c1df4ee3f9b5babe`  
-		Last Modified: Tue, 01 Dec 2026 18:49:32 GMT  
-		Size: 73.4 KB (73448 bytes)  
+	-	`sha256:884549db89436b3352f04b11a55ac909b36bba7c905709341ad156a713d5f410`  
+		Last Modified: Wed, 02 Dec 2026 20:03:49 GMT  
+		Size: 73.4 KB (73447 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:85221a359aecea84afd4d0f7896a9dfca0ce6f824e91a0db4dc241713e504de4`  
-		Last Modified: Tue, 01 Dec 2026 18:49:32 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:16b0ddf5fe811749a213c0a380d27454da5b6f69b02acf65b6f4211d605d9863`  
+		Last Modified: Wed, 02 Dec 2026 20:03:49 GMT  
+		Size: 1.1 KB (1053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b0f6cd1da1a10f530cacab67f5daa8bcaab4abcbbc6044a572ad626d3fbf0bd`  
-		Last Modified: Tue, 01 Dec 2026 18:49:34 GMT  
-		Size: 1.7 KB (1709 bytes)  
+	-	`sha256:2e9fb7cad98798ca48cb65207b77e08cc87925db7b276ebe9588a10f0af3ef45`  
+		Last Modified: Wed, 02 Dec 2026 20:03:50 GMT  
+		Size: 1.7 KB (1710 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kibana:9.5.7` - unknown; unknown
 
 ```console
-$ docker pull kibana@sha256:99571addc128f7f711b4f83677a940f860941ac69521b4f694763ef72ab80022
+$ docker pull kibana@sha256:8078530c093958242e21fae6c9968642999bb64b896ae6ce5e4a1294d89c86b3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5829819 bytes)**  
+-	Total Size: **5.8 MB (5829823 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f0f760e33c52a2c94121007bc95f16f1d05325e253de395d95e2dd540a8efeac`
+-	Image ID: `sha256:b74b56aecc88afc133458581065bc57f7f4d1eab1d00c08685f44a8cd37d4cc6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c3960290881ecca8e1d482fb236dd660c19dc7a6630c33c457c63755c934ee09`  
-		Last Modified: Tue, 01 Dec 2026 18:49:28 GMT  
-		Size: 5.8 MB (5786336 bytes)  
+	-	`sha256:99dde21feb25683981fe17dd802e3dd30a50c2785417fc729782c36389a80242`  
+		Last Modified: Wed, 02 Dec 2026 20:03:46 GMT  
+		Size: 5.8 MB (5786340 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e23c74fb7670e2ac3013ed16f692b2f97797a6eef210d827507a7bff838d8f80`  
-		Last Modified: Tue, 01 Dec 2026 18:49:28 GMT  
+	-	`sha256:91390121a3eab1c175b6cfce5b88d8606f3be9d51ec38bdd0badd735e85fe80e`  
+		Last Modified: Wed, 02 Dec 2026 20:03:46 GMT  
 		Size: 43.5 KB (43483 bytes)  
 		MIME: application/vnd.in-toto+json
