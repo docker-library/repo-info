@@ -30,10 +30,10 @@
 -	[`haxe:4.2.5-windowsservercore-ltsc2025`](#haxe425-windowsservercore-ltsc2025)
 -	[`haxe:4.3`](#haxe43)
 -	[`haxe:4.3-alpine`](#haxe43-alpine)
--	[`haxe:4.3-alpine3.21`](#haxe43-alpine321)
 -	[`haxe:4.3-alpine3.22`](#haxe43-alpine322)
 -	[`haxe:4.3-alpine3.23`](#haxe43-alpine323)
 -	[`haxe:4.3-alpine3.24`](#haxe43-alpine324)
+-	[`haxe:4.3-alpine3.25`](#haxe43-alpine325)
 -	[`haxe:4.3-bookworm`](#haxe43-bookworm)
 -	[`haxe:4.3-trixie`](#haxe43-trixie)
 -	[`haxe:4.3-windowsservercore`](#haxe43-windowsservercore)
@@ -41,10 +41,10 @@
 -	[`haxe:4.3-windowsservercore-ltsc2025`](#haxe43-windowsservercore-ltsc2025)
 -	[`haxe:4.3.7`](#haxe437)
 -	[`haxe:4.3.7-alpine`](#haxe437-alpine)
--	[`haxe:4.3.7-alpine3.21`](#haxe437-alpine321)
 -	[`haxe:4.3.7-alpine3.22`](#haxe437-alpine322)
 -	[`haxe:4.3.7-alpine3.23`](#haxe437-alpine323)
 -	[`haxe:4.3.7-alpine3.24`](#haxe437-alpine324)
+-	[`haxe:4.3.7-alpine3.25`](#haxe437-alpine325)
 -	[`haxe:4.3.7-bookworm`](#haxe437-bookworm)
 -	[`haxe:4.3.7-trixie`](#haxe437-trixie)
 -	[`haxe:4.3.7-windowsservercore`](#haxe437-windowsservercore)
@@ -52,10 +52,10 @@
 -	[`haxe:4.3.7-windowsservercore-ltsc2025`](#haxe437-windowsservercore-ltsc2025)
 -	[`haxe:5.0`](#haxe50)
 -	[`haxe:5.0-alpine`](#haxe50-alpine)
--	[`haxe:5.0-alpine3.21`](#haxe50-alpine321)
 -	[`haxe:5.0-alpine3.22`](#haxe50-alpine322)
 -	[`haxe:5.0-alpine3.23`](#haxe50-alpine323)
 -	[`haxe:5.0-alpine3.24`](#haxe50-alpine324)
+-	[`haxe:5.0-alpine3.25`](#haxe50-alpine325)
 -	[`haxe:5.0-bookworm`](#haxe50-bookworm)
 -	[`haxe:5.0-trixie`](#haxe50-trixie)
 -	[`haxe:5.0-windowsservercore`](#haxe50-windowsservercore)
@@ -63,17 +63,17 @@
 -	[`haxe:5.0-windowsservercore-ltsc2025`](#haxe50-windowsservercore-ltsc2025)
 -	[`haxe:5.0.0`](#haxe500)
 -	[`haxe:5.0.0-alpine`](#haxe500-alpine)
--	[`haxe:5.0.0-alpine3.21`](#haxe500-alpine321)
 -	[`haxe:5.0.0-alpine3.22`](#haxe500-alpine322)
 -	[`haxe:5.0.0-alpine3.23`](#haxe500-alpine323)
 -	[`haxe:5.0.0-alpine3.24`](#haxe500-alpine324)
+-	[`haxe:5.0.0-alpine3.25`](#haxe500-alpine325)
 -	[`haxe:5.0.0-bookworm`](#haxe500-bookworm)
 -	[`haxe:5.0.0-preview.1`](#haxe500-preview1)
 -	[`haxe:5.0.0-preview.1-alpine`](#haxe500-preview1-alpine)
--	[`haxe:5.0.0-preview.1-alpine3.21`](#haxe500-preview1-alpine321)
 -	[`haxe:5.0.0-preview.1-alpine3.22`](#haxe500-preview1-alpine322)
 -	[`haxe:5.0.0-preview.1-alpine3.23`](#haxe500-preview1-alpine323)
 -	[`haxe:5.0.0-preview.1-alpine3.24`](#haxe500-preview1-alpine324)
+-	[`haxe:5.0.0-preview.1-alpine3.25`](#haxe500-preview1-alpine325)
 -	[`haxe:5.0.0-preview.1-bookworm`](#haxe500-preview1-bookworm)
 -	[`haxe:5.0.0-preview.1-trixie`](#haxe500-preview1-trixie)
 -	[`haxe:5.0.0-preview.1-windowsservercore`](#haxe500-preview1-windowsservercore)
@@ -6926,7 +6926,7 @@ CMD ["haxe"]
 ## `haxe:4.3-alpine`
 
 ```console
-$ docker pull haxe@sha256:bb563ef448bd725f8a1373279b436917173614c407d28b6dd766108ea522a487
+$ docker pull haxe@sha256:0274cb58b02f478f0fea7f5f642422269790fc68c3bac0a6136d0354c0c1bd3d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6939,282 +6939,135 @@ $ docker pull haxe@sha256:bb563ef448bd725f8a1373279b436917173614c407d28b6dd76610
 ### `haxe:4.3-alpine` - linux; amd64
 
 ```console
-$ docker pull haxe@sha256:2189f177ce243ff8e84980e3187006b17232684153564b0c3579dd5d963c9cdf
+$ docker pull haxe@sha256:514a006ba5ec04d994b3c5d879ff1d5d6dd0fb03a56c3fe88c5b41ed472c5762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **46.4 MB (46397861 bytes)**  
+-	Total Size: **47.0 MB (46961706 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:997a36026b3864ab0a08ba34a2556a803fc330adff6eee1879e6ab4fd69eca14`
+-	Image ID: `sha256:ccff15674aa1d35e8bddbc73aa102b31ee7e79bb12346f5fc98d24eea4681e90`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 ENV HAXE_VERSION=4.3.7
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:24:08 GMT
+# Fri, 04 Dec 2026 20:00:32 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:24:08 GMT
+# Fri, 04 Dec 2026 20:00:32 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd2c0ee41db89f11056c11be4ee901c431b6e5173c8c44e881d2eca9869e1ab7`  
-		Last Modified: Thu, 05 Nov 2026 19:24:16 GMT  
-		Size: 244.5 KB (244469 bytes)  
+	-	`sha256:e2c8d6b6272f9f0c7b6788a4ca4c7eb8eb211a15e2e0387494d3eed5b45339f6`  
+		Last Modified: Fri, 04 Dec 2026 20:00:40 GMT  
+		Size: 244.5 KB (244465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2893a3b408cac54f2a6d71206015962a48319891e33b26ece6455745459817a3`  
-		Last Modified: Thu, 05 Nov 2026 19:24:17 GMT  
-		Size: 42.3 MB (42299719 bytes)  
+	-	`sha256:5433455c28bab9eb5e23b8a3648e0082f4a8d40352dbba7d2ba5e74a085ec3f6`  
+		Last Modified: Fri, 04 Dec 2026 20:00:42 GMT  
+		Size: 42.8 MB (42847157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:4.3-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:a619f172c1c2069182f9079183ec06f839455b372db56c1ceaa768ea461e6be9
+$ docker pull haxe@sha256:02fd311dda368578083d852d66ced370d56aa23c658dc91fb997dba8052cbeb6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **16.0 KB (15987 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4509a6c98d4b7056234d6312f66d332e300b07bfa3bc9785b066eee57a5644f0`
+-	Image ID: `sha256:fce0695532295bf525b177eda18545577be87cca8da6405baf46194e96c12759`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:629d84facf813d79ae9d5d8573318cb2f7b9844f68092d32b251f252adbed41d`  
-		Last Modified: Thu, 05 Nov 2026 19:24:16 GMT  
+	-	`sha256:a951ae5bab13733d58080254d43062ae680b259513b04bc91483a597c1460f9b`  
+		Last Modified: Fri, 04 Dec 2026 20:00:40 GMT  
 		Size: 16.0 KB (15987 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haxe:4.3-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull haxe@sha256:84a3f7c335212d2834a0235db43dbe6bc65982e5dad5c205d3d5b7ee671c83a8
+$ docker pull haxe@sha256:79f2e960b08283c3462750e5d73cbf904c1ae0fc303a325b6bd03f523039d9fd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.8 MB (47770457 bytes)**  
+-	Total Size: **48.3 MB (48255243 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:15d753e7d74cec5779180282f2b8fcdca802c4874f150d419f7b505fdd8b32f8`
+-	Image ID: `sha256:f50c283d2749d313b414688420096ceec20b0486c0dc94b16659726a65746406`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 ENV HAXE_VERSION=4.3.7
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:19:08 GMT
+# Fri, 04 Dec 2026 20:00:19 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:19:08 GMT
+# Fri, 04 Dec 2026 20:00:19 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:68fd63fc37d56a2cd608c608f9c92269e7915978ec49ed741cff29bf59dfb50d`  
-		Last Modified: Thu, 05 Nov 2026 19:19:15 GMT  
-		Size: 246.9 KB (246923 bytes)  
+	-	`sha256:780f0e40f60674c7ca944e6aad1fbfeed291de0e54d6074659e547ea6a219f3f`  
+		Last Modified: Fri, 04 Dec 2026 20:00:28 GMT  
+		Size: 247.0 KB (246962 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f9abe6f317ca8a4af501a8fed5509517dcc4c1b3c28a3969caf784dc1d0e8a1`  
-		Last Modified: Thu, 05 Nov 2026 19:19:17 GMT  
-		Size: 43.3 MB (43332939 bytes)  
+	-	`sha256:0f48620aeb0abde982d08c7d32ad02a58c578b4c8780313aa87d41c4720cb215`  
+		Last Modified: Fri, 04 Dec 2026 20:00:29 GMT  
+		Size: 43.8 MB (43802961 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:4.3-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:7b647367eb873ab4d84b5897ae905ff95ae86b10593672de286dab562641157c
+$ docker pull haxe@sha256:c7672b220e26f8ac72d99660688ec311b4713419fd83ab0c99c76fcbe8bd620e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **16.1 KB (16106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1782f359785b0c96cdf9b4af7fdbc0ea9b7d835034b9b4da5fc62277b39bca22`
+-	Image ID: `sha256:88b757ff80731c846dccef39dd12dbe2ba4a054c7e762cf8df1260885e64ffb5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b06430bf8f94e2684aee280d0c4875b1b052e87cb8e536590bf452b52a0f9e0`  
-		Last Modified: Thu, 05 Nov 2026 19:19:15 GMT  
+	-	`sha256:15cb880ea419b7ee6dd6ca1f91e2e0d91c997814cf78a4590ff32ade53e68fac`  
+		Last Modified: Fri, 04 Dec 2026 20:00:27 GMT  
 		Size: 16.1 KB (16106 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `haxe:4.3-alpine3.21`
-
-```console
-$ docker pull haxe@sha256:2cf308d58dfd0da24ce00b251dad4da57778546e2c2be600853589cc1adf4cfd
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 4
-	-	linux; amd64
-	-	unknown; unknown
-	-	linux; arm64 variant v8
-	-	unknown; unknown
-
-### `haxe:4.3-alpine3.21` - linux; amd64
-
-```console
-$ docker pull haxe@sha256:efbb363cdc72746becc2393e61d5d1578214a103b136aa3b512ce98c06655742
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **39.2 MB (39236996 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f63e7b5a4542defcb92c34dcfeec57bf96341f0b7f70c748dca89bda4f3d9cea`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:20:50 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:20:50 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:20:50 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:20:50 GMT
-ENV HAXE_VERSION=4.3.7
-# Thu, 05 Nov 2026 19:20:50 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:24:55 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:24:55 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a1f7adf53e625965bc5567e6168c8dc3d3d9a7efc08c2132dd2e62199b756c7c`  
-		Last Modified: Thu, 05 Nov 2026 19:25:02 GMT  
-		Size: 243.5 KB (243452 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e99ed614f8f84451e5699d887124e1833bc8f5924309b10ce58ab2e259545ee`  
-		Last Modified: Thu, 05 Nov 2026 19:25:03 GMT  
-		Size: 35.4 MB (35368142 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:4.3-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:11606ca31305ef21e2242fc44fee1bc474a2b883a2f7699cba6f25b2b6c62267
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.4 KB (15378 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:820da19f66933758d979d83caa162d15188b6b4a138bf492d8b659d16b16f8c4`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:710b9d4ba8d4fb246ee0bab28b52d4d22318ba487a45174ea5e7dd7b3df33b20`  
-		Last Modified: Thu, 05 Nov 2026 19:25:02 GMT  
-		Size: 15.4 KB (15378 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `haxe:4.3-alpine3.21` - linux; arm64 variant v8
-
-```console
-$ docker pull haxe@sha256:ef12f44983f514d697b538eed4e5e83a541a7487a20c6da605982435fef62f9f
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **41.2 MB (41150248 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:770de23f8f27331edff002691b576bf1387808a6b0c512eed2160a8377a3f02f`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:48 GMT
-ADD alpine-minirootfs-3.21.10-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:48 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:16:17 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:16:17 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:16:17 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:16:17 GMT
-ENV HAXE_VERSION=4.3.7
-# Thu, 05 Nov 2026 19:16:17 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:20:09 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:20:09 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:26089ff12bb135aa8812e1bf486b799444fdf6cac9f60bf694ac523fbb8ad19a`  
-		Last Modified: Thu, 05 Nov 2026 18:00:54 GMT  
-		Size: 4.0 MB (3974423 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d3ff51419c3284350d1db2e0d3fbcdcd5d606601be16bb64f4eea1921ae7a57`  
-		Last Modified: Thu, 05 Nov 2026 19:20:17 GMT  
-		Size: 246.1 KB (246066 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:60b0ca3c08b5de8ee6a72d983acc7c56e40cf611164a64186191058980821c40`  
-		Last Modified: Thu, 05 Nov 2026 19:20:18 GMT  
-		Size: 36.9 MB (36929759 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:4.3-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:c35e147b875f6be52096c40597e0018416917c198a31a9d4c849f9912e8f79c8
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15472 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:184d6ec8915c534a1931132035b7cfb54b23443f268d2fc5bd6ce51de26c0363`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:61f46cc776e0b5204a0e5d166bf3812ffb23fc4672667cdabadb43f6836d02cf`  
-		Last Modified: Thu, 05 Nov 2026 19:20:17 GMT  
-		Size: 15.5 KB (15472 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `haxe:4.3-alpine3.22`
@@ -7655,6 +7508,153 @@ $ docker pull haxe@sha256:7b647367eb873ab4d84b5897ae905ff95ae86b10593672de286dab
 -	Layers:
 	-	`sha256:0b06430bf8f94e2684aee280d0c4875b1b052e87cb8e536590bf452b52a0f9e0`  
 		Last Modified: Thu, 05 Nov 2026 19:19:15 GMT  
+		Size: 16.1 KB (16106 bytes)  
+		MIME: application/vnd.in-toto+json
+
+## `haxe:4.3-alpine3.25`
+
+```console
+$ docker pull haxe@sha256:0274cb58b02f478f0fea7f5f642422269790fc68c3bac0a6136d0354c0c1bd3d
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `haxe:4.3-alpine3.25` - linux; amd64
+
+```console
+$ docker pull haxe@sha256:514a006ba5ec04d994b3c5d879ff1d5d6dd0fb03a56c3fe88c5b41ed472c5762
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **47.0 MB (46961706 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ccff15674aa1d35e8bddbc73aa102b31ee7e79bb12346f5fc98d24eea4681e90`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:56:40 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:56:40 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:56:40 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:56:40 GMT
+ENV HAXE_VERSION=4.3.7
+# Fri, 04 Dec 2026 19:56:40 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:00:32 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:00:32 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e2c8d6b6272f9f0c7b6788a4ca4c7eb8eb211a15e2e0387494d3eed5b45339f6`  
+		Last Modified: Fri, 04 Dec 2026 20:00:40 GMT  
+		Size: 244.5 KB (244465 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5433455c28bab9eb5e23b8a3648e0082f4a8d40352dbba7d2ba5e74a085ec3f6`  
+		Last Modified: Fri, 04 Dec 2026 20:00:42 GMT  
+		Size: 42.8 MB (42847157 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:4.3-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:02fd311dda368578083d852d66ced370d56aa23c658dc91fb997dba8052cbeb6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.0 KB (15987 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:fce0695532295bf525b177eda18545577be87cca8da6405baf46194e96c12759`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:a951ae5bab13733d58080254d43062ae680b259513b04bc91483a597c1460f9b`  
+		Last Modified: Fri, 04 Dec 2026 20:00:40 GMT  
+		Size: 16.0 KB (15987 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `haxe:4.3-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull haxe@sha256:79f2e960b08283c3462750e5d73cbf904c1ae0fc303a325b6bd03f523039d9fd
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **48.3 MB (48255243 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f50c283d2749d313b414688420096ceec20b0486c0dc94b16659726a65746406`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:56:16 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:56:16 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:56:16 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:56:16 GMT
+ENV HAXE_VERSION=4.3.7
+# Fri, 04 Dec 2026 19:56:16 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:00:19 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:00:19 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:780f0e40f60674c7ca944e6aad1fbfeed291de0e54d6074659e547ea6a219f3f`  
+		Last Modified: Fri, 04 Dec 2026 20:00:28 GMT  
+		Size: 247.0 KB (246962 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:0f48620aeb0abde982d08c7d32ad02a58c578b4c8780313aa87d41c4720cb215`  
+		Last Modified: Fri, 04 Dec 2026 20:00:29 GMT  
+		Size: 43.8 MB (43802961 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:4.3-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:c7672b220e26f8ac72d99660688ec311b4713419fd83ab0c99c76fcbe8bd620e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.1 KB (16106 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:88b757ff80731c846dccef39dd12dbe2ba4a054c7e762cf8df1260885e64ffb5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:15cb880ea419b7ee6dd6ca1f91e2e0d91c997814cf78a4590ff32ade53e68fac`  
+		Last Modified: Fri, 04 Dec 2026 20:00:27 GMT  
 		Size: 16.1 KB (16106 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9320,7 +9320,7 @@ CMD ["haxe"]
 ## `haxe:4.3.7-alpine`
 
 ```console
-$ docker pull haxe@sha256:bb563ef448bd725f8a1373279b436917173614c407d28b6dd766108ea522a487
+$ docker pull haxe@sha256:0274cb58b02f478f0fea7f5f642422269790fc68c3bac0a6136d0354c0c1bd3d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9333,282 +9333,135 @@ $ docker pull haxe@sha256:bb563ef448bd725f8a1373279b436917173614c407d28b6dd76610
 ### `haxe:4.3.7-alpine` - linux; amd64
 
 ```console
-$ docker pull haxe@sha256:2189f177ce243ff8e84980e3187006b17232684153564b0c3579dd5d963c9cdf
+$ docker pull haxe@sha256:514a006ba5ec04d994b3c5d879ff1d5d6dd0fb03a56c3fe88c5b41ed472c5762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **46.4 MB (46397861 bytes)**  
+-	Total Size: **47.0 MB (46961706 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:997a36026b3864ab0a08ba34a2556a803fc330adff6eee1879e6ab4fd69eca14`
+-	Image ID: `sha256:ccff15674aa1d35e8bddbc73aa102b31ee7e79bb12346f5fc98d24eea4681e90`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 ENV HAXE_VERSION=4.3.7
-# Thu, 05 Nov 2026 19:20:17 GMT
+# Fri, 04 Dec 2026 19:56:40 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:24:08 GMT
+# Fri, 04 Dec 2026 20:00:32 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:24:08 GMT
+# Fri, 04 Dec 2026 20:00:32 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd2c0ee41db89f11056c11be4ee901c431b6e5173c8c44e881d2eca9869e1ab7`  
-		Last Modified: Thu, 05 Nov 2026 19:24:16 GMT  
-		Size: 244.5 KB (244469 bytes)  
+	-	`sha256:e2c8d6b6272f9f0c7b6788a4ca4c7eb8eb211a15e2e0387494d3eed5b45339f6`  
+		Last Modified: Fri, 04 Dec 2026 20:00:40 GMT  
+		Size: 244.5 KB (244465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2893a3b408cac54f2a6d71206015962a48319891e33b26ece6455745459817a3`  
-		Last Modified: Thu, 05 Nov 2026 19:24:17 GMT  
-		Size: 42.3 MB (42299719 bytes)  
+	-	`sha256:5433455c28bab9eb5e23b8a3648e0082f4a8d40352dbba7d2ba5e74a085ec3f6`  
+		Last Modified: Fri, 04 Dec 2026 20:00:42 GMT  
+		Size: 42.8 MB (42847157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:4.3.7-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:a619f172c1c2069182f9079183ec06f839455b372db56c1ceaa768ea461e6be9
+$ docker pull haxe@sha256:02fd311dda368578083d852d66ced370d56aa23c658dc91fb997dba8052cbeb6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **16.0 KB (15987 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4509a6c98d4b7056234d6312f66d332e300b07bfa3bc9785b066eee57a5644f0`
+-	Image ID: `sha256:fce0695532295bf525b177eda18545577be87cca8da6405baf46194e96c12759`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:629d84facf813d79ae9d5d8573318cb2f7b9844f68092d32b251f252adbed41d`  
-		Last Modified: Thu, 05 Nov 2026 19:24:16 GMT  
+	-	`sha256:a951ae5bab13733d58080254d43062ae680b259513b04bc91483a597c1460f9b`  
+		Last Modified: Fri, 04 Dec 2026 20:00:40 GMT  
 		Size: 16.0 KB (15987 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haxe:4.3.7-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull haxe@sha256:84a3f7c335212d2834a0235db43dbe6bc65982e5dad5c205d3d5b7ee671c83a8
+$ docker pull haxe@sha256:79f2e960b08283c3462750e5d73cbf904c1ae0fc303a325b6bd03f523039d9fd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.8 MB (47770457 bytes)**  
+-	Total Size: **48.3 MB (48255243 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:15d753e7d74cec5779180282f2b8fcdca802c4874f150d419f7b505fdd8b32f8`
+-	Image ID: `sha256:f50c283d2749d313b414688420096ceec20b0486c0dc94b16659726a65746406`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 ENV HAXE_VERSION=4.3.7
-# Thu, 05 Nov 2026 19:15:16 GMT
+# Fri, 04 Dec 2026 19:56:16 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:19:08 GMT
+# Fri, 04 Dec 2026 20:00:19 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:19:08 GMT
+# Fri, 04 Dec 2026 20:00:19 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:68fd63fc37d56a2cd608c608f9c92269e7915978ec49ed741cff29bf59dfb50d`  
-		Last Modified: Thu, 05 Nov 2026 19:19:15 GMT  
-		Size: 246.9 KB (246923 bytes)  
+	-	`sha256:780f0e40f60674c7ca944e6aad1fbfeed291de0e54d6074659e547ea6a219f3f`  
+		Last Modified: Fri, 04 Dec 2026 20:00:28 GMT  
+		Size: 247.0 KB (246962 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f9abe6f317ca8a4af501a8fed5509517dcc4c1b3c28a3969caf784dc1d0e8a1`  
-		Last Modified: Thu, 05 Nov 2026 19:19:17 GMT  
-		Size: 43.3 MB (43332939 bytes)  
+	-	`sha256:0f48620aeb0abde982d08c7d32ad02a58c578b4c8780313aa87d41c4720cb215`  
+		Last Modified: Fri, 04 Dec 2026 20:00:29 GMT  
+		Size: 43.8 MB (43802961 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:4.3.7-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:7b647367eb873ab4d84b5897ae905ff95ae86b10593672de286dab562641157c
+$ docker pull haxe@sha256:c7672b220e26f8ac72d99660688ec311b4713419fd83ab0c99c76fcbe8bd620e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **16.1 KB (16106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1782f359785b0c96cdf9b4af7fdbc0ea9b7d835034b9b4da5fc62277b39bca22`
+-	Image ID: `sha256:88b757ff80731c846dccef39dd12dbe2ba4a054c7e762cf8df1260885e64ffb5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b06430bf8f94e2684aee280d0c4875b1b052e87cb8e536590bf452b52a0f9e0`  
-		Last Modified: Thu, 05 Nov 2026 19:19:15 GMT  
+	-	`sha256:15cb880ea419b7ee6dd6ca1f91e2e0d91c997814cf78a4590ff32ade53e68fac`  
+		Last Modified: Fri, 04 Dec 2026 20:00:27 GMT  
 		Size: 16.1 KB (16106 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `haxe:4.3.7-alpine3.21`
-
-```console
-$ docker pull haxe@sha256:2cf308d58dfd0da24ce00b251dad4da57778546e2c2be600853589cc1adf4cfd
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 4
-	-	linux; amd64
-	-	unknown; unknown
-	-	linux; arm64 variant v8
-	-	unknown; unknown
-
-### `haxe:4.3.7-alpine3.21` - linux; amd64
-
-```console
-$ docker pull haxe@sha256:efbb363cdc72746becc2393e61d5d1578214a103b136aa3b512ce98c06655742
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **39.2 MB (39236996 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f63e7b5a4542defcb92c34dcfeec57bf96341f0b7f70c748dca89bda4f3d9cea`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:20:50 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:20:50 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:20:50 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:20:50 GMT
-ENV HAXE_VERSION=4.3.7
-# Thu, 05 Nov 2026 19:20:50 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:24:55 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:24:55 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a1f7adf53e625965bc5567e6168c8dc3d3d9a7efc08c2132dd2e62199b756c7c`  
-		Last Modified: Thu, 05 Nov 2026 19:25:02 GMT  
-		Size: 243.5 KB (243452 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e99ed614f8f84451e5699d887124e1833bc8f5924309b10ce58ab2e259545ee`  
-		Last Modified: Thu, 05 Nov 2026 19:25:03 GMT  
-		Size: 35.4 MB (35368142 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:4.3.7-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:11606ca31305ef21e2242fc44fee1bc474a2b883a2f7699cba6f25b2b6c62267
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.4 KB (15378 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:820da19f66933758d979d83caa162d15188b6b4a138bf492d8b659d16b16f8c4`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:710b9d4ba8d4fb246ee0bab28b52d4d22318ba487a45174ea5e7dd7b3df33b20`  
-		Last Modified: Thu, 05 Nov 2026 19:25:02 GMT  
-		Size: 15.4 KB (15378 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `haxe:4.3.7-alpine3.21` - linux; arm64 variant v8
-
-```console
-$ docker pull haxe@sha256:ef12f44983f514d697b538eed4e5e83a541a7487a20c6da605982435fef62f9f
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **41.2 MB (41150248 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:770de23f8f27331edff002691b576bf1387808a6b0c512eed2160a8377a3f02f`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:48 GMT
-ADD alpine-minirootfs-3.21.10-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:48 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:16:17 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:16:17 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:16:17 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:16:17 GMT
-ENV HAXE_VERSION=4.3.7
-# Thu, 05 Nov 2026 19:16:17 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:20:09 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:20:09 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:26089ff12bb135aa8812e1bf486b799444fdf6cac9f60bf694ac523fbb8ad19a`  
-		Last Modified: Thu, 05 Nov 2026 18:00:54 GMT  
-		Size: 4.0 MB (3974423 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d3ff51419c3284350d1db2e0d3fbcdcd5d606601be16bb64f4eea1921ae7a57`  
-		Last Modified: Thu, 05 Nov 2026 19:20:17 GMT  
-		Size: 246.1 KB (246066 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:60b0ca3c08b5de8ee6a72d983acc7c56e40cf611164a64186191058980821c40`  
-		Last Modified: Thu, 05 Nov 2026 19:20:18 GMT  
-		Size: 36.9 MB (36929759 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:4.3.7-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:c35e147b875f6be52096c40597e0018416917c198a31a9d4c849f9912e8f79c8
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15472 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:184d6ec8915c534a1931132035b7cfb54b23443f268d2fc5bd6ce51de26c0363`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:61f46cc776e0b5204a0e5d166bf3812ffb23fc4672667cdabadb43f6836d02cf`  
-		Last Modified: Thu, 05 Nov 2026 19:20:17 GMT  
-		Size: 15.5 KB (15472 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `haxe:4.3.7-alpine3.22`
@@ -10049,6 +9902,153 @@ $ docker pull haxe@sha256:7b647367eb873ab4d84b5897ae905ff95ae86b10593672de286dab
 -	Layers:
 	-	`sha256:0b06430bf8f94e2684aee280d0c4875b1b052e87cb8e536590bf452b52a0f9e0`  
 		Last Modified: Thu, 05 Nov 2026 19:19:15 GMT  
+		Size: 16.1 KB (16106 bytes)  
+		MIME: application/vnd.in-toto+json
+
+## `haxe:4.3.7-alpine3.25`
+
+```console
+$ docker pull haxe@sha256:0274cb58b02f478f0fea7f5f642422269790fc68c3bac0a6136d0354c0c1bd3d
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `haxe:4.3.7-alpine3.25` - linux; amd64
+
+```console
+$ docker pull haxe@sha256:514a006ba5ec04d994b3c5d879ff1d5d6dd0fb03a56c3fe88c5b41ed472c5762
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **47.0 MB (46961706 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ccff15674aa1d35e8bddbc73aa102b31ee7e79bb12346f5fc98d24eea4681e90`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:56:40 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:56:40 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:56:40 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:56:40 GMT
+ENV HAXE_VERSION=4.3.7
+# Fri, 04 Dec 2026 19:56:40 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:00:32 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:00:32 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e2c8d6b6272f9f0c7b6788a4ca4c7eb8eb211a15e2e0387494d3eed5b45339f6`  
+		Last Modified: Fri, 04 Dec 2026 20:00:40 GMT  
+		Size: 244.5 KB (244465 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5433455c28bab9eb5e23b8a3648e0082f4a8d40352dbba7d2ba5e74a085ec3f6`  
+		Last Modified: Fri, 04 Dec 2026 20:00:42 GMT  
+		Size: 42.8 MB (42847157 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:4.3.7-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:02fd311dda368578083d852d66ced370d56aa23c658dc91fb997dba8052cbeb6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.0 KB (15987 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:fce0695532295bf525b177eda18545577be87cca8da6405baf46194e96c12759`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:a951ae5bab13733d58080254d43062ae680b259513b04bc91483a597c1460f9b`  
+		Last Modified: Fri, 04 Dec 2026 20:00:40 GMT  
+		Size: 16.0 KB (15987 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `haxe:4.3.7-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull haxe@sha256:79f2e960b08283c3462750e5d73cbf904c1ae0fc303a325b6bd03f523039d9fd
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **48.3 MB (48255243 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f50c283d2749d313b414688420096ceec20b0486c0dc94b16659726a65746406`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:56:16 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:56:16 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:56:16 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:56:16 GMT
+ENV HAXE_VERSION=4.3.7
+# Fri, 04 Dec 2026 19:56:16 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:00:19 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 4.3.7 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=4.14.2 --disable-sandboxing 	&& eval $(opam env --switch=4.14.2) 		&& opam pin add luv 0.5.14 --no-action 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on=luv 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:00:19 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:780f0e40f60674c7ca944e6aad1fbfeed291de0e54d6074659e547ea6a219f3f`  
+		Last Modified: Fri, 04 Dec 2026 20:00:28 GMT  
+		Size: 247.0 KB (246962 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:0f48620aeb0abde982d08c7d32ad02a58c578b4c8780313aa87d41c4720cb215`  
+		Last Modified: Fri, 04 Dec 2026 20:00:29 GMT  
+		Size: 43.8 MB (43802961 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:4.3.7-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:c7672b220e26f8ac72d99660688ec311b4713419fd83ab0c99c76fcbe8bd620e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.1 KB (16106 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:88b757ff80731c846dccef39dd12dbe2ba4a054c7e762cf8df1260885e64ffb5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:15cb880ea419b7ee6dd6ca1f91e2e0d91c997814cf78a4590ff32ade53e68fac`  
+		Last Modified: Fri, 04 Dec 2026 20:00:27 GMT  
 		Size: 16.1 KB (16106 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11714,7 +11714,7 @@ CMD ["haxe"]
 ## `haxe:5.0-alpine`
 
 ```console
-$ docker pull haxe@sha256:ef95c857723de0a60a6be9eb57d4a09c81da058ffb4acd4bc62f5ce6447d34f6
+$ docker pull haxe@sha256:e1a91be8017749b4de40ff3ee4506342be8b6ac039543a3301e0c95f5fb81a81
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11727,282 +11727,135 @@ $ docker pull haxe@sha256:ef95c857723de0a60a6be9eb57d4a09c81da058ffb4acd4bc62f5c
 ### `haxe:5.0-alpine` - linux; amd64
 
 ```console
-$ docker pull haxe@sha256:7245ae7de8ed737515c7db5c204986c48aa5ed5f3b43fae1f753cd83210973de
+$ docker pull haxe@sha256:5ae43c6e5e925d57ee67bc9c8765cd907172cb554fc300a973a5e03a3a02271e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **46.1 MB (46085050 bytes)**  
+-	Total Size: **46.6 MB (46648472 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f7c72068557f8533020a630a5ad4afc0e6e53ce6fb13acc00f0e8d4d0e9045fc`
+-	Image ID: `sha256:eec20fe2973d03627dbca3e464d216593262a921490dc869d7ba30e73475de29`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:24:37 GMT
+# Fri, 04 Dec 2026 20:02:38 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:24:37 GMT
+# Fri, 04 Dec 2026 20:02:38 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c59f212dcd0522fe953e55452db1f69549a802d4fe1231fbc8b4646d10a1285`  
-		Last Modified: Thu, 05 Nov 2026 19:24:44 GMT  
-		Size: 244.5 KB (244471 bytes)  
+	-	`sha256:c5926ade99b805fcb00c5382b8f6bff03f4a838e664b5b3f30d39b469f244bbe`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 244.5 KB (244463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02f9da4e2286e0fd0d8a943bc18d21b1bc01d6e6e231ad2c2f06d61bb7b33e94`  
-		Last Modified: Thu, 05 Nov 2026 19:24:45 GMT  
-		Size: 42.0 MB (41986906 bytes)  
+	-	`sha256:2c5f665f4b9523a2ed882b72593fe7737557f25c997db582beea55085f263b12`  
+		Last Modified: Fri, 04 Dec 2026 20:02:47 GMT  
+		Size: 42.5 MB (42533925 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:5.0-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:958c41477da68b4413f20d312bf9a053b16fd64258f28afaf3ccccad0ef00435
+$ docker pull haxe@sha256:980957472970d4a8f9558dfa096dac5de96c239d5a0e4155944c57d00884c17b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.5 KB (16489 bytes)**  
+-	Total Size: **16.5 KB (16488 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:57738ff55058669dee2063a56f667f73d6922324f6a5623a99cfbfc887cd6a41`
+-	Image ID: `sha256:52bba175f5292427270d20223a6c2debeb1359f591c95d160a063202d9aa7ddc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a29a7d9ea0ca42809ca7264a6633fbc3d6c44ce9661e0a56dbe7130685cc0b39`  
-		Last Modified: Thu, 05 Nov 2026 19:24:44 GMT  
-		Size: 16.5 KB (16489 bytes)  
+	-	`sha256:0317fdd248a0ede0a3bd5ed36c6377662f094b2ab201423bfd15d03dedc43fd9`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 16.5 KB (16488 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haxe:5.0-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull haxe@sha256:616e42ae8b5b40dce943d4e242b2bae22d092e108f2560ec46c9fddfdaa80e69
+$ docker pull haxe@sha256:512c81113a98ae537f191d34bf67eae41552c011d253108f53da117fc134f2e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.2 MB (47244399 bytes)**  
+-	Total Size: **47.7 MB (47730035 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9077deb764b8d007218e2e36cf2bf51aef868f5bcaaea3b4312021832798d571`
+-	Image ID: `sha256:02c21e78035c5f76bba0a8c44822c02a764d030c6fd0de80f5920ee9a319b656`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:20:31 GMT
+# Fri, 04 Dec 2026 20:02:12 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:20:31 GMT
+# Fri, 04 Dec 2026 20:02:12 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0f2805a1b5e8b2be759faab27e0066c342682475dec38f9413887d5b0a4281c`  
-		Last Modified: Thu, 05 Nov 2026 19:20:39 GMT  
-		Size: 246.9 KB (246915 bytes)  
+	-	`sha256:fdb14acbdb7be8b2c00a54f445f552fc678b0455b9d668038dc4bbb7e965c6d7`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
+		Size: 247.0 KB (246951 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b9981d2ef2731c97de3b49b91a8b2a001d084a670d3a1fdedbc7d46997e7321`  
-		Last Modified: Thu, 05 Nov 2026 19:20:40 GMT  
-		Size: 42.8 MB (42806889 bytes)  
+	-	`sha256:67105c837ede57af1c4810482426a347d6cbe825f69f15f720978bb97357e493`  
+		Last Modified: Fri, 04 Dec 2026 20:02:21 GMT  
+		Size: 43.3 MB (43277764 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:5.0-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:825a254567919f626b461d8e77194a98c566f44714cf94850a28f5e0fde456f7
+$ docker pull haxe@sha256:a709741a8959dba0f9220889f1f96965fe0ed187a3856eb2dca0d8d5224bda83
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **16.6 KB (16632 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62d8a61aea0edcc0a6dbb59252f9474fbd3adc490564ed815612106630ddc749`
+-	Image ID: `sha256:68be8a80c19385f7a46a9d2acb801361362e6d2b5cb2987318e1766696e7a715`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1a610f04e84b53be0c4063fe9f94371eb31e3be0707bc47b890d386cbd7254b8`  
-		Last Modified: Thu, 05 Nov 2026 19:20:39 GMT  
+	-	`sha256:b71672b8ea328f6b4275e8ba27f5e946e7fffdd6ffe92296879ea88317d7571d`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
 		Size: 16.6 KB (16632 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `haxe:5.0-alpine3.21`
-
-```console
-$ docker pull haxe@sha256:25a09c3bd8786430c378409e3cb15c6ad6879ba089d9701cc6c791fd9491c4c2
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 4
-	-	linux; amd64
-	-	unknown; unknown
-	-	linux; arm64 variant v8
-	-	unknown; unknown
-
-### `haxe:5.0-alpine3.21` - linux; amd64
-
-```console
-$ docker pull haxe@sha256:9f225af771296081386f8ced12c1b496d23d7924a621803297f4a6c18138bace
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **38.9 MB (38924840 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4c11f60b97f6fac5ec46da294919137821666451f051c865b933040daea5d783`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:23:05 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:27:12 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:27:12 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c081834c12040d356af520d068b3a242fc40047c31af32074da46ed27eb23e1e`  
-		Last Modified: Thu, 05 Nov 2026 19:27:19 GMT  
-		Size: 243.5 KB (243453 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1233c41f85d07e61abede1080a3014072d6cc4853d14c4ae692de30b450c8ac6`  
-		Last Modified: Thu, 05 Nov 2026 19:27:20 GMT  
-		Size: 35.1 MB (35055985 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:5.0-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:b30add6786cde63ce92427d4ea097a89d8ff4e0c8b870067fbc1929b01f72c56
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.6 KB (15555 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44ad02c282ea0382d982c43cb56d5582d8432586afa9ce3f0b0ae15842fba129`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:d5ba9fa7260235c9ec17ec7db4c6178bcbdac440f269ca6b8981783627be2f87`  
-		Last Modified: Thu, 05 Nov 2026 19:27:19 GMT  
-		Size: 15.6 KB (15555 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `haxe:5.0-alpine3.21` - linux; arm64 variant v8
-
-```console
-$ docker pull haxe@sha256:b3c4aa6d0d8c4d183c7f65539f99eabc48784b3a9a7cd236ca455b09c2667e3b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **40.6 MB (40622369 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a32eb6200131fc1991ae927259f9d9d2c5f7d63353611318140e7210f9ff1562`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:48 GMT
-ADD alpine-minirootfs-3.21.10-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:48 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:17:44 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:21:45 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:21:45 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:26089ff12bb135aa8812e1bf486b799444fdf6cac9f60bf694ac523fbb8ad19a`  
-		Last Modified: Thu, 05 Nov 2026 18:00:54 GMT  
-		Size: 4.0 MB (3974423 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95fb1d74605f2f96cee3a7976b3c840425ac03c434dec0ecb3d70548e2be5628`  
-		Last Modified: Thu, 05 Nov 2026 19:21:53 GMT  
-		Size: 246.1 KB (246063 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da9e064a52b0a3dd95cd9f50de1693023eb66c343c1d5662d33d686bd1441cc9`  
-		Last Modified: Thu, 05 Nov 2026 19:21:54 GMT  
-		Size: 36.4 MB (36401883 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:5.0-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:3c158b2e56ee2b957e542c42a7fcbdd5a28784252fa3302d2973736c3bf4ee28
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 KB (15662 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5d90e17b21438c7d15f3458c64b8b5ea49a0f6f8928c9842c820941677291204`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:326d48fd0f82c5ab22593875978803b7f51ef22906df6d3232d4b5f9ba37c5f4`  
-		Last Modified: Thu, 05 Nov 2026 19:21:53 GMT  
-		Size: 15.7 KB (15662 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `haxe:5.0-alpine3.22`
@@ -12443,6 +12296,153 @@ $ docker pull haxe@sha256:825a254567919f626b461d8e77194a98c566f44714cf94850a28f5
 -	Layers:
 	-	`sha256:1a610f04e84b53be0c4063fe9f94371eb31e3be0707bc47b890d386cbd7254b8`  
 		Last Modified: Thu, 05 Nov 2026 19:20:39 GMT  
+		Size: 16.6 KB (16632 bytes)  
+		MIME: application/vnd.in-toto+json
+
+## `haxe:5.0-alpine3.25`
+
+```console
+$ docker pull haxe@sha256:e1a91be8017749b4de40ff3ee4506342be8b6ac039543a3301e0c95f5fb81a81
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `haxe:5.0-alpine3.25` - linux; amd64
+
+```console
+$ docker pull haxe@sha256:5ae43c6e5e925d57ee67bc9c8765cd907172cb554fc300a973a5e03a3a02271e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **46.6 MB (46648472 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:eec20fe2973d03627dbca3e464d216593262a921490dc869d7ba30e73475de29`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:58:42 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV HAXE_VERSION=5.0.0-preview.1
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:02:38 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:02:38 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c5926ade99b805fcb00c5382b8f6bff03f4a838e664b5b3f30d39b469f244bbe`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 244.5 KB (244463 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2c5f665f4b9523a2ed882b72593fe7737557f25c997db582beea55085f263b12`  
+		Last Modified: Fri, 04 Dec 2026 20:02:47 GMT  
+		Size: 42.5 MB (42533925 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:5.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:980957472970d4a8f9558dfa096dac5de96c239d5a0e4155944c57d00884c17b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.5 KB (16488 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:52bba175f5292427270d20223a6c2debeb1359f591c95d160a063202d9aa7ddc`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0317fdd248a0ede0a3bd5ed36c6377662f094b2ab201423bfd15d03dedc43fd9`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 16.5 KB (16488 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `haxe:5.0-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull haxe@sha256:512c81113a98ae537f191d34bf67eae41552c011d253108f53da117fc134f2e4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **47.7 MB (47730035 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:02c21e78035c5f76bba0a8c44822c02a764d030c6fd0de80f5920ee9a319b656`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:58:04 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV HAXE_VERSION=5.0.0-preview.1
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:02:12 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:02:12 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fdb14acbdb7be8b2c00a54f445f552fc678b0455b9d668038dc4bbb7e965c6d7`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
+		Size: 247.0 KB (246951 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:67105c837ede57af1c4810482426a347d6cbe825f69f15f720978bb97357e493`  
+		Last Modified: Fri, 04 Dec 2026 20:02:21 GMT  
+		Size: 43.3 MB (43277764 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:5.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:a709741a8959dba0f9220889f1f96965fe0ed187a3856eb2dca0d8d5224bda83
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.6 KB (16632 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:68be8a80c19385f7a46a9d2acb801361362e6d2b5cb2987318e1766696e7a715`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:b71672b8ea328f6b4275e8ba27f5e946e7fffdd6ffe92296879ea88317d7571d`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
 		Size: 16.6 KB (16632 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -14108,7 +14108,7 @@ CMD ["haxe"]
 ## `haxe:5.0.0-alpine`
 
 ```console
-$ docker pull haxe@sha256:ef95c857723de0a60a6be9eb57d4a09c81da058ffb4acd4bc62f5ce6447d34f6
+$ docker pull haxe@sha256:e1a91be8017749b4de40ff3ee4506342be8b6ac039543a3301e0c95f5fb81a81
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14121,282 +14121,135 @@ $ docker pull haxe@sha256:ef95c857723de0a60a6be9eb57d4a09c81da058ffb4acd4bc62f5c
 ### `haxe:5.0.0-alpine` - linux; amd64
 
 ```console
-$ docker pull haxe@sha256:7245ae7de8ed737515c7db5c204986c48aa5ed5f3b43fae1f753cd83210973de
+$ docker pull haxe@sha256:5ae43c6e5e925d57ee67bc9c8765cd907172cb554fc300a973a5e03a3a02271e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **46.1 MB (46085050 bytes)**  
+-	Total Size: **46.6 MB (46648472 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f7c72068557f8533020a630a5ad4afc0e6e53ce6fb13acc00f0e8d4d0e9045fc`
+-	Image ID: `sha256:eec20fe2973d03627dbca3e464d216593262a921490dc869d7ba30e73475de29`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:24:37 GMT
+# Fri, 04 Dec 2026 20:02:38 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:24:37 GMT
+# Fri, 04 Dec 2026 20:02:38 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c59f212dcd0522fe953e55452db1f69549a802d4fe1231fbc8b4646d10a1285`  
-		Last Modified: Thu, 05 Nov 2026 19:24:44 GMT  
-		Size: 244.5 KB (244471 bytes)  
+	-	`sha256:c5926ade99b805fcb00c5382b8f6bff03f4a838e664b5b3f30d39b469f244bbe`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 244.5 KB (244463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02f9da4e2286e0fd0d8a943bc18d21b1bc01d6e6e231ad2c2f06d61bb7b33e94`  
-		Last Modified: Thu, 05 Nov 2026 19:24:45 GMT  
-		Size: 42.0 MB (41986906 bytes)  
+	-	`sha256:2c5f665f4b9523a2ed882b72593fe7737557f25c997db582beea55085f263b12`  
+		Last Modified: Fri, 04 Dec 2026 20:02:47 GMT  
+		Size: 42.5 MB (42533925 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:5.0.0-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:958c41477da68b4413f20d312bf9a053b16fd64258f28afaf3ccccad0ef00435
+$ docker pull haxe@sha256:980957472970d4a8f9558dfa096dac5de96c239d5a0e4155944c57d00884c17b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.5 KB (16489 bytes)**  
+-	Total Size: **16.5 KB (16488 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:57738ff55058669dee2063a56f667f73d6922324f6a5623a99cfbfc887cd6a41`
+-	Image ID: `sha256:52bba175f5292427270d20223a6c2debeb1359f591c95d160a063202d9aa7ddc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a29a7d9ea0ca42809ca7264a6633fbc3d6c44ce9661e0a56dbe7130685cc0b39`  
-		Last Modified: Thu, 05 Nov 2026 19:24:44 GMT  
-		Size: 16.5 KB (16489 bytes)  
+	-	`sha256:0317fdd248a0ede0a3bd5ed36c6377662f094b2ab201423bfd15d03dedc43fd9`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 16.5 KB (16488 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haxe:5.0.0-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull haxe@sha256:616e42ae8b5b40dce943d4e242b2bae22d092e108f2560ec46c9fddfdaa80e69
+$ docker pull haxe@sha256:512c81113a98ae537f191d34bf67eae41552c011d253108f53da117fc134f2e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.2 MB (47244399 bytes)**  
+-	Total Size: **47.7 MB (47730035 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9077deb764b8d007218e2e36cf2bf51aef868f5bcaaea3b4312021832798d571`
+-	Image ID: `sha256:02c21e78035c5f76bba0a8c44822c02a764d030c6fd0de80f5920ee9a319b656`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:20:31 GMT
+# Fri, 04 Dec 2026 20:02:12 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:20:31 GMT
+# Fri, 04 Dec 2026 20:02:12 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0f2805a1b5e8b2be759faab27e0066c342682475dec38f9413887d5b0a4281c`  
-		Last Modified: Thu, 05 Nov 2026 19:20:39 GMT  
-		Size: 246.9 KB (246915 bytes)  
+	-	`sha256:fdb14acbdb7be8b2c00a54f445f552fc678b0455b9d668038dc4bbb7e965c6d7`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
+		Size: 247.0 KB (246951 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b9981d2ef2731c97de3b49b91a8b2a001d084a670d3a1fdedbc7d46997e7321`  
-		Last Modified: Thu, 05 Nov 2026 19:20:40 GMT  
-		Size: 42.8 MB (42806889 bytes)  
+	-	`sha256:67105c837ede57af1c4810482426a347d6cbe825f69f15f720978bb97357e493`  
+		Last Modified: Fri, 04 Dec 2026 20:02:21 GMT  
+		Size: 43.3 MB (43277764 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:5.0.0-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:825a254567919f626b461d8e77194a98c566f44714cf94850a28f5e0fde456f7
+$ docker pull haxe@sha256:a709741a8959dba0f9220889f1f96965fe0ed187a3856eb2dca0d8d5224bda83
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **16.6 KB (16632 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62d8a61aea0edcc0a6dbb59252f9474fbd3adc490564ed815612106630ddc749`
+-	Image ID: `sha256:68be8a80c19385f7a46a9d2acb801361362e6d2b5cb2987318e1766696e7a715`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1a610f04e84b53be0c4063fe9f94371eb31e3be0707bc47b890d386cbd7254b8`  
-		Last Modified: Thu, 05 Nov 2026 19:20:39 GMT  
+	-	`sha256:b71672b8ea328f6b4275e8ba27f5e946e7fffdd6ffe92296879ea88317d7571d`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
 		Size: 16.6 KB (16632 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `haxe:5.0.0-alpine3.21`
-
-```console
-$ docker pull haxe@sha256:25a09c3bd8786430c378409e3cb15c6ad6879ba089d9701cc6c791fd9491c4c2
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 4
-	-	linux; amd64
-	-	unknown; unknown
-	-	linux; arm64 variant v8
-	-	unknown; unknown
-
-### `haxe:5.0.0-alpine3.21` - linux; amd64
-
-```console
-$ docker pull haxe@sha256:9f225af771296081386f8ced12c1b496d23d7924a621803297f4a6c18138bace
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **38.9 MB (38924840 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4c11f60b97f6fac5ec46da294919137821666451f051c865b933040daea5d783`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:23:05 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:27:12 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:27:12 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c081834c12040d356af520d068b3a242fc40047c31af32074da46ed27eb23e1e`  
-		Last Modified: Thu, 05 Nov 2026 19:27:19 GMT  
-		Size: 243.5 KB (243453 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1233c41f85d07e61abede1080a3014072d6cc4853d14c4ae692de30b450c8ac6`  
-		Last Modified: Thu, 05 Nov 2026 19:27:20 GMT  
-		Size: 35.1 MB (35055985 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:5.0.0-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:b30add6786cde63ce92427d4ea097a89d8ff4e0c8b870067fbc1929b01f72c56
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.6 KB (15555 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44ad02c282ea0382d982c43cb56d5582d8432586afa9ce3f0b0ae15842fba129`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:d5ba9fa7260235c9ec17ec7db4c6178bcbdac440f269ca6b8981783627be2f87`  
-		Last Modified: Thu, 05 Nov 2026 19:27:19 GMT  
-		Size: 15.6 KB (15555 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `haxe:5.0.0-alpine3.21` - linux; arm64 variant v8
-
-```console
-$ docker pull haxe@sha256:b3c4aa6d0d8c4d183c7f65539f99eabc48784b3a9a7cd236ca455b09c2667e3b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **40.6 MB (40622369 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a32eb6200131fc1991ae927259f9d9d2c5f7d63353611318140e7210f9ff1562`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:48 GMT
-ADD alpine-minirootfs-3.21.10-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:48 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:17:44 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:21:45 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:21:45 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:26089ff12bb135aa8812e1bf486b799444fdf6cac9f60bf694ac523fbb8ad19a`  
-		Last Modified: Thu, 05 Nov 2026 18:00:54 GMT  
-		Size: 4.0 MB (3974423 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95fb1d74605f2f96cee3a7976b3c840425ac03c434dec0ecb3d70548e2be5628`  
-		Last Modified: Thu, 05 Nov 2026 19:21:53 GMT  
-		Size: 246.1 KB (246063 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da9e064a52b0a3dd95cd9f50de1693023eb66c343c1d5662d33d686bd1441cc9`  
-		Last Modified: Thu, 05 Nov 2026 19:21:54 GMT  
-		Size: 36.4 MB (36401883 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:5.0.0-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:3c158b2e56ee2b957e542c42a7fcbdd5a28784252fa3302d2973736c3bf4ee28
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 KB (15662 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5d90e17b21438c7d15f3458c64b8b5ea49a0f6f8928c9842c820941677291204`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:326d48fd0f82c5ab22593875978803b7f51ef22906df6d3232d4b5f9ba37c5f4`  
-		Last Modified: Thu, 05 Nov 2026 19:21:53 GMT  
-		Size: 15.7 KB (15662 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `haxe:5.0.0-alpine3.22`
@@ -14837,6 +14690,153 @@ $ docker pull haxe@sha256:825a254567919f626b461d8e77194a98c566f44714cf94850a28f5
 -	Layers:
 	-	`sha256:1a610f04e84b53be0c4063fe9f94371eb31e3be0707bc47b890d386cbd7254b8`  
 		Last Modified: Thu, 05 Nov 2026 19:20:39 GMT  
+		Size: 16.6 KB (16632 bytes)  
+		MIME: application/vnd.in-toto+json
+
+## `haxe:5.0.0-alpine3.25`
+
+```console
+$ docker pull haxe@sha256:e1a91be8017749b4de40ff3ee4506342be8b6ac039543a3301e0c95f5fb81a81
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `haxe:5.0.0-alpine3.25` - linux; amd64
+
+```console
+$ docker pull haxe@sha256:5ae43c6e5e925d57ee67bc9c8765cd907172cb554fc300a973a5e03a3a02271e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **46.6 MB (46648472 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:eec20fe2973d03627dbca3e464d216593262a921490dc869d7ba30e73475de29`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:58:42 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV HAXE_VERSION=5.0.0-preview.1
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:02:38 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:02:38 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c5926ade99b805fcb00c5382b8f6bff03f4a838e664b5b3f30d39b469f244bbe`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 244.5 KB (244463 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2c5f665f4b9523a2ed882b72593fe7737557f25c997db582beea55085f263b12`  
+		Last Modified: Fri, 04 Dec 2026 20:02:47 GMT  
+		Size: 42.5 MB (42533925 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:5.0.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:980957472970d4a8f9558dfa096dac5de96c239d5a0e4155944c57d00884c17b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.5 KB (16488 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:52bba175f5292427270d20223a6c2debeb1359f591c95d160a063202d9aa7ddc`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0317fdd248a0ede0a3bd5ed36c6377662f094b2ab201423bfd15d03dedc43fd9`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 16.5 KB (16488 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `haxe:5.0.0-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull haxe@sha256:512c81113a98ae537f191d34bf67eae41552c011d253108f53da117fc134f2e4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **47.7 MB (47730035 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:02c21e78035c5f76bba0a8c44822c02a764d030c6fd0de80f5920ee9a319b656`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:58:04 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV HAXE_VERSION=5.0.0-preview.1
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:02:12 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:02:12 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fdb14acbdb7be8b2c00a54f445f552fc678b0455b9d668038dc4bbb7e965c6d7`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
+		Size: 247.0 KB (246951 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:67105c837ede57af1c4810482426a347d6cbe825f69f15f720978bb97357e493`  
+		Last Modified: Fri, 04 Dec 2026 20:02:21 GMT  
+		Size: 43.3 MB (43277764 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:5.0.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:a709741a8959dba0f9220889f1f96965fe0ed187a3856eb2dca0d8d5224bda83
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.6 KB (16632 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:68be8a80c19385f7a46a9d2acb801361362e6d2b5cb2987318e1766696e7a715`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:b71672b8ea328f6b4275e8ba27f5e946e7fffdd6ffe92296879ea88317d7571d`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
 		Size: 16.6 KB (16632 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -15651,7 +15651,7 @@ CMD ["haxe"]
 ## `haxe:5.0.0-preview.1-alpine`
 
 ```console
-$ docker pull haxe@sha256:ef95c857723de0a60a6be9eb57d4a09c81da058ffb4acd4bc62f5ce6447d34f6
+$ docker pull haxe@sha256:e1a91be8017749b4de40ff3ee4506342be8b6ac039543a3301e0c95f5fb81a81
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15664,282 +15664,135 @@ $ docker pull haxe@sha256:ef95c857723de0a60a6be9eb57d4a09c81da058ffb4acd4bc62f5c
 ### `haxe:5.0.0-preview.1-alpine` - linux; amd64
 
 ```console
-$ docker pull haxe@sha256:7245ae7de8ed737515c7db5c204986c48aa5ed5f3b43fae1f753cd83210973de
+$ docker pull haxe@sha256:5ae43c6e5e925d57ee67bc9c8765cd907172cb554fc300a973a5e03a3a02271e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **46.1 MB (46085050 bytes)**  
+-	Total Size: **46.6 MB (46648472 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f7c72068557f8533020a630a5ad4afc0e6e53ce6fb13acc00f0e8d4d0e9045fc`
+-	Image ID: `sha256:eec20fe2973d03627dbca3e464d216593262a921490dc869d7ba30e73475de29`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:20:52 GMT
+# Fri, 04 Dec 2026 19:58:42 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:24:37 GMT
+# Fri, 04 Dec 2026 20:02:38 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:24:37 GMT
+# Fri, 04 Dec 2026 20:02:38 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c59f212dcd0522fe953e55452db1f69549a802d4fe1231fbc8b4646d10a1285`  
-		Last Modified: Thu, 05 Nov 2026 19:24:44 GMT  
-		Size: 244.5 KB (244471 bytes)  
+	-	`sha256:c5926ade99b805fcb00c5382b8f6bff03f4a838e664b5b3f30d39b469f244bbe`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 244.5 KB (244463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02f9da4e2286e0fd0d8a943bc18d21b1bc01d6e6e231ad2c2f06d61bb7b33e94`  
-		Last Modified: Thu, 05 Nov 2026 19:24:45 GMT  
-		Size: 42.0 MB (41986906 bytes)  
+	-	`sha256:2c5f665f4b9523a2ed882b72593fe7737557f25c997db582beea55085f263b12`  
+		Last Modified: Fri, 04 Dec 2026 20:02:47 GMT  
+		Size: 42.5 MB (42533925 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:5.0.0-preview.1-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:958c41477da68b4413f20d312bf9a053b16fd64258f28afaf3ccccad0ef00435
+$ docker pull haxe@sha256:980957472970d4a8f9558dfa096dac5de96c239d5a0e4155944c57d00884c17b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.5 KB (16489 bytes)**  
+-	Total Size: **16.5 KB (16488 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:57738ff55058669dee2063a56f667f73d6922324f6a5623a99cfbfc887cd6a41`
+-	Image ID: `sha256:52bba175f5292427270d20223a6c2debeb1359f591c95d160a063202d9aa7ddc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a29a7d9ea0ca42809ca7264a6633fbc3d6c44ce9661e0a56dbe7130685cc0b39`  
-		Last Modified: Thu, 05 Nov 2026 19:24:44 GMT  
-		Size: 16.5 KB (16489 bytes)  
+	-	`sha256:0317fdd248a0ede0a3bd5ed36c6377662f094b2ab201423bfd15d03dedc43fd9`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 16.5 KB (16488 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haxe:5.0.0-preview.1-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull haxe@sha256:616e42ae8b5b40dce943d4e242b2bae22d092e108f2560ec46c9fddfdaa80e69
+$ docker pull haxe@sha256:512c81113a98ae537f191d34bf67eae41552c011d253108f53da117fc134f2e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.2 MB (47244399 bytes)**  
+-	Total Size: **47.7 MB (47730035 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9077deb764b8d007218e2e36cf2bf51aef868f5bcaaea3b4312021832798d571`
+-	Image ID: `sha256:02c21e78035c5f76bba0a8c44822c02a764d030c6fd0de80f5920ee9a319b656`
 -	Default Command: `["haxe"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:16:27 GMT
+# Fri, 04 Dec 2026 19:58:04 GMT
 ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:20:31 GMT
+# Fri, 04 Dec 2026 20:02:12 GMT
 RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:20:31 GMT
+# Fri, 04 Dec 2026 20:02:12 GMT
 CMD ["haxe"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0f2805a1b5e8b2be759faab27e0066c342682475dec38f9413887d5b0a4281c`  
-		Last Modified: Thu, 05 Nov 2026 19:20:39 GMT  
-		Size: 246.9 KB (246915 bytes)  
+	-	`sha256:fdb14acbdb7be8b2c00a54f445f552fc678b0455b9d668038dc4bbb7e965c6d7`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
+		Size: 247.0 KB (246951 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b9981d2ef2731c97de3b49b91a8b2a001d084a670d3a1fdedbc7d46997e7321`  
-		Last Modified: Thu, 05 Nov 2026 19:20:40 GMT  
-		Size: 42.8 MB (42806889 bytes)  
+	-	`sha256:67105c837ede57af1c4810482426a347d6cbe825f69f15f720978bb97357e493`  
+		Last Modified: Fri, 04 Dec 2026 20:02:21 GMT  
+		Size: 43.3 MB (43277764 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haxe:5.0.0-preview.1-alpine` - unknown; unknown
 
 ```console
-$ docker pull haxe@sha256:825a254567919f626b461d8e77194a98c566f44714cf94850a28f5e0fde456f7
+$ docker pull haxe@sha256:a709741a8959dba0f9220889f1f96965fe0ed187a3856eb2dca0d8d5224bda83
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **16.6 KB (16632 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62d8a61aea0edcc0a6dbb59252f9474fbd3adc490564ed815612106630ddc749`
+-	Image ID: `sha256:68be8a80c19385f7a46a9d2acb801361362e6d2b5cb2987318e1766696e7a715`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1a610f04e84b53be0c4063fe9f94371eb31e3be0707bc47b890d386cbd7254b8`  
-		Last Modified: Thu, 05 Nov 2026 19:20:39 GMT  
+	-	`sha256:b71672b8ea328f6b4275e8ba27f5e946e7fffdd6ffe92296879ea88317d7571d`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
 		Size: 16.6 KB (16632 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `haxe:5.0.0-preview.1-alpine3.21`
-
-```console
-$ docker pull haxe@sha256:25a09c3bd8786430c378409e3cb15c6ad6879ba089d9701cc6c791fd9491c4c2
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 4
-	-	linux; amd64
-	-	unknown; unknown
-	-	linux; arm64 variant v8
-	-	unknown; unknown
-
-### `haxe:5.0.0-preview.1-alpine3.21` - linux; amd64
-
-```console
-$ docker pull haxe@sha256:9f225af771296081386f8ced12c1b496d23d7924a621803297f4a6c18138bace
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **38.9 MB (38924840 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4c11f60b97f6fac5ec46da294919137821666451f051c865b933040daea5d783`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:23:05 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:23:05 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:27:12 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:27:12 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c081834c12040d356af520d068b3a242fc40047c31af32074da46ed27eb23e1e`  
-		Last Modified: Thu, 05 Nov 2026 19:27:19 GMT  
-		Size: 243.5 KB (243453 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1233c41f85d07e61abede1080a3014072d6cc4853d14c4ae692de30b450c8ac6`  
-		Last Modified: Thu, 05 Nov 2026 19:27:20 GMT  
-		Size: 35.1 MB (35055985 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:5.0.0-preview.1-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:b30add6786cde63ce92427d4ea097a89d8ff4e0c8b870067fbc1929b01f72c56
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.6 KB (15555 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44ad02c282ea0382d982c43cb56d5582d8432586afa9ce3f0b0ae15842fba129`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:d5ba9fa7260235c9ec17ec7db4c6178bcbdac440f269ca6b8981783627be2f87`  
-		Last Modified: Thu, 05 Nov 2026 19:27:19 GMT  
-		Size: 15.6 KB (15555 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `haxe:5.0.0-preview.1-alpine3.21` - linux; arm64 variant v8
-
-```console
-$ docker pull haxe@sha256:b3c4aa6d0d8c4d183c7f65539f99eabc48784b3a9a7cd236ca455b09c2667e3b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **40.6 MB (40622369 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a32eb6200131fc1991ae927259f9d9d2c5f7d63353611318140e7210f9ff1562`
--	Default Command: `["haxe"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:48 GMT
-ADD alpine-minirootfs-3.21.10-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:48 GMT
-CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:17:44 GMT
-RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV NEKO_VERSION=2.4.1
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV HAXE_VERSION=5.0.0-preview.1
-# Thu, 05 Nov 2026 19:17:44 GMT
-ENV HAXE_STD_PATH=/usr/local/share/haxe/std
-# Thu, 05 Nov 2026 19:21:45 GMT
-RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
-# Thu, 05 Nov 2026 19:21:45 GMT
-CMD ["haxe"]
-```
-
--	Layers:
-	-	`sha256:26089ff12bb135aa8812e1bf486b799444fdf6cac9f60bf694ac523fbb8ad19a`  
-		Last Modified: Thu, 05 Nov 2026 18:00:54 GMT  
-		Size: 4.0 MB (3974423 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95fb1d74605f2f96cee3a7976b3c840425ac03c434dec0ecb3d70548e2be5628`  
-		Last Modified: Thu, 05 Nov 2026 19:21:53 GMT  
-		Size: 246.1 KB (246063 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da9e064a52b0a3dd95cd9f50de1693023eb66c343c1d5662d33d686bd1441cc9`  
-		Last Modified: Thu, 05 Nov 2026 19:21:54 GMT  
-		Size: 36.4 MB (36401883 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `haxe:5.0.0-preview.1-alpine3.21` - unknown; unknown
-
-```console
-$ docker pull haxe@sha256:3c158b2e56ee2b957e542c42a7fcbdd5a28784252fa3302d2973736c3bf4ee28
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 KB (15662 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5d90e17b21438c7d15f3458c64b8b5ea49a0f6f8928c9842c820941677291204`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:326d48fd0f82c5ab22593875978803b7f51ef22906df6d3232d4b5f9ba37c5f4`  
-		Last Modified: Thu, 05 Nov 2026 19:21:53 GMT  
-		Size: 15.7 KB (15662 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `haxe:5.0.0-preview.1-alpine3.22`
@@ -16380,6 +16233,153 @@ $ docker pull haxe@sha256:825a254567919f626b461d8e77194a98c566f44714cf94850a28f5
 -	Layers:
 	-	`sha256:1a610f04e84b53be0c4063fe9f94371eb31e3be0707bc47b890d386cbd7254b8`  
 		Last Modified: Thu, 05 Nov 2026 19:20:39 GMT  
+		Size: 16.6 KB (16632 bytes)  
+		MIME: application/vnd.in-toto+json
+
+## `haxe:5.0.0-preview.1-alpine3.25`
+
+```console
+$ docker pull haxe@sha256:e1a91be8017749b4de40ff3ee4506342be8b6ac039543a3301e0c95f5fb81a81
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `haxe:5.0.0-preview.1-alpine3.25` - linux; amd64
+
+```console
+$ docker pull haxe@sha256:5ae43c6e5e925d57ee67bc9c8765cd907172cb554fc300a973a5e03a3a02271e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **46.6 MB (46648472 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:eec20fe2973d03627dbca3e464d216593262a921490dc869d7ba30e73475de29`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:58:42 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV HAXE_VERSION=5.0.0-preview.1
+# Fri, 04 Dec 2026 19:58:42 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:02:38 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:02:38 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c5926ade99b805fcb00c5382b8f6bff03f4a838e664b5b3f30d39b469f244bbe`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 244.5 KB (244463 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2c5f665f4b9523a2ed882b72593fe7737557f25c997db582beea55085f263b12`  
+		Last Modified: Fri, 04 Dec 2026 20:02:47 GMT  
+		Size: 42.5 MB (42533925 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:5.0.0-preview.1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:980957472970d4a8f9558dfa096dac5de96c239d5a0e4155944c57d00884c17b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.5 KB (16488 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:52bba175f5292427270d20223a6c2debeb1359f591c95d160a063202d9aa7ddc`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0317fdd248a0ede0a3bd5ed36c6377662f094b2ab201423bfd15d03dedc43fd9`  
+		Last Modified: Fri, 04 Dec 2026 20:02:46 GMT  
+		Size: 16.5 KB (16488 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `haxe:5.0.0-preview.1-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull haxe@sha256:512c81113a98ae537f191d34bf67eae41552c011d253108f53da117fc134f2e4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **47.7 MB (47730035 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:02c21e78035c5f76bba0a8c44822c02a764d030c6fd0de80f5920ee9a319b656`
+-	Default Command: `["haxe"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 04 Dec 2026 19:58:04 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV NEKO_VERSION=2.4.1
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV HAXE_VERSION=5.0.0-preview.1
+# Fri, 04 Dec 2026 19:58:04 GMT
+ENV HAXE_STD_PATH=/usr/local/share/haxe/std
+# Fri, 04 Dec 2026 20:02:12 GMT
+RUN set -ex 	&& apk add --no-cache --virtual .fetch-deps 		tar 		git 		&& wget -O neko.tar.gz "https://github.com/HaxeFoundation/neko/archive/v2-4-1/neko-2.4.1.tar.gz" 	&& echo "702282028190dffa2078b00cca515b8e2ba889186a221df2226d2b6deb3ffaca *neko.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/src/neko 	&& tar -xC /usr/src/neko --strip-components=1 -f neko.tar.gz 	&& rm neko.tar.gz 	&& apk add --no-cache --virtual .neko-build-deps 		apache2-dev 		cmake 		gc-dev 		gcc 		gtk+3.0-dev 		libc-dev 		linux-headers 		pcre2-dev 		mariadb-dev 		mbedtls2-dev 		ninja 		sqlite-dev 	&& cd /usr/src/neko 	&& cmake -GNinja -DNEKO_JIT_DISABLE=ON -DRELOCATABLE=OFF -DRUN_LDCONFIG=OFF . 	&& ninja 	&& ninja install 		&& git clone --recursive --depth 1 --branch 5.0.0-preview.1 "https://github.com/HaxeFoundation/haxe.git" /usr/src/haxe 	&& cd /usr/src/haxe 	&& mkdir -p $HAXE_STD_PATH 	&& cp -r std/* $HAXE_STD_PATH 	&& apk add --no-cache --virtual .haxe-build-deps 		bash 		pcre2-dev 		zlib-dev 		mbedtls2-dev 		make 		opam 		aspcud 		m4 		unzip 		patch 		pkgconf 		rsync 		musl-dev 		perl-string-shellquote 		perl-ipc-system-simple 		ocaml-compiler-libs 		ocaml-ocamldoc 	&& opam init --compiler=5.5.1 --disable-sandboxing 	&& eval $(opam env --switch=5.5.1) 		&& opam pin add haxe . --no-action 	&& opam install haxe --deps-only --no-depexts --yes --ignore-constraints-on= 	&& make 	&& eval $(opam env --revert) 	&& mkdir -p /usr/local/bin 	&& cp haxe haxelib /usr/local/bin 	&& mkdir -p /haxelib 	&& cd / && haxelib setup /haxelib 		&& runDeps="$( 		scanelf --needed --nobanner --recursive /usr/local 			| awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' 			| sort -u 			| xargs -r apk info --installed 			| sort -u 	)" 	&& apk add --virtual .haxe-rundeps $runDeps 	&& apk del .fetch-deps .neko-build-deps .haxe-build-deps 	&& rm -rf ~/.opam 	&& rm -rf /usr/src/neko /usr/src/haxe # buildkit
+# Fri, 04 Dec 2026 20:02:12 GMT
+CMD ["haxe"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fdb14acbdb7be8b2c00a54f445f552fc678b0455b9d668038dc4bbb7e965c6d7`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
+		Size: 247.0 KB (246951 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:67105c837ede57af1c4810482426a347d6cbe825f69f15f720978bb97357e493`  
+		Last Modified: Fri, 04 Dec 2026 20:02:21 GMT  
+		Size: 43.3 MB (43277764 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haxe:5.0.0-preview.1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haxe@sha256:a709741a8959dba0f9220889f1f96965fe0ed187a3856eb2dca0d8d5224bda83
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **16.6 KB (16632 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:68be8a80c19385f7a46a9d2acb801361362e6d2b5cb2987318e1766696e7a715`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:b71672b8ea328f6b4275e8ba27f5e946e7fffdd6ffe92296879ea88317d7571d`  
+		Last Modified: Fri, 04 Dec 2026 20:02:20 GMT  
 		Size: 16.6 KB (16632 bytes)  
 		MIME: application/vnd.in-toto+json
 
