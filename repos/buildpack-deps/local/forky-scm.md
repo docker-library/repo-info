@@ -2104,20 +2104,13 @@ Licenses: (parsed from: `/usr/share/doc/mercurial/copyright`, `/usr/share/doc/me
 - `LGPL-2.1`
 - `LGPL-2.1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris mercurial=7.2.4-2
-'http://deb.debian.org/debian/pool/main/m/mercurial/mercurial_7.2.4-2.dsc' mercurial_7.2.4-2.dsc 2365 SHA256:ed2d49637a8073cedb49bdbd363e284a8ad84b47686c4d7c3b1f12b553f257e2
-'http://deb.debian.org/debian/pool/main/m/mercurial/mercurial_7.2.4.orig.tar.gz' mercurial_7.2.4.orig.tar.gz 9304061 SHA256:85839e0f39e6cb893a88932aa36ef661759f3c5c5de4551ad26bd9df53cb71a2
-'http://deb.debian.org/debian/pool/main/m/mercurial/mercurial_7.2.4-2.debian.tar.xz' mercurial_7.2.4-2.debian.tar.xz 56260 SHA256:08629fb9929026cfde1a6662dedab6ff24b644b5c1f8f36ba8fcd37e6c467601
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/mercurial/7.2.4-2/
 
-- https://sources.debian.net/src/mercurial/7.2.4-2/ (for browsing the source)
-- https://sources.debian.net/src/mercurial/7.2.4-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/mercurial/7.2.4-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `ncurses=6.6+20260608-2`
 
@@ -2703,19 +2696,13 @@ Binary Packages:
 If source is available (seen below), check the contents of `debian/copyright` within it.
 
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris python3-defaults=3.14.7-3
-'http://deb.debian.org/debian/pool/main/p/python3-defaults/python3-defaults_3.14.7-3.dsc' python3-defaults_3.14.7-3.dsc 2476 SHA256:b8851ed13f1d2779dfad5590eb961084d432cd36f0cec2c1c8420b12ff329a5c
-'http://deb.debian.org/debian/pool/main/p/python3-defaults/python3-defaults_3.14.7-3.tar.gz' python3-defaults_3.14.7-3.tar.gz 147799 SHA256:37465e7009685e86f45ca00fd9b91fb533b49735146ac4e9e4458ac1f54261e1
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/python3-defaults/3.14.7-3/
 
-- https://sources.debian.net/src/python3-defaults/3.14.7-3/ (for browsing the source)
-- https://sources.debian.net/src/python3-defaults/3.14.7-3/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/python3-defaults/3.14.7-3/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `python3.14=3.14.10-1`
 
