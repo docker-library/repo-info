@@ -362,7 +362,7 @@ $ docker pull swift@sha256:a1c68f9ebff280c3ea104e1fdfc553b47e6612a6908c1d3179e3f
 ## `swift:6.0-amazonlinux2`
 
 ```console
-$ docker pull swift@sha256:e42074ee3aee2bcc25531da800a3d692e77a3bacf468846bd7e9fe7e3d36d01e
+$ docker pull swift@sha256:db218641a9f56b4c2b1aac7c6f333ab6e06db1d8b8d9193bc41acacb6d4892da
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -375,177 +375,177 @@ $ docker pull swift@sha256:e42074ee3aee2bcc25531da800a3d692e77a3bacf468846bd7e9f
 ### `swift:6.0-amazonlinux2` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:e19da54875eaa4871f28b81875c47d999b4056323b19ae2b494fc44840745d92
+$ docker pull swift@sha256:2b19a12c432a3f95c459ab28ea6b0cbad99b1c48ba30b01ead460b80318b3e54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 GB (1212184580 bytes)**  
+-	Total Size: **1.2 GB (1212933734 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:05f844f73429968e31aeb524695ddfe8ba2fdd8ab27d6ce9a6777161a8fe36e5`
+-	Image ID: `sha256:36674001f7f66d11c887c28cf8771b161c3f64f61977762c56423016a98f9c3e`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_BRANCH=swift-6.0.3-release
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_VERSION=swift-6.0.3-RELEASE
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:22 GMT
+# Fri, 04 Dec 2026 03:13:29 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:14:22 GMT
+# Fri, 04 Dec 2026 03:13:29 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fd20f683803e840ca8e3a4da093ca840052e7d240555818a55dc357da909fa7c`  
-		Last Modified: Mon, 23 Nov 2026 21:16:04 GMT  
-		Size: 349.5 MB (349541486 bytes)  
+	-	`sha256:e47eccc8cd8010d84459612f6c615c1f1d924ab9457af7c8a82e97ab7c209560`  
+		Last Modified: Fri, 04 Dec 2026 03:15:11 GMT  
+		Size: 350.3 MB (350290130 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:d44e0c6034f46170c29d6beb29bceafe3886a09dd7ccea839d17a85112238187`  
 		Last Modified: Thu, 12 Dec 2024 22:35:24 GMT  
 		Size: 799.7 MB (799712792 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0389181a3b571c6b12af370c6c49bde3ca1f88a4ffc2dcd7ac4374de8778dce5`  
-		Last Modified: Mon, 23 Nov 2026 21:15:57 GMT  
+	-	`sha256:8ff204d852f9fff98dc6c2ee43862d1ebe881927088556b44bca501986fc9c28`  
+		Last Modified: Fri, 04 Dec 2026 03:15:05 GMT  
 		Size: 201.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.0-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:f08f0b685dfcaa236c4854a62badf9c3eb10475ff13bd36ee29ff3caa8c277bf
+$ docker pull swift@sha256:bba0ee01f05948e7badffc6aa4e3c9b93a989438adbed409b3781e6f35f4da80
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.7 MB (12735035 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:399225567fbbc0df074ae5dd099122062a187fe1da9a92b12d1044b933aaeb26`
+-	Image ID: `sha256:e8f117a2bf80882301bce8243adc83c6c1f6a1881756a63382f150bdfd57a213`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3efe232d61724d0fb3e321f3f3d3690490770bd2a91d7bd3a9b6b1d008b693c2`  
-		Last Modified: Mon, 23 Nov 2026 21:15:58 GMT  
+	-	`sha256:387e10391a0b0fc6f9b2c9fbdc9afed14170abd779156dfb07f428e922512790`  
+		Last Modified: Fri, 04 Dec 2026 03:15:06 GMT  
 		Size: 12.7 MB (12720482 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bf985219c9af797ebfcf0318468e508c58686949f1f09e8bbb94f17d7b185a0c`  
-		Last Modified: Mon, 23 Nov 2026 21:15:57 GMT  
+	-	`sha256:219342eae1ff947a96f367a4e6e1f30ae77f953a616e8676ff68f7d96f690129`  
+		Last Modified: Fri, 04 Dec 2026 03:15:05 GMT  
 		Size: 14.6 KB (14553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.0-amazonlinux2` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:c783a487a2849e4d9430c78422f992e552709e9d37fc33703b78aa7597df8ef8
+$ docker pull swift@sha256:0cc390544b40a6a738037398341c48d0a037f10d4f167573d08e60efc312894e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 GB (1180030507 bytes)**  
+-	Total Size: **1.2 GB (1180788816 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:653e2d9eee109d136d0d876d811944acf2855753c8dab6b39bede3ae0c425e5c`
+-	Image ID: `sha256:c0e954fc664ab044dbe9433c07fd2e3b593e491c8c6fae92ac4ffaaaa0fe7ebe`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_BRANCH=swift-6.0.3-release
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_VERSION=swift-6.0.3-RELEASE
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:15:14 GMT
+# Fri, 04 Dec 2026 03:14:24 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:15:14 GMT
+# Fri, 04 Dec 2026 03:14:25 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3472898841a18b190760e5e1db5eb4985452b82e77cb43fad3440a73cf9f6aba`  
-		Last Modified: Mon, 23 Nov 2026 21:16:59 GMT  
-		Size: 320.1 MB (320067577 bytes)  
+	-	`sha256:fab2b93f92178badb7c351355c932bb0153aabe56f5d1e8816372710163961df`  
+		Last Modified: Fri, 04 Dec 2026 03:16:10 GMT  
+		Size: 320.8 MB (320845825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:02becb9a3b3cdefa93e5d4516a9f02b230fd9ffefc0f71731e3e9e88cfebb781`  
 		Last Modified: Fri, 13 Dec 2024 00:25:25 GMT  
 		Size: 795.2 MB (795166139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8c7b2068bbcf55523f17348f23bec0dc88bb8d5bcc179b0d4cf1ceba55b85745`  
-		Last Modified: Mon, 23 Nov 2026 21:16:53 GMT  
-		Size: 200.0 B  
+	-	`sha256:ed578d0a2c937e4a19f59f80fabea5f6e368bd4bc53ea3e67c51a1bda8e15df4`  
+		Last Modified: Fri, 04 Dec 2026 03:16:03 GMT  
+		Size: 199.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.0-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:6278773bb871286b7b1baa4141e6a01af5d09ae15ea13e37fcd64a061fad85c5
+$ docker pull swift@sha256:b028e734f272c12a43b45b732e06a749b1e96e42744be5336187aeccd5f76364
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.6 MB (12596769 bytes)**  
+-	Total Size: **12.6 MB (12596770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ae3fdd54a21585b28e823b1d1e7ff6d58ec778497a56dda32aed043675387fc`
+-	Image ID: `sha256:cb89fa5b9953c51e5667e408b2bfd9c1eaddcb76eca7239975ea0ab4498f8c8c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:13a53a3173dc2079de93fe0b9f1435ced8d181e192032e103c92ef7f41f6920a`  
-		Last Modified: Mon, 23 Nov 2026 21:16:54 GMT  
+	-	`sha256:6112afa97163aba33407802ad5d7bb883077147d326ecc7e2992aa2b9a4b4b18`  
+		Last Modified: Fri, 04 Dec 2026 03:16:04 GMT  
 		Size: 12.6 MB (12582107 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1dcc2cf09386c1dae976712132477d4fa772aecb77a13e1eccde4e40a65ea58d`  
-		Last Modified: Mon, 23 Nov 2026 21:16:53 GMT  
-		Size: 14.7 KB (14662 bytes)  
+	-	`sha256:9e2912533bffdd8b721d8e96a5b7a8f2cdeb9c659ceaca38f21934b74581984a`  
+		Last Modified: Fri, 04 Dec 2026 03:16:03 GMT  
+		Size: 14.7 KB (14663 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.0-amazonlinux2-slim`
 
 ```console
-$ docker pull swift@sha256:af4c0a1f8d9bc45197bec50b746baaf471b11eb7404dfede94c3a20247e2c786
+$ docker pull swift@sha256:c9230d5836cdcd81f41ccce41c0da6b363ae58f2447ade8b22c5937fe39821c3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -558,144 +558,144 @@ $ docker pull swift@sha256:af4c0a1f8d9bc45197bec50b746baaf471b11eb7404dfede94c3a
 ### `swift:6.0-amazonlinux2-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:c1a3cfb086a04f2f3db7592f29fa2d0b64a83be3b419f14f690ef580449a0da3
+$ docker pull swift@sha256:0dd35a60f39ea0997e02738f7fc7938296d3d7c28b7513c016e5692d6f12dda8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **306.8 MB (306808288 bytes)**  
+-	Total Size: **307.6 MB (307570611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1a1f20328f4aad7ed0f9e4cc32044a90f181148313f67943b9e55675c15f1dc9`
+-	Image ID: `sha256:c2a6417728db2018d6f997a852fdcc7d98ab6834604cf2bdc4811fed523b89c0`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_BRANCH=swift-6.0.3-release
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_VERSION=swift-6.0.3-RELEASE
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b4c701fbcb5aaf6524b7bf5d54def8006b08b918e0a1911a9d9718bb5aebce16`  
-		Last Modified: Mon, 23 Nov 2026 21:14:37 GMT  
-		Size: 243.9 MB (243878187 bytes)  
+	-	`sha256:d7fef02387c9e9d75fca99f22be055eb0829887f6585e70906f087babf89998a`  
+		Last Modified: Fri, 04 Dec 2026 03:14:26 GMT  
+		Size: 244.6 MB (244640000 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.0-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:14724ea3aba8ac06cc77f3d76781a480cce8f7b6351b041aea910bd6af032011
+$ docker pull swift@sha256:c5f97d4f17c8287ca0c56f8f7a579dabe08fdb9d5d30de41cd3c84126d046dde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093554 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d2c0723a0f35fed0fce41b193ba69976d2319973d0e3c16218fd24d7628453`
+-	Image ID: `sha256:7a32821bfb52790434910dac33eeebe64ca6a50a4a1e4fa6ec6c3b36eebc3d70`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:35d4d5540c195d6adc44c43d861cf46bb81527d344dced5008b58b3e3cff9c07`  
-		Last Modified: Mon, 23 Nov 2026 21:14:33 GMT  
+	-	`sha256:a22c448d62641eb030858f0c31ce04b2dcddf1ae5c79b1c7f8a5e3be413d61c4`  
+		Last Modified: Fri, 04 Dec 2026 03:14:21 GMT  
 		Size: 5.1 MB (5082002 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b281f1702e3f085bb02683805d7504f3a2dd59f78b895d61b73a9742eeec6ee8`  
-		Last Modified: Mon, 23 Nov 2026 21:14:32 GMT  
+	-	`sha256:da126b85faf058c28b7d65143a8a2717aa4fc41b99323255b1422b6ac938db96`  
+		Last Modified: Fri, 04 Dec 2026 03:14:21 GMT  
 		Size: 11.6 KB (11552 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.0-amazonlinux2-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:38fde999d74b2d032fd08874ec94dcaf0139c57cc0a652d51154e898575d799c
+$ docker pull swift@sha256:541d3765403c271fc12d7ead23fabe693c2266160d89ea5c7c0c86f0b60be1cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **283.4 MB (283398722 bytes)**  
+-	Total Size: **284.1 MB (284144349 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62c8a04e48b7646ad4d25116db5eb9450fc8d880c07a9645a0e73c23d43b67a2`
+-	Image ID: `sha256:b32e6f3ec5bf97e04b138f2ad4f56446f81c0858aed6c3c3e388ec76a0052cf7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_BRANCH=swift-6.0.3-release
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_VERSION=swift-6.0.3-RELEASE
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:505c1f5d202843627074f08cf33d06b29906dfa68c565f25827b885faf461a59`  
-		Last Modified: Mon, 23 Nov 2026 21:15:28 GMT  
-		Size: 218.6 MB (218602131 bytes)  
+	-	`sha256:eb6c3d758432fb309da865684490f7efa94fb005da89f8904cc7991ab2fff01e`  
+		Last Modified: Fri, 04 Dec 2026 03:14:50 GMT  
+		Size: 219.4 MB (219367696 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.0-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:e250a1966d3cf34e36dd9def4a48106c2d8f443e6900acfb850d5962dd38447b
+$ docker pull swift@sha256:c36c398bfb9c03823520b2ddb5bebfb06cc11d5161b8ab0a92ad0d27dc4aad1e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6929d9c108b6675d802b4e0d6f007be1a811d1ace74599478e2868022898e62f`
+-	Image ID: `sha256:46191d41799df53338bb622cfa27f01f70c652b361838a413ccdb8c84db20897`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0798940286490ca9280a0a81f49edc669c9634c7d6522967c770f1d881cabe58`  
-		Last Modified: Mon, 23 Nov 2026 21:15:24 GMT  
+	-	`sha256:6656f260f3ec490e1ae29d4a137b547f836729c8dda057f44ff7e2fd2b96a2c8`  
+		Last Modified: Fri, 04 Dec 2026 03:14:46 GMT  
 		Size: 5.1 MB (5081424 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:39eb3eb666d01071f46d8a2ff54563b600d081ecedd2f2197fe15b5afa4577f6`  
-		Last Modified: Mon, 23 Nov 2026 21:15:24 GMT  
+	-	`sha256:310007489a26be5b9cbc25a6eab0ecec0681e864a2f2d49737e4e775ded11902`  
+		Last Modified: Fri, 04 Dec 2026 03:14:45 GMT  
 		Size: 11.6 KB (11632 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2616,7 +2616,7 @@ $ docker pull swift@sha256:a1c68f9ebff280c3ea104e1fdfc553b47e6612a6908c1d3179e3f
 ## `swift:6.0.3-amazonlinux2`
 
 ```console
-$ docker pull swift@sha256:e42074ee3aee2bcc25531da800a3d692e77a3bacf468846bd7e9fe7e3d36d01e
+$ docker pull swift@sha256:db218641a9f56b4c2b1aac7c6f333ab6e06db1d8b8d9193bc41acacb6d4892da
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2629,177 +2629,177 @@ $ docker pull swift@sha256:e42074ee3aee2bcc25531da800a3d692e77a3bacf468846bd7e9f
 ### `swift:6.0.3-amazonlinux2` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:e19da54875eaa4871f28b81875c47d999b4056323b19ae2b494fc44840745d92
+$ docker pull swift@sha256:2b19a12c432a3f95c459ab28ea6b0cbad99b1c48ba30b01ead460b80318b3e54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 GB (1212184580 bytes)**  
+-	Total Size: **1.2 GB (1212933734 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:05f844f73429968e31aeb524695ddfe8ba2fdd8ab27d6ce9a6777161a8fe36e5`
+-	Image ID: `sha256:36674001f7f66d11c887c28cf8771b161c3f64f61977762c56423016a98f9c3e`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_BRANCH=swift-6.0.3-release
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_VERSION=swift-6.0.3-RELEASE
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:52 GMT
+# Fri, 04 Dec 2026 03:12:59 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:22 GMT
+# Fri, 04 Dec 2026 03:13:29 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:14:22 GMT
+# Fri, 04 Dec 2026 03:13:29 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fd20f683803e840ca8e3a4da093ca840052e7d240555818a55dc357da909fa7c`  
-		Last Modified: Mon, 23 Nov 2026 21:16:04 GMT  
-		Size: 349.5 MB (349541486 bytes)  
+	-	`sha256:e47eccc8cd8010d84459612f6c615c1f1d924ab9457af7c8a82e97ab7c209560`  
+		Last Modified: Fri, 04 Dec 2026 03:15:11 GMT  
+		Size: 350.3 MB (350290130 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:d44e0c6034f46170c29d6beb29bceafe3886a09dd7ccea839d17a85112238187`  
 		Last Modified: Thu, 12 Dec 2024 22:35:24 GMT  
 		Size: 799.7 MB (799712792 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0389181a3b571c6b12af370c6c49bde3ca1f88a4ffc2dcd7ac4374de8778dce5`  
-		Last Modified: Mon, 23 Nov 2026 21:15:57 GMT  
+	-	`sha256:8ff204d852f9fff98dc6c2ee43862d1ebe881927088556b44bca501986fc9c28`  
+		Last Modified: Fri, 04 Dec 2026 03:15:05 GMT  
 		Size: 201.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.0.3-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:f08f0b685dfcaa236c4854a62badf9c3eb10475ff13bd36ee29ff3caa8c277bf
+$ docker pull swift@sha256:bba0ee01f05948e7badffc6aa4e3c9b93a989438adbed409b3781e6f35f4da80
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.7 MB (12735035 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:399225567fbbc0df074ae5dd099122062a187fe1da9a92b12d1044b933aaeb26`
+-	Image ID: `sha256:e8f117a2bf80882301bce8243adc83c6c1f6a1881756a63382f150bdfd57a213`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3efe232d61724d0fb3e321f3f3d3690490770bd2a91d7bd3a9b6b1d008b693c2`  
-		Last Modified: Mon, 23 Nov 2026 21:15:58 GMT  
+	-	`sha256:387e10391a0b0fc6f9b2c9fbdc9afed14170abd779156dfb07f428e922512790`  
+		Last Modified: Fri, 04 Dec 2026 03:15:06 GMT  
 		Size: 12.7 MB (12720482 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bf985219c9af797ebfcf0318468e508c58686949f1f09e8bbb94f17d7b185a0c`  
-		Last Modified: Mon, 23 Nov 2026 21:15:57 GMT  
+	-	`sha256:219342eae1ff947a96f367a4e6e1f30ae77f953a616e8676ff68f7d96f690129`  
+		Last Modified: Fri, 04 Dec 2026 03:15:05 GMT  
 		Size: 14.6 KB (14553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.0.3-amazonlinux2` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:c783a487a2849e4d9430c78422f992e552709e9d37fc33703b78aa7597df8ef8
+$ docker pull swift@sha256:0cc390544b40a6a738037398341c48d0a037f10d4f167573d08e60efc312894e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 GB (1180030507 bytes)**  
+-	Total Size: **1.2 GB (1180788816 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:653e2d9eee109d136d0d876d811944acf2855753c8dab6b39bede3ae0c425e5c`
+-	Image ID: `sha256:c0e954fc664ab044dbe9433c07fd2e3b593e491c8c6fae92ac4ffaaaa0fe7ebe`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_BRANCH=swift-6.0.3-release
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_VERSION=swift-6.0.3-RELEASE
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:42 GMT
+# Fri, 04 Dec 2026 03:13:53 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:15:14 GMT
+# Fri, 04 Dec 2026 03:14:24 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:15:14 GMT
+# Fri, 04 Dec 2026 03:14:25 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3472898841a18b190760e5e1db5eb4985452b82e77cb43fad3440a73cf9f6aba`  
-		Last Modified: Mon, 23 Nov 2026 21:16:59 GMT  
-		Size: 320.1 MB (320067577 bytes)  
+	-	`sha256:fab2b93f92178badb7c351355c932bb0153aabe56f5d1e8816372710163961df`  
+		Last Modified: Fri, 04 Dec 2026 03:16:10 GMT  
+		Size: 320.8 MB (320845825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:02becb9a3b3cdefa93e5d4516a9f02b230fd9ffefc0f71731e3e9e88cfebb781`  
 		Last Modified: Fri, 13 Dec 2024 00:25:25 GMT  
 		Size: 795.2 MB (795166139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8c7b2068bbcf55523f17348f23bec0dc88bb8d5bcc179b0d4cf1ceba55b85745`  
-		Last Modified: Mon, 23 Nov 2026 21:16:53 GMT  
-		Size: 200.0 B  
+	-	`sha256:ed578d0a2c937e4a19f59f80fabea5f6e368bd4bc53ea3e67c51a1bda8e15df4`  
+		Last Modified: Fri, 04 Dec 2026 03:16:03 GMT  
+		Size: 199.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.0.3-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:6278773bb871286b7b1baa4141e6a01af5d09ae15ea13e37fcd64a061fad85c5
+$ docker pull swift@sha256:b028e734f272c12a43b45b732e06a749b1e96e42744be5336187aeccd5f76364
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.6 MB (12596769 bytes)**  
+-	Total Size: **12.6 MB (12596770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ae3fdd54a21585b28e823b1d1e7ff6d58ec778497a56dda32aed043675387fc`
+-	Image ID: `sha256:cb89fa5b9953c51e5667e408b2bfd9c1eaddcb76eca7239975ea0ab4498f8c8c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:13a53a3173dc2079de93fe0b9f1435ced8d181e192032e103c92ef7f41f6920a`  
-		Last Modified: Mon, 23 Nov 2026 21:16:54 GMT  
+	-	`sha256:6112afa97163aba33407802ad5d7bb883077147d326ecc7e2992aa2b9a4b4b18`  
+		Last Modified: Fri, 04 Dec 2026 03:16:04 GMT  
 		Size: 12.6 MB (12582107 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1dcc2cf09386c1dae976712132477d4fa772aecb77a13e1eccde4e40a65ea58d`  
-		Last Modified: Mon, 23 Nov 2026 21:16:53 GMT  
-		Size: 14.7 KB (14662 bytes)  
+	-	`sha256:9e2912533bffdd8b721d8e96a5b7a8f2cdeb9c659ceaca38f21934b74581984a`  
+		Last Modified: Fri, 04 Dec 2026 03:16:03 GMT  
+		Size: 14.7 KB (14663 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.0.3-amazonlinux2-slim`
 
 ```console
-$ docker pull swift@sha256:af4c0a1f8d9bc45197bec50b746baaf471b11eb7404dfede94c3a20247e2c786
+$ docker pull swift@sha256:c9230d5836cdcd81f41ccce41c0da6b363ae58f2447ade8b22c5937fe39821c3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2812,144 +2812,144 @@ $ docker pull swift@sha256:af4c0a1f8d9bc45197bec50b746baaf471b11eb7404dfede94c3a
 ### `swift:6.0.3-amazonlinux2-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:c1a3cfb086a04f2f3db7592f29fa2d0b64a83be3b419f14f690ef580449a0da3
+$ docker pull swift@sha256:0dd35a60f39ea0997e02738f7fc7938296d3d7c28b7513c016e5692d6f12dda8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **306.8 MB (306808288 bytes)**  
+-	Total Size: **307.6 MB (307570611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1a1f20328f4aad7ed0f9e4cc32044a90f181148313f67943b9e55675c15f1dc9`
+-	Image ID: `sha256:c2a6417728db2018d6f997a852fdcc7d98ab6834604cf2bdc4811fed523b89c0`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_BRANCH=swift-6.0.3-release
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_VERSION=swift-6.0.3-RELEASE
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 03:13:58 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b4c701fbcb5aaf6524b7bf5d54def8006b08b918e0a1911a9d9718bb5aebce16`  
-		Last Modified: Mon, 23 Nov 2026 21:14:37 GMT  
-		Size: 243.9 MB (243878187 bytes)  
+	-	`sha256:d7fef02387c9e9d75fca99f22be055eb0829887f6585e70906f087babf89998a`  
+		Last Modified: Fri, 04 Dec 2026 03:14:26 GMT  
+		Size: 244.6 MB (244640000 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.0.3-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:14724ea3aba8ac06cc77f3d76781a480cce8f7b6351b041aea910bd6af032011
+$ docker pull swift@sha256:c5f97d4f17c8287ca0c56f8f7a579dabe08fdb9d5d30de41cd3c84126d046dde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093554 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d2c0723a0f35fed0fce41b193ba69976d2319973d0e3c16218fd24d7628453`
+-	Image ID: `sha256:7a32821bfb52790434910dac33eeebe64ca6a50a4a1e4fa6ec6c3b36eebc3d70`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:35d4d5540c195d6adc44c43d861cf46bb81527d344dced5008b58b3e3cff9c07`  
-		Last Modified: Mon, 23 Nov 2026 21:14:33 GMT  
+	-	`sha256:a22c448d62641eb030858f0c31ce04b2dcddf1ae5c79b1c7f8a5e3be413d61c4`  
+		Last Modified: Fri, 04 Dec 2026 03:14:21 GMT  
 		Size: 5.1 MB (5082002 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b281f1702e3f085bb02683805d7504f3a2dd59f78b895d61b73a9742eeec6ee8`  
-		Last Modified: Mon, 23 Nov 2026 21:14:32 GMT  
+	-	`sha256:da126b85faf058c28b7d65143a8a2717aa4fc41b99323255b1422b6ac938db96`  
+		Last Modified: Fri, 04 Dec 2026 03:14:21 GMT  
 		Size: 11.6 KB (11552 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.0.3-amazonlinux2-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:38fde999d74b2d032fd08874ec94dcaf0139c57cc0a652d51154e898575d799c
+$ docker pull swift@sha256:541d3765403c271fc12d7ead23fabe693c2266160d89ea5c7c0c86f0b60be1cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **283.4 MB (283398722 bytes)**  
+-	Total Size: **284.1 MB (284144349 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62c8a04e48b7646ad4d25116db5eb9450fc8d880c07a9645a0e73c23d43b67a2`
+-	Image ID: `sha256:b32e6f3ec5bf97e04b138f2ad4f56446f81c0858aed6c3c3e388ec76a0052cf7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_BRANCH=swift-6.0.3-release
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_VERSION=swift-6.0.3-RELEASE
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:58 GMT
+# Fri, 04 Dec 2026 03:14:20 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.0.3-release SWIFT_VERSION=swift-6.0.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:505c1f5d202843627074f08cf33d06b29906dfa68c565f25827b885faf461a59`  
-		Last Modified: Mon, 23 Nov 2026 21:15:28 GMT  
-		Size: 218.6 MB (218602131 bytes)  
+	-	`sha256:eb6c3d758432fb309da865684490f7efa94fb005da89f8904cc7991ab2fff01e`  
+		Last Modified: Fri, 04 Dec 2026 03:14:50 GMT  
+		Size: 219.4 MB (219367696 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.0.3-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:e250a1966d3cf34e36dd9def4a48106c2d8f443e6900acfb850d5962dd38447b
+$ docker pull swift@sha256:c36c398bfb9c03823520b2ddb5bebfb06cc11d5161b8ab0a92ad0d27dc4aad1e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6929d9c108b6675d802b4e0d6f007be1a811d1ace74599478e2868022898e62f`
+-	Image ID: `sha256:46191d41799df53338bb622cfa27f01f70c652b361838a413ccdb8c84db20897`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0798940286490ca9280a0a81f49edc669c9634c7d6522967c770f1d881cabe58`  
-		Last Modified: Mon, 23 Nov 2026 21:15:24 GMT  
+	-	`sha256:6656f260f3ec490e1ae29d4a137b547f836729c8dda057f44ff7e2fd2b96a2c8`  
+		Last Modified: Fri, 04 Dec 2026 03:14:46 GMT  
 		Size: 5.1 MB (5081424 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:39eb3eb666d01071f46d8a2ff54563b600d081ecedd2f2197fe15b5afa4577f6`  
-		Last Modified: Mon, 23 Nov 2026 21:15:24 GMT  
+	-	`sha256:310007489a26be5b9cbc25a6eab0ecec0681e864a2f2d49737e4e775ded11902`  
+		Last Modified: Fri, 04 Dec 2026 03:14:45 GMT  
 		Size: 11.6 KB (11632 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4870,7 +4870,7 @@ $ docker pull swift@sha256:604fdfcacb0912ef3507112d7c5f8e6a98f41cc0f80bafc2ee1e2
 ## `swift:6.1-amazonlinux2`
 
 ```console
-$ docker pull swift@sha256:8f61924ea067b8478ca747c4f5e91174af3e912b2dcf11ea2070fdf63afa1888
+$ docker pull swift@sha256:d6972598e90cb64a5596cc322a17211c45b3cdd5ec520f94c5831f7de17df2f2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4883,177 +4883,177 @@ $ docker pull swift@sha256:8f61924ea067b8478ca747c4f5e91174af3e912b2dcf11ea2070f
 ### `swift:6.1-amazonlinux2` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:2a263a66387b7aed2c80815d1f1f8a66a836eadcb129d5ead7a949a309025636
+$ docker pull swift@sha256:f163712689e2d484ddfb9ccfb3314422b2082e09feca3e3eef5981f2f1324194
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.3 GB (1306615476 bytes)**  
+-	Total Size: **1.3 GB (1307363653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a4915e5cb155e0304e127cd616ff3934c05ce49a1384a5339393a5a49bec3dd`
+-	Image ID: `sha256:9f1be7d7a5a92b3feb41b4fda7bd3354a23e65dbb60f2f298706378d4d21357d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_BRANCH=swift-6.1.3-release
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_VERSION=swift-6.1.3-RELEASE
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:28 GMT
+# Fri, 04 Dec 2026 03:13:24 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:28 GMT
+# Fri, 04 Dec 2026 03:13:24 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e01bdb3d20d5ee10eeecc055cdd1506dc6a4e3afdb32dc9cebff692c8bb01445`  
-		Last Modified: Mon, 23 Nov 2026 21:15:27 GMT  
-		Size: 349.5 MB (349542525 bytes)  
+	-	`sha256:20ee6eaf4770da1f55e1eb41495091065a8763a4430aa2a3358774a0bc0ed989`  
+		Last Modified: Fri, 04 Dec 2026 03:15:25 GMT  
+		Size: 350.3 MB (350290192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:44429be5e6535d44530935c407f0796f30a2cf01af604cd2056b03250ef633ab`  
 		Last Modified: Mon, 08 Sep 2025 16:49:29 GMT  
 		Size: 894.1 MB (894142677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d8f35e5e2aadf46b66320d60beaed5e57dc84d05ea046ec58d32680e16ee1050`  
-		Last Modified: Mon, 23 Nov 2026 21:15:20 GMT  
+	-	`sha256:d05eb8898a70b7fbcaa055fce63f66a28e6da9614ed24f430fd7a6ec9d43741f`  
+		Last Modified: Fri, 04 Dec 2026 03:15:18 GMT  
 		Size: 173.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.1-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:aecb4b023ffc19e7158fde5d25d8acf65ba3482d4cb4afe3a7eb1d5734d6fcfa
+$ docker pull swift@sha256:07ef650b52051a752e8f1336e91f3746e1d57f480dc11cbc6229e6e8eb27e093
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.7 MB (12735035 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:04999100099c107ab280f8611805e88883f36392ab8cbdf3ca4af2458da6c45b`
+-	Image ID: `sha256:bee28a3936ea645a8db2c2ba825bab66e94cae611e9c994b1b8a963f4fdc535f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc3e54ebcb9eca351846e8e9d68dc8366076f77b88a449cfea317992ea3e5d1`  
-		Last Modified: Mon, 23 Nov 2026 21:15:20 GMT  
+	-	`sha256:97f4b03b05af7f7ca7bda34d3eaf09dbf63e91611dafff533f2b823605dc8e5f`  
+		Last Modified: Fri, 04 Dec 2026 03:15:19 GMT  
 		Size: 12.7 MB (12720482 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d13e12f21c403d76a69f65f4785b4b0b2e6754a5e5781fce5e9a5337fa6cceb5`  
-		Last Modified: Mon, 23 Nov 2026 21:15:20 GMT  
+	-	`sha256:da5f2d32ade78a9039bf6d9583334e5837b82843af9bae0bb40ea339c0c2f15e`  
+		Last Modified: Fri, 04 Dec 2026 03:15:18 GMT  
 		Size: 14.6 KB (14553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.1-amazonlinux2` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:19175b37f592c9f8ff59db8492de12d2e4ed38077813427faf6f1991465a9f08
+$ docker pull swift@sha256:ec0fbffb3a34989e764a80fff885244900ea61ab083f88c9ab2f16b931fbec64
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.3 GB (1275137666 bytes)**  
+-	Total Size: **1.3 GB (1275896289 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:979d035bac52a4c937c4169892814ba92ed698c394c6dfe743ad845ebb9a35cf`
+-	Image ID: `sha256:fdb0e9fc96cc5e7e1580fcfbe9aed6f9776256ccae37ed001cf69d929105966d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_BRANCH=swift-6.1.3-release
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_VERSION=swift-6.1.3-RELEASE
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 03:13:36 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 03:13:36 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:848d256ae1639525250ac8b81df82164e6714a901f841ab0ec59269efd5547bd`  
-		Last Modified: Mon, 23 Nov 2026 21:16:03 GMT  
-		Size: 320.1 MB (320069032 bytes)  
+	-	`sha256:c9498f2bf0b3e99db380aa5188725a665ef963332c9431676c6a65e75cbc3345`  
+		Last Modified: Fri, 04 Dec 2026 03:15:32 GMT  
+		Size: 320.8 MB (320847593 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:73e55be545c90b4929466a47f81e3bc73f75d7d6dc58229c513d9050d2c59bcf`  
 		Last Modified: Mon, 08 Sep 2025 16:51:45 GMT  
 		Size: 890.3 MB (890271869 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c5b7bd15d28146dc8e70d0c18751a331ba841119dd1683a11ecc947dd02201f`  
-		Last Modified: Mon, 23 Nov 2026 21:15:56 GMT  
+	-	`sha256:798d672304abb275fb9c154f3a6aa9dc565c06080e9dd5f65c501c8565a78916`  
+		Last Modified: Fri, 04 Dec 2026 03:15:26 GMT  
 		Size: 174.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.1-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:4004d94e786777a8e94c92aea5ad9cffea06733a96ad46185a67c347fa863ed8
+$ docker pull swift@sha256:a99ddebcafb238a4abbd26ea23a4aeb4b5075cd0be8c5d593ef2b02b6ba42088
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.6 MB (12596770 bytes)**  
+-	Total Size: **12.6 MB (12596769 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ab035139ed955e4c045dcd40d8e28c7340738e1906b8f44844746df9635ef5d`
+-	Image ID: `sha256:f0a9cd2864bc54410049ae3cf7f5398bbafa8bb8a70c66d10223d50ea7cdd255`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:147f15afd192834df06571a153719933b3eff5f5e4488ea13450a04c8c7c048f`  
-		Last Modified: Mon, 23 Nov 2026 21:15:57 GMT  
+	-	`sha256:f7343a020031c468be75692176cb2a36a11cb2b2284875e9c88f6deb2de249ff`  
+		Last Modified: Fri, 04 Dec 2026 03:15:26 GMT  
 		Size: 12.6 MB (12582107 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a5c2f9674b54ddff6c1615cf68a215425898285f20f71f5bb98b7cd35f1bf204`  
-		Last Modified: Mon, 23 Nov 2026 21:15:56 GMT  
-		Size: 14.7 KB (14663 bytes)  
+	-	`sha256:3710042b458c4feeea3dfcfe211ac827155788c118db88aa01e08d0aa5736e3e`  
+		Last Modified: Fri, 04 Dec 2026 03:15:26 GMT  
+		Size: 14.7 KB (14662 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.1-amazonlinux2-slim`
 
 ```console
-$ docker pull swift@sha256:8bc45d1cc363af0abec5079865d9845c8567f9477ef82f1392ac76a36d5fcbef
+$ docker pull swift@sha256:bab801f7f12def665a413241445b2f212e2b6192d48b95a45c8f374165970f4b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5066,144 +5066,144 @@ $ docker pull swift@sha256:8bc45d1cc363af0abec5079865d9845c8567f9477ef82f1392ac7
 ### `swift:6.1-amazonlinux2-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:c3d8c1db5af42c8120085d484f76bf89b9a2d4c5fb608e51e99a63ac102ebfbc
+$ docker pull swift@sha256:d36ade31dd7c4ffe6506f121b9344f46614beb4a8af8833fb0be4480a833d7a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **307.0 MB (306964877 bytes)**  
+-	Total Size: **307.7 MB (307709475 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3344156445d7f3ecbc50cdecaa21790eb19e9a44d27f25fc43c50a80d937d912`
+-	Image ID: `sha256:85e91049198d3344fe9e82386c7835b2cca9df4802e9bc621b168661c0f68702`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_BRANCH=swift-6.1.3-release
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_VERSION=swift-6.1.3-RELEASE
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38a308670287ad1ae099fe2854991b6460d0ea8657444afc7a7c16f32853d1da`  
-		Last Modified: Mon, 23 Nov 2026 21:13:36 GMT  
-		Size: 244.0 MB (244034776 bytes)  
+	-	`sha256:3f1edae55ef21859dbf400de752d6efcdf4fc1212076a62e97ad3985ab8aab60`  
+		Last Modified: Fri, 04 Dec 2026 03:13:28 GMT  
+		Size: 244.8 MB (244778864 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.1-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:0db18d5e800697657ee79847b76e3623a6e063e1899534a2285782caf40bc578
+$ docker pull swift@sha256:4cc510ffd42eeb0e68f36d3781d6710f1058ec395d2cc9c550bfef6132739026
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5093554 bytes)**  
+-	Total Size: **5.1 MB (5093552 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14418b9e8408d109449ed22a1937c038355ad36c7a9c55ad20ad5174ca4fe7dd`
+-	Image ID: `sha256:054abb07a6031dcced813b554735c8cffe7ed5425792dc9663cdf1c5c8ae85c1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fa1502b8bcf37bb1f0257f77e8dcacd4ef82bffbb3cfd0ec6947e1c73e3cdd43`  
-		Last Modified: Mon, 23 Nov 2026 21:13:31 GMT  
+	-	`sha256:9097985e35547865f85f34940353ce956b270d63a8c420f95c2c9a43d20f36b5`  
+		Last Modified: Fri, 04 Dec 2026 03:13:24 GMT  
 		Size: 5.1 MB (5082002 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b12417942d5c82ae2d936270ca1017e09e9887989837998a5daeebedde5285f1`  
-		Last Modified: Mon, 23 Nov 2026 21:13:31 GMT  
-		Size: 11.6 KB (11552 bytes)  
+	-	`sha256:e62bd0bb368df9895457b06247ad78a6778257b343f7a8466773beecc926501e`  
+		Last Modified: Fri, 04 Dec 2026 03:13:23 GMT  
+		Size: 11.6 KB (11550 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.1-amazonlinux2-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:a658545098f17d197a5c675c38dfe73969512fa2a662aa15701ed46b3e3e9b90
+$ docker pull swift@sha256:c5da010c02fed6ead6b9a52f6a5627a1ad5b08e20c5422b6772154485882f3da
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **283.3 MB (283280639 bytes)**  
+-	Total Size: **284.0 MB (284025880 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f5d4070ad0a29ca2aa87a5a0a6a53b6e93505d328e2fdddd6c06716333c3d5e`
+-	Image ID: `sha256:b009cec363fe126ae5dac948cac367e743d10f066bb9c7cff4a3dbb265d4e654`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_BRANCH=swift-6.1.3-release
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_VERSION=swift-6.1.3-RELEASE
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c8596a8549c1e5a511b9ac6ee86d8e0aa34216b007e91efa881afa3ede284ba`  
-		Last Modified: Mon, 23 Nov 2026 21:15:14 GMT  
-		Size: 218.5 MB (218484048 bytes)  
+	-	`sha256:02189271a09c59d391e10f6b990ea7bb4a508e29b5a1cd5b6a8d2f52f39d5ec8`  
+		Last Modified: Fri, 04 Dec 2026 03:13:47 GMT  
+		Size: 219.2 MB (219249227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.1-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:f66a632345bb2a5945f2dc8935d1a8b35fb7254d3aa72b375a0385af55a076c9
+$ docker pull swift@sha256:f56155721f0d48df5f24ff9967f90b2a236b0524f4ea3c834cfa411166b255c1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:940b809184ef8f52be3bce18d1653a712cabe4f7995c4962c23c46f7e2f15364`
+-	Image ID: `sha256:1f0b0db0ca20eb21e2cb34661cfcb55cc0eb16964e555a360e7780b92c2a8e67`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:beb4dfd4645562c50d51e5057f4f28c60cb4c3c38710263f02497bad41bffd92`  
-		Last Modified: Mon, 23 Nov 2026 21:15:09 GMT  
+	-	`sha256:8a4637470af7ef57782bcb8d8e3deea956e96f929fdb9e083bb0ce833e726051`  
+		Last Modified: Fri, 04 Dec 2026 03:13:43 GMT  
 		Size: 5.1 MB (5081424 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3c6531f654325834934772eae2837aeabd87114d03b257dced2de73ec2fd3cb5`  
-		Last Modified: Mon, 23 Nov 2026 21:15:09 GMT  
+	-	`sha256:608b747bf7e271b1d1d87e755c1bff742341d11814c682a569ef26d65e39bc6e`  
+		Last Modified: Fri, 04 Dec 2026 03:13:42 GMT  
 		Size: 11.6 KB (11632 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7124,7 +7124,7 @@ $ docker pull swift@sha256:604fdfcacb0912ef3507112d7c5f8e6a98f41cc0f80bafc2ee1e2
 ## `swift:6.1.3-amazonlinux2`
 
 ```console
-$ docker pull swift@sha256:8f61924ea067b8478ca747c4f5e91174af3e912b2dcf11ea2070fdf63afa1888
+$ docker pull swift@sha256:d6972598e90cb64a5596cc322a17211c45b3cdd5ec520f94c5831f7de17df2f2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7137,177 +7137,177 @@ $ docker pull swift@sha256:8f61924ea067b8478ca747c4f5e91174af3e912b2dcf11ea2070f
 ### `swift:6.1.3-amazonlinux2` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:2a263a66387b7aed2c80815d1f1f8a66a836eadcb129d5ead7a949a309025636
+$ docker pull swift@sha256:f163712689e2d484ddfb9ccfb3314422b2082e09feca3e3eef5981f2f1324194
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.3 GB (1306615476 bytes)**  
+-	Total Size: **1.3 GB (1307363653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a4915e5cb155e0304e127cd616ff3934c05ce49a1384a5339393a5a49bec3dd`
+-	Image ID: `sha256:9f1be7d7a5a92b3feb41b4fda7bd3354a23e65dbb60f2f298706378d4d21357d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_BRANCH=swift-6.1.3-release
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_VERSION=swift-6.1.3-RELEASE
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:50 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:28 GMT
+# Fri, 04 Dec 2026 03:13:24 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:28 GMT
+# Fri, 04 Dec 2026 03:13:24 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e01bdb3d20d5ee10eeecc055cdd1506dc6a4e3afdb32dc9cebff692c8bb01445`  
-		Last Modified: Mon, 23 Nov 2026 21:15:27 GMT  
-		Size: 349.5 MB (349542525 bytes)  
+	-	`sha256:20ee6eaf4770da1f55e1eb41495091065a8763a4430aa2a3358774a0bc0ed989`  
+		Last Modified: Fri, 04 Dec 2026 03:15:25 GMT  
+		Size: 350.3 MB (350290192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:44429be5e6535d44530935c407f0796f30a2cf01af604cd2056b03250ef633ab`  
 		Last Modified: Mon, 08 Sep 2025 16:49:29 GMT  
 		Size: 894.1 MB (894142677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d8f35e5e2aadf46b66320d60beaed5e57dc84d05ea046ec58d32680e16ee1050`  
-		Last Modified: Mon, 23 Nov 2026 21:15:20 GMT  
+	-	`sha256:d05eb8898a70b7fbcaa055fce63f66a28e6da9614ed24f430fd7a6ec9d43741f`  
+		Last Modified: Fri, 04 Dec 2026 03:15:18 GMT  
 		Size: 173.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.1.3-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:aecb4b023ffc19e7158fde5d25d8acf65ba3482d4cb4afe3a7eb1d5734d6fcfa
+$ docker pull swift@sha256:07ef650b52051a752e8f1336e91f3746e1d57f480dc11cbc6229e6e8eb27e093
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.7 MB (12735035 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:04999100099c107ab280f8611805e88883f36392ab8cbdf3ca4af2458da6c45b`
+-	Image ID: `sha256:bee28a3936ea645a8db2c2ba825bab66e94cae611e9c994b1b8a963f4fdc535f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc3e54ebcb9eca351846e8e9d68dc8366076f77b88a449cfea317992ea3e5d1`  
-		Last Modified: Mon, 23 Nov 2026 21:15:20 GMT  
+	-	`sha256:97f4b03b05af7f7ca7bda34d3eaf09dbf63e91611dafff533f2b823605dc8e5f`  
+		Last Modified: Fri, 04 Dec 2026 03:15:19 GMT  
 		Size: 12.7 MB (12720482 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d13e12f21c403d76a69f65f4785b4b0b2e6754a5e5781fce5e9a5337fa6cceb5`  
-		Last Modified: Mon, 23 Nov 2026 21:15:20 GMT  
+	-	`sha256:da5f2d32ade78a9039bf6d9583334e5837b82843af9bae0bb40ea339c0c2f15e`  
+		Last Modified: Fri, 04 Dec 2026 03:15:18 GMT  
 		Size: 14.6 KB (14553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.1.3-amazonlinux2` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:19175b37f592c9f8ff59db8492de12d2e4ed38077813427faf6f1991465a9f08
+$ docker pull swift@sha256:ec0fbffb3a34989e764a80fff885244900ea61ab083f88c9ab2f16b931fbec64
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.3 GB (1275137666 bytes)**  
+-	Total Size: **1.3 GB (1275896289 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:979d035bac52a4c937c4169892814ba92ed698c394c6dfe743ad845ebb9a35cf`
+-	Image ID: `sha256:fdb0e9fc96cc5e7e1580fcfbe9aed6f9776256ccae37ed001cf69d929105966d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_BRANCH=swift-6.1.3-release
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_VERSION=swift-6.1.3-RELEASE
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 03:13:36 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 03:13:36 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:848d256ae1639525250ac8b81df82164e6714a901f841ab0ec59269efd5547bd`  
-		Last Modified: Mon, 23 Nov 2026 21:16:03 GMT  
-		Size: 320.1 MB (320069032 bytes)  
+	-	`sha256:c9498f2bf0b3e99db380aa5188725a665ef963332c9431676c6a65e75cbc3345`  
+		Last Modified: Fri, 04 Dec 2026 03:15:32 GMT  
+		Size: 320.8 MB (320847593 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:73e55be545c90b4929466a47f81e3bc73f75d7d6dc58229c513d9050d2c59bcf`  
 		Last Modified: Mon, 08 Sep 2025 16:51:45 GMT  
 		Size: 890.3 MB (890271869 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c5b7bd15d28146dc8e70d0c18751a331ba841119dd1683a11ecc947dd02201f`  
-		Last Modified: Mon, 23 Nov 2026 21:15:56 GMT  
+	-	`sha256:798d672304abb275fb9c154f3a6aa9dc565c06080e9dd5f65c501c8565a78916`  
+		Last Modified: Fri, 04 Dec 2026 03:15:26 GMT  
 		Size: 174.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.1.3-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:4004d94e786777a8e94c92aea5ad9cffea06733a96ad46185a67c347fa863ed8
+$ docker pull swift@sha256:a99ddebcafb238a4abbd26ea23a4aeb4b5075cd0be8c5d593ef2b02b6ba42088
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.6 MB (12596770 bytes)**  
+-	Total Size: **12.6 MB (12596769 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ab035139ed955e4c045dcd40d8e28c7340738e1906b8f44844746df9635ef5d`
+-	Image ID: `sha256:f0a9cd2864bc54410049ae3cf7f5398bbafa8bb8a70c66d10223d50ea7cdd255`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:147f15afd192834df06571a153719933b3eff5f5e4488ea13450a04c8c7c048f`  
-		Last Modified: Mon, 23 Nov 2026 21:15:57 GMT  
+	-	`sha256:f7343a020031c468be75692176cb2a36a11cb2b2284875e9c88f6deb2de249ff`  
+		Last Modified: Fri, 04 Dec 2026 03:15:26 GMT  
 		Size: 12.6 MB (12582107 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a5c2f9674b54ddff6c1615cf68a215425898285f20f71f5bb98b7cd35f1bf204`  
-		Last Modified: Mon, 23 Nov 2026 21:15:56 GMT  
-		Size: 14.7 KB (14663 bytes)  
+	-	`sha256:3710042b458c4feeea3dfcfe211ac827155788c118db88aa01e08d0aa5736e3e`  
+		Last Modified: Fri, 04 Dec 2026 03:15:26 GMT  
+		Size: 14.7 KB (14662 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.1.3-amazonlinux2-slim`
 
 ```console
-$ docker pull swift@sha256:8bc45d1cc363af0abec5079865d9845c8567f9477ef82f1392ac76a36d5fcbef
+$ docker pull swift@sha256:bab801f7f12def665a413241445b2f212e2b6192d48b95a45c8f374165970f4b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7320,144 +7320,144 @@ $ docker pull swift@sha256:8bc45d1cc363af0abec5079865d9845c8567f9477ef82f1392ac7
 ### `swift:6.1.3-amazonlinux2-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:c3d8c1db5af42c8120085d484f76bf89b9a2d4c5fb608e51e99a63ac102ebfbc
+$ docker pull swift@sha256:d36ade31dd7c4ffe6506f121b9344f46614beb4a8af8833fb0be4480a833d7a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **307.0 MB (306964877 bytes)**  
+-	Total Size: **307.7 MB (307709475 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3344156445d7f3ecbc50cdecaa21790eb19e9a44d27f25fc43c50a80d937d912`
+-	Image ID: `sha256:85e91049198d3344fe9e82386c7835b2cca9df4802e9bc621b168661c0f68702`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_BRANCH=swift-6.1.3-release
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_VERSION=swift-6.1.3-RELEASE
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:06 GMT
+# Fri, 04 Dec 2026 03:13:00 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38a308670287ad1ae099fe2854991b6460d0ea8657444afc7a7c16f32853d1da`  
-		Last Modified: Mon, 23 Nov 2026 21:13:36 GMT  
-		Size: 244.0 MB (244034776 bytes)  
+	-	`sha256:3f1edae55ef21859dbf400de752d6efcdf4fc1212076a62e97ad3985ab8aab60`  
+		Last Modified: Fri, 04 Dec 2026 03:13:28 GMT  
+		Size: 244.8 MB (244778864 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.1.3-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:0db18d5e800697657ee79847b76e3623a6e063e1899534a2285782caf40bc578
+$ docker pull swift@sha256:4cc510ffd42eeb0e68f36d3781d6710f1058ec395d2cc9c550bfef6132739026
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5093554 bytes)**  
+-	Total Size: **5.1 MB (5093552 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14418b9e8408d109449ed22a1937c038355ad36c7a9c55ad20ad5174ca4fe7dd`
+-	Image ID: `sha256:054abb07a6031dcced813b554735c8cffe7ed5425792dc9663cdf1c5c8ae85c1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fa1502b8bcf37bb1f0257f77e8dcacd4ef82bffbb3cfd0ec6947e1c73e3cdd43`  
-		Last Modified: Mon, 23 Nov 2026 21:13:31 GMT  
+	-	`sha256:9097985e35547865f85f34940353ce956b270d63a8c420f95c2c9a43d20f36b5`  
+		Last Modified: Fri, 04 Dec 2026 03:13:24 GMT  
 		Size: 5.1 MB (5082002 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b12417942d5c82ae2d936270ca1017e09e9887989837998a5daeebedde5285f1`  
-		Last Modified: Mon, 23 Nov 2026 21:13:31 GMT  
-		Size: 11.6 KB (11552 bytes)  
+	-	`sha256:e62bd0bb368df9895457b06247ad78a6778257b343f7a8466773beecc926501e`  
+		Last Modified: Fri, 04 Dec 2026 03:13:23 GMT  
+		Size: 11.6 KB (11550 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.1.3-amazonlinux2-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:a658545098f17d197a5c675c38dfe73969512fa2a662aa15701ed46b3e3e9b90
+$ docker pull swift@sha256:c5da010c02fed6ead6b9a52f6a5627a1ad5b08e20c5422b6772154485882f3da
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **283.3 MB (283280639 bytes)**  
+-	Total Size: **284.0 MB (284025880 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f5d4070ad0a29ca2aa87a5a0a6a53b6e93505d328e2fdddd6c06716333c3d5e`
+-	Image ID: `sha256:b009cec363fe126ae5dac948cac367e743d10f066bb9c7cff4a3dbb265d4e654`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_BRANCH=swift-6.1.3-release
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_VERSION=swift-6.1.3-RELEASE
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 03:13:16 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.1.3-release SWIFT_VERSION=swift-6.1.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c8596a8549c1e5a511b9ac6ee86d8e0aa34216b007e91efa881afa3ede284ba`  
-		Last Modified: Mon, 23 Nov 2026 21:15:14 GMT  
-		Size: 218.5 MB (218484048 bytes)  
+	-	`sha256:02189271a09c59d391e10f6b990ea7bb4a508e29b5a1cd5b6a8d2f52f39d5ec8`  
+		Last Modified: Fri, 04 Dec 2026 03:13:47 GMT  
+		Size: 219.2 MB (219249227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.1.3-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:f66a632345bb2a5945f2dc8935d1a8b35fb7254d3aa72b375a0385af55a076c9
+$ docker pull swift@sha256:f56155721f0d48df5f24ff9967f90b2a236b0524f4ea3c834cfa411166b255c1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:940b809184ef8f52be3bce18d1653a712cabe4f7995c4962c23c46f7e2f15364`
+-	Image ID: `sha256:1f0b0db0ca20eb21e2cb34661cfcb55cc0eb16964e555a360e7780b92c2a8e67`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:beb4dfd4645562c50d51e5057f4f28c60cb4c3c38710263f02497bad41bffd92`  
-		Last Modified: Mon, 23 Nov 2026 21:15:09 GMT  
+	-	`sha256:8a4637470af7ef57782bcb8d8e3deea956e96f929fdb9e083bb0ce833e726051`  
+		Last Modified: Fri, 04 Dec 2026 03:13:43 GMT  
 		Size: 5.1 MB (5081424 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3c6531f654325834934772eae2837aeabd87114d03b257dced2de73ec2fd3cb5`  
-		Last Modified: Mon, 23 Nov 2026 21:15:09 GMT  
+	-	`sha256:608b747bf7e271b1d1d87e755c1bff742341d11814c682a569ef26d65e39bc6e`  
+		Last Modified: Fri, 04 Dec 2026 03:13:42 GMT  
 		Size: 11.6 KB (11632 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9378,7 +9378,7 @@ $ docker pull swift@sha256:5372a7a73d3b4d67e772c485727aa59843a24bf813710023bb2cb
 ## `swift:6.2-amazonlinux2`
 
 ```console
-$ docker pull swift@sha256:80a96410935830d5d89431a0149562d10d82462a5f0e90150a699a347bfc101d
+$ docker pull swift@sha256:5b0bfc499f66d425bd75c1a9bd4af87b015c4c96d275b685bc52d51ef553e4d4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9391,177 +9391,177 @@ $ docker pull swift@sha256:80a96410935830d5d89431a0149562d10d82462a5f0e90150a699
 ### `swift:6.2-amazonlinux2` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:bc202aa43c842a5eccd87f983908594e1a3749281658afbe59201741caed3b74
+$ docker pull swift@sha256:646a554e5cd085c5131feebbf10928373a8719f8ac0761a93ae231cc8f814a86
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.4 GB (1438389150 bytes)**  
+-	Total Size: **1.4 GB (1439137486 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1305dd5db129a6af9cad83140f9a403844569b2a0178758e366156de9ecd7589`
+-	Image ID: `sha256:c99cf083ec438446d514702727a89e4d76639146dceba2db7727b1b136a5d6d4`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_BRANCH=swift-6.2.4-release
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_VERSION=swift-6.2.4-RELEASE
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:30 GMT
+# Fri, 04 Dec 2026 03:13:26 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:30 GMT
+# Fri, 04 Dec 2026 03:13:26 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:34b31f4cb7bd99a83771f6fda8ffc256fbcfbae5aa877f9c4d3c156edb8e5d7e`  
-		Last Modified: Mon, 23 Nov 2026 21:15:47 GMT  
-		Size: 349.5 MB (349542269 bytes)  
+	-	`sha256:71b4d1aa181ff6457fcc84ca1bd0f437c3283d64021402d3f60c615b20df5d5f`  
+		Last Modified: Fri, 04 Dec 2026 03:15:52 GMT  
+		Size: 350.3 MB (350290094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:d637b393a1538c4e593eba973c98bdb951522eca06321fe08a043c46561525aa`  
 		Last Modified: Fri, 27 Feb 2026 22:46:57 GMT  
 		Size: 1.0 GB (1025916606 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:285010e59d0f0028efee219b7469bc4fe77d7710e759704f3d792bd565052460`  
-		Last Modified: Mon, 23 Nov 2026 21:15:40 GMT  
-		Size: 174.0 B  
+	-	`sha256:a93ebdd7ad06878696b5d03375f096543bbd75bd40c95f47cb82a79693b8d1e4`  
+		Last Modified: Fri, 04 Dec 2026 03:15:45 GMT  
+		Size: 175.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.2-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:83e8b24ed277773488d3acd0dfc28289676f17e35674f4d874d97c30d8ea2b29
+$ docker pull swift@sha256:2f59db217483ac9e12d137e202c53ba79ead06b3df531138ab7b79d900716cbf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.7 MB (12735037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54e16b6caae4caf006921b5057c001d076e4a24f553ef02e22ecf30f74426c1b`
+-	Image ID: `sha256:d7fa4fa54533d4d5cc02ac38fff838324fe4dec52f033dc338383b759ceda5c7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2d9fde6c0fefee42a07826c748bb98ce68f7a9541d4502f43f51ca5abce1d06b`  
-		Last Modified: Mon, 23 Nov 2026 21:15:41 GMT  
+	-	`sha256:b323bfd9057941da363da858f3f9a4872dc3768c712e14bcae24c55fce25115e`  
+		Last Modified: Fri, 04 Dec 2026 03:15:46 GMT  
 		Size: 12.7 MB (12720482 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab4428a200f4dfedd53e1732e9c8be7af32d8a300c84d7df698b01a83ad268ef`  
-		Last Modified: Mon, 23 Nov 2026 21:15:40 GMT  
+	-	`sha256:5e08f1d923d62b536f19d715bf95c677082904048f8b9c5ed0bdcb9f6a69d013`  
+		Last Modified: Fri, 04 Dec 2026 03:15:45 GMT  
 		Size: 14.6 KB (14555 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.2-amazonlinux2` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:1d4562f04b00a27a02dba5c6c61657c5c27388d094a9f90936c9b8f3257ccdf0
+$ docker pull swift@sha256:c30a768397eb43e43d3c8d0bda374e52b1fc2d6bea1f159fbc4a34acec7712a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.4 GB (1407277483 bytes)**  
+-	Total Size: **1.4 GB (1408035819 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:86c5ed0a727f211929e4d7194ce1a8dcb02608409e6b57755f3841f0b505210d`
+-	Image ID: `sha256:18a0353338009bfcd9766e292bfdcbc95038a7ea2e25132cb34cd64a3bf9af8e`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_BRANCH=swift-6.2.4-release
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_VERSION=swift-6.2.4-RELEASE
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 03:13:41 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 03:13:41 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:42713a5520df51c6cee88f65d57b8b6f37fb8dc806a1d9b6c2759ca4927cbad0`  
-		Last Modified: Mon, 23 Nov 2026 21:16:19 GMT  
-		Size: 320.1 MB (320068491 bytes)  
+	-	`sha256:760f74be6f25d02558e8df65a16c56c7e4ba694ded7710c3c53076410f47f804`  
+		Last Modified: Fri, 04 Dec 2026 03:15:56 GMT  
+		Size: 320.8 MB (320846765 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:2d8d67c513705fd795f8e44bb326acb5b69b27c1bb75ae2486bae7283c715fd3`  
 		Last Modified: Fri, 27 Feb 2026 22:46:21 GMT  
 		Size: 1.0 GB (1022412227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:773f7d61e88b63f2c3010155329359dfaa488c7610f05a3252a5826ae8b3a608`  
-		Last Modified: Mon, 23 Nov 2026 21:16:12 GMT  
+	-	`sha256:82b845cd572bd71d11af279174ac35f06eca5c8e13b766176ee8818896126efd`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
 		Size: 174.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.2-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:88b901be2739fdcd13ba699c1adc20211e87e1ecaddc2236e243a7a47c0583ec
+$ docker pull swift@sha256:092617e49a2277d0060738219e59d73f17d4051885a59a4368b55d75ab44adb8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.6 MB (12596772 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0691b375d0e1c2b7233e0c54dce7c0b91aa283bb61540cb468d3fa80d6bd2545`
+-	Image ID: `sha256:705d50c80badf9fd595c17c5a3367be1bf364d93b4acf8c0e4c4990535211194`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b55afb0f04f0392890248ff6f42aecc177b9a473674ac81870fa96cd005f102c`  
-		Last Modified: Mon, 23 Nov 2026 21:16:13 GMT  
+	-	`sha256:4a1588d68c89a8ea89d1cef3ef120be12821bb0b80b99cb4736c3c68d7631ee7`  
+		Last Modified: Fri, 04 Dec 2026 03:15:50 GMT  
 		Size: 12.6 MB (12582107 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4afd4664dee7d849a6799acdbba1749d4a2d0b2149c896887591efbbb4f738d8`  
-		Last Modified: Mon, 23 Nov 2026 21:16:13 GMT  
+	-	`sha256:8cddaf3813df5364d3233155d9db472cc558fd4215a15f4b9f040f3f22c8dbfd`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
 		Size: 14.7 KB (14665 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.2-amazonlinux2-slim`
 
 ```console
-$ docker pull swift@sha256:8c319fb06a8dd6b9bd94a6354635faec72b6c146a9e9b982ab2c174ec06d4db7
+$ docker pull swift@sha256:5076944cc0379030913fad43be1725c470ca1619c7a9949c42288717ac8738b3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9574,144 +9574,144 @@ $ docker pull swift@sha256:8c319fb06a8dd6b9bd94a6354635faec72b6c146a9e9b982ab2c1
 ### `swift:6.2-amazonlinux2-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:2ecd2811cc005935b23404c43657feecd1ab4b0d472de8be27d54bc5000f65af
+$ docker pull swift@sha256:13a74866c5cc3c13da480202f0a3f7b927694ea7cae368bf5da0adba5a5a900d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **308.0 MB (307978068 bytes)**  
+-	Total Size: **308.7 MB (308727656 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:824c6679746fc5adae0d8503de31b736c8fd13f9800293fa5f227afd2eca1724`
+-	Image ID: `sha256:25f78c5feccf64d5915f2b430721f22ea549e4b5133631acb937a313d095bb63`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_BRANCH=swift-6.2.4-release
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_VERSION=swift-6.2.4-RELEASE
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56e55f22f6bca943e68b570e965d5af26a505472b723da05db3bb9c6f1bc2fc0`  
-		Last Modified: Mon, 23 Nov 2026 21:13:36 GMT  
-		Size: 245.0 MB (245047967 bytes)  
+	-	`sha256:a51601bc041f29127dc10f196b95555dc316eb68e9810d998da33a5afb60ce81`  
+		Last Modified: Fri, 04 Dec 2026 03:13:26 GMT  
+		Size: 245.8 MB (245797045 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.2-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:8b80bf658ae0b54edce03fa21435736428e1665f038fe226a9b7f9c8181b255d
+$ docker pull swift@sha256:6778ace22cb99329bc04d6b3659ab67e0277972c79ec3e1b5f5c526b68d764c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5093554 bytes)**  
+-	Total Size: **5.1 MB (5093553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:016f5be96e6ab9d664621eb2790b299ad826fbfb71b2edd49e3782b71abb2cc3`
+-	Image ID: `sha256:a472af4ec281dd37b36895f7dfd847c5d66754f522200b06923b8639f65a899c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c72a20d42073c4df1855c2deabe80b738dc11c18ca72a470c52cb4ebf4a23c09`  
-		Last Modified: Mon, 23 Nov 2026 21:13:31 GMT  
+	-	`sha256:f8b3deda97b25d25e27b3e05e773b6f1b66afdc7a1296bbacf0d9a46d14e0318`  
+		Last Modified: Fri, 04 Dec 2026 03:13:21 GMT  
 		Size: 5.1 MB (5082002 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d7a0c45b8dee0085e4c10a354a985494f85363fb3108686fca1f629ae8344152`  
-		Last Modified: Mon, 23 Nov 2026 21:13:31 GMT  
-		Size: 11.6 KB (11552 bytes)  
+	-	`sha256:638d2b9572e415a968bd33d4e558eb72016db21a07a2cc53313d0e5577760909`  
+		Last Modified: Fri, 04 Dec 2026 03:13:21 GMT  
+		Size: 11.6 KB (11551 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.2-amazonlinux2-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:850218784304dae2b51365b5095c5f181e743f984ba52953edb55c2bc876d1b3
+$ docker pull swift@sha256:cc973249f3e4be76712537f3f230923a0a54e0d67943504d1f31e1ff9d479dae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **284.4 MB (284363424 bytes)**  
+-	Total Size: **285.1 MB (285106100 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a224c86d5c6f7e6d7ccb5b3d240b54bdb15e4e3b584ce0b31c0ee22640f4f05a`
+-	Image ID: `sha256:1b534ccbfdd0d2090fee314a890730871884c1db6dedfdc8895731c418c3918d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_BRANCH=swift-6.2.4-release
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_VERSION=swift-6.2.4-RELEASE
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb823b1f3af59da0b9e66b8f8ecd0f4edba732a326526bf514272a9b3886b9cd`  
-		Last Modified: Mon, 23 Nov 2026 21:14:13 GMT  
-		Size: 219.6 MB (219566833 bytes)  
+	-	`sha256:bdf51f4f7450b6720bf0d87a6ee34de0172d79a878a9e3bb3b1f91eb654bdcc4`  
+		Last Modified: Fri, 04 Dec 2026 03:13:45 GMT  
+		Size: 220.3 MB (220329447 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.2-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:37f246ca85aa693f16175c15d2ccabb0316711989958cb8b2321535cd863f8f6
+$ docker pull swift@sha256:8dad1942dad3cc9639445ee9535dbb2f6edf1cc5601e0eb238642d290b1d594a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ef176c5c92bfb8c088b1f88cb68995983b2edcfc1b3e692a1587313720f6c805`
+-	Image ID: `sha256:4db1158d98ff9644f72bc2307da3b948953603b02d6245537decaafeb556f6ea`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4042082344200cd4eb5e0c07193699b5ca36f161a34d04c1f22276db95fd4cba`  
-		Last Modified: Mon, 23 Nov 2026 21:14:09 GMT  
+	-	`sha256:3a1530ead194c1c4e8ced7731a766999d001c4aa91a4afd6bebc45fe65776013`  
+		Last Modified: Fri, 04 Dec 2026 03:13:41 GMT  
 		Size: 5.1 MB (5081424 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:03454920e80a772889de6e04603b7190f3db14cd30d4ac1fc059e1b9f6d45367`  
-		Last Modified: Mon, 23 Nov 2026 21:14:08 GMT  
+	-	`sha256:0c3f250118a50403763a9466d7e4799d6c1d03deaa83939f42229351c2ab3a85`  
+		Last Modified: Fri, 04 Dec 2026 03:13:40 GMT  
 		Size: 11.6 KB (11632 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11797,7 +11797,7 @@ $ docker pull swift@sha256:5372a7a73d3b4d67e772c485727aa59843a24bf813710023bb2cb
 ## `swift:6.2.4-amazonlinux2`
 
 ```console
-$ docker pull swift@sha256:80a96410935830d5d89431a0149562d10d82462a5f0e90150a699a347bfc101d
+$ docker pull swift@sha256:5b0bfc499f66d425bd75c1a9bd4af87b015c4c96d275b685bc52d51ef553e4d4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11810,177 +11810,177 @@ $ docker pull swift@sha256:80a96410935830d5d89431a0149562d10d82462a5f0e90150a699
 ### `swift:6.2.4-amazonlinux2` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:bc202aa43c842a5eccd87f983908594e1a3749281658afbe59201741caed3b74
+$ docker pull swift@sha256:646a554e5cd085c5131feebbf10928373a8719f8ac0761a93ae231cc8f814a86
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.4 GB (1438389150 bytes)**  
+-	Total Size: **1.4 GB (1439137486 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1305dd5db129a6af9cad83140f9a403844569b2a0178758e366156de9ecd7589`
+-	Image ID: `sha256:c99cf083ec438446d514702727a89e4d76639146dceba2db7727b1b136a5d6d4`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_BRANCH=swift-6.2.4-release
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_VERSION=swift-6.2.4-RELEASE
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:53 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:30 GMT
+# Fri, 04 Dec 2026 03:13:26 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:30 GMT
+# Fri, 04 Dec 2026 03:13:26 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:34b31f4cb7bd99a83771f6fda8ffc256fbcfbae5aa877f9c4d3c156edb8e5d7e`  
-		Last Modified: Mon, 23 Nov 2026 21:15:47 GMT  
-		Size: 349.5 MB (349542269 bytes)  
+	-	`sha256:71b4d1aa181ff6457fcc84ca1bd0f437c3283d64021402d3f60c615b20df5d5f`  
+		Last Modified: Fri, 04 Dec 2026 03:15:52 GMT  
+		Size: 350.3 MB (350290094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:d637b393a1538c4e593eba973c98bdb951522eca06321fe08a043c46561525aa`  
 		Last Modified: Fri, 27 Feb 2026 22:46:57 GMT  
 		Size: 1.0 GB (1025916606 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:285010e59d0f0028efee219b7469bc4fe77d7710e759704f3d792bd565052460`  
-		Last Modified: Mon, 23 Nov 2026 21:15:40 GMT  
-		Size: 174.0 B  
+	-	`sha256:a93ebdd7ad06878696b5d03375f096543bbd75bd40c95f47cb82a79693b8d1e4`  
+		Last Modified: Fri, 04 Dec 2026 03:15:45 GMT  
+		Size: 175.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.2.4-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:83e8b24ed277773488d3acd0dfc28289676f17e35674f4d874d97c30d8ea2b29
+$ docker pull swift@sha256:2f59db217483ac9e12d137e202c53ba79ead06b3df531138ab7b79d900716cbf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.7 MB (12735037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54e16b6caae4caf006921b5057c001d076e4a24f553ef02e22ecf30f74426c1b`
+-	Image ID: `sha256:d7fa4fa54533d4d5cc02ac38fff838324fe4dec52f033dc338383b759ceda5c7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2d9fde6c0fefee42a07826c748bb98ce68f7a9541d4502f43f51ca5abce1d06b`  
-		Last Modified: Mon, 23 Nov 2026 21:15:41 GMT  
+	-	`sha256:b323bfd9057941da363da858f3f9a4872dc3768c712e14bcae24c55fce25115e`  
+		Last Modified: Fri, 04 Dec 2026 03:15:46 GMT  
 		Size: 12.7 MB (12720482 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab4428a200f4dfedd53e1732e9c8be7af32d8a300c84d7df698b01a83ad268ef`  
-		Last Modified: Mon, 23 Nov 2026 21:15:40 GMT  
+	-	`sha256:5e08f1d923d62b536f19d715bf95c677082904048f8b9c5ed0bdcb9f6a69d013`  
+		Last Modified: Fri, 04 Dec 2026 03:15:45 GMT  
 		Size: 14.6 KB (14555 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.2.4-amazonlinux2` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:1d4562f04b00a27a02dba5c6c61657c5c27388d094a9f90936c9b8f3257ccdf0
+$ docker pull swift@sha256:c30a768397eb43e43d3c8d0bda374e52b1fc2d6bea1f159fbc4a34acec7712a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.4 GB (1407277483 bytes)**  
+-	Total Size: **1.4 GB (1408035819 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:86c5ed0a727f211929e4d7194ce1a8dcb02608409e6b57755f3841f0b505210d`
+-	Image ID: `sha256:18a0353338009bfcd9766e292bfdcbc95038a7ea2e25132cb34cd64a3bf9af8e`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_BRANCH=swift-6.2.4-release
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_VERSION=swift-6.2.4-RELEASE
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:27 GMT
+# Fri, 04 Dec 2026 03:13:02 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 03:13:41 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 03:13:41 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:42713a5520df51c6cee88f65d57b8b6f37fb8dc806a1d9b6c2759ca4927cbad0`  
-		Last Modified: Mon, 23 Nov 2026 21:16:19 GMT  
-		Size: 320.1 MB (320068491 bytes)  
+	-	`sha256:760f74be6f25d02558e8df65a16c56c7e4ba694ded7710c3c53076410f47f804`  
+		Last Modified: Fri, 04 Dec 2026 03:15:56 GMT  
+		Size: 320.8 MB (320846765 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:2d8d67c513705fd795f8e44bb326acb5b69b27c1bb75ae2486bae7283c715fd3`  
 		Last Modified: Fri, 27 Feb 2026 22:46:21 GMT  
 		Size: 1.0 GB (1022412227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:773f7d61e88b63f2c3010155329359dfaa488c7610f05a3252a5826ae8b3a608`  
-		Last Modified: Mon, 23 Nov 2026 21:16:12 GMT  
+	-	`sha256:82b845cd572bd71d11af279174ac35f06eca5c8e13b766176ee8818896126efd`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
 		Size: 174.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.2.4-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:88b901be2739fdcd13ba699c1adc20211e87e1ecaddc2236e243a7a47c0583ec
+$ docker pull swift@sha256:092617e49a2277d0060738219e59d73f17d4051885a59a4368b55d75ab44adb8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.6 MB (12596772 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0691b375d0e1c2b7233e0c54dce7c0b91aa283bb61540cb468d3fa80d6bd2545`
+-	Image ID: `sha256:705d50c80badf9fd595c17c5a3367be1bf364d93b4acf8c0e4c4990535211194`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b55afb0f04f0392890248ff6f42aecc177b9a473674ac81870fa96cd005f102c`  
-		Last Modified: Mon, 23 Nov 2026 21:16:13 GMT  
+	-	`sha256:4a1588d68c89a8ea89d1cef3ef120be12821bb0b80b99cb4736c3c68d7631ee7`  
+		Last Modified: Fri, 04 Dec 2026 03:15:50 GMT  
 		Size: 12.6 MB (12582107 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4afd4664dee7d849a6799acdbba1749d4a2d0b2149c896887591efbbb4f738d8`  
-		Last Modified: Mon, 23 Nov 2026 21:16:13 GMT  
+	-	`sha256:8cddaf3813df5364d3233155d9db472cc558fd4215a15f4b9f040f3f22c8dbfd`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
 		Size: 14.7 KB (14665 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.2.4-amazonlinux2-slim`
 
 ```console
-$ docker pull swift@sha256:8c319fb06a8dd6b9bd94a6354635faec72b6c146a9e9b982ab2c174ec06d4db7
+$ docker pull swift@sha256:5076944cc0379030913fad43be1725c470ca1619c7a9949c42288717ac8738b3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11993,144 +11993,144 @@ $ docker pull swift@sha256:8c319fb06a8dd6b9bd94a6354635faec72b6c146a9e9b982ab2c1
 ### `swift:6.2.4-amazonlinux2-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:2ecd2811cc005935b23404c43657feecd1ab4b0d472de8be27d54bc5000f65af
+$ docker pull swift@sha256:13a74866c5cc3c13da480202f0a3f7b927694ea7cae368bf5da0adba5a5a900d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **308.0 MB (307978068 bytes)**  
+-	Total Size: **308.7 MB (308727656 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:824c6679746fc5adae0d8503de31b736c8fd13f9800293fa5f227afd2eca1724`
+-	Image ID: `sha256:25f78c5feccf64d5915f2b430721f22ea549e4b5133631acb937a313d095bb63`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_BRANCH=swift-6.2.4-release
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_VERSION=swift-6.2.4-RELEASE
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:04 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56e55f22f6bca943e68b570e965d5af26a505472b723da05db3bb9c6f1bc2fc0`  
-		Last Modified: Mon, 23 Nov 2026 21:13:36 GMT  
-		Size: 245.0 MB (245047967 bytes)  
+	-	`sha256:a51601bc041f29127dc10f196b95555dc316eb68e9810d998da33a5afb60ce81`  
+		Last Modified: Fri, 04 Dec 2026 03:13:26 GMT  
+		Size: 245.8 MB (245797045 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.2.4-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:8b80bf658ae0b54edce03fa21435736428e1665f038fe226a9b7f9c8181b255d
+$ docker pull swift@sha256:6778ace22cb99329bc04d6b3659ab67e0277972c79ec3e1b5f5c526b68d764c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5093554 bytes)**  
+-	Total Size: **5.1 MB (5093553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:016f5be96e6ab9d664621eb2790b299ad826fbfb71b2edd49e3782b71abb2cc3`
+-	Image ID: `sha256:a472af4ec281dd37b36895f7dfd847c5d66754f522200b06923b8639f65a899c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c72a20d42073c4df1855c2deabe80b738dc11c18ca72a470c52cb4ebf4a23c09`  
-		Last Modified: Mon, 23 Nov 2026 21:13:31 GMT  
+	-	`sha256:f8b3deda97b25d25e27b3e05e773b6f1b66afdc7a1296bbacf0d9a46d14e0318`  
+		Last Modified: Fri, 04 Dec 2026 03:13:21 GMT  
 		Size: 5.1 MB (5082002 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d7a0c45b8dee0085e4c10a354a985494f85363fb3108686fca1f629ae8344152`  
-		Last Modified: Mon, 23 Nov 2026 21:13:31 GMT  
-		Size: 11.6 KB (11552 bytes)  
+	-	`sha256:638d2b9572e415a968bd33d4e558eb72016db21a07a2cc53313d0e5577760909`  
+		Last Modified: Fri, 04 Dec 2026 03:13:21 GMT  
+		Size: 11.6 KB (11551 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.2.4-amazonlinux2-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:850218784304dae2b51365b5095c5f181e743f984ba52953edb55c2bc876d1b3
+$ docker pull swift@sha256:cc973249f3e4be76712537f3f230923a0a54e0d67943504d1f31e1ff9d479dae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **284.4 MB (284363424 bytes)**  
+-	Total Size: **285.1 MB (285106100 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a224c86d5c6f7e6d7ccb5b3d240b54bdb15e4e3b584ce0b31c0ee22640f4f05a`
+-	Image ID: `sha256:1b534ccbfdd0d2090fee314a890730871884c1db6dedfdc8895731c418c3918d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_BRANCH=swift-6.2.4-release
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_VERSION=swift-6.2.4-RELEASE
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:43 GMT
+# Fri, 04 Dec 2026 03:13:14 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.2.4-release SWIFT_VERSION=swift-6.2.4-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb823b1f3af59da0b9e66b8f8ecd0f4edba732a326526bf514272a9b3886b9cd`  
-		Last Modified: Mon, 23 Nov 2026 21:14:13 GMT  
-		Size: 219.6 MB (219566833 bytes)  
+	-	`sha256:bdf51f4f7450b6720bf0d87a6ee34de0172d79a878a9e3bb3b1f91eb654bdcc4`  
+		Last Modified: Fri, 04 Dec 2026 03:13:45 GMT  
+		Size: 220.3 MB (220329447 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.2.4-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:37f246ca85aa693f16175c15d2ccabb0316711989958cb8b2321535cd863f8f6
+$ docker pull swift@sha256:8dad1942dad3cc9639445ee9535dbb2f6edf1cc5601e0eb238642d290b1d594a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ef176c5c92bfb8c088b1f88cb68995983b2edcfc1b3e692a1587313720f6c805`
+-	Image ID: `sha256:4db1158d98ff9644f72bc2307da3b948953603b02d6245537decaafeb556f6ea`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4042082344200cd4eb5e0c07193699b5ca36f161a34d04c1f22276db95fd4cba`  
-		Last Modified: Mon, 23 Nov 2026 21:14:09 GMT  
+	-	`sha256:3a1530ead194c1c4e8ced7731a766999d001c4aa91a4afd6bebc45fe65776013`  
+		Last Modified: Fri, 04 Dec 2026 03:13:41 GMT  
 		Size: 5.1 MB (5081424 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:03454920e80a772889de6e04603b7190f3db14cd30d4ac1fc059e1b9f6d45367`  
-		Last Modified: Mon, 23 Nov 2026 21:14:08 GMT  
+	-	`sha256:0c3f250118a50403763a9466d7e4799d6c1d03deaa83939f42229351c2ab3a85`  
+		Last Modified: Fri, 04 Dec 2026 03:13:40 GMT  
 		Size: 11.6 KB (11632 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -14216,7 +14216,7 @@ $ docker pull swift@sha256:b98ef18c88f82145ede1082cc9786559e63143759e2948f5c6fe2
 ## `swift:6.3-amazonlinux2`
 
 ```console
-$ docker pull swift@sha256:3015a829a46925e1dcf7ffe07b92338aa3489f8835b9936f1b4a8896895e104b
+$ docker pull swift@sha256:1111157a9a26e389b28ea4389dd0ee02eb9170104166318dee5f69ea2d1ac351
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14229,177 +14229,177 @@ $ docker pull swift@sha256:3015a829a46925e1dcf7ffe07b92338aa3489f8835b9936f1b4a8
 ### `swift:6.3-amazonlinux2` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:b0bf217ca254735a29e2d6a0406d9e1ebf85f0d8022b6d12df62c44ab88e09ce
+$ docker pull swift@sha256:ba26a74585c1b0ba1b6677fc2058654ed41a1ae93183ccfd67c4431a7b45dbdd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1649323231 bytes)**  
+-	Total Size: **1.7 GB (1650071758 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:82814d9eae009070b10de859049bf8a28735fda794e0dd93b114b67f138ace98`
+-	Image ID: `sha256:c1e3c69ea28395a90bb48bf4c16742410853bbbe2a8443d9468602bd2b2c3e20`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:25 GMT
+# Fri, 04 Dec 2026 03:13:21 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:25 GMT
+# Fri, 04 Dec 2026 03:13:21 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:956c793b0ca6cd1ca981490e3bdfad519f5803962765c650d9117275ab5ebb9d`  
-		Last Modified: Mon, 23 Nov 2026 21:16:26 GMT  
-		Size: 349.5 MB (349542264 bytes)  
+	-	`sha256:b5d8dc909dc98cb82251495c621dd40454e249092a87f6a0dc187d36711e9a40`  
+		Last Modified: Fri, 04 Dec 2026 03:16:02 GMT  
+		Size: 350.3 MB (350290282 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:d33e8aa7d987461f245dc96471d60e0f6128ae368878020718eb933c49dac1c4`  
 		Last Modified: Tue, 30 Jun 2026 19:00:52 GMT  
 		Size: 1.2 GB (1236850692 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e7af1ca2fa5666909b07ebae270fd2e8c1bffeb1d2220066219e7671d19fa06`  
-		Last Modified: Mon, 23 Nov 2026 21:16:12 GMT  
-		Size: 174.0 B  
+	-	`sha256:e109f34475bdb8ba7df47916953e37e72c1ffeb7a40e24fbf7b0d1eb8597d8f2`  
+		Last Modified: Fri, 04 Dec 2026 03:15:55 GMT  
+		Size: 173.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:7ec99afac62b9142d9a08dd1f9de0d8f49f5fe161c8a072361aa784c814bc5b4
+$ docker pull swift@sha256:ca033fab40551dfa2be8da9a00631d099a566f066c1de24151949141111ee012
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.7 MB (12735037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca38bf7f230c53b11c9b388ec2c6154b86ace5a1edf6cbdbf0387db4b5d33262`
+-	Image ID: `sha256:6cc77bc9028c9f92bab1f0708c6e0a4f75a3b06713aa13dc936078a0f7244f07`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7431d171bb8402a9e509825f553c46bf293551f7f32aa65a68582ed152f5db43`  
-		Last Modified: Mon, 23 Nov 2026 21:16:13 GMT  
+	-	`sha256:b22bdcb1fd347da2b5c125fd1a1b8caada03ed7212121ebd4a1d4360818de0c3`  
+		Last Modified: Fri, 04 Dec 2026 03:15:55 GMT  
 		Size: 12.7 MB (12720482 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:69877a6eac640d84d9225fa4f3d6089ac73b05fad74486f6d090d6f5d9ca27ce`  
-		Last Modified: Mon, 23 Nov 2026 21:16:12 GMT  
+	-	`sha256:0ecc8b706385d4cbc9bd7fac1103ea63676fd05b449b57c8f750879366d76387`  
+		Last Modified: Fri, 04 Dec 2026 03:15:55 GMT  
 		Size: 14.6 KB (14555 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.3-amazonlinux2` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:699285558155c51de41bb3c91070cfeb27d604e9bf74e718c8225207cbfec7e9
+$ docker pull swift@sha256:063690a2dfb7b1cc153af17585055236b3541200a28957721f57bc7e3647c887
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1604456308 bytes)**  
+-	Total Size: **1.6 GB (1605213224 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3341c91c0c74e116443b092fc192112bd2f35ba59a23ae70300d491ee445cf40`
+-	Image ID: `sha256:b10b2c6289d0a03e8cdb23a48c5f95b55be6f007b78b3019f570f01d6831e705`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:45 GMT
+# Fri, 04 Dec 2026 03:13:18 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:46 GMT
+# Fri, 04 Dec 2026 03:13:18 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65614c3caf205423370fdd988406c29acd8c511fb59ee41edc1468d2038686f0`  
-		Last Modified: Mon, 23 Nov 2026 21:16:16 GMT  
-		Size: 320.1 MB (320068447 bytes)  
+	-	`sha256:b27ee8389cc3a612f11a4a9aa243c107e6396bf8a4824f0a1d18b762bf1b9108`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
+		Size: 320.8 MB (320845302 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:c06b78b3b54cf32b7d4aff5b64e08677341fb7d164b390426f2faeccf4920bab`  
 		Last Modified: Tue, 30 Jun 2026 19:00:14 GMT  
 		Size: 1.2 GB (1219591096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc0c7b3086ea9471aae3258cce1e6ad60752e366e0e078c3a36db6819f2b6ab7`  
-		Last Modified: Mon, 23 Nov 2026 21:16:10 GMT  
-		Size: 174.0 B  
+	-	`sha256:b7ba4ac1091de4cdfce843dd555ff913167bf4ecc3e9c5da4f4d1c9e76b8d546`  
+		Last Modified: Fri, 04 Dec 2026 03:15:42 GMT  
+		Size: 173.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:8a9d41a82341881f929fac338789e533be27733a4ec26917a7ced9ea6801d3b6
+$ docker pull swift@sha256:815c0b6500ef29458ca1fa5e982ca3cb869c0dae339e9dbbdf47d8259c7077f3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.6 MB (12596771 bytes)**  
+-	Total Size: **12.6 MB (12596772 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f763f56566752fc5e970ae32d3384f2a7bc1f86e0f58c3107b1777fc8a70cfd1`
+-	Image ID: `sha256:44346ca94a9a8ef3aacb2c34a4f34d4902cb76cfccbe38fb159881f105bd3ff1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ef811dea7f2b6c77bc523d4b5e400d901fc215326c8fda25c6d1ab3e4cf7acbc`  
-		Last Modified: Mon, 23 Nov 2026 21:16:11 GMT  
+	-	`sha256:e578e8eae2d5cba3052fcdfed6216bd0184663c5927eaa2e6361fb34b6b8272b`  
+		Last Modified: Fri, 04 Dec 2026 03:15:43 GMT  
 		Size: 12.6 MB (12582107 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4a23d532952eefeaec27d50cc7e4f1c737f818a25a9240ebbb2fb66fb159f1d6`  
-		Last Modified: Mon, 23 Nov 2026 21:16:10 GMT  
-		Size: 14.7 KB (14664 bytes)  
+	-	`sha256:93fdb1c0171435785c22e1073a9d3bd67cd1133edea9ff109bdc14a80b6ad1d5`  
+		Last Modified: Fri, 04 Dec 2026 03:15:42 GMT  
+		Size: 14.7 KB (14665 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.3-amazonlinux2-slim`
 
 ```console
-$ docker pull swift@sha256:ffad0673d3ca8cba2d938ba6aeab79d849c1ef000fe9cd570ab9bde977bdf2b2
+$ docker pull swift@sha256:dae390a0155c3147f92c8445bb393f4938249fcd5a3815c778de8f5e7a3c1b0e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14412,151 +14412,151 @@ $ docker pull swift@sha256:ffad0673d3ca8cba2d938ba6aeab79d849c1ef000fe9cd570ab9b
 ### `swift:6.3-amazonlinux2-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:191e68eaf6e4b04cf6e249fd63c84c1d686af6abd1c8f77222bd1eccebdadb65
+$ docker pull swift@sha256:998646769abe2085b808b072ebca561bb1a3a681c338e9603a05127ea68dc4bd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **309.7 MB (309746296 bytes)**  
+-	Total Size: **310.5 MB (310488827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3d000b0b46d640b00dfa1e7886fdad86432581922893d19072bed2a11d185cce`
+-	Image ID: `sha256:c91f7b7729465f83d3454bccc9cc3bd78daf2b7714a854155d85c5955a37282c`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0548c2860507e7f69aebdaa655cf1db4e464faf101c2bac9ac31fefeb46aa62d`  
-		Last Modified: Mon, 23 Nov 2026 21:13:23 GMT  
-		Size: 246.8 MB (246816195 bytes)  
+	-	`sha256:2ed3d232c043b909d055cf231c68b555c050aea6eb2d911fd661d1ee3b155694`  
+		Last Modified: Fri, 04 Dec 2026 03:13:31 GMT  
+		Size: 247.6 MB (247558216 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:2d5307b657f21c8edf0b64fcc9e41d1bdd4be91d11333d820df59f5e311fb3fe
+$ docker pull swift@sha256:40eabf30f4300e8c11107fa069748d51defc5ded086fa9e78f7bb69bc21cf1f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093554 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d6ce5d80fafad4da6b0b952f5d1a4296190bb5826bb8dccbb13e1424b47e056`
+-	Image ID: `sha256:46fc3e7b8ef9dae781495962d557c3cf7e30c359cd93436aeb385f53e21dc1cc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e9921737dce8976014378aae9dc6e426ee0e92924b10cb849b8af4c3310b1239`  
-		Last Modified: Mon, 23 Nov 2026 21:13:18 GMT  
+	-	`sha256:95c65fdc157fb1fac94ae150b14360524e826f96b098f491590173b1e9481b9b`  
+		Last Modified: Fri, 04 Dec 2026 03:13:26 GMT  
 		Size: 5.1 MB (5082002 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:968c3609080427685dbac755a780e86c57d82cf91b8968951082fc48a7a8a9d6`  
-		Last Modified: Mon, 23 Nov 2026 21:13:18 GMT  
+	-	`sha256:5aab875fa32b9ea157f8f798fa6534525d9d724cdc3be3300614a4dbfbb29705`  
+		Last Modified: Fri, 04 Dec 2026 03:13:26 GMT  
 		Size: 11.6 KB (11552 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.3-amazonlinux2-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:959cb15a083dc480aaa2669dd5c3bf8de648499f003b51b9598070dd4e04e240
+$ docker pull swift@sha256:b03a69fd0470eed7e60a2e8f107138293f29284675dad038816723ec9a610969
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **286.0 MB (285960076 bytes)**  
+-	Total Size: **286.7 MB (286704108 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f67d868f9c972abcbf3f67676f0818e862224bc51811bcef9eab2c4fb9d23bc9`
+-	Image ID: `sha256:3a4224b7ca0715605bad6199438c4f1b47a08587a15a1e8efdc1071162f7f10b`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8225431cad59ff6931762c006a49c2dd077d2696adf0b7bc3c3481c6b5a4803b`  
-		Last Modified: Mon, 23 Nov 2026 21:14:06 GMT  
-		Size: 221.2 MB (221163485 bytes)  
+	-	`sha256:3508266b03df7d66d5b2984ec25439e7aaebd90f96c86d2644cfc09bb178ad34`  
+		Last Modified: Fri, 04 Dec 2026 03:13:24 GMT  
+		Size: 221.9 MB (221927455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:0941b73d6d0486f87ddca42d3df509088b639a63616b77627d991efebfaa5b6c
+$ docker pull swift@sha256:ceb191fc1aa0a701d9dacc1d1acac801e6f625e9990310fc9fce732b2ef5f6d1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc263d4a901908f770561130d1fc7bb030ae65e37e3c279ac83c77a8e94813f6`
+-	Image ID: `sha256:9deb35ec686ce3efc7531dc56e645c65987a418b95a7ce0cd87d4b6dcd06289c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:73191870c1d881b6117143470cbaa7818b926f21516538094a04bd6530b2ad29`  
-		Last Modified: Mon, 23 Nov 2026 21:14:01 GMT  
+	-	`sha256:2ec1eb8b299d6a40916825f3f16c3e0accd7e75dc2b44eced5534f54b931a54e`  
+		Last Modified: Fri, 04 Dec 2026 03:13:20 GMT  
 		Size: 5.1 MB (5081424 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:369dad413fe547157dac3756018dfdf7c9620ef90f455be3b087fe5280b46a6b`  
-		Last Modified: Mon, 23 Nov 2026 21:14:01 GMT  
+	-	`sha256:4c31e920742111a9eb36d6b899796f579f801bbe32628ff9fb15eae72b2fa735`  
+		Last Modified: Fri, 04 Dec 2026 03:13:20 GMT  
 		Size: 11.6 KB (11632 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.3-amazonlinux2023`
 
 ```console
-$ docker pull swift@sha256:d5cb8e6ef1810f6b13bd36cd03f1cd1bda2f742fabcca959fc5fb0c0ccb39ba8
+$ docker pull swift@sha256:a87189635a1bb71fee38f3c2b8e37aae397028687506824f641fd08070ddc18c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14569,189 +14569,189 @@ $ docker pull swift@sha256:d5cb8e6ef1810f6b13bd36cd03f1cd1bda2f742fabcca959fc5fb
 ### `swift:6.3-amazonlinux2023` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:afed7a214a23d1aa62f7b162ecb636a5e1418993d20338bc273000100defedd0
+$ docker pull swift@sha256:fd3c812ee3c47d795371d666f88a0e20edd86744ca9fd5f1c6451fe09a011be5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.5 GB (1532206844 bytes)**  
+-	Total Size: **1.5 GB (1533007768 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49de4221557736086284ec90609328b40848346047bab49f7e11dfba6ff22b9b`
+-	Image ID: `sha256:d715381fcdd39da588c8d0c4363e37a4899eb529fa599ca2f270f7387b26587d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:51 GMT
+# Fri, 04 Dec 2026 03:12:46 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:51 GMT
+# Fri, 04 Dec 2026 03:12:46 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:51 GMT
+# Fri, 04 Dec 2026 03:12:46 GMT
 RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:36 GMT
+# Fri, 04 Dec 2026 03:13:30 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:36 GMT
+# Fri, 04 Dec 2026 03:13:30 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a09258f1c1c51f7cb9878431e7c7ce5888af2ab5350789ec863464a1dfe09940`  
-		Last Modified: Mon, 23 Nov 2026 21:16:05 GMT  
-		Size: 325.2 MB (325198368 bytes)  
+	-	`sha256:0892a3b6dc2ba0ba4cd7b7ce8ab440ae0a802b0557ac80e234b18fd3b1bcb4ea`  
+		Last Modified: Fri, 04 Dec 2026 03:15:56 GMT  
+		Size: 326.0 MB (325998645 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d49cfae075138ab3ebfa33100b247bb2ed6843512456b51e65952bd32c145fcf`  
-		Last Modified: Mon, 23 Nov 2026 21:16:00 GMT  
-		Size: 33.0 MB (33031520 bytes)  
+	-	`sha256:3e90cc4a73f1c06909f0d6d606a1d0e686564bd24dba06e16ecdd22d5bbdab45`  
+		Last Modified: Fri, 04 Dec 2026 03:15:51 GMT  
+		Size: 33.0 MB (33031499 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:df3e8ff26215c189d4f2b684f1a0c882440fed3ffd5c7427b175bce473dc304f`  
 		Last Modified: Tue, 30 Jun 2026 19:00:36 GMT  
 		Size: 1.1 GB (1119411616 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ecd5a2b3cc6b9279df9a5841098ddac2baf3a7fda51498acca31e832099b2ce4`  
-		Last Modified: Mon, 23 Nov 2026 21:15:58 GMT  
-		Size: 171.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `swift:6.3-amazonlinux2023` - unknown; unknown
-
-```console
-$ docker pull swift@sha256:988fe2f3acb78d2d1dede9463df203a484913e4a0a8029e6ecf743aad5da8b80
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.1 MB (15095784 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a834064554382bf44fbbbf7c018af8b4769dd6eeff56df2b08623749ca5bade`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e85eac8537fc3d1cee158af753b39ddb372d08ea4f5aca54526c858789b41ee3`  
-		Last Modified: Mon, 23 Nov 2026 21:15:59 GMT  
-		Size: 15.1 MB (15079855 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:9348ff5202cc40feffa4bdb10227ce7568c5579b9dd23cef29ca4042c7e4a088`  
-		Last Modified: Mon, 23 Nov 2026 21:15:58 GMT  
-		Size: 15.9 KB (15929 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `swift:6.3-amazonlinux2023` - linux; arm64 variant v8
-
-```console
-$ docker pull swift@sha256:7eb58ac7e6d5787027a5f1fd13dfdccba74d8a8d7025e9d1210472454b06aacb
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.5 GB (1513556248 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847526d48e05077a272bcdf382d76b8eb61307fa3a88039bc0fffaadef7c9ea3`
--	Default Command: `["\/bin\/bash"]`
-
-```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
-COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
-CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:29 GMT
-LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:29 GMT
-LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:29 GMT
-RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:13:40 GMT
-RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:40 GMT
-ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:17 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:14:17 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN swift --version # buildkit
-```
-
--	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1c39e45672472ccd8d714ff5dde4b5e915703ab71137ceb78f68eb5dda1ada6`  
-		Last Modified: Mon, 23 Nov 2026 21:16:46 GMT  
-		Size: 316.0 MB (315976427 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71175510d4e6554629e228c12a74249df0a02d8a1b211e164ebaeae5e6b4d551`  
-		Last Modified: Mon, 23 Nov 2026 21:16:41 GMT  
-		Size: 32.7 MB (32681221 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c501b0b9e3b07cb98c1c4c814abf286c49cd43b3b040a59432e454bfeaec6f47`  
-		Last Modified: Tue, 30 Jun 2026 19:00:19 GMT  
-		Size: 1.1 GB (1111448842 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a947c7d9ca9266f6f24f9937fb76396f098ba98c475e85564403d765840c5a3d`  
-		Last Modified: Mon, 23 Nov 2026 21:16:39 GMT  
+	-	`sha256:56903dcde669f07e43caffd896bcf812762e501e45dd47f1dcf3db76a16408de`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
 		Size: 174.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3-amazonlinux2023` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:57fffd52a0955318c988a2e664799bbb25ff6801255612d3c1a3a75b05e4bb75
+$ docker pull swift@sha256:090dbd2c0ef93e6f05d92d8827a381bc4458d6efd93342978509d837df33331a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.0 MB (14965950 bytes)**  
+-	Total Size: **15.1 MB (15095784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a58b84c7d7c8d6a37c6eb0db195e49474fd6d4cbc1caa9f3b797efe873ad9d79`
+-	Image ID: `sha256:12bb5d589c10ad468446989b7e825f679429c2ef5c1ce7e82a74561086da88b8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4d17ad5a9e74837dc7c2a5bbb4354a3e8db0a5aa7a0342b4517098d16c7f6422`  
-		Last Modified: Mon, 23 Nov 2026 21:16:40 GMT  
+	-	`sha256:ae5b195f2a5d146c76b67970e03e80a284ce38e1c5976c0d725f5c882d2c59f2`  
+		Last Modified: Fri, 04 Dec 2026 03:15:50 GMT  
+		Size: 15.1 MB (15079855 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ad1adf1783fdfa27d064fa17e6764c153043d36cefe1ec6ac6d2faf8aab1d88c`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
+		Size: 15.9 KB (15929 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `swift:6.3-amazonlinux2023` - linux; arm64 variant v8
+
+```console
+$ docker pull swift@sha256:f86779454de577a72704bbb81a48d9c7059612f21141df81d3496bec101f6207
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **1.5 GB (1514405103 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:5ca951cb9f3af3bb0f81d1d3d7d0ca10c87f72b658ddc6a6c31aa9ec8350d7db`
+-	Default Command: `["\/bin\/bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:08:12 GMT
+COPY /rootfs/ / # buildkit
+# Fri, 04 Dec 2026 02:08:12 GMT
+CMD ["/bin/bash"]
+# Fri, 04 Dec 2026 03:12:59 GMT
+LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
+# Fri, 04 Dec 2026 03:12:59 GMT
+LABEL description=Docker Container for the Swift programming language
+# Fri, 04 Dec 2026 03:12:59 GMT
+RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
+# Fri, 04 Dec 2026 03:13:10 GMT
+RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_PLATFORM=amazonlinux2023
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_BRANCH=swift-6.3.3-release
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_VERSION=swift-6.3.3-RELEASE
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:13:10 GMT
+ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:13:47 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
+# Fri, 04 Dec 2026 03:13:47 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN swift --version # buildkit
+```
+
+-	Layers:
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:232e9925c3d91f3fa7f49481444c4e79ff561db26e56bbb32e6327ffe1de5402`  
+		Last Modified: Fri, 04 Dec 2026 03:16:14 GMT  
+		Size: 316.8 MB (316826555 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5babd28aeeaf3d05386021c5d0ce4372b0b88c17d5720b1a8f29e7277ea68c9f`  
+		Last Modified: Fri, 04 Dec 2026 03:16:09 GMT  
+		Size: 32.7 MB (32680164 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c501b0b9e3b07cb98c1c4c814abf286c49cd43b3b040a59432e454bfeaec6f47`  
+		Last Modified: Tue, 30 Jun 2026 19:00:19 GMT  
+		Size: 1.1 GB (1111448842 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a1a66edec2307f0bad2822dc65a2075ec22a2700736cce86e855c119640cb9c7`  
+		Last Modified: Fri, 04 Dec 2026 03:16:08 GMT  
+		Size: 173.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `swift:6.3-amazonlinux2023` - unknown; unknown
+
+```console
+$ docker pull swift@sha256:2c316c82bb795a8c7dcd0650759e3d7a815f48bc23002a8e59c2303dc8bf21dc
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **15.0 MB (14965950 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:bae38826ee5e823434a380cfcfb836872b1773b2d36781f791905e52aa2a30f8`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:88a9dae4b0dee0229000a14fb53bd57da28bda369aa745b3f7476d53c351e679`  
+		Last Modified: Fri, 04 Dec 2026 03:16:08 GMT  
 		Size: 14.9 MB (14949896 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:325b3c1de70e51fd35810964cb03e4f9a5a2602b7ab4e814f6b6a9596ab7cadb`  
-		Last Modified: Mon, 23 Nov 2026 21:16:39 GMT  
+	-	`sha256:7dc0f0ffe46efef7906fe1b3a902d2cf98d4fbf5dfd4f68b89c255ad054e76a2`  
+		Last Modified: Fri, 04 Dec 2026 03:16:07 GMT  
 		Size: 16.1 KB (16054 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.3-amazonlinux2023-slim`
 
 ```console
-$ docker pull swift@sha256:bce37a3e8b0fe047d9a6152709c60f083bb9b47f9b09b756408fc4caa9547c83
+$ docker pull swift@sha256:450ccbd883ab104882b79eb4ba4dcb5212e9f4002dbe14977598ddf3d4f1ee8b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14764,158 +14764,158 @@ $ docker pull swift@sha256:bce37a3e8b0fe047d9a6152709c60f083bb9b47f9b09b756408fc
 ### `swift:6.3-amazonlinux2023-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:8b9e518ea4aca91c6844e84726a06967b6e1c771df9c2d98b6ad8f3de981bcd8
+$ docker pull swift@sha256:f39cd5cbe4e9fb27594ac94f5efdefd52747da52ccb700f2f426f9cd7683b34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **314.5 MB (314536445 bytes)**  
+-	Total Size: **315.3 MB (315338288 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c719026fa945cf78000c287794ddd87dc6835feae62b91bc14a9380a0c068ecd`
+-	Image ID: `sha256:11f537c2dcc5b3a173b1f6bb8dd9f6d9e52feb15e1a915ffd3141fa490ff11e0`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:28 GMT
+# Fri, 04 Dec 2026 03:13:23 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:071d51d0405a78935f1e957825b75eb98e6d3d07bf40815f59778d3efdfc84a1`  
-		Last Modified: Mon, 23 Nov 2026 21:13:51 GMT  
-		Size: 205.1 MB (205078579 bytes)  
+	-	`sha256:2b37621e58bc2ce4312f552dabea9cc099682076a8b6a716110c92585b56287e`  
+		Last Modified: Fri, 04 Dec 2026 03:13:49 GMT  
+		Size: 205.9 MB (205879847 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66a01436bf71afac3b6a5976ef1ccd62d41d31ad96f408017f6bbdb1f7ea4cbb`  
-		Last Modified: Mon, 23 Nov 2026 21:13:49 GMT  
-		Size: 54.9 MB (54892697 bytes)  
+	-	`sha256:badd206876a41bfc3f17b344861bd76d2eff9c2a215228d32d65f74a6164ce73`  
+		Last Modified: Fri, 04 Dec 2026 03:13:46 GMT  
+		Size: 54.9 MB (54892607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3-amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:624057a7281f93bf8f0dfd99df3d23c5d74bedfb9c3b690817159a76b6e9977d
+$ docker pull swift@sha256:4f2a40a9cfdef1226c814391eb2c80372cc38750eaf2a1120cdb465f4f11e797
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.7 MB (7743614 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:47c0588d9fba08b5aca3b4dc8b5a749d04b58c63a5a1d99db40480a82cf13e43`
+-	Image ID: `sha256:13fa1bfab5ccf21c4c9d1a9b6440aee82ecd0bb883f0967c83a428cc333e5060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:786ce64b9d67cfaa2b55449e56f7f276b4e86a015b28819fff489d592e471ef8`  
-		Last Modified: Mon, 23 Nov 2026 21:13:47 GMT  
+	-	`sha256:0d1e56e35c07f7261acdea13a68a6c5304e2ca1420404c541ca083ff6592ea71`  
+		Last Modified: Fri, 04 Dec 2026 03:13:44 GMT  
 		Size: 7.7 MB (7730792 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2cec8720e4a47a2344c43eaed63e766a43431c70a42db1e98634f8284aa0b22`  
-		Last Modified: Mon, 23 Nov 2026 21:13:46 GMT  
+	-	`sha256:c33f07dd8f7944b1865de14eee1b3270a486f626194680cb0b091588b6faf156`  
+		Last Modified: Fri, 04 Dec 2026 03:13:43 GMT  
 		Size: 12.8 KB (12822 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.3-amazonlinux2023-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:97f04a62c94062838e6af589b28a8572703aee17ee7bf33d1efb3bb5c2cad7b3
+$ docker pull swift@sha256:77e0e72740678435a6b5934a380123500f6056b66238b2fa162daca35eaae697
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **310.8 MB (310759171 bytes)**  
+-	Total Size: **311.6 MB (311599451 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aceae58699b7d20eabfc92a26ceb215dfa53d1eae5221c422427c1f077c9ca8b`
+-	Image ID: `sha256:d91adce2dccd5c6df81cf27dffad16501f67a56628f15e514c660ae6767a338b`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:14:13 GMT
+# Fri, 04 Dec 2026 03:13:42 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ccb4d07737d7b45e9cd6a003bf6b9b4d0983bfd369a2e66112538396d0f1221e`  
-		Last Modified: Mon, 23 Nov 2026 21:14:41 GMT  
-		Size: 203.0 MB (203007125 bytes)  
+	-	`sha256:567dfd20caf65b2f7d4b2910a9604abe4a9fef122f54aac2bdba8a24b1abe25c`  
+		Last Modified: Fri, 04 Dec 2026 03:14:08 GMT  
+		Size: 203.8 MB (203847454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ec904ad6f5d0eb91273d7becf1817f51ee34739aee8c1a6258bcf2499c6570`  
-		Last Modified: Mon, 23 Nov 2026 21:14:38 GMT  
-		Size: 54.3 MB (54302462 bytes)  
+	-	`sha256:ec91e590d1dc17c1a1f25bc15b7bb96736a38acae2bd7e6971811473d3618c0d`  
+		Last Modified: Fri, 04 Dec 2026 03:14:05 GMT  
+		Size: 54.3 MB (54302628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3-amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:1226b4aa3f923c9819c4ca5a50c60ed911b87f9420c5b7d30842b83345466d22
+$ docker pull swift@sha256:124bfa772af26baf9b793571ab16fb57a161def18693a2ff30ea2a76cab08414
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.7 MB (7743204 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2d8208bac0f6a20d5edc2f46d0907f686d777fdefead8cf049984354ba9fc30f`
+-	Image ID: `sha256:e6d647e127c227b14c670d2e6da728c1a55409b8124680237d878d689f84ff02`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0738149e83127bce5e16709a0b903db353ffb61e4bbc21deee133b386bec8aa6`  
-		Last Modified: Mon, 23 Nov 2026 21:14:36 GMT  
+	-	`sha256:510daa41567f553f2141bc49bd9ef91fdb03c8f5ed8b5e59702b90e7c4c092fb`  
+		Last Modified: Fri, 04 Dec 2026 03:14:03 GMT  
 		Size: 7.7 MB (7730287 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3e1d9f3aee41cdab77d1608e98b697fe2c57fda75f1de36d5335946acd5848b2`  
-		Last Modified: Mon, 23 Nov 2026 21:14:35 GMT  
+	-	`sha256:6fa4902db73a68f106e6906cb4a1913ce0025ea302a4dce9df43979e59a01d29`  
+		Last Modified: Fri, 04 Dec 2026 03:14:03 GMT  
 		Size: 12.9 KB (12917 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -17001,7 +17001,7 @@ $ docker pull swift@sha256:b98ef18c88f82145ede1082cc9786559e63143759e2948f5c6fe2
 ## `swift:6.3.3-amazonlinux2`
 
 ```console
-$ docker pull swift@sha256:3015a829a46925e1dcf7ffe07b92338aa3489f8835b9936f1b4a8896895e104b
+$ docker pull swift@sha256:1111157a9a26e389b28ea4389dd0ee02eb9170104166318dee5f69ea2d1ac351
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17014,177 +17014,177 @@ $ docker pull swift@sha256:3015a829a46925e1dcf7ffe07b92338aa3489f8835b9936f1b4a8
 ### `swift:6.3.3-amazonlinux2` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:b0bf217ca254735a29e2d6a0406d9e1ebf85f0d8022b6d12df62c44ab88e09ce
+$ docker pull swift@sha256:ba26a74585c1b0ba1b6677fc2058654ed41a1ae93183ccfd67c4431a7b45dbdd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1649323231 bytes)**  
+-	Total Size: **1.7 GB (1650071758 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:82814d9eae009070b10de859049bf8a28735fda794e0dd93b114b67f138ace98`
+-	Image ID: `sha256:c1e3c69ea28395a90bb48bf4c16742410853bbbe2a8443d9468602bd2b2c3e20`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:39 GMT
+# Fri, 04 Dec 2026 03:12:37 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:25 GMT
+# Fri, 04 Dec 2026 03:13:21 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:25 GMT
+# Fri, 04 Dec 2026 03:13:21 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:956c793b0ca6cd1ca981490e3bdfad519f5803962765c650d9117275ab5ebb9d`  
-		Last Modified: Mon, 23 Nov 2026 21:16:26 GMT  
-		Size: 349.5 MB (349542264 bytes)  
+	-	`sha256:b5d8dc909dc98cb82251495c621dd40454e249092a87f6a0dc187d36711e9a40`  
+		Last Modified: Fri, 04 Dec 2026 03:16:02 GMT  
+		Size: 350.3 MB (350290282 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:d33e8aa7d987461f245dc96471d60e0f6128ae368878020718eb933c49dac1c4`  
 		Last Modified: Tue, 30 Jun 2026 19:00:52 GMT  
 		Size: 1.2 GB (1236850692 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e7af1ca2fa5666909b07ebae270fd2e8c1bffeb1d2220066219e7671d19fa06`  
-		Last Modified: Mon, 23 Nov 2026 21:16:12 GMT  
-		Size: 174.0 B  
+	-	`sha256:e109f34475bdb8ba7df47916953e37e72c1ffeb7a40e24fbf7b0d1eb8597d8f2`  
+		Last Modified: Fri, 04 Dec 2026 03:15:55 GMT  
+		Size: 173.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3.3-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:7ec99afac62b9142d9a08dd1f9de0d8f49f5fe161c8a072361aa784c814bc5b4
+$ docker pull swift@sha256:ca033fab40551dfa2be8da9a00631d099a566f066c1de24151949141111ee012
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.7 MB (12735037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca38bf7f230c53b11c9b388ec2c6154b86ace5a1edf6cbdbf0387db4b5d33262`
+-	Image ID: `sha256:6cc77bc9028c9f92bab1f0708c6e0a4f75a3b06713aa13dc936078a0f7244f07`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7431d171bb8402a9e509825f553c46bf293551f7f32aa65a68582ed152f5db43`  
-		Last Modified: Mon, 23 Nov 2026 21:16:13 GMT  
+	-	`sha256:b22bdcb1fd347da2b5c125fd1a1b8caada03ed7212121ebd4a1d4360818de0c3`  
+		Last Modified: Fri, 04 Dec 2026 03:15:55 GMT  
 		Size: 12.7 MB (12720482 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:69877a6eac640d84d9225fa4f3d6089ac73b05fad74486f6d090d6f5d9ca27ce`  
-		Last Modified: Mon, 23 Nov 2026 21:16:12 GMT  
+	-	`sha256:0ecc8b706385d4cbc9bd7fac1103ea63676fd05b449b57c8f750879366d76387`  
+		Last Modified: Fri, 04 Dec 2026 03:15:55 GMT  
 		Size: 14.6 KB (14555 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.3.3-amazonlinux2` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:699285558155c51de41bb3c91070cfeb27d604e9bf74e718c8225207cbfec7e9
+$ docker pull swift@sha256:063690a2dfb7b1cc153af17585055236b3541200a28957721f57bc7e3647c887
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1604456308 bytes)**  
+-	Total Size: **1.6 GB (1605213224 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3341c91c0c74e116443b092fc192112bd2f35ba59a23ae70300d491ee445cf40`
+-	Image ID: `sha256:b10b2c6289d0a03e8cdb23a48c5f95b55be6f007b78b3019f570f01d6831e705`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 RUN yum -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libsqlite   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata   zlib-devel # buildkit
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:32 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:45 GMT
+# Fri, 04 Dec 2026 03:13:18 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:46 GMT
+# Fri, 04 Dec 2026 03:13:18 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65614c3caf205423370fdd988406c29acd8c511fb59ee41edc1468d2038686f0`  
-		Last Modified: Mon, 23 Nov 2026 21:16:16 GMT  
-		Size: 320.1 MB (320068447 bytes)  
+	-	`sha256:b27ee8389cc3a612f11a4a9aa243c107e6396bf8a4824f0a1d18b762bf1b9108`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
+		Size: 320.8 MB (320845302 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:c06b78b3b54cf32b7d4aff5b64e08677341fb7d164b390426f2faeccf4920bab`  
 		Last Modified: Tue, 30 Jun 2026 19:00:14 GMT  
 		Size: 1.2 GB (1219591096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc0c7b3086ea9471aae3258cce1e6ad60752e366e0e078c3a36db6819f2b6ab7`  
-		Last Modified: Mon, 23 Nov 2026 21:16:10 GMT  
-		Size: 174.0 B  
+	-	`sha256:b7ba4ac1091de4cdfce843dd555ff913167bf4ecc3e9c5da4f4d1c9e76b8d546`  
+		Last Modified: Fri, 04 Dec 2026 03:15:42 GMT  
+		Size: 173.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3.3-amazonlinux2` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:8a9d41a82341881f929fac338789e533be27733a4ec26917a7ced9ea6801d3b6
+$ docker pull swift@sha256:815c0b6500ef29458ca1fa5e982ca3cb869c0dae339e9dbbdf47d8259c7077f3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.6 MB (12596771 bytes)**  
+-	Total Size: **12.6 MB (12596772 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f763f56566752fc5e970ae32d3384f2a7bc1f86e0f58c3107b1777fc8a70cfd1`
+-	Image ID: `sha256:44346ca94a9a8ef3aacb2c34a4f34d4902cb76cfccbe38fb159881f105bd3ff1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ef811dea7f2b6c77bc523d4b5e400d901fc215326c8fda25c6d1ab3e4cf7acbc`  
-		Last Modified: Mon, 23 Nov 2026 21:16:11 GMT  
+	-	`sha256:e578e8eae2d5cba3052fcdfed6216bd0184663c5927eaa2e6361fb34b6b8272b`  
+		Last Modified: Fri, 04 Dec 2026 03:15:43 GMT  
 		Size: 12.6 MB (12582107 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4a23d532952eefeaec27d50cc7e4f1c737f818a25a9240ebbb2fb66fb159f1d6`  
-		Last Modified: Mon, 23 Nov 2026 21:16:10 GMT  
-		Size: 14.7 KB (14664 bytes)  
+	-	`sha256:93fdb1c0171435785c22e1073a9d3bd67cd1133edea9ff109bdc14a80b6ad1d5`  
+		Last Modified: Fri, 04 Dec 2026 03:15:42 GMT  
+		Size: 14.7 KB (14665 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.3.3-amazonlinux2-slim`
 
 ```console
-$ docker pull swift@sha256:ffad0673d3ca8cba2d938ba6aeab79d849c1ef000fe9cd570ab9bde977bdf2b2
+$ docker pull swift@sha256:dae390a0155c3147f92c8445bb393f4938249fcd5a3815c778de8f5e7a3c1b0e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17197,151 +17197,151 @@ $ docker pull swift@sha256:ffad0673d3ca8cba2d938ba6aeab79d849c1ef000fe9cd570ab9b
 ### `swift:6.3.3-amazonlinux2-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:191e68eaf6e4b04cf6e249fd63c84c1d686af6abd1c8f77222bd1eccebdadb65
+$ docker pull swift@sha256:998646769abe2085b808b072ebca561bb1a3a681c338e9603a05127ea68dc4bd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **309.7 MB (309746296 bytes)**  
+-	Total Size: **310.5 MB (310488827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3d000b0b46d640b00dfa1e7886fdad86432581922893d19072bed2a11d185cce`
+-	Image ID: `sha256:c91f7b7729465f83d3454bccc9cc3bd78daf2b7714a854155d85c5955a37282c`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:09 GMT
+# Fri, 04 Dec 2026 02:09:19 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:54 GMT
+# Fri, 04 Dec 2026 03:12:57 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:5578d26df6c6bdfe9ec366cb0917de223c7478cae192d8015a93c8b38b37ab17`  
-		Last Modified: Sat, 21 Nov 2026 04:12:27 GMT  
-		Size: 62.9 MB (62930101 bytes)  
+	-	`sha256:9635ea14a93a986ae3c1b5b2c2c404831c514c38e922d68416fe60b1b621e097`  
+		Last Modified: Sat, 28 Nov 2026 04:08:45 GMT  
+		Size: 62.9 MB (62930611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0548c2860507e7f69aebdaa655cf1db4e464faf101c2bac9ac31fefeb46aa62d`  
-		Last Modified: Mon, 23 Nov 2026 21:13:23 GMT  
-		Size: 246.8 MB (246816195 bytes)  
+	-	`sha256:2ed3d232c043b909d055cf231c68b555c050aea6eb2d911fd661d1ee3b155694`  
+		Last Modified: Fri, 04 Dec 2026 03:13:31 GMT  
+		Size: 247.6 MB (247558216 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3.3-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:2d5307b657f21c8edf0b64fcc9e41d1bdd4be91d11333d820df59f5e311fb3fe
+$ docker pull swift@sha256:40eabf30f4300e8c11107fa069748d51defc5ded086fa9e78f7bb69bc21cf1f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093554 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d6ce5d80fafad4da6b0b952f5d1a4296190bb5826bb8dccbb13e1424b47e056`
+-	Image ID: `sha256:46fc3e7b8ef9dae781495962d557c3cf7e30c359cd93436aeb385f53e21dc1cc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e9921737dce8976014378aae9dc6e426ee0e92924b10cb849b8af4c3310b1239`  
-		Last Modified: Mon, 23 Nov 2026 21:13:18 GMT  
+	-	`sha256:95c65fdc157fb1fac94ae150b14360524e826f96b098f491590173b1e9481b9b`  
+		Last Modified: Fri, 04 Dec 2026 03:13:26 GMT  
 		Size: 5.1 MB (5082002 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:968c3609080427685dbac755a780e86c57d82cf91b8968951082fc48a7a8a9d6`  
-		Last Modified: Mon, 23 Nov 2026 21:13:18 GMT  
+	-	`sha256:5aab875fa32b9ea157f8f798fa6534525d9d724cdc3be3300614a4dbfbb29705`  
+		Last Modified: Fri, 04 Dec 2026 03:13:26 GMT  
 		Size: 11.6 KB (11552 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.3.3-amazonlinux2-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:959cb15a083dc480aaa2669dd5c3bf8de648499f003b51b9598070dd4e04e240
+$ docker pull swift@sha256:b03a69fd0470eed7e60a2e8f107138293f29284675dad038816723ec9a610969
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **286.0 MB (285960076 bytes)**  
+-	Total Size: **286.7 MB (286704108 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f67d868f9c972abcbf3f67676f0818e862224bc51811bcef9eab2c4fb9d23bc9`
+-	Image ID: `sha256:3a4224b7ca0715605bad6199438c4f1b47a08587a15a1e8efdc1071162f7f10b`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:28:16 GMT
+# Fri, 04 Dec 2026 02:08:56 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_PLATFORM=amazonlinux2
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:35 GMT
+# Fri, 04 Dec 2026 03:12:54 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && yum -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz     && yum autoremove -y tar gzip # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6260f7832ff0690923da519c8d6fed973ab9207dae75750f3de443c494a4ff4f`  
-		Last Modified: Mon, 23 Nov 2026 20:28:32 GMT  
-		Size: 64.8 MB (64796591 bytes)  
+	-	`sha256:8d99ecbcfc6472a3b5e9cdcab8126f8a660877f2faee88c255605409eb6ef084`  
+		Last Modified: Fri, 04 Dec 2026 00:56:10 GMT  
+		Size: 64.8 MB (64776653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8225431cad59ff6931762c006a49c2dd077d2696adf0b7bc3c3481c6b5a4803b`  
-		Last Modified: Mon, 23 Nov 2026 21:14:06 GMT  
-		Size: 221.2 MB (221163485 bytes)  
+	-	`sha256:3508266b03df7d66d5b2984ec25439e7aaebd90f96c86d2644cfc09bb178ad34`  
+		Last Modified: Fri, 04 Dec 2026 03:13:24 GMT  
+		Size: 221.9 MB (221927455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3.3-amazonlinux2-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:0941b73d6d0486f87ddca42d3df509088b639a63616b77627d991efebfaa5b6c
+$ docker pull swift@sha256:ceb191fc1aa0a701d9dacc1d1acac801e6f625e9990310fc9fce732b2ef5f6d1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.1 MB (5093056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc263d4a901908f770561130d1fc7bb030ae65e37e3c279ac83c77a8e94813f6`
+-	Image ID: `sha256:9deb35ec686ce3efc7531dc56e645c65987a418b95a7ce0cd87d4b6dcd06289c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:73191870c1d881b6117143470cbaa7818b926f21516538094a04bd6530b2ad29`  
-		Last Modified: Mon, 23 Nov 2026 21:14:01 GMT  
+	-	`sha256:2ec1eb8b299d6a40916825f3f16c3e0accd7e75dc2b44eced5534f54b931a54e`  
+		Last Modified: Fri, 04 Dec 2026 03:13:20 GMT  
 		Size: 5.1 MB (5081424 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:369dad413fe547157dac3756018dfdf7c9620ef90f455be3b087fe5280b46a6b`  
-		Last Modified: Mon, 23 Nov 2026 21:14:01 GMT  
+	-	`sha256:4c31e920742111a9eb36d6b899796f579f801bbe32628ff9fb15eae72b2fa735`  
+		Last Modified: Fri, 04 Dec 2026 03:13:20 GMT  
 		Size: 11.6 KB (11632 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.3.3-amazonlinux2023`
 
 ```console
-$ docker pull swift@sha256:d5cb8e6ef1810f6b13bd36cd03f1cd1bda2f742fabcca959fc5fb0c0ccb39ba8
+$ docker pull swift@sha256:a87189635a1bb71fee38f3c2b8e37aae397028687506824f641fd08070ddc18c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17354,189 +17354,189 @@ $ docker pull swift@sha256:d5cb8e6ef1810f6b13bd36cd03f1cd1bda2f742fabcca959fc5fb
 ### `swift:6.3.3-amazonlinux2023` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:afed7a214a23d1aa62f7b162ecb636a5e1418993d20338bc273000100defedd0
+$ docker pull swift@sha256:fd3c812ee3c47d795371d666f88a0e20edd86744ca9fd5f1c6451fe09a011be5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.5 GB (1532206844 bytes)**  
+-	Total Size: **1.5 GB (1533007768 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49de4221557736086284ec90609328b40848346047bab49f7e11dfba6ff22b9b`
+-	Image ID: `sha256:d715381fcdd39da588c8d0c4363e37a4899eb529fa599ca2f270f7387b26587d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:51 GMT
+# Fri, 04 Dec 2026 03:12:46 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:51 GMT
+# Fri, 04 Dec 2026 03:12:46 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:51 GMT
+# Fri, 04 Dec 2026 03:12:46 GMT
 RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:00 GMT
+# Fri, 04 Dec 2026 03:12:55 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:36 GMT
+# Fri, 04 Dec 2026 03:13:30 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:36 GMT
+# Fri, 04 Dec 2026 03:13:30 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a09258f1c1c51f7cb9878431e7c7ce5888af2ab5350789ec863464a1dfe09940`  
-		Last Modified: Mon, 23 Nov 2026 21:16:05 GMT  
-		Size: 325.2 MB (325198368 bytes)  
+	-	`sha256:0892a3b6dc2ba0ba4cd7b7ce8ab440ae0a802b0557ac80e234b18fd3b1bcb4ea`  
+		Last Modified: Fri, 04 Dec 2026 03:15:56 GMT  
+		Size: 326.0 MB (325998645 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d49cfae075138ab3ebfa33100b247bb2ed6843512456b51e65952bd32c145fcf`  
-		Last Modified: Mon, 23 Nov 2026 21:16:00 GMT  
-		Size: 33.0 MB (33031520 bytes)  
+	-	`sha256:3e90cc4a73f1c06909f0d6d606a1d0e686564bd24dba06e16ecdd22d5bbdab45`  
+		Last Modified: Fri, 04 Dec 2026 03:15:51 GMT  
+		Size: 33.0 MB (33031499 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:df3e8ff26215c189d4f2b684f1a0c882440fed3ffd5c7427b175bce473dc304f`  
 		Last Modified: Tue, 30 Jun 2026 19:00:36 GMT  
 		Size: 1.1 GB (1119411616 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ecd5a2b3cc6b9279df9a5841098ddac2baf3a7fda51498acca31e832099b2ce4`  
-		Last Modified: Mon, 23 Nov 2026 21:15:58 GMT  
-		Size: 171.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `swift:6.3.3-amazonlinux2023` - unknown; unknown
-
-```console
-$ docker pull swift@sha256:988fe2f3acb78d2d1dede9463df203a484913e4a0a8029e6ecf743aad5da8b80
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.1 MB (15095784 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a834064554382bf44fbbbf7c018af8b4769dd6eeff56df2b08623749ca5bade`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e85eac8537fc3d1cee158af753b39ddb372d08ea4f5aca54526c858789b41ee3`  
-		Last Modified: Mon, 23 Nov 2026 21:15:59 GMT  
-		Size: 15.1 MB (15079855 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:9348ff5202cc40feffa4bdb10227ce7568c5579b9dd23cef29ca4042c7e4a088`  
-		Last Modified: Mon, 23 Nov 2026 21:15:58 GMT  
-		Size: 15.9 KB (15929 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `swift:6.3.3-amazonlinux2023` - linux; arm64 variant v8
-
-```console
-$ docker pull swift@sha256:7eb58ac7e6d5787027a5f1fd13dfdccba74d8a8d7025e9d1210472454b06aacb
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.5 GB (1513556248 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847526d48e05077a272bcdf382d76b8eb61307fa3a88039bc0fffaadef7c9ea3`
--	Default Command: `["\/bin\/bash"]`
-
-```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
-COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
-CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:29 GMT
-LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:29 GMT
-LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:29 GMT
-RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:13:40 GMT
-RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:40 GMT
-ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:40 GMT
-ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:14:17 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:14:17 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN swift --version # buildkit
-```
-
--	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1c39e45672472ccd8d714ff5dde4b5e915703ab71137ceb78f68eb5dda1ada6`  
-		Last Modified: Mon, 23 Nov 2026 21:16:46 GMT  
-		Size: 316.0 MB (315976427 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71175510d4e6554629e228c12a74249df0a02d8a1b211e164ebaeae5e6b4d551`  
-		Last Modified: Mon, 23 Nov 2026 21:16:41 GMT  
-		Size: 32.7 MB (32681221 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c501b0b9e3b07cb98c1c4c814abf286c49cd43b3b040a59432e454bfeaec6f47`  
-		Last Modified: Tue, 30 Jun 2026 19:00:19 GMT  
-		Size: 1.1 GB (1111448842 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a947c7d9ca9266f6f24f9937fb76396f098ba98c475e85564403d765840c5a3d`  
-		Last Modified: Mon, 23 Nov 2026 21:16:39 GMT  
+	-	`sha256:56903dcde669f07e43caffd896bcf812762e501e45dd47f1dcf3db76a16408de`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
 		Size: 174.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3.3-amazonlinux2023` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:57fffd52a0955318c988a2e664799bbb25ff6801255612d3c1a3a75b05e4bb75
+$ docker pull swift@sha256:090dbd2c0ef93e6f05d92d8827a381bc4458d6efd93342978509d837df33331a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.0 MB (14965950 bytes)**  
+-	Total Size: **15.1 MB (15095784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a58b84c7d7c8d6a37c6eb0db195e49474fd6d4cbc1caa9f3b797efe873ad9d79`
+-	Image ID: `sha256:12bb5d589c10ad468446989b7e825f679429c2ef5c1ce7e82a74561086da88b8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4d17ad5a9e74837dc7c2a5bbb4354a3e8db0a5aa7a0342b4517098d16c7f6422`  
-		Last Modified: Mon, 23 Nov 2026 21:16:40 GMT  
+	-	`sha256:ae5b195f2a5d146c76b67970e03e80a284ce38e1c5976c0d725f5c882d2c59f2`  
+		Last Modified: Fri, 04 Dec 2026 03:15:50 GMT  
+		Size: 15.1 MB (15079855 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ad1adf1783fdfa27d064fa17e6764c153043d36cefe1ec6ac6d2faf8aab1d88c`  
+		Last Modified: Fri, 04 Dec 2026 03:15:49 GMT  
+		Size: 15.9 KB (15929 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `swift:6.3.3-amazonlinux2023` - linux; arm64 variant v8
+
+```console
+$ docker pull swift@sha256:f86779454de577a72704bbb81a48d9c7059612f21141df81d3496bec101f6207
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **1.5 GB (1514405103 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:5ca951cb9f3af3bb0f81d1d3d7d0ca10c87f72b658ddc6a6c31aa9ec8350d7db`
+-	Default Command: `["\/bin\/bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:08:12 GMT
+COPY /rootfs/ / # buildkit
+# Fri, 04 Dec 2026 02:08:12 GMT
+CMD ["/bin/bash"]
+# Fri, 04 Dec 2026 03:12:59 GMT
+LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
+# Fri, 04 Dec 2026 03:12:59 GMT
+LABEL description=Docker Container for the Swift programming language
+# Fri, 04 Dec 2026 03:12:59 GMT
+RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
+# Fri, 04 Dec 2026 03:13:10 GMT
+RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_PLATFORM=amazonlinux2023
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_BRANCH=swift-6.3.3-release
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_VERSION=swift-6.3.3-RELEASE
+# Fri, 04 Dec 2026 03:13:10 GMT
+ARG SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:13:10 GMT
+ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:13:47 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
+# Fri, 04 Dec 2026 03:13:47 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN swift --version # buildkit
+```
+
+-	Layers:
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:232e9925c3d91f3fa7f49481444c4e79ff561db26e56bbb32e6327ffe1de5402`  
+		Last Modified: Fri, 04 Dec 2026 03:16:14 GMT  
+		Size: 316.8 MB (316826555 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5babd28aeeaf3d05386021c5d0ce4372b0b88c17d5720b1a8f29e7277ea68c9f`  
+		Last Modified: Fri, 04 Dec 2026 03:16:09 GMT  
+		Size: 32.7 MB (32680164 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c501b0b9e3b07cb98c1c4c814abf286c49cd43b3b040a59432e454bfeaec6f47`  
+		Last Modified: Tue, 30 Jun 2026 19:00:19 GMT  
+		Size: 1.1 GB (1111448842 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a1a66edec2307f0bad2822dc65a2075ec22a2700736cce86e855c119640cb9c7`  
+		Last Modified: Fri, 04 Dec 2026 03:16:08 GMT  
+		Size: 173.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `swift:6.3.3-amazonlinux2023` - unknown; unknown
+
+```console
+$ docker pull swift@sha256:2c316c82bb795a8c7dcd0650759e3d7a815f48bc23002a8e59c2303dc8bf21dc
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **15.0 MB (14965950 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:bae38826ee5e823434a380cfcfb836872b1773b2d36781f791905e52aa2a30f8`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:88a9dae4b0dee0229000a14fb53bd57da28bda369aa745b3f7476d53c351e679`  
+		Last Modified: Fri, 04 Dec 2026 03:16:08 GMT  
 		Size: 14.9 MB (14949896 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:325b3c1de70e51fd35810964cb03e4f9a5a2602b7ab4e814f6b6a9596ab7cadb`  
-		Last Modified: Mon, 23 Nov 2026 21:16:39 GMT  
+	-	`sha256:7dc0f0ffe46efef7906fe1b3a902d2cf98d4fbf5dfd4f68b89c255ad054e76a2`  
+		Last Modified: Fri, 04 Dec 2026 03:16:07 GMT  
 		Size: 16.1 KB (16054 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.3.3-amazonlinux2023-slim`
 
 ```console
-$ docker pull swift@sha256:bce37a3e8b0fe047d9a6152709c60f083bb9b47f9b09b756408fc4caa9547c83
+$ docker pull swift@sha256:450ccbd883ab104882b79eb4ba4dcb5212e9f4002dbe14977598ddf3d4f1ee8b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17549,158 +17549,158 @@ $ docker pull swift@sha256:bce37a3e8b0fe047d9a6152709c60f083bb9b47f9b09b756408fc
 ### `swift:6.3.3-amazonlinux2023-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:8b9e518ea4aca91c6844e84726a06967b6e1c771df9c2d98b6ad8f3de981bcd8
+$ docker pull swift@sha256:f39cd5cbe4e9fb27594ac94f5efdefd52747da52ccb700f2f426f9cd7683b34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **314.5 MB (314536445 bytes)**  
+-	Total Size: **315.3 MB (315338288 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c719026fa945cf78000c287794ddd87dc6835feae62b91bc14a9380a0c068ecd`
+-	Image ID: `sha256:11f537c2dcc5b3a173b1f6bb8dd9f6d9e52feb15e1a915ffd3141fa490ff11e0`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:49 GMT
+# Fri, 04 Dec 2026 03:12:47 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:28 GMT
+# Fri, 04 Dec 2026 03:13:23 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:071d51d0405a78935f1e957825b75eb98e6d3d07bf40815f59778d3efdfc84a1`  
-		Last Modified: Mon, 23 Nov 2026 21:13:51 GMT  
-		Size: 205.1 MB (205078579 bytes)  
+	-	`sha256:2b37621e58bc2ce4312f552dabea9cc099682076a8b6a716110c92585b56287e`  
+		Last Modified: Fri, 04 Dec 2026 03:13:49 GMT  
+		Size: 205.9 MB (205879847 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66a01436bf71afac3b6a5976ef1ccd62d41d31ad96f408017f6bbdb1f7ea4cbb`  
-		Last Modified: Mon, 23 Nov 2026 21:13:49 GMT  
-		Size: 54.9 MB (54892697 bytes)  
+	-	`sha256:badd206876a41bfc3f17b344861bd76d2eff9c2a215228d32d65f74a6164ce73`  
+		Last Modified: Fri, 04 Dec 2026 03:13:46 GMT  
+		Size: 54.9 MB (54892607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3.3-amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:624057a7281f93bf8f0dfd99df3d23c5d74bedfb9c3b690817159a76b6e9977d
+$ docker pull swift@sha256:4f2a40a9cfdef1226c814391eb2c80372cc38750eaf2a1120cdb465f4f11e797
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.7 MB (7743614 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:47c0588d9fba08b5aca3b4dc8b5a749d04b58c63a5a1d99db40480a82cf13e43`
+-	Image ID: `sha256:13fa1bfab5ccf21c4c9d1a9b6440aee82ecd0bb883f0967c83a428cc333e5060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:786ce64b9d67cfaa2b55449e56f7f276b4e86a015b28819fff489d592e471ef8`  
-		Last Modified: Mon, 23 Nov 2026 21:13:47 GMT  
+	-	`sha256:0d1e56e35c07f7261acdea13a68a6c5304e2ca1420404c541ca083ff6592ea71`  
+		Last Modified: Fri, 04 Dec 2026 03:13:44 GMT  
 		Size: 7.7 MB (7730792 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2cec8720e4a47a2344c43eaed63e766a43431c70a42db1e98634f8284aa0b22`  
-		Last Modified: Mon, 23 Nov 2026 21:13:46 GMT  
+	-	`sha256:c33f07dd8f7944b1865de14eee1b3270a486f626194680cb0b091588b6faf156`  
+		Last Modified: Fri, 04 Dec 2026 03:13:43 GMT  
 		Size: 12.8 KB (12822 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.3.3-amazonlinux2023-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:97f04a62c94062838e6af589b28a8572703aee17ee7bf33d1efb3bb5c2cad7b3
+$ docker pull swift@sha256:77e0e72740678435a6b5934a380123500f6056b66238b2fa162daca35eaae697
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **310.8 MB (310759171 bytes)**  
+-	Total Size: **311.6 MB (311599451 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aceae58699b7d20eabfc92a26ceb215dfa53d1eae5221c422427c1f077c9ca8b`
+-	Image ID: `sha256:d91adce2dccd5c6df81cf27dffad16501f67a56628f15e514c660ae6767a338b`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_BRANCH=swift-6.3.3-release
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_VERSION=swift-6.3.3-RELEASE
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:32 GMT
+# Fri, 04 Dec 2026 03:13:06 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:14:13 GMT
+# Fri, 04 Dec 2026 03:13:42 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.3.3-release SWIFT_VERSION=swift-6.3.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ccb4d07737d7b45e9cd6a003bf6b9b4d0983bfd369a2e66112538396d0f1221e`  
-		Last Modified: Mon, 23 Nov 2026 21:14:41 GMT  
-		Size: 203.0 MB (203007125 bytes)  
+	-	`sha256:567dfd20caf65b2f7d4b2910a9604abe4a9fef122f54aac2bdba8a24b1abe25c`  
+		Last Modified: Fri, 04 Dec 2026 03:14:08 GMT  
+		Size: 203.8 MB (203847454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ec904ad6f5d0eb91273d7becf1817f51ee34739aee8c1a6258bcf2499c6570`  
-		Last Modified: Mon, 23 Nov 2026 21:14:38 GMT  
-		Size: 54.3 MB (54302462 bytes)  
+	-	`sha256:ec91e590d1dc17c1a1f25bc15b7bb96736a38acae2bd7e6971811473d3618c0d`  
+		Last Modified: Fri, 04 Dec 2026 03:14:05 GMT  
+		Size: 54.3 MB (54302628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.3.3-amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:1226b4aa3f923c9819c4ca5a50c60ed911b87f9420c5b7d30842b83345466d22
+$ docker pull swift@sha256:124bfa772af26baf9b793571ab16fb57a161def18693a2ff30ea2a76cab08414
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.7 MB (7743204 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2d8208bac0f6a20d5edc2f46d0907f686d777fdefead8cf049984354ba9fc30f`
+-	Image ID: `sha256:e6d647e127c227b14c670d2e6da728c1a55409b8124680237d878d689f84ff02`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0738149e83127bce5e16709a0b903db353ffb61e4bbc21deee133b386bec8aa6`  
-		Last Modified: Mon, 23 Nov 2026 21:14:36 GMT  
+	-	`sha256:510daa41567f553f2141bc49bd9ef91fdb03c8f5ed8b5e59702b90e7c4c092fb`  
+		Last Modified: Fri, 04 Dec 2026 03:14:03 GMT  
 		Size: 7.7 MB (7730287 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3e1d9f3aee41cdab77d1608e98b697fe2c57fda75f1de36d5335946acd5848b2`  
-		Last Modified: Mon, 23 Nov 2026 21:14:35 GMT  
+	-	`sha256:6fa4902db73a68f106e6906cb4a1913ce0025ea302a4dce9df43979e59a01d29`  
+		Last Modified: Fri, 04 Dec 2026 03:14:03 GMT  
 		Size: 12.9 KB (12917 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -19826,7 +19826,7 @@ $ docker pull swift@sha256:c8cf4f2ceff1d431c29c63fddcc7171def7b98da1be651d3afbfd
 ## `swift:6.4-amazonlinux2023`
 
 ```console
-$ docker pull swift@sha256:1f418f207cc24f1444e007f789bc67ce796b20d9ad76ce7bd80e19c3aaf952a6
+$ docker pull swift@sha256:97628aa28dab9f1dbe03b8f5ae7c78a0af05f71584b2217bc4f8ad0a34a773bc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -19839,189 +19839,189 @@ $ docker pull swift@sha256:1f418f207cc24f1444e007f789bc67ce796b20d9ad76ce7bd80e1
 ### `swift:6.4-amazonlinux2023` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:7e5ef5c9795e09454c5b5412ee1d1fe42ab87e8566fa971224b627e88b771e4f
+$ docker pull swift@sha256:09288e5fce6fdbd0b4d18e139121a8f432fee8af920450b478458de162e1691f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1594952917 bytes)**  
+-	Total Size: **1.6 GB (1595754666 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03d5818d1291a653bf4afade9f389df9335d610006173ed294e3fcd411f74ad4`
+-	Image ID: `sha256:56597fd703bd04584784f3defa601c202eeb23c1c75be2c5492e902c125699b3`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:29 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:29 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:29 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:16 GMT
+# Fri, 04 Dec 2026 03:13:27 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:16 GMT
+# Fri, 04 Dec 2026 03:13:27 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08a13fad3cefa529b4c7b6900eb748f9a71f2c6613b73c327f3b5631a579ffbe`  
-		Last Modified: Mon, 23 Nov 2026 21:16:08 GMT  
-		Size: 325.2 MB (325197951 bytes)  
+	-	`sha256:d07562d7691d8f3ec0e88eac3ed56e15ec92f3d3fd2d1216f90f440aa2594b6e`  
+		Last Modified: Fri, 04 Dec 2026 03:16:15 GMT  
+		Size: 326.0 MB (325998930 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c283d848609a9eeb08186d4bda31657a0cbe7c9443a4660f38f34aa690e4875b`  
-		Last Modified: Mon, 23 Nov 2026 21:15:51 GMT  
-		Size: 33.0 MB (33031320 bytes)  
+	-	`sha256:1b6d1079d76230de3ec209080ddc88d22488de4e692f37df290123c24ee25151`  
+		Last Modified: Fri, 04 Dec 2026 03:16:11 GMT  
+		Size: 33.0 MB (33031426 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:9a7adc310e8d0b05860bbfd1d7cd129f6b2f38c46ec7952ded9f920643e666ab`  
 		Last Modified: Fri, 20 Nov 2026 20:12:08 GMT  
 		Size: 1.2 GB (1182158303 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8edf9e9feda7698f97d77286dbe2417545d8dad7d8f9f241af514774904fae02`  
-		Last Modified: Mon, 23 Nov 2026 21:15:47 GMT  
-		Size: 174.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `swift:6.4-amazonlinux2023` - unknown; unknown
-
-```console
-$ docker pull swift@sha256:fa28fa6e1c1bf9920e123ce90d4f592fbc2b74190ced140c964df72aa82ed6fc
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.1 MB (15096412 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9205be3330fc8f2b82595b14a2abb87e53486ca0fea71c78cfa9a1216d7238bb`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:12ef39b14ec71216fcad7f9bcd9bc06fb4e2c118899e30ef55e6940f5bcfd3dc`  
-		Last Modified: Mon, 23 Nov 2026 21:15:48 GMT  
-		Size: 15.1 MB (15080169 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:7869a84d0b2db17c60652cc060dbd57102997ebf2f46064ae36bb472756d0ea0`  
-		Last Modified: Mon, 23 Nov 2026 21:15:47 GMT  
-		Size: 16.2 KB (16243 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `swift:6.4-amazonlinux2023` - linux; arm64 variant v8
-
-```console
-$ docker pull swift@sha256:b7bf10f95cb881027fb60cc43d7e9bfc86d6c933f6dcf6ae7e17c0b4519ab40f
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1577168713 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b6f6ffb3c274bc3b6ab8b3cbcff759d875366a920f1737866fdec777bff01515`
--	Default Command: `["\/bin\/bash"]`
-
-```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
-COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
-CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:06 GMT
-LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:06 GMT
-LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:06 GMT
-RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:13:17 GMT
-RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:17 GMT
-ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:55 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:55 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN swift --version # buildkit
-```
-
--	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:782a5b33e5e07f2c8c3b1df3f8acbd747ecf774ba60d999985ff2a245a6fb85b`  
-		Last Modified: Mon, 23 Nov 2026 21:16:33 GMT  
-		Size: 316.0 MB (315975114 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5a8575134a11803f811a73eafe82f789e3959174a34f8de34ace59f237afa3`  
-		Last Modified: Mon, 23 Nov 2026 21:16:27 GMT  
-		Size: 32.7 MB (32680683 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a81b7135af895ac8618859395e975ea578aff808a0fdd4005126e3f42c7f964d`  
-		Last Modified: Fri, 20 Nov 2026 20:07:51 GMT  
-		Size: 1.2 GB (1175063159 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be7f295eef3fdf2a74dd3cf1c2e59cc3ddb0958475d5f9e20277d7d788779d8f`  
-		Last Modified: Mon, 23 Nov 2026 21:16:26 GMT  
+	-	`sha256:693832ec14fc20cfb82bab9f753fbd5ba236057cc40787b0fe79ef4fdbb776e8`  
+		Last Modified: Fri, 04 Dec 2026 03:16:09 GMT  
 		Size: 173.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.4-amazonlinux2023` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:d1a5ec65a259909cc8f40d47263a1904f3c45e55b2234a291e0912eebf6c8880
+$ docker pull swift@sha256:660d3cbf30c43cd4762c989cb31b7acb10b75ee583dce755d99a90cea85bb1fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.0 MB (14966602 bytes)**  
+-	Total Size: **15.1 MB (15096412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:575a7cc23214b55a059d6ff91366b6616b3651cb2154476a2f4a62bba975e53c`
+-	Image ID: `sha256:217237be573b7385712554a34794febc30e6059dc3fdffbf804cc2854761b03f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:949b1320e001210f7269aba820cf14f6260ebf48dc6f025ae8d0678aa5b1de7b`  
-		Last Modified: Mon, 23 Nov 2026 21:16:27 GMT  
+	-	`sha256:6310fef75332cf270540444aeee76fe0a0b5f68e71e797e134154303df7a15c9`  
+		Last Modified: Fri, 04 Dec 2026 03:16:10 GMT  
+		Size: 15.1 MB (15080169 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:0523477b85c170d370233f4c0c614a061e196ed157a72cdabf2f1dad8a1dd2c6`  
+		Last Modified: Fri, 04 Dec 2026 03:16:09 GMT  
+		Size: 16.2 KB (16243 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `swift:6.4-amazonlinux2023` - linux; arm64 variant v8
+
+```console
+$ docker pull swift@sha256:bb63751cef0ab94e30f570f989bfd79e20866e4489470e381141b959a5bfcea3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **1.6 GB (1578020350 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:238f993a5b6c2efd18792c08004e7682d2a580b7f0d914688408a8642f4f786f`
+-	Default Command: `["\/bin\/bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:08:12 GMT
+COPY /rootfs/ / # buildkit
+# Fri, 04 Dec 2026 02:08:12 GMT
+CMD ["/bin/bash"]
+# Fri, 04 Dec 2026 03:12:40 GMT
+LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
+# Fri, 04 Dec 2026 03:12:40 GMT
+LABEL description=Docker Container for the Swift programming language
+# Fri, 04 Dec 2026 03:12:40 GMT
+RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
+# Fri, 04 Dec 2026 03:12:51 GMT
+RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_PLATFORM=amazonlinux2023
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_BRANCH=swift-6.4.3-release
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_VERSION=swift-6.4.3-RELEASE
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:12:51 GMT
+ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:13:29 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
+# Fri, 04 Dec 2026 03:13:30 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN swift --version # buildkit
+```
+
+-	Layers:
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8e5f6e68e27bbb468a520ce1c08299348ddebdac9497e7a0b40f0d5f5cca7025`  
+		Last Modified: Fri, 04 Dec 2026 03:16:05 GMT  
+		Size: 316.8 MB (316826993 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9ca57bf998916a4baeb05dce1ab6064f7abfe8142f0df0b7054ca8a92f81053a`  
+		Last Modified: Fri, 04 Dec 2026 03:16:01 GMT  
+		Size: 32.7 MB (32680657 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a81b7135af895ac8618859395e975ea578aff808a0fdd4005126e3f42c7f964d`  
+		Last Modified: Fri, 20 Nov 2026 20:07:51 GMT  
+		Size: 1.2 GB (1175063159 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:688fafcdd86fbe65a2f78eb47f2ebf732c3e6e6b7effb25363d07668110a2551`  
+		Last Modified: Fri, 04 Dec 2026 03:15:59 GMT  
+		Size: 172.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `swift:6.4-amazonlinux2023` - unknown; unknown
+
+```console
+$ docker pull swift@sha256:5672b1fd852828f0481756a29e3f64b70e234d9b75a5a460fbece0b8a0530646
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **15.0 MB (14966601 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6569d6870e8da7abd10987d8c1de442788f2d709b2b67caef3be77cbfee0c698`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:c3a2a5deb253aecc094ef45b0924d294e065f644ca712fd93c7c71517fbc63ba`  
+		Last Modified: Fri, 04 Dec 2026 03:16:00 GMT  
 		Size: 15.0 MB (14950222 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2fb1b61dc63fab07edc960acb2a208cfb64779a5acc85f8efd3a7ef1f4b7c217`  
-		Last Modified: Mon, 23 Nov 2026 21:16:26 GMT  
-		Size: 16.4 KB (16380 bytes)  
+	-	`sha256:7d94ee1bebcbc8e53121ae987afae62aea4c4944c822446cf97a73dc5fd08963`  
+		Last Modified: Fri, 04 Dec 2026 03:15:59 GMT  
+		Size: 16.4 KB (16379 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.4-amazonlinux2023-slim`
 
 ```console
-$ docker pull swift@sha256:05cfeb2e36d3cd2652ce672bcf888a57d00a1d54ef55c059bbe19f41f381475a
+$ docker pull swift@sha256:8322eb04aab706c6e6b49dafa9297921c18f71c9ee533165e720ad636d8a208c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20034,158 +20034,158 @@ $ docker pull swift@sha256:05cfeb2e36d3cd2652ce672bcf888a57d00a1d54ef55c059bbe19
 ### `swift:6.4-amazonlinux2023-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:4d1d28fd9a89002be834a8e43bece34d5ba7d7ac9376589f2cb781f6ef74e70e
+$ docker pull swift@sha256:fcd703c3bf0512533a1574a962fb9b7a531eb0ff1ee00814f8dbbee57645c375
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **316.1 MB (316138984 bytes)**  
+-	Total Size: **316.9 MB (316941207 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b14c82278a3c20537a003099db3193267d443380e44eb8159937e7c60994d8d5`
+-	Image ID: `sha256:e55bafed1ba5fde8b438cc352a4afcdf94126ac4f31bf849333f4b535021adf0`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:13 GMT
+# Fri, 04 Dec 2026 03:10:32 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:234263c3d49b630f609bd7a5d5566fae8c9c27ba8961666d64f90433cb43195c`  
-		Last Modified: Mon, 23 Nov 2026 21:13:38 GMT  
-		Size: 205.1 MB (205078783 bytes)  
+	-	`sha256:f715918230cd85a8b39559f06e92f89dc8e3e5a687415102f17fc5f6efb94f42`  
+		Last Modified: Fri, 04 Dec 2026 03:10:58 GMT  
+		Size: 205.9 MB (205880201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:88824d87d0c29d7df484058f87af3f901009bfdda5b9c48e68f2887501a604e6`  
-		Last Modified: Mon, 23 Nov 2026 21:13:35 GMT  
-		Size: 56.5 MB (56495032 bytes)  
+	-	`sha256:fd2c1232422f0cc180bf68170d22fecc70160b4eff18368ee933b77c3e20a67c`  
+		Last Modified: Fri, 04 Dec 2026 03:10:55 GMT  
+		Size: 56.5 MB (56495172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.4-amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:de362b0b9c7f15bb564b5b7f81f6f59c039196b622cd6f233606767a1440c300
+$ docker pull swift@sha256:837584f1f9f2b6ff9f6f99e89461282d2187d1a19266bc4a730db53db61e8132
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.7 MB (7744261 bytes)**  
+-	Total Size: **7.7 MB (7744262 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b57792a6a2978e4a0f655fb8a4735dd35d3cfc663617a1b89297187e9c4f6568`
+-	Image ID: `sha256:35359667220309fac67de6a02fe1121a2096e1550d875575b134148397880d8c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3684c445f7ce920aef2d44c357a5cf8e4404510de2942516c968e488d6946ef5`  
-		Last Modified: Mon, 23 Nov 2026 21:13:33 GMT  
+	-	`sha256:b746c435705bae1b1a3e0c13ba2f46185a7f957fca9a8f2b75a4893133bf8198`  
+		Last Modified: Fri, 04 Dec 2026 03:10:53 GMT  
 		Size: 7.7 MB (7731116 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97ce718f8701a8fbabdbce48bb127c4f66618a3d1665a60bc3b0494afe831470`  
-		Last Modified: Mon, 23 Nov 2026 21:13:33 GMT  
-		Size: 13.1 KB (13145 bytes)  
+	-	`sha256:79e33b36f50017a3e2f9b4800f0c51ed04596dace3c7058b921001bb708ea8d2`  
+		Last Modified: Fri, 04 Dec 2026 03:10:53 GMT  
+		Size: 13.1 KB (13146 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.4-amazonlinux2023-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:ceb95f0e1b9ced1235665db46a60c9e8c97e4d406a6207c32749b823aaedfa7e
+$ docker pull swift@sha256:6f41cfd532f235bde1912fa9429eadb0981131fe23bb4e7843c34efefbb830f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **312.3 MB (312344843 bytes)**  
+-	Total Size: **313.2 MB (313184450 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b617eb79ff34cb6dc21624b16d1ae96ab3032537dc55e15d945b97bef1736fd6`
+-	Image ID: `sha256:50631000ad778d15ffd4093de42b166f791aec25a9a9d1d10f7ae2f5cbaa79d5`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:51 GMT
+# Fri, 04 Dec 2026 03:13:18 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70a805176888ce55abfef719dfdb0ed25d4fe5b4a53d77299cc4f1457d83d926`  
-		Last Modified: Mon, 23 Nov 2026 21:14:17 GMT  
-		Size: 203.0 MB (203007311 bytes)  
+	-	`sha256:3dadccc568fe5d4c5ee73ac87a3db34fdbad4ddb1f60cbf230d498f7cca9e21b`  
+		Last Modified: Fri, 04 Dec 2026 03:13:44 GMT  
+		Size: 203.8 MB (203847306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cdb32ad60b4d2cdbfd775e9369b65dd4b8144a9145e1aec056673f61c7ce3e9`  
-		Last Modified: Mon, 23 Nov 2026 21:14:15 GMT  
-		Size: 55.9 MB (55887948 bytes)  
+	-	`sha256:f312dd73c3d909f12925facc491e75bcf2863da8b8ec607cde4611d9bea2b829`  
+		Last Modified: Fri, 04 Dec 2026 03:13:42 GMT  
+		Size: 55.9 MB (55887775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.4-amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:f928036a37923d7aa9a80b16c0892675dcee725c6d3540a4f4b2ba22f748388c
+$ docker pull swift@sha256:dd7f071b05fff9205a06559bd35a1da9065a49be9f2c19c618e834b95f527331
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.7 MB (7743876 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:111745b8ba6a26be0213bb1c210fca05b577e9ba6a17bad44b8ef24484fca131`
+-	Image ID: `sha256:f9237d0ff6c893b06637d13edbe81453ff220d9a20cba77527e7230bd84ed6ae`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1376f899a88fc47dd23d85122acc1b5d115bc98dd447b73f82e5d8a6e2a89d02`  
-		Last Modified: Mon, 23 Nov 2026 21:14:13 GMT  
+	-	`sha256:38da540ca5a5c435a58135cc00072c405e057f4d7a11a352c31319adb2365d40`  
+		Last Modified: Fri, 04 Dec 2026 03:13:40 GMT  
 		Size: 7.7 MB (7730623 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d177160d5ba9f289f2481c272d2c0b8a9e1a40d23c46682b6432b5b75baae9e7`  
-		Last Modified: Mon, 23 Nov 2026 21:14:12 GMT  
+	-	`sha256:246b7c8e4daad6345564b07bf056850b6e37f26aaf2736bea0e712d4d57123d3`  
+		Last Modified: Fri, 04 Dec 2026 03:13:39 GMT  
 		Size: 13.3 KB (13253 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -23607,7 +23607,7 @@ $ docker pull swift@sha256:c8cf4f2ceff1d431c29c63fddcc7171def7b98da1be651d3afbfd
 ## `swift:6.4.3-amazonlinux2023`
 
 ```console
-$ docker pull swift@sha256:1f418f207cc24f1444e007f789bc67ce796b20d9ad76ce7bd80e19c3aaf952a6
+$ docker pull swift@sha256:97628aa28dab9f1dbe03b8f5ae7c78a0af05f71584b2217bc4f8ad0a34a773bc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23620,189 +23620,189 @@ $ docker pull swift@sha256:1f418f207cc24f1444e007f789bc67ce796b20d9ad76ce7bd80e1
 ### `swift:6.4.3-amazonlinux2023` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:7e5ef5c9795e09454c5b5412ee1d1fe42ab87e8566fa971224b627e88b771e4f
+$ docker pull swift@sha256:09288e5fce6fdbd0b4d18e139121a8f432fee8af920450b478458de162e1691f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1594952917 bytes)**  
+-	Total Size: **1.6 GB (1595754666 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03d5818d1291a653bf4afade9f389df9335d610006173ed294e3fcd411f74ad4`
+-	Image ID: `sha256:56597fd703bd04584784f3defa601c202eeb23c1c75be2c5492e902c125699b3`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:29 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:29 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:29 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:16 GMT
+# Fri, 04 Dec 2026 03:13:27 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:16 GMT
+# Fri, 04 Dec 2026 03:13:27 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08a13fad3cefa529b4c7b6900eb748f9a71f2c6613b73c327f3b5631a579ffbe`  
-		Last Modified: Mon, 23 Nov 2026 21:16:08 GMT  
-		Size: 325.2 MB (325197951 bytes)  
+	-	`sha256:d07562d7691d8f3ec0e88eac3ed56e15ec92f3d3fd2d1216f90f440aa2594b6e`  
+		Last Modified: Fri, 04 Dec 2026 03:16:15 GMT  
+		Size: 326.0 MB (325998930 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c283d848609a9eeb08186d4bda31657a0cbe7c9443a4660f38f34aa690e4875b`  
-		Last Modified: Mon, 23 Nov 2026 21:15:51 GMT  
-		Size: 33.0 MB (33031320 bytes)  
+	-	`sha256:1b6d1079d76230de3ec209080ddc88d22488de4e692f37df290123c24ee25151`  
+		Last Modified: Fri, 04 Dec 2026 03:16:11 GMT  
+		Size: 33.0 MB (33031426 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:9a7adc310e8d0b05860bbfd1d7cd129f6b2f38c46ec7952ded9f920643e666ab`  
 		Last Modified: Fri, 20 Nov 2026 20:12:08 GMT  
 		Size: 1.2 GB (1182158303 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8edf9e9feda7698f97d77286dbe2417545d8dad7d8f9f241af514774904fae02`  
-		Last Modified: Mon, 23 Nov 2026 21:15:47 GMT  
-		Size: 174.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `swift:6.4.3-amazonlinux2023` - unknown; unknown
-
-```console
-$ docker pull swift@sha256:fa28fa6e1c1bf9920e123ce90d4f592fbc2b74190ced140c964df72aa82ed6fc
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.1 MB (15096412 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9205be3330fc8f2b82595b14a2abb87e53486ca0fea71c78cfa9a1216d7238bb`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:12ef39b14ec71216fcad7f9bcd9bc06fb4e2c118899e30ef55e6940f5bcfd3dc`  
-		Last Modified: Mon, 23 Nov 2026 21:15:48 GMT  
-		Size: 15.1 MB (15080169 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:7869a84d0b2db17c60652cc060dbd57102997ebf2f46064ae36bb472756d0ea0`  
-		Last Modified: Mon, 23 Nov 2026 21:15:47 GMT  
-		Size: 16.2 KB (16243 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `swift:6.4.3-amazonlinux2023` - linux; arm64 variant v8
-
-```console
-$ docker pull swift@sha256:b7bf10f95cb881027fb60cc43d7e9bfc86d6c933f6dcf6ae7e17c0b4519ab40f
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1577168713 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b6f6ffb3c274bc3b6ab8b3cbcff759d875366a920f1737866fdec777bff01515`
--	Default Command: `["\/bin\/bash"]`
-
-```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
-COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
-CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:06 GMT
-LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:06 GMT
-LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:06 GMT
-RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:13:17 GMT
-RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:17 GMT
-ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:55 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:55 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN swift --version # buildkit
-```
-
--	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:782a5b33e5e07f2c8c3b1df3f8acbd747ecf774ba60d999985ff2a245a6fb85b`  
-		Last Modified: Mon, 23 Nov 2026 21:16:33 GMT  
-		Size: 316.0 MB (315975114 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5a8575134a11803f811a73eafe82f789e3959174a34f8de34ace59f237afa3`  
-		Last Modified: Mon, 23 Nov 2026 21:16:27 GMT  
-		Size: 32.7 MB (32680683 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a81b7135af895ac8618859395e975ea578aff808a0fdd4005126e3f42c7f964d`  
-		Last Modified: Fri, 20 Nov 2026 20:07:51 GMT  
-		Size: 1.2 GB (1175063159 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be7f295eef3fdf2a74dd3cf1c2e59cc3ddb0958475d5f9e20277d7d788779d8f`  
-		Last Modified: Mon, 23 Nov 2026 21:16:26 GMT  
+	-	`sha256:693832ec14fc20cfb82bab9f753fbd5ba236057cc40787b0fe79ef4fdbb776e8`  
+		Last Modified: Fri, 04 Dec 2026 03:16:09 GMT  
 		Size: 173.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.4.3-amazonlinux2023` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:d1a5ec65a259909cc8f40d47263a1904f3c45e55b2234a291e0912eebf6c8880
+$ docker pull swift@sha256:660d3cbf30c43cd4762c989cb31b7acb10b75ee583dce755d99a90cea85bb1fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.0 MB (14966602 bytes)**  
+-	Total Size: **15.1 MB (15096412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:575a7cc23214b55a059d6ff91366b6616b3651cb2154476a2f4a62bba975e53c`
+-	Image ID: `sha256:217237be573b7385712554a34794febc30e6059dc3fdffbf804cc2854761b03f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:949b1320e001210f7269aba820cf14f6260ebf48dc6f025ae8d0678aa5b1de7b`  
-		Last Modified: Mon, 23 Nov 2026 21:16:27 GMT  
+	-	`sha256:6310fef75332cf270540444aeee76fe0a0b5f68e71e797e134154303df7a15c9`  
+		Last Modified: Fri, 04 Dec 2026 03:16:10 GMT  
+		Size: 15.1 MB (15080169 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:0523477b85c170d370233f4c0c614a061e196ed157a72cdabf2f1dad8a1dd2c6`  
+		Last Modified: Fri, 04 Dec 2026 03:16:09 GMT  
+		Size: 16.2 KB (16243 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `swift:6.4.3-amazonlinux2023` - linux; arm64 variant v8
+
+```console
+$ docker pull swift@sha256:bb63751cef0ab94e30f570f989bfd79e20866e4489470e381141b959a5bfcea3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **1.6 GB (1578020350 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:238f993a5b6c2efd18792c08004e7682d2a580b7f0d914688408a8642f4f786f`
+-	Default Command: `["\/bin\/bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:08:12 GMT
+COPY /rootfs/ / # buildkit
+# Fri, 04 Dec 2026 02:08:12 GMT
+CMD ["/bin/bash"]
+# Fri, 04 Dec 2026 03:12:40 GMT
+LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
+# Fri, 04 Dec 2026 03:12:40 GMT
+LABEL description=Docker Container for the Swift programming language
+# Fri, 04 Dec 2026 03:12:40 GMT
+RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
+# Fri, 04 Dec 2026 03:12:51 GMT
+RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_PLATFORM=amazonlinux2023
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_BRANCH=swift-6.4.3-release
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_VERSION=swift-6.4.3-RELEASE
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:12:51 GMT
+ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:13:29 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
+# Fri, 04 Dec 2026 03:13:30 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN swift --version # buildkit
+```
+
+-	Layers:
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8e5f6e68e27bbb468a520ce1c08299348ddebdac9497e7a0b40f0d5f5cca7025`  
+		Last Modified: Fri, 04 Dec 2026 03:16:05 GMT  
+		Size: 316.8 MB (316826993 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9ca57bf998916a4baeb05dce1ab6064f7abfe8142f0df0b7054ca8a92f81053a`  
+		Last Modified: Fri, 04 Dec 2026 03:16:01 GMT  
+		Size: 32.7 MB (32680657 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a81b7135af895ac8618859395e975ea578aff808a0fdd4005126e3f42c7f964d`  
+		Last Modified: Fri, 20 Nov 2026 20:07:51 GMT  
+		Size: 1.2 GB (1175063159 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:688fafcdd86fbe65a2f78eb47f2ebf732c3e6e6b7effb25363d07668110a2551`  
+		Last Modified: Fri, 04 Dec 2026 03:15:59 GMT  
+		Size: 172.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `swift:6.4.3-amazonlinux2023` - unknown; unknown
+
+```console
+$ docker pull swift@sha256:5672b1fd852828f0481756a29e3f64b70e234d9b75a5a460fbece0b8a0530646
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **15.0 MB (14966601 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6569d6870e8da7abd10987d8c1de442788f2d709b2b67caef3be77cbfee0c698`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:c3a2a5deb253aecc094ef45b0924d294e065f644ca712fd93c7c71517fbc63ba`  
+		Last Modified: Fri, 04 Dec 2026 03:16:00 GMT  
 		Size: 15.0 MB (14950222 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2fb1b61dc63fab07edc960acb2a208cfb64779a5acc85f8efd3a7ef1f4b7c217`  
-		Last Modified: Mon, 23 Nov 2026 21:16:26 GMT  
-		Size: 16.4 KB (16380 bytes)  
+	-	`sha256:7d94ee1bebcbc8e53121ae987afae62aea4c4944c822446cf97a73dc5fd08963`  
+		Last Modified: Fri, 04 Dec 2026 03:15:59 GMT  
+		Size: 16.4 KB (16379 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:6.4.3-amazonlinux2023-slim`
 
 ```console
-$ docker pull swift@sha256:05cfeb2e36d3cd2652ce672bcf888a57d00a1d54ef55c059bbe19f41f381475a
+$ docker pull swift@sha256:8322eb04aab706c6e6b49dafa9297921c18f71c9ee533165e720ad636d8a208c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23815,158 +23815,158 @@ $ docker pull swift@sha256:05cfeb2e36d3cd2652ce672bcf888a57d00a1d54ef55c059bbe19
 ### `swift:6.4.3-amazonlinux2023-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:4d1d28fd9a89002be834a8e43bece34d5ba7d7ac9376589f2cb781f6ef74e70e
+$ docker pull swift@sha256:fcd703c3bf0512533a1574a962fb9b7a531eb0ff1ee00814f8dbbee57645c375
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **316.1 MB (316138984 bytes)**  
+-	Total Size: **316.9 MB (316941207 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b14c82278a3c20537a003099db3193267d443380e44eb8159937e7c60994d8d5`
+-	Image ID: `sha256:e55bafed1ba5fde8b438cc352a4afcdf94126ac4f31bf849333f4b535021adf0`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:13 GMT
+# Fri, 04 Dec 2026 03:10:32 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:234263c3d49b630f609bd7a5d5566fae8c9c27ba8961666d64f90433cb43195c`  
-		Last Modified: Mon, 23 Nov 2026 21:13:38 GMT  
-		Size: 205.1 MB (205078783 bytes)  
+	-	`sha256:f715918230cd85a8b39559f06e92f89dc8e3e5a687415102f17fc5f6efb94f42`  
+		Last Modified: Fri, 04 Dec 2026 03:10:58 GMT  
+		Size: 205.9 MB (205880201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:88824d87d0c29d7df484058f87af3f901009bfdda5b9c48e68f2887501a604e6`  
-		Last Modified: Mon, 23 Nov 2026 21:13:35 GMT  
-		Size: 56.5 MB (56495032 bytes)  
+	-	`sha256:fd2c1232422f0cc180bf68170d22fecc70160b4eff18368ee933b77c3e20a67c`  
+		Last Modified: Fri, 04 Dec 2026 03:10:55 GMT  
+		Size: 56.5 MB (56495172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.4.3-amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:de362b0b9c7f15bb564b5b7f81f6f59c039196b622cd6f233606767a1440c300
+$ docker pull swift@sha256:837584f1f9f2b6ff9f6f99e89461282d2187d1a19266bc4a730db53db61e8132
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.7 MB (7744261 bytes)**  
+-	Total Size: **7.7 MB (7744262 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b57792a6a2978e4a0f655fb8a4735dd35d3cfc663617a1b89297187e9c4f6568`
+-	Image ID: `sha256:35359667220309fac67de6a02fe1121a2096e1550d875575b134148397880d8c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3684c445f7ce920aef2d44c357a5cf8e4404510de2942516c968e488d6946ef5`  
-		Last Modified: Mon, 23 Nov 2026 21:13:33 GMT  
+	-	`sha256:b746c435705bae1b1a3e0c13ba2f46185a7f957fca9a8f2b75a4893133bf8198`  
+		Last Modified: Fri, 04 Dec 2026 03:10:53 GMT  
 		Size: 7.7 MB (7731116 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97ce718f8701a8fbabdbce48bb127c4f66618a3d1665a60bc3b0494afe831470`  
-		Last Modified: Mon, 23 Nov 2026 21:13:33 GMT  
-		Size: 13.1 KB (13145 bytes)  
+	-	`sha256:79e33b36f50017a3e2f9b4800f0c51ed04596dace3c7058b921001bb708ea8d2`  
+		Last Modified: Fri, 04 Dec 2026 03:10:53 GMT  
+		Size: 13.1 KB (13146 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:6.4.3-amazonlinux2023-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:ceb95f0e1b9ced1235665db46a60c9e8c97e4d406a6207c32749b823aaedfa7e
+$ docker pull swift@sha256:6f41cfd532f235bde1912fa9429eadb0981131fe23bb4e7843c34efefbb830f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **312.3 MB (312344843 bytes)**  
+-	Total Size: **313.2 MB (313184450 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b617eb79ff34cb6dc21624b16d1ae96ab3032537dc55e15d945b97bef1736fd6`
+-	Image ID: `sha256:50631000ad778d15ffd4093de42b166f791aec25a9a9d1d10f7ae2f5cbaa79d5`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:51 GMT
+# Fri, 04 Dec 2026 03:13:18 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70a805176888ce55abfef719dfdb0ed25d4fe5b4a53d77299cc4f1457d83d926`  
-		Last Modified: Mon, 23 Nov 2026 21:14:17 GMT  
-		Size: 203.0 MB (203007311 bytes)  
+	-	`sha256:3dadccc568fe5d4c5ee73ac87a3db34fdbad4ddb1f60cbf230d498f7cca9e21b`  
+		Last Modified: Fri, 04 Dec 2026 03:13:44 GMT  
+		Size: 203.8 MB (203847306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cdb32ad60b4d2cdbfd775e9369b65dd4b8144a9145e1aec056673f61c7ce3e9`  
-		Last Modified: Mon, 23 Nov 2026 21:14:15 GMT  
-		Size: 55.9 MB (55887948 bytes)  
+	-	`sha256:f312dd73c3d909f12925facc491e75bcf2863da8b8ec607cde4611d9bea2b829`  
+		Last Modified: Fri, 04 Dec 2026 03:13:42 GMT  
+		Size: 55.9 MB (55887775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:6.4.3-amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:f928036a37923d7aa9a80b16c0892675dcee725c6d3540a4f4b2ba22f748388c
+$ docker pull swift@sha256:dd7f071b05fff9205a06559bd35a1da9065a49be9f2c19c618e834b95f527331
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.7 MB (7743876 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:111745b8ba6a26be0213bb1c210fca05b577e9ba6a17bad44b8ef24484fca131`
+-	Image ID: `sha256:f9237d0ff6c893b06637d13edbe81453ff220d9a20cba77527e7230bd84ed6ae`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1376f899a88fc47dd23d85122acc1b5d115bc98dd447b73f82e5d8a6e2a89d02`  
-		Last Modified: Mon, 23 Nov 2026 21:14:13 GMT  
+	-	`sha256:38da540ca5a5c435a58135cc00072c405e057f4d7a11a352c31319adb2365d40`  
+		Last Modified: Fri, 04 Dec 2026 03:13:40 GMT  
 		Size: 7.7 MB (7730623 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d177160d5ba9f289f2481c272d2c0b8a9e1a40d23c46682b6432b5b75baae9e7`  
-		Last Modified: Mon, 23 Nov 2026 21:14:12 GMT  
+	-	`sha256:246b7c8e4daad6345564b07bf056850b6e37f26aaf2736bea0e712d4d57123d3`  
+		Last Modified: Fri, 04 Dec 2026 03:13:39 GMT  
 		Size: 13.3 KB (13253 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -27153,7 +27153,7 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ## `swift:amazonlinux2023`
 
 ```console
-$ docker pull swift@sha256:1f418f207cc24f1444e007f789bc67ce796b20d9ad76ce7bd80e19c3aaf952a6
+$ docker pull swift@sha256:97628aa28dab9f1dbe03b8f5ae7c78a0af05f71584b2217bc4f8ad0a34a773bc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27166,189 +27166,189 @@ $ docker pull swift@sha256:1f418f207cc24f1444e007f789bc67ce796b20d9ad76ce7bd80e1
 ### `swift:amazonlinux2023` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:7e5ef5c9795e09454c5b5412ee1d1fe42ab87e8566fa971224b627e88b771e4f
+$ docker pull swift@sha256:09288e5fce6fdbd0b4d18e139121a8f432fee8af920450b478458de162e1691f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1594952917 bytes)**  
+-	Total Size: **1.6 GB (1595754666 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03d5818d1291a653bf4afade9f389df9335d610006173ed294e3fcd411f74ad4`
+-	Image ID: `sha256:56597fd703bd04584784f3defa601c202eeb23c1c75be2c5492e902c125699b3`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:29 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:29 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:29 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:38 GMT
+# Fri, 04 Dec 2026 03:12:49 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:16 GMT
+# Fri, 04 Dec 2026 03:13:27 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:16 GMT
+# Fri, 04 Dec 2026 03:13:27 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN swift --version # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08a13fad3cefa529b4c7b6900eb748f9a71f2c6613b73c327f3b5631a579ffbe`  
-		Last Modified: Mon, 23 Nov 2026 21:16:08 GMT  
-		Size: 325.2 MB (325197951 bytes)  
+	-	`sha256:d07562d7691d8f3ec0e88eac3ed56e15ec92f3d3fd2d1216f90f440aa2594b6e`  
+		Last Modified: Fri, 04 Dec 2026 03:16:15 GMT  
+		Size: 326.0 MB (325998930 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c283d848609a9eeb08186d4bda31657a0cbe7c9443a4660f38f34aa690e4875b`  
-		Last Modified: Mon, 23 Nov 2026 21:15:51 GMT  
-		Size: 33.0 MB (33031320 bytes)  
+	-	`sha256:1b6d1079d76230de3ec209080ddc88d22488de4e692f37df290123c24ee25151`  
+		Last Modified: Fri, 04 Dec 2026 03:16:11 GMT  
+		Size: 33.0 MB (33031426 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:9a7adc310e8d0b05860bbfd1d7cd129f6b2f38c46ec7952ded9f920643e666ab`  
 		Last Modified: Fri, 20 Nov 2026 20:12:08 GMT  
 		Size: 1.2 GB (1182158303 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8edf9e9feda7698f97d77286dbe2417545d8dad7d8f9f241af514774904fae02`  
-		Last Modified: Mon, 23 Nov 2026 21:15:47 GMT  
-		Size: 174.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `swift:amazonlinux2023` - unknown; unknown
-
-```console
-$ docker pull swift@sha256:fa28fa6e1c1bf9920e123ce90d4f592fbc2b74190ced140c964df72aa82ed6fc
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.1 MB (15096412 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9205be3330fc8f2b82595b14a2abb87e53486ca0fea71c78cfa9a1216d7238bb`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:12ef39b14ec71216fcad7f9bcd9bc06fb4e2c118899e30ef55e6940f5bcfd3dc`  
-		Last Modified: Mon, 23 Nov 2026 21:15:48 GMT  
-		Size: 15.1 MB (15080169 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:7869a84d0b2db17c60652cc060dbd57102997ebf2f46064ae36bb472756d0ea0`  
-		Last Modified: Mon, 23 Nov 2026 21:15:47 GMT  
-		Size: 16.2 KB (16243 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `swift:amazonlinux2023` - linux; arm64 variant v8
-
-```console
-$ docker pull swift@sha256:b7bf10f95cb881027fb60cc43d7e9bfc86d6c933f6dcf6ae7e17c0b4519ab40f
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.6 GB (1577168713 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b6f6ffb3c274bc3b6ab8b3cbcff759d875366a920f1737866fdec777bff01515`
--	Default Command: `["\/bin\/bash"]`
-
-```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
-COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
-CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:06 GMT
-LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:06 GMT
-LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:06 GMT
-RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
-# Mon, 23 Nov 2026 21:13:17 GMT
-RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:13:17 GMT
-ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:17 GMT
-ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:55 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
-# Mon, 23 Nov 2026 21:13:55 GMT
-# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-RUN swift --version # buildkit
-```
-
--	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:782a5b33e5e07f2c8c3b1df3f8acbd747ecf774ba60d999985ff2a245a6fb85b`  
-		Last Modified: Mon, 23 Nov 2026 21:16:33 GMT  
-		Size: 316.0 MB (315975114 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5a8575134a11803f811a73eafe82f789e3959174a34f8de34ace59f237afa3`  
-		Last Modified: Mon, 23 Nov 2026 21:16:27 GMT  
-		Size: 32.7 MB (32680683 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a81b7135af895ac8618859395e975ea578aff808a0fdd4005126e3f42c7f964d`  
-		Last Modified: Fri, 20 Nov 2026 20:07:51 GMT  
-		Size: 1.2 GB (1175063159 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be7f295eef3fdf2a74dd3cf1c2e59cc3ddb0958475d5f9e20277d7d788779d8f`  
-		Last Modified: Mon, 23 Nov 2026 21:16:26 GMT  
+	-	`sha256:693832ec14fc20cfb82bab9f753fbd5ba236057cc40787b0fe79ef4fdbb776e8`  
+		Last Modified: Fri, 04 Dec 2026 03:16:09 GMT  
 		Size: 173.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:amazonlinux2023` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:d1a5ec65a259909cc8f40d47263a1904f3c45e55b2234a291e0912eebf6c8880
+$ docker pull swift@sha256:660d3cbf30c43cd4762c989cb31b7acb10b75ee583dce755d99a90cea85bb1fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.0 MB (14966602 bytes)**  
+-	Total Size: **15.1 MB (15096412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:575a7cc23214b55a059d6ff91366b6616b3651cb2154476a2f4a62bba975e53c`
+-	Image ID: `sha256:217237be573b7385712554a34794febc30e6059dc3fdffbf804cc2854761b03f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:949b1320e001210f7269aba820cf14f6260ebf48dc6f025ae8d0678aa5b1de7b`  
-		Last Modified: Mon, 23 Nov 2026 21:16:27 GMT  
+	-	`sha256:6310fef75332cf270540444aeee76fe0a0b5f68e71e797e134154303df7a15c9`  
+		Last Modified: Fri, 04 Dec 2026 03:16:10 GMT  
+		Size: 15.1 MB (15080169 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:0523477b85c170d370233f4c0c614a061e196ed157a72cdabf2f1dad8a1dd2c6`  
+		Last Modified: Fri, 04 Dec 2026 03:16:09 GMT  
+		Size: 16.2 KB (16243 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `swift:amazonlinux2023` - linux; arm64 variant v8
+
+```console
+$ docker pull swift@sha256:bb63751cef0ab94e30f570f989bfd79e20866e4489470e381141b959a5bfcea3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **1.6 GB (1578020350 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:238f993a5b6c2efd18792c08004e7682d2a580b7f0d914688408a8642f4f786f`
+-	Default Command: `["\/bin\/bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:08:12 GMT
+COPY /rootfs/ / # buildkit
+# Fri, 04 Dec 2026 02:08:12 GMT
+CMD ["/bin/bash"]
+# Fri, 04 Dec 2026 03:12:40 GMT
+LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
+# Fri, 04 Dec 2026 03:12:40 GMT
+LABEL description=Docker Container for the Swift programming language
+# Fri, 04 Dec 2026 03:12:40 GMT
+RUN dnf -y install   binutils   gcc   git   unzip   glibc-static   gzip   libbsd   libcurl-devel   libedit   libicu   libstdc++-static   libuuid   libxml2-devel   openssl-devel   tar   tzdata # buildkit
+# Fri, 04 Dec 2026 03:12:51 GMT
+RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_PLATFORM=amazonlinux2023
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_BRANCH=swift-6.4.3-release
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_VERSION=swift-6.4.3-RELEASE
+# Fri, 04 Dec 2026 03:12:51 GMT
+ARG SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:12:51 GMT
+ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+# Fri, 04 Dec 2026 03:13:29 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && echo $SWIFT_BIN_URL     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && tar -xzf swift.tar.gz --directory / --strip-components=1     && chmod -R o+r /usr/lib/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
+# Fri, 04 Dec 2026 03:13:30 GMT
+# ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
+RUN swift --version # buildkit
+```
+
+-	Layers:
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8e5f6e68e27bbb468a520ce1c08299348ddebdac9497e7a0b40f0d5f5cca7025`  
+		Last Modified: Fri, 04 Dec 2026 03:16:05 GMT  
+		Size: 316.8 MB (316826993 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9ca57bf998916a4baeb05dce1ab6064f7abfe8142f0df0b7054ca8a92f81053a`  
+		Last Modified: Fri, 04 Dec 2026 03:16:01 GMT  
+		Size: 32.7 MB (32680657 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a81b7135af895ac8618859395e975ea578aff808a0fdd4005126e3f42c7f964d`  
+		Last Modified: Fri, 20 Nov 2026 20:07:51 GMT  
+		Size: 1.2 GB (1175063159 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:688fafcdd86fbe65a2f78eb47f2ebf732c3e6e6b7effb25363d07668110a2551`  
+		Last Modified: Fri, 04 Dec 2026 03:15:59 GMT  
+		Size: 172.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `swift:amazonlinux2023` - unknown; unknown
+
+```console
+$ docker pull swift@sha256:5672b1fd852828f0481756a29e3f64b70e234d9b75a5a460fbece0b8a0530646
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **15.0 MB (14966601 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6569d6870e8da7abd10987d8c1de442788f2d709b2b67caef3be77cbfee0c698`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:c3a2a5deb253aecc094ef45b0924d294e065f644ca712fd93c7c71517fbc63ba`  
+		Last Modified: Fri, 04 Dec 2026 03:16:00 GMT  
 		Size: 15.0 MB (14950222 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2fb1b61dc63fab07edc960acb2a208cfb64779a5acc85f8efd3a7ef1f4b7c217`  
-		Last Modified: Mon, 23 Nov 2026 21:16:26 GMT  
-		Size: 16.4 KB (16380 bytes)  
+	-	`sha256:7d94ee1bebcbc8e53121ae987afae62aea4c4944c822446cf97a73dc5fd08963`  
+		Last Modified: Fri, 04 Dec 2026 03:15:59 GMT  
+		Size: 16.4 KB (16379 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `swift:amazonlinux2023-slim`
 
 ```console
-$ docker pull swift@sha256:05cfeb2e36d3cd2652ce672bcf888a57d00a1d54ef55c059bbe19f41f381475a
+$ docker pull swift@sha256:8322eb04aab706c6e6b49dafa9297921c18f71c9ee533165e720ad636d8a208c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27361,158 +27361,158 @@ $ docker pull swift@sha256:05cfeb2e36d3cd2652ce672bcf888a57d00a1d54ef55c059bbe19
 ### `swift:amazonlinux2023-slim` - linux; amd64
 
 ```console
-$ docker pull swift@sha256:4d1d28fd9a89002be834a8e43bece34d5ba7d7ac9376589f2cb781f6ef74e70e
+$ docker pull swift@sha256:fcd703c3bf0512533a1574a962fb9b7a531eb0ff1ee00814f8dbbee57645c375
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **316.1 MB (316138984 bytes)**  
+-	Total Size: **316.9 MB (316941207 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b14c82278a3c20537a003099db3193267d443380e44eb8159937e7c60994d8d5`
+-	Image ID: `sha256:e55bafed1ba5fde8b438cc352a4afcdf94126ac4f31bf849333f4b535021adf0`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:44 GMT
+# Fri, 04 Dec 2026 02:08:38 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:12:36 GMT
+# Fri, 04 Dec 2026 03:09:54 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:13 GMT
+# Fri, 04 Dec 2026 03:10:32 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:07 GMT  
-		Size: 54.6 MB (54565169 bytes)  
+	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
+		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
+		Size: 54.6 MB (54565834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:234263c3d49b630f609bd7a5d5566fae8c9c27ba8961666d64f90433cb43195c`  
-		Last Modified: Mon, 23 Nov 2026 21:13:38 GMT  
-		Size: 205.1 MB (205078783 bytes)  
+	-	`sha256:f715918230cd85a8b39559f06e92f89dc8e3e5a687415102f17fc5f6efb94f42`  
+		Last Modified: Fri, 04 Dec 2026 03:10:58 GMT  
+		Size: 205.9 MB (205880201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:88824d87d0c29d7df484058f87af3f901009bfdda5b9c48e68f2887501a604e6`  
-		Last Modified: Mon, 23 Nov 2026 21:13:35 GMT  
-		Size: 56.5 MB (56495032 bytes)  
+	-	`sha256:fd2c1232422f0cc180bf68170d22fecc70160b4eff18368ee933b77c3e20a67c`  
+		Last Modified: Fri, 04 Dec 2026 03:10:55 GMT  
+		Size: 56.5 MB (56495172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:de362b0b9c7f15bb564b5b7f81f6f59c039196b622cd6f233606767a1440c300
+$ docker pull swift@sha256:837584f1f9f2b6ff9f6f99e89461282d2187d1a19266bc4a730db53db61e8132
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.7 MB (7744261 bytes)**  
+-	Total Size: **7.7 MB (7744262 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b57792a6a2978e4a0f655fb8a4735dd35d3cfc663617a1b89297187e9c4f6568`
+-	Image ID: `sha256:35359667220309fac67de6a02fe1121a2096e1550d875575b134148397880d8c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3684c445f7ce920aef2d44c357a5cf8e4404510de2942516c968e488d6946ef5`  
-		Last Modified: Mon, 23 Nov 2026 21:13:33 GMT  
+	-	`sha256:b746c435705bae1b1a3e0c13ba2f46185a7f957fca9a8f2b75a4893133bf8198`  
+		Last Modified: Fri, 04 Dec 2026 03:10:53 GMT  
 		Size: 7.7 MB (7731116 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97ce718f8701a8fbabdbce48bb127c4f66618a3d1665a60bc3b0494afe831470`  
-		Last Modified: Mon, 23 Nov 2026 21:13:33 GMT  
-		Size: 13.1 KB (13145 bytes)  
+	-	`sha256:79e33b36f50017a3e2f9b4800f0c51ed04596dace3c7058b921001bb708ea8d2`  
+		Last Modified: Fri, 04 Dec 2026 03:10:53 GMT  
+		Size: 13.1 KB (13146 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `swift:amazonlinux2023-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull swift@sha256:ceb95f0e1b9ced1235665db46a60c9e8c97e4d406a6207c32749b823aaedfa7e
+$ docker pull swift@sha256:6f41cfd532f235bde1912fa9429eadb0981131fe23bb4e7843c34efefbb830f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **312.3 MB (312344843 bytes)**  
+-	Total Size: **313.2 MB (313184450 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b617eb79ff34cb6dc21624b16d1ae96ab3032537dc55e15d945b97bef1736fd6`
+-	Image ID: `sha256:50631000ad778d15ffd4093de42b166f791aec25a9a9d1d10f7ae2f5cbaa79d5`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 23 Nov 2026 20:27:50 GMT
+# Fri, 04 Dec 2026 02:08:12 GMT
 CMD ["/bin/bash"]
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 LABEL description=Docker Container for the Swift programming language
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_PLATFORM=amazonlinux2023
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_BRANCH=swift-6.4.3-release
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_VERSION=swift-6.4.3-RELEASE
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ARG SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 ENV SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
-# Mon, 23 Nov 2026 21:13:07 GMT
+# Fri, 04 Dec 2026 03:12:39 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN dnf -y swap gnupg2-minimal gnupg2-full # buildkit
-# Mon, 23 Nov 2026 21:13:51 GMT
+# Fri, 04 Dec 2026 03:13:18 GMT
 # ARGS: SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F SWIFT_PLATFORM=amazonlinux2023 SWIFT_BRANCH=swift-6.4.3-release SWIFT_VERSION=swift-6.4.3-RELEASE SWIFT_WEBROOT=https://download.swift.org
 RUN set -e;     ARCH_NAME="$(rpm --eval '%{_arch}')";     url=;     case "${ARCH_NAME##*-}" in         'x86_64')             OS_ARCH_SUFFIX='';             ;;         'aarch64')             OS_ARCH_SUFFIX='-aarch64';             ;;         *) echo >&2 "error: unsupported architecture: '$ARCH_NAME'"; exit 1 ;;     esac;     SWIFT_WEBDIR="$SWIFT_WEBROOT/$SWIFT_BRANCH/$(echo $SWIFT_PLATFORM | tr -d .)$OS_ARCH_SUFFIX"     && SWIFT_BIN_URL="$SWIFT_WEBDIR/$SWIFT_VERSION/$SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX.tar.gz"     && SWIFT_SIG_URL="$SWIFT_BIN_URL.sig"     && export GNUPGHOME="$(mktemp -d)"     && curl -fsSL "$SWIFT_BIN_URL" -o swift.tar.gz "$SWIFT_SIG_URL" -o swift.tar.gz.sig     && gpg --batch --quiet --keyserver keyserver.ubuntu.com --recv-keys "$SWIFT_SIGNING_KEY"     && gpg --batch --verify swift.tar.gz.sig swift.tar.gz     && dnf -y install tar gzip     && tar -xzf swift.tar.gz --directory / --strip-components=1         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/lib/swift/linux         $SWIFT_VERSION-$SWIFT_PLATFORM$OS_ARCH_SUFFIX/usr/libexec/swift/linux     && chmod -R o+r /usr/lib/swift /usr/libexec/swift     && rm -rf "$GNUPGHOME" swift.tar.gz.sig swift.tar.gz # buildkit
 ```
 
 -	Layers:
-	-	`sha256:62711447613af73845fe4b926dc28861a2a18989ecfb587cccb3bc0db1161665`  
-		Last Modified: Fri, 20 Nov 2026 20:24:19 GMT  
-		Size: 53.4 MB (53449584 bytes)  
+	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
+		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
+		Size: 53.4 MB (53449369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70a805176888ce55abfef719dfdb0ed25d4fe5b4a53d77299cc4f1457d83d926`  
-		Last Modified: Mon, 23 Nov 2026 21:14:17 GMT  
-		Size: 203.0 MB (203007311 bytes)  
+	-	`sha256:3dadccc568fe5d4c5ee73ac87a3db34fdbad4ddb1f60cbf230d498f7cca9e21b`  
+		Last Modified: Fri, 04 Dec 2026 03:13:44 GMT  
+		Size: 203.8 MB (203847306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cdb32ad60b4d2cdbfd775e9369b65dd4b8144a9145e1aec056673f61c7ce3e9`  
-		Last Modified: Mon, 23 Nov 2026 21:14:15 GMT  
-		Size: 55.9 MB (55887948 bytes)  
+	-	`sha256:f312dd73c3d909f12925facc491e75bcf2863da8b8ec607cde4611d9bea2b829`  
+		Last Modified: Fri, 04 Dec 2026 03:13:42 GMT  
+		Size: 55.9 MB (55887775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swift:amazonlinux2023-slim` - unknown; unknown
 
 ```console
-$ docker pull swift@sha256:f928036a37923d7aa9a80b16c0892675dcee725c6d3540a4f4b2ba22f748388c
+$ docker pull swift@sha256:dd7f071b05fff9205a06559bd35a1da9065a49be9f2c19c618e834b95f527331
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.7 MB (7743876 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:111745b8ba6a26be0213bb1c210fca05b577e9ba6a17bad44b8ef24484fca131`
+-	Image ID: `sha256:f9237d0ff6c893b06637d13edbe81453ff220d9a20cba77527e7230bd84ed6ae`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1376f899a88fc47dd23d85122acc1b5d115bc98dd447b73f82e5d8a6e2a89d02`  
-		Last Modified: Mon, 23 Nov 2026 21:14:13 GMT  
+	-	`sha256:38da540ca5a5c435a58135cc00072c405e057f4d7a11a352c31319adb2365d40`  
+		Last Modified: Fri, 04 Dec 2026 03:13:40 GMT  
 		Size: 7.7 MB (7730623 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d177160d5ba9f289f2481c272d2c0b8a9e1a40d23c46682b6432b5b75baae9e7`  
-		Last Modified: Mon, 23 Nov 2026 21:14:12 GMT  
+	-	`sha256:246b7c8e4daad6345564b07bf056850b6e37f26aaf2736bea0e712d4d57123d3`  
+		Last Modified: Fri, 04 Dec 2026 03:13:39 GMT  
 		Size: 13.3 KB (13253 bytes)  
 		MIME: application/vnd.in-toto+json
 
