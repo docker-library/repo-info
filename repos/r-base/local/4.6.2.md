@@ -861,20 +861,13 @@ Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`)
 
 - `MIT`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris expat=2.11.0-1
-'http://deb.debian.org/debian/pool/main/e/expat/expat_2.11.0-1.dsc' expat_2.11.0-1.dsc 1977 SHA256:2a206f0229fb60ecc35675e0a78a8e94213a1d09c4777f905851b37ab2462aa5
-'http://deb.debian.org/debian/pool/main/e/expat/expat_2.11.0.orig.tar.gz' expat_2.11.0.orig.tar.gz 8519306 SHA256:4b85df712560046e50a272887c0d558ad0c58528dd49fd40cae3630993d4e813
-'http://deb.debian.org/debian/pool/main/e/expat/expat_2.11.0-1.debian.tar.xz' expat_2.11.0-1.debian.tar.xz 14604 SHA256:e2d54528a3f2dbc534cdf918b4b7933cf47b81c2dfe69bae5f15a1c471db8748
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/expat/2.11.0-1/
 
-- https://sources.debian.net/src/expat/2.11.0-1/ (for browsing the source)
-- https://sources.debian.net/src/expat/2.11.0-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/expat/2.11.0-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `findutils=4.11.0-3`
 
