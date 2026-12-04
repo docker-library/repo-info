@@ -4,14 +4,14 @@
 
 -	[`alpine:20261128`](#alpine20261128)
 -	[`alpine:3`](#alpine3)
--	[`alpine:3.21`](#alpine321)
--	[`alpine:3.21.10`](#alpine32110)
 -	[`alpine:3.22`](#alpine322)
 -	[`alpine:3.22.8`](#alpine3228)
 -	[`alpine:3.23`](#alpine323)
 -	[`alpine:3.23.8`](#alpine3238)
 -	[`alpine:3.24`](#alpine324)
 -	[`alpine:3.24.4`](#alpine3244)
+-	[`alpine:3.25`](#alpine325)
+-	[`alpine:3.25.0`](#alpine3250)
 -	[`alpine:edge`](#alpineedge)
 -	[`alpine:latest`](#alpinelatest)
 
@@ -431,7 +431,7 @@ $ docker pull alpine@sha256:8407eed85e1710c1de25e817a0735710c175a7a88dd8d0ba0fcc
 ## `alpine:3`
 
 ```console
-$ docker pull alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+$ docker pull alpine@sha256:00bf191114badd78fb4f7e6bf660e95a73979d7c7dffe2a36b4a089ccbc017c8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -456,291 +456,291 @@ $ docker pull alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229
 ### `alpine:3` - linux; amd64
 
 ```console
-$ docker pull alpine@sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b
+$ docker pull alpine@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3853673 bytes)**  
+-	Total Size: **3.9 MB (3870084 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ea06e4cb95e726ea6c6cc4377570ac4c4050d78710004cbd631ca809daf7e8e`
+-	Image ID: `sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:3` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:7d08e6cd44b4e0c144e32a527544890794b73795ad1e8d60bfd8578e3eccf79d
+$ docker pull alpine@sha256:61f2e278060af17caaf45d54eb496fac2b484a4893fce82c1b6128688aeee472
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **85.3 KB (85312 bytes)**  
+-	Total Size: **85.3 KB (85313 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0ae34b588cec145d749ed4af486aa27f38dc2afff4787696f6e935327e41204f`
+-	Image ID: `sha256:9777a185c58592c6ca840ef200767ce0b6b2d23bddaec814fa23b917f6b3a4d8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c35a7d82b8fa9d20b8bd2dc4185ab007ffaf5cc0b2a2a8c99b9c510d9b65ede5`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 79.7 KB (79673 bytes)  
+	-	`sha256:06dcde07a92d13faf0c90c1191c3bb3140bbe947aeb38aa376628bedfdbb9699`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 79.7 KB (79675 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:86ff264fe568bb37a5441a99bf4620faecbf6095be7f43f3d076209594a51d7c`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 5.6 KB (5639 bytes)  
+	-	`sha256:468952b8c753822b0f3014f92d0a4e9c82b8e9df139dccc1b2da830a2cfd9d8c`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 5.6 KB (5638 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:3` - linux; arm variant v6
 
 ```console
-$ docker pull alpine@sha256:24744e247e00c323a54ca655da31f3ac39761bab0247939599b711d7f7a4b0e3
+$ docker pull alpine@sha256:013d4b1f958cb9e97fae0fd22c00403e65cba2fcac67b9d11388a05c4a0a0b48
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3558401 bytes)**  
+-	Total Size: **3.6 MB (3578204 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db049706ffc44f49ff26126360e36000578a613b0e917a46e147fe36b3467a68`
+-	Image ID: `sha256:36b4667c5772366cb1feda308902faef4dc9a04d5352f0ab5c935d7d8e6ed7bf`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:bbbd9a2247710d6d877faf0dc146019901aef9271f5acb2dfc6fd59a9f3d0916`  
-		Last Modified: Thu, 05 Nov 2026 18:00:37 GMT  
-		Size: 3.6 MB (3558401 bytes)  
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:3` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:b16eeb9f9ae2b453e49d0edfa13ac7380ec35d18571d78913430f608fc695730
+$ docker pull alpine@sha256:c75c9804b507710cb653b328aad66885e9abe084a4da74be6890fe432bdc16d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.5 KB (5465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3552d4c5a3f6b803865cb82c4bbe96e6552015c66f12aa4dc0b0fb7bb67e0f36`
+-	Image ID: `sha256:7dacc88fc04b8967f5fc918657174b54fd44cab8294734f45f375be1d2013e73`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8f3e649c5743d9d7f6223453a7c07dfaf19660816e120b7200dad7e5ab97c1a7`  
-		Last Modified: Thu, 05 Nov 2026 18:00:37 GMT  
+	-	`sha256:4120e1dd6a15bb1c9b91660eea1314ba851dd0fcbbaabcc353c99f54c95bb84c`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
 		Size: 5.5 KB (5465 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:3` - linux; arm variant v7
 
 ```console
-$ docker pull alpine@sha256:d8d3f7634d0afcb22c20139248d0255a89cf7807c2e96a7c7ff0ab0217ef557b
+$ docker pull alpine@sha256:2589c13df8c95f86ae29ee05de363a64e5e54349b4b8ba7e9c7b0f7b5e61d827
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3267733 bytes)**  
+-	Total Size: **3.3 MB (3285517 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:390f3e9f432cdd3f97e5f5c82bd4a2c0425ace0bb244bfaca43a4ae1f602be21`
+-	Image ID: `sha256:3cd09b5622ed7e70205c90f45fa163fe724dc63445cd57c0735d0664dc462c45`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:65a28aac190acedef9641ef1fe0a534d87761f771c07944b54d40fcab2536913`  
-		Last Modified: Thu, 05 Nov 2026 18:00:41 GMT  
-		Size: 3.3 MB (3267733 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:3` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:a4021206f4729fc6559f2c145d14a847950c51bae692aae19a1a0809b1932618
+$ docker pull alpine@sha256:829fdd32033e7e695cd1cb33a9d7a3d47ab5d988428bb340f62a624c087e4c53
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84739 bytes)**  
+-	Total Size: **84.7 KB (84741 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b4c51de9a5dd9596fee5aa8113b4815a446b6713b44bda8c0433559e61d1c723`
+-	Image ID: `sha256:0ce5036abeac3f7c9393bb84eeea8618679480067e8dda32cbae4d1c62092dbd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:20eb70f3e38bd7d0fdb67939af088722da7f6a8da5966158714f22dd10efca51`  
-		Last Modified: Thu, 05 Nov 2026 18:00:40 GMT  
-		Size: 79.1 KB (79059 bytes)  
+	-	`sha256:3cb26d16d3c9cbd30e2c336963badec6bed2cdbd5b551aaabef21ff7d38ee62b`  
+		Last Modified: Fri, 04 Dec 2026 01:22:29 GMT  
+		Size: 79.1 KB (79061 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:60a4f49fdbbd0b23ec51407965507a11560b7563cbd951188eca1dd0ef989262`  
-		Last Modified: Thu, 05 Nov 2026 18:00:41 GMT  
+	-	`sha256:09cf0d99f304420f30065b622e547b109f7cabd99f8acc9a144fc38f803516de`  
+		Last Modified: Fri, 04 Dec 2026 01:22:29 GMT  
 		Size: 5.7 KB (5680 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:3` - linux; arm64 variant v8
 
 ```console
-$ docker pull alpine@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29
+$ docker pull alpine@sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4190595 bytes)**  
+-	Total Size: **4.2 MB (4205320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:abbc135a7d3909a5eb6a56aac4c769cf15be025e3c9e226b8660f2b2b378158b`
+-	Image ID: `sha256:1c3ba173e3fb1617630b113a9388a568220cb505b52e5b356d637105925ea999`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:3` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:a6c23a452c7d7f36da4f4b7182df68f10e1beaa8e90e0cf65948abc2f039682c
+$ docker pull alpine@sha256:7d6422d8b3eb0fdd35caceccf4d59845f269cd46d316d73ff96f18064300a9da
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.8 KB (84785 bytes)**  
+-	Total Size: **84.8 KB (84787 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f34c337a9659de743c02592bb1cef59f708e3233933d4ade64b7e1c640c778b2`
+-	Image ID: `sha256:a4f2f1a1d38ea2188f05e4fbb7885bbc03965e1ab938cff32c90a95a65971b97`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:417332e4182ffbb69789e3de367505193aa991ab9f5d9543ac78a133b2fb3e0e`  
-		Last Modified: Thu, 05 Nov 2026 18:00:40 GMT  
-		Size: 79.1 KB (79079 bytes)  
+	-	`sha256:f9bb1b4e8e518b967d010a9b62693720212d0b6f7cde3d760c0fc0657c7a5f96`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 79.1 KB (79081 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a1c67c46f05af072c7c7ca1d2047e070597154393f23298f37c6b00fe183dd61`  
-		Last Modified: Thu, 05 Nov 2026 18:00:39 GMT  
+	-	`sha256:bc9f99a646959cf3dacd15d745583651e58b4515e30277a5d41868795a4c6386`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
 		Size: 5.7 KB (5706 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:3` - linux; 386
 
 ```console
-$ docker pull alpine@sha256:55d68c85222dd92297b0f8885354739d89f0dc17fc2f903c49dc1d9c129c3d6a
+$ docker pull alpine@sha256:4161e7fa1f9c7291989509793408a17e5b39a562b65f875d73a61eade273c17e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3680361 bytes)**  
+-	Total Size: **3.7 MB (3693956 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:acf1d0ea6c9b8583cddb5b33d96ba050d5c65c2a3e846aeeccd4eb7882ad6139`
+-	Image ID: `sha256:9f74b89a0523ea0416bf6aa81da2a805c68f53a827ea49627c1f6cabce8bb1b2`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:36 GMT
-ADD alpine-minirootfs-3.24.4-x86.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:36 GMT
+# Fri, 04 Dec 2026 01:22:23 GMT
+ADD alpine-minirootfs-3.25.0-x86.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:23 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:06411751d8457a2918efa7465118355ef368f933fb66e52d872db258f1e92e7e`  
-		Last Modified: Thu, 05 Nov 2026 18:00:44 GMT  
-		Size: 3.7 MB (3680361 bytes)  
+	-	`sha256:087fcfd3da7821e5b3b14d6b59db37bd9ab9b54f578dedce1b58bdcd98c5b158`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 3.7 MB (3693956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:3` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:b6c7377e1fb8b3405e336a3781eb29282da302d25dc2211de32cb97b77f99219
+$ docker pull alpine@sha256:a2b62d1e144eb475b8558b20817a4559d61ec79430ba66f1d9eb6f0489c90d75
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **85.2 KB (85248 bytes)**  
+-	Total Size: **85.2 KB (85250 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:791f67d49e44f7d3c8e4b5e5eda9b895e7f3e55f402076ba5e7222acf1fc8f3d`
+-	Image ID: `sha256:dec16f66804382f726e994a4e2fd84fd0dfe9125c72643bd53e6cc87f0abaa9b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eabfd762c1d019a33d30b7fa66d897a20ed0bccb81f6973414cfa99506e4d307`  
-		Last Modified: Thu, 05 Nov 2026 18:00:43 GMT  
-		Size: 79.6 KB (79648 bytes)  
+	-	`sha256:e13054cb615ad4056bfbdd362f3c7966eb776546b0269ba200a136617f91815e`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 79.7 KB (79650 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:17150332ccbf3ea5579cd2d8281583f93b5e46ad57f875f2f5a57c5a62cbd2cf`  
-		Last Modified: Thu, 05 Nov 2026 18:00:44 GMT  
+	-	`sha256:76c93b537841643b048aa51f02fc3a1e8a35964c2eec45747596df5592dc36bb`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
 		Size: 5.6 KB (5600 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:3` - linux; ppc64le
 
 ```console
-$ docker pull alpine@sha256:7ed963991a76f3bec91d6d651756adc85b4f15d6c3465c2abb1a5ff8f6660a92
+$ docker pull alpine@sha256:b13a7855da906c85166e5ba4028759397f8bf6e94cead6c64a8f8e32b0c5e214
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3821920 bytes)**  
+-	Total Size: **3.8 MB (3837217 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3c37b748243bc76f86d7175b83b5cc9e55c57f228370e3d94086fc11f549c63b`
+-	Image ID: `sha256:8e8616eda77e4072a643ff4d7eed157b4911d76c6f3ad064af5fb77a5cb88e1f`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:43:48 GMT
-ADD alpine-minirootfs-3.24.4-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:43:48 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:63173c91ecfa1a1b450c7163702444fba0c00b8e569a0f194cae56e03a995608`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 3.8 MB (3821920 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:3` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:e801e0d9a9b24e8f4df5c57e7fa3b18d9db0382192608218c3408130e98b4ae7
+$ docker pull alpine@sha256:4d04553a13e4111574ab357212c5108e8d374259abff6bd818fbcf63edcdf32f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84731 bytes)**  
+-	Total Size: **84.7 KB (84732 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8f2b3df5d1cb0b906d03e39c27fe9f4592212d3fea861cfd000b1b56199db758`
+-	Image ID: `sha256:925defa492cd203484fa5a8b442512bb2337ad4da8819be89efcc5d2164f8f5f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eec48c42127c241812903ccaafc03c4ca906a325b7b59f2b76f343ca55526f5f`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 79.1 KB (79056 bytes)  
+	-	`sha256:89f04cc18509bdeccf9034134ab53ec93cfafb4b119c5d742354ef607035a947`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 79.1 KB (79058 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2de6bd84afde824f92828b9183ff7a5d64b74d4c0ed3fac525b52664035174d2`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 5.7 KB (5675 bytes)  
+	-	`sha256:6eb6db4ae7b1f4ce97ae015c224dac71208755d7432a65648e28eeba60e5383f`  
+		Last Modified: Fri, 04 Dec 2026 01:46:39 GMT  
+		Size: 5.7 KB (5674 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:3` - linux; riscv64
@@ -795,876 +795,50 @@ $ docker pull alpine@sha256:fea153bb426ba622499213c6afbcde5916f7d317e6878587a7ce
 ### `alpine:3` - linux; s390x
 
 ```console
-$ docker pull alpine@sha256:5731f4bc195f1efc2807ea6a33a2d2bc0f5abbf5bfb799269129f67560209c22
+$ docker pull alpine@sha256:b4f721eeb9e031d0426e4d6d64f6ab523e8c58bbe97c20cfeb98b0a034b50e95
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3720670 bytes)**  
+-	Total Size: **3.7 MB (3729409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b1d8ce8a6fbdea8480673d3a362695250dd808cf3d5d4d92f1ed306108961d1e`
+-	Image ID: `sha256:eb9de16b6c80587b9e718cd7972f4d87e7f1653816b04c9579291ca0c5f91ed6`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:3` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:170ea228efe7cb3d9da56b8ba96d6abe734c62339c3dfcf00ca733289501bdb7
+$ docker pull alpine@sha256:465b6542fd7374efa68bb93818379b2e1cfa7c30a34982ce7b231a6172540f7d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84657 bytes)**  
+-	Total Size: **84.7 KB (84659 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e2655bb5c33c32ab567bc24e895239066c6169101ff37875ca4c3ed7d4edda42`
+-	Image ID: `sha256:df02d3d5ae716b69a0b09850b7ae6fd453681fa823182d68b5c6a3a0e2133c87`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:189dec112c42a457cc12a157a252d448ba56d6979556f9218a5654f232fae21e`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 79.0 KB (79022 bytes)  
+	-	`sha256:dff2fc8365bba6ae45021f1094e88bb9cc26915364b70bbf0ee60cca19c56885`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 79.0 KB (79024 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4b0ca172a16e40e822df3b526ccd2efbc8069dbc60b816c8cf71af93a362a785`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
+	-	`sha256:a0e6d1681f7e297c05cab77f3a49a522f76ac0fe17b231d3715d7524a7582029`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
 		Size: 5.6 KB (5635 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `alpine:3.21`
-
-```console
-$ docker pull alpine@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 16
-	-	linux; amd64
-	-	unknown; unknown
-	-	linux; arm variant v6
-	-	unknown; unknown
-	-	linux; arm variant v7
-	-	unknown; unknown
-	-	linux; arm64 variant v8
-	-	unknown; unknown
-	-	linux; 386
-	-	unknown; unknown
-	-	linux; ppc64le
-	-	unknown; unknown
-	-	linux; riscv64
-	-	unknown; unknown
-	-	linux; s390x
-	-	unknown; unknown
-
-### `alpine:3.21` - linux; amd64
-
-```console
-$ docker pull alpine@sha256:2d8a11041a92082ba21e364dec73559ce44f1de69b60fa68315f6d3774e59117
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3625402 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e50d940e9d2c4d81e5b3506b2ed87bfc7e91267b36ff016eb4b4cb21c39a3331`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:0607f6b197f187dc7f74ce657f050010f3c580d9e2d562c9bac002578dc2a478
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84661 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0fdbef5493c4e7f7cb32fac200731bf15e4f7f664d0886fb1b58fceb5ef4bab4`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:3544a6103257f6a6faf34072458279c94f7e74e176afe8c12cba2420ca523b3c`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 79.6 KB (79605 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:55971c3da804e4e7ee4d336556c18bd06811732874469e1583616d3528e1b104`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 5.1 KB (5056 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21` - linux; arm variant v6
-
-```console
-$ docker pull alpine@sha256:d856fc949e41297738add58cff8e7d0f9f782c5907a2f942901a0452c8e0afc4
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3354205 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bfd30f26965a3b1282144063099c81f850329d4d3de12d822ea0f6875f22fd52`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:01:33 GMT
-ADD alpine-minirootfs-3.21.10-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:33 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:67d90dde067e1df9cd76cc9d7496ddc1d7c97048e6825d92a3d8d38f18b23d09`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.4 MB (3354205 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:d35a5063a5548e8949e5bb42510fe1b80fada83966da1009de45139467906303
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.9 KB (4866 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8b74fddde2280d265a1e381a26039b35db88fd2d43a751b9387cddf213b410ad`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:d259cd4229520c1a2ee39e1bd67e87fcfaf305ca070310ea80543dd16ca0d912`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 4.9 KB (4866 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21` - linux; arm variant v7
-
-```console
-$ docker pull alpine@sha256:b85f3f905a8354927a036d3d08a3dfd2f88719431290c88d5ab15f14b299451a
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3083812 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70fa5926e386d8633fa8d0bfdf21e57f878d68c39d49153ef506704b383a29cc`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:01:40 GMT
-ADD alpine-minirootfs-3.21.10-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:40 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:85669f45edf8a72af7311a13695486798f4b818553bd67e62603dbdc8199280b`  
-		Last Modified: Thu, 05 Nov 2026 18:01:46 GMT  
-		Size: 3.1 MB (3083812 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:a3dd8200e8cc2dab7714956a288cef1d346fcceb16706ca6034269638280524b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84706 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6e09fbb76b6d51cbf1a2427a7ce40ed44fbd4de239b97888e91a1982f1857fea`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:b9e13410db7ddba3bb355532e41830310cfb11d0b4fc2f3f312fceb700c47df5`  
-		Last Modified: Thu, 05 Nov 2026 18:01:46 GMT  
-		Size: 79.6 KB (79625 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:01bd7d81ad7b712eeddbc82edaaf781d96960b52495721d08edac68ed4fcb20e`  
-		Last Modified: Thu, 05 Nov 2026 18:01:46 GMT  
-		Size: 5.1 KB (5081 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21` - linux; arm64 variant v8
-
-```console
-$ docker pull alpine@sha256:e77b401c86e6d0651b12ca45dea812bdf6ffca3b6e16662b7c116180e56ec9f7
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.0 MB (3974423 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed2dcc5679354d1c17b64f71343e311652c575a6551bbce979eab00644a14eee`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:48 GMT
-ADD alpine-minirootfs-3.21.10-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:48 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:26089ff12bb135aa8812e1bf486b799444fdf6cac9f60bf694ac523fbb8ad19a`  
-		Last Modified: Thu, 05 Nov 2026 18:00:54 GMT  
-		Size: 4.0 MB (3974423 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:c12ba4557f0573bf76d50a3026785722d1ac76e12c58f8db0088e8ff3348efaf
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84739 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ece879da4929b6457dad0efe0d79dd267a3ed6e67fd27231e713b2b0300f457c`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:40a5ef3f0b2d9bc7e611cc5a192e4eed5cbf98ab037ee08a7abc4b9816fe4fa8`  
-		Last Modified: Thu, 05 Nov 2026 18:00:56 GMT  
-		Size: 79.6 KB (79637 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:5c0fef94180acfb6349b980447dabf708961be31a8344cd87bc76eb0cae89307`  
-		Last Modified: Thu, 05 Nov 2026 18:00:55 GMT  
-		Size: 5.1 KB (5102 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21` - linux; 386
-
-```console
-$ docker pull alpine@sha256:fdade7ad49193d2d47e6c569a490d784d743e21801977fa2554f95ce14d18523
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3448983 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cef4fa321f5fdd0352eede9130b675063848fb2ba5b8502140b9c0037b3e6e3a`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:01:35 GMT
-ADD alpine-minirootfs-3.21.10-x86.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:35 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:6942dce0c894407e88929f60b37f7d6eff011612d51a979fac30893b3c482ec6`  
-		Last Modified: Thu, 05 Nov 2026 18:01:40 GMT  
-		Size: 3.4 MB (3448983 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:fc7381ae960f548cd2276dc84361fb76c9987430466c7bf42ead43de7e052c29
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.6 KB (84617 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7e59fb01e42c81e50622fb458d3f867a5e3ab668fa52ef6c7d4c89c5346b6cfd`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:fcd8c67a322428369728619835ba033924d058d3d50ac629be711f266b1bed15`  
-		Last Modified: Thu, 05 Nov 2026 18:01:40 GMT  
-		Size: 79.6 KB (79590 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:28437c023371cc6642352edc2adc06a4ab39cc7093d6dc524b4dbca15941c753`  
-		Last Modified: Thu, 05 Nov 2026 18:01:40 GMT  
-		Size: 5.0 KB (5027 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21` - linux; ppc64le
-
-```console
-$ docker pull alpine@sha256:b41eedf38b08cb667065efb7252b926d7e26beaab9934709ad33f33766842300
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3558023 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2dfd744f9879a7eca6682f35a358c3a74ee93216bc9e676177bf835a560f8659`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 20:44:14 GMT
-ADD alpine-minirootfs-3.21.10-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:14 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:e31aa04035baf79a581d007cc1c93d4abe6462df974b67e564cc540df6845323`  
-		Last Modified: Thu, 05 Nov 2026 20:44:22 GMT  
-		Size: 3.6 MB (3558023 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:54115f0f72f9c52a1c9dccc18f9457aa7ee6f102f40efe3277df7be9bb4e009e
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **82.8 KB (82760 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2559656d643c9590dfa23b17f8cab63c3d92d7c960907615aa4b0aa008b47127`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:ed505ea35c3e6e5173afb23c1448ae8b957740880db8831b6a2998cd0c50cafd`  
-		Last Modified: Thu, 05 Nov 2026 20:44:22 GMT  
-		Size: 77.7 KB (77676 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:2a03401b20591cb8cfc07b9bf8fa146adc122477825768d687a1180dd0b7550c`  
-		Last Modified: Thu, 05 Nov 2026 20:44:22 GMT  
-		Size: 5.1 KB (5084 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21` - linux; riscv64
-
-```console
-$ docker pull alpine@sha256:de1c975c32524ffd447ffcf4ab1da0005d337f06d153fe531e7d01969e64d421
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3337544 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:892e14eb23fcb73e8c42c0da746a7a373b072642ffea88b5f699279a422834f1`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Sun, 08 Nov 2026 12:40:44 GMT
-ADD alpine-minirootfs-3.21.10-riscv64.tar.gz / # buildkit
-# Sun, 08 Nov 2026 12:40:44 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:6f3a244f7a9dcbe83c38bceba6fb3396d7726ebfec430cc637d3c33faae90fdc`  
-		Last Modified: Sun, 08 Nov 2026 12:41:18 GMT  
-		Size: 3.3 MB (3337544 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:ac18ad42e44544cb448b48a5751db1bd4c7e43d5d59a096b6a6d257b8b36e215
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **82.8 KB (82756 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b30a252370309e204dbd24cc9fae893e465a7a886a3e4444e337f412a705c69b`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:d1820aba00ce4d1aef41c69c9c923772bc0bf4ad416cb85050122af2830f2bbe`  
-		Last Modified: Sun, 08 Nov 2026 12:41:18 GMT  
-		Size: 77.7 KB (77672 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:7f5842432346cd00faff38bddf1a14a45a38a2e5ff3d6b5185577493943df7f1`  
-		Last Modified: Sun, 08 Nov 2026 12:41:18 GMT  
-		Size: 5.1 KB (5084 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21` - linux; s390x
-
-```console
-$ docker pull alpine@sha256:780496d338a4f9c50537fd5efd84316866f581e0758a5dad811687a5a1ead15a
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.5 MB (3453160 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:958d283f4bac5311d9f9989f6d8d4a9913b42601889d7ce68a5f2eeaa0ac90f8`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 17:59:35 GMT
-ADD alpine-minirootfs-3.21.10-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:35 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:76acc992b96ede9fb8830bb62083d7e67658dc01a811a4b087e878b1915b99b6`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.5 MB (3453160 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:8643e6ff3e702af6b4f7bb26741d571e7beb04438ce22faf4235daaca3bec0b1
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **82.7 KB (82706 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:18a4436251b6beefda029487172fb41124340d247445f60282c9e76d31aaafd2`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:83b176f2346828fe9ed34c4eee797b836828603dbcc901d95eb5316db46f8977`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 77.7 KB (77654 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:c5c81fb2d6561de4a348b629563c2064df49bc25163a4d1b2102bc80d1db1cf4`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 5.1 KB (5052 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `alpine:3.21.10`
-
-```console
-$ docker pull alpine@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 16
-	-	linux; amd64
-	-	unknown; unknown
-	-	linux; arm variant v6
-	-	unknown; unknown
-	-	linux; arm variant v7
-	-	unknown; unknown
-	-	linux; arm64 variant v8
-	-	unknown; unknown
-	-	linux; 386
-	-	unknown; unknown
-	-	linux; ppc64le
-	-	unknown; unknown
-	-	linux; riscv64
-	-	unknown; unknown
-	-	linux; s390x
-	-	unknown; unknown
-
-### `alpine:3.21.10` - linux; amd64
-
-```console
-$ docker pull alpine@sha256:2d8a11041a92082ba21e364dec73559ce44f1de69b60fa68315f6d3774e59117
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3625402 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e50d940e9d2c4d81e5b3506b2ed87bfc7e91267b36ff016eb4b4cb21c39a3331`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21.10` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:0607f6b197f187dc7f74ce657f050010f3c580d9e2d562c9bac002578dc2a478
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84661 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0fdbef5493c4e7f7cb32fac200731bf15e4f7f664d0886fb1b58fceb5ef4bab4`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:3544a6103257f6a6faf34072458279c94f7e74e176afe8c12cba2420ca523b3c`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 79.6 KB (79605 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:55971c3da804e4e7ee4d336556c18bd06811732874469e1583616d3528e1b104`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 5.1 KB (5056 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21.10` - linux; arm variant v6
-
-```console
-$ docker pull alpine@sha256:d856fc949e41297738add58cff8e7d0f9f782c5907a2f942901a0452c8e0afc4
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3354205 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bfd30f26965a3b1282144063099c81f850329d4d3de12d822ea0f6875f22fd52`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:01:33 GMT
-ADD alpine-minirootfs-3.21.10-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:33 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:67d90dde067e1df9cd76cc9d7496ddc1d7c97048e6825d92a3d8d38f18b23d09`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.4 MB (3354205 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21.10` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:d35a5063a5548e8949e5bb42510fe1b80fada83966da1009de45139467906303
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.9 KB (4866 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8b74fddde2280d265a1e381a26039b35db88fd2d43a751b9387cddf213b410ad`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:d259cd4229520c1a2ee39e1bd67e87fcfaf305ca070310ea80543dd16ca0d912`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 4.9 KB (4866 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21.10` - linux; arm variant v7
-
-```console
-$ docker pull alpine@sha256:b85f3f905a8354927a036d3d08a3dfd2f88719431290c88d5ab15f14b299451a
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3083812 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70fa5926e386d8633fa8d0bfdf21e57f878d68c39d49153ef506704b383a29cc`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:01:40 GMT
-ADD alpine-minirootfs-3.21.10-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:40 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:85669f45edf8a72af7311a13695486798f4b818553bd67e62603dbdc8199280b`  
-		Last Modified: Thu, 05 Nov 2026 18:01:46 GMT  
-		Size: 3.1 MB (3083812 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21.10` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:a3dd8200e8cc2dab7714956a288cef1d346fcceb16706ca6034269638280524b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84706 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6e09fbb76b6d51cbf1a2427a7ce40ed44fbd4de239b97888e91a1982f1857fea`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:b9e13410db7ddba3bb355532e41830310cfb11d0b4fc2f3f312fceb700c47df5`  
-		Last Modified: Thu, 05 Nov 2026 18:01:46 GMT  
-		Size: 79.6 KB (79625 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:01bd7d81ad7b712eeddbc82edaaf781d96960b52495721d08edac68ed4fcb20e`  
-		Last Modified: Thu, 05 Nov 2026 18:01:46 GMT  
-		Size: 5.1 KB (5081 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21.10` - linux; arm64 variant v8
-
-```console
-$ docker pull alpine@sha256:e77b401c86e6d0651b12ca45dea812bdf6ffca3b6e16662b7c116180e56ec9f7
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.0 MB (3974423 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed2dcc5679354d1c17b64f71343e311652c575a6551bbce979eab00644a14eee`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:48 GMT
-ADD alpine-minirootfs-3.21.10-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:48 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:26089ff12bb135aa8812e1bf486b799444fdf6cac9f60bf694ac523fbb8ad19a`  
-		Last Modified: Thu, 05 Nov 2026 18:00:54 GMT  
-		Size: 4.0 MB (3974423 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21.10` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:c12ba4557f0573bf76d50a3026785722d1ac76e12c58f8db0088e8ff3348efaf
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84739 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ece879da4929b6457dad0efe0d79dd267a3ed6e67fd27231e713b2b0300f457c`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:40a5ef3f0b2d9bc7e611cc5a192e4eed5cbf98ab037ee08a7abc4b9816fe4fa8`  
-		Last Modified: Thu, 05 Nov 2026 18:00:56 GMT  
-		Size: 79.6 KB (79637 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:5c0fef94180acfb6349b980447dabf708961be31a8344cd87bc76eb0cae89307`  
-		Last Modified: Thu, 05 Nov 2026 18:00:55 GMT  
-		Size: 5.1 KB (5102 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21.10` - linux; 386
-
-```console
-$ docker pull alpine@sha256:fdade7ad49193d2d47e6c569a490d784d743e21801977fa2554f95ce14d18523
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3448983 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cef4fa321f5fdd0352eede9130b675063848fb2ba5b8502140b9c0037b3e6e3a`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:01:35 GMT
-ADD alpine-minirootfs-3.21.10-x86.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:35 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:6942dce0c894407e88929f60b37f7d6eff011612d51a979fac30893b3c482ec6`  
-		Last Modified: Thu, 05 Nov 2026 18:01:40 GMT  
-		Size: 3.4 MB (3448983 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21.10` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:fc7381ae960f548cd2276dc84361fb76c9987430466c7bf42ead43de7e052c29
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.6 KB (84617 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7e59fb01e42c81e50622fb458d3f867a5e3ab668fa52ef6c7d4c89c5346b6cfd`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:fcd8c67a322428369728619835ba033924d058d3d50ac629be711f266b1bed15`  
-		Last Modified: Thu, 05 Nov 2026 18:01:40 GMT  
-		Size: 79.6 KB (79590 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:28437c023371cc6642352edc2adc06a4ab39cc7093d6dc524b4dbca15941c753`  
-		Last Modified: Thu, 05 Nov 2026 18:01:40 GMT  
-		Size: 5.0 KB (5027 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21.10` - linux; ppc64le
-
-```console
-$ docker pull alpine@sha256:b41eedf38b08cb667065efb7252b926d7e26beaab9934709ad33f33766842300
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3558023 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2dfd744f9879a7eca6682f35a358c3a74ee93216bc9e676177bf835a560f8659`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 20:44:14 GMT
-ADD alpine-minirootfs-3.21.10-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:14 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:e31aa04035baf79a581d007cc1c93d4abe6462df974b67e564cc540df6845323`  
-		Last Modified: Thu, 05 Nov 2026 20:44:22 GMT  
-		Size: 3.6 MB (3558023 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21.10` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:54115f0f72f9c52a1c9dccc18f9457aa7ee6f102f40efe3277df7be9bb4e009e
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **82.8 KB (82760 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2559656d643c9590dfa23b17f8cab63c3d92d7c960907615aa4b0aa008b47127`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:ed505ea35c3e6e5173afb23c1448ae8b957740880db8831b6a2998cd0c50cafd`  
-		Last Modified: Thu, 05 Nov 2026 20:44:22 GMT  
-		Size: 77.7 KB (77676 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:2a03401b20591cb8cfc07b9bf8fa146adc122477825768d687a1180dd0b7550c`  
-		Last Modified: Thu, 05 Nov 2026 20:44:22 GMT  
-		Size: 5.1 KB (5084 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21.10` - linux; riscv64
-
-```console
-$ docker pull alpine@sha256:de1c975c32524ffd447ffcf4ab1da0005d337f06d153fe531e7d01969e64d421
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3337544 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:892e14eb23fcb73e8c42c0da746a7a373b072642ffea88b5f699279a422834f1`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Sun, 08 Nov 2026 12:40:44 GMT
-ADD alpine-minirootfs-3.21.10-riscv64.tar.gz / # buildkit
-# Sun, 08 Nov 2026 12:40:44 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:6f3a244f7a9dcbe83c38bceba6fb3396d7726ebfec430cc637d3c33faae90fdc`  
-		Last Modified: Sun, 08 Nov 2026 12:41:18 GMT  
-		Size: 3.3 MB (3337544 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21.10` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:ac18ad42e44544cb448b48a5751db1bd4c7e43d5d59a096b6a6d257b8b36e215
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **82.8 KB (82756 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b30a252370309e204dbd24cc9fae893e465a7a886a3e4444e337f412a705c69b`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:d1820aba00ce4d1aef41c69c9c923772bc0bf4ad416cb85050122af2830f2bbe`  
-		Last Modified: Sun, 08 Nov 2026 12:41:18 GMT  
-		Size: 77.7 KB (77672 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:7f5842432346cd00faff38bddf1a14a45a38a2e5ff3d6b5185577493943df7f1`  
-		Last Modified: Sun, 08 Nov 2026 12:41:18 GMT  
-		Size: 5.1 KB (5084 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `alpine:3.21.10` - linux; s390x
-
-```console
-$ docker pull alpine@sha256:780496d338a4f9c50537fd5efd84316866f581e0758a5dad811687a5a1ead15a
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.5 MB (3453160 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:958d283f4bac5311d9f9989f6d8d4a9913b42601889d7ce68a5f2eeaa0ac90f8`
--	Default Command: `["\/bin\/sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 17:59:35 GMT
-ADD alpine-minirootfs-3.21.10-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:35 GMT
-CMD ["/bin/sh"]
-```
-
--	Layers:
-	-	`sha256:76acc992b96ede9fb8830bb62083d7e67658dc01a811a4b087e878b1915b99b6`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.5 MB (3453160 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `alpine:3.21.10` - unknown; unknown
-
-```console
-$ docker pull alpine@sha256:8643e6ff3e702af6b4f7bb26741d571e7beb04438ce22faf4235daaca3bec0b1
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **82.7 KB (82706 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:18a4436251b6beefda029487172fb41124340d247445f60282c9e76d31aaafd2`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:83b176f2346828fe9ed34c4eee797b836828603dbcc901d95eb5316db46f8977`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 77.7 KB (77654 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:c5c81fb2d6561de4a348b629563c2064df49bc25163a4d1b2102bc80d1db1cf4`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 5.1 KB (5052 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `alpine:3.22`
@@ -4145,6 +3319,730 @@ $ docker pull alpine@sha256:170ea228efe7cb3d9da56b8ba96d6abe734c62339c3dfcf00ca7
 		Size: 5.6 KB (5635 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `alpine:3.25`
+
+```console
+$ docker pull alpine@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 14
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v6
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `alpine:3.25` - linux; amd64
+
+```console
+$ docker pull alpine@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.9 MB (3870084 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:61f2e278060af17caaf45d54eb496fac2b484a4893fce82c1b6128688aeee472
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **85.3 KB (85313 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9777a185c58592c6ca840ef200767ce0b6b2d23bddaec814fa23b917f6b3a4d8`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:06dcde07a92d13faf0c90c1191c3bb3140bbe947aeb38aa376628bedfdbb9699`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 79.7 KB (79675 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:468952b8c753822b0f3014f92d0a4e9c82b8e9df139dccc1b2da830a2cfd9d8c`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 5.6 KB (5638 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25` - linux; arm variant v6
+
+```console
+$ docker pull alpine@sha256:013d4b1f958cb9e97fae0fd22c00403e65cba2fcac67b9d11388a05c4a0a0b48
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.6 MB (3578204 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:36b4667c5772366cb1feda308902faef4dc9a04d5352f0ab5c935d7d8e6ed7bf`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:c75c9804b507710cb653b328aad66885e9abe084a4da74be6890fe432bdc16d0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.5 KB (5465 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:7dacc88fc04b8967f5fc918657174b54fd44cab8294734f45f375be1d2013e73`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:4120e1dd6a15bb1c9b91660eea1314ba851dd0fcbbaabcc353c99f54c95bb84c`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 5.5 KB (5465 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25` - linux; arm variant v7
+
+```console
+$ docker pull alpine@sha256:2589c13df8c95f86ae29ee05de363a64e5e54349b4b8ba7e9c7b0f7b5e61d827
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.3 MB (3285517 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:3cd09b5622ed7e70205c90f45fa163fe724dc63445cd57c0735d0664dc462c45`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:829fdd32033e7e695cd1cb33a9d7a3d47ab5d988428bb340f62a624c087e4c53
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **84.7 KB (84741 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:0ce5036abeac3f7c9393bb84eeea8618679480067e8dda32cbae4d1c62092dbd`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:3cb26d16d3c9cbd30e2c336963badec6bed2cdbd5b551aaabef21ff7d38ee62b`  
+		Last Modified: Fri, 04 Dec 2026 01:22:29 GMT  
+		Size: 79.1 KB (79061 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:09cf0d99f304420f30065b622e547b109f7cabd99f8acc9a144fc38f803516de`  
+		Last Modified: Fri, 04 Dec 2026 01:22:29 GMT  
+		Size: 5.7 KB (5680 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull alpine@sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.2 MB (4205320 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1c3ba173e3fb1617630b113a9388a568220cb505b52e5b356d637105925ea999`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:7d6422d8b3eb0fdd35caceccf4d59845f269cd46d316d73ff96f18064300a9da
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **84.8 KB (84787 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a4f2f1a1d38ea2188f05e4fbb7885bbc03965e1ab938cff32c90a95a65971b97`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f9bb1b4e8e518b967d010a9b62693720212d0b6f7cde3d760c0fc0657c7a5f96`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 79.1 KB (79081 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:bc9f99a646959cf3dacd15d745583651e58b4515e30277a5d41868795a4c6386`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 5.7 KB (5706 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25` - linux; 386
+
+```console
+$ docker pull alpine@sha256:4161e7fa1f9c7291989509793408a17e5b39a562b65f875d73a61eade273c17e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.7 MB (3693956 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9f74b89a0523ea0416bf6aa81da2a805c68f53a827ea49627c1f6cabce8bb1b2`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:23 GMT
+ADD alpine-minirootfs-3.25.0-x86.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:23 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:087fcfd3da7821e5b3b14d6b59db37bd9ab9b54f578dedce1b58bdcd98c5b158`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 3.7 MB (3693956 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:a2b62d1e144eb475b8558b20817a4559d61ec79430ba66f1d9eb6f0489c90d75
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **85.2 KB (85250 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dec16f66804382f726e994a4e2fd84fd0dfe9125c72643bd53e6cc87f0abaa9b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e13054cb615ad4056bfbdd362f3c7966eb776546b0269ba200a136617f91815e`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 79.7 KB (79650 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:76c93b537841643b048aa51f02fc3a1e8a35964c2eec45747596df5592dc36bb`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 5.6 KB (5600 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25` - linux; ppc64le
+
+```console
+$ docker pull alpine@sha256:b13a7855da906c85166e5ba4028759397f8bf6e94cead6c64a8f8e32b0c5e214
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.8 MB (3837217 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8e8616eda77e4072a643ff4d7eed157b4911d76c6f3ad064af5fb77a5cb88e1f`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:4d04553a13e4111574ab357212c5108e8d374259abff6bd818fbcf63edcdf32f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **84.7 KB (84732 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:925defa492cd203484fa5a8b442512bb2337ad4da8819be89efcc5d2164f8f5f`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:89f04cc18509bdeccf9034134ab53ec93cfafb4b119c5d742354ef607035a947`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 79.1 KB (79058 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:6eb6db4ae7b1f4ce97ae015c224dac71208755d7432a65648e28eeba60e5383f`  
+		Last Modified: Fri, 04 Dec 2026 01:46:39 GMT  
+		Size: 5.7 KB (5674 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25` - linux; s390x
+
+```console
+$ docker pull alpine@sha256:b4f721eeb9e031d0426e4d6d64f6ab523e8c58bbe97c20cfeb98b0a034b50e95
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.7 MB (3729409 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:eb9de16b6c80587b9e718cd7972f4d87e7f1653816b04c9579291ca0c5f91ed6`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:465b6542fd7374efa68bb93818379b2e1cfa7c30a34982ce7b231a6172540f7d
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **84.7 KB (84659 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:df02d3d5ae716b69a0b09850b7ae6fd453681fa823182d68b5c6a3a0e2133c87`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:dff2fc8365bba6ae45021f1094e88bb9cc26915364b70bbf0ee60cca19c56885`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 79.0 KB (79024 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:a0e6d1681f7e297c05cab77f3a49a522f76ac0fe17b231d3715d7524a7582029`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 5.6 KB (5635 bytes)  
+		MIME: application/vnd.in-toto+json
+
+## `alpine:3.25.0`
+
+```console
+$ docker pull alpine@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 14
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v6
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `alpine:3.25.0` - linux; amd64
+
+```console
+$ docker pull alpine@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.9 MB (3870084 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25.0` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:61f2e278060af17caaf45d54eb496fac2b484a4893fce82c1b6128688aeee472
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **85.3 KB (85313 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9777a185c58592c6ca840ef200767ce0b6b2d23bddaec814fa23b917f6b3a4d8`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:06dcde07a92d13faf0c90c1191c3bb3140bbe947aeb38aa376628bedfdbb9699`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 79.7 KB (79675 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:468952b8c753822b0f3014f92d0a4e9c82b8e9df139dccc1b2da830a2cfd9d8c`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 5.6 KB (5638 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25.0` - linux; arm variant v6
+
+```console
+$ docker pull alpine@sha256:013d4b1f958cb9e97fae0fd22c00403e65cba2fcac67b9d11388a05c4a0a0b48
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.6 MB (3578204 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:36b4667c5772366cb1feda308902faef4dc9a04d5352f0ab5c935d7d8e6ed7bf`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25.0` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:c75c9804b507710cb653b328aad66885e9abe084a4da74be6890fe432bdc16d0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.5 KB (5465 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:7dacc88fc04b8967f5fc918657174b54fd44cab8294734f45f375be1d2013e73`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:4120e1dd6a15bb1c9b91660eea1314ba851dd0fcbbaabcc353c99f54c95bb84c`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 5.5 KB (5465 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25.0` - linux; arm variant v7
+
+```console
+$ docker pull alpine@sha256:2589c13df8c95f86ae29ee05de363a64e5e54349b4b8ba7e9c7b0f7b5e61d827
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.3 MB (3285517 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:3cd09b5622ed7e70205c90f45fa163fe724dc63445cd57c0735d0664dc462c45`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25.0` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:829fdd32033e7e695cd1cb33a9d7a3d47ab5d988428bb340f62a624c087e4c53
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **84.7 KB (84741 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:0ce5036abeac3f7c9393bb84eeea8618679480067e8dda32cbae4d1c62092dbd`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:3cb26d16d3c9cbd30e2c336963badec6bed2cdbd5b551aaabef21ff7d38ee62b`  
+		Last Modified: Fri, 04 Dec 2026 01:22:29 GMT  
+		Size: 79.1 KB (79061 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:09cf0d99f304420f30065b622e547b109f7cabd99f8acc9a144fc38f803516de`  
+		Last Modified: Fri, 04 Dec 2026 01:22:29 GMT  
+		Size: 5.7 KB (5680 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25.0` - linux; arm64 variant v8
+
+```console
+$ docker pull alpine@sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.2 MB (4205320 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1c3ba173e3fb1617630b113a9388a568220cb505b52e5b356d637105925ea999`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25.0` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:7d6422d8b3eb0fdd35caceccf4d59845f269cd46d316d73ff96f18064300a9da
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **84.8 KB (84787 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a4f2f1a1d38ea2188f05e4fbb7885bbc03965e1ab938cff32c90a95a65971b97`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f9bb1b4e8e518b967d010a9b62693720212d0b6f7cde3d760c0fc0657c7a5f96`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 79.1 KB (79081 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:bc9f99a646959cf3dacd15d745583651e58b4515e30277a5d41868795a4c6386`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 5.7 KB (5706 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25.0` - linux; 386
+
+```console
+$ docker pull alpine@sha256:4161e7fa1f9c7291989509793408a17e5b39a562b65f875d73a61eade273c17e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.7 MB (3693956 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9f74b89a0523ea0416bf6aa81da2a805c68f53a827ea49627c1f6cabce8bb1b2`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:23 GMT
+ADD alpine-minirootfs-3.25.0-x86.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:23 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:087fcfd3da7821e5b3b14d6b59db37bd9ab9b54f578dedce1b58bdcd98c5b158`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 3.7 MB (3693956 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25.0` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:a2b62d1e144eb475b8558b20817a4559d61ec79430ba66f1d9eb6f0489c90d75
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **85.2 KB (85250 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dec16f66804382f726e994a4e2fd84fd0dfe9125c72643bd53e6cc87f0abaa9b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e13054cb615ad4056bfbdd362f3c7966eb776546b0269ba200a136617f91815e`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 79.7 KB (79650 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:76c93b537841643b048aa51f02fc3a1e8a35964c2eec45747596df5592dc36bb`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 5.6 KB (5600 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25.0` - linux; ppc64le
+
+```console
+$ docker pull alpine@sha256:b13a7855da906c85166e5ba4028759397f8bf6e94cead6c64a8f8e32b0c5e214
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.8 MB (3837217 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8e8616eda77e4072a643ff4d7eed157b4911d76c6f3ad064af5fb77a5cb88e1f`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25.0` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:4d04553a13e4111574ab357212c5108e8d374259abff6bd818fbcf63edcdf32f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **84.7 KB (84732 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:925defa492cd203484fa5a8b442512bb2337ad4da8819be89efcc5d2164f8f5f`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:89f04cc18509bdeccf9034134ab53ec93cfafb4b119c5d742354ef607035a947`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 79.1 KB (79058 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:6eb6db4ae7b1f4ce97ae015c224dac71208755d7432a65648e28eeba60e5383f`  
+		Last Modified: Fri, 04 Dec 2026 01:46:39 GMT  
+		Size: 5.7 KB (5674 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `alpine:3.25.0` - linux; s390x
+
+```console
+$ docker pull alpine@sha256:b4f721eeb9e031d0426e4d6d64f6ab523e8c58bbe97c20cfeb98b0a034b50e95
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.7 MB (3729409 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:eb9de16b6c80587b9e718cd7972f4d87e7f1653816b04c9579291ca0c5f91ed6`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `alpine:3.25.0` - unknown; unknown
+
+```console
+$ docker pull alpine@sha256:465b6542fd7374efa68bb93818379b2e1cfa7c30a34982ce7b231a6172540f7d
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **84.7 KB (84659 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:df02d3d5ae716b69a0b09850b7ae6fd453681fa823182d68b5c6a3a0e2133c87`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:dff2fc8365bba6ae45021f1094e88bb9cc26915364b70bbf0ee60cca19c56885`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 79.0 KB (79024 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:a0e6d1681f7e297c05cab77f3a49a522f76ac0fe17b231d3715d7524a7582029`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 5.6 KB (5635 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ## `alpine:edge`
 
 ```console
@@ -4561,7 +4459,7 @@ $ docker pull alpine@sha256:8407eed85e1710c1de25e817a0735710c175a7a88dd8d0ba0fcc
 ## `alpine:latest`
 
 ```console
-$ docker pull alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+$ docker pull alpine@sha256:00bf191114badd78fb4f7e6bf660e95a73979d7c7dffe2a36b4a089ccbc017c8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4586,291 +4484,291 @@ $ docker pull alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229
 ### `alpine:latest` - linux; amd64
 
 ```console
-$ docker pull alpine@sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b
+$ docker pull alpine@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3853673 bytes)**  
+-	Total Size: **3.9 MB (3870084 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ea06e4cb95e726ea6c6cc4377570ac4c4050d78710004cbd631ca809daf7e8e`
+-	Image ID: `sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:latest` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:7d08e6cd44b4e0c144e32a527544890794b73795ad1e8d60bfd8578e3eccf79d
+$ docker pull alpine@sha256:61f2e278060af17caaf45d54eb496fac2b484a4893fce82c1b6128688aeee472
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **85.3 KB (85312 bytes)**  
+-	Total Size: **85.3 KB (85313 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0ae34b588cec145d749ed4af486aa27f38dc2afff4787696f6e935327e41204f`
+-	Image ID: `sha256:9777a185c58592c6ca840ef200767ce0b6b2d23bddaec814fa23b917f6b3a4d8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c35a7d82b8fa9d20b8bd2dc4185ab007ffaf5cc0b2a2a8c99b9c510d9b65ede5`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 79.7 KB (79673 bytes)  
+	-	`sha256:06dcde07a92d13faf0c90c1191c3bb3140bbe947aeb38aa376628bedfdbb9699`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 79.7 KB (79675 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:86ff264fe568bb37a5441a99bf4620faecbf6095be7f43f3d076209594a51d7c`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 5.6 KB (5639 bytes)  
+	-	`sha256:468952b8c753822b0f3014f92d0a4e9c82b8e9df139dccc1b2da830a2cfd9d8c`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 5.6 KB (5638 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:latest` - linux; arm variant v6
 
 ```console
-$ docker pull alpine@sha256:24744e247e00c323a54ca655da31f3ac39761bab0247939599b711d7f7a4b0e3
+$ docker pull alpine@sha256:013d4b1f958cb9e97fae0fd22c00403e65cba2fcac67b9d11388a05c4a0a0b48
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3558401 bytes)**  
+-	Total Size: **3.6 MB (3578204 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db049706ffc44f49ff26126360e36000578a613b0e917a46e147fe36b3467a68`
+-	Image ID: `sha256:36b4667c5772366cb1feda308902faef4dc9a04d5352f0ab5c935d7d8e6ed7bf`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:bbbd9a2247710d6d877faf0dc146019901aef9271f5acb2dfc6fd59a9f3d0916`  
-		Last Modified: Thu, 05 Nov 2026 18:00:37 GMT  
-		Size: 3.6 MB (3558401 bytes)  
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:latest` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:b16eeb9f9ae2b453e49d0edfa13ac7380ec35d18571d78913430f608fc695730
+$ docker pull alpine@sha256:c75c9804b507710cb653b328aad66885e9abe084a4da74be6890fe432bdc16d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **5.5 KB (5465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3552d4c5a3f6b803865cb82c4bbe96e6552015c66f12aa4dc0b0fb7bb67e0f36`
+-	Image ID: `sha256:7dacc88fc04b8967f5fc918657174b54fd44cab8294734f45f375be1d2013e73`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8f3e649c5743d9d7f6223453a7c07dfaf19660816e120b7200dad7e5ab97c1a7`  
-		Last Modified: Thu, 05 Nov 2026 18:00:37 GMT  
+	-	`sha256:4120e1dd6a15bb1c9b91660eea1314ba851dd0fcbbaabcc353c99f54c95bb84c`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
 		Size: 5.5 KB (5465 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:latest` - linux; arm variant v7
 
 ```console
-$ docker pull alpine@sha256:d8d3f7634d0afcb22c20139248d0255a89cf7807c2e96a7c7ff0ab0217ef557b
+$ docker pull alpine@sha256:2589c13df8c95f86ae29ee05de363a64e5e54349b4b8ba7e9c7b0f7b5e61d827
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3267733 bytes)**  
+-	Total Size: **3.3 MB (3285517 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:390f3e9f432cdd3f97e5f5c82bd4a2c0425ace0bb244bfaca43a4ae1f602be21`
+-	Image ID: `sha256:3cd09b5622ed7e70205c90f45fa163fe724dc63445cd57c0735d0664dc462c45`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:65a28aac190acedef9641ef1fe0a534d87761f771c07944b54d40fcab2536913`  
-		Last Modified: Thu, 05 Nov 2026 18:00:41 GMT  
-		Size: 3.3 MB (3267733 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:latest` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:a4021206f4729fc6559f2c145d14a847950c51bae692aae19a1a0809b1932618
+$ docker pull alpine@sha256:829fdd32033e7e695cd1cb33a9d7a3d47ab5d988428bb340f62a624c087e4c53
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84739 bytes)**  
+-	Total Size: **84.7 KB (84741 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b4c51de9a5dd9596fee5aa8113b4815a446b6713b44bda8c0433559e61d1c723`
+-	Image ID: `sha256:0ce5036abeac3f7c9393bb84eeea8618679480067e8dda32cbae4d1c62092dbd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:20eb70f3e38bd7d0fdb67939af088722da7f6a8da5966158714f22dd10efca51`  
-		Last Modified: Thu, 05 Nov 2026 18:00:40 GMT  
-		Size: 79.1 KB (79059 bytes)  
+	-	`sha256:3cb26d16d3c9cbd30e2c336963badec6bed2cdbd5b551aaabef21ff7d38ee62b`  
+		Last Modified: Fri, 04 Dec 2026 01:22:29 GMT  
+		Size: 79.1 KB (79061 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:60a4f49fdbbd0b23ec51407965507a11560b7563cbd951188eca1dd0ef989262`  
-		Last Modified: Thu, 05 Nov 2026 18:00:41 GMT  
+	-	`sha256:09cf0d99f304420f30065b622e547b109f7cabd99f8acc9a144fc38f803516de`  
+		Last Modified: Fri, 04 Dec 2026 01:22:29 GMT  
 		Size: 5.7 KB (5680 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull alpine@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29
+$ docker pull alpine@sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4190595 bytes)**  
+-	Total Size: **4.2 MB (4205320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:abbc135a7d3909a5eb6a56aac4c769cf15be025e3c9e226b8660f2b2b378158b`
+-	Image ID: `sha256:1c3ba173e3fb1617630b113a9388a568220cb505b52e5b356d637105925ea999`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:latest` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:a6c23a452c7d7f36da4f4b7182df68f10e1beaa8e90e0cf65948abc2f039682c
+$ docker pull alpine@sha256:7d6422d8b3eb0fdd35caceccf4d59845f269cd46d316d73ff96f18064300a9da
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.8 KB (84785 bytes)**  
+-	Total Size: **84.8 KB (84787 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f34c337a9659de743c02592bb1cef59f708e3233933d4ade64b7e1c640c778b2`
+-	Image ID: `sha256:a4f2f1a1d38ea2188f05e4fbb7885bbc03965e1ab938cff32c90a95a65971b97`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:417332e4182ffbb69789e3de367505193aa991ab9f5d9543ac78a133b2fb3e0e`  
-		Last Modified: Thu, 05 Nov 2026 18:00:40 GMT  
-		Size: 79.1 KB (79079 bytes)  
+	-	`sha256:f9bb1b4e8e518b967d010a9b62693720212d0b6f7cde3d760c0fc0657c7a5f96`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 79.1 KB (79081 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a1c67c46f05af072c7c7ca1d2047e070597154393f23298f37c6b00fe183dd61`  
-		Last Modified: Thu, 05 Nov 2026 18:00:39 GMT  
+	-	`sha256:bc9f99a646959cf3dacd15d745583651e58b4515e30277a5d41868795a4c6386`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
 		Size: 5.7 KB (5706 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:latest` - linux; 386
 
 ```console
-$ docker pull alpine@sha256:55d68c85222dd92297b0f8885354739d89f0dc17fc2f903c49dc1d9c129c3d6a
+$ docker pull alpine@sha256:4161e7fa1f9c7291989509793408a17e5b39a562b65f875d73a61eade273c17e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3680361 bytes)**  
+-	Total Size: **3.7 MB (3693956 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:acf1d0ea6c9b8583cddb5b33d96ba050d5c65c2a3e846aeeccd4eb7882ad6139`
+-	Image ID: `sha256:9f74b89a0523ea0416bf6aa81da2a805c68f53a827ea49627c1f6cabce8bb1b2`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:36 GMT
-ADD alpine-minirootfs-3.24.4-x86.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:36 GMT
+# Fri, 04 Dec 2026 01:22:23 GMT
+ADD alpine-minirootfs-3.25.0-x86.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:23 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:06411751d8457a2918efa7465118355ef368f933fb66e52d872db258f1e92e7e`  
-		Last Modified: Thu, 05 Nov 2026 18:00:44 GMT  
-		Size: 3.7 MB (3680361 bytes)  
+	-	`sha256:087fcfd3da7821e5b3b14d6b59db37bd9ab9b54f578dedce1b58bdcd98c5b158`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 3.7 MB (3693956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:latest` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:b6c7377e1fb8b3405e336a3781eb29282da302d25dc2211de32cb97b77f99219
+$ docker pull alpine@sha256:a2b62d1e144eb475b8558b20817a4559d61ec79430ba66f1d9eb6f0489c90d75
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **85.2 KB (85248 bytes)**  
+-	Total Size: **85.2 KB (85250 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:791f67d49e44f7d3c8e4b5e5eda9b895e7f3e55f402076ba5e7222acf1fc8f3d`
+-	Image ID: `sha256:dec16f66804382f726e994a4e2fd84fd0dfe9125c72643bd53e6cc87f0abaa9b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eabfd762c1d019a33d30b7fa66d897a20ed0bccb81f6973414cfa99506e4d307`  
-		Last Modified: Thu, 05 Nov 2026 18:00:43 GMT  
-		Size: 79.6 KB (79648 bytes)  
+	-	`sha256:e13054cb615ad4056bfbdd362f3c7966eb776546b0269ba200a136617f91815e`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
+		Size: 79.7 KB (79650 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:17150332ccbf3ea5579cd2d8281583f93b5e46ad57f875f2f5a57c5a62cbd2cf`  
-		Last Modified: Thu, 05 Nov 2026 18:00:44 GMT  
+	-	`sha256:76c93b537841643b048aa51f02fc3a1e8a35964c2eec45747596df5592dc36bb`  
+		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
 		Size: 5.6 KB (5600 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:latest` - linux; ppc64le
 
 ```console
-$ docker pull alpine@sha256:7ed963991a76f3bec91d6d651756adc85b4f15d6c3465c2abb1a5ff8f6660a92
+$ docker pull alpine@sha256:b13a7855da906c85166e5ba4028759397f8bf6e94cead6c64a8f8e32b0c5e214
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3821920 bytes)**  
+-	Total Size: **3.8 MB (3837217 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3c37b748243bc76f86d7175b83b5cc9e55c57f228370e3d94086fc11f549c63b`
+-	Image ID: `sha256:8e8616eda77e4072a643ff4d7eed157b4911d76c6f3ad064af5fb77a5cb88e1f`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:43:48 GMT
-ADD alpine-minirootfs-3.24.4-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:43:48 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:63173c91ecfa1a1b450c7163702444fba0c00b8e569a0f194cae56e03a995608`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 3.8 MB (3821920 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:latest` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:e801e0d9a9b24e8f4df5c57e7fa3b18d9db0382192608218c3408130e98b4ae7
+$ docker pull alpine@sha256:4d04553a13e4111574ab357212c5108e8d374259abff6bd818fbcf63edcdf32f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84731 bytes)**  
+-	Total Size: **84.7 KB (84732 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8f2b3df5d1cb0b906d03e39c27fe9f4592212d3fea861cfd000b1b56199db758`
+-	Image ID: `sha256:925defa492cd203484fa5a8b442512bb2337ad4da8819be89efcc5d2164f8f5f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eec48c42127c241812903ccaafc03c4ca906a325b7b59f2b76f343ca55526f5f`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 79.1 KB (79056 bytes)  
+	-	`sha256:89f04cc18509bdeccf9034134ab53ec93cfafb4b119c5d742354ef607035a947`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 79.1 KB (79058 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2de6bd84afde824f92828b9183ff7a5d64b74d4c0ed3fac525b52664035174d2`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 5.7 KB (5675 bytes)  
+	-	`sha256:6eb6db4ae7b1f4ce97ae015c224dac71208755d7432a65648e28eeba60e5383f`  
+		Last Modified: Fri, 04 Dec 2026 01:46:39 GMT  
+		Size: 5.7 KB (5674 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `alpine:latest` - linux; riscv64
@@ -4925,48 +4823,48 @@ $ docker pull alpine@sha256:fea153bb426ba622499213c6afbcde5916f7d317e6878587a7ce
 ### `alpine:latest` - linux; s390x
 
 ```console
-$ docker pull alpine@sha256:5731f4bc195f1efc2807ea6a33a2d2bc0f5abbf5bfb799269129f67560209c22
+$ docker pull alpine@sha256:b4f721eeb9e031d0426e4d6d64f6ab523e8c58bbe97c20cfeb98b0a034b50e95
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3720670 bytes)**  
+-	Total Size: **3.7 MB (3729409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b1d8ce8a6fbdea8480673d3a362695250dd808cf3d5d4d92f1ed306108961d1e`
+-	Image ID: `sha256:eb9de16b6c80587b9e718cd7972f4d87e7f1653816b04c9579291ca0c5f91ed6`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
 CMD ["/bin/sh"]
 ```
 
 -	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `alpine:latest` - unknown; unknown
 
 ```console
-$ docker pull alpine@sha256:170ea228efe7cb3d9da56b8ba96d6abe734c62339c3dfcf00ca733289501bdb7
+$ docker pull alpine@sha256:465b6542fd7374efa68bb93818379b2e1cfa7c30a34982ce7b231a6172540f7d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **84.7 KB (84657 bytes)**  
+-	Total Size: **84.7 KB (84659 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e2655bb5c33c32ab567bc24e895239066c6169101ff37875ca4c3ed7d4edda42`
+-	Image ID: `sha256:df02d3d5ae716b69a0b09850b7ae6fd453681fa823182d68b5c6a3a0e2133c87`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:189dec112c42a457cc12a157a252d448ba56d6979556f9218a5654f232fae21e`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 79.0 KB (79022 bytes)  
+	-	`sha256:dff2fc8365bba6ae45021f1094e88bb9cc26915364b70bbf0ee60cca19c56885`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 79.0 KB (79024 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4b0ca172a16e40e822df3b526ccd2efbc8069dbc60b816c8cf71af93a362a785`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
+	-	`sha256:a0e6d1681f7e297c05cab77f3a49a522f76ac0fe17b231d3715d7524a7582029`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
 		Size: 5.6 KB (5635 bytes)  
 		MIME: application/vnd.in-toto+json
