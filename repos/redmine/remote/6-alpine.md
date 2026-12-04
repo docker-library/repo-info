@@ -1,7 +1,7 @@
 ## `redmine:6-alpine`
 
 ```console
-$ docker pull redmine@sha256:868ff7cbd9c2c23b1defdefd660f363b1a2a1b3cbd3110bfcea87c0ee80604b7
+$ docker pull redmine@sha256:1f73d83da243a3913a580de1a91bbe6a1ff9507b88737c8f4c9c2b36fccb3853
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -774,13 +774,13 @@ $ docker pull redmine@sha256:a9ddd6d4b9bbd04f2da8d35ad75d751bcbb45c9b40abc6bffad
 ### `redmine:6-alpine` - linux; riscv64
 
 ```console
-$ docker pull redmine@sha256:4ebe028e20631c7b9dcaac904a65ea610c876d93b7e263c667e9cce2eae2eec6
+$ docker pull redmine@sha256:fc1224de029fee5ca0cc1a1f999ae47e1b9fd903a0522e98fc8a8d3bd33bccfe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **243.6 MB (243595233 bytes)**  
+-	Total Size: **245.9 MB (245906356 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2afa71adee2912033c04dcb15085676264cad831a353f2edc5d113c05af37328`
+-	Image ID: `sha256:14c0d681ef310376a76661972fdbdde54756c55d63f0be79609fc3f41da29975`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["rails","server","-b","0.0.0.0"]`
 
@@ -811,43 +811,43 @@ ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
 # Sun, 29 Nov 2026 05:24:36 GMT
 CMD ["irb"]
-# Tue, 01 Dec 2026 01:43:37 GMT
+# Fri, 04 Dec 2026 14:32:05 GMT
 RUN addgroup -S -g 1000 redmine && adduser -S -H -G redmine -u 999 redmine # buildkit
-# Tue, 01 Dec 2026 01:44:13 GMT
+# Fri, 04 Dec 2026 14:32:43 GMT
 RUN set -eux; 	apk add --no-cache 		bash 		breezy 		ca-certificates 		findutils 		ghostscript 		ghostscript-fonts 		git 		imagemagick 		mercurial 		openssh-client 		subversion 		tini 		tzdata 		wget 	; # buildkit
-# Tue, 01 Dec 2026 01:44:22 GMT
+# Fri, 04 Dec 2026 14:32:51 GMT
 ENV GOSU_VERSION=1.19
-# Tue, 01 Dec 2026 01:44:22 GMT
+# Fri, 04 Dec 2026 14:32:51 GMT
 RUN set -eux; 		apk add --no-cache --virtual .gosu-deps 		dpkg 		gnupg 	; 		dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 		apk del --no-network .gosu-deps; 		chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Tue, 01 Dec 2026 01:44:22 GMT
+# Fri, 04 Dec 2026 14:32:51 GMT
 ENV RAILS_ENV=production
-# Tue, 01 Dec 2026 01:44:23 GMT
+# Fri, 04 Dec 2026 14:32:51 GMT
 WORKDIR /usr/src/redmine
-# Tue, 01 Dec 2026 01:44:23 GMT
+# Fri, 04 Dec 2026 14:32:51 GMT
 ENV HOME=/home/redmine
-# Tue, 01 Dec 2026 01:44:23 GMT
+# Fri, 04 Dec 2026 14:32:52 GMT
 RUN set -eux; 	[ ! -d "$HOME" ]; 	mkdir -p "$HOME"; 	chown redmine:redmine "$HOME"; 	chmod 1777 "$HOME" # buildkit
-# Tue, 01 Dec 2026 01:44:23 GMT
-ENV REDMINE_VERSION=6.1.6
-# Tue, 01 Dec 2026 01:44:23 GMT
-ENV REDMINE_DOWNLOAD_URL=https://www.redmine.org/releases/redmine-6.1.6.tar.gz
-# Tue, 01 Dec 2026 01:44:23 GMT
-ENV REDMINE_DOWNLOAD_SHA256=a09f0541e3ef5579de8be1c21fc9cabbd7625d77ec4dd2ddddc39ad9c2c5a483
-# Tue, 01 Dec 2026 01:44:23 GMT
+# Fri, 04 Dec 2026 14:32:52 GMT
+ENV REDMINE_VERSION=6.1.7
+# Fri, 04 Dec 2026 14:32:52 GMT
+ENV REDMINE_DOWNLOAD_URL=https://www.redmine.org/releases/redmine-6.1.7.tar.gz
+# Fri, 04 Dec 2026 14:32:52 GMT
+ENV REDMINE_DOWNLOAD_SHA256=607d24bcbcb44665d3423ec214818150a61167c1d4e1a0d2b5ec020d766a85e3
+# Fri, 04 Dec 2026 14:32:52 GMT
 ENV RAILS_LOG_TO_STDOUT=true
-# Tue, 01 Dec 2026 01:44:28 GMT
+# Fri, 04 Dec 2026 14:32:57 GMT
 RUN set -eux; 	wget -O redmine.tar.gz "$REDMINE_DOWNLOAD_URL"; 	echo "$REDMINE_DOWNLOAD_SHA256 *redmine.tar.gz" | sha256sum -c -; 	tar -xf redmine.tar.gz --strip-components=1; 	rm redmine.tar.gz files/delete.me log/delete.me; 	set -- 'config' 'db' 'log' 'public/assets' 'sqlite' 'tmp' 'tmp/pdf' 'tmp/pids'; 	mkdir -p "$@"; 	chown -R redmine:redmine ./; 	chmod -R ugo=rwX "$@"; 	find "$@" -type d -exec chmod 1777 '{}' + # buildkit
-# Tue, 01 Dec 2026 03:14:38 GMT
+# Fri, 04 Dec 2026 16:02:23 GMT
 RUN set -eux; 	apk add --no-cache --virtual .build-deps 		cargo 		clang21-dev 		coreutils 		freetds-dev 		gcc 		make 		mariadb-dev 		musl-dev 		patch 		postgresql-dev 		yaml-dev 	; 		gosu redmine bundle config --local without 'development test'; 	puma="$(grep -E "^[[:space:]]*gem [:'\"]puma['\",[:space:]].*\$" Gemfile)"; 	{ echo; echo "$puma"; } | sed -re 's/^[[:space:]]+//' >> Gemfile; 	echo '# the following entries only exist to force `bundle install` to pre-install all database adapter dependencies -- they can be safely removed/ignored' > ./config/database.yml; 	for adapter in mysql2 postgresql sqlserver sqlite3; do 		echo "$adapter:" >> ./config/database.yml; 		echo "  adapter: $adapter" >> ./config/database.yml; 	done; 	gosu redmine bundle install --jobs "$(nproc)"; 	rm ./config/database.yml; 	chmod -R ugo=rwX Gemfile.lock "$GEM_HOME"; 	rm -rf ~redmine/.bundle; 		rm /usr/local/bundle/gems/rbpdf-font-1.19.*/lib/fonts/ttf2ufm/ttf2ufm; 		runDeps="$( 		scanelf --needed --nobanner --rpath --format '%n|%r|%F' --recursive /usr/local/bundle/gems 		| awk -F '|' '{ 			split($1, libs, ","); 			split($2, rpaths, ":"); 						origin = $3; 			sub("/[^/]+$", "", origin); 						for (i in libs) { 				lib = libs[i]; 				if (lib == "libc.so") continue; 								if (!system("[ -e \"/usr/local/lib/" lib "\" ]")) continue; 								found = 0; 				for (j in rpaths) { 					rpath = rpaths[j]; 										if (sub(/^\$[{]?ORIGIN[}]?/, origin, rpath)) { 						if (!system("[ -e \"" rpath "/" lib "\" ]")) { 							found = 1; 							break; 						} 					} 				} 								if (!found) { 					print "so:" lib; 				} 			} 		}' 		| sort -u 	)"; 	apk add --no-network --virtual .redmine-rundeps $runDeps; 	apk del --no-network .build-deps; 	gosu redmine bundle exec rake time:zones:all | grep -q 'Kyiv' # buildkit
-# Tue, 01 Dec 2026 03:14:38 GMT
+# Fri, 04 Dec 2026 16:02:23 GMT
 VOLUME [/usr/src/redmine/files]
-# Tue, 01 Dec 2026 03:14:39 GMT
+# Fri, 04 Dec 2026 16:02:23 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Tue, 01 Dec 2026 03:14:39 GMT
+# Fri, 04 Dec 2026 16:02:23 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 03:14:39 GMT
+# Fri, 04 Dec 2026 16:02:23 GMT
 EXPOSE map[3000/tcp:{}]
-# Tue, 01 Dec 2026 03:14:39 GMT
+# Fri, 04 Dec 2026 16:02:23 GMT
 CMD ["rails" "server" "-b" "0.0.0.0"]
 ```
 
@@ -868,56 +868,56 @@ CMD ["rails" "server" "-b" "0.0.0.0"]
 		Last Modified: Sun, 29 Nov 2026 05:25:50 GMT  
 		Size: 139.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:34468abdcc13bc0bbb67999b780079255e2a53fe75bda578ef614374539446f0`  
-		Last Modified: Tue, 01 Dec 2026 03:17:21 GMT  
+	-	`sha256:f750dcac35fc9f9a975b8ad29f483b5cbb68b38062489f7602540db150b45f5a`  
+		Last Modified: Fri, 04 Dec 2026 16:05:04 GMT  
 		Size: 913.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d7968eb2ff7d839b991a2afb91a4128fb55832b8b25513e091648608646f249`  
-		Last Modified: Tue, 01 Dec 2026 03:17:44 GMT  
-		Size: 78.8 MB (78846568 bytes)  
+	-	`sha256:889761bb54db90dc1ea352eaaf75a7557914c8c2ff818bffdc4fe72d9bb69683`  
+		Last Modified: Fri, 04 Dec 2026 16:05:26 GMT  
+		Size: 78.9 MB (78896377 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:779ee8e0cad3b6794c957422dc194a650ec48aa1c730c9f8c65ea870b13221ff`  
-		Last Modified: Tue, 01 Dec 2026 03:17:22 GMT  
-		Size: 924.3 KB (924279 bytes)  
+	-	`sha256:525adecc9df74f41b7fd04537b0c60accaedaf998d0f983f73aa38223b73cfd3`  
+		Last Modified: Fri, 04 Dec 2026 16:05:04 GMT  
+		Size: 924.3 KB (924274 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0b2e8c3d44bc50bfabd885da028511f716e6cde6f8b81cf2d7736f0ccf82358`  
-		Last Modified: Tue, 01 Dec 2026 03:17:21 GMT  
-		Size: 134.0 B  
+	-	`sha256:5ceea23a5250c738c42a4485f54e33c610e227399e23bc790a1dfe39b2c29712`  
+		Last Modified: Fri, 04 Dec 2026 16:05:04 GMT  
+		Size: 136.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1fec904c36dc2a8a7c2ce545c1a12f19043efbbe18ec6967b572d8cebc8dfc6`  
-		Last Modified: Tue, 01 Dec 2026 03:17:23 GMT  
+	-	`sha256:dabd432822a7464617ab865e6c10285e2da917abeae0acc51360a12a0c1160fa`  
+		Last Modified: Fri, 04 Dec 2026 16:05:05 GMT  
 		Size: 125.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2532e602549fcc21272697afd3f4bd0ac868e002a85e33fc17bbf09b55e7b82e`  
-		Last Modified: Tue, 01 Dec 2026 03:17:25 GMT  
-		Size: 4.2 MB (4169641 bytes)  
+	-	`sha256:9175d5cf229fa45936c1be9ac430924b713dd1f47d939f27adb0309132f77bbf`  
+		Last Modified: Fri, 04 Dec 2026 16:05:07 GMT  
+		Size: 4.2 MB (4177693 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:613a7b5f7db6d7cb2b536bfb11928fec4e6707b1b6e4abd59811583f85f95301`  
-		Last Modified: Tue, 01 Dec 2026 03:17:51 GMT  
-		Size: 115.6 MB (115608359 bytes)  
+	-	`sha256:9d804c82596185e81031db4b3f728943f8d0522f6443dd243925522744f158ea`  
+		Last Modified: Fri, 04 Dec 2026 16:05:33 GMT  
+		Size: 117.9 MB (117861623 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9daacae956bbf01e38273069983dccf6128636a1aa6e70e5095ac9c0feab3e91`  
-		Last Modified: Tue, 01 Dec 2026 03:17:25 GMT  
-		Size: 2.4 KB (2413 bytes)  
+	-	`sha256:6ce17f589591bda8a772760071317934eaa9ef20f88b4fd243f0eb86cf6e5600`  
+		Last Modified: Fri, 04 Dec 2026 16:05:08 GMT  
+		Size: 2.4 KB (2414 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redmine:6-alpine` - unknown; unknown
 
 ```console
-$ docker pull redmine@sha256:136c4fed81890d6e8327ee503dbdc7632d0810580772537e219e52f26c390e75
+$ docker pull redmine@sha256:42f0aa89116ce50e798f3aa66666d7158490cedb82a0c20c5eccf89cf8696b48
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **40.6 KB (40558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:15b3ecff0691dfb5881f9d45ba9e18cc106571d01bafae3b6f08854c2b4fefeb`
+-	Image ID: `sha256:5f7bc2630043c5896f2b449853be0bb4c2d05487702e37b695136533616cd12f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d608d91465da86a33537ef8bd83b60d4a601d43b02da02f48285e9297b4bd599`  
-		Last Modified: Tue, 01 Dec 2026 03:17:21 GMT  
+	-	`sha256:0cffe7b1b400545a53bf53650babbae64db6327460a3d1be294a516d932000b4`  
+		Last Modified: Fri, 04 Dec 2026 16:05:04 GMT  
 		Size: 40.6 KB (40558 bytes)  
 		MIME: application/vnd.in-toto+json
 
