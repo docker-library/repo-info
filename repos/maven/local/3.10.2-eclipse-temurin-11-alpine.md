@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:b94d05916e79ec510fb321c5a20078d0c6069d77ffdef38e6e4fab0916767dd0`
-- Created: `2026-11-30T22:39:28.910112049Z`
+- Image ID: `sha256:f7d193487dd6a2e9a501cc0cb950b539ca471ef7ad8ba1987c02354c944099fb`
+- Created: `2026-12-02T08:39:41.63424345Z`
 - Virtual Size: ~ 333.02 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
