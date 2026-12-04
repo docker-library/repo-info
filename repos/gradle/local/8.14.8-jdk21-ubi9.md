@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:bf477e7fc2312fe6c7fc974e1f561557498d5fe9fa378d53bbf293f46e48675c`
-- Created: `2026-11-30T19:55:45.494613342Z`
-- Virtual Size: ~ 758.87 Mb  
+- Image ID: `sha256:efc768579598b8e3faee5b52d3659a96b608d346bd19fc9b29055b1bb570b1a4`
+- Created: `2026-12-02T20:10:15.435015628Z`
+- Virtual Size: ~ 758.81 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -21,7 +21,7 @@
   - `GRADLE_VERSION=8.14.8`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-11-20T18:10:41Z`
+  - `build-date=2026-12-01T21:34:11Z`
   - `com.redhat.component=ubi9-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/a:redhat:enterprise_linux:9::appstream`
@@ -34,12 +34,12 @@
   - `io.openshift.tags=minimal rhel9`
   - `maintainer=Red Hat, Inc.`
   - `name=ubi9/ubi-minimal`
-  - `org.opencontainers.image.created=2026-11-20T18:10:41Z`
-  - `org.opencontainers.image.revision=8a43e4168bacb15fdb64420d59822ce86c32934d`
-  - `release=1795198179`
+  - `org.opencontainers.image.created=2026-12-01T21:34:11Z`
+  - `org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110`
+  - `release=1796160797`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 9.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=8a43e4168bacb15fdb64420d59822ce86c32934d`
+  - `vcs-ref=145ee2bf4de5901056839f18b4fbc0cd018b3110`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=9.9`
@@ -685,15 +685,15 @@ $ dnf --quiet download --source --url json-c-0.14-11.el9
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/j/json-c-0.14-11.el9.src.rpm
 ```
 
-### `rpm` package: `json-glib-1.6.6-1.el9.x86_64`
+### `rpm` package: `json-glib-1.6.6-1.el9_9.1.x86_64`
 
 Licenses (from `rpm --query`): LGPLv2+
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url json-glib-1.6.6-1.el9
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/j/json-glib-1.6.6-1.el9.src.rpm
+$ dnf --quiet download --source --url json-glib-1.6.6-1.el9_9.1
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/j/json-glib-1.6.6-1.el9_9.1.src.rpm
 ```
 
 ### `rpm` package: `keyutils-libs-1.6.3-1.el9.x86_64`
@@ -1037,15 +1037,15 @@ $ dnf --quiet download --source --url libksba-1.5.1-7.el9
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/l/libksba-1.5.1-7.el9.src.rpm
 ```
 
-### `rpm` package: `libmodulemd-2.13.0-2.el9.x86_64`
+### `rpm` package: `libmodulemd-2.13.0-3.el9_9.x86_64`
 
 Licenses (from `rpm --query`): MIT
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libmodulemd-2.13.0-2.el9
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/l/libmodulemd-2.13.0-2.el9.src.rpm
+$ dnf --quiet download --source --url libmodulemd-2.13.0-3.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/l/libmodulemd-2.13.0-3.el9_9.src.rpm
 ```
 
 ### `rpm` package: `libmount-2.37.4-28.el9_9.1.x86_64`
@@ -2423,11 +2423,16 @@ $ dnf --quiet download --source --url shadow-utils-4.9-17.el9
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/shadow-utils-4.9-17.el9.src.rpm
 ```
 
-### `rpm` package: `sqlite-libs-3.34.1-11.el9_8.x86_64`
+### `rpm` package: `sqlite-libs-3.34.1-12.el9_9.x86_64`
 
 Licenses (from `rpm --query`): Public Domain
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url sqlite-libs-3.34.1-12.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
+```
 
 ### `rpm` package: `subversion-1.14.1-7.el9.x86_64`
 
