@@ -1,10 +1,10 @@
-# `wordpress:beta-7.2-RC3-php8.4-fpm-alpine`
+# `wordpress:beta-7.2-RC4-php8.4-fpm-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:7a4a679fba51edab129dfffac70770d99ab0e17c827815b88c159561e63dcff4`
-- Created: `2026-11-24T21:27:22.196517768Z`
-- Virtual Size: ~ 360.28 Mb  
+- Image ID: `sha256:1b063102c7429710be33f87581a103fcdaeb1dde912264f0f4e5c037dc820d6f`
+- Created: `2026-12-01T23:08:25.219838744Z`
+- Virtual Size: ~ 359.99 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -911,16 +911,16 @@ MIT
 ### `apk` package: `libexpat`
 
 ```console
-libexpat-2.10.0-r0 description:
+libexpat-2.11.0-r0 description:
 XML Parser library written in C (libraries)
 
-libexpat-2.10.0-r0 webpage:
+libexpat-2.11.0-r0 webpage:
 https://libexpat.github.io/
 
-libexpat-2.10.0-r0 installed size:
-141 KiB
+libexpat-2.11.0-r0 installed size:
+145 KiB
 
-libexpat-2.10.0-r0 license:
+libexpat-2.11.0-r0 license:
 MIT
 
 ```
@@ -928,16 +928,16 @@ MIT
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.8.1-r0 description:
+libffi-3.8.2-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.8.1-r0 webpage:
+libffi-3.8.2-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.8.1-r0 installed size:
+libffi-3.8.2-r0 installed size:
 42 KiB
 
-libffi-3.8.1-r0 license:
+libffi-3.8.2-r0 license:
 MIT
 
 ```

@@ -1,10 +1,10 @@
-# `wordpress:cli-2.12.0-php8.2`
+# `wordpress:cli-3.0.1-php8.2`
 
 ## Docker Metadata
 
-- Image ID: `sha256:c9b21afd995e62bafe67a58411b8fde3b519bc70bea1ff6ce73ad616beb7f67f`
-- Created: `2026-11-19T14:55:10.263563925Z`
-- Virtual Size: ~ 206.14 Mb  
+- Image ID: `sha256:64dc9e1dbf82d16beb501148a12739f341ca3877aa4cd43dc9d0cf573ee88c92`
+- Created: `2026-12-01T23:06:26.356425333Z`
+- Virtual Size: ~ 205.58 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -22,8 +22,8 @@
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.2.36.tar.xz.asc`
   - `PHP_SHA256=df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa`
   - `WORDPRESS_CLI_GPG_KEY=63AF7AA15067C05616FDDD88A3A2E8F226F0BC06`
-  - `WORDPRESS_CLI_VERSION=2.12.0`
-  - `WORDPRESS_CLI_SHA512=be928f6b8ca1e8dfb9d2f4b75a13aa4aee0896f8a9a0a1c45cd5d2c98605e6172e6d014dda2e27f88c98befc16c040cbb2bd1bfa121510ea5cdf5f6a30fe8832`
+  - `WORDPRESS_CLI_VERSION=3.0.1`
+  - `WORDPRESS_CLI_SHA512=1483f4d6e463633adf961044b8dee3d231e74a5b44351cc37705ae42d48314262bd8f026218347211fab8b515d270f678d9665b97359de90c050403c70b6b66d`
 
 ## `apk` (`.apk`-based packages)
 
@@ -370,16 +370,16 @@ LGPL-2.1-or-later
 ### `apk` package: `glib`
 
 ```console
-glib-2.88.1-r1 description:
+glib-2.88.4-r0 description:
 Low-level core library that forms the basis for projects such as GTK and GNOME
 
-glib-2.88.1-r1 webpage:
+glib-2.88.4-r0 webpage:
 https://developer.gnome.org/glib/
 
-glib-2.88.1-r1 installed size:
-5262 KiB
+glib-2.88.4-r0 installed size:
+5258 KiB
 
-glib-2.88.1-r1 license:
+glib-2.88.4-r0 license:
 LGPL-2.1-or-later
 
 ```
@@ -676,16 +676,16 @@ MIT
 ### `apk` package: `libexpat`
 
 ```console
-libexpat-2.10.0-r0 description:
+libexpat-2.11.0-r0 description:
 XML Parser library written in C (libraries)
 
-libexpat-2.10.0-r0 webpage:
+libexpat-2.11.0-r0 webpage:
 https://libexpat.github.io/
 
-libexpat-2.10.0-r0 installed size:
-141 KiB
+libexpat-2.11.0-r0 installed size:
+145 KiB
 
-libexpat-2.10.0-r0 license:
+libexpat-2.11.0-r0 license:
 MIT
 
 ```
@@ -693,16 +693,16 @@ MIT
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.5.2-r1 description:
+libffi-3.8.2-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.5.2-r1 webpage:
+libffi-3.8.2-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.5.2-r1 installed size:
-38 KiB
+libffi-3.8.2-r0 installed size:
+42 KiB
 
-libffi-3.5.2-r1 license:
+libffi-3.8.2-r0 license:
 MIT
 
 ```
@@ -1152,16 +1152,16 @@ BSD-3-Clause
 ### `apk` package: `mariadb-client`
 
 ```console
-mariadb-client-11.8.9-r0 description:
+mariadb-client-11.8.10-r0 description:
 Client for the MariaDB database
 
-mariadb-client-11.8.9-r0 webpage:
+mariadb-client-11.8.10-r0 webpage:
 https://www.mariadb.org/
 
-mariadb-client-11.8.9-r0 installed size:
+mariadb-client-11.8.10-r0 installed size:
 37 MiB
 
-mariadb-client-11.8.9-r0 license:
+mariadb-client-11.8.10-r0 license:
 GPL-2.0-only
 
 ```
@@ -1169,16 +1169,16 @@ GPL-2.0-only
 ### `apk` package: `mariadb-common`
 
 ```console
-mariadb-common-11.8.9-r0 description:
+mariadb-common-11.8.10-r0 description:
 MariaDB common files for both server and client
 
-mariadb-common-11.8.9-r0 webpage:
+mariadb-common-11.8.10-r0 webpage:
 https://www.mariadb.org/
 
-mariadb-common-11.8.9-r0 installed size:
+mariadb-common-11.8.10-r0 installed size:
 2057 KiB
 
-mariadb-common-11.8.9-r0 license:
+mariadb-common-11.8.10-r0 license:
 GPL-2.0-only
 
 ```
@@ -1220,16 +1220,16 @@ MIT AND BSD-2-Clause AND GPL-2.0-or-later
 ### `apk` package: `mysql-client`
 
 ```console
-mysql-client-11.8.9-r0 description:
+mysql-client-11.8.10-r0 description:
 Dummy package for mysql-client migration
 
-mysql-client-11.8.9-r0 webpage:
+mysql-client-11.8.10-r0 webpage:
 https://www.mariadb.org/
 
-mysql-client-11.8.9-r0 installed size:
+mysql-client-11.8.10-r0 installed size:
 0 B
 
-mysql-client-11.8.9-r0 license:
+mysql-client-11.8.10-r0 license:
 GPL-2.0-only
 
 ```
@@ -1458,16 +1458,16 @@ Zlib
 ### `apk` package: `zstd-libs`
 
 ```console
-zstd-libs-1.5.7-r2 description:
+zstd-libs-1.6.0-r1 description:
 Zstandard - Fast real-time compression algorithm (libraries)
 
-zstd-libs-1.5.7-r2 webpage:
+zstd-libs-1.6.0-r1 webpage:
 https://facebook.github.io/zstd/
 
-zstd-libs-1.5.7-r2 installed size:
-697 KiB
+zstd-libs-1.6.0-r1 installed size:
+649 KiB
 
-zstd-libs-1.5.7-r2 license:
+zstd-libs-1.6.0-r1 license:
 BSD-3-Clause OR GPL-2.0-or-later
 
 ```

@@ -1,10 +1,10 @@
-# `wordpress:beta-7.2-RC3-php8.6-apache`
+# `wordpress:beta-7.2-RC4-php8.6-apache`
 
 ## Docker Metadata
 
-- Image ID: `sha256:4b50ce9ba6536bb56e1468fd0f4c23d3bf38afb72264dd656d6eca429f26de9d`
-- Created: `2026-11-24T21:28:53.241141207Z`
-- Virtual Size: ~ 817.26 Mb  
+- Image ID: `sha256:7d19cbc9357b49cbe3711a9e1a9a7da187aaa1f4233c3c7e7d2faad2e5ac5d62`
+- Created: `2026-12-01T23:09:41.283981977Z`
+- Virtual Size: ~ 816.97 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
