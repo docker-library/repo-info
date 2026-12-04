@@ -557,7 +557,7 @@ $ docker pull node@sha256:cc40a15bb09278a096c76449af93ad8fde3f0199e7a940bb91f1ac
 ## `node:22-alpine`
 
 ```console
-$ docker pull node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+$ docker pull node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -576,376 +576,376 @@ $ docker pull node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d7
 ### `node:22-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c
+$ docker pull node@sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61366182 bytes)**  
+-	Total Size: **61.4 MB (61385838 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8049382e2048cff27289992d304206b4208b5b4f5110a19a5dbe21c18a0b8603`
+-	Image ID: `sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1`  
-		Last Modified: Wed, 11 Nov 2026 18:43:31 GMT  
-		Size: 56.2 MB (56249638 bytes)  
+	-	`sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50`  
+		Last Modified: Fri, 04 Dec 2026 17:43:46 GMT  
+		Size: 56.3 MB (56252904 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 1.3 MB (1262428 bytes)  
+	-	`sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 1.3 MB (1262404 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 443.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `node:22-alpine` - unknown; unknown
-
-```console
-$ docker pull node@sha256:f6df716fe558c6e3604f0fbe27570d8acdac02a58900f75954e739060511e509
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.1 KB (393078 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a925e8e95b5ea8c81f8588ba759e4188466b96d5036f6e3c45d9e4cbf38b6661`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:468bdce65ff17c5dab1d048da80fb22dd01ade822d5880a1bbe1ca0ae3c15249`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 367.4 KB (367441 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:bf6e4951a2819b1f6bb18298302894cfb04f366fd0460d9ff341291f9fc19a9c`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 25.6 KB (25637 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `node:22-alpine` - linux; arm variant v6
-
-```console
-$ docker pull node@sha256:1fb26b7a8b6e23c11c6e80b768b420ff79aea3d1983d15e184ad0c6cfd52a449
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.4 MB (57351364 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed64efdc0746bf75e7b2bfd4ce50d06c242f469c776d87f5194c976c52e79849`
--	Entrypoint: `["docker-entrypoint.sh"]`
--	Default Command: `["node"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
-CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:21:08 GMT
-ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 19:21:08 GMT
-RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:21:08 GMT
-ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 19:21:14 GMT
-RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:21:14 GMT
-COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 19:21:14 GMT
-ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:21:14 GMT
-CMD ["node"]
-```
-
--	Layers:
-	-	`sha256:bbbd9a2247710d6d877faf0dc146019901aef9271f5acb2dfc6fd59a9f3d0916`  
-		Last Modified: Thu, 05 Nov 2026 18:00:37 GMT  
-		Size: 3.6 MB (3558401 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ca907e90fdb49200816967c4eb2402dcd1940d4cacc04d27fb0cfd9cf3cf3ef`  
-		Last Modified: Wed, 11 Nov 2026 19:21:24 GMT  
-		Size: 52.5 MB (52529596 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0656b49162f554b29dcad39e14244470218433af930af7eb1668edfa86a4fedd`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
-		Size: 1.3 MB (1262921 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f19078ae75f14588c8b6ae2aa469e0dd124238bc18f28468e52351315240441d`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
+	-	`sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:a85fa74cddccaf3c3179a8dc819ae046452d3a5f260301241254355c618b5d15
+$ docker pull node@sha256:29e339b250e5021cf310ab5e60f76cc09bb53b91f91533871a17599089fc1944
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **25.5 KB (25547 bytes)**  
+-	Total Size: **393.1 KB (393078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a6cc1cf153ab3954f6985177eaf09a0591fea0769c6d42326991e06877d378fe`
+-	Image ID: `sha256:951417e45cff23033bdbf4be9dab9e60e801c5ec8db3fce073e0da0d9e1f90a4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2d7e82bd669ee71509186b5bea667376571f371d4013998290bb199178fe4a37`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
+	-	`sha256:fcde0983fac355f29a371890b887beacd43db5211cc0c6df2ab3c1d6db98c356`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 367.4 KB (367443 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ee49561273a0bf90d84b776a0ed6c198d899c1a0e4d2be4c8b612e9d04509d40`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 25.6 KB (25635 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22-alpine` - linux; arm variant v6
+
+```console
+$ docker pull node@sha256:82d94388c352225f3ea4dd16896d491ac566ecf889abe4346627cfc356e982f6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **57.4 MB (57365543 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b99ad2ae32ba0b5fa7d6e90f1f0e03f41535439a9942104552637158840a4608`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:34 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:40 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:40 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cd447c30da5f36f46b79e476839bb076728ba60d3960d980442c1d884b50ad1c`  
+		Last Modified: Fri, 04 Dec 2026 18:18:50 GMT  
+		Size: 52.5 MB (52523964 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bd704bc6acb4ead51d48091ba028c27ffb8acc3fbc7c7095aa51739a379642e0`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262930 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:06c9c24d122ed879036a51c981dce685019fe418c3a84e81679a98f91eabafaf`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22-alpine` - unknown; unknown
+
+```console
+$ docker pull node@sha256:ee5fb7940b9c53a0c0c14ad4459265f921d6282b82e6c1b9f02159d45064000b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **25.5 KB (25547 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dca7666a66eb32139fcaa4f2ed35526cc7d20137f75fe911e234f5ab416e4c37`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9aaa1bbcec4fad9063f1fce45b2aa5637dd0b932478229228e2c98dc8cd31306`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
 		Size: 25.5 KB (25547 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:22-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull node@sha256:d49ccf2883f4b3babd569d41664e8db1c86751f8034ab7ce771edd6179a6d8c8
+$ docker pull node@sha256:9c0dfc676b280edd3cf9bf7945c43dfc24cc9317e2c572d6a2e9d8a035868cf3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.5 MB (56488292 bytes)**  
+-	Total Size: **56.5 MB (56500160 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:34bd6ab98ea947521d1afc1ebb39ed00e8211046d8b3d6ef9bd6002aeeb6e9e5`
+-	Image ID: `sha256:9d36cb464b5553a398ded374bafd0cc93a6ec195d6785b41afa13961efd5bd17`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:65a28aac190acedef9641ef1fe0a534d87761f771c07944b54d40fcab2536913`  
-		Last Modified: Thu, 05 Nov 2026 18:00:41 GMT  
-		Size: 3.3 MB (3267733 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38e37beb583cee4de2d818e84d87b0dd6afda032b6e81f986fc3ab12ea04a190`  
-		Last Modified: Wed, 11 Nov 2026 19:16:55 GMT  
-		Size: 52.0 MB (51957157 bytes)  
+	-	`sha256:469a37ba1b86e0fcd1cb99865f53e38bb9572b0dcdfa437ae0c0d448e80790a4`  
+		Last Modified: Fri, 04 Dec 2026 18:17:57 GMT  
+		Size: 52.0 MB (51951247 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40b145383e78a3dd72f7e7203b18976ca01cf9b1ba9d4b808f4878ad14ca2e7f`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 1.3 MB (1262959 bytes)  
+	-	`sha256:1755b584c9305ec7d9c92354c952aa13a4db1943e802f6ff6752a4b230ada911`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 1.3 MB (1262951 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bc47abf99bd4bd2e2996954f605459d7bb869a45383a5cc9de4f1926e1613db`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 443.0 B  
+	-	`sha256:7017c008b902af24a30ca8ce9de01c907097304667b40812f18b7e08da5552f3`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:4430257e69282b0e8396b84e41d5911e7360fb68ea7f06b88b4e3e8930a1a214
+$ docker pull node@sha256:d6dc6765af331901755039e2784963a6f03051b88f0cf84181154b15fc98684f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.6 KB (392620 bytes)**  
+-	Total Size: **392.6 KB (392623 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5219884b55f85a0f1eab1dd4827501681beed1cc47b4102cefcf5b2cff503ea0`
+-	Image ID: `sha256:14d7eb1ce85cef4dde0345b8fbf2303fd18899e3c6874242a81eb9ad998df63a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3401c9e8f1cc1cf4cdad03a77104f6c16617c4e70f61ce5537a4846e6bb0114e`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 366.9 KB (366859 bytes)  
+	-	`sha256:5863b28faa4500f2c09017c0d72171d650c993c422e52f71bdd78f30cc802962`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 366.9 KB (366861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a84565e28d73fdd52f5054da11421175d4ddda809a3937f43de6e2a3d715c41e`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 25.8 KB (25761 bytes)  
+	-	`sha256:95550fcc4c3355b4dc9b2fa46131bd02fda41e8ea69bd8f0d35dfbafff4dd633`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 25.8 KB (25762 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:22-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:286344ef340c151df65af44a8c8cf2996c1783073d49b88fabcf90a56ea82023
+$ docker pull node@sha256:fdd2d104bef085b0d09e85406a50e76a6f5d58dbeb4d84a5232032a4c7c6103e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.2 MB (61153413 bytes)**  
+-	Total Size: **61.2 MB (61172996 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd6e7c5e242aaf648004a761573a2b930792eb46b1be852862b595dfdaa11b36`
+-	Image ID: `sha256:545b54afec6aa3c449d072b3a4a7ece97786c8af4dc109667f6411c27d817235`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 ENV NODE_VERSION=22.23.5
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 ENV YARN_VERSION=1.22.22
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154`  
-		Last Modified: Thu, 12 Nov 2026 00:29:19 GMT  
-		Size: 55.7 MB (55699454 bytes)  
+	-	`sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:49 GMT  
+		Size: 55.7 MB (55704314 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bec7aaabd7f9f12cfce96e50f7ed6cca9da43db1dcce21d8b302e2d16db7cd6e`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 1.3 MB (1262921 bytes)  
+	-	`sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262918 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d7c36ecc3656baea124618f97c50a789bc3876090882a45ef8fb1d053deb7c38`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 443.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `node:22-alpine` - unknown; unknown
-
-```console
-$ docker pull node@sha256:2fb7dbdb70d039e95ad81ed83ee4a3896c2776bba9d424d651e01c0373e2f0ba
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.7 KB (392699 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:024702d59170c13087c7f3efa2b0618818446a955588957330b1a5b8b086b178`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:953588d6a55a38d830b77e722d8aec3d53bafdb87f060849825b4f224195b6c8`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 366.9 KB (366895 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:4f70adc3ae0c23186a0a2489816f561d8653a1ea68a7cfa1839e84bf1a5e7b8c`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 25.8 KB (25804 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `node:22-alpine` - linux; s390x
-
-```console
-$ docker pull node@sha256:bf7b7e736a1be7fe6e799376a2eefd6b7ae7318b874898ae496d54bbba473405
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.2 MB (61211017 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc23c12aa5bc32b74b5a31a7fdee986e76cd3df9a9581c6c083ac1d8de31901e`
--	Entrypoint: `["docker-entrypoint.sh"]`
--	Default Command: `["node"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
-CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 20:13:26 GMT
-ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 20:13:26 GMT
-RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 20:13:26 GMT
-ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 20:13:30 GMT
-RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 20:13:30 GMT
-COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 20:13:30 GMT
-ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 20:13:30 GMT
-CMD ["node"]
-```
-
--	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:887653aac66810a7378d06040e0583c0c4cb42406e172238747c113b0bf86c91`  
-		Last Modified: Wed, 11 Nov 2026 20:13:53 GMT  
-		Size: 56.2 MB (56226964 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b55645a6a9ffe0966b9e9789c7b9fc1c64bb97ac9c9c02fd4a60f8288a015ff`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
-		Size: 1.3 MB (1262939 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d9676e2ef4b798bb4e24b9695b2a815a700b1b85b9ab1aa17ad51cfbc370e5d`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
+	-	`sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
 		Size: 444.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:3288411797f33ab7b708d84beec8eb27df0d81ad748582066fe500ef9b9dd799
+$ docker pull node@sha256:3784d1259e7fffe17f384ecf11f6c6fba60a94f9a514a23430eca4df4f59d0aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.4 KB (392427 bytes)**  
+-	Total Size: **392.7 KB (392701 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:779cd389fdd206b4875831995d9a0282f7ab812a6e730d77baa4bab4c2f8452e`
+-	Image ID: `sha256:bab65555508b36875cb77d735ae19c5b8497417274d84f9ac4d439841e072d2b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f03d0b55c65b0af5faab7a93d2d4f11a1b26b6a5550b4f548907d8ba51ec2a99`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
-		Size: 366.8 KB (366790 bytes)  
+	-	`sha256:e69672420d1d87a138e212ac16d5d17e535a85597c0fe57c2cc19cde1613724f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 366.9 KB (366897 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:378a141274d8e394d29ffd3a4e29abcc57250cc148d0f99e867b72bcf5b35066`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
+	-	`sha256:829d2c97c324b5e3a7cbdc9eaf033867406f429789c826dae3ae1470489d0aca`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.8 KB (25804 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22-alpine` - linux; s390x
+
+```console
+$ docker pull node@sha256:219570dbdcdea7cf478059871e957448b89288b2949f2b207e2c67659d6a1158
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61222060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d15869c2b1dae825e5ad635f45aaf89bae34925f37f543df226d150dc25d7bef`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:43:51 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:43:56 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:43:56 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:57278010921bbd3be1cc43ff916ae9d67a5aa101af1f7dcf0c59af518f47757b`  
+		Last Modified: Fri, 04 Dec 2026 18:44:27 GMT  
+		Size: 56.2 MB (56229255 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ec9c251fd2fcffff0f4a66ff002f9f85e094a28cb2518f770665aff8fbb8fcac`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 1.3 MB (1262952 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ba1ba9f499bdb7bbc8cc65eca151178176d283a0e57ee4d219126b186156e5ef`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22-alpine` - unknown; unknown
+
+```console
+$ docker pull node@sha256:99173f1b3c8bc8bae7e1bd5d2055c484beda9714fc10c862e009bccedbf4208c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.4 KB (392429 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4142731b408efdcd9ddc9e1e1c19cd977752c1d5c85de5ba61403d5dc7b74ba9`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:563e7889b2c103f4325ba2e6d0fde886ee02eea2ff3a4e593e751195c1f30cc3`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 366.8 KB (366792 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b19a0681e2d83da9e2bcc2ea310bcc7e5c9e7e039aed6ed6bf16e7ea9b9d1698`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
 		Size: 25.6 KB (25637 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1346,7 +1346,398 @@ $ docker pull node@sha256:3288411797f33ab7b708d84beec8eb27df0d81ad748582066fe500
 
 ## `node:22-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 10
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v6
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `node:22-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.4 MB (61385838 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:27 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 17:43:27 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:27 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 17:43:32 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:32 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:32 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:32 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50`  
+		Last Modified: Fri, 04 Dec 2026 17:43:46 GMT  
+		Size: 56.3 MB (56252904 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 1.3 MB (1262404 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:29e339b250e5021cf310ab5e60f76cc09bb53b91f91533871a17599089fc1944
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **393.1 KB (393078 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:951417e45cff23033bdbf4be9dab9e60e801c5ec8db3fce073e0da0d9e1f90a4`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:fcde0983fac355f29a371890b887beacd43db5211cc0c6df2ab3c1d6db98c356`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 367.4 KB (367443 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ee49561273a0bf90d84b776a0ed6c198d899c1a0e4d2be4c8b612e9d04509d40`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 25.6 KB (25635 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22-alpine3.25` - linux; arm variant v6
+
+```console
+$ docker pull node@sha256:82d94388c352225f3ea4dd16896d491ac566ecf889abe4346627cfc356e982f6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **57.4 MB (57365543 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b99ad2ae32ba0b5fa7d6e90f1f0e03f41535439a9942104552637158840a4608`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:34 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:40 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:40 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cd447c30da5f36f46b79e476839bb076728ba60d3960d980442c1d884b50ad1c`  
+		Last Modified: Fri, 04 Dec 2026 18:18:50 GMT  
+		Size: 52.5 MB (52523964 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bd704bc6acb4ead51d48091ba028c27ffb8acc3fbc7c7095aa51739a379642e0`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262930 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:06c9c24d122ed879036a51c981dce685019fe418c3a84e81679a98f91eabafaf`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:ee5fb7940b9c53a0c0c14ad4459265f921d6282b82e6c1b9f02159d45064000b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **25.5 KB (25547 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dca7666a66eb32139fcaa4f2ed35526cc7d20137f75fe911e234f5ab416e4c37`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9aaa1bbcec4fad9063f1fce45b2aa5637dd0b932478229228e2c98dc8cd31306`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.5 KB (25547 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull node@sha256:9c0dfc676b280edd3cf9bf7945c43dfc24cc9317e2c572d6a2e9d8a035868cf3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **56.5 MB (56500160 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9d36cb464b5553a398ded374bafd0cc93a6ec195d6785b41afa13961efd5bd17`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:17:37 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:17:37 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:17:37 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:17:43 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:17:43 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:17:43 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:17:43 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:469a37ba1b86e0fcd1cb99865f53e38bb9572b0dcdfa437ae0c0d448e80790a4`  
+		Last Modified: Fri, 04 Dec 2026 18:17:57 GMT  
+		Size: 52.0 MB (51951247 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1755b584c9305ec7d9c92354c952aa13a4db1943e802f6ff6752a4b230ada911`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 1.3 MB (1262951 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7017c008b902af24a30ca8ce9de01c907097304667b40812f18b7e08da5552f3`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:d6dc6765af331901755039e2784963a6f03051b88f0cf84181154b15fc98684f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.6 KB (392623 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:14d7eb1ce85cef4dde0345b8fbf2303fd18899e3c6874242a81eb9ad998df63a`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:5863b28faa4500f2c09017c0d72171d650c993c422e52f71bdd78f30cc802962`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 366.9 KB (366861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:95550fcc4c3355b4dc9b2fa46131bd02fda41e8ea69bd8f0d35dfbafff4dd633`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 25.8 KB (25762 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:fdd2d104bef085b0d09e85406a50e76a6f5d58dbeb4d84a5232032a4c7c6103e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61172996 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:545b54afec6aa3c449d072b3a4a7ece97786c8af4dc109667f6411c27d817235`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:27 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:27 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:27 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:32 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:32 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:32 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:32 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:49 GMT  
+		Size: 55.7 MB (55704314 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262918 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:3784d1259e7fffe17f384ecf11f6c6fba60a94f9a514a23430eca4df4f59d0aa
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.7 KB (392701 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:bab65555508b36875cb77d735ae19c5b8497417274d84f9ac4d439841e072d2b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e69672420d1d87a138e212ac16d5d17e535a85597c0fe57c2cc19cde1613724f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 366.9 KB (366897 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:829d2c97c324b5e3a7cbdc9eaf033867406f429789c826dae3ae1470489d0aca`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.8 KB (25804 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22-alpine3.25` - linux; s390x
+
+```console
+$ docker pull node@sha256:219570dbdcdea7cf478059871e957448b89288b2949f2b207e2c67659d6a1158
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61222060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d15869c2b1dae825e5ad635f45aaf89bae34925f37f543df226d150dc25d7bef`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:43:51 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:43:56 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:43:56 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:57278010921bbd3be1cc43ff916ae9d67a5aa101af1f7dcf0c59af518f47757b`  
+		Last Modified: Fri, 04 Dec 2026 18:44:27 GMT  
+		Size: 56.2 MB (56229255 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ec9c251fd2fcffff0f4a66ff002f9f85e094a28cb2518f770665aff8fbb8fcac`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 1.3 MB (1262952 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ba1ba9f499bdb7bbc8cc65eca151178176d283a0e57ee4d219126b186156e5ef`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:99173f1b3c8bc8bae7e1bd5d2055c484beda9714fc10c862e009bccedbf4208c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.4 KB (392429 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4142731b408efdcd9ddc9e1e1c19cd977752c1d5c85de5ba61403d5dc7b74ba9`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:563e7889b2c103f4325ba2e6d0fde886ee02eea2ff3a4e593e751195c1f30cc3`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 366.8 KB (366792 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b19a0681e2d83da9e2bcc2ea310bcc7e5c9e7e039aed6ed6bf16e7ea9b9d1698`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 25.6 KB (25637 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:22-bookworm`
 
@@ -3589,7 +3980,7 @@ $ docker pull node@sha256:cc40a15bb09278a096c76449af93ad8fde3f0199e7a940bb91f1ac
 ## `node:22.23-alpine`
 
 ```console
-$ docker pull node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+$ docker pull node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3608,376 +3999,376 @@ $ docker pull node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d7
 ### `node:22.23-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c
+$ docker pull node@sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61366182 bytes)**  
+-	Total Size: **61.4 MB (61385838 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8049382e2048cff27289992d304206b4208b5b4f5110a19a5dbe21c18a0b8603`
+-	Image ID: `sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1`  
-		Last Modified: Wed, 11 Nov 2026 18:43:31 GMT  
-		Size: 56.2 MB (56249638 bytes)  
+	-	`sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50`  
+		Last Modified: Fri, 04 Dec 2026 17:43:46 GMT  
+		Size: 56.3 MB (56252904 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 1.3 MB (1262428 bytes)  
+	-	`sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 1.3 MB (1262404 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 443.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `node:22.23-alpine` - unknown; unknown
-
-```console
-$ docker pull node@sha256:f6df716fe558c6e3604f0fbe27570d8acdac02a58900f75954e739060511e509
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.1 KB (393078 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a925e8e95b5ea8c81f8588ba759e4188466b96d5036f6e3c45d9e4cbf38b6661`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:468bdce65ff17c5dab1d048da80fb22dd01ade822d5880a1bbe1ca0ae3c15249`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 367.4 KB (367441 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:bf6e4951a2819b1f6bb18298302894cfb04f366fd0460d9ff341291f9fc19a9c`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 25.6 KB (25637 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `node:22.23-alpine` - linux; arm variant v6
-
-```console
-$ docker pull node@sha256:1fb26b7a8b6e23c11c6e80b768b420ff79aea3d1983d15e184ad0c6cfd52a449
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.4 MB (57351364 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed64efdc0746bf75e7b2bfd4ce50d06c242f469c776d87f5194c976c52e79849`
--	Entrypoint: `["docker-entrypoint.sh"]`
--	Default Command: `["node"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
-CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:21:08 GMT
-ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 19:21:08 GMT
-RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:21:08 GMT
-ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 19:21:14 GMT
-RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:21:14 GMT
-COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 19:21:14 GMT
-ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:21:14 GMT
-CMD ["node"]
-```
-
--	Layers:
-	-	`sha256:bbbd9a2247710d6d877faf0dc146019901aef9271f5acb2dfc6fd59a9f3d0916`  
-		Last Modified: Thu, 05 Nov 2026 18:00:37 GMT  
-		Size: 3.6 MB (3558401 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ca907e90fdb49200816967c4eb2402dcd1940d4cacc04d27fb0cfd9cf3cf3ef`  
-		Last Modified: Wed, 11 Nov 2026 19:21:24 GMT  
-		Size: 52.5 MB (52529596 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0656b49162f554b29dcad39e14244470218433af930af7eb1668edfa86a4fedd`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
-		Size: 1.3 MB (1262921 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f19078ae75f14588c8b6ae2aa469e0dd124238bc18f28468e52351315240441d`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
+	-	`sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.23-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:a85fa74cddccaf3c3179a8dc819ae046452d3a5f260301241254355c618b5d15
+$ docker pull node@sha256:29e339b250e5021cf310ab5e60f76cc09bb53b91f91533871a17599089fc1944
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **25.5 KB (25547 bytes)**  
+-	Total Size: **393.1 KB (393078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a6cc1cf153ab3954f6985177eaf09a0591fea0769c6d42326991e06877d378fe`
+-	Image ID: `sha256:951417e45cff23033bdbf4be9dab9e60e801c5ec8db3fce073e0da0d9e1f90a4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2d7e82bd669ee71509186b5bea667376571f371d4013998290bb199178fe4a37`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
+	-	`sha256:fcde0983fac355f29a371890b887beacd43db5211cc0c6df2ab3c1d6db98c356`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 367.4 KB (367443 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ee49561273a0bf90d84b776a0ed6c198d899c1a0e4d2be4c8b612e9d04509d40`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 25.6 KB (25635 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23-alpine` - linux; arm variant v6
+
+```console
+$ docker pull node@sha256:82d94388c352225f3ea4dd16896d491ac566ecf889abe4346627cfc356e982f6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **57.4 MB (57365543 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b99ad2ae32ba0b5fa7d6e90f1f0e03f41535439a9942104552637158840a4608`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:34 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:40 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:40 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cd447c30da5f36f46b79e476839bb076728ba60d3960d980442c1d884b50ad1c`  
+		Last Modified: Fri, 04 Dec 2026 18:18:50 GMT  
+		Size: 52.5 MB (52523964 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bd704bc6acb4ead51d48091ba028c27ffb8acc3fbc7c7095aa51739a379642e0`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262930 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:06c9c24d122ed879036a51c981dce685019fe418c3a84e81679a98f91eabafaf`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23-alpine` - unknown; unknown
+
+```console
+$ docker pull node@sha256:ee5fb7940b9c53a0c0c14ad4459265f921d6282b82e6c1b9f02159d45064000b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **25.5 KB (25547 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dca7666a66eb32139fcaa4f2ed35526cc7d20137f75fe911e234f5ab416e4c37`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9aaa1bbcec4fad9063f1fce45b2aa5637dd0b932478229228e2c98dc8cd31306`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
 		Size: 25.5 KB (25547 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:22.23-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull node@sha256:d49ccf2883f4b3babd569d41664e8db1c86751f8034ab7ce771edd6179a6d8c8
+$ docker pull node@sha256:9c0dfc676b280edd3cf9bf7945c43dfc24cc9317e2c572d6a2e9d8a035868cf3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.5 MB (56488292 bytes)**  
+-	Total Size: **56.5 MB (56500160 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:34bd6ab98ea947521d1afc1ebb39ed00e8211046d8b3d6ef9bd6002aeeb6e9e5`
+-	Image ID: `sha256:9d36cb464b5553a398ded374bafd0cc93a6ec195d6785b41afa13961efd5bd17`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:65a28aac190acedef9641ef1fe0a534d87761f771c07944b54d40fcab2536913`  
-		Last Modified: Thu, 05 Nov 2026 18:00:41 GMT  
-		Size: 3.3 MB (3267733 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38e37beb583cee4de2d818e84d87b0dd6afda032b6e81f986fc3ab12ea04a190`  
-		Last Modified: Wed, 11 Nov 2026 19:16:55 GMT  
-		Size: 52.0 MB (51957157 bytes)  
+	-	`sha256:469a37ba1b86e0fcd1cb99865f53e38bb9572b0dcdfa437ae0c0d448e80790a4`  
+		Last Modified: Fri, 04 Dec 2026 18:17:57 GMT  
+		Size: 52.0 MB (51951247 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40b145383e78a3dd72f7e7203b18976ca01cf9b1ba9d4b808f4878ad14ca2e7f`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 1.3 MB (1262959 bytes)  
+	-	`sha256:1755b584c9305ec7d9c92354c952aa13a4db1943e802f6ff6752a4b230ada911`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 1.3 MB (1262951 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bc47abf99bd4bd2e2996954f605459d7bb869a45383a5cc9de4f1926e1613db`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 443.0 B  
+	-	`sha256:7017c008b902af24a30ca8ce9de01c907097304667b40812f18b7e08da5552f3`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.23-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:4430257e69282b0e8396b84e41d5911e7360fb68ea7f06b88b4e3e8930a1a214
+$ docker pull node@sha256:d6dc6765af331901755039e2784963a6f03051b88f0cf84181154b15fc98684f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.6 KB (392620 bytes)**  
+-	Total Size: **392.6 KB (392623 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5219884b55f85a0f1eab1dd4827501681beed1cc47b4102cefcf5b2cff503ea0`
+-	Image ID: `sha256:14d7eb1ce85cef4dde0345b8fbf2303fd18899e3c6874242a81eb9ad998df63a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3401c9e8f1cc1cf4cdad03a77104f6c16617c4e70f61ce5537a4846e6bb0114e`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 366.9 KB (366859 bytes)  
+	-	`sha256:5863b28faa4500f2c09017c0d72171d650c993c422e52f71bdd78f30cc802962`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 366.9 KB (366861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a84565e28d73fdd52f5054da11421175d4ddda809a3937f43de6e2a3d715c41e`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 25.8 KB (25761 bytes)  
+	-	`sha256:95550fcc4c3355b4dc9b2fa46131bd02fda41e8ea69bd8f0d35dfbafff4dd633`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 25.8 KB (25762 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:22.23-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:286344ef340c151df65af44a8c8cf2996c1783073d49b88fabcf90a56ea82023
+$ docker pull node@sha256:fdd2d104bef085b0d09e85406a50e76a6f5d58dbeb4d84a5232032a4c7c6103e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.2 MB (61153413 bytes)**  
+-	Total Size: **61.2 MB (61172996 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd6e7c5e242aaf648004a761573a2b930792eb46b1be852862b595dfdaa11b36`
+-	Image ID: `sha256:545b54afec6aa3c449d072b3a4a7ece97786c8af4dc109667f6411c27d817235`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 ENV NODE_VERSION=22.23.5
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 ENV YARN_VERSION=1.22.22
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154`  
-		Last Modified: Thu, 12 Nov 2026 00:29:19 GMT  
-		Size: 55.7 MB (55699454 bytes)  
+	-	`sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:49 GMT  
+		Size: 55.7 MB (55704314 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bec7aaabd7f9f12cfce96e50f7ed6cca9da43db1dcce21d8b302e2d16db7cd6e`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 1.3 MB (1262921 bytes)  
+	-	`sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262918 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d7c36ecc3656baea124618f97c50a789bc3876090882a45ef8fb1d053deb7c38`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 443.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `node:22.23-alpine` - unknown; unknown
-
-```console
-$ docker pull node@sha256:2fb7dbdb70d039e95ad81ed83ee4a3896c2776bba9d424d651e01c0373e2f0ba
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.7 KB (392699 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:024702d59170c13087c7f3efa2b0618818446a955588957330b1a5b8b086b178`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:953588d6a55a38d830b77e722d8aec3d53bafdb87f060849825b4f224195b6c8`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 366.9 KB (366895 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:4f70adc3ae0c23186a0a2489816f561d8653a1ea68a7cfa1839e84bf1a5e7b8c`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 25.8 KB (25804 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `node:22.23-alpine` - linux; s390x
-
-```console
-$ docker pull node@sha256:bf7b7e736a1be7fe6e799376a2eefd6b7ae7318b874898ae496d54bbba473405
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.2 MB (61211017 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc23c12aa5bc32b74b5a31a7fdee986e76cd3df9a9581c6c083ac1d8de31901e`
--	Entrypoint: `["docker-entrypoint.sh"]`
--	Default Command: `["node"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
-CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 20:13:26 GMT
-ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 20:13:26 GMT
-RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 20:13:26 GMT
-ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 20:13:30 GMT
-RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 20:13:30 GMT
-COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 20:13:30 GMT
-ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 20:13:30 GMT
-CMD ["node"]
-```
-
--	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:887653aac66810a7378d06040e0583c0c4cb42406e172238747c113b0bf86c91`  
-		Last Modified: Wed, 11 Nov 2026 20:13:53 GMT  
-		Size: 56.2 MB (56226964 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b55645a6a9ffe0966b9e9789c7b9fc1c64bb97ac9c9c02fd4a60f8288a015ff`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
-		Size: 1.3 MB (1262939 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d9676e2ef4b798bb4e24b9695b2a815a700b1b85b9ab1aa17ad51cfbc370e5d`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
+	-	`sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
 		Size: 444.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.23-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:3288411797f33ab7b708d84beec8eb27df0d81ad748582066fe500ef9b9dd799
+$ docker pull node@sha256:3784d1259e7fffe17f384ecf11f6c6fba60a94f9a514a23430eca4df4f59d0aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.4 KB (392427 bytes)**  
+-	Total Size: **392.7 KB (392701 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:779cd389fdd206b4875831995d9a0282f7ab812a6e730d77baa4bab4c2f8452e`
+-	Image ID: `sha256:bab65555508b36875cb77d735ae19c5b8497417274d84f9ac4d439841e072d2b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f03d0b55c65b0af5faab7a93d2d4f11a1b26b6a5550b4f548907d8ba51ec2a99`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
-		Size: 366.8 KB (366790 bytes)  
+	-	`sha256:e69672420d1d87a138e212ac16d5d17e535a85597c0fe57c2cc19cde1613724f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 366.9 KB (366897 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:378a141274d8e394d29ffd3a4e29abcc57250cc148d0f99e867b72bcf5b35066`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
+	-	`sha256:829d2c97c324b5e3a7cbdc9eaf033867406f429789c826dae3ae1470489d0aca`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.8 KB (25804 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23-alpine` - linux; s390x
+
+```console
+$ docker pull node@sha256:219570dbdcdea7cf478059871e957448b89288b2949f2b207e2c67659d6a1158
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61222060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d15869c2b1dae825e5ad635f45aaf89bae34925f37f543df226d150dc25d7bef`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:43:51 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:43:56 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:43:56 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:57278010921bbd3be1cc43ff916ae9d67a5aa101af1f7dcf0c59af518f47757b`  
+		Last Modified: Fri, 04 Dec 2026 18:44:27 GMT  
+		Size: 56.2 MB (56229255 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ec9c251fd2fcffff0f4a66ff002f9f85e094a28cb2518f770665aff8fbb8fcac`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 1.3 MB (1262952 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ba1ba9f499bdb7bbc8cc65eca151178176d283a0e57ee4d219126b186156e5ef`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23-alpine` - unknown; unknown
+
+```console
+$ docker pull node@sha256:99173f1b3c8bc8bae7e1bd5d2055c484beda9714fc10c862e009bccedbf4208c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.4 KB (392429 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4142731b408efdcd9ddc9e1e1c19cd977752c1d5c85de5ba61403d5dc7b74ba9`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:563e7889b2c103f4325ba2e6d0fde886ee02eea2ff3a4e593e751195c1f30cc3`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 366.8 KB (366792 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b19a0681e2d83da9e2bcc2ea310bcc7e5c9e7e039aed6ed6bf16e7ea9b9d1698`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
 		Size: 25.6 KB (25637 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4378,7 +4769,398 @@ $ docker pull node@sha256:3288411797f33ab7b708d84beec8eb27df0d81ad748582066fe500
 
 ## `node:22.23-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 10
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v6
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `node:22.23-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.4 MB (61385838 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:27 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 17:43:27 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:27 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 17:43:32 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:32 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:32 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:32 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50`  
+		Last Modified: Fri, 04 Dec 2026 17:43:46 GMT  
+		Size: 56.3 MB (56252904 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 1.3 MB (1262404 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:29e339b250e5021cf310ab5e60f76cc09bb53b91f91533871a17599089fc1944
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **393.1 KB (393078 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:951417e45cff23033bdbf4be9dab9e60e801c5ec8db3fce073e0da0d9e1f90a4`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:fcde0983fac355f29a371890b887beacd43db5211cc0c6df2ab3c1d6db98c356`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 367.4 KB (367443 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ee49561273a0bf90d84b776a0ed6c198d899c1a0e4d2be4c8b612e9d04509d40`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 25.6 KB (25635 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23-alpine3.25` - linux; arm variant v6
+
+```console
+$ docker pull node@sha256:82d94388c352225f3ea4dd16896d491ac566ecf889abe4346627cfc356e982f6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **57.4 MB (57365543 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b99ad2ae32ba0b5fa7d6e90f1f0e03f41535439a9942104552637158840a4608`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:34 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:40 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:40 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cd447c30da5f36f46b79e476839bb076728ba60d3960d980442c1d884b50ad1c`  
+		Last Modified: Fri, 04 Dec 2026 18:18:50 GMT  
+		Size: 52.5 MB (52523964 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bd704bc6acb4ead51d48091ba028c27ffb8acc3fbc7c7095aa51739a379642e0`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262930 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:06c9c24d122ed879036a51c981dce685019fe418c3a84e81679a98f91eabafaf`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:ee5fb7940b9c53a0c0c14ad4459265f921d6282b82e6c1b9f02159d45064000b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **25.5 KB (25547 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dca7666a66eb32139fcaa4f2ed35526cc7d20137f75fe911e234f5ab416e4c37`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9aaa1bbcec4fad9063f1fce45b2aa5637dd0b932478229228e2c98dc8cd31306`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.5 KB (25547 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull node@sha256:9c0dfc676b280edd3cf9bf7945c43dfc24cc9317e2c572d6a2e9d8a035868cf3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **56.5 MB (56500160 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9d36cb464b5553a398ded374bafd0cc93a6ec195d6785b41afa13961efd5bd17`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:17:37 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:17:37 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:17:37 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:17:43 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:17:43 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:17:43 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:17:43 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:469a37ba1b86e0fcd1cb99865f53e38bb9572b0dcdfa437ae0c0d448e80790a4`  
+		Last Modified: Fri, 04 Dec 2026 18:17:57 GMT  
+		Size: 52.0 MB (51951247 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1755b584c9305ec7d9c92354c952aa13a4db1943e802f6ff6752a4b230ada911`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 1.3 MB (1262951 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7017c008b902af24a30ca8ce9de01c907097304667b40812f18b7e08da5552f3`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:d6dc6765af331901755039e2784963a6f03051b88f0cf84181154b15fc98684f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.6 KB (392623 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:14d7eb1ce85cef4dde0345b8fbf2303fd18899e3c6874242a81eb9ad998df63a`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:5863b28faa4500f2c09017c0d72171d650c993c422e52f71bdd78f30cc802962`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 366.9 KB (366861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:95550fcc4c3355b4dc9b2fa46131bd02fda41e8ea69bd8f0d35dfbafff4dd633`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 25.8 KB (25762 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:fdd2d104bef085b0d09e85406a50e76a6f5d58dbeb4d84a5232032a4c7c6103e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61172996 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:545b54afec6aa3c449d072b3a4a7ece97786c8af4dc109667f6411c27d817235`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:27 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:27 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:27 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:32 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:32 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:32 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:32 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:49 GMT  
+		Size: 55.7 MB (55704314 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262918 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:3784d1259e7fffe17f384ecf11f6c6fba60a94f9a514a23430eca4df4f59d0aa
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.7 KB (392701 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:bab65555508b36875cb77d735ae19c5b8497417274d84f9ac4d439841e072d2b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e69672420d1d87a138e212ac16d5d17e535a85597c0fe57c2cc19cde1613724f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 366.9 KB (366897 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:829d2c97c324b5e3a7cbdc9eaf033867406f429789c826dae3ae1470489d0aca`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.8 KB (25804 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23-alpine3.25` - linux; s390x
+
+```console
+$ docker pull node@sha256:219570dbdcdea7cf478059871e957448b89288b2949f2b207e2c67659d6a1158
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61222060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d15869c2b1dae825e5ad635f45aaf89bae34925f37f543df226d150dc25d7bef`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:43:51 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:43:56 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:43:56 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:57278010921bbd3be1cc43ff916ae9d67a5aa101af1f7dcf0c59af518f47757b`  
+		Last Modified: Fri, 04 Dec 2026 18:44:27 GMT  
+		Size: 56.2 MB (56229255 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ec9c251fd2fcffff0f4a66ff002f9f85e094a28cb2518f770665aff8fbb8fcac`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 1.3 MB (1262952 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ba1ba9f499bdb7bbc8cc65eca151178176d283a0e57ee4d219126b186156e5ef`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:99173f1b3c8bc8bae7e1bd5d2055c484beda9714fc10c862e009bccedbf4208c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.4 KB (392429 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4142731b408efdcd9ddc9e1e1c19cd977752c1d5c85de5ba61403d5dc7b74ba9`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:563e7889b2c103f4325ba2e6d0fde886ee02eea2ff3a4e593e751195c1f30cc3`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 366.8 KB (366792 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b19a0681e2d83da9e2bcc2ea310bcc7e5c9e7e039aed6ed6bf16e7ea9b9d1698`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 25.6 KB (25637 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:22.23-bookworm`
 
@@ -6621,7 +7403,7 @@ $ docker pull node@sha256:cc40a15bb09278a096c76449af93ad8fde3f0199e7a940bb91f1ac
 ## `node:22.23.5-alpine`
 
 ```console
-$ docker pull node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+$ docker pull node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6640,376 +7422,376 @@ $ docker pull node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d7
 ### `node:22.23.5-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c
+$ docker pull node@sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61366182 bytes)**  
+-	Total Size: **61.4 MB (61385838 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8049382e2048cff27289992d304206b4208b5b4f5110a19a5dbe21c18a0b8603`
+-	Image ID: `sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1`  
-		Last Modified: Wed, 11 Nov 2026 18:43:31 GMT  
-		Size: 56.2 MB (56249638 bytes)  
+	-	`sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50`  
+		Last Modified: Fri, 04 Dec 2026 17:43:46 GMT  
+		Size: 56.3 MB (56252904 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 1.3 MB (1262428 bytes)  
+	-	`sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 1.3 MB (1262404 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 443.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `node:22.23.5-alpine` - unknown; unknown
-
-```console
-$ docker pull node@sha256:f6df716fe558c6e3604f0fbe27570d8acdac02a58900f75954e739060511e509
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.1 KB (393078 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a925e8e95b5ea8c81f8588ba759e4188466b96d5036f6e3c45d9e4cbf38b6661`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:468bdce65ff17c5dab1d048da80fb22dd01ade822d5880a1bbe1ca0ae3c15249`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 367.4 KB (367441 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:bf6e4951a2819b1f6bb18298302894cfb04f366fd0460d9ff341291f9fc19a9c`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 25.6 KB (25637 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `node:22.23.5-alpine` - linux; arm variant v6
-
-```console
-$ docker pull node@sha256:1fb26b7a8b6e23c11c6e80b768b420ff79aea3d1983d15e184ad0c6cfd52a449
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.4 MB (57351364 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed64efdc0746bf75e7b2bfd4ce50d06c242f469c776d87f5194c976c52e79849`
--	Entrypoint: `["docker-entrypoint.sh"]`
--	Default Command: `["node"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
-CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:21:08 GMT
-ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 19:21:08 GMT
-RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:21:08 GMT
-ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 19:21:14 GMT
-RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:21:14 GMT
-COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 19:21:14 GMT
-ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:21:14 GMT
-CMD ["node"]
-```
-
--	Layers:
-	-	`sha256:bbbd9a2247710d6d877faf0dc146019901aef9271f5acb2dfc6fd59a9f3d0916`  
-		Last Modified: Thu, 05 Nov 2026 18:00:37 GMT  
-		Size: 3.6 MB (3558401 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ca907e90fdb49200816967c4eb2402dcd1940d4cacc04d27fb0cfd9cf3cf3ef`  
-		Last Modified: Wed, 11 Nov 2026 19:21:24 GMT  
-		Size: 52.5 MB (52529596 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0656b49162f554b29dcad39e14244470218433af930af7eb1668edfa86a4fedd`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
-		Size: 1.3 MB (1262921 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f19078ae75f14588c8b6ae2aa469e0dd124238bc18f28468e52351315240441d`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
+	-	`sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.23.5-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:a85fa74cddccaf3c3179a8dc819ae046452d3a5f260301241254355c618b5d15
+$ docker pull node@sha256:29e339b250e5021cf310ab5e60f76cc09bb53b91f91533871a17599089fc1944
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **25.5 KB (25547 bytes)**  
+-	Total Size: **393.1 KB (393078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a6cc1cf153ab3954f6985177eaf09a0591fea0769c6d42326991e06877d378fe`
+-	Image ID: `sha256:951417e45cff23033bdbf4be9dab9e60e801c5ec8db3fce073e0da0d9e1f90a4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2d7e82bd669ee71509186b5bea667376571f371d4013998290bb199178fe4a37`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
+	-	`sha256:fcde0983fac355f29a371890b887beacd43db5211cc0c6df2ab3c1d6db98c356`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 367.4 KB (367443 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ee49561273a0bf90d84b776a0ed6c198d899c1a0e4d2be4c8b612e9d04509d40`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 25.6 KB (25635 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23.5-alpine` - linux; arm variant v6
+
+```console
+$ docker pull node@sha256:82d94388c352225f3ea4dd16896d491ac566ecf889abe4346627cfc356e982f6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **57.4 MB (57365543 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b99ad2ae32ba0b5fa7d6e90f1f0e03f41535439a9942104552637158840a4608`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:34 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:40 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:40 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cd447c30da5f36f46b79e476839bb076728ba60d3960d980442c1d884b50ad1c`  
+		Last Modified: Fri, 04 Dec 2026 18:18:50 GMT  
+		Size: 52.5 MB (52523964 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bd704bc6acb4ead51d48091ba028c27ffb8acc3fbc7c7095aa51739a379642e0`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262930 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:06c9c24d122ed879036a51c981dce685019fe418c3a84e81679a98f91eabafaf`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23.5-alpine` - unknown; unknown
+
+```console
+$ docker pull node@sha256:ee5fb7940b9c53a0c0c14ad4459265f921d6282b82e6c1b9f02159d45064000b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **25.5 KB (25547 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dca7666a66eb32139fcaa4f2ed35526cc7d20137f75fe911e234f5ab416e4c37`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9aaa1bbcec4fad9063f1fce45b2aa5637dd0b932478229228e2c98dc8cd31306`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
 		Size: 25.5 KB (25547 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:22.23.5-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull node@sha256:d49ccf2883f4b3babd569d41664e8db1c86751f8034ab7ce771edd6179a6d8c8
+$ docker pull node@sha256:9c0dfc676b280edd3cf9bf7945c43dfc24cc9317e2c572d6a2e9d8a035868cf3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.5 MB (56488292 bytes)**  
+-	Total Size: **56.5 MB (56500160 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:34bd6ab98ea947521d1afc1ebb39ed00e8211046d8b3d6ef9bd6002aeeb6e9e5`
+-	Image ID: `sha256:9d36cb464b5553a398ded374bafd0cc93a6ec195d6785b41afa13961efd5bd17`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:65a28aac190acedef9641ef1fe0a534d87761f771c07944b54d40fcab2536913`  
-		Last Modified: Thu, 05 Nov 2026 18:00:41 GMT  
-		Size: 3.3 MB (3267733 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38e37beb583cee4de2d818e84d87b0dd6afda032b6e81f986fc3ab12ea04a190`  
-		Last Modified: Wed, 11 Nov 2026 19:16:55 GMT  
-		Size: 52.0 MB (51957157 bytes)  
+	-	`sha256:469a37ba1b86e0fcd1cb99865f53e38bb9572b0dcdfa437ae0c0d448e80790a4`  
+		Last Modified: Fri, 04 Dec 2026 18:17:57 GMT  
+		Size: 52.0 MB (51951247 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40b145383e78a3dd72f7e7203b18976ca01cf9b1ba9d4b808f4878ad14ca2e7f`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 1.3 MB (1262959 bytes)  
+	-	`sha256:1755b584c9305ec7d9c92354c952aa13a4db1943e802f6ff6752a4b230ada911`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 1.3 MB (1262951 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bc47abf99bd4bd2e2996954f605459d7bb869a45383a5cc9de4f1926e1613db`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 443.0 B  
+	-	`sha256:7017c008b902af24a30ca8ce9de01c907097304667b40812f18b7e08da5552f3`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.23.5-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:4430257e69282b0e8396b84e41d5911e7360fb68ea7f06b88b4e3e8930a1a214
+$ docker pull node@sha256:d6dc6765af331901755039e2784963a6f03051b88f0cf84181154b15fc98684f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.6 KB (392620 bytes)**  
+-	Total Size: **392.6 KB (392623 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5219884b55f85a0f1eab1dd4827501681beed1cc47b4102cefcf5b2cff503ea0`
+-	Image ID: `sha256:14d7eb1ce85cef4dde0345b8fbf2303fd18899e3c6874242a81eb9ad998df63a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3401c9e8f1cc1cf4cdad03a77104f6c16617c4e70f61ce5537a4846e6bb0114e`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 366.9 KB (366859 bytes)  
+	-	`sha256:5863b28faa4500f2c09017c0d72171d650c993c422e52f71bdd78f30cc802962`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 366.9 KB (366861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a84565e28d73fdd52f5054da11421175d4ddda809a3937f43de6e2a3d715c41e`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 25.8 KB (25761 bytes)  
+	-	`sha256:95550fcc4c3355b4dc9b2fa46131bd02fda41e8ea69bd8f0d35dfbafff4dd633`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 25.8 KB (25762 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:22.23.5-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:286344ef340c151df65af44a8c8cf2996c1783073d49b88fabcf90a56ea82023
+$ docker pull node@sha256:fdd2d104bef085b0d09e85406a50e76a6f5d58dbeb4d84a5232032a4c7c6103e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.2 MB (61153413 bytes)**  
+-	Total Size: **61.2 MB (61172996 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd6e7c5e242aaf648004a761573a2b930792eb46b1be852862b595dfdaa11b36`
+-	Image ID: `sha256:545b54afec6aa3c449d072b3a4a7ece97786c8af4dc109667f6411c27d817235`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 ENV NODE_VERSION=22.23.5
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 ENV YARN_VERSION=1.22.22
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154`  
-		Last Modified: Thu, 12 Nov 2026 00:29:19 GMT  
-		Size: 55.7 MB (55699454 bytes)  
+	-	`sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:49 GMT  
+		Size: 55.7 MB (55704314 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bec7aaabd7f9f12cfce96e50f7ed6cca9da43db1dcce21d8b302e2d16db7cd6e`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 1.3 MB (1262921 bytes)  
+	-	`sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262918 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d7c36ecc3656baea124618f97c50a789bc3876090882a45ef8fb1d053deb7c38`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 443.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `node:22.23.5-alpine` - unknown; unknown
-
-```console
-$ docker pull node@sha256:2fb7dbdb70d039e95ad81ed83ee4a3896c2776bba9d424d651e01c0373e2f0ba
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.7 KB (392699 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:024702d59170c13087c7f3efa2b0618818446a955588957330b1a5b8b086b178`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:953588d6a55a38d830b77e722d8aec3d53bafdb87f060849825b4f224195b6c8`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 366.9 KB (366895 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:4f70adc3ae0c23186a0a2489816f561d8653a1ea68a7cfa1839e84bf1a5e7b8c`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 25.8 KB (25804 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `node:22.23.5-alpine` - linux; s390x
-
-```console
-$ docker pull node@sha256:bf7b7e736a1be7fe6e799376a2eefd6b7ae7318b874898ae496d54bbba473405
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.2 MB (61211017 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc23c12aa5bc32b74b5a31a7fdee986e76cd3df9a9581c6c083ac1d8de31901e`
--	Entrypoint: `["docker-entrypoint.sh"]`
--	Default Command: `["node"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
-CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 20:13:26 GMT
-ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 20:13:26 GMT
-RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 20:13:26 GMT
-ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 20:13:30 GMT
-RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 20:13:30 GMT
-COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 20:13:30 GMT
-ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 20:13:30 GMT
-CMD ["node"]
-```
-
--	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:887653aac66810a7378d06040e0583c0c4cb42406e172238747c113b0bf86c91`  
-		Last Modified: Wed, 11 Nov 2026 20:13:53 GMT  
-		Size: 56.2 MB (56226964 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b55645a6a9ffe0966b9e9789c7b9fc1c64bb97ac9c9c02fd4a60f8288a015ff`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
-		Size: 1.3 MB (1262939 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d9676e2ef4b798bb4e24b9695b2a815a700b1b85b9ab1aa17ad51cfbc370e5d`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
+	-	`sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
 		Size: 444.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.23.5-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:3288411797f33ab7b708d84beec8eb27df0d81ad748582066fe500ef9b9dd799
+$ docker pull node@sha256:3784d1259e7fffe17f384ecf11f6c6fba60a94f9a514a23430eca4df4f59d0aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.4 KB (392427 bytes)**  
+-	Total Size: **392.7 KB (392701 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:779cd389fdd206b4875831995d9a0282f7ab812a6e730d77baa4bab4c2f8452e`
+-	Image ID: `sha256:bab65555508b36875cb77d735ae19c5b8497417274d84f9ac4d439841e072d2b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f03d0b55c65b0af5faab7a93d2d4f11a1b26b6a5550b4f548907d8ba51ec2a99`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
-		Size: 366.8 KB (366790 bytes)  
+	-	`sha256:e69672420d1d87a138e212ac16d5d17e535a85597c0fe57c2cc19cde1613724f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 366.9 KB (366897 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:378a141274d8e394d29ffd3a4e29abcc57250cc148d0f99e867b72bcf5b35066`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
+	-	`sha256:829d2c97c324b5e3a7cbdc9eaf033867406f429789c826dae3ae1470489d0aca`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.8 KB (25804 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23.5-alpine` - linux; s390x
+
+```console
+$ docker pull node@sha256:219570dbdcdea7cf478059871e957448b89288b2949f2b207e2c67659d6a1158
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61222060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d15869c2b1dae825e5ad635f45aaf89bae34925f37f543df226d150dc25d7bef`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:43:51 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:43:56 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:43:56 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:57278010921bbd3be1cc43ff916ae9d67a5aa101af1f7dcf0c59af518f47757b`  
+		Last Modified: Fri, 04 Dec 2026 18:44:27 GMT  
+		Size: 56.2 MB (56229255 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ec9c251fd2fcffff0f4a66ff002f9f85e094a28cb2518f770665aff8fbb8fcac`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 1.3 MB (1262952 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ba1ba9f499bdb7bbc8cc65eca151178176d283a0e57ee4d219126b186156e5ef`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23.5-alpine` - unknown; unknown
+
+```console
+$ docker pull node@sha256:99173f1b3c8bc8bae7e1bd5d2055c484beda9714fc10c862e009bccedbf4208c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.4 KB (392429 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4142731b408efdcd9ddc9e1e1c19cd977752c1d5c85de5ba61403d5dc7b74ba9`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:563e7889b2c103f4325ba2e6d0fde886ee02eea2ff3a4e593e751195c1f30cc3`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 366.8 KB (366792 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b19a0681e2d83da9e2bcc2ea310bcc7e5c9e7e039aed6ed6bf16e7ea9b9d1698`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
 		Size: 25.6 KB (25637 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7410,7 +8192,398 @@ $ docker pull node@sha256:3288411797f33ab7b708d84beec8eb27df0d81ad748582066fe500
 
 ## `node:22.23.5-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 10
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v6
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `node:22.23.5-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.4 MB (61385838 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:27 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 17:43:27 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:27 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 17:43:32 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:32 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:32 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:32 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50`  
+		Last Modified: Fri, 04 Dec 2026 17:43:46 GMT  
+		Size: 56.3 MB (56252904 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 1.3 MB (1262404 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23.5-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:29e339b250e5021cf310ab5e60f76cc09bb53b91f91533871a17599089fc1944
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **393.1 KB (393078 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:951417e45cff23033bdbf4be9dab9e60e801c5ec8db3fce073e0da0d9e1f90a4`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:fcde0983fac355f29a371890b887beacd43db5211cc0c6df2ab3c1d6db98c356`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 367.4 KB (367443 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ee49561273a0bf90d84b776a0ed6c198d899c1a0e4d2be4c8b612e9d04509d40`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 25.6 KB (25635 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23.5-alpine3.25` - linux; arm variant v6
+
+```console
+$ docker pull node@sha256:82d94388c352225f3ea4dd16896d491ac566ecf889abe4346627cfc356e982f6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **57.4 MB (57365543 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b99ad2ae32ba0b5fa7d6e90f1f0e03f41535439a9942104552637158840a4608`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:34 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:40 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:40 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cd447c30da5f36f46b79e476839bb076728ba60d3960d980442c1d884b50ad1c`  
+		Last Modified: Fri, 04 Dec 2026 18:18:50 GMT  
+		Size: 52.5 MB (52523964 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bd704bc6acb4ead51d48091ba028c27ffb8acc3fbc7c7095aa51739a379642e0`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262930 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:06c9c24d122ed879036a51c981dce685019fe418c3a84e81679a98f91eabafaf`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23.5-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:ee5fb7940b9c53a0c0c14ad4459265f921d6282b82e6c1b9f02159d45064000b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **25.5 KB (25547 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dca7666a66eb32139fcaa4f2ed35526cc7d20137f75fe911e234f5ab416e4c37`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9aaa1bbcec4fad9063f1fce45b2aa5637dd0b932478229228e2c98dc8cd31306`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.5 KB (25547 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23.5-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull node@sha256:9c0dfc676b280edd3cf9bf7945c43dfc24cc9317e2c572d6a2e9d8a035868cf3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **56.5 MB (56500160 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9d36cb464b5553a398ded374bafd0cc93a6ec195d6785b41afa13961efd5bd17`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:17:37 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:17:37 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:17:37 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:17:43 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:17:43 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:17:43 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:17:43 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:469a37ba1b86e0fcd1cb99865f53e38bb9572b0dcdfa437ae0c0d448e80790a4`  
+		Last Modified: Fri, 04 Dec 2026 18:17:57 GMT  
+		Size: 52.0 MB (51951247 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1755b584c9305ec7d9c92354c952aa13a4db1943e802f6ff6752a4b230ada911`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 1.3 MB (1262951 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7017c008b902af24a30ca8ce9de01c907097304667b40812f18b7e08da5552f3`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23.5-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:d6dc6765af331901755039e2784963a6f03051b88f0cf84181154b15fc98684f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.6 KB (392623 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:14d7eb1ce85cef4dde0345b8fbf2303fd18899e3c6874242a81eb9ad998df63a`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:5863b28faa4500f2c09017c0d72171d650c993c422e52f71bdd78f30cc802962`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 366.9 KB (366861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:95550fcc4c3355b4dc9b2fa46131bd02fda41e8ea69bd8f0d35dfbafff4dd633`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 25.8 KB (25762 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23.5-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:fdd2d104bef085b0d09e85406a50e76a6f5d58dbeb4d84a5232032a4c7c6103e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61172996 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:545b54afec6aa3c449d072b3a4a7ece97786c8af4dc109667f6411c27d817235`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:27 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:27 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:27 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:32 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:32 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:32 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:32 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:49 GMT  
+		Size: 55.7 MB (55704314 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262918 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23.5-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:3784d1259e7fffe17f384ecf11f6c6fba60a94f9a514a23430eca4df4f59d0aa
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.7 KB (392701 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:bab65555508b36875cb77d735ae19c5b8497417274d84f9ac4d439841e072d2b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e69672420d1d87a138e212ac16d5d17e535a85597c0fe57c2cc19cde1613724f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 366.9 KB (366897 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:829d2c97c324b5e3a7cbdc9eaf033867406f429789c826dae3ae1470489d0aca`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.8 KB (25804 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:22.23.5-alpine3.25` - linux; s390x
+
+```console
+$ docker pull node@sha256:219570dbdcdea7cf478059871e957448b89288b2949f2b207e2c67659d6a1158
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61222060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d15869c2b1dae825e5ad635f45aaf89bae34925f37f543df226d150dc25d7bef`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:43:51 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:43:56 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:43:56 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:57278010921bbd3be1cc43ff916ae9d67a5aa101af1f7dcf0c59af518f47757b`  
+		Last Modified: Fri, 04 Dec 2026 18:44:27 GMT  
+		Size: 56.2 MB (56229255 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ec9c251fd2fcffff0f4a66ff002f9f85e094a28cb2518f770665aff8fbb8fcac`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 1.3 MB (1262952 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ba1ba9f499bdb7bbc8cc65eca151178176d283a0e57ee4d219126b186156e5ef`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:22.23.5-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:99173f1b3c8bc8bae7e1bd5d2055c484beda9714fc10c862e009bccedbf4208c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.4 KB (392429 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4142731b408efdcd9ddc9e1e1c19cd977752c1d5c85de5ba61403d5dc7b74ba9`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:563e7889b2c103f4325ba2e6d0fde886ee02eea2ff3a4e593e751195c1f30cc3`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 366.8 KB (366792 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b19a0681e2d83da9e2bcc2ea310bcc7e5c9e7e039aed6ed6bf16e7ea9b9d1698`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 25.6 KB (25637 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:22.23.5-bookworm`
 
@@ -9553,7 +10726,7 @@ $ docker pull node@sha256:d454be8b58cd97574ce2241a1c86c0ab2b96c0f9d3cf3d20d82c9c
 ## `node:24-alpine`
 
 ```console
-$ docker pull node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+$ docker pull node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9568,229 +10741,229 @@ $ docker pull node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbd
 ### `node:24-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:a9de004a1475c9773927f37f844bae1d3d0fbe9a8b3a9bd68c3e259c45d2292e
+$ docker pull node@sha256:799beaca4211c16c8f7f2694f74cb730473e3eb1828521ffbd3cc618d3db7b22
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.7 MB (62746545 bytes)**  
+-	Total Size: **62.8 MB (62765485 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6bf06de8117fff9f34ff54aa84eac04906fef1af102cf31f1f685697afca887d`
+-	Image ID: `sha256:1bb83b298dd17c240376840d4ee898870df27abff6c4937db95f8971d6309e6f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a0011987d99284c0f307d045c20270fc4a5bc8c8ae7ddf79edcd27c9319faaf`  
-		Last Modified: Tue, 01 Dec 2026 00:20:13 GMT  
-		Size: 57.6 MB (57630004 bytes)  
+	-	`sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c`  
+		Last Modified: Fri, 04 Dec 2026 17:44:34 GMT  
+		Size: 57.6 MB (57632555 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b2f1fd9e405956ee00f7ae3d16b16eed8a4ccf7a995545f3c18391a3c79855b`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 1.3 MB (1262426 bytes)  
+	-	`sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:33 GMT  
+		Size: 1.3 MB (1262403 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbecf08b9a44e63796d7aace925e947b0bb0faab3a3d6999305a1e584c63f024`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 442.0 B  
+	-	`sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 443.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:e639685e2f84d6089364d6c77335c32755ef0bc9459863fc330d386bc07eece6
+$ docker pull node@sha256:11f2a7d41053337380e8a6931c300b41685f6bdd9bbe4b4de8827888e225c7f0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.9 KB (323876 bytes)**  
+-	Total Size: **323.9 KB (323878 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14e5a028827a57d24921182f3e5c115b30905894d1a87e5dc1fb35aa5b7737cf`
+-	Image ID: `sha256:a798d3c4db686fcc608b165866a599b52ea5ed9c8bc5d78791e82b9ddf3a78ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7d21e5320e99973b150e552478bdf041fd84a81b6c5ac0f1e954ae69e7dd0d30`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 298.4 KB (298362 bytes)  
+	-	`sha256:f775f0326f2c758b458490ad00d0e01504276ba1a5698662612d7963dc8d77a9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 298.4 KB (298364 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a78f11da443b49342447accf61e8f59a6f09e20f9f615518b91ad954a04a7ee9`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
+	-	`sha256:3514806f685ca4d3619873945e3d79c4347842f0f8f48b122e21de30d56c0c98`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
 		Size: 25.5 KB (25514 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:24-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:199238858e367555d672fd76710f86c08a9209bca9d12913053979aa16eb8d3f
+$ docker pull node@sha256:75bd4e2e0cff4dedbab917bf5b67f252d3d30c15158c9df3c3019ed85e60e238
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.4 MB (62401389 bytes)**  
+-	Total Size: **62.4 MB (62409310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41d6affa8a935b89cca6618a38782875eec7d26d3b6b34a5f4248f71653b56d2`
+-	Image ID: `sha256:9119615edd2f24d47cd79321cad4781dcdd153522a6c3b94bb5a0e7e4c07fc51`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:edda8a9ece86460f14b30699b5ce59bc62ac5bb800c3f56420e074dbcfa34f5a`  
-		Last Modified: Tue, 01 Dec 2026 00:57:14 GMT  
-		Size: 56.9 MB (56947420 bytes)  
+	-	`sha256:7f29afbe96d14d32c879a6fa77c9215b94939a37c709995bc82c93411037d479`  
+		Last Modified: Fri, 04 Dec 2026 18:22:23 GMT  
+		Size: 56.9 MB (56940620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:970948e1fe9fa0c6fbd0856560884b923f4155712b00095ca0b3f7f428849376`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 1.3 MB (1262930 bytes)  
+	-	`sha256:f218c12ce92ad6cf10146814e40ce7afd204084a71d36a966bcf05ac3cbdb35b`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 1.3 MB (1262927 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f921110bde19ab2de1791ea127dd79a81fa3fa7d430a915c490bd7826e9a9aa9`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 444.0 B  
+	-	`sha256:11f015ddf58a3a8f9fe8d4ecd96f75b88fa4ab23ca60d74150a0993143437d00`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 443.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:ff8783530d8329b53a4a68e1e63c325f7c17a9bea50ef3628595cb0142ce16e8
+$ docker pull node@sha256:208d957074ad521c8277a31ba25c2748d7e4e815a19f0799b576a9408c47bc70
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.5 KB (323497 bytes)**  
+-	Total Size: **323.5 KB (323499 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a6bd96b8ad48bc2b9e08059957c13c5542b1b62a0af1237b9c648453cad9b518`
+-	Image ID: `sha256:916e943c4a553dff37c850008dfc6a777d5aef0cdf78001cab0ce21ffe4105ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1c4ebadab961948a5c1199ae87349175da9935abd73155d1c90d2db96bfa428a`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 297.8 KB (297816 bytes)  
+	-	`sha256:25177788b27af1056ded2999813a81ad149f1f15c6012caeab43e1cc5314def7`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 297.8 KB (297818 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:42ac9aef5958332430adbc456ed4ebea8e5ae20686241a562123fadb6aa0b64f`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
+	-	`sha256:259aa391d3475698f7c406dd17a6a38c27a8c1f228549595b6835fa8bbf4d9ce`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
 		Size: 25.7 KB (25681 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:24-alpine` - linux; s390x
 
 ```console
-$ docker pull node@sha256:0225b125f482407e88b8bfcfa04a7e27abbfee09074b52d9ea99efea3b62a15c
+$ docker pull node@sha256:9b46697f9e21006177a48f74ec26e24f09ae24bd0c08edffc24f2a6245032e47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.3 MB (62317121 bytes)**  
+-	Total Size: **62.3 MB (62326285 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a84a7ebdec0e9c4980a68180ea30ec2791f4559896598632fe33bb31f4a722da`
+-	Image ID: `sha256:de73ce695fc1be219d756cb8b29ab6142f56d77661374cfb69fcdf8197c12cc4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:88ab0f0ac569e9e5656a07693dacf414bf434d3a290c6668494923f3eaa3ce79`  
-		Last Modified: Tue, 01 Dec 2026 01:07:02 GMT  
-		Size: 57.3 MB (57333057 bytes)  
+	-	`sha256:d082959dbe1cd624968ff5764dde2282d061a883de04e57a7ab2a103340b1622`  
+		Last Modified: Fri, 04 Dec 2026 18:50:35 GMT  
+		Size: 57.3 MB (57333475 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b12234f5f64877a319fd29f8b2ad9e7f751a48b2b57442cd1f07f3527d7e327d`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 1.3 MB (1262949 bytes)  
+	-	`sha256:b1cfdbf0cfae2d219d1346e9d9965f1c8f8896a75ed77d116624ab5e466b5d94`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 1.3 MB (1262957 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a60d25cadf2cabdcd4d86478e31d5baafc76984c892798b23b39645d5b1bf2a`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 445.0 B  
+	-	`sha256:90dbe1b514444b586ac0e5b7fadd7354d5ba883315c2531a47b015af3880d577`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 444.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:33d7dec4e6b5cb9a4a00e7ba32a6c5d920dc077a9b9e223c9e60e4c636fd529e
+$ docker pull node@sha256:8c65f4a41dbec35fc726324dfd9e2e416fd35351364e13f5e6e1810082352f5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.2 KB (323225 bytes)**  
+-	Total Size: **323.2 KB (323226 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:25da8a7e1e8f502803333bedd1ec26dfa995f0aec225551c02d63855a83fe476`
+-	Image ID: `sha256:9b5ab5243bebb8ef24c3cf35b067c5323d016c2f0512cb72ab15c6e2e1193969`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8622a41d1d6011cd24a8b2ae3b4255d20f1359c010e9722336c91e94dc249171`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 297.7 KB (297711 bytes)  
+	-	`sha256:d646d75c1df35f13725b13e1b226aa17eec1d5ca01ea054af6b922938bfdfc14`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 297.7 KB (297713 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57811b487487540c0d65f1305025faaa55a93407d0d6fe4d2656cae2fe5b137e`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 25.5 KB (25514 bytes)  
+	-	`sha256:364169dac11a4204435cf4aaa94bd91ecffb206b61730fcd6d319deba7357789`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 25.5 KB (25513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:24-alpine3.24`
@@ -10038,7 +11211,246 @@ $ docker pull node@sha256:33d7dec4e6b5cb9a4a00e7ba32a6c5d920dc077a9b9e223c9e60e4
 
 ## `node:24-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 6
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `node:24-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:799beaca4211c16c8f7f2694f74cb730473e3eb1828521ffbd3cc618d3db7b22
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.8 MB (62765485 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1bb83b298dd17c240376840d4ee898870df27abff6c4937db95f8971d6309e6f`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:44:14 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 17:44:14 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:44:14 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 17:44:19 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:44:19 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:44:19 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:44:19 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c`  
+		Last Modified: Fri, 04 Dec 2026 17:44:34 GMT  
+		Size: 57.6 MB (57632555 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:33 GMT  
+		Size: 1.3 MB (1262403 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 443.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:24-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:11f2a7d41053337380e8a6931c300b41685f6bdd9bbe4b4de8827888e225c7f0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.9 KB (323878 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a798d3c4db686fcc608b165866a599b52ea5ed9c8bc5d78791e82b9ddf3a78ec`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f775f0326f2c758b458490ad00d0e01504276ba1a5698662612d7963dc8d77a9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 298.4 KB (298364 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3514806f685ca4d3619873945e3d79c4347842f0f8f48b122e21de30d56c0c98`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 25.5 KB (25514 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:24-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:75bd4e2e0cff4dedbab917bf5b67f252d3d30c15158c9df3c3019ed85e60e238
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.4 MB (62409310 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9119615edd2f24d47cd79321cad4781dcdd153522a6c3b94bb5a0e7e4c07fc51`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:22:01 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 18:22:01 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:22:01 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:22:06 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:22:06 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:22:06 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:22:06 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7f29afbe96d14d32c879a6fa77c9215b94939a37c709995bc82c93411037d479`  
+		Last Modified: Fri, 04 Dec 2026 18:22:23 GMT  
+		Size: 56.9 MB (56940620 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f218c12ce92ad6cf10146814e40ce7afd204084a71d36a966bcf05ac3cbdb35b`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 1.3 MB (1262927 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:11f015ddf58a3a8f9fe8d4ecd96f75b88fa4ab23ca60d74150a0993143437d00`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 443.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:24-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:208d957074ad521c8277a31ba25c2748d7e4e815a19f0799b576a9408c47bc70
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.5 KB (323499 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:916e943c4a553dff37c850008dfc6a777d5aef0cdf78001cab0ce21ffe4105ec`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:25177788b27af1056ded2999813a81ad149f1f15c6012caeab43e1cc5314def7`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 297.8 KB (297818 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:259aa391d3475698f7c406dd17a6a38c27a8c1f228549595b6835fa8bbf4d9ce`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 25.7 KB (25681 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:24-alpine3.25` - linux; s390x
+
+```console
+$ docker pull node@sha256:9b46697f9e21006177a48f74ec26e24f09ae24bd0c08edffc24f2a6245032e47
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.3 MB (62326285 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:de73ce695fc1be219d756cb8b29ab6142f56d77661374cfb69fcdf8197c12cc4`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:50:05 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 18:50:05 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:50:05 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:50:09 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:50:09 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:50:09 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:50:09 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d082959dbe1cd624968ff5764dde2282d061a883de04e57a7ab2a103340b1622`  
+		Last Modified: Fri, 04 Dec 2026 18:50:35 GMT  
+		Size: 57.3 MB (57333475 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b1cfdbf0cfae2d219d1346e9d9965f1c8f8896a75ed77d116624ab5e466b5d94`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 1.3 MB (1262957 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:90dbe1b514444b586ac0e5b7fadd7354d5ba883315c2531a47b015af3880d577`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:24-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:8c65f4a41dbec35fc726324dfd9e2e416fd35351364e13f5e6e1810082352f5e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.2 KB (323226 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9b5ab5243bebb8ef24c3cf35b067c5323d016c2f0512cb72ab15c6e2e1193969`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:d646d75c1df35f13725b13e1b226aa17eec1d5ca01ea054af6b922938bfdfc14`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 297.7 KB (297713 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:364169dac11a4204435cf4aaa94bd91ecffb206b61730fcd6d319deba7357789`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 25.5 KB (25513 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:24-bookworm`
 
@@ -11917,7 +13329,7 @@ $ docker pull node@sha256:d454be8b58cd97574ce2241a1c86c0ab2b96c0f9d3cf3d20d82c9c
 ## `node:24.23-alpine`
 
 ```console
-$ docker pull node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+$ docker pull node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11932,229 +13344,229 @@ $ docker pull node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbd
 ### `node:24.23-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:a9de004a1475c9773927f37f844bae1d3d0fbe9a8b3a9bd68c3e259c45d2292e
+$ docker pull node@sha256:799beaca4211c16c8f7f2694f74cb730473e3eb1828521ffbd3cc618d3db7b22
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.7 MB (62746545 bytes)**  
+-	Total Size: **62.8 MB (62765485 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6bf06de8117fff9f34ff54aa84eac04906fef1af102cf31f1f685697afca887d`
+-	Image ID: `sha256:1bb83b298dd17c240376840d4ee898870df27abff6c4937db95f8971d6309e6f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a0011987d99284c0f307d045c20270fc4a5bc8c8ae7ddf79edcd27c9319faaf`  
-		Last Modified: Tue, 01 Dec 2026 00:20:13 GMT  
-		Size: 57.6 MB (57630004 bytes)  
+	-	`sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c`  
+		Last Modified: Fri, 04 Dec 2026 17:44:34 GMT  
+		Size: 57.6 MB (57632555 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b2f1fd9e405956ee00f7ae3d16b16eed8a4ccf7a995545f3c18391a3c79855b`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 1.3 MB (1262426 bytes)  
+	-	`sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:33 GMT  
+		Size: 1.3 MB (1262403 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbecf08b9a44e63796d7aace925e947b0bb0faab3a3d6999305a1e584c63f024`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 442.0 B  
+	-	`sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 443.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.23-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:e639685e2f84d6089364d6c77335c32755ef0bc9459863fc330d386bc07eece6
+$ docker pull node@sha256:11f2a7d41053337380e8a6931c300b41685f6bdd9bbe4b4de8827888e225c7f0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.9 KB (323876 bytes)**  
+-	Total Size: **323.9 KB (323878 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14e5a028827a57d24921182f3e5c115b30905894d1a87e5dc1fb35aa5b7737cf`
+-	Image ID: `sha256:a798d3c4db686fcc608b165866a599b52ea5ed9c8bc5d78791e82b9ddf3a78ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7d21e5320e99973b150e552478bdf041fd84a81b6c5ac0f1e954ae69e7dd0d30`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 298.4 KB (298362 bytes)  
+	-	`sha256:f775f0326f2c758b458490ad00d0e01504276ba1a5698662612d7963dc8d77a9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 298.4 KB (298364 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a78f11da443b49342447accf61e8f59a6f09e20f9f615518b91ad954a04a7ee9`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
+	-	`sha256:3514806f685ca4d3619873945e3d79c4347842f0f8f48b122e21de30d56c0c98`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
 		Size: 25.5 KB (25514 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:24.23-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:199238858e367555d672fd76710f86c08a9209bca9d12913053979aa16eb8d3f
+$ docker pull node@sha256:75bd4e2e0cff4dedbab917bf5b67f252d3d30c15158c9df3c3019ed85e60e238
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.4 MB (62401389 bytes)**  
+-	Total Size: **62.4 MB (62409310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41d6affa8a935b89cca6618a38782875eec7d26d3b6b34a5f4248f71653b56d2`
+-	Image ID: `sha256:9119615edd2f24d47cd79321cad4781dcdd153522a6c3b94bb5a0e7e4c07fc51`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:edda8a9ece86460f14b30699b5ce59bc62ac5bb800c3f56420e074dbcfa34f5a`  
-		Last Modified: Tue, 01 Dec 2026 00:57:14 GMT  
-		Size: 56.9 MB (56947420 bytes)  
+	-	`sha256:7f29afbe96d14d32c879a6fa77c9215b94939a37c709995bc82c93411037d479`  
+		Last Modified: Fri, 04 Dec 2026 18:22:23 GMT  
+		Size: 56.9 MB (56940620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:970948e1fe9fa0c6fbd0856560884b923f4155712b00095ca0b3f7f428849376`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 1.3 MB (1262930 bytes)  
+	-	`sha256:f218c12ce92ad6cf10146814e40ce7afd204084a71d36a966bcf05ac3cbdb35b`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 1.3 MB (1262927 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f921110bde19ab2de1791ea127dd79a81fa3fa7d430a915c490bd7826e9a9aa9`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 444.0 B  
+	-	`sha256:11f015ddf58a3a8f9fe8d4ecd96f75b88fa4ab23ca60d74150a0993143437d00`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 443.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.23-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:ff8783530d8329b53a4a68e1e63c325f7c17a9bea50ef3628595cb0142ce16e8
+$ docker pull node@sha256:208d957074ad521c8277a31ba25c2748d7e4e815a19f0799b576a9408c47bc70
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.5 KB (323497 bytes)**  
+-	Total Size: **323.5 KB (323499 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a6bd96b8ad48bc2b9e08059957c13c5542b1b62a0af1237b9c648453cad9b518`
+-	Image ID: `sha256:916e943c4a553dff37c850008dfc6a777d5aef0cdf78001cab0ce21ffe4105ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1c4ebadab961948a5c1199ae87349175da9935abd73155d1c90d2db96bfa428a`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 297.8 KB (297816 bytes)  
+	-	`sha256:25177788b27af1056ded2999813a81ad149f1f15c6012caeab43e1cc5314def7`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 297.8 KB (297818 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:42ac9aef5958332430adbc456ed4ebea8e5ae20686241a562123fadb6aa0b64f`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
+	-	`sha256:259aa391d3475698f7c406dd17a6a38c27a8c1f228549595b6835fa8bbf4d9ce`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
 		Size: 25.7 KB (25681 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:24.23-alpine` - linux; s390x
 
 ```console
-$ docker pull node@sha256:0225b125f482407e88b8bfcfa04a7e27abbfee09074b52d9ea99efea3b62a15c
+$ docker pull node@sha256:9b46697f9e21006177a48f74ec26e24f09ae24bd0c08edffc24f2a6245032e47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.3 MB (62317121 bytes)**  
+-	Total Size: **62.3 MB (62326285 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a84a7ebdec0e9c4980a68180ea30ec2791f4559896598632fe33bb31f4a722da`
+-	Image ID: `sha256:de73ce695fc1be219d756cb8b29ab6142f56d77661374cfb69fcdf8197c12cc4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:88ab0f0ac569e9e5656a07693dacf414bf434d3a290c6668494923f3eaa3ce79`  
-		Last Modified: Tue, 01 Dec 2026 01:07:02 GMT  
-		Size: 57.3 MB (57333057 bytes)  
+	-	`sha256:d082959dbe1cd624968ff5764dde2282d061a883de04e57a7ab2a103340b1622`  
+		Last Modified: Fri, 04 Dec 2026 18:50:35 GMT  
+		Size: 57.3 MB (57333475 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b12234f5f64877a319fd29f8b2ad9e7f751a48b2b57442cd1f07f3527d7e327d`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 1.3 MB (1262949 bytes)  
+	-	`sha256:b1cfdbf0cfae2d219d1346e9d9965f1c8f8896a75ed77d116624ab5e466b5d94`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 1.3 MB (1262957 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a60d25cadf2cabdcd4d86478e31d5baafc76984c892798b23b39645d5b1bf2a`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 445.0 B  
+	-	`sha256:90dbe1b514444b586ac0e5b7fadd7354d5ba883315c2531a47b015af3880d577`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 444.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.23-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:33d7dec4e6b5cb9a4a00e7ba32a6c5d920dc077a9b9e223c9e60e4c636fd529e
+$ docker pull node@sha256:8c65f4a41dbec35fc726324dfd9e2e416fd35351364e13f5e6e1810082352f5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.2 KB (323225 bytes)**  
+-	Total Size: **323.2 KB (323226 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:25da8a7e1e8f502803333bedd1ec26dfa995f0aec225551c02d63855a83fe476`
+-	Image ID: `sha256:9b5ab5243bebb8ef24c3cf35b067c5323d016c2f0512cb72ab15c6e2e1193969`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8622a41d1d6011cd24a8b2ae3b4255d20f1359c010e9722336c91e94dc249171`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 297.7 KB (297711 bytes)  
+	-	`sha256:d646d75c1df35f13725b13e1b226aa17eec1d5ca01ea054af6b922938bfdfc14`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 297.7 KB (297713 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57811b487487540c0d65f1305025faaa55a93407d0d6fe4d2656cae2fe5b137e`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 25.5 KB (25514 bytes)  
+	-	`sha256:364169dac11a4204435cf4aaa94bd91ecffb206b61730fcd6d319deba7357789`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 25.5 KB (25513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:24.23-alpine3.24`
@@ -12402,7 +13814,246 @@ $ docker pull node@sha256:33d7dec4e6b5cb9a4a00e7ba32a6c5d920dc077a9b9e223c9e60e4
 
 ## `node:24.23-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 6
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `node:24.23-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:799beaca4211c16c8f7f2694f74cb730473e3eb1828521ffbd3cc618d3db7b22
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.8 MB (62765485 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1bb83b298dd17c240376840d4ee898870df27abff6c4937db95f8971d6309e6f`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:44:14 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 17:44:14 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:44:14 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 17:44:19 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:44:19 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:44:19 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:44:19 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c`  
+		Last Modified: Fri, 04 Dec 2026 17:44:34 GMT  
+		Size: 57.6 MB (57632555 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:33 GMT  
+		Size: 1.3 MB (1262403 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 443.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:24.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:11f2a7d41053337380e8a6931c300b41685f6bdd9bbe4b4de8827888e225c7f0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.9 KB (323878 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a798d3c4db686fcc608b165866a599b52ea5ed9c8bc5d78791e82b9ddf3a78ec`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f775f0326f2c758b458490ad00d0e01504276ba1a5698662612d7963dc8d77a9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 298.4 KB (298364 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3514806f685ca4d3619873945e3d79c4347842f0f8f48b122e21de30d56c0c98`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 25.5 KB (25514 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:24.23-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:75bd4e2e0cff4dedbab917bf5b67f252d3d30c15158c9df3c3019ed85e60e238
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.4 MB (62409310 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9119615edd2f24d47cd79321cad4781dcdd153522a6c3b94bb5a0e7e4c07fc51`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:22:01 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 18:22:01 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:22:01 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:22:06 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:22:06 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:22:06 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:22:06 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7f29afbe96d14d32c879a6fa77c9215b94939a37c709995bc82c93411037d479`  
+		Last Modified: Fri, 04 Dec 2026 18:22:23 GMT  
+		Size: 56.9 MB (56940620 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f218c12ce92ad6cf10146814e40ce7afd204084a71d36a966bcf05ac3cbdb35b`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 1.3 MB (1262927 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:11f015ddf58a3a8f9fe8d4ecd96f75b88fa4ab23ca60d74150a0993143437d00`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 443.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:24.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:208d957074ad521c8277a31ba25c2748d7e4e815a19f0799b576a9408c47bc70
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.5 KB (323499 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:916e943c4a553dff37c850008dfc6a777d5aef0cdf78001cab0ce21ffe4105ec`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:25177788b27af1056ded2999813a81ad149f1f15c6012caeab43e1cc5314def7`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 297.8 KB (297818 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:259aa391d3475698f7c406dd17a6a38c27a8c1f228549595b6835fa8bbf4d9ce`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 25.7 KB (25681 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:24.23-alpine3.25` - linux; s390x
+
+```console
+$ docker pull node@sha256:9b46697f9e21006177a48f74ec26e24f09ae24bd0c08edffc24f2a6245032e47
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.3 MB (62326285 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:de73ce695fc1be219d756cb8b29ab6142f56d77661374cfb69fcdf8197c12cc4`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:50:05 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 18:50:05 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:50:05 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:50:09 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:50:09 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:50:09 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:50:09 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d082959dbe1cd624968ff5764dde2282d061a883de04e57a7ab2a103340b1622`  
+		Last Modified: Fri, 04 Dec 2026 18:50:35 GMT  
+		Size: 57.3 MB (57333475 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b1cfdbf0cfae2d219d1346e9d9965f1c8f8896a75ed77d116624ab5e466b5d94`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 1.3 MB (1262957 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:90dbe1b514444b586ac0e5b7fadd7354d5ba883315c2531a47b015af3880d577`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:24.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:8c65f4a41dbec35fc726324dfd9e2e416fd35351364e13f5e6e1810082352f5e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.2 KB (323226 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9b5ab5243bebb8ef24c3cf35b067c5323d016c2f0512cb72ab15c6e2e1193969`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:d646d75c1df35f13725b13e1b226aa17eec1d5ca01ea054af6b922938bfdfc14`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 297.7 KB (297713 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:364169dac11a4204435cf4aaa94bd91ecffb206b61730fcd6d319deba7357789`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 25.5 KB (25513 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:24.23-bookworm`
 
@@ -14281,7 +15932,7 @@ $ docker pull node@sha256:d454be8b58cd97574ce2241a1c86c0ab2b96c0f9d3cf3d20d82c9c
 ## `node:24.23.0-alpine`
 
 ```console
-$ docker pull node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+$ docker pull node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14296,229 +15947,229 @@ $ docker pull node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbd
 ### `node:24.23.0-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:a9de004a1475c9773927f37f844bae1d3d0fbe9a8b3a9bd68c3e259c45d2292e
+$ docker pull node@sha256:799beaca4211c16c8f7f2694f74cb730473e3eb1828521ffbd3cc618d3db7b22
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.7 MB (62746545 bytes)**  
+-	Total Size: **62.8 MB (62765485 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6bf06de8117fff9f34ff54aa84eac04906fef1af102cf31f1f685697afca887d`
+-	Image ID: `sha256:1bb83b298dd17c240376840d4ee898870df27abff6c4937db95f8971d6309e6f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a0011987d99284c0f307d045c20270fc4a5bc8c8ae7ddf79edcd27c9319faaf`  
-		Last Modified: Tue, 01 Dec 2026 00:20:13 GMT  
-		Size: 57.6 MB (57630004 bytes)  
+	-	`sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c`  
+		Last Modified: Fri, 04 Dec 2026 17:44:34 GMT  
+		Size: 57.6 MB (57632555 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b2f1fd9e405956ee00f7ae3d16b16eed8a4ccf7a995545f3c18391a3c79855b`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 1.3 MB (1262426 bytes)  
+	-	`sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:33 GMT  
+		Size: 1.3 MB (1262403 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbecf08b9a44e63796d7aace925e947b0bb0faab3a3d6999305a1e584c63f024`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 442.0 B  
+	-	`sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 443.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.23.0-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:e639685e2f84d6089364d6c77335c32755ef0bc9459863fc330d386bc07eece6
+$ docker pull node@sha256:11f2a7d41053337380e8a6931c300b41685f6bdd9bbe4b4de8827888e225c7f0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.9 KB (323876 bytes)**  
+-	Total Size: **323.9 KB (323878 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14e5a028827a57d24921182f3e5c115b30905894d1a87e5dc1fb35aa5b7737cf`
+-	Image ID: `sha256:a798d3c4db686fcc608b165866a599b52ea5ed9c8bc5d78791e82b9ddf3a78ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7d21e5320e99973b150e552478bdf041fd84a81b6c5ac0f1e954ae69e7dd0d30`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 298.4 KB (298362 bytes)  
+	-	`sha256:f775f0326f2c758b458490ad00d0e01504276ba1a5698662612d7963dc8d77a9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 298.4 KB (298364 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a78f11da443b49342447accf61e8f59a6f09e20f9f615518b91ad954a04a7ee9`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
+	-	`sha256:3514806f685ca4d3619873945e3d79c4347842f0f8f48b122e21de30d56c0c98`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
 		Size: 25.5 KB (25514 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:24.23.0-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:199238858e367555d672fd76710f86c08a9209bca9d12913053979aa16eb8d3f
+$ docker pull node@sha256:75bd4e2e0cff4dedbab917bf5b67f252d3d30c15158c9df3c3019ed85e60e238
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.4 MB (62401389 bytes)**  
+-	Total Size: **62.4 MB (62409310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41d6affa8a935b89cca6618a38782875eec7d26d3b6b34a5f4248f71653b56d2`
+-	Image ID: `sha256:9119615edd2f24d47cd79321cad4781dcdd153522a6c3b94bb5a0e7e4c07fc51`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:edda8a9ece86460f14b30699b5ce59bc62ac5bb800c3f56420e074dbcfa34f5a`  
-		Last Modified: Tue, 01 Dec 2026 00:57:14 GMT  
-		Size: 56.9 MB (56947420 bytes)  
+	-	`sha256:7f29afbe96d14d32c879a6fa77c9215b94939a37c709995bc82c93411037d479`  
+		Last Modified: Fri, 04 Dec 2026 18:22:23 GMT  
+		Size: 56.9 MB (56940620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:970948e1fe9fa0c6fbd0856560884b923f4155712b00095ca0b3f7f428849376`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 1.3 MB (1262930 bytes)  
+	-	`sha256:f218c12ce92ad6cf10146814e40ce7afd204084a71d36a966bcf05ac3cbdb35b`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 1.3 MB (1262927 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f921110bde19ab2de1791ea127dd79a81fa3fa7d430a915c490bd7826e9a9aa9`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 444.0 B  
+	-	`sha256:11f015ddf58a3a8f9fe8d4ecd96f75b88fa4ab23ca60d74150a0993143437d00`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 443.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.23.0-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:ff8783530d8329b53a4a68e1e63c325f7c17a9bea50ef3628595cb0142ce16e8
+$ docker pull node@sha256:208d957074ad521c8277a31ba25c2748d7e4e815a19f0799b576a9408c47bc70
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.5 KB (323497 bytes)**  
+-	Total Size: **323.5 KB (323499 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a6bd96b8ad48bc2b9e08059957c13c5542b1b62a0af1237b9c648453cad9b518`
+-	Image ID: `sha256:916e943c4a553dff37c850008dfc6a777d5aef0cdf78001cab0ce21ffe4105ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1c4ebadab961948a5c1199ae87349175da9935abd73155d1c90d2db96bfa428a`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 297.8 KB (297816 bytes)  
+	-	`sha256:25177788b27af1056ded2999813a81ad149f1f15c6012caeab43e1cc5314def7`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 297.8 KB (297818 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:42ac9aef5958332430adbc456ed4ebea8e5ae20686241a562123fadb6aa0b64f`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
+	-	`sha256:259aa391d3475698f7c406dd17a6a38c27a8c1f228549595b6835fa8bbf4d9ce`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
 		Size: 25.7 KB (25681 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:24.23.0-alpine` - linux; s390x
 
 ```console
-$ docker pull node@sha256:0225b125f482407e88b8bfcfa04a7e27abbfee09074b52d9ea99efea3b62a15c
+$ docker pull node@sha256:9b46697f9e21006177a48f74ec26e24f09ae24bd0c08edffc24f2a6245032e47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.3 MB (62317121 bytes)**  
+-	Total Size: **62.3 MB (62326285 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a84a7ebdec0e9c4980a68180ea30ec2791f4559896598632fe33bb31f4a722da`
+-	Image ID: `sha256:de73ce695fc1be219d756cb8b29ab6142f56d77661374cfb69fcdf8197c12cc4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:88ab0f0ac569e9e5656a07693dacf414bf434d3a290c6668494923f3eaa3ce79`  
-		Last Modified: Tue, 01 Dec 2026 01:07:02 GMT  
-		Size: 57.3 MB (57333057 bytes)  
+	-	`sha256:d082959dbe1cd624968ff5764dde2282d061a883de04e57a7ab2a103340b1622`  
+		Last Modified: Fri, 04 Dec 2026 18:50:35 GMT  
+		Size: 57.3 MB (57333475 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b12234f5f64877a319fd29f8b2ad9e7f751a48b2b57442cd1f07f3527d7e327d`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 1.3 MB (1262949 bytes)  
+	-	`sha256:b1cfdbf0cfae2d219d1346e9d9965f1c8f8896a75ed77d116624ab5e466b5d94`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 1.3 MB (1262957 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a60d25cadf2cabdcd4d86478e31d5baafc76984c892798b23b39645d5b1bf2a`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 445.0 B  
+	-	`sha256:90dbe1b514444b586ac0e5b7fadd7354d5ba883315c2531a47b015af3880d577`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 444.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.23.0-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:33d7dec4e6b5cb9a4a00e7ba32a6c5d920dc077a9b9e223c9e60e4c636fd529e
+$ docker pull node@sha256:8c65f4a41dbec35fc726324dfd9e2e416fd35351364e13f5e6e1810082352f5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.2 KB (323225 bytes)**  
+-	Total Size: **323.2 KB (323226 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:25da8a7e1e8f502803333bedd1ec26dfa995f0aec225551c02d63855a83fe476`
+-	Image ID: `sha256:9b5ab5243bebb8ef24c3cf35b067c5323d016c2f0512cb72ab15c6e2e1193969`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8622a41d1d6011cd24a8b2ae3b4255d20f1359c010e9722336c91e94dc249171`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 297.7 KB (297711 bytes)  
+	-	`sha256:d646d75c1df35f13725b13e1b226aa17eec1d5ca01ea054af6b922938bfdfc14`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 297.7 KB (297713 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57811b487487540c0d65f1305025faaa55a93407d0d6fe4d2656cae2fe5b137e`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 25.5 KB (25514 bytes)  
+	-	`sha256:364169dac11a4204435cf4aaa94bd91ecffb206b61730fcd6d319deba7357789`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 25.5 KB (25513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:24.23.0-alpine3.24`
@@ -14766,7 +16417,246 @@ $ docker pull node@sha256:33d7dec4e6b5cb9a4a00e7ba32a6c5d920dc077a9b9e223c9e60e4
 
 ## `node:24.23.0-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 6
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `node:24.23.0-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:799beaca4211c16c8f7f2694f74cb730473e3eb1828521ffbd3cc618d3db7b22
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.8 MB (62765485 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1bb83b298dd17c240376840d4ee898870df27abff6c4937db95f8971d6309e6f`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:44:14 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 17:44:14 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:44:14 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 17:44:19 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:44:19 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:44:19 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:44:19 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c`  
+		Last Modified: Fri, 04 Dec 2026 17:44:34 GMT  
+		Size: 57.6 MB (57632555 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:33 GMT  
+		Size: 1.3 MB (1262403 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 443.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:24.23.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:11f2a7d41053337380e8a6931c300b41685f6bdd9bbe4b4de8827888e225c7f0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.9 KB (323878 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a798d3c4db686fcc608b165866a599b52ea5ed9c8bc5d78791e82b9ddf3a78ec`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f775f0326f2c758b458490ad00d0e01504276ba1a5698662612d7963dc8d77a9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 298.4 KB (298364 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3514806f685ca4d3619873945e3d79c4347842f0f8f48b122e21de30d56c0c98`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 25.5 KB (25514 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:24.23.0-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:75bd4e2e0cff4dedbab917bf5b67f252d3d30c15158c9df3c3019ed85e60e238
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.4 MB (62409310 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9119615edd2f24d47cd79321cad4781dcdd153522a6c3b94bb5a0e7e4c07fc51`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:22:01 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 18:22:01 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:22:01 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:22:06 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:22:06 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:22:06 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:22:06 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7f29afbe96d14d32c879a6fa77c9215b94939a37c709995bc82c93411037d479`  
+		Last Modified: Fri, 04 Dec 2026 18:22:23 GMT  
+		Size: 56.9 MB (56940620 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f218c12ce92ad6cf10146814e40ce7afd204084a71d36a966bcf05ac3cbdb35b`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 1.3 MB (1262927 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:11f015ddf58a3a8f9fe8d4ecd96f75b88fa4ab23ca60d74150a0993143437d00`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 443.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:24.23.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:208d957074ad521c8277a31ba25c2748d7e4e815a19f0799b576a9408c47bc70
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.5 KB (323499 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:916e943c4a553dff37c850008dfc6a777d5aef0cdf78001cab0ce21ffe4105ec`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:25177788b27af1056ded2999813a81ad149f1f15c6012caeab43e1cc5314def7`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 297.8 KB (297818 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:259aa391d3475698f7c406dd17a6a38c27a8c1f228549595b6835fa8bbf4d9ce`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 25.7 KB (25681 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:24.23.0-alpine3.25` - linux; s390x
+
+```console
+$ docker pull node@sha256:9b46697f9e21006177a48f74ec26e24f09ae24bd0c08edffc24f2a6245032e47
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.3 MB (62326285 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:de73ce695fc1be219d756cb8b29ab6142f56d77661374cfb69fcdf8197c12cc4`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:50:05 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 18:50:05 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:50:05 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:50:09 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:50:09 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:50:09 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:50:09 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d082959dbe1cd624968ff5764dde2282d061a883de04e57a7ab2a103340b1622`  
+		Last Modified: Fri, 04 Dec 2026 18:50:35 GMT  
+		Size: 57.3 MB (57333475 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b1cfdbf0cfae2d219d1346e9d9965f1c8f8896a75ed77d116624ab5e466b5d94`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 1.3 MB (1262957 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:90dbe1b514444b586ac0e5b7fadd7354d5ba883315c2531a47b015af3880d577`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:24.23.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:8c65f4a41dbec35fc726324dfd9e2e416fd35351364e13f5e6e1810082352f5e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.2 KB (323226 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9b5ab5243bebb8ef24c3cf35b067c5323d016c2f0512cb72ab15c6e2e1193969`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:d646d75c1df35f13725b13e1b226aa17eec1d5ca01ea054af6b922938bfdfc14`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 297.7 KB (297713 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:364169dac11a4204435cf4aaa94bd91ecffb206b61730fcd6d319deba7357789`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 25.5 KB (25513 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:24.23.0-bookworm`
 
@@ -16713,7 +18603,7 @@ $ docker pull node@sha256:e6a24eb43284a602db82481516eda14d1775f7cd9f75ab78f0ec6e
 ## `node:26-alpine`
 
 ```console
-$ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16726,136 +18616,136 @@ $ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288
 ### `node:26-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:54087a09bf3fb5524a8fae824de850b332bf914cdeb4a7335896ad3eff534923
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.0 MB (62996812 bytes)**  
+-	Total Size: **63.0 MB (63016158 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ada43f33a5ac25f31f38f44324bee13190d933630af9480cc5d3132468f80a02`
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae9428408b03347bfe6137c1f1cbad3e22a19f17db154b2aefff7d1e29407d47`  
-		Last Modified: Tue, 01 Dec 2026 00:19:07 GMT  
-		Size: 59.1 MB (59142696 bytes)  
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a40554055df01ee5ac7e87cb43526cdb0d8542d23668a0b32f1ee1a889779a9c`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 443.0 B  
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:513781b604c7a07a0ad2ed7b3393d928579c795cb7133d865115f3af58fb3a30
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.9 KB (319915 bytes)**  
+-	Total Size: **319.9 KB (319917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55f5027b9ca5ea17267d590e6b03bf7c9ceaf5c623b7db36c6327a037f8553ec`
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d47cae2b77515ae098f82b2223ffb7316c27f94af1e61b4cdc63f70db175f57`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 297.6 KB (297604 bytes)  
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fa7ce5b93f2abe95f81f1c81fea835f5e1dc6baf7a2ef632e6a05ddf5adf6534`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
 		Size: 22.3 KB (22311 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:26-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:41f2124bed3a4dda071ebdb582d5eb16b5d8d94836b25479d6a72bbbce99ecb9
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.0 MB (67987412 bytes)**  
+-	Total Size: **68.1 MB (68138914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1009c57ffe02658d2504a587517b9be41335744bb46b24f7d0fae5f97ae8ec8b`
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82f41a0d30d4fb2c37d376918dc7f5f1479968e0c4cbb1d83d24fdf37c5c0ec5`  
-		Last Modified: Tue, 01 Dec 2026 01:08:27 GMT  
-		Size: 63.8 MB (63796373 bytes)  
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed01061633b9e28173e24148976c7e694294b97a3b52888e280fa273ed9706b9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 444.0 B  
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc97850ead09eee
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.7 KB (319665 bytes)**  
+-	Total Size: **319.7 KB (319667 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a4040e62e7a616adb8dff522cdc91328817e4e34a1950fd3d4874877a7f5197`
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1885795d12ca7a3b5d4da50ee7ad3495966ff45b44b8212df0e258148d65b0e9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 297.1 KB (297130 bytes)  
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:17be35298eebcf3c8800917b288bc9737964c021669ca4968ce4b2673197f414`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
 		Size: 22.5 KB (22535 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -17010,7 +18900,152 @@ $ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc978
 
 ## `node:26-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `node:26-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **63.0 MB (63016158 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 17:43:30 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:26-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.9 KB (319917 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 22.3 KB (22311 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:26-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **68.1 MB (68138914 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 18:31:59 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:26-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.7 KB (319667 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
+		Size: 22.5 KB (22535 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:26-bookworm`
 
@@ -18895,7 +20930,7 @@ $ docker pull node@sha256:e6a24eb43284a602db82481516eda14d1775f7cd9f75ab78f0ec6e
 ## `node:26.14-alpine`
 
 ```console
-$ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18908,136 +20943,136 @@ $ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288
 ### `node:26.14-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:54087a09bf3fb5524a8fae824de850b332bf914cdeb4a7335896ad3eff534923
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.0 MB (62996812 bytes)**  
+-	Total Size: **63.0 MB (63016158 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ada43f33a5ac25f31f38f44324bee13190d933630af9480cc5d3132468f80a02`
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae9428408b03347bfe6137c1f1cbad3e22a19f17db154b2aefff7d1e29407d47`  
-		Last Modified: Tue, 01 Dec 2026 00:19:07 GMT  
-		Size: 59.1 MB (59142696 bytes)  
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a40554055df01ee5ac7e87cb43526cdb0d8542d23668a0b32f1ee1a889779a9c`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 443.0 B  
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.14-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:513781b604c7a07a0ad2ed7b3393d928579c795cb7133d865115f3af58fb3a30
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.9 KB (319915 bytes)**  
+-	Total Size: **319.9 KB (319917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55f5027b9ca5ea17267d590e6b03bf7c9ceaf5c623b7db36c6327a037f8553ec`
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d47cae2b77515ae098f82b2223ffb7316c27f94af1e61b4cdc63f70db175f57`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 297.6 KB (297604 bytes)  
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fa7ce5b93f2abe95f81f1c81fea835f5e1dc6baf7a2ef632e6a05ddf5adf6534`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
 		Size: 22.3 KB (22311 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:26.14-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:41f2124bed3a4dda071ebdb582d5eb16b5d8d94836b25479d6a72bbbce99ecb9
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.0 MB (67987412 bytes)**  
+-	Total Size: **68.1 MB (68138914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1009c57ffe02658d2504a587517b9be41335744bb46b24f7d0fae5f97ae8ec8b`
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82f41a0d30d4fb2c37d376918dc7f5f1479968e0c4cbb1d83d24fdf37c5c0ec5`  
-		Last Modified: Tue, 01 Dec 2026 01:08:27 GMT  
-		Size: 63.8 MB (63796373 bytes)  
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed01061633b9e28173e24148976c7e694294b97a3b52888e280fa273ed9706b9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 444.0 B  
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.14-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc97850ead09eee
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.7 KB (319665 bytes)**  
+-	Total Size: **319.7 KB (319667 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a4040e62e7a616adb8dff522cdc91328817e4e34a1950fd3d4874877a7f5197`
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1885795d12ca7a3b5d4da50ee7ad3495966ff45b44b8212df0e258148d65b0e9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 297.1 KB (297130 bytes)  
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:17be35298eebcf3c8800917b288bc9737964c021669ca4968ce4b2673197f414`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
 		Size: 22.5 KB (22535 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -19192,7 +21227,152 @@ $ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc978
 
 ## `node:26.14-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `node:26.14-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **63.0 MB (63016158 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 17:43:30 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:26.14-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.9 KB (319917 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 22.3 KB (22311 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:26.14-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **68.1 MB (68138914 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 18:31:59 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:26.14-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.7 KB (319667 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
+		Size: 22.5 KB (22535 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:26.14-bookworm`
 
@@ -21077,7 +23257,7 @@ $ docker pull node@sha256:e6a24eb43284a602db82481516eda14d1775f7cd9f75ab78f0ec6e
 ## `node:26.14.0-alpine`
 
 ```console
-$ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21090,136 +23270,136 @@ $ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288
 ### `node:26.14.0-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:54087a09bf3fb5524a8fae824de850b332bf914cdeb4a7335896ad3eff534923
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.0 MB (62996812 bytes)**  
+-	Total Size: **63.0 MB (63016158 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ada43f33a5ac25f31f38f44324bee13190d933630af9480cc5d3132468f80a02`
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae9428408b03347bfe6137c1f1cbad3e22a19f17db154b2aefff7d1e29407d47`  
-		Last Modified: Tue, 01 Dec 2026 00:19:07 GMT  
-		Size: 59.1 MB (59142696 bytes)  
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a40554055df01ee5ac7e87cb43526cdb0d8542d23668a0b32f1ee1a889779a9c`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 443.0 B  
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.14.0-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:513781b604c7a07a0ad2ed7b3393d928579c795cb7133d865115f3af58fb3a30
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.9 KB (319915 bytes)**  
+-	Total Size: **319.9 KB (319917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55f5027b9ca5ea17267d590e6b03bf7c9ceaf5c623b7db36c6327a037f8553ec`
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d47cae2b77515ae098f82b2223ffb7316c27f94af1e61b4cdc63f70db175f57`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 297.6 KB (297604 bytes)  
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fa7ce5b93f2abe95f81f1c81fea835f5e1dc6baf7a2ef632e6a05ddf5adf6534`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
 		Size: 22.3 KB (22311 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:26.14.0-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:41f2124bed3a4dda071ebdb582d5eb16b5d8d94836b25479d6a72bbbce99ecb9
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.0 MB (67987412 bytes)**  
+-	Total Size: **68.1 MB (68138914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1009c57ffe02658d2504a587517b9be41335744bb46b24f7d0fae5f97ae8ec8b`
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82f41a0d30d4fb2c37d376918dc7f5f1479968e0c4cbb1d83d24fdf37c5c0ec5`  
-		Last Modified: Tue, 01 Dec 2026 01:08:27 GMT  
-		Size: 63.8 MB (63796373 bytes)  
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed01061633b9e28173e24148976c7e694294b97a3b52888e280fa273ed9706b9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 444.0 B  
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.14.0-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc97850ead09eee
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.7 KB (319665 bytes)**  
+-	Total Size: **319.7 KB (319667 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a4040e62e7a616adb8dff522cdc91328817e4e34a1950fd3d4874877a7f5197`
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1885795d12ca7a3b5d4da50ee7ad3495966ff45b44b8212df0e258148d65b0e9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 297.1 KB (297130 bytes)  
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:17be35298eebcf3c8800917b288bc9737964c021669ca4968ce4b2673197f414`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
 		Size: 22.5 KB (22535 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -21374,7 +23554,152 @@ $ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc978
 
 ## `node:26.14.0-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `node:26.14.0-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **63.0 MB (63016158 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 17:43:30 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:26.14.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.9 KB (319917 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 22.3 KB (22311 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:26.14.0-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **68.1 MB (68138914 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 18:31:59 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:26.14.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.7 KB (319667 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
+		Size: 22.5 KB (22535 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:26.14.0-bookworm`
 
@@ -23030,7 +25355,152 @@ $ docker pull node@sha256:05c2da61bc3f1f0b265211db16990426b1033af47070f7b2c4d865
 
 ## `node:27.0.0-alpha.0.2.0-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:71eab363be0a3d260870003a7ed69b1f290f5511d65871189b596b2b40a396cf
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `node:27.0.0-alpha.0.2.0-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:84fe41fa96f65f7f192396322b9f4b3ee984bcd2fb37a39cc599775e44615d1e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **65.4 MB (65441242 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:93bea7be699b9a5733970f30a4a0f9edc63d357a5c18397ba2c436290473f9b8`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:42:53 GMT
+ENV NODE_VERSION=27.0.0-alpha.0.2.0
+# Fri, 04 Dec 2026 17:42:53 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:42:53 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:42:53 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:42:53 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e8ce2002c15df73b548763d44a4cdfdcae463312fac30e4072719aea6867b256`  
+		Last Modified: Fri, 04 Dec 2026 17:43:09 GMT  
+		Size: 61.6 MB (61570715 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:15cdd6bc608c261e81f05a6889599e58e35b8312605b7688bb13e6395d5718d7`  
+		Last Modified: Fri, 04 Dec 2026 17:43:07 GMT  
+		Size: 443.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:27.0.0-alpha.0.2.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:b50d7bd23a004a35f7d860eea38d22697ce762a6867ec4d7b5840b42d6d88f9d
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **316.1 KB (316104 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8070c7039d602218b666e4d1d0020180cc245a5db6a0c19df201c4cabda4b565`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:28d4b955691da24e3832ab7ce0a489b3fa2461bb793c21adff7bc63ad353635c`  
+		Last Modified: Fri, 04 Dec 2026 17:43:07 GMT  
+		Size: 297.7 KB (297746 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:9b2f8f85d7a9462aadfe2a0cf8286294e08b90245dc4743fde176486743921e1`  
+		Last Modified: Fri, 04 Dec 2026 17:43:07 GMT  
+		Size: 18.4 KB (18358 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:27.0.0-alpha.0.2.0-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:d7fad8ce2db08e02589b7fa8c610712181d1c5698a0779d92e7328f28fc62012
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **70.5 MB (70546985 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1705db49b939b3097f33ab14cafd133c1ec68e5414957383e3fa795c78559f1b`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:38:41 GMT
+ENV NODE_VERSION=27.0.0-alpha.0.2.0
+# Fri, 04 Dec 2026 18:38:41 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:38:41 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:38:41 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:38:41 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:06382638058188225035e0bf3504e4298f33c71b9cac0bdc4a45c96d0c20440e`  
+		Last Modified: Fri, 04 Dec 2026 18:39:00 GMT  
+		Size: 66.3 MB (66341218 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f99e7ff27158b61d55bd5c1e43155bd0c709c51dd615181897474adb238dae34`  
+		Last Modified: Fri, 04 Dec 2026 18:38:58 GMT  
+		Size: 447.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:27.0.0-alpha.0.2.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:423741f1c3387ca63913e840661ddfa0b1538a9f2016186ffed0a1f0b7ea23e6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **315.5 KB (315542 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cd69d1f105fc701e96e438d8cd25e4ef7255f7867024b282e1a1507267f3c784`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:41db676863016e44df3fcda0aebe828720a7ba8faf62cb0f0490729dbb979520`  
+		Last Modified: Fri, 04 Dec 2026 18:38:58 GMT  
+		Size: 297.1 KB (297116 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:5978eeb51fbcbb98c394d648556cb209a31393eff4c0b0151985097d9ed85dcf`  
+		Last Modified: Fri, 04 Dec 2026 18:38:58 GMT  
+		Size: 18.4 KB (18426 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:27.0.0-alpha.0.2.0-bookworm`
 
@@ -24233,7 +26703,7 @@ $ docker pull node@sha256:caa8a4c5e3932bc708c944b1102b748d172a147b8e747a6cadf0b1
 ## `node:alpine`
 
 ```console
-$ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24246,136 +26716,136 @@ $ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288
 ### `node:alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:54087a09bf3fb5524a8fae824de850b332bf914cdeb4a7335896ad3eff534923
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.0 MB (62996812 bytes)**  
+-	Total Size: **63.0 MB (63016158 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ada43f33a5ac25f31f38f44324bee13190d933630af9480cc5d3132468f80a02`
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae9428408b03347bfe6137c1f1cbad3e22a19f17db154b2aefff7d1e29407d47`  
-		Last Modified: Tue, 01 Dec 2026 00:19:07 GMT  
-		Size: 59.1 MB (59142696 bytes)  
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a40554055df01ee5ac7e87cb43526cdb0d8542d23668a0b32f1ee1a889779a9c`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 443.0 B  
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:513781b604c7a07a0ad2ed7b3393d928579c795cb7133d865115f3af58fb3a30
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.9 KB (319915 bytes)**  
+-	Total Size: **319.9 KB (319917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55f5027b9ca5ea17267d590e6b03bf7c9ceaf5c623b7db36c6327a037f8553ec`
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d47cae2b77515ae098f82b2223ffb7316c27f94af1e61b4cdc63f70db175f57`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 297.6 KB (297604 bytes)  
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fa7ce5b93f2abe95f81f1c81fea835f5e1dc6baf7a2ef632e6a05ddf5adf6534`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
 		Size: 22.3 KB (22311 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:41f2124bed3a4dda071ebdb582d5eb16b5d8d94836b25479d6a72bbbce99ecb9
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.0 MB (67987412 bytes)**  
+-	Total Size: **68.1 MB (68138914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1009c57ffe02658d2504a587517b9be41335744bb46b24f7d0fae5f97ae8ec8b`
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82f41a0d30d4fb2c37d376918dc7f5f1479968e0c4cbb1d83d24fdf37c5c0ec5`  
-		Last Modified: Tue, 01 Dec 2026 01:08:27 GMT  
-		Size: 63.8 MB (63796373 bytes)  
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed01061633b9e28173e24148976c7e694294b97a3b52888e280fa273ed9706b9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 444.0 B  
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc97850ead09eee
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.7 KB (319665 bytes)**  
+-	Total Size: **319.7 KB (319667 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a4040e62e7a616adb8dff522cdc91328817e4e34a1950fd3d4874877a7f5197`
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1885795d12ca7a3b5d4da50ee7ad3495966ff45b44b8212df0e258148d65b0e9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 297.1 KB (297130 bytes)  
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:17be35298eebcf3c8800917b288bc9737964c021669ca4968ce4b2673197f414`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
 		Size: 22.5 KB (22535 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -24530,7 +27000,152 @@ $ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc978
 
 ## `node:alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `node:alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **63.0 MB (63016158 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 17:43:30 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.9 KB (319917 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 22.3 KB (22311 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **68.1 MB (68138914 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 18:31:59 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.7 KB (319667 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
+		Size: 22.5 KB (22535 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:bookworm`
 
@@ -25428,7 +28043,7 @@ $ docker pull node@sha256:e6a24eb43284a602db82481516eda14d1775f7cd9f75ab78f0ec6e
 ## `node:current-alpine`
 
 ```console
-$ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25441,136 +28056,136 @@ $ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288
 ### `node:current-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:54087a09bf3fb5524a8fae824de850b332bf914cdeb4a7335896ad3eff534923
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.0 MB (62996812 bytes)**  
+-	Total Size: **63.0 MB (63016158 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ada43f33a5ac25f31f38f44324bee13190d933630af9480cc5d3132468f80a02`
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae9428408b03347bfe6137c1f1cbad3e22a19f17db154b2aefff7d1e29407d47`  
-		Last Modified: Tue, 01 Dec 2026 00:19:07 GMT  
-		Size: 59.1 MB (59142696 bytes)  
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a40554055df01ee5ac7e87cb43526cdb0d8542d23668a0b32f1ee1a889779a9c`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 443.0 B  
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:current-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:513781b604c7a07a0ad2ed7b3393d928579c795cb7133d865115f3af58fb3a30
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.9 KB (319915 bytes)**  
+-	Total Size: **319.9 KB (319917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55f5027b9ca5ea17267d590e6b03bf7c9ceaf5c623b7db36c6327a037f8553ec`
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d47cae2b77515ae098f82b2223ffb7316c27f94af1e61b4cdc63f70db175f57`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 297.6 KB (297604 bytes)  
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fa7ce5b93f2abe95f81f1c81fea835f5e1dc6baf7a2ef632e6a05ddf5adf6534`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
 		Size: 22.3 KB (22311 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:current-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:41f2124bed3a4dda071ebdb582d5eb16b5d8d94836b25479d6a72bbbce99ecb9
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.0 MB (67987412 bytes)**  
+-	Total Size: **68.1 MB (68138914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1009c57ffe02658d2504a587517b9be41335744bb46b24f7d0fae5f97ae8ec8b`
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82f41a0d30d4fb2c37d376918dc7f5f1479968e0c4cbb1d83d24fdf37c5c0ec5`  
-		Last Modified: Tue, 01 Dec 2026 01:08:27 GMT  
-		Size: 63.8 MB (63796373 bytes)  
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed01061633b9e28173e24148976c7e694294b97a3b52888e280fa273ed9706b9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 444.0 B  
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:current-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc97850ead09eee
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.7 KB (319665 bytes)**  
+-	Total Size: **319.7 KB (319667 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a4040e62e7a616adb8dff522cdc91328817e4e34a1950fd3d4874877a7f5197`
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1885795d12ca7a3b5d4da50ee7ad3495966ff45b44b8212df0e258148d65b0e9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 297.1 KB (297130 bytes)  
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:17be35298eebcf3c8800917b288bc9737964c021669ca4968ce4b2673197f414`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
 		Size: 22.5 KB (22535 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -25725,7 +28340,152 @@ $ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc978
 
 ## `node:current-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `node:current-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **63.0 MB (63016158 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 17:43:30 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:current-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.9 KB (319917 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 22.3 KB (22311 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:current-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **68.1 MB (68138914 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 18:31:59 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:current-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.7 KB (319667 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
+		Size: 22.5 KB (22535 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:current-bookworm`
 
@@ -27642,7 +30402,7 @@ $ docker pull node@sha256:cc40a15bb09278a096c76449af93ad8fde3f0199e7a940bb91f1ac
 ## `node:jod-alpine`
 
 ```console
-$ docker pull node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+$ docker pull node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27661,376 +30421,376 @@ $ docker pull node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d7
 ### `node:jod-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c
+$ docker pull node@sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61366182 bytes)**  
+-	Total Size: **61.4 MB (61385838 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8049382e2048cff27289992d304206b4208b5b4f5110a19a5dbe21c18a0b8603`
+-	Image ID: `sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 18:43:13 GMT
+# Fri, 04 Dec 2026 17:43:27 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 18:43:17 GMT
+# Fri, 04 Dec 2026 17:43:32 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1`  
-		Last Modified: Wed, 11 Nov 2026 18:43:31 GMT  
-		Size: 56.2 MB (56249638 bytes)  
+	-	`sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50`  
+		Last Modified: Fri, 04 Dec 2026 17:43:46 GMT  
+		Size: 56.3 MB (56252904 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 1.3 MB (1262428 bytes)  
+	-	`sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 1.3 MB (1262404 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 443.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `node:jod-alpine` - unknown; unknown
-
-```console
-$ docker pull node@sha256:f6df716fe558c6e3604f0fbe27570d8acdac02a58900f75954e739060511e509
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.1 KB (393078 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a925e8e95b5ea8c81f8588ba759e4188466b96d5036f6e3c45d9e4cbf38b6661`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:468bdce65ff17c5dab1d048da80fb22dd01ade822d5880a1bbe1ca0ae3c15249`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 367.4 KB (367441 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:bf6e4951a2819b1f6bb18298302894cfb04f366fd0460d9ff341291f9fc19a9c`  
-		Last Modified: Wed, 11 Nov 2026 18:43:30 GMT  
-		Size: 25.6 KB (25637 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `node:jod-alpine` - linux; arm variant v6
-
-```console
-$ docker pull node@sha256:1fb26b7a8b6e23c11c6e80b768b420ff79aea3d1983d15e184ad0c6cfd52a449
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.4 MB (57351364 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed64efdc0746bf75e7b2bfd4ce50d06c242f469c776d87f5194c976c52e79849`
--	Entrypoint: `["docker-entrypoint.sh"]`
--	Default Command: `["node"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
-CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:21:08 GMT
-ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 19:21:08 GMT
-RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:21:08 GMT
-ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 19:21:14 GMT
-RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:21:14 GMT
-COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 19:21:14 GMT
-ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:21:14 GMT
-CMD ["node"]
-```
-
--	Layers:
-	-	`sha256:bbbd9a2247710d6d877faf0dc146019901aef9271f5acb2dfc6fd59a9f3d0916`  
-		Last Modified: Thu, 05 Nov 2026 18:00:37 GMT  
-		Size: 3.6 MB (3558401 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ca907e90fdb49200816967c4eb2402dcd1940d4cacc04d27fb0cfd9cf3cf3ef`  
-		Last Modified: Wed, 11 Nov 2026 19:21:24 GMT  
-		Size: 52.5 MB (52529596 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0656b49162f554b29dcad39e14244470218433af930af7eb1668edfa86a4fedd`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
-		Size: 1.3 MB (1262921 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f19078ae75f14588c8b6ae2aa469e0dd124238bc18f28468e52351315240441d`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
+	-	`sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:jod-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:a85fa74cddccaf3c3179a8dc819ae046452d3a5f260301241254355c618b5d15
+$ docker pull node@sha256:29e339b250e5021cf310ab5e60f76cc09bb53b91f91533871a17599089fc1944
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **25.5 KB (25547 bytes)**  
+-	Total Size: **393.1 KB (393078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a6cc1cf153ab3954f6985177eaf09a0591fea0769c6d42326991e06877d378fe`
+-	Image ID: `sha256:951417e45cff23033bdbf4be9dab9e60e801c5ec8db3fce073e0da0d9e1f90a4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2d7e82bd669ee71509186b5bea667376571f371d4013998290bb199178fe4a37`  
-		Last Modified: Wed, 11 Nov 2026 19:21:23 GMT  
+	-	`sha256:fcde0983fac355f29a371890b887beacd43db5211cc0c6df2ab3c1d6db98c356`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 367.4 KB (367443 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ee49561273a0bf90d84b776a0ed6c198d899c1a0e4d2be4c8b612e9d04509d40`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 25.6 KB (25635 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:jod-alpine` - linux; arm variant v6
+
+```console
+$ docker pull node@sha256:82d94388c352225f3ea4dd16896d491ac566ecf889abe4346627cfc356e982f6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **57.4 MB (57365543 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b99ad2ae32ba0b5fa7d6e90f1f0e03f41535439a9942104552637158840a4608`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:34 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:40 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:40 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cd447c30da5f36f46b79e476839bb076728ba60d3960d980442c1d884b50ad1c`  
+		Last Modified: Fri, 04 Dec 2026 18:18:50 GMT  
+		Size: 52.5 MB (52523964 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bd704bc6acb4ead51d48091ba028c27ffb8acc3fbc7c7095aa51739a379642e0`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262930 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:06c9c24d122ed879036a51c981dce685019fe418c3a84e81679a98f91eabafaf`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:jod-alpine` - unknown; unknown
+
+```console
+$ docker pull node@sha256:ee5fb7940b9c53a0c0c14ad4459265f921d6282b82e6c1b9f02159d45064000b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **25.5 KB (25547 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dca7666a66eb32139fcaa4f2ed35526cc7d20137f75fe911e234f5ab416e4c37`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9aaa1bbcec4fad9063f1fce45b2aa5637dd0b932478229228e2c98dc8cd31306`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
 		Size: 25.5 KB (25547 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:jod-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull node@sha256:d49ccf2883f4b3babd569d41664e8db1c86751f8034ab7ce771edd6179a6d8c8
+$ docker pull node@sha256:9c0dfc676b280edd3cf9bf7945c43dfc24cc9317e2c572d6a2e9d8a035868cf3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.5 MB (56488292 bytes)**  
+-	Total Size: **56.5 MB (56500160 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:34bd6ab98ea947521d1afc1ebb39ed00e8211046d8b3d6ef9bd6002aeeb6e9e5`
+-	Image ID: `sha256:9d36cb464b5553a398ded374bafd0cc93a6ec195d6785b41afa13961efd5bd17`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:33 GMT
-ADD alpine-minirootfs-3.24.4-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:33 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:16:35 GMT
+# Fri, 04 Dec 2026 18:17:37 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:16:41 GMT
+# Fri, 04 Dec 2026 18:17:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:65a28aac190acedef9641ef1fe0a534d87761f771c07944b54d40fcab2536913`  
-		Last Modified: Thu, 05 Nov 2026 18:00:41 GMT  
-		Size: 3.3 MB (3267733 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38e37beb583cee4de2d818e84d87b0dd6afda032b6e81f986fc3ab12ea04a190`  
-		Last Modified: Wed, 11 Nov 2026 19:16:55 GMT  
-		Size: 52.0 MB (51957157 bytes)  
+	-	`sha256:469a37ba1b86e0fcd1cb99865f53e38bb9572b0dcdfa437ae0c0d448e80790a4`  
+		Last Modified: Fri, 04 Dec 2026 18:17:57 GMT  
+		Size: 52.0 MB (51951247 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40b145383e78a3dd72f7e7203b18976ca01cf9b1ba9d4b808f4878ad14ca2e7f`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 1.3 MB (1262959 bytes)  
+	-	`sha256:1755b584c9305ec7d9c92354c952aa13a4db1943e802f6ff6752a4b230ada911`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 1.3 MB (1262951 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bc47abf99bd4bd2e2996954f605459d7bb869a45383a5cc9de4f1926e1613db`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 443.0 B  
+	-	`sha256:7017c008b902af24a30ca8ce9de01c907097304667b40812f18b7e08da5552f3`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:jod-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:4430257e69282b0e8396b84e41d5911e7360fb68ea7f06b88b4e3e8930a1a214
+$ docker pull node@sha256:d6dc6765af331901755039e2784963a6f03051b88f0cf84181154b15fc98684f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.6 KB (392620 bytes)**  
+-	Total Size: **392.6 KB (392623 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5219884b55f85a0f1eab1dd4827501681beed1cc47b4102cefcf5b2cff503ea0`
+-	Image ID: `sha256:14d7eb1ce85cef4dde0345b8fbf2303fd18899e3c6874242a81eb9ad998df63a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3401c9e8f1cc1cf4cdad03a77104f6c16617c4e70f61ce5537a4846e6bb0114e`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 366.9 KB (366859 bytes)  
+	-	`sha256:5863b28faa4500f2c09017c0d72171d650c993c422e52f71bdd78f30cc802962`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 366.9 KB (366861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a84565e28d73fdd52f5054da11421175d4ddda809a3937f43de6e2a3d715c41e`  
-		Last Modified: Wed, 11 Nov 2026 19:16:54 GMT  
-		Size: 25.8 KB (25761 bytes)  
+	-	`sha256:95550fcc4c3355b4dc9b2fa46131bd02fda41e8ea69bd8f0d35dfbafff4dd633`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 25.8 KB (25762 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:jod-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:286344ef340c151df65af44a8c8cf2996c1783073d49b88fabcf90a56ea82023
+$ docker pull node@sha256:fdd2d104bef085b0d09e85406a50e76a6f5d58dbeb4d84a5232032a4c7c6103e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.2 MB (61153413 bytes)**  
+-	Total Size: **61.2 MB (61172996 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd6e7c5e242aaf648004a761573a2b930792eb46b1be852862b595dfdaa11b36`
+-	Image ID: `sha256:545b54afec6aa3c449d072b3a4a7ece97786c8af4dc109667f6411c27d817235`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 ENV NODE_VERSION=22.23.5
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 12 Nov 2026 00:28:57 GMT
+# Fri, 04 Dec 2026 18:18:27 GMT
 ENV YARN_VERSION=1.22.22
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 12 Nov 2026 00:29:01 GMT
+# Fri, 04 Dec 2026 18:18:32 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154`  
-		Last Modified: Thu, 12 Nov 2026 00:29:19 GMT  
-		Size: 55.7 MB (55699454 bytes)  
+	-	`sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:49 GMT  
+		Size: 55.7 MB (55704314 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bec7aaabd7f9f12cfce96e50f7ed6cca9da43db1dcce21d8b302e2d16db7cd6e`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 1.3 MB (1262921 bytes)  
+	-	`sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262918 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d7c36ecc3656baea124618f97c50a789bc3876090882a45ef8fb1d053deb7c38`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 443.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `node:jod-alpine` - unknown; unknown
-
-```console
-$ docker pull node@sha256:2fb7dbdb70d039e95ad81ed83ee4a3896c2776bba9d424d651e01c0373e2f0ba
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.7 KB (392699 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:024702d59170c13087c7f3efa2b0618818446a955588957330b1a5b8b086b178`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:953588d6a55a38d830b77e722d8aec3d53bafdb87f060849825b4f224195b6c8`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 366.9 KB (366895 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:4f70adc3ae0c23186a0a2489816f561d8653a1ea68a7cfa1839e84bf1a5e7b8c`  
-		Last Modified: Thu, 12 Nov 2026 00:29:17 GMT  
-		Size: 25.8 KB (25804 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `node:jod-alpine` - linux; s390x
-
-```console
-$ docker pull node@sha256:bf7b7e736a1be7fe6e799376a2eefd6b7ae7318b874898ae496d54bbba473405
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.2 MB (61211017 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc23c12aa5bc32b74b5a31a7fdee986e76cd3df9a9581c6c083ac1d8de31901e`
--	Entrypoint: `["docker-entrypoint.sh"]`
--	Default Command: `["node"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
-CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 20:13:26 GMT
-ENV NODE_VERSION=22.23.5
-# Wed, 11 Nov 2026 20:13:26 GMT
-RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 20:13:26 GMT
-ENV YARN_VERSION=1.22.22
-# Wed, 11 Nov 2026 20:13:30 GMT
-RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 11 Nov 2026 20:13:30 GMT
-COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 20:13:30 GMT
-ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 20:13:30 GMT
-CMD ["node"]
-```
-
--	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:887653aac66810a7378d06040e0583c0c4cb42406e172238747c113b0bf86c91`  
-		Last Modified: Wed, 11 Nov 2026 20:13:53 GMT  
-		Size: 56.2 MB (56226964 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b55645a6a9ffe0966b9e9789c7b9fc1c64bb97ac9c9c02fd4a60f8288a015ff`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
-		Size: 1.3 MB (1262939 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d9676e2ef4b798bb4e24b9695b2a815a700b1b85b9ab1aa17ad51cfbc370e5d`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
+	-	`sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
 		Size: 444.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:jod-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:3288411797f33ab7b708d84beec8eb27df0d81ad748582066fe500ef9b9dd799
+$ docker pull node@sha256:3784d1259e7fffe17f384ecf11f6c6fba60a94f9a514a23430eca4df4f59d0aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.4 KB (392427 bytes)**  
+-	Total Size: **392.7 KB (392701 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:779cd389fdd206b4875831995d9a0282f7ab812a6e730d77baa4bab4c2f8452e`
+-	Image ID: `sha256:bab65555508b36875cb77d735ae19c5b8497417274d84f9ac4d439841e072d2b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f03d0b55c65b0af5faab7a93d2d4f11a1b26b6a5550b4f548907d8ba51ec2a99`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
-		Size: 366.8 KB (366790 bytes)  
+	-	`sha256:e69672420d1d87a138e212ac16d5d17e535a85597c0fe57c2cc19cde1613724f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 366.9 KB (366897 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:378a141274d8e394d29ffd3a4e29abcc57250cc148d0f99e867b72bcf5b35066`  
-		Last Modified: Wed, 11 Nov 2026 20:13:52 GMT  
+	-	`sha256:829d2c97c324b5e3a7cbdc9eaf033867406f429789c826dae3ae1470489d0aca`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.8 KB (25804 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:jod-alpine` - linux; s390x
+
+```console
+$ docker pull node@sha256:219570dbdcdea7cf478059871e957448b89288b2949f2b207e2c67659d6a1158
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61222060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d15869c2b1dae825e5ad635f45aaf89bae34925f37f543df226d150dc25d7bef`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:43:51 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:43:56 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:43:56 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:57278010921bbd3be1cc43ff916ae9d67a5aa101af1f7dcf0c59af518f47757b`  
+		Last Modified: Fri, 04 Dec 2026 18:44:27 GMT  
+		Size: 56.2 MB (56229255 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ec9c251fd2fcffff0f4a66ff002f9f85e094a28cb2518f770665aff8fbb8fcac`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 1.3 MB (1262952 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ba1ba9f499bdb7bbc8cc65eca151178176d283a0e57ee4d219126b186156e5ef`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:jod-alpine` - unknown; unknown
+
+```console
+$ docker pull node@sha256:99173f1b3c8bc8bae7e1bd5d2055c484beda9714fc10c862e009bccedbf4208c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.4 KB (392429 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4142731b408efdcd9ddc9e1e1c19cd977752c1d5c85de5ba61403d5dc7b74ba9`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:563e7889b2c103f4325ba2e6d0fde886ee02eea2ff3a4e593e751195c1f30cc3`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 366.8 KB (366792 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b19a0681e2d83da9e2bcc2ea310bcc7e5c9e7e039aed6ed6bf16e7ea9b9d1698`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
 		Size: 25.6 KB (25637 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -28431,7 +31191,398 @@ $ docker pull node@sha256:3288411797f33ab7b708d84beec8eb27df0d81ad748582066fe500
 
 ## `node:jod-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 10
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v6
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `node:jod-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.4 MB (61385838 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:27 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 17:43:27 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:27 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 17:43:32 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:32 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:32 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:32 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50`  
+		Last Modified: Fri, 04 Dec 2026 17:43:46 GMT  
+		Size: 56.3 MB (56252904 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 1.3 MB (1262404 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:jod-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:29e339b250e5021cf310ab5e60f76cc09bb53b91f91533871a17599089fc1944
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **393.1 KB (393078 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:951417e45cff23033bdbf4be9dab9e60e801c5ec8db3fce073e0da0d9e1f90a4`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:fcde0983fac355f29a371890b887beacd43db5211cc0c6df2ab3c1d6db98c356`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 367.4 KB (367443 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ee49561273a0bf90d84b776a0ed6c198d899c1a0e4d2be4c8b612e9d04509d40`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 25.6 KB (25635 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:jod-alpine3.25` - linux; arm variant v6
+
+```console
+$ docker pull node@sha256:82d94388c352225f3ea4dd16896d491ac566ecf889abe4346627cfc356e982f6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **57.4 MB (57365543 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b99ad2ae32ba0b5fa7d6e90f1f0e03f41535439a9942104552637158840a4608`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:34 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:34 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:40 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:40 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cd447c30da5f36f46b79e476839bb076728ba60d3960d980442c1d884b50ad1c`  
+		Last Modified: Fri, 04 Dec 2026 18:18:50 GMT  
+		Size: 52.5 MB (52523964 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bd704bc6acb4ead51d48091ba028c27ffb8acc3fbc7c7095aa51739a379642e0`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262930 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:06c9c24d122ed879036a51c981dce685019fe418c3a84e81679a98f91eabafaf`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:jod-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:ee5fb7940b9c53a0c0c14ad4459265f921d6282b82e6c1b9f02159d45064000b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **25.5 KB (25547 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dca7666a66eb32139fcaa4f2ed35526cc7d20137f75fe911e234f5ab416e4c37`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9aaa1bbcec4fad9063f1fce45b2aa5637dd0b932478229228e2c98dc8cd31306`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.5 KB (25547 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:jod-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull node@sha256:9c0dfc676b280edd3cf9bf7945c43dfc24cc9317e2c572d6a2e9d8a035868cf3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **56.5 MB (56500160 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9d36cb464b5553a398ded374bafd0cc93a6ec195d6785b41afa13961efd5bd17`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:17:37 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:17:37 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:17:37 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:17:43 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:17:43 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:17:43 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:17:43 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:469a37ba1b86e0fcd1cb99865f53e38bb9572b0dcdfa437ae0c0d448e80790a4`  
+		Last Modified: Fri, 04 Dec 2026 18:17:57 GMT  
+		Size: 52.0 MB (51951247 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1755b584c9305ec7d9c92354c952aa13a4db1943e802f6ff6752a4b230ada911`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 1.3 MB (1262951 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7017c008b902af24a30ca8ce9de01c907097304667b40812f18b7e08da5552f3`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 445.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:jod-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:d6dc6765af331901755039e2784963a6f03051b88f0cf84181154b15fc98684f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.6 KB (392623 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:14d7eb1ce85cef4dde0345b8fbf2303fd18899e3c6874242a81eb9ad998df63a`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:5863b28faa4500f2c09017c0d72171d650c993c422e52f71bdd78f30cc802962`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 366.9 KB (366861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:95550fcc4c3355b4dc9b2fa46131bd02fda41e8ea69bd8f0d35dfbafff4dd633`  
+		Last Modified: Fri, 04 Dec 2026 18:17:55 GMT  
+		Size: 25.8 KB (25762 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:jod-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:fdd2d104bef085b0d09e85406a50e76a6f5d58dbeb4d84a5232032a4c7c6103e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61172996 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:545b54afec6aa3c449d072b3a4a7ece97786c8af4dc109667f6411c27d817235`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:18:27 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:18:27 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:27 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:18:32 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:18:32 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:18:32 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:18:32 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:49 GMT  
+		Size: 55.7 MB (55704314 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 1.3 MB (1262918 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:jod-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:3784d1259e7fffe17f384ecf11f6c6fba60a94f9a514a23430eca4df4f59d0aa
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.7 KB (392701 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:bab65555508b36875cb77d735ae19c5b8497417274d84f9ac4d439841e072d2b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e69672420d1d87a138e212ac16d5d17e535a85597c0fe57c2cc19cde1613724f`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 366.9 KB (366897 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:829d2c97c324b5e3a7cbdc9eaf033867406f429789c826dae3ae1470489d0aca`  
+		Last Modified: Fri, 04 Dec 2026 18:18:48 GMT  
+		Size: 25.8 KB (25804 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:jod-alpine3.25` - linux; s390x
+
+```console
+$ docker pull node@sha256:219570dbdcdea7cf478059871e957448b89288b2949f2b207e2c67659d6a1158
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.2 MB (61222060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d15869c2b1dae825e5ad635f45aaf89bae34925f37f543df226d150dc25d7bef`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV NODE_VERSION=22.23.5
+# Fri, 04 Dec 2026 18:43:51 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         arm*) OPENSSL_ARCH=linux-armv4;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:51 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:43:56 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:43:56 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:43:56 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:57278010921bbd3be1cc43ff916ae9d67a5aa101af1f7dcf0c59af518f47757b`  
+		Last Modified: Fri, 04 Dec 2026 18:44:27 GMT  
+		Size: 56.2 MB (56229255 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ec9c251fd2fcffff0f4a66ff002f9f85e094a28cb2518f770665aff8fbb8fcac`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 1.3 MB (1262952 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ba1ba9f499bdb7bbc8cc65eca151178176d283a0e57ee4d219126b186156e5ef`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:jod-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:99173f1b3c8bc8bae7e1bd5d2055c484beda9714fc10c862e009bccedbf4208c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **392.4 KB (392429 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4142731b408efdcd9ddc9e1e1c19cd977752c1d5c85de5ba61403d5dc7b74ba9`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:563e7889b2c103f4325ba2e6d0fde886ee02eea2ff3a4e593e751195c1f30cc3`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 366.8 KB (366792 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b19a0681e2d83da9e2bcc2ea310bcc7e5c9e7e039aed6ed6bf16e7ea9b9d1698`  
+		Last Modified: Fri, 04 Dec 2026 18:44:25 GMT  
+		Size: 25.6 KB (25637 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:jod-bookworm`
 
@@ -30574,7 +33725,7 @@ $ docker pull node@sha256:d454be8b58cd97574ce2241a1c86c0ab2b96c0f9d3cf3d20d82c9c
 ## `node:krypton-alpine`
 
 ```console
-$ docker pull node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+$ docker pull node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30589,229 +33740,229 @@ $ docker pull node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbd
 ### `node:krypton-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:a9de004a1475c9773927f37f844bae1d3d0fbe9a8b3a9bd68c3e259c45d2292e
+$ docker pull node@sha256:799beaca4211c16c8f7f2694f74cb730473e3eb1828521ffbd3cc618d3db7b22
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.7 MB (62746545 bytes)**  
+-	Total Size: **62.8 MB (62765485 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6bf06de8117fff9f34ff54aa84eac04906fef1af102cf31f1f685697afca887d`
+-	Image ID: `sha256:1bb83b298dd17c240376840d4ee898870df27abff6c4937db95f8971d6309e6f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:19:55 GMT
+# Fri, 04 Dec 2026 17:44:14 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:19:58 GMT
+# Fri, 04 Dec 2026 17:44:19 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a0011987d99284c0f307d045c20270fc4a5bc8c8ae7ddf79edcd27c9319faaf`  
-		Last Modified: Tue, 01 Dec 2026 00:20:13 GMT  
-		Size: 57.6 MB (57630004 bytes)  
+	-	`sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c`  
+		Last Modified: Fri, 04 Dec 2026 17:44:34 GMT  
+		Size: 57.6 MB (57632555 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b2f1fd9e405956ee00f7ae3d16b16eed8a4ccf7a995545f3c18391a3c79855b`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 1.3 MB (1262426 bytes)  
+	-	`sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:33 GMT  
+		Size: 1.3 MB (1262403 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbecf08b9a44e63796d7aace925e947b0bb0faab3a3d6999305a1e584c63f024`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 442.0 B  
+	-	`sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 443.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:krypton-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:e639685e2f84d6089364d6c77335c32755ef0bc9459863fc330d386bc07eece6
+$ docker pull node@sha256:11f2a7d41053337380e8a6931c300b41685f6bdd9bbe4b4de8827888e225c7f0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.9 KB (323876 bytes)**  
+-	Total Size: **323.9 KB (323878 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14e5a028827a57d24921182f3e5c115b30905894d1a87e5dc1fb35aa5b7737cf`
+-	Image ID: `sha256:a798d3c4db686fcc608b165866a599b52ea5ed9c8bc5d78791e82b9ddf3a78ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7d21e5320e99973b150e552478bdf041fd84a81b6c5ac0f1e954ae69e7dd0d30`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
-		Size: 298.4 KB (298362 bytes)  
+	-	`sha256:f775f0326f2c758b458490ad00d0e01504276ba1a5698662612d7963dc8d77a9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 298.4 KB (298364 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a78f11da443b49342447accf61e8f59a6f09e20f9f615518b91ad954a04a7ee9`  
-		Last Modified: Tue, 01 Dec 2026 00:20:11 GMT  
+	-	`sha256:3514806f685ca4d3619873945e3d79c4347842f0f8f48b122e21de30d56c0c98`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
 		Size: 25.5 KB (25514 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:krypton-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:199238858e367555d672fd76710f86c08a9209bca9d12913053979aa16eb8d3f
+$ docker pull node@sha256:75bd4e2e0cff4dedbab917bf5b67f252d3d30c15158c9df3c3019ed85e60e238
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.4 MB (62401389 bytes)**  
+-	Total Size: **62.4 MB (62409310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41d6affa8a935b89cca6618a38782875eec7d26d3b6b34a5f4248f71653b56d2`
+-	Image ID: `sha256:9119615edd2f24d47cd79321cad4781dcdd153522a6c3b94bb5a0e7e4c07fc51`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:56:52 GMT
+# Fri, 04 Dec 2026 18:22:01 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:56:56 GMT
+# Fri, 04 Dec 2026 18:22:06 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:edda8a9ece86460f14b30699b5ce59bc62ac5bb800c3f56420e074dbcfa34f5a`  
-		Last Modified: Tue, 01 Dec 2026 00:57:14 GMT  
-		Size: 56.9 MB (56947420 bytes)  
+	-	`sha256:7f29afbe96d14d32c879a6fa77c9215b94939a37c709995bc82c93411037d479`  
+		Last Modified: Fri, 04 Dec 2026 18:22:23 GMT  
+		Size: 56.9 MB (56940620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:970948e1fe9fa0c6fbd0856560884b923f4155712b00095ca0b3f7f428849376`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 1.3 MB (1262930 bytes)  
+	-	`sha256:f218c12ce92ad6cf10146814e40ce7afd204084a71d36a966bcf05ac3cbdb35b`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 1.3 MB (1262927 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f921110bde19ab2de1791ea127dd79a81fa3fa7d430a915c490bd7826e9a9aa9`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 444.0 B  
+	-	`sha256:11f015ddf58a3a8f9fe8d4ecd96f75b88fa4ab23ca60d74150a0993143437d00`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 443.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:krypton-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:ff8783530d8329b53a4a68e1e63c325f7c17a9bea50ef3628595cb0142ce16e8
+$ docker pull node@sha256:208d957074ad521c8277a31ba25c2748d7e4e815a19f0799b576a9408c47bc70
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.5 KB (323497 bytes)**  
+-	Total Size: **323.5 KB (323499 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a6bd96b8ad48bc2b9e08059957c13c5542b1b62a0af1237b9c648453cad9b518`
+-	Image ID: `sha256:916e943c4a553dff37c850008dfc6a777d5aef0cdf78001cab0ce21ffe4105ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1c4ebadab961948a5c1199ae87349175da9935abd73155d1c90d2db96bfa428a`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
-		Size: 297.8 KB (297816 bytes)  
+	-	`sha256:25177788b27af1056ded2999813a81ad149f1f15c6012caeab43e1cc5314def7`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 297.8 KB (297818 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:42ac9aef5958332430adbc456ed4ebea8e5ae20686241a562123fadb6aa0b64f`  
-		Last Modified: Tue, 01 Dec 2026 00:57:12 GMT  
+	-	`sha256:259aa391d3475698f7c406dd17a6a38c27a8c1f228549595b6835fa8bbf4d9ce`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
 		Size: 25.7 KB (25681 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:krypton-alpine` - linux; s390x
 
 ```console
-$ docker pull node@sha256:0225b125f482407e88b8bfcfa04a7e27abbfee09074b52d9ea99efea3b62a15c
+$ docker pull node@sha256:9b46697f9e21006177a48f74ec26e24f09ae24bd0c08edffc24f2a6245032e47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.3 MB (62317121 bytes)**  
+-	Total Size: **62.3 MB (62326285 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a84a7ebdec0e9c4980a68180ea30ec2791f4559896598632fe33bb31f4a722da`
+-	Image ID: `sha256:de73ce695fc1be219d756cb8b29ab6142f56d77661374cfb69fcdf8197c12cc4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 ENV NODE_VERSION=24.23.0
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:06:35 GMT
+# Fri, 04 Dec 2026 18:50:05 GMT
 ENV YARN_VERSION=1.22.22
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:06:39 GMT
+# Fri, 04 Dec 2026 18:50:09 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:88ab0f0ac569e9e5656a07693dacf414bf434d3a290c6668494923f3eaa3ce79`  
-		Last Modified: Tue, 01 Dec 2026 01:07:02 GMT  
-		Size: 57.3 MB (57333057 bytes)  
+	-	`sha256:d082959dbe1cd624968ff5764dde2282d061a883de04e57a7ab2a103340b1622`  
+		Last Modified: Fri, 04 Dec 2026 18:50:35 GMT  
+		Size: 57.3 MB (57333475 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b12234f5f64877a319fd29f8b2ad9e7f751a48b2b57442cd1f07f3527d7e327d`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 1.3 MB (1262949 bytes)  
+	-	`sha256:b1cfdbf0cfae2d219d1346e9d9965f1c8f8896a75ed77d116624ab5e466b5d94`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 1.3 MB (1262957 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a60d25cadf2cabdcd4d86478e31d5baafc76984c892798b23b39645d5b1bf2a`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 445.0 B  
+	-	`sha256:90dbe1b514444b586ac0e5b7fadd7354d5ba883315c2531a47b015af3880d577`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 444.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:krypton-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:33d7dec4e6b5cb9a4a00e7ba32a6c5d920dc077a9b9e223c9e60e4c636fd529e
+$ docker pull node@sha256:8c65f4a41dbec35fc726324dfd9e2e416fd35351364e13f5e6e1810082352f5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.2 KB (323225 bytes)**  
+-	Total Size: **323.2 KB (323226 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:25da8a7e1e8f502803333bedd1ec26dfa995f0aec225551c02d63855a83fe476`
+-	Image ID: `sha256:9b5ab5243bebb8ef24c3cf35b067c5323d016c2f0512cb72ab15c6e2e1193969`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8622a41d1d6011cd24a8b2ae3b4255d20f1359c010e9722336c91e94dc249171`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 297.7 KB (297711 bytes)  
+	-	`sha256:d646d75c1df35f13725b13e1b226aa17eec1d5ca01ea054af6b922938bfdfc14`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 297.7 KB (297713 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57811b487487540c0d65f1305025faaa55a93407d0d6fe4d2656cae2fe5b137e`  
-		Last Modified: Tue, 01 Dec 2026 01:07:01 GMT  
-		Size: 25.5 KB (25514 bytes)  
+	-	`sha256:364169dac11a4204435cf4aaa94bd91ecffb206b61730fcd6d319deba7357789`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 25.5 KB (25513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:krypton-alpine3.24`
@@ -31059,7 +34210,246 @@ $ docker pull node@sha256:33d7dec4e6b5cb9a4a00e7ba32a6c5d920dc077a9b9e223c9e60e4
 
 ## `node:krypton-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 6
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; s390x
+	-	unknown; unknown
+
+### `node:krypton-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:799beaca4211c16c8f7f2694f74cb730473e3eb1828521ffbd3cc618d3db7b22
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.8 MB (62765485 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1bb83b298dd17c240376840d4ee898870df27abff6c4937db95f8971d6309e6f`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:44:14 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 17:44:14 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:44:14 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 17:44:19 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:44:19 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:44:19 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:44:19 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c`  
+		Last Modified: Fri, 04 Dec 2026 17:44:34 GMT  
+		Size: 57.6 MB (57632555 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:33 GMT  
+		Size: 1.3 MB (1262403 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 443.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:krypton-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:11f2a7d41053337380e8a6931c300b41685f6bdd9bbe4b4de8827888e225c7f0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.9 KB (323878 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a798d3c4db686fcc608b165866a599b52ea5ed9c8bc5d78791e82b9ddf3a78ec`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f775f0326f2c758b458490ad00d0e01504276ba1a5698662612d7963dc8d77a9`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 298.4 KB (298364 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3514806f685ca4d3619873945e3d79c4347842f0f8f48b122e21de30d56c0c98`  
+		Last Modified: Fri, 04 Dec 2026 17:44:32 GMT  
+		Size: 25.5 KB (25514 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:krypton-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:75bd4e2e0cff4dedbab917bf5b67f252d3d30c15158c9df3c3019ed85e60e238
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.4 MB (62409310 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9119615edd2f24d47cd79321cad4781dcdd153522a6c3b94bb5a0e7e4c07fc51`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:22:01 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 18:22:01 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:22:01 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:22:06 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:22:06 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:22:06 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:22:06 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7f29afbe96d14d32c879a6fa77c9215b94939a37c709995bc82c93411037d479`  
+		Last Modified: Fri, 04 Dec 2026 18:22:23 GMT  
+		Size: 56.9 MB (56940620 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f218c12ce92ad6cf10146814e40ce7afd204084a71d36a966bcf05ac3cbdb35b`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 1.3 MB (1262927 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:11f015ddf58a3a8f9fe8d4ecd96f75b88fa4ab23ca60d74150a0993143437d00`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 443.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:krypton-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:208d957074ad521c8277a31ba25c2748d7e4e815a19f0799b576a9408c47bc70
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.5 KB (323499 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:916e943c4a553dff37c850008dfc6a777d5aef0cdf78001cab0ce21ffe4105ec`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:25177788b27af1056ded2999813a81ad149f1f15c6012caeab43e1cc5314def7`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 297.8 KB (297818 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:259aa391d3475698f7c406dd17a6a38c27a8c1f228549595b6835fa8bbf4d9ce`  
+		Last Modified: Fri, 04 Dec 2026 18:22:22 GMT  
+		Size: 25.7 KB (25681 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:krypton-alpine3.25` - linux; s390x
+
+```console
+$ docker pull node@sha256:9b46697f9e21006177a48f74ec26e24f09ae24bd0c08edffc24f2a6245032e47
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.3 MB (62326285 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:de73ce695fc1be219d756cb8b29ab6142f56d77661374cfb69fcdf8197c12cc4`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:50:05 GMT
+ENV NODE_VERSION=24.23.0
+# Fri, 04 Dec 2026 18:50:05 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         s390x) OPENSSL_ARCH=linux-s390x;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:50:05 GMT
+ENV YARN_VERSION=1.22.22
+# Fri, 04 Dec 2026 18:50:09 GMT
+RUN apk add --no-cache --virtual .build-deps-yarn curl gnupg tar   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && apk del .build-deps-yarn   && yarn --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:50:09 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:50:09 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:50:09 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d082959dbe1cd624968ff5764dde2282d061a883de04e57a7ab2a103340b1622`  
+		Last Modified: Fri, 04 Dec 2026 18:50:35 GMT  
+		Size: 57.3 MB (57333475 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b1cfdbf0cfae2d219d1346e9d9965f1c8f8896a75ed77d116624ab5e466b5d94`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 1.3 MB (1262957 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:90dbe1b514444b586ac0e5b7fadd7354d5ba883315c2531a47b015af3880d577`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 444.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:krypton-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:8c65f4a41dbec35fc726324dfd9e2e416fd35351364e13f5e6e1810082352f5e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **323.2 KB (323226 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9b5ab5243bebb8ef24c3cf35b067c5323d016c2f0512cb72ab15c6e2e1193969`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:d646d75c1df35f13725b13e1b226aa17eec1d5ca01ea054af6b922938bfdfc14`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 297.7 KB (297713 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:364169dac11a4204435cf4aaa94bd91ecffb206b61730fcd6d319deba7357789`  
+		Last Modified: Fri, 04 Dec 2026 18:50:34 GMT  
+		Size: 25.5 KB (25513 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:krypton-bookworm`
 
@@ -33383,7 +36773,7 @@ $ docker pull node@sha256:e6a24eb43284a602db82481516eda14d1775f7cd9f75ab78f0ec6e
 ## `node:lithium-alpine`
 
 ```console
-$ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -33396,136 +36786,136 @@ $ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288
 ### `node:lithium-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:54087a09bf3fb5524a8fae824de850b332bf914cdeb4a7335896ad3eff534923
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.0 MB (62996812 bytes)**  
+-	Total Size: **63.0 MB (63016158 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ada43f33a5ac25f31f38f44324bee13190d933630af9480cc5d3132468f80a02`
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae9428408b03347bfe6137c1f1cbad3e22a19f17db154b2aefff7d1e29407d47`  
-		Last Modified: Tue, 01 Dec 2026 00:19:07 GMT  
-		Size: 59.1 MB (59142696 bytes)  
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a40554055df01ee5ac7e87cb43526cdb0d8542d23668a0b32f1ee1a889779a9c`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 443.0 B  
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:513781b604c7a07a0ad2ed7b3393d928579c795cb7133d865115f3af58fb3a30
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.9 KB (319915 bytes)**  
+-	Total Size: **319.9 KB (319917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55f5027b9ca5ea17267d590e6b03bf7c9ceaf5c623b7db36c6327a037f8553ec`
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d47cae2b77515ae098f82b2223ffb7316c27f94af1e61b4cdc63f70db175f57`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 297.6 KB (297604 bytes)  
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fa7ce5b93f2abe95f81f1c81fea835f5e1dc6baf7a2ef632e6a05ddf5adf6534`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
 		Size: 22.3 KB (22311 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lithium-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:41f2124bed3a4dda071ebdb582d5eb16b5d8d94836b25479d6a72bbbce99ecb9
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.0 MB (67987412 bytes)**  
+-	Total Size: **68.1 MB (68138914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1009c57ffe02658d2504a587517b9be41335744bb46b24f7d0fae5f97ae8ec8b`
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82f41a0d30d4fb2c37d376918dc7f5f1479968e0c4cbb1d83d24fdf37c5c0ec5`  
-		Last Modified: Tue, 01 Dec 2026 01:08:27 GMT  
-		Size: 63.8 MB (63796373 bytes)  
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed01061633b9e28173e24148976c7e694294b97a3b52888e280fa273ed9706b9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 444.0 B  
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc97850ead09eee
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.7 KB (319665 bytes)**  
+-	Total Size: **319.7 KB (319667 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a4040e62e7a616adb8dff522cdc91328817e4e34a1950fd3d4874877a7f5197`
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1885795d12ca7a3b5d4da50ee7ad3495966ff45b44b8212df0e258148d65b0e9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 297.1 KB (297130 bytes)  
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:17be35298eebcf3c8800917b288bc9737964c021669ca4968ce4b2673197f414`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
 		Size: 22.5 KB (22535 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -33680,7 +37070,152 @@ $ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc978
 
 ## `node:lithium-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `node:lithium-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **63.0 MB (63016158 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 17:43:30 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:lithium-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.9 KB (319917 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 22.3 KB (22311 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:lithium-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **68.1 MB (68138914 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 18:31:59 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:lithium-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.7 KB (319667 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
+		Size: 22.5 KB (22535 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:lithium-bookworm`
 
@@ -35565,7 +39100,7 @@ $ docker pull node@sha256:e6a24eb43284a602db82481516eda14d1775f7cd9f75ab78f0ec6e
 ## `node:lts-alpine`
 
 ```console
-$ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -35578,136 +39113,136 @@ $ docker pull node@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288
 ### `node:lts-alpine` - linux; amd64
 
 ```console
-$ docker pull node@sha256:54087a09bf3fb5524a8fae824de850b332bf914cdeb4a7335896ad3eff534923
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.0 MB (62996812 bytes)**  
+-	Total Size: **63.0 MB (63016158 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ada43f33a5ac25f31f38f44324bee13190d933630af9480cc5d3132468f80a02`
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:28 GMT
-ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:28 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:18:52 GMT
+# Fri, 04 Dec 2026 17:43:30 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17`  
-		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
-		Size: 3.9 MB (3853673 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae9428408b03347bfe6137c1f1cbad3e22a19f17db154b2aefff7d1e29407d47`  
-		Last Modified: Tue, 01 Dec 2026 00:19:07 GMT  
-		Size: 59.1 MB (59142696 bytes)  
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a40554055df01ee5ac7e87cb43526cdb0d8542d23668a0b32f1ee1a889779a9c`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 443.0 B  
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lts-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:513781b604c7a07a0ad2ed7b3393d928579c795cb7133d865115f3af58fb3a30
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.9 KB (319915 bytes)**  
+-	Total Size: **319.9 KB (319917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55f5027b9ca5ea17267d590e6b03bf7c9ceaf5c623b7db36c6327a037f8553ec`
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d47cae2b77515ae098f82b2223ffb7316c27f94af1e61b4cdc63f70db175f57`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
-		Size: 297.6 KB (297604 bytes)  
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fa7ce5b93f2abe95f81f1c81fea835f5e1dc6baf7a2ef632e6a05ddf5adf6534`  
-		Last Modified: Tue, 01 Dec 2026 00:19:05 GMT  
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
 		Size: 22.3 KB (22311 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lts-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:41f2124bed3a4dda071ebdb582d5eb16b5d8d94836b25479d6a72bbbce99ecb9
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.0 MB (67987412 bytes)**  
+-	Total Size: **68.1 MB (68138914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1009c57ffe02658d2504a587517b9be41335744bb46b24f7d0fae5f97ae8ec8b`
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:00:31 GMT
-ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:31 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENV NODE_VERSION=26.14.0
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 01:08:09 GMT
+# Fri, 04 Dec 2026 18:31:59 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9`  
-		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
-		Size: 4.2 MB (4190595 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82f41a0d30d4fb2c37d376918dc7f5f1479968e0c4cbb1d83d24fdf37c5c0ec5`  
-		Last Modified: Tue, 01 Dec 2026 01:08:27 GMT  
-		Size: 63.8 MB (63796373 bytes)  
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed01061633b9e28173e24148976c7e694294b97a3b52888e280fa273ed9706b9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 444.0 B  
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lts-alpine` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc97850ead09eee
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.7 KB (319665 bytes)**  
+-	Total Size: **319.7 KB (319667 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a4040e62e7a616adb8dff522cdc91328817e4e34a1950fd3d4874877a7f5197`
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1885795d12ca7a3b5d4da50ee7ad3495966ff45b44b8212df0e258148d65b0e9`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
-		Size: 297.1 KB (297130 bytes)  
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:17be35298eebcf3c8800917b288bc9737964c021669ca4968ce4b2673197f414`  
-		Last Modified: Tue, 01 Dec 2026 01:08:25 GMT  
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
 		Size: 22.5 KB (22535 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -35862,7 +39397,152 @@ $ docker pull node@sha256:9d29d4c02118ed49b910701a458b96bec15a412ea83a0bc5ddc978
 
 ## `node:lts-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull node@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `node:lts-alpine3.25` - linux; amd64
+
+```console
+$ docker pull node@sha256:25872ce423ce85ce4998f8add762111cafba01acd22447fb776e30ec0b11938b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **63.0 MB (63016158 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2721414640c9d61d85abcd662078e920b66274c07b1922322eca0691eab64b0c`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 17:43:30 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 17:43:30 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 17:43:30 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:823b1e7e8456f866af617a235ca6eb5a6fd782c4cace52fe8b310ac9481463ed`  
+		Last Modified: Fri, 04 Dec 2026 17:43:45 GMT  
+		Size: 59.1 MB (59145632 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fc50b88c927483732d986963871adbe91410f83840a8a89d6e3c3ea0c1e2b50e`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 442.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:lts-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:eb83cb1540b0b671eac9912e5a0b4ca9011e51709b89e2dc696a2f3c5cd239c0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.9 KB (319917 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:727a36f578e750f4ee23b39cd2b31a0e411b38f2bb83b951c44a1d346d529284`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:172d53b5a1d2a8f2b3354a6daf2ae951ceb130b6358858a97e956c1c5745bdbf`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 297.6 KB (297606 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3e0931690e690ce19b46e2b4d86b7de48e84ad659dcbf4d66f9a5f820558874f`  
+		Last Modified: Fri, 04 Dec 2026 17:43:43 GMT  
+		Size: 22.3 KB (22311 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `node:lts-alpine3.25` - linux; arm64 variant v8
+
+```console
+$ docker pull node@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **68.1 MB (68138914 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a670a66c68ec95ee0aaa716317d5ae5df6e8b125a3a0c21db4cfec4cc2335289`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["node"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
+CMD ["/bin/sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENV NODE_VERSION=26.14.0
+# Fri, 04 Dec 2026 18:31:59 GMT
+RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Fri, 04 Dec 2026 18:31:59 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Fri, 04 Dec 2026 18:31:59 GMT
+CMD ["node"]
+```
+
+-	Layers:
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fa3bc4518bbdadf8be6ec428ff786d1fc86f9d1923cc56ca4f2dd885ff53169b`  
+		Last Modified: Fri, 04 Dec 2026 18:32:18 GMT  
+		Size: 63.9 MB (63933148 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1c9794b17301efc7cb02e1cca36f43477e2a873340c06203195d78b12bedcba8`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 446.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `node:lts-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull node@sha256:a67e227e8f0f9bdd3f05031a425c76df5919dc187a4e0820729f8ed0d6a76a12
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.7 KB (319667 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:37fc5d1ae395bffd594ead98bfa1c59409c4fa9f34d48ce4d2844b0bd782899c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:273cab1bc47b2bb841425a6a6be1672c1ca54fbed2c2d562dd5144a459da687a`  
+		Last Modified: Fri, 04 Dec 2026 18:32:16 GMT  
+		Size: 297.1 KB (297132 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c28a6e79b27b64368cb6d4ca013e44b33838cc4516091cb18f6f2beeb6ff6e4f`  
+		Last Modified: Fri, 04 Dec 2026 18:32:15 GMT  
+		Size: 22.5 KB (22535 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `node:lts-bookworm`
 
