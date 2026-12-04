@@ -1,10 +1,10 @@
-# `joomla:5.4.10-php8.2-fpm`
+# `joomla:5.4.12-php8.2-fpm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:ba2b42bfe658b0e2e871cb0b6d611a1e5f65d977f0b0f442044cc95b59940e16`
-- Created: `2026-11-24T05:30:00.825142093Z`
-- Virtual Size: ~ 718.36 Mb  
+- Image ID: `sha256:6309dc5db031bb6b5556d498f8e66a6581379559b63f7f8970b091d42acb8bc4`
+- Created: `2026-12-01T21:48:08.346353789Z`
+- Virtual Size: ~ 721.05 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/entrypoint.sh"]`
@@ -22,8 +22,8 @@
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.2.36.tar.xz.asc`
   - `PHP_SHA256=df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa`
   - `JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1`
-  - `JOOMLA_VERSION=5.4.10`
-  - `JOOMLA_SHA512=31a29996d6234aa8d73384abd9ad91a1b7865cef79a17e747c389164ecf5f7c47deefcb38cd18ebf57eb409d10f531152c390caf7da50e6ad403acc32c791832`
+  - `JOOMLA_VERSION=5.4.12`
+  - `JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f`
 - Labels:
   - `org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)`
 
@@ -3133,11 +3133,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libzip/1.11.3-2/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libzip/1.11.3-2/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libzstd=1.5.7+dfsg-1`
+### `dpkg` source package: `libzstd=1.5.7+dfsg-1+deb13u1`
 
 Binary Packages:
 
-- `libzstd1:amd64=1.5.7+dfsg-1`
+- `libzstd1:amd64=1.5.7+dfsg-1+deb13u1`
 
 Licenses: (parsed from: `/usr/share/doc/libzstd1/copyright`)
 
@@ -3149,17 +3149,17 @@ Licenses: (parsed from: `/usr/share/doc/libzstd1/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-1
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-1.dsc' libzstd_1.5.7+dfsg-1.dsc 2371 SHA256:8f6ab97fa772d921334e50fa5756a0951e23c718dc913e43a228f28c1a23adf9
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg.orig.tar.xz' libzstd_1.5.7+dfsg.orig.tar.xz 1834780 SHA256:0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-1.debian.tar.xz' libzstd_1.5.7+dfsg-1.debian.tar.xz 23036 SHA256:5e88424d919941291f79e1bfada6cb1a6f748671d9de7d4b7d931f361f183a15
+$ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-1+deb13u1
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.7%2bdfsg-1%2bdeb13u1.dsc' libzstd_1.5.7+dfsg-1+deb13u1.dsc 2403 SHA256:32f2d49685864a4f03f639ac59cfd19674b650e1f2b007705b01342cb0fd5cc3
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.7%2bdfsg.orig.tar.xz' libzstd_1.5.7+dfsg.orig.tar.xz 1834780 SHA256:0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.7%2bdfsg-1%2bdeb13u1.debian.tar.xz' libzstd_1.5.7+dfsg-1+deb13u1.debian.tar.xz 24276 SHA256:adc44c628b74a7a4eff4fbed4681e8fdc8ffe8e4bc31aa9ea6a41a07a2281d23
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/libzstd/1.5.7+dfsg-1/ (for browsing the source)
-- https://sources.debian.net/src/libzstd/1.5.7+dfsg-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libzstd/1.5.7+dfsg-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/libzstd/1.5.7+dfsg-1+deb13u1/ (for browsing the source)
+- https://sources.debian.net/src/libzstd/1.5.7+dfsg-1+deb13u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libzstd/1.5.7+dfsg-1+deb13u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `linux=6.12.118-1`
 
