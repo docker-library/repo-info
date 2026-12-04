@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:d85c89f217fad997deb86f40115dab7ad630286f8aafd990c3092aea057d31a2`
-- Created: `2026-11-23T23:26:49.237889188Z`
-- Virtual Size: ~ 92.07 Mb  
+- Image ID: `sha256:ba82078d16721ee0a0e856b41cd5af1a86f1c165bea32d037e6281c62a3aefc6`
+- Created: `2026-12-02T19:53:23.957854743Z`
+- Virtual Size: ~ 92.16 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["/bin/bash"]`
@@ -21,8 +21,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url alternatives-1.30-2.0.1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/chkconfig-1.30-2.0.1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/chkconfig-1.30-2.0.1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/chkconfig-1.30-2.0.1.el10.src.rpm
 ```
 
 ### `rpm` package: `attr-2.6.0-2.el10.x86_64`
@@ -33,8 +33,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url attr-2.6.0-2.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/attr-2.6.0-2.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/attr-2.6.0-2.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/attr-2.6.0-2.el10.src.rpm
 ```
 
 ### `rpm` package: `audit-libs-4.2.1-3.0.1.el10.x86_64`
@@ -45,8 +45,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url audit-libs-4.2.1-3.0.1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/audit-4.2.1-3.0.1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/audit-4.2.1-3.0.1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/audit-4.2.1-3.0.1.el10.src.rpm
 ```
 
 ### `rpm` package: `authselect-1.5.3-1.el10.x86_64`
@@ -124,8 +124,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url chkconfig-1.30-2.0.1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/chkconfig-1.30-2.0.1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/chkconfig-1.30-2.0.1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/chkconfig-1.30-2.0.1.el10.src.rpm
 ```
 
 ### `rpm` package: `coreutils-9.5-14.0.1.el10_3.x86_64`
@@ -183,16 +183,16 @@ $ dnf --quiet download --source --url crypto-policies-20260811-1.git4dcd294.el10
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/crypto-policies-20260811-1.git4dcd294.el10.src.rpm
 ```
 
-### `rpm` package: `curl-8.12.1-6.el10.x86_64`
+### `rpm` package: `curl-8.12.1-9.el10_3.x86_64`
 
 Licenses (from `rpm --query`): curl
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url curl-8.12.1-6.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/curl-8.12.1-6.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/curl-8.12.1-6.el10.src.rpm
+$ dnf --quiet download --source --url curl-8.12.1-9.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/curl-8.12.1-9.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/curl-8.12.1-9.el10_3.src.rpm
 ```
 
 ### `rpm` package: `cyrus-sasl-lib-2.1.28-30.el10_2.x86_64`
@@ -215,8 +215,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url dbus-1.14.10-6.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/dbus-1.14.10-6.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/dbus-1.14.10-6.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/dbus-1.14.10-6.el10.src.rpm
 ```
 
 ### `rpm` package: `dbus-broker-36-5.el10_3.x86_64`
@@ -238,8 +238,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url dbus-common-1.14.10-6.el10.noarch
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/dbus-1.14.10-6.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/dbus-1.14.10-6.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/dbus-1.14.10-6.el10.src.rpm
 ```
 
 ### `rpm` package: `dbus-libs-1.14.10-6.el10.x86_64`
@@ -250,8 +250,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url dbus-libs-1.14.10-6.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/dbus-1.14.10-6.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/dbus-1.14.10-6.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/dbus-1.14.10-6.el10.src.rpm
 ```
 
 ### `rpm` package: `diffutils-3.10-8.el10.x86_64`
@@ -337,16 +337,16 @@ https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSour
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/elfutils-0.195-1.el10.src.rpm
 ```
 
-### `rpm` package: `expat-2.7.3-1.el10_2.7.x86_64`
+### `rpm` package: `expat-2.7.3-2.el10_3.8.x86_64`
 
 Licenses (from `rpm --query`): MIT
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url expat-2.7.3-1.el10_2.7
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/expat-2.7.3-1.el10_2.7.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/expat-2.7.3-1.el10_2.7.src.rpm
+$ dnf --quiet download --source --url expat-2.7.3-2.el10_3.8
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/expat-2.7.3-2.el10_3.8.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/expat-2.7.3-2.el10_3.8.src.rpm
 ```
 
 ### `rpm` package: `file-libs-5.45-12.el10.x86_64`
@@ -417,16 +417,16 @@ $ dnf --quiet download --source --url gdbm-libs-1.23-12.el10_0
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/gdbm-1.23-12.el10_0.src.rpm
 ```
 
-### `rpm` package: `glib2-2.80.4-22.el10.x86_64`
+### `rpm` package: `glib2-2.80.4-22.el10_3.23.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url glib2-2.80.4-22.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/glib2-2.80.4-22.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/glib2-2.80.4-22.el10.src.rpm
+$ dnf --quiet download --source --url glib2-2.80.4-22.el10_3.23
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/glib2-2.80.4-22.el10_3.23.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/glib2-2.80.4-22.el10_3.23.src.rpm
 ```
 
 ### `rpm` package: `glibc-2.39-145.0.1.el10_2.x86_64`
@@ -473,8 +473,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url gmp-6.2.1-12.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/gmp-6.2.1-12.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/gmp-6.2.1-12.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/gmp-6.2.1-12.el10.src.rpm
 ```
 
 ### `rpm` package: `gnutls-3.8.10-5.el10_2.x86_64`
@@ -485,8 +485,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url gnutls-3.8.10-5.el10_2
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/gnutls-3.8.10-5.el10_2.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/gnutls-3.8.10-5.el10_2.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/gnutls-3.8.10-5.el10_2.src.rpm
 ```
 
 ### `rpm` package: `gpg-pubkey-8b4efbe6-61e77439`
@@ -575,8 +575,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url json-c-0.18-3.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/json-c-0.18-3.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/json-c-0.18-3.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/json-c-0.18-3.el10.src.rpm
 ```
 
 ### `rpm` package: `keyutils-1.6.3-5.el10.x86_64`
@@ -587,8 +587,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url keyutils-1.6.3-5.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/keyutils-1.6.3-5.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/keyutils-1.6.3-5.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/keyutils-1.6.3-5.el10.src.rpm
 ```
 
 ### `rpm` package: `keyutils-libs-1.6.3-5.el10.x86_64`
@@ -599,20 +599,20 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url keyutils-libs-1.6.3-5.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/keyutils-1.6.3-5.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/keyutils-1.6.3-5.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/keyutils-1.6.3-5.el10.src.rpm
 ```
 
-### `rpm` package: `krb5-libs-1.21.3-11.0.1.el10.x86_64`
+### `rpm` package: `krb5-libs-1.21.3-11.0.1.el10_3.2.x86_64`
 
 Licenses (from `rpm --query`): Brian-Gladman-2-Clause AND BSD-2-Clause AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url krb5-libs-1.21.3-11.0.1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/krb5-1.21.3-11.0.1.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/krb5-1.21.3-11.0.1.el10.src.rpm
+$ dnf --quiet download --source --url krb5-libs-1.21.3-11.0.1.el10_3.2
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/krb5-1.21.3-11.0.1.el10_3.2.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/krb5-1.21.3-11.0.1.el10_3.2.src.rpm
 ```
 
 ### `rpm` package: `libacl-2.4.0-2.el10.x86_64`
@@ -647,20 +647,20 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libattr-2.6.0-2.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/attr-2.6.0-2.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/attr-2.6.0-2.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/attr-2.6.0-2.el10.src.rpm
 ```
 
-### `rpm` package: `libblkid-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libblkid-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libblkid-2.40.2-23.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url libblkid-2.40.2-24.0.1.el10_3.24
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
 ```
 
 ### `rpm` package: `libbrotli-1.1.0-8.0.1.el10_2.x86_64`
@@ -718,8 +718,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libcom_err-1.47.1-5.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/e2fsprogs-1.47.1-5.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/e2fsprogs-1.47.1-5.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/e2fsprogs-1.47.1-5.el10.src.rpm
 ```
 
 ### `rpm` package: `libcomps-0.1.21-3.el10.x86_64`
@@ -733,16 +733,16 @@ $ dnf --quiet download --source --url libcomps-0.1.21-3.el10
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libcomps-0.1.21-3.el10.src.rpm
 ```
 
-### `rpm` package: `libcurl-8.12.1-6.el10.x86_64`
+### `rpm` package: `libcurl-8.12.1-9.el10_3.x86_64`
 
 Licenses (from `rpm --query`): curl
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libcurl-8.12.1-6.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/curl-8.12.1-6.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/curl-8.12.1-6.el10.src.rpm
+$ dnf --quiet download --source --url libcurl-8.12.1-9.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/curl-8.12.1-9.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/curl-8.12.1-9.el10_3.src.rpm
 ```
 
 ### `rpm` package: `libdnf-0.73.1-17.0.1.el10.x86_64`
@@ -775,8 +775,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libedit-3.1-52.20230828cvs.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libedit-3.1-52.20230828cvs.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libedit-3.1-52.20230828cvs.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libedit-3.1-52.20230828cvs.el10.src.rpm
 ```
 
 ### `rpm` package: `libestr-0.1.11-11.el10.x86_64`
@@ -798,8 +798,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libevent-2.1.13-1.el10_2
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libevent-2.1.13-1.el10_2.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libevent-2.1.13-1.el10_2.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libevent-2.1.13-1.el10_2.src.rpm
 ```
 
 ### `rpm` package: `libfastjson-1.2304.0-6.el10.x86_64`
@@ -813,16 +813,16 @@ $ dnf --quiet download --source --url libfastjson-1.2304.0-6.el10
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libfastjson-1.2304.0-6.el10.src.rpm
 ```
 
-### `rpm` package: `libfdisk-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libfdisk-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libfdisk-2.40.2-23.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url libfdisk-2.40.2-24.0.1.el10_3.24
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
 ```
 
 ### `rpm` package: `libffi-3.4.4-10.el10.x86_64`
@@ -845,8 +845,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libfido2-1.14.0-7.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libfido2-1.14.0-7.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libfido2-1.14.0-7.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libfido2-1.14.0-7.el10.src.rpm
 ```
 
 ### `rpm` package: `libgcc-14.4.1-3.0.1.el10.x86_64`
@@ -893,20 +893,20 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libmodulemd-2.15.0-12.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libmodulemd-2.15.0-12.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libmodulemd-2.15.0-12.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libmodulemd-2.15.0-12.el10.src.rpm
 ```
 
-### `rpm` package: `libmount-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libmount-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libmount-2.40.2-23.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url libmount-2.40.2-24.0.1.el10_3.24
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
 ```
 
 ### `rpm` package: `libnghttp2-1.68.0-6.el10.x86_64`
@@ -917,8 +917,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libnghttp2-1.68.0-6.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/nghttp2-1.68.0-6.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/nghttp2-1.68.0-6.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/nghttp2-1.68.0-6.el10.src.rpm
 ```
 
 ### `rpm` package: `libpsl-0.21.5-6.el10.x86_64`
@@ -964,8 +964,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libseccomp-2.5.6-1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libseccomp-2.5.6-1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libseccomp-2.5.6-1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libseccomp-2.5.6-1.el10.src.rpm
 ```
 
 ### `rpm` package: `libselinux-3.11-2.el10.x86_64`
@@ -1000,8 +1000,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libsemanage-3.11-1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libsemanage-3.11-1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libsemanage-3.11-1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libsemanage-3.11-1.el10.src.rpm
 ```
 
 ### `rpm` package: `libsepol-3.11-2.el10.x86_64`
@@ -1012,20 +1012,20 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libsepol-3.11-2.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libsepol-3.11-2.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libsepol-3.11-2.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libsepol-3.11-2.el10.src.rpm
 ```
 
-### `rpm` package: `libsmartcols-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libsmartcols-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libsmartcols-2.40.2-23.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url libsmartcols-2.40.2-24.0.1.el10_3.24
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
 ```
 
 ### `rpm` package: `libsolv-0.7.33-5.el10_2.x86_64`
@@ -1036,8 +1036,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libsolv-0.7.33-5.el10_2
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libsolv-0.7.33-5.el10_2.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libsolv-0.7.33-5.el10_2.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libsolv-0.7.33-5.el10_2.src.rpm
 ```
 
 ### `rpm` package: `libssh-0.12.2-2.el10.x86_64`
@@ -1084,8 +1084,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libtasn1-4.20.0-5.el10_2
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libtasn1-4.20.0-5.el10_2.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libtasn1-4.20.0-5.el10_2.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libtasn1-4.20.0-5.el10_2.src.rpm
 ```
 
 ### `rpm` package: `libunistring-1.1-10.el10.x86_64`
@@ -1110,16 +1110,16 @@ $ dnf --quiet download --source --url libutempter-1.2.1-15.el10
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libutempter-1.2.1-15.el10.src.rpm
 ```
 
-### `rpm` package: `libuuid-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libuuid-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libuuid-2.40.2-23.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url libuuid-2.40.2-24.0.1.el10_3.24
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
 ```
 
 ### `rpm` package: `libverto-0.3.2-10.el10.x86_64`
@@ -1130,8 +1130,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libverto-0.3.2-10.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libverto-0.3.2-10.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libverto-0.3.2-10.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libverto-0.3.2-10.el10.src.rpm
 ```
 
 ### `rpm` package: `libxcrypt-4.4.36-10.el10.x86_64`
@@ -1146,16 +1146,16 @@ https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/l
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libxcrypt-4.4.36-10.el10.src.rpm
 ```
 
-### `rpm` package: `libxml2-2.12.5-15.el10.x86_64`
+### `rpm` package: `libxml2-2.12.5-15.el10_3.2.x86_64`
 
 Licenses (from `rpm --query`): MIT AND ISC-Veillard AND W3C
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libxml2-2.12.5-15.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libxml2-2.12.5-15.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libxml2-2.12.5-15.el10.src.rpm
+$ dnf --quiet download --source --url libxml2-2.12.5-15.el10_3.2
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libxml2-2.12.5-15.el10_3.2.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/libxml2-2.12.5-15.el10_3.2.src.rpm
 ```
 
 ### `rpm` package: `libyaml-0.2.5-16.el10.x86_64`
@@ -1177,8 +1177,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libzstd-1.5.5-9.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/zstd-1.5.5-9.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/zstd-1.5.5-9.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/zstd-1.5.5-9.el10.src.rpm
 ```
 
 ### `rpm` package: `lua-libs-5.4.8-1.el10.x86_64`
@@ -1189,8 +1189,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url lua-libs-5.4.8-1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/lua-5.4.8-1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/lua-5.4.8-1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/lua-5.4.8-1.el10.src.rpm
 ```
 
 ### `rpm` package: `lz4-libs-1.9.4-8.el10.x86_64`
@@ -1224,8 +1224,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url mpfr-4.2.1-8.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/mpfr-4.2.1-8.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/mpfr-4.2.1-8.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/mpfr-4.2.1-8.el10.src.rpm
 ```
 
 ### `rpm` package: `ncurses-base-6.4-15.20240127.el10_1.noarch`
@@ -1236,8 +1236,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url ncurses-base-6.4-15.20240127.el10_1.noarch
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/ncurses-6.4-15.20240127.el10_1.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/ncurses-6.4-15.20240127.el10_1.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/ncurses-6.4-15.20240127.el10_1.src.rpm
 ```
 
 ### `rpm` package: `ncurses-libs-6.4-15.20240127.el10_1.x86_64`
@@ -1248,8 +1248,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url ncurses-libs-6.4-15.20240127.el10_1
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/ncurses-6.4-15.20240127.el10_1.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/ncurses-6.4-15.20240127.el10_1.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/ncurses-6.4-15.20240127.el10_1.src.rpm
 ```
 
 ### `rpm` package: `openldap-2.6.13-1.el10.x86_64`
@@ -1260,44 +1260,44 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url openldap-2.6.13-1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openldap-2.6.13-1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openldap-2.6.13-1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openldap-2.6.13-1.el10.src.rpm
 ```
 
-### `rpm` package: `openssh-9.9p1-33.0.1.el10_3.x86_64`
+### `rpm` package: `openssh-9.9p1-34.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url openssh-9.9p1-33.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openssh-9.9p1-33.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openssh-9.9p1-33.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url openssh-9.9p1-34.0.1.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openssh-9.9p1-34.0.1.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openssh-9.9p1-34.0.1.el10_3.src.rpm
 ```
 
-### `rpm` package: `openssh-clients-9.9p1-33.0.1.el10_3.x86_64`
+### `rpm` package: `openssh-clients-9.9p1-34.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url openssh-clients-9.9p1-33.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openssh-9.9p1-33.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openssh-9.9p1-33.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url openssh-clients-9.9p1-34.0.1.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openssh-9.9p1-34.0.1.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openssh-9.9p1-34.0.1.el10_3.src.rpm
 ```
 
-### `rpm` package: `openssh-server-9.9p1-33.0.1.el10_3.x86_64`
+### `rpm` package: `openssh-server-9.9p1-34.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url openssh-server-9.9p1-33.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openssh-9.9p1-33.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openssh-9.9p1-33.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url openssh-server-9.9p1-34.0.1.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openssh-9.9p1-34.0.1.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openssh-9.9p1-34.0.1.el10_3.src.rpm
 ```
 
 ### `rpm` package: `openssl-fips-provider-3.0.7-11.0.1.el10_2.x86_64`
@@ -1322,16 +1322,16 @@ $ dnf --quiet download --source --url openssl-fips-provider-so-3.0.7-11.0.1.el10
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openssl-fips-provider-3.0.7-11.0.1.el10_2.src.rpm
 ```
 
-### `rpm` package: `openssl-libs-3.5.8-2.0.1.el10_2.x86_64`
+### `rpm` package: `openssl-libs-3.5.9-1.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): Apache-2.0
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url openssl-libs-3.5.8-2.0.1.el10_2
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openssl-3.5.8-2.0.1.el10_2.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openssl-3.5.8-2.0.1.el10_2.src.rpm
+$ dnf --quiet download --source --url openssl-libs-3.5.9-1.0.1.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/openssl-3.5.9-1.0.1.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/openssl-3.5.9-1.0.1.el10_3.src.rpm
 ```
 
 ### `rpm` package: `oraclelinux-release-10.3-1.0.4.el10.x86_64`
@@ -1388,8 +1388,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url pam-1.6.1-11.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/pam-1.6.1-11.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/pam-1.6.1-11.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/pam-1.6.1-11.el10.src.rpm
 ```
 
 ### `rpm` package: `pam-libs-1.6.1-11.el10.x86_64`
@@ -1400,8 +1400,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url pam-libs-1.6.1-11.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/pam-1.6.1-11.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/pam-1.6.1-11.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/pam-1.6.1-11.el10.src.rpm
 ```
 
 ### `rpm` package: `pcre2-10.44-1.5.0.1.el10_2.x86_64`
@@ -1412,8 +1412,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url pcre2-10.44-1.5.0.1.el10_2
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/pcre2-10.44-1.5.0.1.el10_2.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/pcre2-10.44-1.5.0.1.el10_2.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/pcre2-10.44-1.5.0.1.el10_2.src.rpm
 ```
 
 ### `rpm` package: `pcre2-syntax-10.44-1.5.0.1.el10_2.noarch`
@@ -1424,8 +1424,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url pcre2-syntax-10.44-1.5.0.1.el10_2.noarch
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/pcre2-10.44-1.5.0.1.el10_2.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/pcre2-10.44-1.5.0.1.el10_2.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/pcre2-10.44-1.5.0.1.el10_2.src.rpm
 ```
 
 ### `rpm` package: `policycoreutils-3.11-1.el10.x86_64`
@@ -1436,8 +1436,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url policycoreutils-3.11-1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/policycoreutils-3.11-1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/policycoreutils-3.11-1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/policycoreutils-3.11-1.el10.src.rpm
 ```
 
 ### `rpm` package: `popt-1.19-8.el10.x86_64`
@@ -1471,20 +1471,20 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url publicsuffix-list-dafsa-20240107-5.el10.noarch
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/publicsuffix-list-20240107-5.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/publicsuffix-list-20240107-5.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/publicsuffix-list-20240107-5.el10.src.rpm
 ```
 
-### `rpm` package: `python3-3.12.15-1.0.1.el10_2.x86_64`
+### `rpm` package: `python3-3.12.16-2.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): Python-2.0.1
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url python3-3.12.15-1.0.1.el10_2
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/python3.12-3.12.15-1.0.1.el10_2.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/python3.12-3.12.15-1.0.1.el10_2.src.rpm
+$ dnf --quiet download --source --url python3-3.12.16-2.0.1.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/python3.12-3.12.16-2.0.1.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/python3.12-3.12.16-2.0.1.el10_3.src.rpm
 ```
 
 ### `rpm` package: `python3-dateutil-2.9.0.post0-1.el10_0.noarch`
@@ -1566,16 +1566,16 @@ $ dnf --quiet download --source --url python3-libdnf-0.73.1-17.0.1.el10
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/libdnf-0.73.1-17.0.1.el10.src.rpm
 ```
 
-### `rpm` package: `python3-libs-3.12.15-1.0.1.el10_2.x86_64`
+### `rpm` package: `python3-libs-3.12.16-2.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): Python-2.0.1 AND CC0-1.0
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url python3-libs-3.12.15-1.0.1.el10_2
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/python3.12-3.12.15-1.0.1.el10_2.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/python3.12-3.12.15-1.0.1.el10_2.src.rpm
+$ dnf --quiet download --source --url python3-libs-3.12.16-2.0.1.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/python3.12-3.12.16-2.0.1.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/python3.12-3.12.16-2.0.1.el10_3.src.rpm
 ```
 
 ### `rpm` package: `python3-pip-wheel-23.3.2-11.el10_2.noarch`
@@ -1590,16 +1590,16 @@ https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/p
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/python-pip-23.3.2-11.el10_2.src.rpm
 ```
 
-### `rpm` package: `python3-rpm-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `python3-rpm-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url python3-rpm-4.19.1.1-25.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
+$ dnf --quiet download --source --url python3-rpm-4.19.1.1-29.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
 ```
 
 ### `rpm` package: `python3-six-1.16.0-16.el10.noarch`
@@ -1658,52 +1658,52 @@ $ dnf --quiet download --source --url rootfiles-8.1-54.el10.noarch
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rootfiles-8.1-54.el10.src.rpm
 ```
 
-### `rpm` package: `rpm-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url rpm-4.19.1.1-25.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
+$ dnf --quiet download --source --url rpm-4.19.1.1-29.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
 ```
 
-### `rpm` package: `rpm-build-libs-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-build-libs-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url rpm-build-libs-4.19.1.1-25.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
+$ dnf --quiet download --source --url rpm-build-libs-4.19.1.1-29.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
 ```
 
-### `rpm` package: `rpm-libs-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-libs-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later OR LGPL-2.1-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url rpm-libs-4.19.1.1-25.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
+$ dnf --quiet download --source --url rpm-libs-4.19.1.1-29.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
 ```
 
-### `rpm` package: `rpm-plugin-syslog-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-plugin-syslog-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url rpm-plugin-syslog-4.19.1.1-25.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
+$ dnf --quiet download --source --url rpm-plugin-syslog-4.19.1.1-29.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
 ```
 
 ### `rpm` package: `rpm-sequoia-1.10.2.3-1.el10.x86_64`
@@ -1717,27 +1717,27 @@ $ dnf --quiet download --source --url rpm-sequoia-1.10.2.3-1.el10
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rust-rpm-sequoia-1.10.2.3-1.el10.src.rpm
 ```
 
-### `rpm` package: `rpm-sign-libs-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-sign-libs-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url rpm-sign-libs-4.19.1.1-25.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-25.el10.src.rpm
+$ dnf --quiet download --source --url rpm-sign-libs-4.19.1.1-29.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/rpm-4.19.1.1-29.el10_3.src.rpm
 ```
 
-### `rpm` package: `rsyslog-8.2604.0-5.el10.x86_64`
+### `rpm` package: `rsyslog-8.2604.0-5.el10_3.1.x86_64`
 
 Licenses (from `rpm --query`): GPL-3.0-or-later AND Apache-2.0
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url rsyslog-8.2604.0-5.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rsyslog-8.2604.0-5.el10.src.rpm
+$ dnf --quiet download --source --url rsyslog-8.2604.0-5.el10_3.1
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/rsyslog-8.2604.0-5.el10_3.1.src.rpm
 ```
 
 ### `rpm` package: `sed-4.9-5.el10.x86_64`
@@ -1773,16 +1773,16 @@ $ dnf --quiet download --source --url shadow-utils-4.15.0-13.el10
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/shadow-utils-4.15.0-13.el10.src.rpm
 ```
 
-### `rpm` package: `sqlite-libs-3.46.1-6.el10_2.x86_64`
+### `rpm` package: `sqlite-libs-3.46.1-7.el10_3.x86_64`
 
 Licenses (from `rpm --query`): blessing
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url sqlite-libs-3.46.1-6.el10_2
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/sqlite-3.46.1-6.el10_2.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/sqlite-3.46.1-6.el10_2.src.rpm
+$ dnf --quiet download --source --url sqlite-libs-3.46.1-7.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/sqlite-3.46.1-7.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/sqlite-3.46.1-7.el10_3.src.rpm
 ```
 
 ### `rpm` package: `systemd-257-33.0.1.el10.x86_64`
@@ -1793,8 +1793,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url systemd-257-33.0.1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/systemd-257-33.0.1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/systemd-257-33.0.1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/systemd-257-33.0.1.el10.src.rpm
 ```
 
 ### `rpm` package: `systemd-libs-257-33.0.1.el10.x86_64`
@@ -1805,8 +1805,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url systemd-libs-257-33.0.1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/systemd-257-33.0.1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/systemd-257-33.0.1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/systemd-257-33.0.1.el10.src.rpm
 ```
 
 ### `rpm` package: `systemd-pam-257-33.0.1.el10.x86_64`
@@ -1817,8 +1817,8 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url systemd-pam-257-33.0.1.el10
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/systemd-257-33.0.1.el10.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/systemd-257-33.0.1.el10.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/systemd-257-33.0.1.el10.src.rpm
 ```
 
 ### `rpm` package: `tar-1.35-13.el10_2.x86_64`
@@ -1843,64 +1843,64 @@ $ dnf --quiet download --source --url tpm2-tss-4.1.3-6.el10
 https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/tpm2-tss-4.1.3-6.el10.src.rpm
 ```
 
-### `rpm` package: `tzdata-2026f-1.el10_2.noarch`
+### `rpm` package: `tzdata-2026f-1.el10_3.noarch`
 
 Licenses (from `rpm --query`): LicenseRef-Fedora-Public-Domain AND (GPL-2.0-only WITH ClassPath-exception-2.0)
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url tzdata-2026f-1.el10_2.noarch
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/tzdata-2026f-1.el10_2.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/tzdata-2026f-1.el10_2.src.rpm
+$ dnf --quiet download --source --url tzdata-2026f-1.el10_3.noarch
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/tzdata-2026f-1.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/tzdata-2026f-1.el10_3.src.rpm
 ```
 
-### `rpm` package: `util-linux-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `util-linux-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): GPL-1.0-or-later AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND EUPL-1.2 AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND LicenseRef-Fedora-Public-Domain
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url util-linux-2.40.2-23.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url util-linux-2.40.2-24.0.1.el10_3.24
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
 ```
 
-### `rpm` package: `util-linux-core-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `util-linux-core-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-only AND GPL-2.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND LicenseRef-Fedora-Public-Domain
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url util-linux-core-2.40.2-23.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-23.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url util-linux-core-2.40.2-24.0.1.el10_3.24
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/util-linux-2.40.2-24.0.1.el10_3.24.src.rpm
 ```
 
-### `rpm` package: `vim-data-9.1.083-25.0.1.el10_3.noarch`
+### `rpm` package: `vim-data-9.1.083-26.0.1.el10_3.noarch`
 
 Licenses (from `rpm --query`): Vim AND LGPL-2.1-or-later AND MIT AND GPL-1.0-only AND (GPL-2.0-only OR Vim) AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later AND OPUBL-1.0
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url vim-data-9.1.083-25.0.1.el10_3.noarch
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/vim-9.1.083-25.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/vim-9.1.083-25.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url vim-data-9.1.083-26.0.1.el10_3.noarch
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/vim-9.1.083-26.0.1.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/vim-9.1.083-26.0.1.el10_3.src.rpm
 ```
 
-### `rpm` package: `vim-minimal-9.1.083-25.0.1.el10_3.x86_64`
+### `rpm` package: `vim-minimal-9.1.083-26.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): Vim AND LGPL-2.1-or-later AND MIT AND GPL-1.0-only AND (GPL-2.0-only OR Vim) AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later AND OPUBL-1.0
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url vim-minimal-9.1.083-25.0.1.el10_3
-https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/vim-9.1.083-25.0.1.el10_3.src.rpm
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/vim-9.1.083-25.0.1.el10_3.src.rpm
+$ dnf --quiet download --source --url vim-minimal-9.1.083-26.0.1.el10_3
+https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/vim-9.1.083-26.0.1.el10_3.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/vim-9.1.083-26.0.1.el10_3.src.rpm
 ```
 
 ### `rpm` package: `xz-libs-5.6.2-5.el10.x86_64`
@@ -1947,6 +1947,6 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url zlib-ng-compat-2.2.3-3.el10_1
-https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/zlib-ng-2.2.3-3.el10_1.src.rpm
 https://yum.oracle.com/repo/OracleLinux/OL10/appstream/x86_64/getPackageSource/zlib-ng-2.2.3-3.el10_1.src.rpm
+https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackageSource/zlib-ng-2.2.3-3.el10_1.src.rpm
 ```
