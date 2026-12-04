@@ -1,7 +1,7 @@
 ## `registry:latest`
 
 ```console
-$ docker pull registry@sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22deb1de36f1bc3c
+$ docker pull registry@sha256:3d683d38ac272651b7f2e22baa937a06a397720efbd015150c593c642b2de986
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24,13 +24,13 @@ $ docker pull registry@sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22
 ### `registry:latest` - linux; amd64
 
 ```console
-$ docker pull registry@sha256:52b489ad8e6f40d1a676702e3ce398ec796ce38f08fbb786e1f324baa12d84b8
+$ docker pull registry@sha256:0048f150f897f13caeb4874e7a9c581792c6a7a101f60b024ddec7d81835cf89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.5 MB (20451315 bytes)**  
+-	Total Size: **17.0 MB (16998388 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:39a2a88344598be51c03d6829b40dd29fcda04ce1e01ef1f7596b5af744276ce`
+-	Image ID: `sha256:ea940e4240a2c09fc1b8e72130902193bbdd03f6ede684cd8209ebe04ff0f26e`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["\/etc\/distribution\/config.yml"]`
 
@@ -39,23 +39,23 @@ $ docker pull registry@sha256:52b489ad8e6f40d1a676702e3ce398ec796ce38f08fbb786e1
 ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:11:06 GMT
+# Fri, 04 Dec 2026 00:08:33 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:11:07 GMT
-RUN set -eux; 	version='3.1.2'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='40df2224d410f72ae425c3371873b078bbdbda3b8b612be9571f0e6751f3acc8' ;; 		aarch64) arch='arm64';   sha256='09d26f88d2c0f161bd1b8bfc6c123571cc3d291dcca8af5477b3cacc4ec95e73' ;; 		armhf)   arch='armv6';   sha256='4a2e24eb4862e89efa7fc37a2ee2428d07783b70f7a810b1c51495c97c338b4c' ;; 		armv7)   arch='armv7';   sha256='5227ce1aae578c9df6b6e736d44d6b5bcb244d942bdaf0c8bdfe800c08a0067d' ;; 		ppc64le) arch='ppc64le'; sha256='3bee3e9fac37fb182a56f1dba0fc9fa059e598b1ec31049a69c48ed610ff14ca' ;; 		s390x)   arch='s390x';   sha256='907d384ac0b181a84f61aacfc32ed26f6af0e9a7d7877a708a29945f959c81de' ;; 		riscv64) arch='riscv64'; sha256='9bd0f9e3e29ac2429a59729adb866faa0137fca1194a7e0c5eb409dea567cca7' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
-# Thu, 05 Nov 2026 19:11:07 GMT
+# Fri, 04 Dec 2026 00:08:34 GMT
+RUN set -eux; 	version='3.1.3'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='f5aab6783c3cadcb8b9631a21455d7fd5c51cc19beccdac810231c39cc6c12be' ;; 		aarch64) arch='arm64';   sha256='4dedb612b0efc4f73aad69fe767fd9c912a91e7f40c0dd92e71ecc2c11963f32' ;; 		armhf)   arch='armv6';   sha256='64105cb543ac376b37877805fcd7c37eaeba16f135bdefa0195441d2a56a80fc' ;; 		armv7)   arch='armv7';   sha256='6bdd266783e4f00d0002d605ad6f3f82f3db337ff7bc3008ccb701e9ec964c1a' ;; 		ppc64le) arch='ppc64le'; sha256='24796bf0f01abe74998a812ea794dcb703bf6ac27de4fdee00a5906ddb93924c' ;; 		s390x)   arch='s390x';   sha256='4c6a0abbadb9445e935a35e3b129ba5c500f228eafe62d2dc881d1d64656efc5' ;; 		riscv64) arch='riscv64'; sha256='38619c12b1f15c9d52318a76b430521b802e142f250e8152d92a59a0a95f0ade' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
+# Fri, 04 Dec 2026 00:08:35 GMT
 COPY ./config-example.yml /etc/distribution/config.yml # buildkit
-# Thu, 05 Nov 2026 19:11:07 GMT
+# Fri, 04 Dec 2026 00:08:35 GMT
 ENV OTEL_TRACES_EXPORTER=none
-# Thu, 05 Nov 2026 19:11:07 GMT
+# Fri, 04 Dec 2026 00:08:35 GMT
 VOLUME [/var/lib/registry]
-# Thu, 05 Nov 2026 19:11:07 GMT
+# Fri, 04 Dec 2026 00:08:35 GMT
 EXPOSE map[5000/tcp:{}]
-# Thu, 05 Nov 2026 19:11:07 GMT
+# Fri, 04 Dec 2026 00:08:35 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 05 Nov 2026 19:11:07 GMT
+# Fri, 04 Dec 2026 00:08:35 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 05 Nov 2026 19:11:07 GMT
+# Fri, 04 Dec 2026 00:08:35 GMT
 CMD ["/etc/distribution/config.yml"]
 ```
 
@@ -64,57 +64,57 @@ CMD ["/etc/distribution/config.yml"]
 		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
 		Size: 3.9 MB (3853673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:91cd85cbb99965c7b0f724a0fc60517c2c41f3d77b2da9236eaa8717a3de2357`  
-		Last Modified: Thu, 05 Nov 2026 19:11:14 GMT  
-		Size: 244.5 KB (244476 bytes)  
+	-	`sha256:4ed7f01e1e04c48f2b49c1fd7549e0da0ef97368db4ab9fcf4f7e97f8c8c7f8c`  
+		Last Modified: Fri, 04 Dec 2026 00:08:41 GMT  
+		Size: 244.5 KB (244481 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:77c315b2f1956726dd1c4e536da21dc5f67efe9862502f2ae5da808ab57f58fa`  
-		Last Modified: Thu, 05 Nov 2026 19:11:14 GMT  
-		Size: 16.4 MB (16352557 bytes)  
+	-	`sha256:8a71e154adfb91e0734148ddeda2df95134905ab4f2fa229e85315d1bec9df50`  
+		Last Modified: Fri, 04 Dec 2026 00:08:42 GMT  
+		Size: 12.9 MB (12899627 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ccf28731d9085bceec407dc67afae831fb66e1c25d53fe7053db28f23b8c21b1`  
-		Last Modified: Thu, 05 Nov 2026 19:11:14 GMT  
-		Size: 396.0 B  
+	-	`sha256:dee62b1c76e6ed295ec5a32828af0df0cbd643f1eed2451bd934e5674bb1a38e`  
+		Last Modified: Fri, 04 Dec 2026 00:08:41 GMT  
+		Size: 395.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca774b37efed7d46f7006d8c5a3b0a062b0d78c0237f92ab11cf595d2550236c`  
-		Last Modified: Thu, 05 Nov 2026 19:11:14 GMT  
-		Size: 213.0 B  
+	-	`sha256:75163598c1d6a2f2fdc089f552ee9343eb7f5d8aac1e4221a1c27a229fa25e2b`  
+		Last Modified: Fri, 04 Dec 2026 00:08:41 GMT  
+		Size: 212.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `registry:latest` - unknown; unknown
 
 ```console
-$ docker pull registry@sha256:ba634eab9f33d6e05e8ee3ceb3b213b9c3359c71e476d6ad20a40372d5289fc0
+$ docker pull registry@sha256:2b180edddd457c018fe3c0def363bb36fe4a1ee0f68766491d2c1739e676f02d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.9 KB (259885 bytes)**  
+-	Total Size: **259.9 KB (259947 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:28546b373602fa83b7aacc7f9ce89dfb1aac5bafe99dfe6751f085215846d989`
+-	Image ID: `sha256:5db9b25a9c0a0113951e9fcb9c260c2fea691b72ac721adfe98925a78befb6a7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e7a3c6187b86e66b29f7c3c7e43734a4dfb007ccb843b3e08ac289261ed2b1b9`  
-		Last Modified: Thu, 05 Nov 2026 19:11:14 GMT  
-		Size: 245.6 KB (245560 bytes)  
+	-	`sha256:3379609f1030048480db0042ea888c3a3bf81b3e513c44396b1fe784c4fb4e2b`  
+		Last Modified: Fri, 04 Dec 2026 00:08:42 GMT  
+		Size: 245.6 KB (245622 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:41ca4e53b739f7c5bf43d3d9addc544f217f8539f5095eeda6e29ee2cceaf8f0`  
-		Last Modified: Thu, 05 Nov 2026 19:11:14 GMT  
+	-	`sha256:7ef93bc36e67f54ed121cc4195b9c4c89289c7b38748b9489808264484dcd8e4`  
+		Last Modified: Fri, 04 Dec 2026 00:08:41 GMT  
 		Size: 14.3 KB (14325 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `registry:latest` - linux; arm variant v6
 
 ```console
-$ docker pull registry@sha256:964acd67653b77105d6f6533604aba56808d1c68d400943fd3af95ffecf516bd
+$ docker pull registry@sha256:4ee365c2424326ff2e010a9f22bf59803f594ec5a652e5cd18a38093229a4ae1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **19.1 MB (19091608 bytes)**  
+-	Total Size: **16.1 MB (16065066 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20537467f347f5de4f6595e9c68b0f53087889a296201f8ff79a9e0f20ae8903`
+-	Image ID: `sha256:fe217931ea231f6d5d62ec0f4e5c111590cbd3273922c3571d78ce79bb63ff68`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["\/etc\/distribution\/config.yml"]`
 
@@ -123,23 +123,23 @@ $ docker pull registry@sha256:964acd67653b77105d6f6533604aba56808d1c68d400943fd3
 ADD alpine-minirootfs-3.24.4-armhf.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:33 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:48:51 GMT
+# Fri, 04 Dec 2026 00:09:44 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 18:48:53 GMT
-RUN set -eux; 	version='3.1.2'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='40df2224d410f72ae425c3371873b078bbdbda3b8b612be9571f0e6751f3acc8' ;; 		aarch64) arch='arm64';   sha256='09d26f88d2c0f161bd1b8bfc6c123571cc3d291dcca8af5477b3cacc4ec95e73' ;; 		armhf)   arch='armv6';   sha256='4a2e24eb4862e89efa7fc37a2ee2428d07783b70f7a810b1c51495c97c338b4c' ;; 		armv7)   arch='armv7';   sha256='5227ce1aae578c9df6b6e736d44d6b5bcb244d942bdaf0c8bdfe800c08a0067d' ;; 		ppc64le) arch='ppc64le'; sha256='3bee3e9fac37fb182a56f1dba0fc9fa059e598b1ec31049a69c48ed610ff14ca' ;; 		s390x)   arch='s390x';   sha256='907d384ac0b181a84f61aacfc32ed26f6af0e9a7d7877a708a29945f959c81de' ;; 		riscv64) arch='riscv64'; sha256='9bd0f9e3e29ac2429a59729adb866faa0137fca1194a7e0c5eb409dea567cca7' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
-# Thu, 05 Nov 2026 18:48:53 GMT
+# Fri, 04 Dec 2026 00:09:45 GMT
+RUN set -eux; 	version='3.1.3'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='f5aab6783c3cadcb8b9631a21455d7fd5c51cc19beccdac810231c39cc6c12be' ;; 		aarch64) arch='arm64';   sha256='4dedb612b0efc4f73aad69fe767fd9c912a91e7f40c0dd92e71ecc2c11963f32' ;; 		armhf)   arch='armv6';   sha256='64105cb543ac376b37877805fcd7c37eaeba16f135bdefa0195441d2a56a80fc' ;; 		armv7)   arch='armv7';   sha256='6bdd266783e4f00d0002d605ad6f3f82f3db337ff7bc3008ccb701e9ec964c1a' ;; 		ppc64le) arch='ppc64le'; sha256='24796bf0f01abe74998a812ea794dcb703bf6ac27de4fdee00a5906ddb93924c' ;; 		s390x)   arch='s390x';   sha256='4c6a0abbadb9445e935a35e3b129ba5c500f228eafe62d2dc881d1d64656efc5' ;; 		riscv64) arch='riscv64'; sha256='38619c12b1f15c9d52318a76b430521b802e142f250e8152d92a59a0a95f0ade' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
+# Fri, 04 Dec 2026 00:09:45 GMT
 COPY ./config-example.yml /etc/distribution/config.yml # buildkit
-# Thu, 05 Nov 2026 18:48:53 GMT
+# Fri, 04 Dec 2026 00:09:45 GMT
 ENV OTEL_TRACES_EXPORTER=none
-# Thu, 05 Nov 2026 18:48:53 GMT
+# Fri, 04 Dec 2026 00:09:45 GMT
 VOLUME [/var/lib/registry]
-# Thu, 05 Nov 2026 18:48:53 GMT
+# Fri, 04 Dec 2026 00:09:45 GMT
 EXPOSE map[5000/tcp:{}]
-# Thu, 05 Nov 2026 18:48:53 GMT
+# Fri, 04 Dec 2026 00:09:45 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 05 Nov 2026 18:48:53 GMT
+# Fri, 04 Dec 2026 00:09:45 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 05 Nov 2026 18:48:53 GMT
+# Fri, 04 Dec 2026 00:09:45 GMT
 CMD ["/etc/distribution/config.yml"]
 ```
 
@@ -148,53 +148,53 @@ CMD ["/etc/distribution/config.yml"]
 		Last Modified: Thu, 05 Nov 2026 18:00:37 GMT  
 		Size: 3.6 MB (3558401 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e58185ca79f1a886ebb840f0948ad798bcf8ecdc34fa6a6ab449f1a684b395e5`  
-		Last Modified: Thu, 05 Nov 2026 18:48:58 GMT  
-		Size: 245.6 KB (245565 bytes)  
+	-	`sha256:3fef72b90e9f13039986b4bb558aae438d9493ab5d96730ff3f3968521e535a2`  
+		Last Modified: Fri, 04 Dec 2026 00:09:50 GMT  
+		Size: 245.6 KB (245568 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07d603184b4df2561e2a57c910be03eb7052a1106ed9f694fccc88a5cc350981`  
-		Last Modified: Thu, 05 Nov 2026 18:48:58 GMT  
-		Size: 15.3 MB (15287031 bytes)  
+	-	`sha256:01c74231dfdb92c80b6be3d613eee777e60b4d39aa6029d6512829c650e565fb`  
+		Last Modified: Fri, 04 Dec 2026 00:09:51 GMT  
+		Size: 12.3 MB (12260487 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78974351d49b4593abbef3418ca9b39898f5691c949545883314c43701514ff5`  
-		Last Modified: Thu, 05 Nov 2026 18:48:58 GMT  
+	-	`sha256:a6571f8ea973f24775103fb123a0bb6071f6d5331043c22a2e8474f152013101`  
+		Last Modified: Fri, 04 Dec 2026 00:09:50 GMT  
 		Size: 397.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4e738e790be8b1e1d9e4aa47328a84723c768ed52359d250a0fb9e0a2997088d`  
-		Last Modified: Thu, 05 Nov 2026 18:48:58 GMT  
-		Size: 214.0 B  
+	-	`sha256:2e8d4f588fc8a405bbbe5752b8778afc1e12c9c5034200a52ae5c32ee2d3ff92`  
+		Last Modified: Fri, 04 Dec 2026 00:09:50 GMT  
+		Size: 213.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `registry:latest` - unknown; unknown
 
 ```console
-$ docker pull registry@sha256:f1da5aeccd80420da7941bbc5b087fb916297db4a870898b3d00dc8150debdb9
+$ docker pull registry@sha256:e40b65285931104c074c7d32285daa9d4602544d4f5ea06f7ccddf927f0c09bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **14.2 KB (14203 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4953d21cb75d806b4592a2121a64f643c9710d998848db7d5e58dc1c15ce00a5`
+-	Image ID: `sha256:2aef424c9293fb74a777cc0a86e4e0a479b11dd064880e9ab8c71d295574aa81`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7e856bb0594eccd221345fdfe94804ca36ff29f1b030b87e04681373fca08287`  
-		Last Modified: Thu, 05 Nov 2026 18:48:58 GMT  
+	-	`sha256:54641eaaea333409fbf0bcbedb28c8c4887d6e4c272fe9722518d1921ca5a7f6`  
+		Last Modified: Fri, 04 Dec 2026 00:09:50 GMT  
 		Size: 14.2 KB (14203 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `registry:latest` - linux; arm variant v7
 
 ```console
-$ docker pull registry@sha256:d36868ce5f652a758ca5801c539f8c392f58d225836b90baf2afb327839c0ae2
+$ docker pull registry@sha256:868e0063d76e6f4ccf6a3ea2a0890cfc0bf0f0b1d3e8684f04933b930ba03321
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **18.8 MB (18789612 bytes)**  
+-	Total Size: **15.8 MB (15757843 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3be3f50e9e5c8547b02915b0bd93f1451ff16935d036163723bfd5010f43b42a`
+-	Image ID: `sha256:97fb357f2f191aa8f9a940ee6e70ad73560c9df600bcac1b57c44a11d11e77a6`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["\/etc\/distribution\/config.yml"]`
 
@@ -203,23 +203,23 @@ $ docker pull registry@sha256:d36868ce5f652a758ca5801c539f8c392f58d225836b90baf2
 ADD alpine-minirootfs-3.24.4-armv7.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:33 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:48:14 GMT
+# Fri, 04 Dec 2026 00:09:38 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 18:48:15 GMT
-RUN set -eux; 	version='3.1.2'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='40df2224d410f72ae425c3371873b078bbdbda3b8b612be9571f0e6751f3acc8' ;; 		aarch64) arch='arm64';   sha256='09d26f88d2c0f161bd1b8bfc6c123571cc3d291dcca8af5477b3cacc4ec95e73' ;; 		armhf)   arch='armv6';   sha256='4a2e24eb4862e89efa7fc37a2ee2428d07783b70f7a810b1c51495c97c338b4c' ;; 		armv7)   arch='armv7';   sha256='5227ce1aae578c9df6b6e736d44d6b5bcb244d942bdaf0c8bdfe800c08a0067d' ;; 		ppc64le) arch='ppc64le'; sha256='3bee3e9fac37fb182a56f1dba0fc9fa059e598b1ec31049a69c48ed610ff14ca' ;; 		s390x)   arch='s390x';   sha256='907d384ac0b181a84f61aacfc32ed26f6af0e9a7d7877a708a29945f959c81de' ;; 		riscv64) arch='riscv64'; sha256='9bd0f9e3e29ac2429a59729adb866faa0137fca1194a7e0c5eb409dea567cca7' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
-# Thu, 05 Nov 2026 18:48:15 GMT
+# Fri, 04 Dec 2026 00:09:40 GMT
+RUN set -eux; 	version='3.1.3'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='f5aab6783c3cadcb8b9631a21455d7fd5c51cc19beccdac810231c39cc6c12be' ;; 		aarch64) arch='arm64';   sha256='4dedb612b0efc4f73aad69fe767fd9c912a91e7f40c0dd92e71ecc2c11963f32' ;; 		armhf)   arch='armv6';   sha256='64105cb543ac376b37877805fcd7c37eaeba16f135bdefa0195441d2a56a80fc' ;; 		armv7)   arch='armv7';   sha256='6bdd266783e4f00d0002d605ad6f3f82f3db337ff7bc3008ccb701e9ec964c1a' ;; 		ppc64le) arch='ppc64le'; sha256='24796bf0f01abe74998a812ea794dcb703bf6ac27de4fdee00a5906ddb93924c' ;; 		s390x)   arch='s390x';   sha256='4c6a0abbadb9445e935a35e3b129ba5c500f228eafe62d2dc881d1d64656efc5' ;; 		riscv64) arch='riscv64'; sha256='38619c12b1f15c9d52318a76b430521b802e142f250e8152d92a59a0a95f0ade' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
+# Fri, 04 Dec 2026 00:09:40 GMT
 COPY ./config-example.yml /etc/distribution/config.yml # buildkit
-# Thu, 05 Nov 2026 18:48:15 GMT
+# Fri, 04 Dec 2026 00:09:40 GMT
 ENV OTEL_TRACES_EXPORTER=none
-# Thu, 05 Nov 2026 18:48:15 GMT
+# Fri, 04 Dec 2026 00:09:40 GMT
 VOLUME [/var/lib/registry]
-# Thu, 05 Nov 2026 18:48:15 GMT
+# Fri, 04 Dec 2026 00:09:40 GMT
 EXPOSE map[5000/tcp:{}]
-# Thu, 05 Nov 2026 18:48:15 GMT
+# Fri, 04 Dec 2026 00:09:40 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 05 Nov 2026 18:48:15 GMT
+# Fri, 04 Dec 2026 00:09:40 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 05 Nov 2026 18:48:15 GMT
+# Fri, 04 Dec 2026 00:09:40 GMT
 CMD ["/etc/distribution/config.yml"]
 ```
 
@@ -228,57 +228,57 @@ CMD ["/etc/distribution/config.yml"]
 		Last Modified: Thu, 05 Nov 2026 18:00:41 GMT  
 		Size: 3.3 MB (3267733 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b852c2d6183156ff5a35236afa63ee5a082b1a3f0908f4bab961fc00903bb70d`  
-		Last Modified: Thu, 05 Nov 2026 18:48:23 GMT  
-		Size: 244.5 KB (244522 bytes)  
+	-	`sha256:25971c8c9844fece569cc9b4549ff9e9858142b59a22ec707636052611907bc7`  
+		Last Modified: Fri, 04 Dec 2026 00:09:47 GMT  
+		Size: 244.5 KB (244524 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:521088b1be5878f9cb9e1eeeddf41afb407f1412d4eb7ad069ab113941123a02`  
-		Last Modified: Thu, 05 Nov 2026 18:48:23 GMT  
-		Size: 15.3 MB (15276746 bytes)  
+	-	`sha256:c1a0c6b8dd2de4fff47a3177f9c7998af8eedf1a4146427f80b2031f42f6f41f`  
+		Last Modified: Fri, 04 Dec 2026 00:09:47 GMT  
+		Size: 12.2 MB (12244977 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:477bcd92e49f689fef03467e5230d4d6d3e4a1599311a06b813d86fec5129ca2`  
-		Last Modified: Thu, 05 Nov 2026 18:48:23 GMT  
-		Size: 397.0 B  
+	-	`sha256:675a1c787d99f2d066bf79d5e4ae1237602f679dea27b6bad86e943f492b9b53`  
+		Last Modified: Fri, 04 Dec 2026 00:09:47 GMT  
+		Size: 396.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6afd19f08a353f16698d751df2600dcfe014006ab0b2cb3e34b952f987b07f2`  
-		Last Modified: Thu, 05 Nov 2026 18:48:23 GMT  
-		Size: 214.0 B  
+	-	`sha256:9ef761abe7851ff02d3e47fcfe762209c7970caf4351e697fc8de9bfd4cf37fa`  
+		Last Modified: Fri, 04 Dec 2026 00:09:47 GMT  
+		Size: 213.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `registry:latest` - unknown; unknown
 
 ```console
-$ docker pull registry@sha256:8dfdccc03c62b534e792df0b09d64ecd1659c631469ed2bcfdd0d36a7618a313
+$ docker pull registry@sha256:b3270c3b15c6e46e3c6ba0495bad9a2fa853bdeec0a7fc29df54d6eda025f8a5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 KB (259364 bytes)**  
+-	Total Size: **259.4 KB (259426 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:313cea27dac9e47a46ca6f1441aafcfe24d4fc04ca5551f34a03b0bba5e64709`
+-	Image ID: `sha256:d6da956181bbe4051aa28ab8ecff6050e5f6992998bc7e945bc8dd52be2c93a7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f831ff1531d75df168b0472ebe1f8ee3f3562aefbc56366203214e1376054071`  
-		Last Modified: Thu, 05 Nov 2026 18:48:23 GMT  
-		Size: 244.9 KB (244946 bytes)  
+	-	`sha256:0f26f945805886ae6b59018576ac7fc9f33eb74e120dfe0432df10619bd92541`  
+		Last Modified: Fri, 04 Dec 2026 00:09:47 GMT  
+		Size: 245.0 KB (245008 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:047a0f26dba0f49bb37b2463c953296db6484aa79a2fa1a3516b4bc545ec5102`  
-		Last Modified: Thu, 05 Nov 2026 18:48:23 GMT  
+	-	`sha256:9e2bde71cb386ff6f84f1c06c743a83b13127b98a915ce5a3ecdd418851038ed`  
+		Last Modified: Fri, 04 Dec 2026 00:09:47 GMT  
 		Size: 14.4 KB (14418 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `registry:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull registry@sha256:f3d00d4a9323fe175d9359ee9b86cbf21b2ce922636504d1438c6fbf1938e1e0
+$ docker pull registry@sha256:65e52f97a3770f199db74f76b3d7cf82c683ca1a7c698dbd3f5c0177fe1ff0ff
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **19.1 MB (19142018 bytes)**  
+-	Total Size: **16.1 MB (16103803 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4f303374c1a09ef0f84555981da3b20cf9dd1530de5d86d58ac850f509ae57c8`
+-	Image ID: `sha256:54c4ca34676b0723e8179b6f1ebcd40bc566f4dfcdd5cd131bef232a2a804dfb`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["\/etc\/distribution\/config.yml"]`
 
@@ -287,23 +287,23 @@ $ docker pull registry@sha256:f3d00d4a9323fe175d9359ee9b86cbf21b2ce922636504d143
 ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:31 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:06:45 GMT
+# Fri, 04 Dec 2026 00:08:35 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:06:47 GMT
-RUN set -eux; 	version='3.1.2'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='40df2224d410f72ae425c3371873b078bbdbda3b8b612be9571f0e6751f3acc8' ;; 		aarch64) arch='arm64';   sha256='09d26f88d2c0f161bd1b8bfc6c123571cc3d291dcca8af5477b3cacc4ec95e73' ;; 		armhf)   arch='armv6';   sha256='4a2e24eb4862e89efa7fc37a2ee2428d07783b70f7a810b1c51495c97c338b4c' ;; 		armv7)   arch='armv7';   sha256='5227ce1aae578c9df6b6e736d44d6b5bcb244d942bdaf0c8bdfe800c08a0067d' ;; 		ppc64le) arch='ppc64le'; sha256='3bee3e9fac37fb182a56f1dba0fc9fa059e598b1ec31049a69c48ed610ff14ca' ;; 		s390x)   arch='s390x';   sha256='907d384ac0b181a84f61aacfc32ed26f6af0e9a7d7877a708a29945f959c81de' ;; 		riscv64) arch='riscv64'; sha256='9bd0f9e3e29ac2429a59729adb866faa0137fca1194a7e0c5eb409dea567cca7' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
-# Thu, 05 Nov 2026 19:06:47 GMT
+# Fri, 04 Dec 2026 00:08:37 GMT
+RUN set -eux; 	version='3.1.3'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='f5aab6783c3cadcb8b9631a21455d7fd5c51cc19beccdac810231c39cc6c12be' ;; 		aarch64) arch='arm64';   sha256='4dedb612b0efc4f73aad69fe767fd9c912a91e7f40c0dd92e71ecc2c11963f32' ;; 		armhf)   arch='armv6';   sha256='64105cb543ac376b37877805fcd7c37eaeba16f135bdefa0195441d2a56a80fc' ;; 		armv7)   arch='armv7';   sha256='6bdd266783e4f00d0002d605ad6f3f82f3db337ff7bc3008ccb701e9ec964c1a' ;; 		ppc64le) arch='ppc64le'; sha256='24796bf0f01abe74998a812ea794dcb703bf6ac27de4fdee00a5906ddb93924c' ;; 		s390x)   arch='s390x';   sha256='4c6a0abbadb9445e935a35e3b129ba5c500f228eafe62d2dc881d1d64656efc5' ;; 		riscv64) arch='riscv64'; sha256='38619c12b1f15c9d52318a76b430521b802e142f250e8152d92a59a0a95f0ade' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
+# Fri, 04 Dec 2026 00:08:37 GMT
 COPY ./config-example.yml /etc/distribution/config.yml # buildkit
-# Thu, 05 Nov 2026 19:06:47 GMT
+# Fri, 04 Dec 2026 00:08:37 GMT
 ENV OTEL_TRACES_EXPORTER=none
-# Thu, 05 Nov 2026 19:06:47 GMT
+# Fri, 04 Dec 2026 00:08:37 GMT
 VOLUME [/var/lib/registry]
-# Thu, 05 Nov 2026 19:06:47 GMT
+# Fri, 04 Dec 2026 00:08:37 GMT
 EXPOSE map[5000/tcp:{}]
-# Thu, 05 Nov 2026 19:06:47 GMT
+# Fri, 04 Dec 2026 00:08:37 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 05 Nov 2026 19:06:47 GMT
+# Fri, 04 Dec 2026 00:08:37 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 05 Nov 2026 19:06:47 GMT
+# Fri, 04 Dec 2026 00:08:37 GMT
 CMD ["/etc/distribution/config.yml"]
 ```
 
@@ -312,57 +312,57 @@ CMD ["/etc/distribution/config.yml"]
 		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
 		Size: 4.2 MB (4190595 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:01036ccaf63565df7b161665e6cd1e6ddb92587e15f4330cb60173580ca680a0`  
-		Last Modified: Thu, 05 Nov 2026 19:06:54 GMT  
-		Size: 246.9 KB (246922 bytes)  
+	-	`sha256:a69a5a26b4873f6264a2a25687379ec63d87814652a567e4d5f8541bddb2ef17`  
+		Last Modified: Fri, 04 Dec 2026 00:08:44 GMT  
+		Size: 246.9 KB (246928 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb6cb0c24aadb009e0acd452c039bb0acaa66be5376b9bf8dc70e18a8b60a818`  
-		Last Modified: Thu, 05 Nov 2026 19:06:55 GMT  
-		Size: 14.7 MB (14703890 bytes)  
+	-	`sha256:8b9ae9fa8d88c1eca435e5c8e604023e21db547f73c42d8efdcc08b2990c9d7a`  
+		Last Modified: Fri, 04 Dec 2026 00:08:44 GMT  
+		Size: 11.7 MB (11665673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ada459d4dd614260a804c3c30a20433464c6a7eee14013fa34d11ada722f18f`  
-		Last Modified: Thu, 05 Nov 2026 19:06:54 GMT  
-		Size: 398.0 B  
+	-	`sha256:c9dc6724b4f18568d53b054883dc8e6355cafb69bea9540254998572208e8ca8`  
+		Last Modified: Fri, 04 Dec 2026 00:08:44 GMT  
+		Size: 395.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a042983378013510ab41561eca1e3752ac601fcd86811945f9fb8637cdfdac4`  
-		Last Modified: Thu, 05 Nov 2026 19:06:54 GMT  
-		Size: 213.0 B  
+	-	`sha256:de333a737eeefaac0d13f6c649fcccef7cfdba5924f40b9f9fe2db1c356a7e8c`  
+		Last Modified: Fri, 04 Dec 2026 00:08:44 GMT  
+		Size: 212.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `registry:latest` - unknown; unknown
 
 ```console
-$ docker pull registry@sha256:d850893983886123e1ffe8871bc58cd845d6b7550266c8a9ea585b31a5ae7ede
+$ docker pull registry@sha256:a1d4c398c8fbcd46d8ec64dc610b811fcb88ad4aa157ec4030e1f7b37c04c303
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 KB (259410 bytes)**  
+-	Total Size: **259.5 KB (259472 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0b01e6ba6ce686b04d6d84d822f6db908e749596dbfa3e642686abc7b6d0622a`
+-	Image ID: `sha256:b3697c7b81dbc658ad1830290ad15c4bd2be45b34439e9505cd33386338ca9f4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2f03bcea7b26bf44b45689b7d7f1294fa0063587ade37d2efd4bef10ee517f41`  
-		Last Modified: Thu, 05 Nov 2026 19:06:54 GMT  
-		Size: 245.0 KB (244966 bytes)  
+	-	`sha256:cd6e7b45f867bf04e85f8a6f4490af63e1cc51eed39475c278d0998062d332bb`  
+		Last Modified: Fri, 04 Dec 2026 00:08:44 GMT  
+		Size: 245.0 KB (245028 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8a3c8c78d18fdebeb8575d068cc5e2d949d1464c08f4f2cb97c1b025773348a2`  
-		Last Modified: Thu, 05 Nov 2026 19:06:54 GMT  
+	-	`sha256:0bb1a46bcdf85f6edfc84c91867767b553c48f99b90152e14d140b52e4579151`  
+		Last Modified: Fri, 04 Dec 2026 00:08:44 GMT  
 		Size: 14.4 KB (14444 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `registry:latest` - linux; ppc64le
 
 ```console
-$ docker pull registry@sha256:7372527a8d92c4e90bcf7873ea91be1a5ca826b6ddc0d2e642de161619566eee
+$ docker pull registry@sha256:ea516c8514c10cbd454882306875c3f5841eac08940bd3b420f0afe45ebbaa16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **18.7 MB (18734323 bytes)**  
+-	Total Size: **15.7 MB (15720565 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ba654daa4b2ee645b3dccd5ec4a6653cde9c8d8ce52b4b1682a4f901a3fc1922`
+-	Image ID: `sha256:a3343cff7c4344b823b820afa34fb1f9916c8ccc90b4391fdef20009d717ab8f`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["\/etc\/distribution\/config.yml"]`
 
@@ -371,23 +371,23 @@ $ docker pull registry@sha256:7372527a8d92c4e90bcf7873ea91be1a5ca826b6ddc0d2e642
 ADD alpine-minirootfs-3.24.4-ppc64le.tar.gz / # buildkit
 # Thu, 05 Nov 2026 20:43:48 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 23:36:43 GMT
+# Tue, 01 Dec 2026 18:39:04 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 23:36:52 GMT
-RUN set -eux; 	version='3.1.2'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='40df2224d410f72ae425c3371873b078bbdbda3b8b612be9571f0e6751f3acc8' ;; 		aarch64) arch='arm64';   sha256='09d26f88d2c0f161bd1b8bfc6c123571cc3d291dcca8af5477b3cacc4ec95e73' ;; 		armhf)   arch='armv6';   sha256='4a2e24eb4862e89efa7fc37a2ee2428d07783b70f7a810b1c51495c97c338b4c' ;; 		armv7)   arch='armv7';   sha256='5227ce1aae578c9df6b6e736d44d6b5bcb244d942bdaf0c8bdfe800c08a0067d' ;; 		ppc64le) arch='ppc64le'; sha256='3bee3e9fac37fb182a56f1dba0fc9fa059e598b1ec31049a69c48ed610ff14ca' ;; 		s390x)   arch='s390x';   sha256='907d384ac0b181a84f61aacfc32ed26f6af0e9a7d7877a708a29945f959c81de' ;; 		riscv64) arch='riscv64'; sha256='9bd0f9e3e29ac2429a59729adb866faa0137fca1194a7e0c5eb409dea567cca7' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
-# Thu, 05 Nov 2026 23:36:59 GMT
+# Fri, 04 Dec 2026 00:09:04 GMT
+RUN set -eux; 	version='3.1.3'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='f5aab6783c3cadcb8b9631a21455d7fd5c51cc19beccdac810231c39cc6c12be' ;; 		aarch64) arch='arm64';   sha256='4dedb612b0efc4f73aad69fe767fd9c912a91e7f40c0dd92e71ecc2c11963f32' ;; 		armhf)   arch='armv6';   sha256='64105cb543ac376b37877805fcd7c37eaeba16f135bdefa0195441d2a56a80fc' ;; 		armv7)   arch='armv7';   sha256='6bdd266783e4f00d0002d605ad6f3f82f3db337ff7bc3008ccb701e9ec964c1a' ;; 		ppc64le) arch='ppc64le'; sha256='24796bf0f01abe74998a812ea794dcb703bf6ac27de4fdee00a5906ddb93924c' ;; 		s390x)   arch='s390x';   sha256='4c6a0abbadb9445e935a35e3b129ba5c500f228eafe62d2dc881d1d64656efc5' ;; 		riscv64) arch='riscv64'; sha256='38619c12b1f15c9d52318a76b430521b802e142f250e8152d92a59a0a95f0ade' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
+# Fri, 04 Dec 2026 00:09:04 GMT
 COPY ./config-example.yml /etc/distribution/config.yml # buildkit
-# Thu, 05 Nov 2026 23:37:07 GMT
+# Fri, 04 Dec 2026 00:09:04 GMT
 ENV OTEL_TRACES_EXPORTER=none
-# Thu, 05 Nov 2026 23:37:07 GMT
+# Fri, 04 Dec 2026 00:09:04 GMT
 VOLUME [/var/lib/registry]
-# Thu, 05 Nov 2026 23:37:07 GMT
+# Fri, 04 Dec 2026 00:09:04 GMT
 EXPOSE map[5000/tcp:{}]
-# Thu, 05 Nov 2026 23:37:07 GMT
+# Fri, 04 Dec 2026 00:09:04 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 05 Nov 2026 23:37:07 GMT
+# Fri, 04 Dec 2026 00:09:04 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 05 Nov 2026 23:37:07 GMT
+# Fri, 04 Dec 2026 00:09:04 GMT
 CMD ["/etc/distribution/config.yml"]
 ```
 
@@ -396,44 +396,44 @@ CMD ["/etc/distribution/config.yml"]
 		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
 		Size: 3.8 MB (3821920 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0182ddd5961f722a2fa1a03726f16f1610e93687b1f32d100d4748a469285ed3`  
-		Last Modified: Thu, 05 Nov 2026 23:37:49 GMT  
-		Size: 247.4 KB (247360 bytes)  
+	-	`sha256:115ec285a491637d1e31a044146b4815850167bed11e44813862e84e897cd31d`  
+		Last Modified: Tue, 01 Dec 2026 18:39:32 GMT  
+		Size: 247.4 KB (247366 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f5754a64f7d09da808253468953de38358d1f94c20a14a64bd54bebedc5b796b`  
-		Last Modified: Thu, 05 Nov 2026 23:37:49 GMT  
-		Size: 14.7 MB (14664432 bytes)  
+	-	`sha256:e24e3c8ccd3d413ea135087bad43be1c575e8a474baca8ba45a5a92601a82ff8`  
+		Last Modified: Fri, 04 Dec 2026 00:09:24 GMT  
+		Size: 11.7 MB (11650671 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0962341624af3bf01598744a0f7d04ce6c99332cf4c89e5066d42c091ad420cb`  
-		Last Modified: Thu, 05 Nov 2026 23:37:48 GMT  
-		Size: 398.0 B  
+	-	`sha256:608b208c554227296adef98051e19cb8e6dfa9a9bd696d4e130424750b25eb41`  
+		Last Modified: Fri, 04 Dec 2026 00:09:23 GMT  
+		Size: 396.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca23b82ae93ab4db5e6be67b93fcc58b3a152e61852c3a0ff40d9fff9afdc1f`  
-		Last Modified: Thu, 05 Nov 2026 23:37:49 GMT  
-		Size: 213.0 B  
+	-	`sha256:69469ea00a7b216818c1bfda2c418691070055b648db8de236fd1cc1a20fb617`  
+		Last Modified: Fri, 04 Dec 2026 00:09:23 GMT  
+		Size: 212.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `registry:latest` - unknown; unknown
 
 ```console
-$ docker pull registry@sha256:8099afba53c8b3cc8b8c64f7be96be4fa14cd5e675349b2258de4193f35e7dee
+$ docker pull registry@sha256:3b67716fef8100cbe3a97b819f3b5eec8a3b45ade380dd6c60694680464ed9ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.3 KB (259314 bytes)**  
+-	Total Size: **259.4 KB (259376 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bbb3524153af0a8772f40022718b46d76ec23fbc05a290514bb9451ddbfe5b39`
+-	Image ID: `sha256:16e8b68bea37bedd2457b243f2e4fb60feb00cbff48bf89bc00107df11c74141`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2417902069fc1e5af507357533952e5087c2b68e730786abca5e189ad7c39cb0`  
-		Last Modified: Thu, 05 Nov 2026 23:37:49 GMT  
-		Size: 244.9 KB (244943 bytes)  
+	-	`sha256:35046b002605a0263c224d4e94b0c4468cc858dd3a17cd1502fe9f4ce00a05c3`  
+		Last Modified: Fri, 04 Dec 2026 00:09:24 GMT  
+		Size: 245.0 KB (245005 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aa10ad90b6a70ace39293e819a22647bae96b926daa1155d9d54551c85b52071`  
-		Last Modified: Thu, 05 Nov 2026 23:37:49 GMT  
+	-	`sha256:2608fccbfeaae84b088d3e4a8bbc7f5bc3c618c4e885c83f038b01e0982ec40a`  
+		Last Modified: Fri, 04 Dec 2026 00:09:23 GMT  
 		Size: 14.4 KB (14371 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -524,13 +524,13 @@ $ docker pull registry@sha256:591f12f63095788d49f30e53ba66c8caecde18e5ca8db15c20
 ### `registry:latest` - linux; s390x
 
 ```console
-$ docker pull registry@sha256:425509878802226254a6a667e1d09735053e6bd76c047460a59f7fc92cba2110
+$ docker pull registry@sha256:c5f0aeb7f1bf9a74de6de684099cc16971a75e372e282f597aca97e0a5860862
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **19.8 MB (19820373 bytes)**  
+-	Total Size: **16.5 MB (16452789 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:82d1e1dcc6fa666835d304d825c1b0da63d6cccacc2b24cf7e20aa486cc2b49f`
+-	Image ID: `sha256:eddfd79fbbab22319ec12f5d43013e9dff3ec5aaa62ba533c3230e04231cc65e`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["\/etc\/distribution\/config.yml"]`
 
@@ -539,23 +539,23 @@ $ docker pull registry@sha256:425509878802226254a6a667e1d09735053e6bd76c047460a5
 ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
 # Thu, 05 Nov 2026 17:59:34 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:13:26 GMT
+# Fri, 04 Dec 2026 00:10:16 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 05 Nov 2026 19:13:30 GMT
-RUN set -eux; 	version='3.1.2'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='40df2224d410f72ae425c3371873b078bbdbda3b8b612be9571f0e6751f3acc8' ;; 		aarch64) arch='arm64';   sha256='09d26f88d2c0f161bd1b8bfc6c123571cc3d291dcca8af5477b3cacc4ec95e73' ;; 		armhf)   arch='armv6';   sha256='4a2e24eb4862e89efa7fc37a2ee2428d07783b70f7a810b1c51495c97c338b4c' ;; 		armv7)   arch='armv7';   sha256='5227ce1aae578c9df6b6e736d44d6b5bcb244d942bdaf0c8bdfe800c08a0067d' ;; 		ppc64le) arch='ppc64le'; sha256='3bee3e9fac37fb182a56f1dba0fc9fa059e598b1ec31049a69c48ed610ff14ca' ;; 		s390x)   arch='s390x';   sha256='907d384ac0b181a84f61aacfc32ed26f6af0e9a7d7877a708a29945f959c81de' ;; 		riscv64) arch='riscv64'; sha256='9bd0f9e3e29ac2429a59729adb866faa0137fca1194a7e0c5eb409dea567cca7' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
-# Thu, 05 Nov 2026 19:13:30 GMT
+# Fri, 04 Dec 2026 00:10:23 GMT
+RUN set -eux; 	version='3.1.3'; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		x86_64)  arch='amd64';   sha256='f5aab6783c3cadcb8b9631a21455d7fd5c51cc19beccdac810231c39cc6c12be' ;; 		aarch64) arch='arm64';   sha256='4dedb612b0efc4f73aad69fe767fd9c912a91e7f40c0dd92e71ecc2c11963f32' ;; 		armhf)   arch='armv6';   sha256='64105cb543ac376b37877805fcd7c37eaeba16f135bdefa0195441d2a56a80fc' ;; 		armv7)   arch='armv7';   sha256='6bdd266783e4f00d0002d605ad6f3f82f3db337ff7bc3008ccb701e9ec964c1a' ;; 		ppc64le) arch='ppc64le'; sha256='24796bf0f01abe74998a812ea794dcb703bf6ac27de4fdee00a5906ddb93924c' ;; 		s390x)   arch='s390x';   sha256='4c6a0abbadb9445e935a35e3b129ba5c500f228eafe62d2dc881d1d64656efc5' ;; 		riscv64) arch='riscv64'; sha256='38619c12b1f15c9d52318a76b430521b802e142f250e8152d92a59a0a95f0ade' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; 	echo "$sha256 *registry.tar.gz" | sha256sum -c -; 	tar --extract --verbose --file registry.tar.gz --directory /bin/ registry; 	rm registry.tar.gz; 	registry --version # buildkit
+# Fri, 04 Dec 2026 00:10:25 GMT
 COPY ./config-example.yml /etc/distribution/config.yml # buildkit
-# Thu, 05 Nov 2026 19:13:31 GMT
+# Fri, 04 Dec 2026 00:10:26 GMT
 ENV OTEL_TRACES_EXPORTER=none
-# Thu, 05 Nov 2026 19:13:31 GMT
+# Fri, 04 Dec 2026 00:10:26 GMT
 VOLUME [/var/lib/registry]
-# Thu, 05 Nov 2026 19:13:31 GMT
+# Fri, 04 Dec 2026 00:10:26 GMT
 EXPOSE map[5000/tcp:{}]
-# Thu, 05 Nov 2026 19:13:31 GMT
+# Fri, 04 Dec 2026 00:10:26 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 05 Nov 2026 19:13:31 GMT
+# Fri, 04 Dec 2026 00:10:26 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 05 Nov 2026 19:13:31 GMT
+# Fri, 04 Dec 2026 00:10:26 GMT
 CMD ["/etc/distribution/config.yml"]
 ```
 
@@ -564,43 +564,43 @@ CMD ["/etc/distribution/config.yml"]
 		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
 		Size: 3.7 MB (3720670 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8646bbc37c2b11587574fa482b42994a1a4d5158146347ab150c438f7c495505`  
-		Last Modified: Thu, 05 Nov 2026 19:13:54 GMT  
-		Size: 245.6 KB (245565 bytes)  
+	-	`sha256:d506d01d2b30ef1caed6a3803a999484ea1c092424a4e56a6e6c733d464bcd9c`  
+		Last Modified: Fri, 04 Dec 2026 00:11:32 GMT  
+		Size: 245.6 KB (245585 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:667e8bcf90aa43b5ad06c25df0cc71031159da4a880b246c51432ed1a781998e`  
-		Last Modified: Thu, 05 Nov 2026 19:13:55 GMT  
-		Size: 15.9 MB (15853527 bytes)  
+	-	`sha256:a6a60787d364a5f3a5c144512414db6b0df4a4e85846986adf751a354d13052b`  
+		Last Modified: Fri, 04 Dec 2026 00:11:35 GMT  
+		Size: 12.5 MB (12485924 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d990a8e6359d175a61e890db5a5607c2d93633bacba23dae20a101fad1e56772`  
-		Last Modified: Thu, 05 Nov 2026 19:13:55 GMT  
-		Size: 398.0 B  
+	-	`sha256:23a4edccd30bf925919c4a3fc3f26096761b480902dc3518cfdfd8906161398d`  
+		Last Modified: Fri, 04 Dec 2026 00:11:29 GMT  
+		Size: 397.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:943aa48349e0981407946bfb11638cd03010e7b4782b4481e711b51c51e6b667`  
-		Last Modified: Thu, 05 Nov 2026 19:13:54 GMT  
+	-	`sha256:4ca83422cc568a0465df508c21818b2e14ebee59fe0a14be438b701e1c097fbc`  
+		Last Modified: Fri, 04 Dec 2026 00:11:32 GMT  
 		Size: 213.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `registry:latest` - unknown; unknown
 
 ```console
-$ docker pull registry@sha256:ce4dee41745d4c2b420c9c390f5931bfc42c75a25a06b327c17b24daf3e9fea1
+$ docker pull registry@sha256:d8b597c7c4473c4abbceeea52156e22c1f1257f3e38a3e1129ccc8d297779793
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **260.0 KB (259998 bytes)**  
+-	Total Size: **260.1 KB (260060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:29aefd01638c14196e2369f200085a7db74bdb9b0063eca7191d073da1712732`
+-	Image ID: `sha256:3adf0ef453df3b2408962a4278dbeee154d29c01528d4701f52bd37d10c7e786`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:420781ae2a6a259aeb046790d0537a5c8b9aac16349ceffd98585b990f4a1d5f`  
-		Last Modified: Thu, 05 Nov 2026 19:13:54 GMT  
-		Size: 245.7 KB (245673 bytes)  
+	-	`sha256:3c2f55565e5208d6832fd9d19ba74e817d90eb54c0663cc84f27de4e5fc4fcf7`  
+		Last Modified: Fri, 04 Dec 2026 00:11:31 GMT  
+		Size: 245.7 KB (245735 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8480e530301ca4050493d6c48c1172e031d9f51fce9941488a56b8dbe4990be1`  
-		Last Modified: Thu, 05 Nov 2026 19:13:54 GMT  
+	-	`sha256:656b1e6ad44b070b708e8def9dd94847078472f6408f7e20a572c8353cc1af2d`  
+		Last Modified: Fri, 04 Dec 2026 00:11:30 GMT  
 		Size: 14.3 KB (14325 bytes)  
 		MIME: application/vnd.in-toto+json
