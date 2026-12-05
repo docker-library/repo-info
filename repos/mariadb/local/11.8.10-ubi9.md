@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:77fa06d52bef1a40a9e13185867577e51d97222935752f1b6a1327e9db1e65da`
-- Created: `2026-12-01T18:42:56.440500271Z`
-- Virtual Size: ~ 518.74 Mb  
+- Image ID: `sha256:ccc24b7d6c21a18f920dc6ac9e723d5f3062bf2e90cf3aa57a1850376c278ad6`
+- Created: `2026-12-02T20:00:43.625672545Z`
+- Virtual Size: ~ 518.83 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -17,7 +17,7 @@
   - `MARIADB_VERSION=11.8.10`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-01T04:59:56Z`
+  - `build-date=2026-12-01T21:34:11Z`
   - `com.redhat.component=ubi9-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/a:redhat:enterprise_linux:9::appstream`
@@ -32,11 +32,11 @@
   - `name=MariaDB Server`
   - `org.opencontainers.image.authors=MariaDB Community`
   - `org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal`
-  - `org.opencontainers.image.created=2026-12-01T04:59:56Z`
+  - `org.opencontainers.image.created=2026-12-01T21:34:11Z`
   - `org.opencontainers.image.description=MariaDB Database for relational SQL`
   - `org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/`
   - `org.opencontainers.image.licenses=GPL-2.0`
-  - `org.opencontainers.image.revision=67e3e081d951c092fb0f7734c7972ba1c2abf7a8`
+  - `org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110`
   - `org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker`
   - `org.opencontainers.image.title=MariaDB Database`
   - `org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker`
@@ -45,7 +45,7 @@
   - `release=Refer to Annotations org.opencontainers.image.{revision,source}`
   - `summary=MariaDB Database`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=67e3e081d951c092fb0f7734c7972ba1c2abf7a8`
+  - `vcs-ref=145ee2bf4de5901056839f18b4fbc0cd018b3110`
   - `vcs-type=git`
   - `vendor=MariaDB Community`
   - `version=11.8.10`
@@ -322,7 +322,7 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url epel-release-9-11.el9.noarch
-rsync://mirror.cs.princeton.edu/epel/9/Everything/source/tree/Packages/e/epel-release-9-11.el9.src.rpm
+rsync://mirror.shomepower.com/epel/9/Everything/source/tree/Packages/e/epel-release-9-11.el9.src.rpm
 ```
 
 ### `rpm` package: `expat-2.5.0-9.el9_9.8.x86_64`
@@ -504,7 +504,7 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url gperftools-libs-2.9.1-3.el9
-rsync://mirror.cs.princeton.edu/epel/9/Everything/source/tree/Packages/g/gperftools-2.9.1-3.el9.src.rpm
+rsync://mirror.shomepower.com/epel/9/Everything/source/tree/Packages/g/gperftools-2.9.1-3.el9.src.rpm
 ```
 
 ### `rpm` package: `gpg-pubkey-3228467c-613798eb`
@@ -594,7 +594,7 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url jemalloc-5.2.1-2.el9
-rsync://mirror.cs.princeton.edu/epel/9/Everything/source/tree/Packages/j/jemalloc-5.2.1-2.el9.src.rpm
+rsync://mirror.shomepower.com/epel/9/Everything/source/tree/Packages/j/jemalloc-5.2.1-2.el9.src.rpm
 ```
 
 ### `rpm` package: `json-c-0.14-11.el9.x86_64`
@@ -949,11 +949,16 @@ $ dnf --quiet download --source --url libmnl-1.0.4-16.el9_4
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/l/libmnl-1.0.4-16.el9_4.src.rpm
 ```
 
-### `rpm` package: `libmodulemd-2.13.0-2.el9.x86_64`
+### `rpm` package: `libmodulemd-2.13.0-3.el9_9.x86_64`
 
 Licenses (from `rpm --query`): MIT
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url libmodulemd-2.13.0-3.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/l/libmodulemd-2.13.0-3.el9_9.src.rpm
+```
 
 ### `rpm` package: `libmount-2.37.4-28.el9_9.1.x86_64`
 
@@ -1172,7 +1177,7 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libunwind-1.8.0-4.el9
-rsync://mirror.cs.princeton.edu/epel/9/Everything/source/tree/Packages/l/libunwind-1.8.0-4.el9.src.rpm
+rsync://mirror.shomepower.com/epel/9/Everything/source/tree/Packages/l/libunwind-1.8.0-4.el9.src.rpm
 ```
 
 ### `rpm` package: `liburing-2.12-1.el9.x86_64`
@@ -2261,7 +2266,7 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url pv-1.6.20-1.el9
-rsync://mirror.cs.princeton.edu/epel/9/Everything/source/tree/Packages/p/pv-1.6.20-1.el9.src.rpm
+rsync://mirror.shomepower.com/epel/9/Everything/source/tree/Packages/p/pv-1.6.20-1.el9.src.rpm
 ```
 
 ### `rpm` package: `pwgen-2.08-8.el9.x86_64`
@@ -2272,7 +2277,7 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url pwgen-2.08-8.el9
-rsync://mirror.cs.princeton.edu/epel/9/Everything/source/tree/Packages/p/pwgen-2.08-8.el9.src.rpm
+rsync://mirror.shomepower.com/epel/9/Everything/source/tree/Packages/p/pwgen-2.08-8.el9.src.rpm
 ```
 
 ### `rpm` package: `readline-8.1-4.el9.x86_64`
