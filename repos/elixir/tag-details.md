@@ -144,7 +144,7 @@
 ## `elixir:1.16`
 
 ```console
-$ docker pull elixir@sha256:6171c348f0dc71226d5bc257c907b9af54aa544ef8443c5da577419404edf0f0
+$ docker pull elixir@sha256:00ce4e0ebc0adfa8f145a68f1dd9e2843a9291fa6e4ec9ede33303d674172cd9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -464,13 +464,13 @@ $ docker pull elixir@sha256:362af7114aa1775bba02165e3778fdd7bf8a977f07ec850b07e4
 ### `elixir:1.16` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:679ffc24b7506f96ccb10d4368f937c03f11e16c10b10ab20505f9eccfeebad6
+$ docker pull elixir@sha256:44c0f49848b66a1b53139beb9b99ef93f79a31175eee12606df69fe59955865c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **617.3 MB (617266362 bytes)**  
+-	Total Size: **617.7 MB (617689476 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:36646dd7bfd500d93621c9a9b6d6b6c2c36d6ba22bc35b53f845bb8e61e9097a`
+-	Image ID: `sha256:8505aa3947150b3fa3a05621970f3213307b6041f63361426d27d9cf839195d8`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -480,27 +480,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 ENV ELIXIR_VERSION=v1.16.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a163128e618e5205ea749f8effafa5b540008fd0bed863e75e2e09663a00ec45" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 CMD ["iex"]
 ```
 
@@ -517,48 +517,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbdaea6aef0b08a6902fa5314a69818b3e201ce07f80c738598cecb707a7cb9`  
-		Last Modified: Tue, 24 Nov 2026 08:14:34 GMT  
-		Size: 6.7 MB (6749800 bytes)  
+	-	`sha256:529c50c276e7ee9834dc92b28305c0fb03ca4acf9f2b260867f0b7e4abc84e05`  
+		Last Modified: Fri, 04 Dec 2026 22:52:47 GMT  
+		Size: 6.7 MB (6749787 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.16` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:01db8707a8965e77c8b0bb67e9cfddc20770db054544180a4e126c6b21621aa5
+$ docker pull elixir@sha256:ae6e7b294bceb70b876112d734a97bdbf415e34b5d9f858cb8afdde154d8a698
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23096352 bytes)**  
+-	Total Size: **23.1 MB (23096482 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4b14d9a948c42a36a82b6abb11c1295e6f1218bcece239835c4e9668dbf95a6f`
+-	Image ID: `sha256:9c4d1f8c75a7a3dbf924f2c61876ff2d41646cd878bd4cdb7d6e20c1c92aeb6b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97819a270f7051205d812951779c0ea36e3d12f30854ab4b99377f8499bfa4ec`  
-		Last Modified: Tue, 24 Nov 2026 08:14:34 GMT  
-		Size: 23.1 MB (23085726 bytes)  
+	-	`sha256:e8a71e632a83f4213440f19c97ab3f7b57253568c216dd5ee54b45fe72e8748f`  
+		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
+		Size: 23.1 MB (23085856 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:71a77afdb634fed47ab8610c7105cb81cbed09d52d8ed50a0d1b04f95d762529`  
-		Last Modified: Tue, 24 Nov 2026 08:14:33 GMT  
+	-	`sha256:f94026aabf615c63192f0d7503d4011cf6a3ef2250596dd3e05d90c5f3a6a5fd`  
+		Last Modified: Fri, 04 Dec 2026 22:52:47 GMT  
 		Size: 10.6 KB (10626 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -866,7 +866,7 @@ $ docker pull elixir@sha256:2c5d0e10984a1053c068e7cd70587d04cb9ea81eede5009f41f5
 ## `elixir:1.16-otp-24`
 
 ```console
-$ docker pull elixir@sha256:90b56af8a64164b9fa1051d96f7db33b0f6ade31695767f15448b8ad3f7a141d
+$ docker pull elixir@sha256:047cbff1a1e2a71e9ae1e397dc9ea5a8068bc1ecce7b1924157d7a9901fa935c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1186,13 +1186,13 @@ $ docker pull elixir@sha256:72c840871deba53dedbfeb18284f9dfbc8ba6968cded957c15ba
 ### `elixir:1.16-otp-24` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:43254982a6ae4a3e43cbbcd22f978d0b902af0dd3f9763b9883e83c155b310ab
+$ docker pull elixir@sha256:0b2f25a82e41189d6f8051e77bee16c26eebd98f90dd4024d279834760e86700
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.0 MB (620953700 bytes)**  
+-	Total Size: **621.4 MB (621375190 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b3b469b0532324b3a63ad28070661be3809eec3911e45a4d07bc0cb79608b444`
+-	Image ID: `sha256:6481cba4016b747ca31ca120e988bde3745a36d927e1866f717aa4336e86679a`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -1202,27 +1202,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:15:05 GMT
 ENV OTP_VERSION=24.3.4.17 REBAR3_VERSION=3.23.0
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 22:15:05 GMT
 LABEL org.opencontainers.image.version=24.3.4.17
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 22:15:05 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="35f88a3af4d4885c5c17bcb8611da2d19f0626faa277392cd39c445254c015a2" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 22:15:05 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 22:15:05 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:09 GMT
+# Fri, 04 Dec 2026 22:15:08 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:27 GMT
+# Fri, 04 Dec 2026 22:15:27 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="00646b692762ffd340560e8f16486dbda840e1546749ee5a7f58feeb77e7b516" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:23 GMT
+# Fri, 04 Dec 2026 22:52:48 GMT
 ENV ELIXIR_VERSION=v1.16.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:23 GMT
+# Fri, 04 Dec 2026 22:52:48 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a163128e618e5205ea749f8effafa5b540008fd0bed863e75e2e09663a00ec45" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:23 GMT
+# Fri, 04 Dec 2026 22:52:48 GMT
 CMD ["iex"]
 ```
 
@@ -1239,48 +1239,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6e7f74517c0b993392b3adf7e8981ce666cd66636a15a4391de1ba19062395f`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 261.9 MB (261853461 bytes)  
+	-	`sha256:e5b50a3e4dccf255a197e46e1b975a33195fd6dd9a49372b54ce0634153e525a`  
+		Last Modified: Fri, 04 Dec 2026 22:16:24 GMT  
+		Size: 261.8 MB (261848768 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:06ada8ac4b65d03abae7ec66748a6b4368132b6db940aa5882469e09030a6ee5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:20 GMT  
-		Size: 196.4 KB (196401 bytes)  
+	-	`sha256:c525aa96abbcdcfc0a6d9ae9b3906c39fff0beef8dbc088a170a6cdffd034b22`  
+		Last Modified: Fri, 04 Dec 2026 22:16:19 GMT  
+		Size: 196.4 KB (196407 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7604ab95b354fe92579774394307eb16e61208befe36e2a6fbc2f80b228424fc`  
-		Last Modified: Tue, 24 Nov 2026 07:19:20 GMT  
+	-	`sha256:0688923c335d04e35017e3ca7050f067bf7c2422f408d058d683a06286557e6f`  
+		Last Modified: Fri, 04 Dec 2026 22:16:19 GMT  
 		Size: 793.3 KB (793346 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6f47cbbfd9d1d78a89d5a555ee4e6f8d60b4551f92902ad29eadbf74552ac11`  
-		Last Modified: Tue, 24 Nov 2026 08:14:49 GMT  
-		Size: 6.8 MB (6802873 bytes)  
+	-	`sha256:88e759e535013636fb49bd58497e9154f8c474dae3d78f15a58de35f64f656d5`  
+		Last Modified: Fri, 04 Dec 2026 22:53:16 GMT  
+		Size: 6.8 MB (6802765 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.16-otp-24` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:8544483d05b19c126fa76a10780194fa5380f5de1869ab77987c3496015033c6
+$ docker pull elixir@sha256:8872b8f48f306cec9b06a0192d6cc756df63d39995b758101d331dd2328dda0f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095193 bytes)**  
+-	Total Size: **23.1 MB (23095323 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7e8282b534ffafb8de7909e441a7cec9a838a233616922fcc585e7c7a5c8fc1b`
+-	Image ID: `sha256:88b456b93059a02cb4358829a867fe57487b227bbc0ebaae887919f80080743a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4a5050ca800977ce3c6c314d44f6bf7af0830bcb493ff7a79d59824ce86e2a25`  
-		Last Modified: Tue, 24 Nov 2026 08:14:49 GMT  
-		Size: 23.1 MB (23085135 bytes)  
+	-	`sha256:e589aae57da227c9878cf58dda63155789f9e6ad0d61e16e6b78355219bcdc7c`  
+		Last Modified: Fri, 04 Dec 2026 22:53:17 GMT  
+		Size: 23.1 MB (23085265 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8761d1e770bd904f785e703511d1682bd913b9d81c751518c0b112a4f7f62e66`  
-		Last Modified: Tue, 24 Nov 2026 08:14:49 GMT  
+	-	`sha256:7af2634e5ecf7c7368f113ae58771c0e9c3b7bae2bc2ea176086556e7540f451`  
+		Last Modified: Fri, 04 Dec 2026 22:53:16 GMT  
 		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1881,7 +1881,7 @@ $ docker pull elixir@sha256:beff55b7cde0ec732fe7196a0e6860a234cbdf03b009bb78adeb
 ## `elixir:1.16-otp-25`
 
 ```console
-$ docker pull elixir@sha256:27a369849a414d87f169a10e3b789ead3d6cc111465713a35e7e35f4f3b7a9a3
+$ docker pull elixir@sha256:cb5f01e2d48ac22d3056cbf4bab52fe4e501ab7da1e3d9e5c8e75592207c097e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2201,13 +2201,13 @@ $ docker pull elixir@sha256:0ca484de438b4d1f05036e17db0cdbcaf002094afd07a9798bc3
 ### `elixir:1.16-otp-25` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:19db59c38d1e6dc1487954d803d0cb3c9c72ada5c150842e914435e3ed1e3946
+$ docker pull elixir@sha256:f61c3e89819d26974573992eee4cdc8ef69de1dc4c96ca7db017a2ec854cdf7c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.5 MB (621546768 bytes)**  
+-	Total Size: **622.0 MB (621974348 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:87e4ded6f690cb8aec92b2730689de990b1491b269f034a03e0ed73378178ae7`
+-	Image ID: `sha256:7f07e8fb1508838de8ce9d18fd8c6077e6dee4eef662afe02fd6075f111ee9c6`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -2217,27 +2217,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV OTP_VERSION=25.3.2.21 REBAR3_VERSION=3.24.0
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 LABEL org.opencontainers.image.version=25.3.2.21
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="6761432927a9be4f5c13c4019acd6fa3d2f4363198f790947328023aece1986f" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:47 GMT
+# Fri, 04 Dec 2026 22:14:40 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:06 GMT
+# Fri, 04 Dec 2026 22:14:59 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="391b0eaa2825bb427fef1e55a0d166493059175f57a33b00346b84a20398216c" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:33 GMT
+# Fri, 04 Dec 2026 22:52:50 GMT
 ENV ELIXIR_VERSION=v1.16.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:33 GMT
+# Fri, 04 Dec 2026 22:52:50 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a163128e618e5205ea749f8effafa5b540008fd0bed863e75e2e09663a00ec45" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:33 GMT
+# Fri, 04 Dec 2026 22:52:50 GMT
 CMD ["iex"]
 ```
 
@@ -2254,48 +2254,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0207900796a2a4a589f5e1f2cd7f9e056db5bdaab66fd81c69249a58060afca`  
-		Last Modified: Tue, 24 Nov 2026 07:18:59 GMT  
-		Size: 262.4 MB (262395036 bytes)  
+	-	`sha256:c425de5ec63be1676a3ec247b721438d032ba27431763b226d246564d5c4bfb9`  
+		Last Modified: Fri, 04 Dec 2026 22:15:51 GMT  
+		Size: 262.4 MB (262396331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7feb76b892f51966aede77f4fb20a2347178a86ac8e8cb3e8a6bfd2952debc9c`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
-		Size: 198.6 KB (198560 bytes)  
+	-	`sha256:5085e5a2f851e2099c576a2ecd536c86bf9c787985203fcaa9288d8aa074755c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
+		Size: 198.5 KB (198549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:486009b0a18fb6eab77eeffeca2b181c53b7071bb8d4312aea7a6579a336b15f`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
+	-	`sha256:c4bf44678fdca01bd42fa46d167cdb398967b7293a7ad43ecaa10f49fa94ae0d`  
+		Last Modified: Fri, 04 Dec 2026 22:15:45 GMT  
 		Size: 817.3 KB (817341 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d7d4af623699acfdce2c3bc6b05eee56d319d10fdc4e4fd87beea9b441976a`  
-		Last Modified: Tue, 24 Nov 2026 08:15:06 GMT  
-		Size: 6.8 MB (6828212 bytes)  
+	-	`sha256:f12f66047423a4495d2d4ab8c177e654d3103de49d0479be78a689d8ca22ae7e`  
+		Last Modified: Fri, 04 Dec 2026 22:53:17 GMT  
+		Size: 6.8 MB (6828223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.16-otp-25` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:8b86053d75244405cdf489494aed35cc9445e3d917b3b87e04ff52b42dac59fd
+$ docker pull elixir@sha256:49d36ad35a57f2241966c923b6dc4d392a7c3ef714e28bd6ceed4e95d6d1ecf3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095208 bytes)**  
+-	Total Size: **23.1 MB (23095338 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e39ff8f9794ca3e5ecf95da53407f73ec8720d5e99136f5f3bb4a757619c3d10`
+-	Image ID: `sha256:49b1da0cb4b3384456c3daf66fa160c5b53c20a08821d8b8e0eaec076c37a225`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df2346d5a638ab1f6152ae996deae5ef9093e360567524f7f1ef2d1f0121cb73`  
-		Last Modified: Tue, 24 Nov 2026 08:15:06 GMT  
-		Size: 23.1 MB (23085150 bytes)  
+	-	`sha256:98e533191972afb1d1d1563ae0e798b905a3fd983ef6bb6042d3137b772cd50e`  
+		Last Modified: Fri, 04 Dec 2026 22:53:18 GMT  
+		Size: 23.1 MB (23085280 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4938233674f7d73b058fe2ee9fbea0bd82c41fc7a90b49080ced1afb7ddfab40`  
-		Last Modified: Tue, 24 Nov 2026 08:15:05 GMT  
+	-	`sha256:61da0b32527fa062cf572f639069ce09fa6440486fafe7b1fe57b35b69eac50a`  
+		Last Modified: Fri, 04 Dec 2026 22:53:17 GMT  
 		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2896,7 +2896,7 @@ $ docker pull elixir@sha256:8e2d21e78618e8112a019638b005b3945290a046de61c95cd17f
 ## `elixir:1.16-otp-26`
 
 ```console
-$ docker pull elixir@sha256:6171c348f0dc71226d5bc257c907b9af54aa544ef8443c5da577419404edf0f0
+$ docker pull elixir@sha256:00ce4e0ebc0adfa8f145a68f1dd9e2843a9291fa6e4ec9ede33303d674172cd9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3216,13 +3216,13 @@ $ docker pull elixir@sha256:362af7114aa1775bba02165e3778fdd7bf8a977f07ec850b07e4
 ### `elixir:1.16-otp-26` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:679ffc24b7506f96ccb10d4368f937c03f11e16c10b10ab20505f9eccfeebad6
+$ docker pull elixir@sha256:44c0f49848b66a1b53139beb9b99ef93f79a31175eee12606df69fe59955865c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **617.3 MB (617266362 bytes)**  
+-	Total Size: **617.7 MB (617689476 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:36646dd7bfd500d93621c9a9b6d6b6c2c36d6ba22bc35b53f845bb8e61e9097a`
+-	Image ID: `sha256:8505aa3947150b3fa3a05621970f3213307b6041f63361426d27d9cf839195d8`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -3232,27 +3232,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 ENV ELIXIR_VERSION=v1.16.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a163128e618e5205ea749f8effafa5b540008fd0bed863e75e2e09663a00ec45" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 CMD ["iex"]
 ```
 
@@ -3269,48 +3269,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbdaea6aef0b08a6902fa5314a69818b3e201ce07f80c738598cecb707a7cb9`  
-		Last Modified: Tue, 24 Nov 2026 08:14:34 GMT  
-		Size: 6.7 MB (6749800 bytes)  
+	-	`sha256:529c50c276e7ee9834dc92b28305c0fb03ca4acf9f2b260867f0b7e4abc84e05`  
+		Last Modified: Fri, 04 Dec 2026 22:52:47 GMT  
+		Size: 6.7 MB (6749787 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.16-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:01db8707a8965e77c8b0bb67e9cfddc20770db054544180a4e126c6b21621aa5
+$ docker pull elixir@sha256:ae6e7b294bceb70b876112d734a97bdbf415e34b5d9f858cb8afdde154d8a698
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23096352 bytes)**  
+-	Total Size: **23.1 MB (23096482 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4b14d9a948c42a36a82b6abb11c1295e6f1218bcece239835c4e9668dbf95a6f`
+-	Image ID: `sha256:9c4d1f8c75a7a3dbf924f2c61876ff2d41646cd878bd4cdb7d6e20c1c92aeb6b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97819a270f7051205d812951779c0ea36e3d12f30854ab4b99377f8499bfa4ec`  
-		Last Modified: Tue, 24 Nov 2026 08:14:34 GMT  
-		Size: 23.1 MB (23085726 bytes)  
+	-	`sha256:e8a71e632a83f4213440f19c97ab3f7b57253568c216dd5ee54b45fe72e8748f`  
+		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
+		Size: 23.1 MB (23085856 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:71a77afdb634fed47ab8610c7105cb81cbed09d52d8ed50a0d1b04f95d762529`  
-		Last Modified: Tue, 24 Nov 2026 08:14:33 GMT  
+	-	`sha256:f94026aabf615c63192f0d7503d4011cf6a3ef2250596dd3e05d90c5f3a6a5fd`  
+		Last Modified: Fri, 04 Dec 2026 22:52:47 GMT  
 		Size: 10.6 KB (10626 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4204,7 +4204,7 @@ $ docker pull elixir@sha256:25b04350989e000858a3fbd3a24c810c5da5ef67c3524211c58e
 ## `elixir:1.16.3`
 
 ```console
-$ docker pull elixir@sha256:6171c348f0dc71226d5bc257c907b9af54aa544ef8443c5da577419404edf0f0
+$ docker pull elixir@sha256:00ce4e0ebc0adfa8f145a68f1dd9e2843a9291fa6e4ec9ede33303d674172cd9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4524,13 +4524,13 @@ $ docker pull elixir@sha256:362af7114aa1775bba02165e3778fdd7bf8a977f07ec850b07e4
 ### `elixir:1.16.3` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:679ffc24b7506f96ccb10d4368f937c03f11e16c10b10ab20505f9eccfeebad6
+$ docker pull elixir@sha256:44c0f49848b66a1b53139beb9b99ef93f79a31175eee12606df69fe59955865c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **617.3 MB (617266362 bytes)**  
+-	Total Size: **617.7 MB (617689476 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:36646dd7bfd500d93621c9a9b6d6b6c2c36d6ba22bc35b53f845bb8e61e9097a`
+-	Image ID: `sha256:8505aa3947150b3fa3a05621970f3213307b6041f63361426d27d9cf839195d8`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -4540,27 +4540,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 ENV ELIXIR_VERSION=v1.16.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a163128e618e5205ea749f8effafa5b540008fd0bed863e75e2e09663a00ec45" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 CMD ["iex"]
 ```
 
@@ -4577,48 +4577,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbdaea6aef0b08a6902fa5314a69818b3e201ce07f80c738598cecb707a7cb9`  
-		Last Modified: Tue, 24 Nov 2026 08:14:34 GMT  
-		Size: 6.7 MB (6749800 bytes)  
+	-	`sha256:529c50c276e7ee9834dc92b28305c0fb03ca4acf9f2b260867f0b7e4abc84e05`  
+		Last Modified: Fri, 04 Dec 2026 22:52:47 GMT  
+		Size: 6.7 MB (6749787 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.16.3` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:01db8707a8965e77c8b0bb67e9cfddc20770db054544180a4e126c6b21621aa5
+$ docker pull elixir@sha256:ae6e7b294bceb70b876112d734a97bdbf415e34b5d9f858cb8afdde154d8a698
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23096352 bytes)**  
+-	Total Size: **23.1 MB (23096482 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4b14d9a948c42a36a82b6abb11c1295e6f1218bcece239835c4e9668dbf95a6f`
+-	Image ID: `sha256:9c4d1f8c75a7a3dbf924f2c61876ff2d41646cd878bd4cdb7d6e20c1c92aeb6b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97819a270f7051205d812951779c0ea36e3d12f30854ab4b99377f8499bfa4ec`  
-		Last Modified: Tue, 24 Nov 2026 08:14:34 GMT  
-		Size: 23.1 MB (23085726 bytes)  
+	-	`sha256:e8a71e632a83f4213440f19c97ab3f7b57253568c216dd5ee54b45fe72e8748f`  
+		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
+		Size: 23.1 MB (23085856 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:71a77afdb634fed47ab8610c7105cb81cbed09d52d8ed50a0d1b04f95d762529`  
-		Last Modified: Tue, 24 Nov 2026 08:14:33 GMT  
+	-	`sha256:f94026aabf615c63192f0d7503d4011cf6a3ef2250596dd3e05d90c5f3a6a5fd`  
+		Last Modified: Fri, 04 Dec 2026 22:52:47 GMT  
 		Size: 10.6 KB (10626 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4926,7 +4926,7 @@ $ docker pull elixir@sha256:2c5d0e10984a1053c068e7cd70587d04cb9ea81eede5009f41f5
 ## `elixir:1.16.3-otp-24`
 
 ```console
-$ docker pull elixir@sha256:90b56af8a64164b9fa1051d96f7db33b0f6ade31695767f15448b8ad3f7a141d
+$ docker pull elixir@sha256:047cbff1a1e2a71e9ae1e397dc9ea5a8068bc1ecce7b1924157d7a9901fa935c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5246,13 +5246,13 @@ $ docker pull elixir@sha256:72c840871deba53dedbfeb18284f9dfbc8ba6968cded957c15ba
 ### `elixir:1.16.3-otp-24` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:43254982a6ae4a3e43cbbcd22f978d0b902af0dd3f9763b9883e83c155b310ab
+$ docker pull elixir@sha256:0b2f25a82e41189d6f8051e77bee16c26eebd98f90dd4024d279834760e86700
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.0 MB (620953700 bytes)**  
+-	Total Size: **621.4 MB (621375190 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b3b469b0532324b3a63ad28070661be3809eec3911e45a4d07bc0cb79608b444`
+-	Image ID: `sha256:6481cba4016b747ca31ca120e988bde3745a36d927e1866f717aa4336e86679a`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -5262,27 +5262,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:15:05 GMT
 ENV OTP_VERSION=24.3.4.17 REBAR3_VERSION=3.23.0
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 22:15:05 GMT
 LABEL org.opencontainers.image.version=24.3.4.17
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 22:15:05 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="35f88a3af4d4885c5c17bcb8611da2d19f0626faa277392cd39c445254c015a2" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 22:15:05 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:05 GMT
+# Fri, 04 Dec 2026 22:15:05 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:09 GMT
+# Fri, 04 Dec 2026 22:15:08 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:27 GMT
+# Fri, 04 Dec 2026 22:15:27 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="00646b692762ffd340560e8f16486dbda840e1546749ee5a7f58feeb77e7b516" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:23 GMT
+# Fri, 04 Dec 2026 22:52:48 GMT
 ENV ELIXIR_VERSION=v1.16.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:23 GMT
+# Fri, 04 Dec 2026 22:52:48 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a163128e618e5205ea749f8effafa5b540008fd0bed863e75e2e09663a00ec45" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:23 GMT
+# Fri, 04 Dec 2026 22:52:48 GMT
 CMD ["iex"]
 ```
 
@@ -5299,48 +5299,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6e7f74517c0b993392b3adf7e8981ce666cd66636a15a4391de1ba19062395f`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 261.9 MB (261853461 bytes)  
+	-	`sha256:e5b50a3e4dccf255a197e46e1b975a33195fd6dd9a49372b54ce0634153e525a`  
+		Last Modified: Fri, 04 Dec 2026 22:16:24 GMT  
+		Size: 261.8 MB (261848768 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:06ada8ac4b65d03abae7ec66748a6b4368132b6db940aa5882469e09030a6ee5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:20 GMT  
-		Size: 196.4 KB (196401 bytes)  
+	-	`sha256:c525aa96abbcdcfc0a6d9ae9b3906c39fff0beef8dbc088a170a6cdffd034b22`  
+		Last Modified: Fri, 04 Dec 2026 22:16:19 GMT  
+		Size: 196.4 KB (196407 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7604ab95b354fe92579774394307eb16e61208befe36e2a6fbc2f80b228424fc`  
-		Last Modified: Tue, 24 Nov 2026 07:19:20 GMT  
+	-	`sha256:0688923c335d04e35017e3ca7050f067bf7c2422f408d058d683a06286557e6f`  
+		Last Modified: Fri, 04 Dec 2026 22:16:19 GMT  
 		Size: 793.3 KB (793346 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6f47cbbfd9d1d78a89d5a555ee4e6f8d60b4551f92902ad29eadbf74552ac11`  
-		Last Modified: Tue, 24 Nov 2026 08:14:49 GMT  
-		Size: 6.8 MB (6802873 bytes)  
+	-	`sha256:88e759e535013636fb49bd58497e9154f8c474dae3d78f15a58de35f64f656d5`  
+		Last Modified: Fri, 04 Dec 2026 22:53:16 GMT  
+		Size: 6.8 MB (6802765 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.16.3-otp-24` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:8544483d05b19c126fa76a10780194fa5380f5de1869ab77987c3496015033c6
+$ docker pull elixir@sha256:8872b8f48f306cec9b06a0192d6cc756df63d39995b758101d331dd2328dda0f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095193 bytes)**  
+-	Total Size: **23.1 MB (23095323 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7e8282b534ffafb8de7909e441a7cec9a838a233616922fcc585e7c7a5c8fc1b`
+-	Image ID: `sha256:88b456b93059a02cb4358829a867fe57487b227bbc0ebaae887919f80080743a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4a5050ca800977ce3c6c314d44f6bf7af0830bcb493ff7a79d59824ce86e2a25`  
-		Last Modified: Tue, 24 Nov 2026 08:14:49 GMT  
-		Size: 23.1 MB (23085135 bytes)  
+	-	`sha256:e589aae57da227c9878cf58dda63155789f9e6ad0d61e16e6b78355219bcdc7c`  
+		Last Modified: Fri, 04 Dec 2026 22:53:17 GMT  
+		Size: 23.1 MB (23085265 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8761d1e770bd904f785e703511d1682bd913b9d81c751518c0b112a4f7f62e66`  
-		Last Modified: Tue, 24 Nov 2026 08:14:49 GMT  
+	-	`sha256:7af2634e5ecf7c7368f113ae58771c0e9c3b7bae2bc2ea176086556e7540f451`  
+		Last Modified: Fri, 04 Dec 2026 22:53:16 GMT  
 		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5941,7 +5941,7 @@ $ docker pull elixir@sha256:beff55b7cde0ec732fe7196a0e6860a234cbdf03b009bb78adeb
 ## `elixir:1.16.3-otp-25`
 
 ```console
-$ docker pull elixir@sha256:27a369849a414d87f169a10e3b789ead3d6cc111465713a35e7e35f4f3b7a9a3
+$ docker pull elixir@sha256:cb5f01e2d48ac22d3056cbf4bab52fe4e501ab7da1e3d9e5c8e75592207c097e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6261,13 +6261,13 @@ $ docker pull elixir@sha256:0ca484de438b4d1f05036e17db0cdbcaf002094afd07a9798bc3
 ### `elixir:1.16.3-otp-25` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:19db59c38d1e6dc1487954d803d0cb3c9c72ada5c150842e914435e3ed1e3946
+$ docker pull elixir@sha256:f61c3e89819d26974573992eee4cdc8ef69de1dc4c96ca7db017a2ec854cdf7c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.5 MB (621546768 bytes)**  
+-	Total Size: **622.0 MB (621974348 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:87e4ded6f690cb8aec92b2730689de990b1491b269f034a03e0ed73378178ae7`
+-	Image ID: `sha256:7f07e8fb1508838de8ce9d18fd8c6077e6dee4eef662afe02fd6075f111ee9c6`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -6277,27 +6277,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV OTP_VERSION=25.3.2.21 REBAR3_VERSION=3.24.0
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 LABEL org.opencontainers.image.version=25.3.2.21
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="6761432927a9be4f5c13c4019acd6fa3d2f4363198f790947328023aece1986f" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:47 GMT
+# Fri, 04 Dec 2026 22:14:40 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:06 GMT
+# Fri, 04 Dec 2026 22:14:59 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="391b0eaa2825bb427fef1e55a0d166493059175f57a33b00346b84a20398216c" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:33 GMT
+# Fri, 04 Dec 2026 22:52:50 GMT
 ENV ELIXIR_VERSION=v1.16.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:33 GMT
+# Fri, 04 Dec 2026 22:52:50 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a163128e618e5205ea749f8effafa5b540008fd0bed863e75e2e09663a00ec45" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:33 GMT
+# Fri, 04 Dec 2026 22:52:50 GMT
 CMD ["iex"]
 ```
 
@@ -6314,48 +6314,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0207900796a2a4a589f5e1f2cd7f9e056db5bdaab66fd81c69249a58060afca`  
-		Last Modified: Tue, 24 Nov 2026 07:18:59 GMT  
-		Size: 262.4 MB (262395036 bytes)  
+	-	`sha256:c425de5ec63be1676a3ec247b721438d032ba27431763b226d246564d5c4bfb9`  
+		Last Modified: Fri, 04 Dec 2026 22:15:51 GMT  
+		Size: 262.4 MB (262396331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7feb76b892f51966aede77f4fb20a2347178a86ac8e8cb3e8a6bfd2952debc9c`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
-		Size: 198.6 KB (198560 bytes)  
+	-	`sha256:5085e5a2f851e2099c576a2ecd536c86bf9c787985203fcaa9288d8aa074755c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
+		Size: 198.5 KB (198549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:486009b0a18fb6eab77eeffeca2b181c53b7071bb8d4312aea7a6579a336b15f`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
+	-	`sha256:c4bf44678fdca01bd42fa46d167cdb398967b7293a7ad43ecaa10f49fa94ae0d`  
+		Last Modified: Fri, 04 Dec 2026 22:15:45 GMT  
 		Size: 817.3 KB (817341 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d7d4af623699acfdce2c3bc6b05eee56d319d10fdc4e4fd87beea9b441976a`  
-		Last Modified: Tue, 24 Nov 2026 08:15:06 GMT  
-		Size: 6.8 MB (6828212 bytes)  
+	-	`sha256:f12f66047423a4495d2d4ab8c177e654d3103de49d0479be78a689d8ca22ae7e`  
+		Last Modified: Fri, 04 Dec 2026 22:53:17 GMT  
+		Size: 6.8 MB (6828223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.16.3-otp-25` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:8b86053d75244405cdf489494aed35cc9445e3d917b3b87e04ff52b42dac59fd
+$ docker pull elixir@sha256:49d36ad35a57f2241966c923b6dc4d392a7c3ef714e28bd6ceed4e95d6d1ecf3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095208 bytes)**  
+-	Total Size: **23.1 MB (23095338 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e39ff8f9794ca3e5ecf95da53407f73ec8720d5e99136f5f3bb4a757619c3d10`
+-	Image ID: `sha256:49b1da0cb4b3384456c3daf66fa160c5b53c20a08821d8b8e0eaec076c37a225`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df2346d5a638ab1f6152ae996deae5ef9093e360567524f7f1ef2d1f0121cb73`  
-		Last Modified: Tue, 24 Nov 2026 08:15:06 GMT  
-		Size: 23.1 MB (23085150 bytes)  
+	-	`sha256:98e533191972afb1d1d1563ae0e798b905a3fd983ef6bb6042d3137b772cd50e`  
+		Last Modified: Fri, 04 Dec 2026 22:53:18 GMT  
+		Size: 23.1 MB (23085280 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4938233674f7d73b058fe2ee9fbea0bd82c41fc7a90b49080ced1afb7ddfab40`  
-		Last Modified: Tue, 24 Nov 2026 08:15:05 GMT  
+	-	`sha256:61da0b32527fa062cf572f639069ce09fa6440486fafe7b1fe57b35b69eac50a`  
+		Last Modified: Fri, 04 Dec 2026 22:53:17 GMT  
 		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6956,7 +6956,7 @@ $ docker pull elixir@sha256:8e2d21e78618e8112a019638b005b3945290a046de61c95cd17f
 ## `elixir:1.16.3-otp-26`
 
 ```console
-$ docker pull elixir@sha256:6171c348f0dc71226d5bc257c907b9af54aa544ef8443c5da577419404edf0f0
+$ docker pull elixir@sha256:00ce4e0ebc0adfa8f145a68f1dd9e2843a9291fa6e4ec9ede33303d674172cd9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7276,13 +7276,13 @@ $ docker pull elixir@sha256:362af7114aa1775bba02165e3778fdd7bf8a977f07ec850b07e4
 ### `elixir:1.16.3-otp-26` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:679ffc24b7506f96ccb10d4368f937c03f11e16c10b10ab20505f9eccfeebad6
+$ docker pull elixir@sha256:44c0f49848b66a1b53139beb9b99ef93f79a31175eee12606df69fe59955865c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **617.3 MB (617266362 bytes)**  
+-	Total Size: **617.7 MB (617689476 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:36646dd7bfd500d93621c9a9b6d6b6c2c36d6ba22bc35b53f845bb8e61e9097a`
+-	Image ID: `sha256:8505aa3947150b3fa3a05621970f3213307b6041f63361426d27d9cf839195d8`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -7292,27 +7292,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 ENV ELIXIR_VERSION=v1.16.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a163128e618e5205ea749f8effafa5b540008fd0bed863e75e2e09663a00ec45" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:10 GMT
+# Fri, 04 Dec 2026 22:52:24 GMT
 CMD ["iex"]
 ```
 
@@ -7329,48 +7329,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbdaea6aef0b08a6902fa5314a69818b3e201ce07f80c738598cecb707a7cb9`  
-		Last Modified: Tue, 24 Nov 2026 08:14:34 GMT  
-		Size: 6.7 MB (6749800 bytes)  
+	-	`sha256:529c50c276e7ee9834dc92b28305c0fb03ca4acf9f2b260867f0b7e4abc84e05`  
+		Last Modified: Fri, 04 Dec 2026 22:52:47 GMT  
+		Size: 6.7 MB (6749787 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.16.3-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:01db8707a8965e77c8b0bb67e9cfddc20770db054544180a4e126c6b21621aa5
+$ docker pull elixir@sha256:ae6e7b294bceb70b876112d734a97bdbf415e34b5d9f858cb8afdde154d8a698
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23096352 bytes)**  
+-	Total Size: **23.1 MB (23096482 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4b14d9a948c42a36a82b6abb11c1295e6f1218bcece239835c4e9668dbf95a6f`
+-	Image ID: `sha256:9c4d1f8c75a7a3dbf924f2c61876ff2d41646cd878bd4cdb7d6e20c1c92aeb6b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97819a270f7051205d812951779c0ea36e3d12f30854ab4b99377f8499bfa4ec`  
-		Last Modified: Tue, 24 Nov 2026 08:14:34 GMT  
-		Size: 23.1 MB (23085726 bytes)  
+	-	`sha256:e8a71e632a83f4213440f19c97ab3f7b57253568c216dd5ee54b45fe72e8748f`  
+		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
+		Size: 23.1 MB (23085856 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:71a77afdb634fed47ab8610c7105cb81cbed09d52d8ed50a0d1b04f95d762529`  
-		Last Modified: Tue, 24 Nov 2026 08:14:33 GMT  
+	-	`sha256:f94026aabf615c63192f0d7503d4011cf6a3ef2250596dd3e05d90c5f3a6a5fd`  
+		Last Modified: Fri, 04 Dec 2026 22:52:47 GMT  
 		Size: 10.6 KB (10626 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8264,7 +8264,7 @@ $ docker pull elixir@sha256:25b04350989e000858a3fbd3a24c810c5da5ef67c3524211c58e
 ## `elixir:1.17`
 
 ```console
-$ docker pull elixir@sha256:0dcd5012ce7449eef13e92ae5dcd67094bedd71857b825d9a6076e9f51633b81
+$ docker pull elixir@sha256:7c80e476033c2148e943065033c2e7a44aca4a73d29060d33369dccd20da5c62
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8281,13 +8281,13 @@ $ docker pull elixir@sha256:0dcd5012ce7449eef13e92ae5dcd67094bedd71857b825d9a607
 ### `elixir:1.17` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:9eada806f2c7ca5e7e55e956d6e4137d77c9a542ff04a7f15cd045cd57d5523a
+$ docker pull elixir@sha256:9cae60e1c22729b6760b8ee5fe1dd5bbba64c7049d4f6336df6831bf4db12a6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **626.3 MB (626281780 bytes)**  
+-	Total Size: **626.7 MB (626721507 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ec02638c3d181bdd60908a345870d1a0a720dbd2b121061227319a3809cf395`
+-	Image ID: `sha256:b3ebce5d6109d3e6caa310d856042bfffee125ecf9ea66882e2412104b88f201`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -8297,27 +8297,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:21 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:34 GMT
+# Fri, 04 Dec 2026 22:12:01 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 CMD ["iex"]
 ```
 
@@ -8334,48 +8334,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95ee520e653648a2abdfa82df41daf83c908a4d8e1f0ee157db639809457eef9`  
-		Last Modified: Tue, 24 Nov 2026 21:19:36 GMT  
-		Size: 269.6 MB (269639035 bytes)  
+	-	`sha256:603e40ed9b35a1e9e39af077c241aa71d686f6df7ae7bcb524ff4bea71817099`  
+		Last Modified: Fri, 04 Dec 2026 22:13:00 GMT  
+		Size: 269.6 MB (269634723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bf85d14488c4812b87cfd106cd5b15b64ef4ad5ffac8180c087c65468bf65e5`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
-		Size: 195.6 KB (195634 bytes)  
+	-	`sha256:be5aad353478d5ea4149c36573a1dca2544cf7345502ab9fe446463306489fae`  
+		Last Modified: Fri, 04 Dec 2026 22:12:54 GMT  
+		Size: 195.6 KB (195638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51e89ab81d64110eb31a2bf3cc771eeb6bc1327a7c570d1ecda12cb1506682cd`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
+	-	`sha256:31a1db53c78431840f6d3bd6a5bc8f2042a5a526dfd2b762aaae040e6bd9cabe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:55 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:608c14d95b4e79fd06200e387192d84f04241d6486a7b628ccf04c22dd1e306a`  
-		Last Modified: Tue, 24 Nov 2026 21:31:50 GMT  
-		Size: 6.9 MB (6895860 bytes)  
+	-	`sha256:e92eec7b4ec7208baff0b2d396e2cb2663f85a9c2b812b298304d23376444d8c`  
+		Last Modified: Fri, 04 Dec 2026 23:07:20 GMT  
+		Size: 6.9 MB (6895872 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:19e167a7c99f739aca472b8fff3dec85bea064a0459b0df83a0095368f84cee7
+$ docker pull elixir@sha256:5e5e53b291f2234653d3747ccbaf3c21a41bad1afc7538ef9bde6ca79e9b82eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23790566 bytes)**  
+-	Total Size: **23.8 MB (23790696 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a083ac663ea5bbf44ff2946032ea7de0e47bd0ad3e70086b769c92d9fb9b42d2`
+-	Image ID: `sha256:186d8bea621aac110cf91644e010114132d911686eabb26ee0da6161db45175a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:35b585a7ab561a22fb299ade2a26d2e0005a5920ea606e3aebadf93e9ab46be7`  
-		Last Modified: Tue, 24 Nov 2026 21:31:51 GMT  
-		Size: 23.8 MB (23779908 bytes)  
+	-	`sha256:22f9af8ba9e3c36d2d974e02c50519d5afcf81d5b19bac9426dec6e840bd1af0`  
+		Last Modified: Fri, 04 Dec 2026 23:07:20 GMT  
+		Size: 23.8 MB (23780038 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:40c19e42749e2992aabf10fbc7d302a50a50beacd861e2f9309c52926f6592c1`  
-		Last Modified: Tue, 24 Nov 2026 21:31:50 GMT  
+	-	`sha256:e04e82ad2cc7b1091e17c627af257ab5a16016c8d684cec6878aab41bf453092`  
+		Last Modified: Fri, 04 Dec 2026 23:07:19 GMT  
 		Size: 10.7 KB (10658 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8584,13 +8584,13 @@ $ docker pull elixir@sha256:6ba7d9e210187034f42eba69f859ba8893ac91af4c5869c74a7e
 ### `elixir:1.17` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:38f12cbee6bd5ffafbc9126e005805090b99771fa2d240d3892081bf1409dac3
+$ docker pull elixir@sha256:49e8980f2ec7add64b0a4bd65e54e4324cc67530d9019490a4801647270342ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.0 MB (621005559 bytes)**  
+-	Total Size: **621.4 MB (621428339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:725d6f23d01aa36b34fd746c368f06110b9042d96f3dc6c5be327b96383e38be`
+-	Image ID: `sha256:802da82aeb28db6b8274dedcca4d2910512843723af4d5dd156e6e4a6ad5114e`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -8600,27 +8600,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 CMD ["iex"]
 ```
 
@@ -8637,49 +8637,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:513a79cc7b1a2d69fbca639e54c3e108352c770f06f7cb920ae47a05ce16189f`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 6.9 MB (6895903 bytes)  
+	-	`sha256:c5cd0d09cfbc84c10bc38c4d87d013d854420c9686f3c5d7b26b8298693c05d4`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 6.9 MB (6895864 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:817039e9a822edc7b4a8c603a24121d2df694d17c08188092499f6ac4cec241c
+$ docker pull elixir@sha256:b87975e4a65de6e5e2276457db9c2590e5869c055993030be43f991d62dcfbe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23758212 bytes)**  
+-	Total Size: **23.8 MB (23758343 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:24d6e100ac188ff2369d771e417da2ef08cab40ec67fc892c97f3feafb447af8`
+-	Image ID: `sha256:278ab14ef76d90ba4753d0d0a02c6c9e2ff6ac04c453f442a0405f3815db0bac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:887ac53ef27ba85a179e19278aed2b62c1387f57a6ea4a2c37011f214e2aec9a`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 23.7 MB (23747587 bytes)  
+	-	`sha256:c5877cf9a34c0118023b5067f2dc51819e0737fdc8b8a2457489d47e53340049`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 23.7 MB (23747717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0c4cda57ff594725406fafd98cb987098e6eccc8f0120080b17bdca5e3618c1b`  
-		Last Modified: Tue, 24 Nov 2026 21:23:09 GMT  
-		Size: 10.6 KB (10625 bytes)  
+	-	`sha256:3a49db4171fc13c2454c676bc4468497d5cfcd554b156090df45db8b7f3dff3a`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 10.6 KB (10626 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.17-alpine`
@@ -8986,7 +8986,7 @@ $ docker pull elixir@sha256:2f5dabb5ddabbd30156dcd821352aa26365d4f7ec6598462b1fb
 ## `elixir:1.17-otp-25`
 
 ```console
-$ docker pull elixir@sha256:8124f7b2e029a0dc67c5b959faf91d5fee87e391ede9b2d895be61fc78b19943
+$ docker pull elixir@sha256:4d28da57b33fef0f99fa9202a9e1f6d182e8ffcf6d0fbdcfa25c6adf475e1c59
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9306,13 +9306,13 @@ $ docker pull elixir@sha256:79c8be14726716ae59c9fb406b79a9211384a30f5838ea1362fa
 ### `elixir:1.17-otp-25` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:ce5ddd3eb736a317bf6a78e7eb9c4eb7c76dca78a09cd7cfe951babb6ac79f2b
+$ docker pull elixir@sha256:88477e3300b47ba49947b7410d84dd4a94aca7f2c6f4f4a94590927649922b82
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.7 MB (621697525 bytes)**  
+-	Total Size: **622.1 MB (622125111 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a26749f501ca99b6742d87271bd769b74860e20c4aa55609280e1c8cb0fd9f47`
+-	Image ID: `sha256:1beefab30226f35b0f9bda40a18e3c614bc31e0e43f8a94245f0c52c576328d9`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -9322,27 +9322,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV OTP_VERSION=25.3.2.21 REBAR3_VERSION=3.24.0
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 LABEL org.opencontainers.image.version=25.3.2.21
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="6761432927a9be4f5c13c4019acd6fa3d2f4363198f790947328023aece1986f" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:47 GMT
+# Fri, 04 Dec 2026 22:14:40 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:06 GMT
+# Fri, 04 Dec 2026 22:14:59 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="391b0eaa2825bb427fef1e55a0d166493059175f57a33b00346b84a20398216c" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:03 GMT
+# Fri, 04 Dec 2026 22:52:06 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:03 GMT
+# Fri, 04 Dec 2026 22:52:06 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:03 GMT
+# Fri, 04 Dec 2026 22:52:06 GMT
 CMD ["iex"]
 ```
 
@@ -9359,49 +9359,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0207900796a2a4a589f5e1f2cd7f9e056db5bdaab66fd81c69249a58060afca`  
-		Last Modified: Tue, 24 Nov 2026 07:18:59 GMT  
-		Size: 262.4 MB (262395036 bytes)  
+	-	`sha256:c425de5ec63be1676a3ec247b721438d032ba27431763b226d246564d5c4bfb9`  
+		Last Modified: Fri, 04 Dec 2026 22:15:51 GMT  
+		Size: 262.4 MB (262396331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7feb76b892f51966aede77f4fb20a2347178a86ac8e8cb3e8a6bfd2952debc9c`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
-		Size: 198.6 KB (198560 bytes)  
+	-	`sha256:5085e5a2f851e2099c576a2ecd536c86bf9c787985203fcaa9288d8aa074755c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
+		Size: 198.5 KB (198549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:486009b0a18fb6eab77eeffeca2b181c53b7071bb8d4312aea7a6579a336b15f`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
+	-	`sha256:c4bf44678fdca01bd42fa46d167cdb398967b7293a7ad43ecaa10f49fa94ae0d`  
+		Last Modified: Fri, 04 Dec 2026 22:15:45 GMT  
 		Size: 817.3 KB (817341 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ed0ba36c707c467153d04489ebf2f47195354aa1f6aff2f56d68bba632edce2`  
-		Last Modified: Tue, 24 Nov 2026 08:14:29 GMT  
-		Size: 7.0 MB (6978969 bytes)  
+	-	`sha256:572faa5d824120be24ed2ac96a46ba4d0432eb28921d3fcea8687a91bb4f4b1b`  
+		Last Modified: Fri, 04 Dec 2026 22:52:33 GMT  
+		Size: 7.0 MB (6978986 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17-otp-25` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:6c7b34fa2925ceb23a5cddfe7995c3eeeb1f13a4c7da6c3222968c6d0b7107c6
+$ docker pull elixir@sha256:c285436f7ec1cdf61b7ccb3baa77ad95c8288134065d4441fdeac650c9ba3a83
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095206 bytes)**  
+-	Total Size: **23.1 MB (23095338 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:905cac1ae411996b0655160304f5e68ecc520c41f02583940b061676fd878c34`
+-	Image ID: `sha256:243b31e0236b67a15a039b1af494bf0c4752ad73125f0af9bd4c909c7e290548`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cc12fb81a1fdc1b79ee4a2764342a42141f23fb9a68869c33115b0c957eea4cd`  
-		Last Modified: Tue, 24 Nov 2026 08:14:29 GMT  
-		Size: 23.1 MB (23085150 bytes)  
+	-	`sha256:974359e44a65e3cfd9776f1dd43c4351be4e41c53f210a4291f6f0da3f0f49ca`  
+		Last Modified: Fri, 04 Dec 2026 22:52:34 GMT  
+		Size: 23.1 MB (23085280 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8de4611eb636b71f6274a6f84c4e6f036f9cd3ebba7077990c505f04652e8c9a`  
-		Last Modified: Tue, 24 Nov 2026 08:14:28 GMT  
-		Size: 10.1 KB (10056 bytes)  
+	-	`sha256:f3db814e5d4697a506e49b173464be20ce0e86ec59314c8141969d0d6d39c73e`  
+		Last Modified: Fri, 04 Dec 2026 22:52:33 GMT  
+		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.17-otp-25-alpine`
@@ -10001,7 +10001,7 @@ $ docker pull elixir@sha256:79534f2d4821ecba2c1286c286daa386d324303670cba9f5a470
 ## `elixir:1.17-otp-26`
 
 ```console
-$ docker pull elixir@sha256:dc72de6732ce164f4a3a287edc9612f3906f238c90044cb368f213485690c427
+$ docker pull elixir@sha256:80abfe7050be63bd56bc48346a96bd55cb268ecea1e01aa5db73cc97b0e16e09
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10321,13 +10321,13 @@ $ docker pull elixir@sha256:2ba61b67576ed9f990d42f93cda07de3aa1e4cb2a39a6313fed1
 ### `elixir:1.17-otp-26` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:2ff6ab98ac4c43ab1273b71ca7502f94b64c3834a4f2ff2a0f437ebc0aca491f
+$ docker pull elixir@sha256:fe267eca40fda9bef2e03bc44f5f76e802f106dd3c817c11f1db280baf761d47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **617.4 MB (617411667 bytes)**  
+-	Total Size: **617.8 MB (617834808 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b07d03f9a216c2f16b422f64e844228bbe84b4650539b1880c2333a9fccdfec`
+-	Image ID: `sha256:b4873968da78c4b83ecf740cad2ad85b3e6b74002b62a8bfa1905f347f7cf9e5`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -10337,27 +10337,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:17 GMT
+# Fri, 04 Dec 2026 22:52:07 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:17 GMT
+# Fri, 04 Dec 2026 22:52:07 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:17 GMT
+# Fri, 04 Dec 2026 22:52:07 GMT
 CMD ["iex"]
 ```
 
@@ -10374,49 +10374,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91484e21cc8f835cb0145d5331720ffb54eccb0be449d5c64f8d7ad37fcc73`  
-		Last Modified: Tue, 24 Nov 2026 08:14:50 GMT  
-		Size: 6.9 MB (6895105 bytes)  
+	-	`sha256:c8c1361bf0fa3730d9652b74175a4dbece667ddc02aa911b00745956df403ff1`  
+		Last Modified: Fri, 04 Dec 2026 22:52:32 GMT  
+		Size: 6.9 MB (6895119 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:9b637cc3d5349a3f4041aab68e3f0c4ca3e8dc2d40ac5f455be1b15410e1ec0a
+$ docker pull elixir@sha256:bb5ed32212e6d2bd8809bb8edbc70854d91cf80d6273b89c6773e3d98d361d41
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095201 bytes)**  
+-	Total Size: **23.1 MB (23095332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3c4c71ac6071747ed5062b7311a09ce30aaaaa57d8496eda35abc31573781493`
+-	Image ID: `sha256:9539729188ccf65ae1ae5b72a6b4dd81c57ba5ab395d13ff189af66d7fed30b4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a1982d035e4fbf15e4de157a235a6d63b688979e2be4a0a72f447509662a19f3`  
-		Last Modified: Tue, 24 Nov 2026 08:14:50 GMT  
-		Size: 23.1 MB (23085144 bytes)  
+	-	`sha256:a540339ad826b774dc75089e869ced5d9de4f29f99239736d31b3562085035eb`  
+		Last Modified: Fri, 04 Dec 2026 22:52:32 GMT  
+		Size: 23.1 MB (23085274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d668bc1184aea6238cf1b560787e6c375331f44d44baef5254678090165b7373`  
-		Last Modified: Tue, 24 Nov 2026 08:14:49 GMT  
-		Size: 10.1 KB (10057 bytes)  
+	-	`sha256:d963d4f14071381b4f503c208b5af83bb494d827a50677d269a5a76d41c677db`  
+		Last Modified: Fri, 04 Dec 2026 22:52:31 GMT  
+		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.17-otp-26-alpine`
@@ -11016,7 +11016,7 @@ $ docker pull elixir@sha256:c95ba5deaadb8f81b0bacdd280d58695ae275f0e2103df146130
 ## `elixir:1.17-otp-27`
 
 ```console
-$ docker pull elixir@sha256:0dcd5012ce7449eef13e92ae5dcd67094bedd71857b825d9a6076e9f51633b81
+$ docker pull elixir@sha256:7c80e476033c2148e943065033c2e7a44aca4a73d29060d33369dccd20da5c62
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11033,13 +11033,13 @@ $ docker pull elixir@sha256:0dcd5012ce7449eef13e92ae5dcd67094bedd71857b825d9a607
 ### `elixir:1.17-otp-27` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:9eada806f2c7ca5e7e55e956d6e4137d77c9a542ff04a7f15cd045cd57d5523a
+$ docker pull elixir@sha256:9cae60e1c22729b6760b8ee5fe1dd5bbba64c7049d4f6336df6831bf4db12a6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **626.3 MB (626281780 bytes)**  
+-	Total Size: **626.7 MB (626721507 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ec02638c3d181bdd60908a345870d1a0a720dbd2b121061227319a3809cf395`
+-	Image ID: `sha256:b3ebce5d6109d3e6caa310d856042bfffee125ecf9ea66882e2412104b88f201`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -11049,27 +11049,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:21 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:34 GMT
+# Fri, 04 Dec 2026 22:12:01 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 CMD ["iex"]
 ```
 
@@ -11086,48 +11086,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95ee520e653648a2abdfa82df41daf83c908a4d8e1f0ee157db639809457eef9`  
-		Last Modified: Tue, 24 Nov 2026 21:19:36 GMT  
-		Size: 269.6 MB (269639035 bytes)  
+	-	`sha256:603e40ed9b35a1e9e39af077c241aa71d686f6df7ae7bcb524ff4bea71817099`  
+		Last Modified: Fri, 04 Dec 2026 22:13:00 GMT  
+		Size: 269.6 MB (269634723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bf85d14488c4812b87cfd106cd5b15b64ef4ad5ffac8180c087c65468bf65e5`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
-		Size: 195.6 KB (195634 bytes)  
+	-	`sha256:be5aad353478d5ea4149c36573a1dca2544cf7345502ab9fe446463306489fae`  
+		Last Modified: Fri, 04 Dec 2026 22:12:54 GMT  
+		Size: 195.6 KB (195638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51e89ab81d64110eb31a2bf3cc771eeb6bc1327a7c570d1ecda12cb1506682cd`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
+	-	`sha256:31a1db53c78431840f6d3bd6a5bc8f2042a5a526dfd2b762aaae040e6bd9cabe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:55 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:608c14d95b4e79fd06200e387192d84f04241d6486a7b628ccf04c22dd1e306a`  
-		Last Modified: Tue, 24 Nov 2026 21:31:50 GMT  
-		Size: 6.9 MB (6895860 bytes)  
+	-	`sha256:e92eec7b4ec7208baff0b2d396e2cb2663f85a9c2b812b298304d23376444d8c`  
+		Last Modified: Fri, 04 Dec 2026 23:07:20 GMT  
+		Size: 6.9 MB (6895872 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:19e167a7c99f739aca472b8fff3dec85bea064a0459b0df83a0095368f84cee7
+$ docker pull elixir@sha256:5e5e53b291f2234653d3747ccbaf3c21a41bad1afc7538ef9bde6ca79e9b82eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23790566 bytes)**  
+-	Total Size: **23.8 MB (23790696 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a083ac663ea5bbf44ff2946032ea7de0e47bd0ad3e70086b769c92d9fb9b42d2`
+-	Image ID: `sha256:186d8bea621aac110cf91644e010114132d911686eabb26ee0da6161db45175a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:35b585a7ab561a22fb299ade2a26d2e0005a5920ea606e3aebadf93e9ab46be7`  
-		Last Modified: Tue, 24 Nov 2026 21:31:51 GMT  
-		Size: 23.8 MB (23779908 bytes)  
+	-	`sha256:22f9af8ba9e3c36d2d974e02c50519d5afcf81d5b19bac9426dec6e840bd1af0`  
+		Last Modified: Fri, 04 Dec 2026 23:07:20 GMT  
+		Size: 23.8 MB (23780038 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:40c19e42749e2992aabf10fbc7d302a50a50beacd861e2f9309c52926f6592c1`  
-		Last Modified: Tue, 24 Nov 2026 21:31:50 GMT  
+	-	`sha256:e04e82ad2cc7b1091e17c627af257ab5a16016c8d684cec6878aab41bf453092`  
+		Last Modified: Fri, 04 Dec 2026 23:07:19 GMT  
 		Size: 10.7 KB (10658 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11336,13 +11336,13 @@ $ docker pull elixir@sha256:6ba7d9e210187034f42eba69f859ba8893ac91af4c5869c74a7e
 ### `elixir:1.17-otp-27` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:38f12cbee6bd5ffafbc9126e005805090b99771fa2d240d3892081bf1409dac3
+$ docker pull elixir@sha256:49e8980f2ec7add64b0a4bd65e54e4324cc67530d9019490a4801647270342ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.0 MB (621005559 bytes)**  
+-	Total Size: **621.4 MB (621428339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:725d6f23d01aa36b34fd746c368f06110b9042d96f3dc6c5be327b96383e38be`
+-	Image ID: `sha256:802da82aeb28db6b8274dedcca4d2910512843723af4d5dd156e6e4a6ad5114e`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -11352,27 +11352,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 CMD ["iex"]
 ```
 
@@ -11389,49 +11389,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:513a79cc7b1a2d69fbca639e54c3e108352c770f06f7cb920ae47a05ce16189f`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 6.9 MB (6895903 bytes)  
+	-	`sha256:c5cd0d09cfbc84c10bc38c4d87d013d854420c9686f3c5d7b26b8298693c05d4`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 6.9 MB (6895864 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:817039e9a822edc7b4a8c603a24121d2df694d17c08188092499f6ac4cec241c
+$ docker pull elixir@sha256:b87975e4a65de6e5e2276457db9c2590e5869c055993030be43f991d62dcfbe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23758212 bytes)**  
+-	Total Size: **23.8 MB (23758343 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:24d6e100ac188ff2369d771e417da2ef08cab40ec67fc892c97f3feafb447af8`
+-	Image ID: `sha256:278ab14ef76d90ba4753d0d0a02c6c9e2ff6ac04c453f442a0405f3815db0bac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:887ac53ef27ba85a179e19278aed2b62c1387f57a6ea4a2c37011f214e2aec9a`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 23.7 MB (23747587 bytes)  
+	-	`sha256:c5877cf9a34c0118023b5067f2dc51819e0737fdc8b8a2457489d47e53340049`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 23.7 MB (23747717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0c4cda57ff594725406fafd98cb987098e6eccc8f0120080b17bdca5e3618c1b`  
-		Last Modified: Tue, 24 Nov 2026 21:23:09 GMT  
-		Size: 10.6 KB (10625 bytes)  
+	-	`sha256:3a49db4171fc13c2454c676bc4468497d5cfcd554b156090df45db8b7f3dff3a`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 10.6 KB (10626 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.17-otp-27-alpine`
@@ -12324,7 +12324,7 @@ $ docker pull elixir@sha256:b309278d82a34a80d5889e080663a5a266341c13e9263867fa2a
 ## `elixir:1.17.3`
 
 ```console
-$ docker pull elixir@sha256:0dcd5012ce7449eef13e92ae5dcd67094bedd71857b825d9a6076e9f51633b81
+$ docker pull elixir@sha256:7c80e476033c2148e943065033c2e7a44aca4a73d29060d33369dccd20da5c62
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12341,13 +12341,13 @@ $ docker pull elixir@sha256:0dcd5012ce7449eef13e92ae5dcd67094bedd71857b825d9a607
 ### `elixir:1.17.3` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:9eada806f2c7ca5e7e55e956d6e4137d77c9a542ff04a7f15cd045cd57d5523a
+$ docker pull elixir@sha256:9cae60e1c22729b6760b8ee5fe1dd5bbba64c7049d4f6336df6831bf4db12a6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **626.3 MB (626281780 bytes)**  
+-	Total Size: **626.7 MB (626721507 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ec02638c3d181bdd60908a345870d1a0a720dbd2b121061227319a3809cf395`
+-	Image ID: `sha256:b3ebce5d6109d3e6caa310d856042bfffee125ecf9ea66882e2412104b88f201`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -12357,27 +12357,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:21 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:34 GMT
+# Fri, 04 Dec 2026 22:12:01 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 CMD ["iex"]
 ```
 
@@ -12394,48 +12394,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95ee520e653648a2abdfa82df41daf83c908a4d8e1f0ee157db639809457eef9`  
-		Last Modified: Tue, 24 Nov 2026 21:19:36 GMT  
-		Size: 269.6 MB (269639035 bytes)  
+	-	`sha256:603e40ed9b35a1e9e39af077c241aa71d686f6df7ae7bcb524ff4bea71817099`  
+		Last Modified: Fri, 04 Dec 2026 22:13:00 GMT  
+		Size: 269.6 MB (269634723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bf85d14488c4812b87cfd106cd5b15b64ef4ad5ffac8180c087c65468bf65e5`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
-		Size: 195.6 KB (195634 bytes)  
+	-	`sha256:be5aad353478d5ea4149c36573a1dca2544cf7345502ab9fe446463306489fae`  
+		Last Modified: Fri, 04 Dec 2026 22:12:54 GMT  
+		Size: 195.6 KB (195638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51e89ab81d64110eb31a2bf3cc771eeb6bc1327a7c570d1ecda12cb1506682cd`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
+	-	`sha256:31a1db53c78431840f6d3bd6a5bc8f2042a5a526dfd2b762aaae040e6bd9cabe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:55 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:608c14d95b4e79fd06200e387192d84f04241d6486a7b628ccf04c22dd1e306a`  
-		Last Modified: Tue, 24 Nov 2026 21:31:50 GMT  
-		Size: 6.9 MB (6895860 bytes)  
+	-	`sha256:e92eec7b4ec7208baff0b2d396e2cb2663f85a9c2b812b298304d23376444d8c`  
+		Last Modified: Fri, 04 Dec 2026 23:07:20 GMT  
+		Size: 6.9 MB (6895872 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17.3` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:19e167a7c99f739aca472b8fff3dec85bea064a0459b0df83a0095368f84cee7
+$ docker pull elixir@sha256:5e5e53b291f2234653d3747ccbaf3c21a41bad1afc7538ef9bde6ca79e9b82eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23790566 bytes)**  
+-	Total Size: **23.8 MB (23790696 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a083ac663ea5bbf44ff2946032ea7de0e47bd0ad3e70086b769c92d9fb9b42d2`
+-	Image ID: `sha256:186d8bea621aac110cf91644e010114132d911686eabb26ee0da6161db45175a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:35b585a7ab561a22fb299ade2a26d2e0005a5920ea606e3aebadf93e9ab46be7`  
-		Last Modified: Tue, 24 Nov 2026 21:31:51 GMT  
-		Size: 23.8 MB (23779908 bytes)  
+	-	`sha256:22f9af8ba9e3c36d2d974e02c50519d5afcf81d5b19bac9426dec6e840bd1af0`  
+		Last Modified: Fri, 04 Dec 2026 23:07:20 GMT  
+		Size: 23.8 MB (23780038 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:40c19e42749e2992aabf10fbc7d302a50a50beacd861e2f9309c52926f6592c1`  
-		Last Modified: Tue, 24 Nov 2026 21:31:50 GMT  
+	-	`sha256:e04e82ad2cc7b1091e17c627af257ab5a16016c8d684cec6878aab41bf453092`  
+		Last Modified: Fri, 04 Dec 2026 23:07:19 GMT  
 		Size: 10.7 KB (10658 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -12644,13 +12644,13 @@ $ docker pull elixir@sha256:6ba7d9e210187034f42eba69f859ba8893ac91af4c5869c74a7e
 ### `elixir:1.17.3` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:38f12cbee6bd5ffafbc9126e005805090b99771fa2d240d3892081bf1409dac3
+$ docker pull elixir@sha256:49e8980f2ec7add64b0a4bd65e54e4324cc67530d9019490a4801647270342ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.0 MB (621005559 bytes)**  
+-	Total Size: **621.4 MB (621428339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:725d6f23d01aa36b34fd746c368f06110b9042d96f3dc6c5be327b96383e38be`
+-	Image ID: `sha256:802da82aeb28db6b8274dedcca4d2910512843723af4d5dd156e6e4a6ad5114e`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -12660,27 +12660,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 CMD ["iex"]
 ```
 
@@ -12697,49 +12697,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:513a79cc7b1a2d69fbca639e54c3e108352c770f06f7cb920ae47a05ce16189f`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 6.9 MB (6895903 bytes)  
+	-	`sha256:c5cd0d09cfbc84c10bc38c4d87d013d854420c9686f3c5d7b26b8298693c05d4`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 6.9 MB (6895864 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17.3` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:817039e9a822edc7b4a8c603a24121d2df694d17c08188092499f6ac4cec241c
+$ docker pull elixir@sha256:b87975e4a65de6e5e2276457db9c2590e5869c055993030be43f991d62dcfbe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23758212 bytes)**  
+-	Total Size: **23.8 MB (23758343 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:24d6e100ac188ff2369d771e417da2ef08cab40ec67fc892c97f3feafb447af8`
+-	Image ID: `sha256:278ab14ef76d90ba4753d0d0a02c6c9e2ff6ac04c453f442a0405f3815db0bac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:887ac53ef27ba85a179e19278aed2b62c1387f57a6ea4a2c37011f214e2aec9a`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 23.7 MB (23747587 bytes)  
+	-	`sha256:c5877cf9a34c0118023b5067f2dc51819e0737fdc8b8a2457489d47e53340049`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 23.7 MB (23747717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0c4cda57ff594725406fafd98cb987098e6eccc8f0120080b17bdca5e3618c1b`  
-		Last Modified: Tue, 24 Nov 2026 21:23:09 GMT  
-		Size: 10.6 KB (10625 bytes)  
+	-	`sha256:3a49db4171fc13c2454c676bc4468497d5cfcd554b156090df45db8b7f3dff3a`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 10.6 KB (10626 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.17.3-alpine`
@@ -13046,7 +13046,7 @@ $ docker pull elixir@sha256:2f5dabb5ddabbd30156dcd821352aa26365d4f7ec6598462b1fb
 ## `elixir:1.17.3-otp-25`
 
 ```console
-$ docker pull elixir@sha256:8124f7b2e029a0dc67c5b959faf91d5fee87e391ede9b2d895be61fc78b19943
+$ docker pull elixir@sha256:4d28da57b33fef0f99fa9202a9e1f6d182e8ffcf6d0fbdcfa25c6adf475e1c59
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13366,13 +13366,13 @@ $ docker pull elixir@sha256:79c8be14726716ae59c9fb406b79a9211384a30f5838ea1362fa
 ### `elixir:1.17.3-otp-25` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:ce5ddd3eb736a317bf6a78e7eb9c4eb7c76dca78a09cd7cfe951babb6ac79f2b
+$ docker pull elixir@sha256:88477e3300b47ba49947b7410d84dd4a94aca7f2c6f4f4a94590927649922b82
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.7 MB (621697525 bytes)**  
+-	Total Size: **622.1 MB (622125111 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a26749f501ca99b6742d87271bd769b74860e20c4aa55609280e1c8cb0fd9f47`
+-	Image ID: `sha256:1beefab30226f35b0f9bda40a18e3c614bc31e0e43f8a94245f0c52c576328d9`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -13382,27 +13382,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV OTP_VERSION=25.3.2.21 REBAR3_VERSION=3.24.0
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 LABEL org.opencontainers.image.version=25.3.2.21
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="6761432927a9be4f5c13c4019acd6fa3d2f4363198f790947328023aece1986f" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:47 GMT
+# Fri, 04 Dec 2026 22:14:40 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:06 GMT
+# Fri, 04 Dec 2026 22:14:59 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="391b0eaa2825bb427fef1e55a0d166493059175f57a33b00346b84a20398216c" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:03 GMT
+# Fri, 04 Dec 2026 22:52:06 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:03 GMT
+# Fri, 04 Dec 2026 22:52:06 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:03 GMT
+# Fri, 04 Dec 2026 22:52:06 GMT
 CMD ["iex"]
 ```
 
@@ -13419,49 +13419,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0207900796a2a4a589f5e1f2cd7f9e056db5bdaab66fd81c69249a58060afca`  
-		Last Modified: Tue, 24 Nov 2026 07:18:59 GMT  
-		Size: 262.4 MB (262395036 bytes)  
+	-	`sha256:c425de5ec63be1676a3ec247b721438d032ba27431763b226d246564d5c4bfb9`  
+		Last Modified: Fri, 04 Dec 2026 22:15:51 GMT  
+		Size: 262.4 MB (262396331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7feb76b892f51966aede77f4fb20a2347178a86ac8e8cb3e8a6bfd2952debc9c`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
-		Size: 198.6 KB (198560 bytes)  
+	-	`sha256:5085e5a2f851e2099c576a2ecd536c86bf9c787985203fcaa9288d8aa074755c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
+		Size: 198.5 KB (198549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:486009b0a18fb6eab77eeffeca2b181c53b7071bb8d4312aea7a6579a336b15f`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
+	-	`sha256:c4bf44678fdca01bd42fa46d167cdb398967b7293a7ad43ecaa10f49fa94ae0d`  
+		Last Modified: Fri, 04 Dec 2026 22:15:45 GMT  
 		Size: 817.3 KB (817341 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ed0ba36c707c467153d04489ebf2f47195354aa1f6aff2f56d68bba632edce2`  
-		Last Modified: Tue, 24 Nov 2026 08:14:29 GMT  
-		Size: 7.0 MB (6978969 bytes)  
+	-	`sha256:572faa5d824120be24ed2ac96a46ba4d0432eb28921d3fcea8687a91bb4f4b1b`  
+		Last Modified: Fri, 04 Dec 2026 22:52:33 GMT  
+		Size: 7.0 MB (6978986 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17.3-otp-25` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:6c7b34fa2925ceb23a5cddfe7995c3eeeb1f13a4c7da6c3222968c6d0b7107c6
+$ docker pull elixir@sha256:c285436f7ec1cdf61b7ccb3baa77ad95c8288134065d4441fdeac650c9ba3a83
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095206 bytes)**  
+-	Total Size: **23.1 MB (23095338 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:905cac1ae411996b0655160304f5e68ecc520c41f02583940b061676fd878c34`
+-	Image ID: `sha256:243b31e0236b67a15a039b1af494bf0c4752ad73125f0af9bd4c909c7e290548`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cc12fb81a1fdc1b79ee4a2764342a42141f23fb9a68869c33115b0c957eea4cd`  
-		Last Modified: Tue, 24 Nov 2026 08:14:29 GMT  
-		Size: 23.1 MB (23085150 bytes)  
+	-	`sha256:974359e44a65e3cfd9776f1dd43c4351be4e41c53f210a4291f6f0da3f0f49ca`  
+		Last Modified: Fri, 04 Dec 2026 22:52:34 GMT  
+		Size: 23.1 MB (23085280 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8de4611eb636b71f6274a6f84c4e6f036f9cd3ebba7077990c505f04652e8c9a`  
-		Last Modified: Tue, 24 Nov 2026 08:14:28 GMT  
-		Size: 10.1 KB (10056 bytes)  
+	-	`sha256:f3db814e5d4697a506e49b173464be20ce0e86ec59314c8141969d0d6d39c73e`  
+		Last Modified: Fri, 04 Dec 2026 22:52:33 GMT  
+		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.17.3-otp-25-alpine`
@@ -14061,7 +14061,7 @@ $ docker pull elixir@sha256:79534f2d4821ecba2c1286c286daa386d324303670cba9f5a470
 ## `elixir:1.17.3-otp-26`
 
 ```console
-$ docker pull elixir@sha256:dc72de6732ce164f4a3a287edc9612f3906f238c90044cb368f213485690c427
+$ docker pull elixir@sha256:80abfe7050be63bd56bc48346a96bd55cb268ecea1e01aa5db73cc97b0e16e09
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14381,13 +14381,13 @@ $ docker pull elixir@sha256:2ba61b67576ed9f990d42f93cda07de3aa1e4cb2a39a6313fed1
 ### `elixir:1.17.3-otp-26` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:2ff6ab98ac4c43ab1273b71ca7502f94b64c3834a4f2ff2a0f437ebc0aca491f
+$ docker pull elixir@sha256:fe267eca40fda9bef2e03bc44f5f76e802f106dd3c817c11f1db280baf761d47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **617.4 MB (617411667 bytes)**  
+-	Total Size: **617.8 MB (617834808 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b07d03f9a216c2f16b422f64e844228bbe84b4650539b1880c2333a9fccdfec`
+-	Image ID: `sha256:b4873968da78c4b83ecf740cad2ad85b3e6b74002b62a8bfa1905f347f7cf9e5`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -14397,27 +14397,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:14:17 GMT
+# Fri, 04 Dec 2026 22:52:07 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:14:17 GMT
+# Fri, 04 Dec 2026 22:52:07 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:14:17 GMT
+# Fri, 04 Dec 2026 22:52:07 GMT
 CMD ["iex"]
 ```
 
@@ -14434,49 +14434,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91484e21cc8f835cb0145d5331720ffb54eccb0be449d5c64f8d7ad37fcc73`  
-		Last Modified: Tue, 24 Nov 2026 08:14:50 GMT  
-		Size: 6.9 MB (6895105 bytes)  
+	-	`sha256:c8c1361bf0fa3730d9652b74175a4dbece667ddc02aa911b00745956df403ff1`  
+		Last Modified: Fri, 04 Dec 2026 22:52:32 GMT  
+		Size: 6.9 MB (6895119 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17.3-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:9b637cc3d5349a3f4041aab68e3f0c4ca3e8dc2d40ac5f455be1b15410e1ec0a
+$ docker pull elixir@sha256:bb5ed32212e6d2bd8809bb8edbc70854d91cf80d6273b89c6773e3d98d361d41
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095201 bytes)**  
+-	Total Size: **23.1 MB (23095332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3c4c71ac6071747ed5062b7311a09ce30aaaaa57d8496eda35abc31573781493`
+-	Image ID: `sha256:9539729188ccf65ae1ae5b72a6b4dd81c57ba5ab395d13ff189af66d7fed30b4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a1982d035e4fbf15e4de157a235a6d63b688979e2be4a0a72f447509662a19f3`  
-		Last Modified: Tue, 24 Nov 2026 08:14:50 GMT  
-		Size: 23.1 MB (23085144 bytes)  
+	-	`sha256:a540339ad826b774dc75089e869ced5d9de4f29f99239736d31b3562085035eb`  
+		Last Modified: Fri, 04 Dec 2026 22:52:32 GMT  
+		Size: 23.1 MB (23085274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d668bc1184aea6238cf1b560787e6c375331f44d44baef5254678090165b7373`  
-		Last Modified: Tue, 24 Nov 2026 08:14:49 GMT  
-		Size: 10.1 KB (10057 bytes)  
+	-	`sha256:d963d4f14071381b4f503c208b5af83bb494d827a50677d269a5a76d41c677db`  
+		Last Modified: Fri, 04 Dec 2026 22:52:31 GMT  
+		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.17.3-otp-26-alpine`
@@ -15076,7 +15076,7 @@ $ docker pull elixir@sha256:c95ba5deaadb8f81b0bacdd280d58695ae275f0e2103df146130
 ## `elixir:1.17.3-otp-27`
 
 ```console
-$ docker pull elixir@sha256:0dcd5012ce7449eef13e92ae5dcd67094bedd71857b825d9a6076e9f51633b81
+$ docker pull elixir@sha256:7c80e476033c2148e943065033c2e7a44aca4a73d29060d33369dccd20da5c62
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15093,13 +15093,13 @@ $ docker pull elixir@sha256:0dcd5012ce7449eef13e92ae5dcd67094bedd71857b825d9a607
 ### `elixir:1.17.3-otp-27` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:9eada806f2c7ca5e7e55e956d6e4137d77c9a542ff04a7f15cd045cd57d5523a
+$ docker pull elixir@sha256:9cae60e1c22729b6760b8ee5fe1dd5bbba64c7049d4f6336df6831bf4db12a6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **626.3 MB (626281780 bytes)**  
+-	Total Size: **626.7 MB (626721507 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ec02638c3d181bdd60908a345870d1a0a720dbd2b121061227319a3809cf395`
+-	Image ID: `sha256:b3ebce5d6109d3e6caa310d856042bfffee125ecf9ea66882e2412104b88f201`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -15109,27 +15109,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:21 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:34 GMT
+# Fri, 04 Dec 2026 22:12:01 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:31:19 GMT
+# Fri, 04 Dec 2026 23:06:57 GMT
 CMD ["iex"]
 ```
 
@@ -15146,48 +15146,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95ee520e653648a2abdfa82df41daf83c908a4d8e1f0ee157db639809457eef9`  
-		Last Modified: Tue, 24 Nov 2026 21:19:36 GMT  
-		Size: 269.6 MB (269639035 bytes)  
+	-	`sha256:603e40ed9b35a1e9e39af077c241aa71d686f6df7ae7bcb524ff4bea71817099`  
+		Last Modified: Fri, 04 Dec 2026 22:13:00 GMT  
+		Size: 269.6 MB (269634723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bf85d14488c4812b87cfd106cd5b15b64ef4ad5ffac8180c087c65468bf65e5`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
-		Size: 195.6 KB (195634 bytes)  
+	-	`sha256:be5aad353478d5ea4149c36573a1dca2544cf7345502ab9fe446463306489fae`  
+		Last Modified: Fri, 04 Dec 2026 22:12:54 GMT  
+		Size: 195.6 KB (195638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51e89ab81d64110eb31a2bf3cc771eeb6bc1327a7c570d1ecda12cb1506682cd`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
+	-	`sha256:31a1db53c78431840f6d3bd6a5bc8f2042a5a526dfd2b762aaae040e6bd9cabe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:55 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:608c14d95b4e79fd06200e387192d84f04241d6486a7b628ccf04c22dd1e306a`  
-		Last Modified: Tue, 24 Nov 2026 21:31:50 GMT  
-		Size: 6.9 MB (6895860 bytes)  
+	-	`sha256:e92eec7b4ec7208baff0b2d396e2cb2663f85a9c2b812b298304d23376444d8c`  
+		Last Modified: Fri, 04 Dec 2026 23:07:20 GMT  
+		Size: 6.9 MB (6895872 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17.3-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:19e167a7c99f739aca472b8fff3dec85bea064a0459b0df83a0095368f84cee7
+$ docker pull elixir@sha256:5e5e53b291f2234653d3747ccbaf3c21a41bad1afc7538ef9bde6ca79e9b82eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23790566 bytes)**  
+-	Total Size: **23.8 MB (23790696 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a083ac663ea5bbf44ff2946032ea7de0e47bd0ad3e70086b769c92d9fb9b42d2`
+-	Image ID: `sha256:186d8bea621aac110cf91644e010114132d911686eabb26ee0da6161db45175a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:35b585a7ab561a22fb299ade2a26d2e0005a5920ea606e3aebadf93e9ab46be7`  
-		Last Modified: Tue, 24 Nov 2026 21:31:51 GMT  
-		Size: 23.8 MB (23779908 bytes)  
+	-	`sha256:22f9af8ba9e3c36d2d974e02c50519d5afcf81d5b19bac9426dec6e840bd1af0`  
+		Last Modified: Fri, 04 Dec 2026 23:07:20 GMT  
+		Size: 23.8 MB (23780038 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:40c19e42749e2992aabf10fbc7d302a50a50beacd861e2f9309c52926f6592c1`  
-		Last Modified: Tue, 24 Nov 2026 21:31:50 GMT  
+	-	`sha256:e04e82ad2cc7b1091e17c627af257ab5a16016c8d684cec6878aab41bf453092`  
+		Last Modified: Fri, 04 Dec 2026 23:07:19 GMT  
 		Size: 10.7 KB (10658 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -15396,13 +15396,13 @@ $ docker pull elixir@sha256:6ba7d9e210187034f42eba69f859ba8893ac91af4c5869c74a7e
 ### `elixir:1.17.3-otp-27` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:38f12cbee6bd5ffafbc9126e005805090b99771fa2d240d3892081bf1409dac3
+$ docker pull elixir@sha256:49e8980f2ec7add64b0a4bd65e54e4324cc67530d9019490a4801647270342ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.0 MB (621005559 bytes)**  
+-	Total Size: **621.4 MB (621428339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:725d6f23d01aa36b34fd746c368f06110b9042d96f3dc6c5be327b96383e38be`
+-	Image ID: `sha256:802da82aeb28db6b8274dedcca4d2910512843723af4d5dd156e6e4a6ad5114e`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -15412,27 +15412,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 ENV ELIXIR_VERSION=v1.17.3 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6116c14d5e61ec301240cebeacbf9e97125a4d45cd9071e65e0b958d5ebf3890" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:37 GMT
+# Fri, 04 Dec 2026 22:51:42 GMT
 CMD ["iex"]
 ```
 
@@ -15449,49 +15449,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:513a79cc7b1a2d69fbca639e54c3e108352c770f06f7cb920ae47a05ce16189f`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 6.9 MB (6895903 bytes)  
+	-	`sha256:c5cd0d09cfbc84c10bc38c4d87d013d854420c9686f3c5d7b26b8298693c05d4`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 6.9 MB (6895864 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.17.3-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:817039e9a822edc7b4a8c603a24121d2df694d17c08188092499f6ac4cec241c
+$ docker pull elixir@sha256:b87975e4a65de6e5e2276457db9c2590e5869c055993030be43f991d62dcfbe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23758212 bytes)**  
+-	Total Size: **23.8 MB (23758343 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:24d6e100ac188ff2369d771e417da2ef08cab40ec67fc892c97f3feafb447af8`
+-	Image ID: `sha256:278ab14ef76d90ba4753d0d0a02c6c9e2ff6ac04c453f442a0405f3815db0bac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:887ac53ef27ba85a179e19278aed2b62c1387f57a6ea4a2c37011f214e2aec9a`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 23.7 MB (23747587 bytes)  
+	-	`sha256:c5877cf9a34c0118023b5067f2dc51819e0737fdc8b8a2457489d47e53340049`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 23.7 MB (23747717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0c4cda57ff594725406fafd98cb987098e6eccc8f0120080b17bdca5e3618c1b`  
-		Last Modified: Tue, 24 Nov 2026 21:23:09 GMT  
-		Size: 10.6 KB (10625 bytes)  
+	-	`sha256:3a49db4171fc13c2454c676bc4468497d5cfcd554b156090df45db8b7f3dff3a`  
+		Last Modified: Fri, 04 Dec 2026 22:52:08 GMT  
+		Size: 10.6 KB (10626 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.17.3-otp-27-alpine`
@@ -16384,7 +16384,7 @@ $ docker pull elixir@sha256:b309278d82a34a80d5889e080663a5a266341c13e9263867fa2a
 ## `elixir:1.18`
 
 ```console
-$ docker pull elixir@sha256:6aff289bc053eadc3dfd50e44d3fb4030af9100af748c09e9461dd2a177cb5aa
+$ docker pull elixir@sha256:cc9e81d80dceb2b68334048f83ad4a6bc8591042ec31f2872a73deac215e1ba6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16401,13 +16401,13 @@ $ docker pull elixir@sha256:6aff289bc053eadc3dfd50e44d3fb4030af9100af748c09e9461
 ### `elixir:1.18` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:78d674b51583a47d792b9a68ecd02caec989589f40b9c8ce59c9386fb6f60201
+$ docker pull elixir@sha256:0f432b786fba57778f0cb29df9e9923f7e62ed48c9f249ed18c7fc5fe47eb762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669264422 bytes)**  
+-	Total Size: **674.8 MB (674825723 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:51ddcdd55b3b15fa7015c52e5ee15ce50293049f6e80e4edb86760b583f4e72c`
+-	Image ID: `sha256:f387bbcee2b50fa2dabbad5ef2c7725a54bcb409a797b3c4bc2d2f08dda5da2b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -16417,27 +16417,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 CMD ["iex"]
 ```
 
@@ -16454,49 +16454,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38d3124012077904014f2d55bdfa2561feadc254142a7d38f3ca6458bfd3641d`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 7.4 MB (7444373 bytes)  
+	-	`sha256:d327b81ed7ba8a13895a5ea3fd665f792eed8fbf4c6f031a783380fdc950e651`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 7.4 MB (7444576 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:6c740144161e4781834761e7cf9cbcbc306f309df0bbfacad3fb6c6b865a1df6
+$ docker pull elixir@sha256:5da283552afaa01c9d6c5ac89fcaf9ba18e6df2d97a950bdddb8c04b84ec542d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21961259 bytes)**  
+-	Total Size: **22.0 MB (21961322 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:032d4e2de5aa9ce0b059103381340c17b2018b707972e6d3db0dc131812b4c5c`
+-	Image ID: `sha256:e74e6b69c95caef08cafb72384eedcedcd96c498348e196a9362513ef7dc94de`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e373c125aefdaf74f04361911e9c0a36c61eee8e0478bce9044f3cd525cbee8b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 22.0 MB (21950603 bytes)  
+	-	`sha256:2f2f0c3ca6f268480857a72d9e6771113d8811973fd55f477835d07439f439ce`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 22.0 MB (21950665 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aacc45f0d619a0c2672a4e2d3d72611d43cc7f89102fb6e8724437ded7487d0c`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 10.7 KB (10656 bytes)  
+	-	`sha256:0023739cf6b540efd1596c4f5c4511155dc84c1f7de296628fa6999e8cdc685b`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 10.7 KB (10657 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `elixir:1.18` - linux; arm variant v7
@@ -16704,13 +16704,13 @@ $ docker pull elixir@sha256:d63f8d81c8c653ec01f3cdd294120a37149a03c4ae708903065c
 ### `elixir:1.18` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:4eda62083c25d65c5f2079a43d97abdc43c4b02bb7fee4b767654e2592de5d7b
+$ docker pull elixir@sha256:6ca5a67c2d8a21b8da909e3a3078c14729eaf244c23aec9066ceaa792aeb1581
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.1 MB (672099702 bytes)**  
+-	Total Size: **677.6 MB (677608310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd40faec86618adea56c7e0c55d128327ea30a7be2ada3a9774f6b7ddd96ec17`
+-	Image ID: `sha256:0498e5839b8011e930b12e93327af81b1729aabe8a1847737db25409f07caf9b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -16720,27 +16720,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 CMD ["iex"]
 ```
 
@@ -16757,48 +16757,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffeed737b92861461cbb588ee22524a6beadac30057e22034a12e3d885a4eac0`  
-		Last Modified: Tue, 24 Nov 2026 21:23:16 GMT  
-		Size: 7.4 MB (7444518 bytes)  
+	-	`sha256:1529762c3aacdbd20f286dd23dfbcf661d34234803776ff4620fd0fc8270e2df`  
+		Last Modified: Fri, 04 Dec 2026 22:51:45 GMT  
+		Size: 7.4 MB (7444520 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:cbbc8fd1c1bfa81473eb55831408581a85f73d5bcad123b51ecbd0bb16d44f4a
+$ docker pull elixir@sha256:0fdd5d3ec9fc57c47cd8882e7cf0c511ddacc02c1fce71c1fffb905abe97126a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21929258 bytes)**  
+-	Total Size: **21.9 MB (21929320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bad6fadfea30f8b418fef949ca95ce54766c2b4d3e2852242604a87bff81c4be`
+-	Image ID: `sha256:6a36a450063e6bc65c915882786df615adfe00d1a4b7a60c00c76f0602e7e462`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8644c1d8d434047010b86e971c055e58c3401b498d18cd2dbcf2d2e48f2632c6`  
-		Last Modified: Tue, 24 Nov 2026 21:23:16 GMT  
-		Size: 21.9 MB (21918633 bytes)  
+	-	`sha256:34ce66706994d37288bc75b2c3bc17b03304b6ed2a3b63048c2c473633bacec5`  
+		Last Modified: Fri, 04 Dec 2026 22:51:45 GMT  
+		Size: 21.9 MB (21918695 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b1019ade891259ceac297f7971ea5400b09f99a5e9fc1d750c7348de73ee2f1`  
-		Last Modified: Tue, 24 Nov 2026 21:23:15 GMT  
+	-	`sha256:0ea2c1f9b2a17d888ede921315a6c44b4eded3f0fef35b2df8e4f36af0a732cd`  
+		Last Modified: Fri, 04 Dec 2026 22:51:44 GMT  
 		Size: 10.6 KB (10625 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -17106,7 +17106,7 @@ $ docker pull elixir@sha256:a7819862898f6fd8bfdc7066d314e7e6fa3d8377269b859e197b
 ## `elixir:1.18-otp-25`
 
 ```console
-$ docker pull elixir@sha256:d04b5aab89d1cee79375baa73cbef3e42b628fc5a2c8c45cf353a374ecd61467
+$ docker pull elixir@sha256:46634d7256599f36a86fdf695550beee43c346f1dc079ef881a24e81f51a2017
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17123,13 +17123,13 @@ $ docker pull elixir@sha256:d04b5aab89d1cee79375baa73cbef3e42b628fc5a2c8c45cf353
 ### `elixir:1.18-otp-25` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:84a443bfdc50ec1888011aaf98f3d540504db302b6c75ae274efac381be8f6e5
+$ docker pull elixir@sha256:e74e9fc29ccb43a21fc62b2499ae6b697ed3a96a34987eb81d23c0321d641913
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **625.9 MB (625934975 bytes)**  
+-	Total Size: **626.4 MB (626389372 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2137ad228c52d3d384038de19cdd3f3cff48f580777c75cec03b495516730a4e`
+-	Image ID: `sha256:e017c58004ec7b8d148db7177737a3b54f59dc30ff005722b8695eec8c4f2b76`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -17139,27 +17139,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:38 GMT
 ENV OTP_VERSION=25.3.2.21 REBAR3_VERSION=3.24.0
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 22:14:38 GMT
 LABEL org.opencontainers.image.version=25.3.2.21
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 22:14:38 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="6761432927a9be4f5c13c4019acd6fa3d2f4363198f790947328023aece1986f" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 22:14:38 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 22:14:38 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:22 GMT
+# Fri, 04 Dec 2026 22:14:40 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:17:32 GMT
+# Fri, 04 Dec 2026 22:14:50 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="391b0eaa2825bb427fef1e55a0d166493059175f57a33b00346b84a20398216c" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:20:18 GMT
+# Fri, 04 Dec 2026 23:07:09 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:20:18 GMT
+# Fri, 04 Dec 2026 23:07:09 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:20:18 GMT
+# Fri, 04 Dec 2026 23:07:09 GMT
 CMD ["iex"]
 ```
 
@@ -17176,48 +17176,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3c7b907f1d7ee7984b147979f560cbaedf47623af3083a27a32629a3dce3d80`  
-		Last Modified: Tue, 24 Nov 2026 07:18:23 GMT  
-		Size: 268.7 MB (268655766 bytes)  
+	-	`sha256:181e8ca482e4d251a5c3a9551f81aadc7172c70b9738d467af58fd31188707ab`  
+		Last Modified: Fri, 04 Dec 2026 22:15:44 GMT  
+		Size: 268.7 MB (268666051 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1981967548d2b76c200ac284c9a39c06096b3fe56e6dabe09c4dc2c39cba811`  
-		Last Modified: Tue, 24 Nov 2026 07:18:18 GMT  
-		Size: 198.6 KB (198558 bytes)  
+	-	`sha256:5085e5a2f851e2099c576a2ecd536c86bf9c787985203fcaa9288d8aa074755c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
+		Size: 198.5 KB (198549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d70fdaaef68452d56f247c31b1b199b258261a20ecd307ac6cbf5ec895dd79fe`  
-		Last Modified: Tue, 24 Nov 2026 07:18:18 GMT  
+	-	`sha256:ead7f4cb40b6a6a32af8c3b90b0be6145d2a54b2a9c44e4cf08a047a08f378bf`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
 		Size: 817.3 KB (817338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201af6802213d5c7b073dcbbaae41dd90eabc9abc920a63387a48474e06740c3`  
-		Last Modified: Tue, 24 Nov 2026 08:20:48 GMT  
-		Size: 7.5 MB (7546495 bytes)  
+	-	`sha256:563c0ffe3538f30b91af6c615c2858052fa712facfa5129dfe76621f464d7da9`  
+		Last Modified: Fri, 04 Dec 2026 23:07:39 GMT  
+		Size: 7.5 MB (7546593 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18-otp-25` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:027da43b3508608022f857a913ec1797593daefa496d2fa58aebeb035cf33312
+$ docker pull elixir@sha256:de4cca3387c221cad53a17424b17c639360e2dd5b3b5b3081ec1a4972926cec2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23127521 bytes)**  
+-	Total Size: **23.1 MB (23127651 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8334b8fd02e309c2bf631bf0aadd5be9229cd90be1068566f0a09937ed95a626`
+-	Image ID: `sha256:15e09f327b84f6221e5f6e236473453f71e781a98b7ed52b29469067f586599c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ae259ca843d1d298f4a6026dcadd3f6e0a94999757596d4653eb582ed344a552`  
-		Last Modified: Tue, 24 Nov 2026 08:20:48 GMT  
-		Size: 23.1 MB (23117441 bytes)  
+	-	`sha256:fddfc13b810918c92e8d64a27cc6849568a532362b6baa801d0962eb4e5b55b3`  
+		Last Modified: Fri, 04 Dec 2026 23:07:39 GMT  
+		Size: 23.1 MB (23117571 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ed9478b4c8a734189a5955db7f4f373e20f104e72f168d4ee816ad667fe95169`  
-		Last Modified: Tue, 24 Nov 2026 08:20:48 GMT  
+	-	`sha256:51079f44a11d36adeb951cfb4d184a0c760c0af723e22931912424e2f9987e58`  
+		Last Modified: Fri, 04 Dec 2026 23:07:39 GMT  
 		Size: 10.1 KB (10080 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -17426,13 +17426,13 @@ $ docker pull elixir@sha256:66c15d61ecab98726ff3e5753dc98539460982d363817b68ceaa
 ### `elixir:1.18-otp-25` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:4f8a1f93204cfc2ff595d9916f95275cc1945ec1885395e5496d9f3ed7de81c4
+$ docker pull elixir@sha256:322d0bbe1d7cb4f70ae233cf9922774b333f4e42b0c0e8915670e9d6bec7e21b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **622.3 MB (622265116 bytes)**  
+-	Total Size: **622.7 MB (622692639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:669af176276fbe5538690f5b610691a87256828547d0f23b10a0222755eb9fe9`
+-	Image ID: `sha256:30b80d3ff0afdf176979727bf3eb6167056efdf8f844ad5b66d5f787b6a9f849`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -17442,27 +17442,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV OTP_VERSION=25.3.2.21 REBAR3_VERSION=3.24.0
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 LABEL org.opencontainers.image.version=25.3.2.21
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="6761432927a9be4f5c13c4019acd6fa3d2f4363198f790947328023aece1986f" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:47 GMT
+# Fri, 04 Dec 2026 22:14:40 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:06 GMT
+# Fri, 04 Dec 2026 22:14:59 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="391b0eaa2825bb427fef1e55a0d166493059175f57a33b00346b84a20398216c" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:27:04 GMT
+# Fri, 04 Dec 2026 22:51:29 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:27:04 GMT
+# Fri, 04 Dec 2026 22:51:29 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:27:04 GMT
+# Fri, 04 Dec 2026 22:51:29 GMT
 CMD ["iex"]
 ```
 
@@ -17479,49 +17479,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0207900796a2a4a589f5e1f2cd7f9e056db5bdaab66fd81c69249a58060afca`  
-		Last Modified: Tue, 24 Nov 2026 07:18:59 GMT  
-		Size: 262.4 MB (262395036 bytes)  
+	-	`sha256:c425de5ec63be1676a3ec247b721438d032ba27431763b226d246564d5c4bfb9`  
+		Last Modified: Fri, 04 Dec 2026 22:15:51 GMT  
+		Size: 262.4 MB (262396331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7feb76b892f51966aede77f4fb20a2347178a86ac8e8cb3e8a6bfd2952debc9c`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
-		Size: 198.6 KB (198560 bytes)  
+	-	`sha256:5085e5a2f851e2099c576a2ecd536c86bf9c787985203fcaa9288d8aa074755c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
+		Size: 198.5 KB (198549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:486009b0a18fb6eab77eeffeca2b181c53b7071bb8d4312aea7a6579a336b15f`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
+	-	`sha256:c4bf44678fdca01bd42fa46d167cdb398967b7293a7ad43ecaa10f49fa94ae0d`  
+		Last Modified: Fri, 04 Dec 2026 22:15:45 GMT  
 		Size: 817.3 KB (817341 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eb166aa6bd6dd49ac8267d072cb26eb58c4e4f83a2e9466dab145a6353e07d4f`  
-		Last Modified: Tue, 24 Nov 2026 08:27:35 GMT  
-		Size: 7.5 MB (7546560 bytes)  
+	-	`sha256:e45e1acafeb79984749413d8e04c35cf57ce2333c3970276799665c3cf3458e9`  
+		Last Modified: Fri, 04 Dec 2026 22:51:56 GMT  
+		Size: 7.5 MB (7546514 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18-otp-25` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:83b2d0bd3fa991c9b8f0dd5ebdbc750de9a81e580c22aa28aee8010bd3ec0ed0
+$ docker pull elixir@sha256:1838e0015065b7fe319be4df651c9474df0113300376fe00715874f4837edd60
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095208 bytes)**  
+-	Total Size: **23.1 MB (23095337 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e2a66b71bf3e5f06c37d13d9514d6683ab10d5702b006df3b568308e41f7553`
+-	Image ID: `sha256:ef9fd24814f7a6ede53ec323d3197cf0b2ac9164f4a87e9f4a4ef0962c72f919`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97d42a1b47e8b9917dc72ccb8267f6c99c5fd3f832166e9f26d054abd50e0722`  
-		Last Modified: Tue, 24 Nov 2026 08:27:35 GMT  
-		Size: 23.1 MB (23085150 bytes)  
+	-	`sha256:4e46906f0cea75a1b1cfacb6af92fed27994957775097b4ac6093b6fe02029b1`  
+		Last Modified: Fri, 04 Dec 2026 22:51:57 GMT  
+		Size: 23.1 MB (23085280 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ed801c37fdb31128e52de3e73dc45b276b48d8f8334e2f4ad485eee89ed1f3fc`  
-		Last Modified: Tue, 24 Nov 2026 08:27:34 GMT  
-		Size: 10.1 KB (10058 bytes)  
+	-	`sha256:643925ec120ea7fe5b8bce88bcf84b2de741356a55e130227b55d7bcac693bde`  
+		Last Modified: Fri, 04 Dec 2026 22:51:56 GMT  
+		Size: 10.1 KB (10057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.18-otp-25-alpine`
@@ -18121,7 +18121,7 @@ $ docker pull elixir@sha256:9fbb20897688406b1255bc190c33ad6643d4b9ec02fac2950072
 ## `elixir:1.18-otp-26`
 
 ```console
-$ docker pull elixir@sha256:d6565aee99a04f26c2d77f9150ac10601c235e97c592197a4d8caa369412c1c6
+$ docker pull elixir@sha256:be33958dff23236b5aa25ee9cea2ca799eacf6119c4d42c4d59da81b54fcb06b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18441,13 +18441,13 @@ $ docker pull elixir@sha256:6eb3cb3829ff0a601408a22ffe54593f1d1c8ba8e21536a51e8a
 ### `elixir:1.18-otp-26` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:f9219e87ba0af3ca5525060e1e71930fd3720e8e963f6c42e9cd307beb8e1ad3
+$ docker pull elixir@sha256:bc5f87392c603eb786a24ba4153a102a2b7bf47b2e30d63e4b05023108a44962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **618.0 MB (617981325 bytes)**  
+-	Total Size: **618.4 MB (618404525 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ba14a0c4c7e86369fc78f3f542c6365842b54b6179e6faf2e864e1244f2fc02`
+-	Image ID: `sha256:a5a1b52aafb051f2214a49cdeed1500580a9133f7ec3bb8a36208a4a5a73d162`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -18457,27 +18457,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:13:35 GMT
+# Fri, 04 Dec 2026 22:51:15 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:13:35 GMT
+# Fri, 04 Dec 2026 22:51:15 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:13:35 GMT
+# Fri, 04 Dec 2026 22:51:15 GMT
 CMD ["iex"]
 ```
 
@@ -18494,49 +18494,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4faaf2532c7676b8b23e3ed879d9b0dc0cfebc3e346a4ecc2b4f93464a0e8522`  
-		Last Modified: Tue, 24 Nov 2026 08:14:07 GMT  
-		Size: 7.5 MB (7464763 bytes)  
+	-	`sha256:24a336656e514ce7f93a8d5b25e6fbb418cd05f6af9d8def426bca9fdeeb168b`  
+		Last Modified: Fri, 04 Dec 2026 22:51:41 GMT  
+		Size: 7.5 MB (7464836 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:fe27ee1f4d890d9790e59c99b0c46b1aa47a4e654b161bae14e4e84095a6d95b
+$ docker pull elixir@sha256:4cc6ec515b1511f0648aa68a2d8115a7e8833f0a0a9377f3cfe538b50b89271d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095202 bytes)**  
+-	Total Size: **23.1 MB (23095331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed961ec7dc7c1a8057a28526adc01cf7110ca6f3f60b6d28b2dba6372bd7dcfc`
+-	Image ID: `sha256:2d21eaf844dd10217b6467372a35db372fef59da363f772210dd01f701f2add1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d82cc4153d87015ece7da5fc49e7fa68b428eb87422d63abb3c4312c4d84d075`  
-		Last Modified: Tue, 24 Nov 2026 08:14:08 GMT  
-		Size: 23.1 MB (23085144 bytes)  
+	-	`sha256:9f19d08568132c80a3ad000f945a37b145538fef763d89ff2a88e03d610b5ca0`  
+		Last Modified: Fri, 04 Dec 2026 22:51:41 GMT  
+		Size: 23.1 MB (23085274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9e191cc40c2b11bba4f85e29a030cd8f6bf82bb291198b166cc84954fe8ac5b9`  
-		Last Modified: Tue, 24 Nov 2026 08:14:07 GMT  
-		Size: 10.1 KB (10058 bytes)  
+	-	`sha256:e6b27926f468ca66936505ccd50437b09c37f542b8aa9d551b7181cc64844622`  
+		Last Modified: Fri, 04 Dec 2026 22:51:40 GMT  
+		Size: 10.1 KB (10057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.18-otp-26-alpine`
@@ -19136,7 +19136,7 @@ $ docker pull elixir@sha256:0e8686cfa2f98934a4ddfd71b6cf9e032cfc4ebe3a8445299856
 ## `elixir:1.18-otp-27`
 
 ```console
-$ docker pull elixir@sha256:aa557207b19bdf8664a527ac66a502d867b219a6b3bac8b70bbe1c398940bfc1
+$ docker pull elixir@sha256:446b405f753b15f0a66fa251398987dfa998269872f4e9fecc51082457e7f218
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -19456,13 +19456,13 @@ $ docker pull elixir@sha256:66476b46560659f8acc1ffb870f7bb1c404b6e186acfb0486af6
 ### `elixir:1.18-otp-27` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:2d17ec4b7bb3f1da59c1e0571d631e61249674a46db797c081ad454180f21b39
+$ docker pull elixir@sha256:95fb564acf3f77d2e4f7985748d697132e4a0ae29da6eaf95cfdfd73d4ba164c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.6 MB (621575951 bytes)**  
+-	Total Size: **622.0 MB (621998684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8cae46674291cf9b5ce3242a58aae4863ba1d07585de7586d9e9d0d6f57af899`
+-	Image ID: `sha256:ca27d36f51db40b1d8ad6b2633820cd3fb465a4252d36f92edb0c91c7591805e`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -19472,27 +19472,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:42 GMT
+# Fri, 04 Dec 2026 22:51:52 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:42 GMT
+# Fri, 04 Dec 2026 22:51:52 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:42 GMT
+# Fri, 04 Dec 2026 22:51:52 GMT
 CMD ["iex"]
 ```
 
@@ -19509,49 +19509,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a7ce5b885c7fc94624e0a405a11a1a636555008792dd434b200798c78578ec0`  
-		Last Modified: Tue, 24 Nov 2026 21:23:15 GMT  
-		Size: 7.5 MB (7466295 bytes)  
+	-	`sha256:a108bb7588aac445a6367b68b7f1fb0bd5b049d9d84b84b69ed5725213efabb9`  
+		Last Modified: Fri, 04 Dec 2026 22:52:21 GMT  
+		Size: 7.5 MB (7466209 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:e8811de85e4984292f5eff4afcfc28c4b8d2fc577aa207768ceaf063413adbe3
+$ docker pull elixir@sha256:a23e36fc22c02066e0258e0953eb17dae1cefd111a76fdb00cfa774c3e217153
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23757063 bytes)**  
+-	Total Size: **23.8 MB (23757192 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1753546cb455847529ce170a9d8b91e57c7cdcd6e71342c9ff3332e34373d525`
+-	Image ID: `sha256:d38ebe71308c1cb9391e81a1201f6e5526b60ee1c1becfb47f161b12bac8bdf4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1f18f9a54708ba7f69662ea55a210cc534a2cac492483d5cddedd5b101d818ac`  
-		Last Modified: Tue, 24 Nov 2026 21:23:15 GMT  
-		Size: 23.7 MB (23747005 bytes)  
+	-	`sha256:136221ae4bbc45ab326b372b9c3d10ced8e0a9cd2552260f1ca1b8baadb45090`  
+		Last Modified: Fri, 04 Dec 2026 22:52:21 GMT  
+		Size: 23.7 MB (23747135 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:00c2981d34c348c7c036d2cd58d21b2b0518e232e5656565b2f7a5858cd5776a`  
-		Last Modified: Tue, 24 Nov 2026 21:23:14 GMT  
-		Size: 10.1 KB (10058 bytes)  
+	-	`sha256:113a9a6128a50c1a16d285f6f2e90ab8035bb986298ca9e8a2d3bdb5173b2a6b`  
+		Last Modified: Fri, 04 Dec 2026 22:52:20 GMT  
+		Size: 10.1 KB (10057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.18-otp-27-alpine`
@@ -20151,7 +20151,7 @@ $ docker pull elixir@sha256:216463e2f840fdcaddfe6fb1287e1dab9aa633af68afc9553ba1
 ## `elixir:1.18-otp-28`
 
 ```console
-$ docker pull elixir@sha256:6aff289bc053eadc3dfd50e44d3fb4030af9100af748c09e9461dd2a177cb5aa
+$ docker pull elixir@sha256:cc9e81d80dceb2b68334048f83ad4a6bc8591042ec31f2872a73deac215e1ba6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20168,13 +20168,13 @@ $ docker pull elixir@sha256:6aff289bc053eadc3dfd50e44d3fb4030af9100af748c09e9461
 ### `elixir:1.18-otp-28` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:78d674b51583a47d792b9a68ecd02caec989589f40b9c8ce59c9386fb6f60201
+$ docker pull elixir@sha256:0f432b786fba57778f0cb29df9e9923f7e62ed48c9f249ed18c7fc5fe47eb762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669264422 bytes)**  
+-	Total Size: **674.8 MB (674825723 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:51ddcdd55b3b15fa7015c52e5ee15ce50293049f6e80e4edb86760b583f4e72c`
+-	Image ID: `sha256:f387bbcee2b50fa2dabbad5ef2c7725a54bcb409a797b3c4bc2d2f08dda5da2b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -20184,27 +20184,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 CMD ["iex"]
 ```
 
@@ -20221,49 +20221,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38d3124012077904014f2d55bdfa2561feadc254142a7d38f3ca6458bfd3641d`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 7.4 MB (7444373 bytes)  
+	-	`sha256:d327b81ed7ba8a13895a5ea3fd665f792eed8fbf4c6f031a783380fdc950e651`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 7.4 MB (7444576 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:6c740144161e4781834761e7cf9cbcbc306f309df0bbfacad3fb6c6b865a1df6
+$ docker pull elixir@sha256:5da283552afaa01c9d6c5ac89fcaf9ba18e6df2d97a950bdddb8c04b84ec542d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21961259 bytes)**  
+-	Total Size: **22.0 MB (21961322 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:032d4e2de5aa9ce0b059103381340c17b2018b707972e6d3db0dc131812b4c5c`
+-	Image ID: `sha256:e74e6b69c95caef08cafb72384eedcedcd96c498348e196a9362513ef7dc94de`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e373c125aefdaf74f04361911e9c0a36c61eee8e0478bce9044f3cd525cbee8b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 22.0 MB (21950603 bytes)  
+	-	`sha256:2f2f0c3ca6f268480857a72d9e6771113d8811973fd55f477835d07439f439ce`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 22.0 MB (21950665 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aacc45f0d619a0c2672a4e2d3d72611d43cc7f89102fb6e8724437ded7487d0c`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 10.7 KB (10656 bytes)  
+	-	`sha256:0023739cf6b540efd1596c4f5c4511155dc84c1f7de296628fa6999e8cdc685b`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 10.7 KB (10657 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `elixir:1.18-otp-28` - linux; arm variant v7
@@ -20471,13 +20471,13 @@ $ docker pull elixir@sha256:d63f8d81c8c653ec01f3cdd294120a37149a03c4ae708903065c
 ### `elixir:1.18-otp-28` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:4eda62083c25d65c5f2079a43d97abdc43c4b02bb7fee4b767654e2592de5d7b
+$ docker pull elixir@sha256:6ca5a67c2d8a21b8da909e3a3078c14729eaf244c23aec9066ceaa792aeb1581
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.1 MB (672099702 bytes)**  
+-	Total Size: **677.6 MB (677608310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd40faec86618adea56c7e0c55d128327ea30a7be2ada3a9774f6b7ddd96ec17`
+-	Image ID: `sha256:0498e5839b8011e930b12e93327af81b1729aabe8a1847737db25409f07caf9b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -20487,27 +20487,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 CMD ["iex"]
 ```
 
@@ -20524,48 +20524,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffeed737b92861461cbb588ee22524a6beadac30057e22034a12e3d885a4eac0`  
-		Last Modified: Tue, 24 Nov 2026 21:23:16 GMT  
-		Size: 7.4 MB (7444518 bytes)  
+	-	`sha256:1529762c3aacdbd20f286dd23dfbcf661d34234803776ff4620fd0fc8270e2df`  
+		Last Modified: Fri, 04 Dec 2026 22:51:45 GMT  
+		Size: 7.4 MB (7444520 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:cbbc8fd1c1bfa81473eb55831408581a85f73d5bcad123b51ecbd0bb16d44f4a
+$ docker pull elixir@sha256:0fdd5d3ec9fc57c47cd8882e7cf0c511ddacc02c1fce71c1fffb905abe97126a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21929258 bytes)**  
+-	Total Size: **21.9 MB (21929320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bad6fadfea30f8b418fef949ca95ce54766c2b4d3e2852242604a87bff81c4be`
+-	Image ID: `sha256:6a36a450063e6bc65c915882786df615adfe00d1a4b7a60c00c76f0602e7e462`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8644c1d8d434047010b86e971c055e58c3401b498d18cd2dbcf2d2e48f2632c6`  
-		Last Modified: Tue, 24 Nov 2026 21:23:16 GMT  
-		Size: 21.9 MB (21918633 bytes)  
+	-	`sha256:34ce66706994d37288bc75b2c3bc17b03304b6ed2a3b63048c2c473633bacec5`  
+		Last Modified: Fri, 04 Dec 2026 22:51:45 GMT  
+		Size: 21.9 MB (21918695 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b1019ade891259ceac297f7971ea5400b09f99a5e9fc1d750c7348de73ee2f1`  
-		Last Modified: Tue, 24 Nov 2026 21:23:15 GMT  
+	-	`sha256:0ea2c1f9b2a17d888ede921315a6c44b4eded3f0fef35b2df8e4f36af0a732cd`  
+		Last Modified: Fri, 04 Dec 2026 22:51:44 GMT  
 		Size: 10.6 KB (10625 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -21459,7 +21459,7 @@ $ docker pull elixir@sha256:200dd38b9fc6017af27be882397e2fa5122e9fba6d051a511b83
 ## `elixir:1.18.6`
 
 ```console
-$ docker pull elixir@sha256:6aff289bc053eadc3dfd50e44d3fb4030af9100af748c09e9461dd2a177cb5aa
+$ docker pull elixir@sha256:cc9e81d80dceb2b68334048f83ad4a6bc8591042ec31f2872a73deac215e1ba6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21476,13 +21476,13 @@ $ docker pull elixir@sha256:6aff289bc053eadc3dfd50e44d3fb4030af9100af748c09e9461
 ### `elixir:1.18.6` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:78d674b51583a47d792b9a68ecd02caec989589f40b9c8ce59c9386fb6f60201
+$ docker pull elixir@sha256:0f432b786fba57778f0cb29df9e9923f7e62ed48c9f249ed18c7fc5fe47eb762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669264422 bytes)**  
+-	Total Size: **674.8 MB (674825723 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:51ddcdd55b3b15fa7015c52e5ee15ce50293049f6e80e4edb86760b583f4e72c`
+-	Image ID: `sha256:f387bbcee2b50fa2dabbad5ef2c7725a54bcb409a797b3c4bc2d2f08dda5da2b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -21492,27 +21492,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 CMD ["iex"]
 ```
 
@@ -21529,49 +21529,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38d3124012077904014f2d55bdfa2561feadc254142a7d38f3ca6458bfd3641d`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 7.4 MB (7444373 bytes)  
+	-	`sha256:d327b81ed7ba8a13895a5ea3fd665f792eed8fbf4c6f031a783380fdc950e651`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 7.4 MB (7444576 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18.6` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:6c740144161e4781834761e7cf9cbcbc306f309df0bbfacad3fb6c6b865a1df6
+$ docker pull elixir@sha256:5da283552afaa01c9d6c5ac89fcaf9ba18e6df2d97a950bdddb8c04b84ec542d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21961259 bytes)**  
+-	Total Size: **22.0 MB (21961322 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:032d4e2de5aa9ce0b059103381340c17b2018b707972e6d3db0dc131812b4c5c`
+-	Image ID: `sha256:e74e6b69c95caef08cafb72384eedcedcd96c498348e196a9362513ef7dc94de`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e373c125aefdaf74f04361911e9c0a36c61eee8e0478bce9044f3cd525cbee8b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 22.0 MB (21950603 bytes)  
+	-	`sha256:2f2f0c3ca6f268480857a72d9e6771113d8811973fd55f477835d07439f439ce`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 22.0 MB (21950665 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aacc45f0d619a0c2672a4e2d3d72611d43cc7f89102fb6e8724437ded7487d0c`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 10.7 KB (10656 bytes)  
+	-	`sha256:0023739cf6b540efd1596c4f5c4511155dc84c1f7de296628fa6999e8cdc685b`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 10.7 KB (10657 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `elixir:1.18.6` - linux; arm variant v7
@@ -21779,13 +21779,13 @@ $ docker pull elixir@sha256:d63f8d81c8c653ec01f3cdd294120a37149a03c4ae708903065c
 ### `elixir:1.18.6` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:4eda62083c25d65c5f2079a43d97abdc43c4b02bb7fee4b767654e2592de5d7b
+$ docker pull elixir@sha256:6ca5a67c2d8a21b8da909e3a3078c14729eaf244c23aec9066ceaa792aeb1581
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.1 MB (672099702 bytes)**  
+-	Total Size: **677.6 MB (677608310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd40faec86618adea56c7e0c55d128327ea30a7be2ada3a9774f6b7ddd96ec17`
+-	Image ID: `sha256:0498e5839b8011e930b12e93327af81b1729aabe8a1847737db25409f07caf9b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -21795,27 +21795,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 CMD ["iex"]
 ```
 
@@ -21832,48 +21832,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffeed737b92861461cbb588ee22524a6beadac30057e22034a12e3d885a4eac0`  
-		Last Modified: Tue, 24 Nov 2026 21:23:16 GMT  
-		Size: 7.4 MB (7444518 bytes)  
+	-	`sha256:1529762c3aacdbd20f286dd23dfbcf661d34234803776ff4620fd0fc8270e2df`  
+		Last Modified: Fri, 04 Dec 2026 22:51:45 GMT  
+		Size: 7.4 MB (7444520 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18.6` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:cbbc8fd1c1bfa81473eb55831408581a85f73d5bcad123b51ecbd0bb16d44f4a
+$ docker pull elixir@sha256:0fdd5d3ec9fc57c47cd8882e7cf0c511ddacc02c1fce71c1fffb905abe97126a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21929258 bytes)**  
+-	Total Size: **21.9 MB (21929320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bad6fadfea30f8b418fef949ca95ce54766c2b4d3e2852242604a87bff81c4be`
+-	Image ID: `sha256:6a36a450063e6bc65c915882786df615adfe00d1a4b7a60c00c76f0602e7e462`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8644c1d8d434047010b86e971c055e58c3401b498d18cd2dbcf2d2e48f2632c6`  
-		Last Modified: Tue, 24 Nov 2026 21:23:16 GMT  
-		Size: 21.9 MB (21918633 bytes)  
+	-	`sha256:34ce66706994d37288bc75b2c3bc17b03304b6ed2a3b63048c2c473633bacec5`  
+		Last Modified: Fri, 04 Dec 2026 22:51:45 GMT  
+		Size: 21.9 MB (21918695 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b1019ade891259ceac297f7971ea5400b09f99a5e9fc1d750c7348de73ee2f1`  
-		Last Modified: Tue, 24 Nov 2026 21:23:15 GMT  
+	-	`sha256:0ea2c1f9b2a17d888ede921315a6c44b4eded3f0fef35b2df8e4f36af0a732cd`  
+		Last Modified: Fri, 04 Dec 2026 22:51:44 GMT  
 		Size: 10.6 KB (10625 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -22181,7 +22181,7 @@ $ docker pull elixir@sha256:a7819862898f6fd8bfdc7066d314e7e6fa3d8377269b859e197b
 ## `elixir:1.18.6-otp-25`
 
 ```console
-$ docker pull elixir@sha256:d04b5aab89d1cee79375baa73cbef3e42b628fc5a2c8c45cf353a374ecd61467
+$ docker pull elixir@sha256:46634d7256599f36a86fdf695550beee43c346f1dc079ef881a24e81f51a2017
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22198,13 +22198,13 @@ $ docker pull elixir@sha256:d04b5aab89d1cee79375baa73cbef3e42b628fc5a2c8c45cf353
 ### `elixir:1.18.6-otp-25` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:84a443bfdc50ec1888011aaf98f3d540504db302b6c75ae274efac381be8f6e5
+$ docker pull elixir@sha256:e74e9fc29ccb43a21fc62b2499ae6b697ed3a96a34987eb81d23c0321d641913
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **625.9 MB (625934975 bytes)**  
+-	Total Size: **626.4 MB (626389372 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2137ad228c52d3d384038de19cdd3f3cff48f580777c75cec03b495516730a4e`
+-	Image ID: `sha256:e017c58004ec7b8d148db7177737a3b54f59dc30ff005722b8695eec8c4f2b76`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -22214,27 +22214,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:38 GMT
 ENV OTP_VERSION=25.3.2.21 REBAR3_VERSION=3.24.0
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 22:14:38 GMT
 LABEL org.opencontainers.image.version=25.3.2.21
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 22:14:38 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="6761432927a9be4f5c13c4019acd6fa3d2f4363198f790947328023aece1986f" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 22:14:38 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:20 GMT
+# Fri, 04 Dec 2026 22:14:38 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:22 GMT
+# Fri, 04 Dec 2026 22:14:40 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:17:32 GMT
+# Fri, 04 Dec 2026 22:14:50 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="391b0eaa2825bb427fef1e55a0d166493059175f57a33b00346b84a20398216c" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:20:18 GMT
+# Fri, 04 Dec 2026 23:07:09 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:20:18 GMT
+# Fri, 04 Dec 2026 23:07:09 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:20:18 GMT
+# Fri, 04 Dec 2026 23:07:09 GMT
 CMD ["iex"]
 ```
 
@@ -22251,48 +22251,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3c7b907f1d7ee7984b147979f560cbaedf47623af3083a27a32629a3dce3d80`  
-		Last Modified: Tue, 24 Nov 2026 07:18:23 GMT  
-		Size: 268.7 MB (268655766 bytes)  
+	-	`sha256:181e8ca482e4d251a5c3a9551f81aadc7172c70b9738d467af58fd31188707ab`  
+		Last Modified: Fri, 04 Dec 2026 22:15:44 GMT  
+		Size: 268.7 MB (268666051 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1981967548d2b76c200ac284c9a39c06096b3fe56e6dabe09c4dc2c39cba811`  
-		Last Modified: Tue, 24 Nov 2026 07:18:18 GMT  
-		Size: 198.6 KB (198558 bytes)  
+	-	`sha256:5085e5a2f851e2099c576a2ecd536c86bf9c787985203fcaa9288d8aa074755c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
+		Size: 198.5 KB (198549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d70fdaaef68452d56f247c31b1b199b258261a20ecd307ac6cbf5ec895dd79fe`  
-		Last Modified: Tue, 24 Nov 2026 07:18:18 GMT  
+	-	`sha256:ead7f4cb40b6a6a32af8c3b90b0be6145d2a54b2a9c44e4cf08a047a08f378bf`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
 		Size: 817.3 KB (817338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201af6802213d5c7b073dcbbaae41dd90eabc9abc920a63387a48474e06740c3`  
-		Last Modified: Tue, 24 Nov 2026 08:20:48 GMT  
-		Size: 7.5 MB (7546495 bytes)  
+	-	`sha256:563c0ffe3538f30b91af6c615c2858052fa712facfa5129dfe76621f464d7da9`  
+		Last Modified: Fri, 04 Dec 2026 23:07:39 GMT  
+		Size: 7.5 MB (7546593 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18.6-otp-25` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:027da43b3508608022f857a913ec1797593daefa496d2fa58aebeb035cf33312
+$ docker pull elixir@sha256:de4cca3387c221cad53a17424b17c639360e2dd5b3b5b3081ec1a4972926cec2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23127521 bytes)**  
+-	Total Size: **23.1 MB (23127651 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8334b8fd02e309c2bf631bf0aadd5be9229cd90be1068566f0a09937ed95a626`
+-	Image ID: `sha256:15e09f327b84f6221e5f6e236473453f71e781a98b7ed52b29469067f586599c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ae259ca843d1d298f4a6026dcadd3f6e0a94999757596d4653eb582ed344a552`  
-		Last Modified: Tue, 24 Nov 2026 08:20:48 GMT  
-		Size: 23.1 MB (23117441 bytes)  
+	-	`sha256:fddfc13b810918c92e8d64a27cc6849568a532362b6baa801d0962eb4e5b55b3`  
+		Last Modified: Fri, 04 Dec 2026 23:07:39 GMT  
+		Size: 23.1 MB (23117571 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ed9478b4c8a734189a5955db7f4f373e20f104e72f168d4ee816ad667fe95169`  
-		Last Modified: Tue, 24 Nov 2026 08:20:48 GMT  
+	-	`sha256:51079f44a11d36adeb951cfb4d184a0c760c0af723e22931912424e2f9987e58`  
+		Last Modified: Fri, 04 Dec 2026 23:07:39 GMT  
 		Size: 10.1 KB (10080 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -22501,13 +22501,13 @@ $ docker pull elixir@sha256:66c15d61ecab98726ff3e5753dc98539460982d363817b68ceaa
 ### `elixir:1.18.6-otp-25` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:4f8a1f93204cfc2ff595d9916f95275cc1945ec1885395e5496d9f3ed7de81c4
+$ docker pull elixir@sha256:322d0bbe1d7cb4f70ae233cf9922774b333f4e42b0c0e8915670e9d6bec7e21b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **622.3 MB (622265116 bytes)**  
+-	Total Size: **622.7 MB (622692639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:669af176276fbe5538690f5b610691a87256828547d0f23b10a0222755eb9fe9`
+-	Image ID: `sha256:30b80d3ff0afdf176979727bf3eb6167056efdf8f844ad5b66d5f787b6a9f849`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -22517,27 +22517,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV OTP_VERSION=25.3.2.21 REBAR3_VERSION=3.24.0
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 LABEL org.opencontainers.image.version=25.3.2.21
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="6761432927a9be4f5c13c4019acd6fa3d2f4363198f790947328023aece1986f" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.0 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:14:37 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:47 GMT
+# Fri, 04 Dec 2026 22:14:40 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:06 GMT
+# Fri, 04 Dec 2026 22:14:59 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="391b0eaa2825bb427fef1e55a0d166493059175f57a33b00346b84a20398216c" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:27:04 GMT
+# Fri, 04 Dec 2026 22:51:29 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:27:04 GMT
+# Fri, 04 Dec 2026 22:51:29 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:27:04 GMT
+# Fri, 04 Dec 2026 22:51:29 GMT
 CMD ["iex"]
 ```
 
@@ -22554,49 +22554,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0207900796a2a4a589f5e1f2cd7f9e056db5bdaab66fd81c69249a58060afca`  
-		Last Modified: Tue, 24 Nov 2026 07:18:59 GMT  
-		Size: 262.4 MB (262395036 bytes)  
+	-	`sha256:c425de5ec63be1676a3ec247b721438d032ba27431763b226d246564d5c4bfb9`  
+		Last Modified: Fri, 04 Dec 2026 22:15:51 GMT  
+		Size: 262.4 MB (262396331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7feb76b892f51966aede77f4fb20a2347178a86ac8e8cb3e8a6bfd2952debc9c`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
-		Size: 198.6 KB (198560 bytes)  
+	-	`sha256:5085e5a2f851e2099c576a2ecd536c86bf9c787985203fcaa9288d8aa074755c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:39 GMT  
+		Size: 198.5 KB (198549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:486009b0a18fb6eab77eeffeca2b181c53b7071bb8d4312aea7a6579a336b15f`  
-		Last Modified: Tue, 24 Nov 2026 07:18:54 GMT  
+	-	`sha256:c4bf44678fdca01bd42fa46d167cdb398967b7293a7ad43ecaa10f49fa94ae0d`  
+		Last Modified: Fri, 04 Dec 2026 22:15:45 GMT  
 		Size: 817.3 KB (817341 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eb166aa6bd6dd49ac8267d072cb26eb58c4e4f83a2e9466dab145a6353e07d4f`  
-		Last Modified: Tue, 24 Nov 2026 08:27:35 GMT  
-		Size: 7.5 MB (7546560 bytes)  
+	-	`sha256:e45e1acafeb79984749413d8e04c35cf57ce2333c3970276799665c3cf3458e9`  
+		Last Modified: Fri, 04 Dec 2026 22:51:56 GMT  
+		Size: 7.5 MB (7546514 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18.6-otp-25` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:83b2d0bd3fa991c9b8f0dd5ebdbc750de9a81e580c22aa28aee8010bd3ec0ed0
+$ docker pull elixir@sha256:1838e0015065b7fe319be4df651c9474df0113300376fe00715874f4837edd60
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095208 bytes)**  
+-	Total Size: **23.1 MB (23095337 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e2a66b71bf3e5f06c37d13d9514d6683ab10d5702b006df3b568308e41f7553`
+-	Image ID: `sha256:ef9fd24814f7a6ede53ec323d3197cf0b2ac9164f4a87e9f4a4ef0962c72f919`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:97d42a1b47e8b9917dc72ccb8267f6c99c5fd3f832166e9f26d054abd50e0722`  
-		Last Modified: Tue, 24 Nov 2026 08:27:35 GMT  
-		Size: 23.1 MB (23085150 bytes)  
+	-	`sha256:4e46906f0cea75a1b1cfacb6af92fed27994957775097b4ac6093b6fe02029b1`  
+		Last Modified: Fri, 04 Dec 2026 22:51:57 GMT  
+		Size: 23.1 MB (23085280 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ed801c37fdb31128e52de3e73dc45b276b48d8f8334e2f4ad485eee89ed1f3fc`  
-		Last Modified: Tue, 24 Nov 2026 08:27:34 GMT  
-		Size: 10.1 KB (10058 bytes)  
+	-	`sha256:643925ec120ea7fe5b8bce88bcf84b2de741356a55e130227b55d7bcac693bde`  
+		Last Modified: Fri, 04 Dec 2026 22:51:56 GMT  
+		Size: 10.1 KB (10057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.18.6-otp-25-alpine`
@@ -23196,7 +23196,7 @@ $ docker pull elixir@sha256:9fbb20897688406b1255bc190c33ad6643d4b9ec02fac2950072
 ## `elixir:1.18.6-otp-26`
 
 ```console
-$ docker pull elixir@sha256:d6565aee99a04f26c2d77f9150ac10601c235e97c592197a4d8caa369412c1c6
+$ docker pull elixir@sha256:be33958dff23236b5aa25ee9cea2ca799eacf6119c4d42c4d59da81b54fcb06b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23516,13 +23516,13 @@ $ docker pull elixir@sha256:6eb3cb3829ff0a601408a22ffe54593f1d1c8ba8e21536a51e8a
 ### `elixir:1.18.6-otp-26` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:f9219e87ba0af3ca5525060e1e71930fd3720e8e963f6c42e9cd307beb8e1ad3
+$ docker pull elixir@sha256:bc5f87392c603eb786a24ba4153a102a2b7bf47b2e30d63e4b05023108a44962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **618.0 MB (617981325 bytes)**  
+-	Total Size: **618.4 MB (618404525 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ba14a0c4c7e86369fc78f3f542c6365842b54b6179e6faf2e864e1244f2fc02`
+-	Image ID: `sha256:a5a1b52aafb051f2214a49cdeed1500580a9133f7ec3bb8a36208a4a5a73d162`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -23532,27 +23532,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:13:35 GMT
+# Fri, 04 Dec 2026 22:51:15 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:13:35 GMT
+# Fri, 04 Dec 2026 22:51:15 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:13:35 GMT
+# Fri, 04 Dec 2026 22:51:15 GMT
 CMD ["iex"]
 ```
 
@@ -23569,49 +23569,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4faaf2532c7676b8b23e3ed879d9b0dc0cfebc3e346a4ecc2b4f93464a0e8522`  
-		Last Modified: Tue, 24 Nov 2026 08:14:07 GMT  
-		Size: 7.5 MB (7464763 bytes)  
+	-	`sha256:24a336656e514ce7f93a8d5b25e6fbb418cd05f6af9d8def426bca9fdeeb168b`  
+		Last Modified: Fri, 04 Dec 2026 22:51:41 GMT  
+		Size: 7.5 MB (7464836 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18.6-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:fe27ee1f4d890d9790e59c99b0c46b1aa47a4e654b161bae14e4e84095a6d95b
+$ docker pull elixir@sha256:4cc6ec515b1511f0648aa68a2d8115a7e8833f0a0a9377f3cfe538b50b89271d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095202 bytes)**  
+-	Total Size: **23.1 MB (23095331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed961ec7dc7c1a8057a28526adc01cf7110ca6f3f60b6d28b2dba6372bd7dcfc`
+-	Image ID: `sha256:2d21eaf844dd10217b6467372a35db372fef59da363f772210dd01f701f2add1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d82cc4153d87015ece7da5fc49e7fa68b428eb87422d63abb3c4312c4d84d075`  
-		Last Modified: Tue, 24 Nov 2026 08:14:08 GMT  
-		Size: 23.1 MB (23085144 bytes)  
+	-	`sha256:9f19d08568132c80a3ad000f945a37b145538fef763d89ff2a88e03d610b5ca0`  
+		Last Modified: Fri, 04 Dec 2026 22:51:41 GMT  
+		Size: 23.1 MB (23085274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9e191cc40c2b11bba4f85e29a030cd8f6bf82bb291198b166cc84954fe8ac5b9`  
-		Last Modified: Tue, 24 Nov 2026 08:14:07 GMT  
-		Size: 10.1 KB (10058 bytes)  
+	-	`sha256:e6b27926f468ca66936505ccd50437b09c37f542b8aa9d551b7181cc64844622`  
+		Last Modified: Fri, 04 Dec 2026 22:51:40 GMT  
+		Size: 10.1 KB (10057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.18.6-otp-26-alpine`
@@ -24211,7 +24211,7 @@ $ docker pull elixir@sha256:0e8686cfa2f98934a4ddfd71b6cf9e032cfc4ebe3a8445299856
 ## `elixir:1.18.6-otp-27`
 
 ```console
-$ docker pull elixir@sha256:aa557207b19bdf8664a527ac66a502d867b219a6b3bac8b70bbe1c398940bfc1
+$ docker pull elixir@sha256:446b405f753b15f0a66fa251398987dfa998269872f4e9fecc51082457e7f218
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24531,13 +24531,13 @@ $ docker pull elixir@sha256:66476b46560659f8acc1ffb870f7bb1c404b6e186acfb0486af6
 ### `elixir:1.18.6-otp-27` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:2d17ec4b7bb3f1da59c1e0571d631e61249674a46db797c081ad454180f21b39
+$ docker pull elixir@sha256:95fb564acf3f77d2e4f7985748d697132e4a0ae29da6eaf95cfdfd73d4ba164c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.6 MB (621575951 bytes)**  
+-	Total Size: **622.0 MB (621998684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8cae46674291cf9b5ce3242a58aae4863ba1d07585de7586d9e9d0d6f57af899`
+-	Image ID: `sha256:ca27d36f51db40b1d8ad6b2633820cd3fb465a4252d36f92edb0c91c7591805e`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -24547,27 +24547,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:42 GMT
+# Fri, 04 Dec 2026 22:51:52 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:42 GMT
+# Fri, 04 Dec 2026 22:51:52 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:42 GMT
+# Fri, 04 Dec 2026 22:51:52 GMT
 CMD ["iex"]
 ```
 
@@ -24584,49 +24584,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a7ce5b885c7fc94624e0a405a11a1a636555008792dd434b200798c78578ec0`  
-		Last Modified: Tue, 24 Nov 2026 21:23:15 GMT  
-		Size: 7.5 MB (7466295 bytes)  
+	-	`sha256:a108bb7588aac445a6367b68b7f1fb0bd5b049d9d84b84b69ed5725213efabb9`  
+		Last Modified: Fri, 04 Dec 2026 22:52:21 GMT  
+		Size: 7.5 MB (7466209 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18.6-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:e8811de85e4984292f5eff4afcfc28c4b8d2fc577aa207768ceaf063413adbe3
+$ docker pull elixir@sha256:a23e36fc22c02066e0258e0953eb17dae1cefd111a76fdb00cfa774c3e217153
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23757063 bytes)**  
+-	Total Size: **23.8 MB (23757192 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1753546cb455847529ce170a9d8b91e57c7cdcd6e71342c9ff3332e34373d525`
+-	Image ID: `sha256:d38ebe71308c1cb9391e81a1201f6e5526b60ee1c1becfb47f161b12bac8bdf4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1f18f9a54708ba7f69662ea55a210cc534a2cac492483d5cddedd5b101d818ac`  
-		Last Modified: Tue, 24 Nov 2026 21:23:15 GMT  
-		Size: 23.7 MB (23747005 bytes)  
+	-	`sha256:136221ae4bbc45ab326b372b9c3d10ced8e0a9cd2552260f1ca1b8baadb45090`  
+		Last Modified: Fri, 04 Dec 2026 22:52:21 GMT  
+		Size: 23.7 MB (23747135 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:00c2981d34c348c7c036d2cd58d21b2b0518e232e5656565b2f7a5858cd5776a`  
-		Last Modified: Tue, 24 Nov 2026 21:23:14 GMT  
-		Size: 10.1 KB (10058 bytes)  
+	-	`sha256:113a9a6128a50c1a16d285f6f2e90ab8035bb986298ca9e8a2d3bdb5173b2a6b`  
+		Last Modified: Fri, 04 Dec 2026 22:52:20 GMT  
+		Size: 10.1 KB (10057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.18.6-otp-27-alpine`
@@ -25226,7 +25226,7 @@ $ docker pull elixir@sha256:216463e2f840fdcaddfe6fb1287e1dab9aa633af68afc9553ba1
 ## `elixir:1.18.6-otp-28`
 
 ```console
-$ docker pull elixir@sha256:6aff289bc053eadc3dfd50e44d3fb4030af9100af748c09e9461dd2a177cb5aa
+$ docker pull elixir@sha256:cc9e81d80dceb2b68334048f83ad4a6bc8591042ec31f2872a73deac215e1ba6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25243,13 +25243,13 @@ $ docker pull elixir@sha256:6aff289bc053eadc3dfd50e44d3fb4030af9100af748c09e9461
 ### `elixir:1.18.6-otp-28` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:78d674b51583a47d792b9a68ecd02caec989589f40b9c8ce59c9386fb6f60201
+$ docker pull elixir@sha256:0f432b786fba57778f0cb29df9e9923f7e62ed48c9f249ed18c7fc5fe47eb762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669264422 bytes)**  
+-	Total Size: **674.8 MB (674825723 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:51ddcdd55b3b15fa7015c52e5ee15ce50293049f6e80e4edb86760b583f4e72c`
+-	Image ID: `sha256:f387bbcee2b50fa2dabbad5ef2c7725a54bcb409a797b3c4bc2d2f08dda5da2b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -25259,27 +25259,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:28 GMT
+# Fri, 04 Dec 2026 23:07:04 GMT
 CMD ["iex"]
 ```
 
@@ -25296,49 +25296,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38d3124012077904014f2d55bdfa2561feadc254142a7d38f3ca6458bfd3641d`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 7.4 MB (7444373 bytes)  
+	-	`sha256:d327b81ed7ba8a13895a5ea3fd665f792eed8fbf4c6f031a783380fdc950e651`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 7.4 MB (7444576 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18.6-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:6c740144161e4781834761e7cf9cbcbc306f309df0bbfacad3fb6c6b865a1df6
+$ docker pull elixir@sha256:5da283552afaa01c9d6c5ac89fcaf9ba18e6df2d97a950bdddb8c04b84ec542d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21961259 bytes)**  
+-	Total Size: **22.0 MB (21961322 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:032d4e2de5aa9ce0b059103381340c17b2018b707972e6d3db0dc131812b4c5c`
+-	Image ID: `sha256:e74e6b69c95caef08cafb72384eedcedcd96c498348e196a9362513ef7dc94de`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e373c125aefdaf74f04361911e9c0a36c61eee8e0478bce9044f3cd525cbee8b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 22.0 MB (21950603 bytes)  
+	-	`sha256:2f2f0c3ca6f268480857a72d9e6771113d8811973fd55f477835d07439f439ce`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 22.0 MB (21950665 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aacc45f0d619a0c2672a4e2d3d72611d43cc7f89102fb6e8724437ded7487d0c`  
-		Last Modified: Tue, 24 Nov 2026 21:30:51 GMT  
-		Size: 10.7 KB (10656 bytes)  
+	-	`sha256:0023739cf6b540efd1596c4f5c4511155dc84c1f7de296628fa6999e8cdc685b`  
+		Last Modified: Fri, 04 Dec 2026 23:07:32 GMT  
+		Size: 10.7 KB (10657 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `elixir:1.18.6-otp-28` - linux; arm variant v7
@@ -25546,13 +25546,13 @@ $ docker pull elixir@sha256:d63f8d81c8c653ec01f3cdd294120a37149a03c4ae708903065c
 ### `elixir:1.18.6-otp-28` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:4eda62083c25d65c5f2079a43d97abdc43c4b02bb7fee4b767654e2592de5d7b
+$ docker pull elixir@sha256:6ca5a67c2d8a21b8da909e3a3078c14729eaf244c23aec9066ceaa792aeb1581
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.1 MB (672099702 bytes)**  
+-	Total Size: **677.6 MB (677608310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd40faec86618adea56c7e0c55d128327ea30a7be2ada3a9774f6b7ddd96ec17`
+-	Image ID: `sha256:0498e5839b8011e930b12e93327af81b1729aabe8a1847737db25409f07caf9b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -25562,27 +25562,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 ENV ELIXIR_VERSION=v1.18.6 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="6fd16559e2526644644aa013c8773066f4328faf9b6e77ea6861cbbbba816088" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:43 GMT
+# Fri, 04 Dec 2026 22:51:17 GMT
 CMD ["iex"]
 ```
 
@@ -25599,48 +25599,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffeed737b92861461cbb588ee22524a6beadac30057e22034a12e3d885a4eac0`  
-		Last Modified: Tue, 24 Nov 2026 21:23:16 GMT  
-		Size: 7.4 MB (7444518 bytes)  
+	-	`sha256:1529762c3aacdbd20f286dd23dfbcf661d34234803776ff4620fd0fc8270e2df`  
+		Last Modified: Fri, 04 Dec 2026 22:51:45 GMT  
+		Size: 7.4 MB (7444520 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.18.6-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:cbbc8fd1c1bfa81473eb55831408581a85f73d5bcad123b51ecbd0bb16d44f4a
+$ docker pull elixir@sha256:0fdd5d3ec9fc57c47cd8882e7cf0c511ddacc02c1fce71c1fffb905abe97126a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21929258 bytes)**  
+-	Total Size: **21.9 MB (21929320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bad6fadfea30f8b418fef949ca95ce54766c2b4d3e2852242604a87bff81c4be`
+-	Image ID: `sha256:6a36a450063e6bc65c915882786df615adfe00d1a4b7a60c00c76f0602e7e462`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8644c1d8d434047010b86e971c055e58c3401b498d18cd2dbcf2d2e48f2632c6`  
-		Last Modified: Tue, 24 Nov 2026 21:23:16 GMT  
-		Size: 21.9 MB (21918633 bytes)  
+	-	`sha256:34ce66706994d37288bc75b2c3bc17b03304b6ed2a3b63048c2c473633bacec5`  
+		Last Modified: Fri, 04 Dec 2026 22:51:45 GMT  
+		Size: 21.9 MB (21918695 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b1019ade891259ceac297f7971ea5400b09f99a5e9fc1d750c7348de73ee2f1`  
-		Last Modified: Tue, 24 Nov 2026 21:23:15 GMT  
+	-	`sha256:0ea2c1f9b2a17d888ede921315a6c44b4eded3f0fef35b2df8e4f36af0a732cd`  
+		Last Modified: Fri, 04 Dec 2026 22:51:44 GMT  
 		Size: 10.6 KB (10625 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -26534,7 +26534,7 @@ $ docker pull elixir@sha256:200dd38b9fc6017af27be882397e2fa5122e9fba6d051a511b83
 ## `elixir:1.19`
 
 ```console
-$ docker pull elixir@sha256:c30251c267e35a7252873a0573d99e401b214c34315c782a833d1c4c7c9f7dec
+$ docker pull elixir@sha256:2b85195ffed5985c5faea10f6043cd588487c9fc7eda029b71aa558303ace950
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26551,13 +26551,13 @@ $ docker pull elixir@sha256:c30251c267e35a7252873a0573d99e401b214c34315c782a833d
 ### `elixir:1.19` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:f5fbc8023b6807432eed9214c79eafae1d910951f6bc80819bdc04cb3485aebf
+$ docker pull elixir@sha256:f4b7857c9a497a75d09cccdfe9a6f473b401e2d6db4db315d3078ca536592a2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.6 MB (669590305 bytes)**  
+-	Total Size: **675.2 MB (675151417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:687a2b1b0978882add27908d74bfa77b39c84d3fcb075e1541836274dc91f913`
+-	Image ID: `sha256:e75cb88474f92bd292c71e9162b326083a76733e5fedd3c6fe0bc2bbb67e9baf`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -26567,27 +26567,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 CMD ["iex"]
 ```
 
@@ -26604,48 +26604,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69aacae43fc29ee8e87118c9f22150078712b4ad43e92a70d223b3b3543eb481`  
-		Last Modified: Tue, 24 Nov 2026 21:30:52 GMT  
-		Size: 7.8 MB (7770256 bytes)  
+	-	`sha256:cfce04ab7e66a3cfec6d6e58838651d91d928e0b49c3c52563613cb43b8ebfa5`  
+		Last Modified: Fri, 04 Dec 2026 23:07:00 GMT  
+		Size: 7.8 MB (7770270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:5188f4a4c62f69cfd4475c84fc5e0da5021530a3bb849f8742b1b37227de6454
+$ docker pull elixir@sha256:564e7e2e092fd7aaff5b930d724d82cffb68308a87192c870c6805e36db629c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21961260 bytes)**  
+-	Total Size: **22.0 MB (21961322 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:030a14fcd7a4c8289c4c390f1caa45ba183b440e9bed454738d6212ceb75cc94`
+-	Image ID: `sha256:22e656c045373f9754be4b833799bf1d0dcddb8be9b753ab95a8903b7b18f391`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:dd42f71d8ff65cacb1878f4ac80d37a16365ffc2380a8bd7f337c4b786518c3a`  
-		Last Modified: Tue, 24 Nov 2026 21:30:53 GMT  
-		Size: 22.0 MB (21950603 bytes)  
+	-	`sha256:f1d3d996a23cfbc3030426dfffbdfd3b8d31ff94450b2c861c88b0964dc1333a`  
+		Last Modified: Fri, 04 Dec 2026 23:07:01 GMT  
+		Size: 22.0 MB (21950665 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53d61e59f4ee0280ec731a901bdb806b03ddd5b28b9034663023184c3e0e8712`  
-		Last Modified: Tue, 24 Nov 2026 21:30:52 GMT  
+	-	`sha256:ce73730d3d64f5a906adf60267631c0d8709c73db006f9de2b59cc7a2d62f1be`  
+		Last Modified: Fri, 04 Dec 2026 23:07:00 GMT  
 		Size: 10.7 KB (10657 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -26854,13 +26854,13 @@ $ docker pull elixir@sha256:ee5c155ea17ee76c9add5a53781bbdb70312b38e758177c76f3b
 ### `elixir:1.19` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:0e56d109f2555946386d3fd4258f05e549cbb367a08a861229819da7f20bce5d
+$ docker pull elixir@sha256:ef5ca47efc4b8815b6d90a7fd19d566264c2802e32ecc8a6508b4d5386bd3b6a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.4 MB (672425401 bytes)**  
+-	Total Size: **677.9 MB (677934060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:211649df0b39f1aae32ccfd11dd1c97d608cf8e8144648d1f3ebe8e59a0e6e3b`
+-	Image ID: `sha256:b8bb30fbcc3c08aada70c2ef9cfc80e3458b1fa754a441c543c6cf5e556a305f`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -26870,27 +26870,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 CMD ["iex"]
 ```
 
@@ -26907,48 +26907,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26fc192e8e2c95dcec08cb1c7e4b6f8ee97fdc238dd9fa25d9d337e449305356`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 7.8 MB (7770217 bytes)  
+	-	`sha256:a019660d5ba3bef077e5fe7a1a4fe14377c90b0b5a6fa91f8b41ec6998d78016`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
+		Size: 7.8 MB (7770270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:2527b1de2a9b1685e05a158987eae5089991d55e64c60c170e8b86a7c888720c
+$ docker pull elixir@sha256:0e73f93161cf64a8a849bdf056a41c9ecd980e9acf39b2d4015301f53e59f755
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21929258 bytes)**  
+-	Total Size: **21.9 MB (21929320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a3e1bd98957f166a1321ddd8acd2e78ca0044607d747de3e49efc0dc613d40e0`
+-	Image ID: `sha256:6c002fcdf17dbd0616c7a1ec5089f9fd2d00bcc091d3c9a1f732f1ea38e4366e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6d91c5b19c273ba8ad1cd4fb29a9dbfa59a9be1a027a9be74acc4366499acf6c`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 21.9 MB (21918633 bytes)  
+	-	`sha256:4ad661030c6af7940739b89b3becff87aaf50ecde4a4da1864611e681608f93e`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
+		Size: 21.9 MB (21918695 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8b007268d507be31a0bd1ebfbe9059715db943fac27e245d3dd500c69ebd9392`  
-		Last Modified: Tue, 24 Nov 2026 21:23:09 GMT  
+	-	`sha256:a2729996b16ca1b136bf0bfaa71b83541d11965cb192a9eb816f1b079bfe9fca`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
 		Size: 10.6 KB (10625 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -27256,7 +27256,7 @@ $ docker pull elixir@sha256:0059f745bd17f5568969103af6e81b9e0d03642c949fd1ba60d2
 ## `elixir:1.19-otp-26`
 
 ```console
-$ docker pull elixir@sha256:b9c3827aa7e47c73daa71d815f0c1398ced6e2b1ca26be0c43b60dd930957ee0
+$ docker pull elixir@sha256:e6d19755ec4bd6242d52fc325c771635bd61693ce876b96d7d2ee68b4820cbb7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27273,13 +27273,13 @@ $ docker pull elixir@sha256:b9c3827aa7e47c73daa71d815f0c1398ced6e2b1ca26be0c43b6
 ### `elixir:1.19-otp-26` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:b67084196756482a07ad1b3f250f1b3da935c176c4bfbcacabc804081ea45e17
+$ docker pull elixir@sha256:934217d73e82359cb0e3e73db64e5937b79566837471b296c3ead0c16d977441
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **623.0 MB (623002831 bytes)**  
+-	Total Size: **623.4 MB (623449774 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5cb8cb44eb07917fda1d360cd5a8974e38fae556ffcc9192b14d6619e528358`
+-	Image ID: `sha256:c6f21e505ea938f658fa536ea73ebb976debe00a6fd053d3f6237dbba3b43ac1`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -27289,27 +27289,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:15:34 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:15:34 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:15:34 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:15:34 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:15:34 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:45 GMT
+# Fri, 04 Dec 2026 22:15:36 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:17:56 GMT
+# Fri, 04 Dec 2026 22:15:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:19:24 GMT
+# Fri, 04 Dec 2026 23:06:40 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:19:24 GMT
+# Fri, 04 Dec 2026 23:06:40 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:19:24 GMT
+# Fri, 04 Dec 2026 23:06:40 GMT
 CMD ["iex"]
 ```
 
@@ -27326,48 +27326,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b875311e7ee7df7d7a682d9e5b285105ff6b1fa2e9d6d609c2bc1ac4fdcca4c`  
-		Last Modified: Tue, 24 Nov 2026 07:18:47 GMT  
-		Size: 265.5 MB (265491527 bytes)  
+	-	`sha256:5a94ea2f3c58a34d648d945aff1a5980748ab1f4487f71e96d59eb081a84ab8c`  
+		Last Modified: Fri, 04 Dec 2026 22:16:45 GMT  
+		Size: 265.5 MB (265494644 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:442ec400fa41eb646365895febea2554a79de1f6b6e7c7d3573f09ad1f11230a`  
-		Last Modified: Tue, 24 Nov 2026 07:18:42 GMT  
-		Size: 195.0 KB (194952 bytes)  
+	-	`sha256:fce5f9bb721db689a7a011bec534ec4b36c617ba8338a200e49c0baad7fcfd19`  
+		Last Modified: Fri, 04 Dec 2026 22:16:39 GMT  
+		Size: 195.0 KB (194958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57263c2a178009ecef0a9338f9a0f45f87510a5e36893263e18796e75ffa94de`  
-		Last Modified: Tue, 24 Nov 2026 07:18:42 GMT  
-		Size: 821.8 KB (821814 bytes)  
+	-	`sha256:6e1a84eb44da5b735aee3cc569121ffe108cdfc1b3dda77010afaf395def0f41`  
+		Last Modified: Fri, 04 Dec 2026 22:16:39 GMT  
+		Size: 821.8 KB (821812 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d1c65c5fc06dfefe6cc142189bddf8536c18a5cf58779e1c323cf1c98ccfde9`  
-		Last Modified: Tue, 24 Nov 2026 08:19:57 GMT  
-		Size: 7.8 MB (7777720 bytes)  
+	-	`sha256:cb9ac251923691fc617096b02e4fa8d88c7092df0e5a7317d9750c856691b252`  
+		Last Modified: Fri, 04 Dec 2026 23:07:13 GMT  
+		Size: 7.8 MB (7777519 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:3dfd0a7e7c3f9430203c783c704d8709cc4c900d4d249b2124110de7b253d382
+$ docker pull elixir@sha256:cc0f420bb59215b05a914e511b08e33382f702463bf8a40a80f3eae852b6335b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23127515 bytes)**  
+-	Total Size: **23.1 MB (23127645 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ec73d6c314def0dbc1c561ae7e10f638054ee4832c65f33f52a639dae5d6aaa3`
+-	Image ID: `sha256:2b568b41881766db5c2499b73bc67caa9ab6afed5f8e89f62c26797ea745afc9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c86e60d1aedf3407cd5e73b0a66ed0a286bd60b994d6fd2206781b0d812dbb3a`  
-		Last Modified: Tue, 24 Nov 2026 08:19:57 GMT  
-		Size: 23.1 MB (23117435 bytes)  
+	-	`sha256:6a3bf92ad44f0859b4338595751b5440de797006b3b0c64bb470e2809fd29c59`  
+		Last Modified: Fri, 04 Dec 2026 23:07:13 GMT  
+		Size: 23.1 MB (23117565 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ac6c7c5e66237b10cc7e4b67f8254ae1d240670a646ef3623009d05c9ce497d8`  
-		Last Modified: Tue, 24 Nov 2026 08:19:56 GMT  
+	-	`sha256:ffacb7dcc0e19f109385b2cdb0f31c5a0d2a0478a2401a0d2a8e209652b917de`  
+		Last Modified: Fri, 04 Dec 2026 23:07:12 GMT  
 		Size: 10.1 KB (10080 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -27576,13 +27576,13 @@ $ docker pull elixir@sha256:2fed860bfac5f5a2671029caf7f6466586ee7a78b2c80df9626a
 ### `elixir:1.19-otp-26` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:9a04c4d10e4c46dd9ae302aef807fd115983c52155a06627d515ebb43c1b6f59
+$ docker pull elixir@sha256:f76fbb0734106761dfae882f21443f816afe35c043f69db91e01d85984b7c041
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **618.3 MB (618294303 bytes)**  
+-	Total Size: **618.7 MB (618717472 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7f0b3914360f2aa99db67ce35d67928abaf39462aa7c5cb63765f3f0108bd7f3`
+-	Image ID: `sha256:32525a9c8f725b213fea6f3b4e9e70a86d8539a097e3db4cbd77afd3cbbafc45`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -27592,27 +27592,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:12:52 GMT
+# Fri, 04 Dec 2026 22:50:51 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:12:52 GMT
+# Fri, 04 Dec 2026 22:50:51 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:12:52 GMT
+# Fri, 04 Dec 2026 22:50:51 GMT
 CMD ["iex"]
 ```
 
@@ -27629,48 +27629,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f7f2e6f5a2446f0575aaa1fe3a822642ff06dd7f01af45e9c6a63ec68ef63e18`  
-		Last Modified: Tue, 24 Nov 2026 08:13:23 GMT  
-		Size: 7.8 MB (7777741 bytes)  
+	-	`sha256:cf37dc7c36eaa3faca4c3967bcd7dcadb087a344f46a5a63c9bfb160aa125e94`  
+		Last Modified: Fri, 04 Dec 2026 22:51:19 GMT  
+		Size: 7.8 MB (7777783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:e18be237e9888b1ab84a0e3d0fb10829905cf4c43e7bb509375a049cb1c3d260
+$ docker pull elixir@sha256:06395504b3432d2f9ffcbdc438073d2db8cb6d82275ccf21804884938791d1ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095202 bytes)**  
+-	Total Size: **23.1 MB (23095332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:886f7c103b27733e338faaeccfaf8e98fd068bcd92c444ba6881bd80db2e9adb`
+-	Image ID: `sha256:60f1c8ffca87f133cd7693bcc3fcae528025f035363e5971ab4cdca696a90d00`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bc02b5ee6d6bf62c9fc44ccf0b85ea7eef82add30f8d72018b08b29a57aa9b10`  
-		Last Modified: Tue, 24 Nov 2026 08:13:24 GMT  
-		Size: 23.1 MB (23085144 bytes)  
+	-	`sha256:feb7fecbff9ca6b3b9f798aa1c9edd1dd06b36edbc2a79ef6df2d85f4095a59c`  
+		Last Modified: Fri, 04 Dec 2026 22:51:19 GMT  
+		Size: 23.1 MB (23085274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3d2d985563f1964626fe2c33add042b3b8062ca1753d3eaa58345f5888e273ab`  
-		Last Modified: Tue, 24 Nov 2026 08:13:23 GMT  
+	-	`sha256:668276adfa78a09f4033f991dd7faf723884da210a13ba87cf65c99a974c43ef`  
+		Last Modified: Fri, 04 Dec 2026 22:51:18 GMT  
 		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -28271,7 +28271,7 @@ $ docker pull elixir@sha256:a589549797e04315f06637bc775ad7eb39ac320d8dfcd2c3cd5e
 ## `elixir:1.19-otp-27`
 
 ```console
-$ docker pull elixir@sha256:dbcfacdc6623ae4f5b29ca392353a2d5cad7ce07b43a9da10aaa00b852cb45ad
+$ docker pull elixir@sha256:0ab56302960dd1fb5cefda3dbdf85152534aa637681200d59e0dfabc5c22c83d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28288,13 +28288,13 @@ $ docker pull elixir@sha256:dbcfacdc6623ae4f5b29ca392353a2d5cad7ce07b43a9da10aaa
 ### `elixir:1.19-otp-27` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:036647ccc9c6125ea3a5c33d65eb66cabb5f6194a9b51d4a2ca1e560b58b975d
+$ docker pull elixir@sha256:86d9c2a9e58f0fc243f11551391aab2b1343dd9a81df7de0b0e8c611417e0a61
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **627.2 MB (627164374 bytes)**  
+-	Total Size: **627.6 MB (627604124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f6879dedee7d13b797ac2bf5e0ffa09a844d62a503ecc59e9519f5df8dcc8ad4`
+-	Image ID: `sha256:8ad8ee78dd6496e957e60826f7119a0c9f1fd327fdb466dc171d715b6a33746c`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -28304,27 +28304,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:21 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:34 GMT
+# Fri, 04 Dec 2026 22:12:01 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:33 GMT
+# Fri, 04 Dec 2026 23:06:32 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:33 GMT
+# Fri, 04 Dec 2026 23:06:32 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:33 GMT
+# Fri, 04 Dec 2026 23:06:32 GMT
 CMD ["iex"]
 ```
 
@@ -28341,48 +28341,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95ee520e653648a2abdfa82df41daf83c908a4d8e1f0ee157db639809457eef9`  
-		Last Modified: Tue, 24 Nov 2026 21:19:36 GMT  
-		Size: 269.6 MB (269639035 bytes)  
+	-	`sha256:603e40ed9b35a1e9e39af077c241aa71d686f6df7ae7bcb524ff4bea71817099`  
+		Last Modified: Fri, 04 Dec 2026 22:13:00 GMT  
+		Size: 269.6 MB (269634723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bf85d14488c4812b87cfd106cd5b15b64ef4ad5ffac8180c087c65468bf65e5`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
-		Size: 195.6 KB (195634 bytes)  
+	-	`sha256:be5aad353478d5ea4149c36573a1dca2544cf7345502ab9fe446463306489fae`  
+		Last Modified: Fri, 04 Dec 2026 22:12:54 GMT  
+		Size: 195.6 KB (195638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51e89ab81d64110eb31a2bf3cc771eeb6bc1327a7c570d1ecda12cb1506682cd`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
+	-	`sha256:31a1db53c78431840f6d3bd6a5bc8f2042a5a526dfd2b762aaae040e6bd9cabe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:55 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5688a0bbf4c11283634f5713253c95badef143e818794fe62899702c9c52867d`  
-		Last Modified: Tue, 24 Nov 2026 21:31:05 GMT  
-		Size: 7.8 MB (7778454 bytes)  
+	-	`sha256:cef57c59a17bbe9e5818ba72cac2ea19ce35f72cf4743f4601e7f5b251056925`  
+		Last Modified: Fri, 04 Dec 2026 23:07:02 GMT  
+		Size: 7.8 MB (7778489 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:cbcb819ab794119ebaf79b6f409d6caaf65404a3a38a1e642285925a5dda1ab6
+$ docker pull elixir@sha256:f9d98f0ef7af25482a164dd92c661032d68dc62e7af2621f5f3abbd419d4989e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23789396 bytes)**  
+-	Total Size: **23.8 MB (23789526 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:84988cde706d4a499010d68689fd4ee7a20e5512961e62866bd18d8da10d9701`
+-	Image ID: `sha256:13b64fe01b274a5e875ac8b2bd70c9c7992963b4c08ea3b3248929a68912e2d6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99eaa8987cfbd1284fa8d3b6b8f2c28a0cc0d8c3834375a0bb831fe6d76fdbb8`  
-		Last Modified: Tue, 24 Nov 2026 21:31:06 GMT  
-		Size: 23.8 MB (23779316 bytes)  
+	-	`sha256:23fc0877922529bd3cfa110300fac7fe33e528e70ba930c3401061f8febd2205`  
+		Last Modified: Fri, 04 Dec 2026 23:07:02 GMT  
+		Size: 23.8 MB (23779446 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b2fa1eed16fce555ed3c158af3839c08c194bff031efdc24abf014bfc9da33a9`  
-		Last Modified: Tue, 24 Nov 2026 21:31:05 GMT  
+	-	`sha256:82f9ccc21d75c1b0b26f412e65242724b2fca3469e4c529e3e1c6b2f2c7f02a7`  
+		Last Modified: Fri, 04 Dec 2026 23:07:01 GMT  
 		Size: 10.1 KB (10080 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -28591,13 +28591,13 @@ $ docker pull elixir@sha256:639868738ba233aa6581bc97f58443b5392131866d4e66c44e9a
 ### `elixir:1.19-otp-27` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:1b674ada34ae36a4c68f3efaf61ad8b25569d799a6f97f0778a3a1e01b30e471
+$ docker pull elixir@sha256:352115de3d6bca803378294448925ec4d502dae91b57ec9ac542fcbefe229b49
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.9 MB (621888097 bytes)**  
+-	Total Size: **622.3 MB (622310933 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:165571e921acbd418612efdcb4fc4c46f3030f60e5dd00247654d6306f217dd6`
+-	Image ID: `sha256:ae1947909ba92e62880aad5c75199e19fe48b70fab65bafe322843fc05ee8ebc`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -28607,27 +28607,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:50:48 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:50:48 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:50:48 GMT
 CMD ["iex"]
 ```
 
@@ -28644,48 +28644,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9991c3ca78825a3a09aff85e6c1bd9e3b54e844d31c7bcc237b3c4840524724d`  
-		Last Modified: Tue, 24 Nov 2026 21:23:11 GMT  
-		Size: 7.8 MB (7778441 bytes)  
+	-	`sha256:f645125e56b2317757715016d73346ee512e8c159dda00a29b860283c732794d`  
+		Last Modified: Fri, 04 Dec 2026 22:51:12 GMT  
+		Size: 7.8 MB (7778458 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:d034b89061b4643dbbe33f14b35f82a9df3a8813dd6480913f811aefe83880aa
+$ docker pull elixir@sha256:4a1eef9278061c15d4a37a3e2f30747766f31d9b98f01882604df0f550531d87
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23757063 bytes)**  
+-	Total Size: **23.8 MB (23757193 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:539b0e3c9fa2595f96393d8425f6fac576264c8dd063db6e28b80f4a350739d2`
+-	Image ID: `sha256:8e6f5ff9ba68bc07c1d82ceb9b170c888391e7500a6a7f53f5313840a46f8af1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ea5b423c302159e3939ba04ab2ddfb82c9f54da71580637437a98664362886b7`  
-		Last Modified: Tue, 24 Nov 2026 21:23:11 GMT  
-		Size: 23.7 MB (23747005 bytes)  
+	-	`sha256:489afd1d1be1ffe034400edc43264208121101ec25ab598215e2d5e0d0eb4c43`  
+		Last Modified: Fri, 04 Dec 2026 22:51:13 GMT  
+		Size: 23.7 MB (23747135 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:68a58a5dfbcbb80305c65f34f0a91d9cd68c44a0ba5b3f1359af0f94654b16b6`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
+	-	`sha256:d90c9e5a33f46c6e525f243d6f9f4ad4b74c1772190bfad2b4d85744dbdc47e9`  
+		Last Modified: Fri, 04 Dec 2026 22:51:12 GMT  
 		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -29286,7 +29286,7 @@ $ docker pull elixir@sha256:da217d0653fe80db87ac12d3fdd74a64c6a082be587a0ea84ea1
 ## `elixir:1.19-otp-28`
 
 ```console
-$ docker pull elixir@sha256:c30251c267e35a7252873a0573d99e401b214c34315c782a833d1c4c7c9f7dec
+$ docker pull elixir@sha256:2b85195ffed5985c5faea10f6043cd588487c9fc7eda029b71aa558303ace950
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29303,13 +29303,13 @@ $ docker pull elixir@sha256:c30251c267e35a7252873a0573d99e401b214c34315c782a833d
 ### `elixir:1.19-otp-28` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:f5fbc8023b6807432eed9214c79eafae1d910951f6bc80819bdc04cb3485aebf
+$ docker pull elixir@sha256:f4b7857c9a497a75d09cccdfe9a6f473b401e2d6db4db315d3078ca536592a2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.6 MB (669590305 bytes)**  
+-	Total Size: **675.2 MB (675151417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:687a2b1b0978882add27908d74bfa77b39c84d3fcb075e1541836274dc91f913`
+-	Image ID: `sha256:e75cb88474f92bd292c71e9162b326083a76733e5fedd3c6fe0bc2bbb67e9baf`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -29319,27 +29319,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 CMD ["iex"]
 ```
 
@@ -29356,48 +29356,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69aacae43fc29ee8e87118c9f22150078712b4ad43e92a70d223b3b3543eb481`  
-		Last Modified: Tue, 24 Nov 2026 21:30:52 GMT  
-		Size: 7.8 MB (7770256 bytes)  
+	-	`sha256:cfce04ab7e66a3cfec6d6e58838651d91d928e0b49c3c52563613cb43b8ebfa5`  
+		Last Modified: Fri, 04 Dec 2026 23:07:00 GMT  
+		Size: 7.8 MB (7770270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:5188f4a4c62f69cfd4475c84fc5e0da5021530a3bb849f8742b1b37227de6454
+$ docker pull elixir@sha256:564e7e2e092fd7aaff5b930d724d82cffb68308a87192c870c6805e36db629c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21961260 bytes)**  
+-	Total Size: **22.0 MB (21961322 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:030a14fcd7a4c8289c4c390f1caa45ba183b440e9bed454738d6212ceb75cc94`
+-	Image ID: `sha256:22e656c045373f9754be4b833799bf1d0dcddb8be9b753ab95a8903b7b18f391`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:dd42f71d8ff65cacb1878f4ac80d37a16365ffc2380a8bd7f337c4b786518c3a`  
-		Last Modified: Tue, 24 Nov 2026 21:30:53 GMT  
-		Size: 22.0 MB (21950603 bytes)  
+	-	`sha256:f1d3d996a23cfbc3030426dfffbdfd3b8d31ff94450b2c861c88b0964dc1333a`  
+		Last Modified: Fri, 04 Dec 2026 23:07:01 GMT  
+		Size: 22.0 MB (21950665 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53d61e59f4ee0280ec731a901bdb806b03ddd5b28b9034663023184c3e0e8712`  
-		Last Modified: Tue, 24 Nov 2026 21:30:52 GMT  
+	-	`sha256:ce73730d3d64f5a906adf60267631c0d8709c73db006f9de2b59cc7a2d62f1be`  
+		Last Modified: Fri, 04 Dec 2026 23:07:00 GMT  
 		Size: 10.7 KB (10657 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -29606,13 +29606,13 @@ $ docker pull elixir@sha256:ee5c155ea17ee76c9add5a53781bbdb70312b38e758177c76f3b
 ### `elixir:1.19-otp-28` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:0e56d109f2555946386d3fd4258f05e549cbb367a08a861229819da7f20bce5d
+$ docker pull elixir@sha256:ef5ca47efc4b8815b6d90a7fd19d566264c2802e32ecc8a6508b4d5386bd3b6a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.4 MB (672425401 bytes)**  
+-	Total Size: **677.9 MB (677934060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:211649df0b39f1aae32ccfd11dd1c97d608cf8e8144648d1f3ebe8e59a0e6e3b`
+-	Image ID: `sha256:b8bb30fbcc3c08aada70c2ef9cfc80e3458b1fa754a441c543c6cf5e556a305f`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -29622,27 +29622,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 CMD ["iex"]
 ```
 
@@ -29659,48 +29659,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26fc192e8e2c95dcec08cb1c7e4b6f8ee97fdc238dd9fa25d9d337e449305356`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 7.8 MB (7770217 bytes)  
+	-	`sha256:a019660d5ba3bef077e5fe7a1a4fe14377c90b0b5a6fa91f8b41ec6998d78016`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
+		Size: 7.8 MB (7770270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:2527b1de2a9b1685e05a158987eae5089991d55e64c60c170e8b86a7c888720c
+$ docker pull elixir@sha256:0e73f93161cf64a8a849bdf056a41c9ecd980e9acf39b2d4015301f53e59f755
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21929258 bytes)**  
+-	Total Size: **21.9 MB (21929320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a3e1bd98957f166a1321ddd8acd2e78ca0044607d747de3e49efc0dc613d40e0`
+-	Image ID: `sha256:6c002fcdf17dbd0616c7a1ec5089f9fd2d00bcc091d3c9a1f732f1ea38e4366e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6d91c5b19c273ba8ad1cd4fb29a9dbfa59a9be1a027a9be74acc4366499acf6c`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 21.9 MB (21918633 bytes)  
+	-	`sha256:4ad661030c6af7940739b89b3becff87aaf50ecde4a4da1864611e681608f93e`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
+		Size: 21.9 MB (21918695 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8b007268d507be31a0bd1ebfbe9059715db943fac27e245d3dd500c69ebd9392`  
-		Last Modified: Tue, 24 Nov 2026 21:23:09 GMT  
+	-	`sha256:a2729996b16ca1b136bf0bfaa71b83541d11965cb192a9eb816f1b079bfe9fca`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
 		Size: 10.6 KB (10625 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -30594,7 +30594,7 @@ $ docker pull elixir@sha256:bf4e121fbe70a3d83f0a0995934d73dd795e63cb33c15e96e879
 ## `elixir:1.19.7`
 
 ```console
-$ docker pull elixir@sha256:c30251c267e35a7252873a0573d99e401b214c34315c782a833d1c4c7c9f7dec
+$ docker pull elixir@sha256:2b85195ffed5985c5faea10f6043cd588487c9fc7eda029b71aa558303ace950
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30611,13 +30611,13 @@ $ docker pull elixir@sha256:c30251c267e35a7252873a0573d99e401b214c34315c782a833d
 ### `elixir:1.19.7` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:f5fbc8023b6807432eed9214c79eafae1d910951f6bc80819bdc04cb3485aebf
+$ docker pull elixir@sha256:f4b7857c9a497a75d09cccdfe9a6f473b401e2d6db4db315d3078ca536592a2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.6 MB (669590305 bytes)**  
+-	Total Size: **675.2 MB (675151417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:687a2b1b0978882add27908d74bfa77b39c84d3fcb075e1541836274dc91f913`
+-	Image ID: `sha256:e75cb88474f92bd292c71e9162b326083a76733e5fedd3c6fe0bc2bbb67e9baf`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -30627,27 +30627,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 CMD ["iex"]
 ```
 
@@ -30664,48 +30664,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69aacae43fc29ee8e87118c9f22150078712b4ad43e92a70d223b3b3543eb481`  
-		Last Modified: Tue, 24 Nov 2026 21:30:52 GMT  
-		Size: 7.8 MB (7770256 bytes)  
+	-	`sha256:cfce04ab7e66a3cfec6d6e58838651d91d928e0b49c3c52563613cb43b8ebfa5`  
+		Last Modified: Fri, 04 Dec 2026 23:07:00 GMT  
+		Size: 7.8 MB (7770270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19.7` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:5188f4a4c62f69cfd4475c84fc5e0da5021530a3bb849f8742b1b37227de6454
+$ docker pull elixir@sha256:564e7e2e092fd7aaff5b930d724d82cffb68308a87192c870c6805e36db629c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21961260 bytes)**  
+-	Total Size: **22.0 MB (21961322 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:030a14fcd7a4c8289c4c390f1caa45ba183b440e9bed454738d6212ceb75cc94`
+-	Image ID: `sha256:22e656c045373f9754be4b833799bf1d0dcddb8be9b753ab95a8903b7b18f391`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:dd42f71d8ff65cacb1878f4ac80d37a16365ffc2380a8bd7f337c4b786518c3a`  
-		Last Modified: Tue, 24 Nov 2026 21:30:53 GMT  
-		Size: 22.0 MB (21950603 bytes)  
+	-	`sha256:f1d3d996a23cfbc3030426dfffbdfd3b8d31ff94450b2c861c88b0964dc1333a`  
+		Last Modified: Fri, 04 Dec 2026 23:07:01 GMT  
+		Size: 22.0 MB (21950665 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53d61e59f4ee0280ec731a901bdb806b03ddd5b28b9034663023184c3e0e8712`  
-		Last Modified: Tue, 24 Nov 2026 21:30:52 GMT  
+	-	`sha256:ce73730d3d64f5a906adf60267631c0d8709c73db006f9de2b59cc7a2d62f1be`  
+		Last Modified: Fri, 04 Dec 2026 23:07:00 GMT  
 		Size: 10.7 KB (10657 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -30914,13 +30914,13 @@ $ docker pull elixir@sha256:ee5c155ea17ee76c9add5a53781bbdb70312b38e758177c76f3b
 ### `elixir:1.19.7` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:0e56d109f2555946386d3fd4258f05e549cbb367a08a861229819da7f20bce5d
+$ docker pull elixir@sha256:ef5ca47efc4b8815b6d90a7fd19d566264c2802e32ecc8a6508b4d5386bd3b6a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.4 MB (672425401 bytes)**  
+-	Total Size: **677.9 MB (677934060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:211649df0b39f1aae32ccfd11dd1c97d608cf8e8144648d1f3ebe8e59a0e6e3b`
+-	Image ID: `sha256:b8bb30fbcc3c08aada70c2ef9cfc80e3458b1fa754a441c543c6cf5e556a305f`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -30930,27 +30930,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 CMD ["iex"]
 ```
 
@@ -30967,48 +30967,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26fc192e8e2c95dcec08cb1c7e4b6f8ee97fdc238dd9fa25d9d337e449305356`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 7.8 MB (7770217 bytes)  
+	-	`sha256:a019660d5ba3bef077e5fe7a1a4fe14377c90b0b5a6fa91f8b41ec6998d78016`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
+		Size: 7.8 MB (7770270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19.7` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:2527b1de2a9b1685e05a158987eae5089991d55e64c60c170e8b86a7c888720c
+$ docker pull elixir@sha256:0e73f93161cf64a8a849bdf056a41c9ecd980e9acf39b2d4015301f53e59f755
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21929258 bytes)**  
+-	Total Size: **21.9 MB (21929320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a3e1bd98957f166a1321ddd8acd2e78ca0044607d747de3e49efc0dc613d40e0`
+-	Image ID: `sha256:6c002fcdf17dbd0616c7a1ec5089f9fd2d00bcc091d3c9a1f732f1ea38e4366e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6d91c5b19c273ba8ad1cd4fb29a9dbfa59a9be1a027a9be74acc4366499acf6c`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 21.9 MB (21918633 bytes)  
+	-	`sha256:4ad661030c6af7940739b89b3becff87aaf50ecde4a4da1864611e681608f93e`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
+		Size: 21.9 MB (21918695 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8b007268d507be31a0bd1ebfbe9059715db943fac27e245d3dd500c69ebd9392`  
-		Last Modified: Tue, 24 Nov 2026 21:23:09 GMT  
+	-	`sha256:a2729996b16ca1b136bf0bfaa71b83541d11965cb192a9eb816f1b079bfe9fca`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
 		Size: 10.6 KB (10625 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -31316,7 +31316,7 @@ $ docker pull elixir@sha256:0059f745bd17f5568969103af6e81b9e0d03642c949fd1ba60d2
 ## `elixir:1.19.7-otp-26`
 
 ```console
-$ docker pull elixir@sha256:b9c3827aa7e47c73daa71d815f0c1398ced6e2b1ca26be0c43b60dd930957ee0
+$ docker pull elixir@sha256:e6d19755ec4bd6242d52fc325c771635bd61693ce876b96d7d2ee68b4820cbb7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -31333,13 +31333,13 @@ $ docker pull elixir@sha256:b9c3827aa7e47c73daa71d815f0c1398ced6e2b1ca26be0c43b6
 ### `elixir:1.19.7-otp-26` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:b67084196756482a07ad1b3f250f1b3da935c176c4bfbcacabc804081ea45e17
+$ docker pull elixir@sha256:934217d73e82359cb0e3e73db64e5937b79566837471b296c3ead0c16d977441
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **623.0 MB (623002831 bytes)**  
+-	Total Size: **623.4 MB (623449774 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5cb8cb44eb07917fda1d360cd5a8974e38fae556ffcc9192b14d6619e528358`
+-	Image ID: `sha256:c6f21e505ea938f658fa536ea73ebb976debe00a6fd053d3f6237dbba3b43ac1`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -31349,27 +31349,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:15:34 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:15:34 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:15:34 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:15:34 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:17:43 GMT
+# Fri, 04 Dec 2026 22:15:34 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:17:45 GMT
+# Fri, 04 Dec 2026 22:15:36 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:17:56 GMT
+# Fri, 04 Dec 2026 22:15:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:19:24 GMT
+# Fri, 04 Dec 2026 23:06:40 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:19:24 GMT
+# Fri, 04 Dec 2026 23:06:40 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:19:24 GMT
+# Fri, 04 Dec 2026 23:06:40 GMT
 CMD ["iex"]
 ```
 
@@ -31386,48 +31386,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b875311e7ee7df7d7a682d9e5b285105ff6b1fa2e9d6d609c2bc1ac4fdcca4c`  
-		Last Modified: Tue, 24 Nov 2026 07:18:47 GMT  
-		Size: 265.5 MB (265491527 bytes)  
+	-	`sha256:5a94ea2f3c58a34d648d945aff1a5980748ab1f4487f71e96d59eb081a84ab8c`  
+		Last Modified: Fri, 04 Dec 2026 22:16:45 GMT  
+		Size: 265.5 MB (265494644 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:442ec400fa41eb646365895febea2554a79de1f6b6e7c7d3573f09ad1f11230a`  
-		Last Modified: Tue, 24 Nov 2026 07:18:42 GMT  
-		Size: 195.0 KB (194952 bytes)  
+	-	`sha256:fce5f9bb721db689a7a011bec534ec4b36c617ba8338a200e49c0baad7fcfd19`  
+		Last Modified: Fri, 04 Dec 2026 22:16:39 GMT  
+		Size: 195.0 KB (194958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57263c2a178009ecef0a9338f9a0f45f87510a5e36893263e18796e75ffa94de`  
-		Last Modified: Tue, 24 Nov 2026 07:18:42 GMT  
-		Size: 821.8 KB (821814 bytes)  
+	-	`sha256:6e1a84eb44da5b735aee3cc569121ffe108cdfc1b3dda77010afaf395def0f41`  
+		Last Modified: Fri, 04 Dec 2026 22:16:39 GMT  
+		Size: 821.8 KB (821812 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d1c65c5fc06dfefe6cc142189bddf8536c18a5cf58779e1c323cf1c98ccfde9`  
-		Last Modified: Tue, 24 Nov 2026 08:19:57 GMT  
-		Size: 7.8 MB (7777720 bytes)  
+	-	`sha256:cb9ac251923691fc617096b02e4fa8d88c7092df0e5a7317d9750c856691b252`  
+		Last Modified: Fri, 04 Dec 2026 23:07:13 GMT  
+		Size: 7.8 MB (7777519 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19.7-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:3dfd0a7e7c3f9430203c783c704d8709cc4c900d4d249b2124110de7b253d382
+$ docker pull elixir@sha256:cc0f420bb59215b05a914e511b08e33382f702463bf8a40a80f3eae852b6335b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23127515 bytes)**  
+-	Total Size: **23.1 MB (23127645 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ec73d6c314def0dbc1c561ae7e10f638054ee4832c65f33f52a639dae5d6aaa3`
+-	Image ID: `sha256:2b568b41881766db5c2499b73bc67caa9ab6afed5f8e89f62c26797ea745afc9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c86e60d1aedf3407cd5e73b0a66ed0a286bd60b994d6fd2206781b0d812dbb3a`  
-		Last Modified: Tue, 24 Nov 2026 08:19:57 GMT  
-		Size: 23.1 MB (23117435 bytes)  
+	-	`sha256:6a3bf92ad44f0859b4338595751b5440de797006b3b0c64bb470e2809fd29c59`  
+		Last Modified: Fri, 04 Dec 2026 23:07:13 GMT  
+		Size: 23.1 MB (23117565 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ac6c7c5e66237b10cc7e4b67f8254ae1d240670a646ef3623009d05c9ce497d8`  
-		Last Modified: Tue, 24 Nov 2026 08:19:56 GMT  
+	-	`sha256:ffacb7dcc0e19f109385b2cdb0f31c5a0d2a0478a2401a0d2a8e209652b917de`  
+		Last Modified: Fri, 04 Dec 2026 23:07:12 GMT  
 		Size: 10.1 KB (10080 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -31636,13 +31636,13 @@ $ docker pull elixir@sha256:2fed860bfac5f5a2671029caf7f6466586ee7a78b2c80df9626a
 ### `elixir:1.19.7-otp-26` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:9a04c4d10e4c46dd9ae302aef807fd115983c52155a06627d515ebb43c1b6f59
+$ docker pull elixir@sha256:f76fbb0734106761dfae882f21443f816afe35c043f69db91e01d85984b7c041
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **618.3 MB (618294303 bytes)**  
+-	Total Size: **618.7 MB (618717472 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7f0b3914360f2aa99db67ce35d67928abaf39462aa7c5cb63765f3f0108bd7f3`
+-	Image ID: `sha256:32525a9c8f725b213fea6f3b4e9e70a86d8539a097e3db4cbd77afd3cbbafc45`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -31652,27 +31652,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV OTP_VERSION=26.2.5.21 REBAR3_VERSION=3.26.0
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 LABEL org.opencontainers.image.version=26.2.5.21
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="30e44f5978e5486c5471c367e6676a78f64f246aa22ee7eabc02e64e3c12b85b" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2-1 			libwxgtk-webview3.2-1' 	&& buildDeps='unixodbc-dev 			libsctp-dev 			libwxgtk-webview3.2-dev' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 07:18:12 GMT
+# Fri, 04 Dec 2026 22:14:28 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 07:18:15 GMT
+# Fri, 04 Dec 2026 22:14:32 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 07:18:35 GMT
+# Fri, 04 Dec 2026 22:14:49 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="a151dc4a07805490e9f217a099e597ac9774814875f55da2c66545c333fdff64" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 08:12:52 GMT
+# Fri, 04 Dec 2026 22:50:51 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 08:12:52 GMT
+# Fri, 04 Dec 2026 22:50:51 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 08:12:52 GMT
+# Fri, 04 Dec 2026 22:50:51 GMT
 CMD ["iex"]
 ```
 
@@ -31689,48 +31689,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c416531f32b5d32fdbbe48f4f32957f43e8ffe7f213b004b1cec22ce03f26812`  
-		Last Modified: Tue, 24 Nov 2026 07:19:31 GMT  
-		Size: 258.2 MB (258192193 bytes)  
+	-	`sha256:9d54772ad5b0d90c56091def45e80020b6480878e89b94d946745a8836667529`  
+		Last Modified: Fri, 04 Dec 2026 22:15:40 GMT  
+		Size: 258.2 MB (258189015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef372fb7aea81c153b4feb564f73bd81ef8e693291bb11638a204460bed13f26`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 194.9 KB (194937 bytes)  
+	-	`sha256:2c09a1c8e7e6422ed1cd1819e269a63a4e5e2f9e3a58d6803dcdc80dd91981db`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 195.0 KB (194956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df2141e507b5417a64f1b3868a9cb35273a30f663247ed86e4b3e712bcad77d5`  
-		Last Modified: Tue, 24 Nov 2026 07:19:25 GMT  
-		Size: 821.8 KB (821813 bytes)  
+	-	`sha256:173fbb303f418e8849ee6eeb645999030994fa40ddf418f2c7c43f51d86cf63c`  
+		Last Modified: Fri, 04 Dec 2026 22:15:34 GMT  
+		Size: 821.8 KB (821814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f7f2e6f5a2446f0575aaa1fe3a822642ff06dd7f01af45e9c6a63ec68ef63e18`  
-		Last Modified: Tue, 24 Nov 2026 08:13:23 GMT  
-		Size: 7.8 MB (7777741 bytes)  
+	-	`sha256:cf37dc7c36eaa3faca4c3967bcd7dcadb087a344f46a5a63c9bfb160aa125e94`  
+		Last Modified: Fri, 04 Dec 2026 22:51:19 GMT  
+		Size: 7.8 MB (7777783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19.7-otp-26` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:e18be237e9888b1ab84a0e3d0fb10829905cf4c43e7bb509375a049cb1c3d260
+$ docker pull elixir@sha256:06395504b3432d2f9ffcbdc438073d2db8cb6d82275ccf21804884938791d1ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.1 MB (23095202 bytes)**  
+-	Total Size: **23.1 MB (23095332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:886f7c103b27733e338faaeccfaf8e98fd068bcd92c444ba6881bd80db2e9adb`
+-	Image ID: `sha256:60f1c8ffca87f133cd7693bcc3fcae528025f035363e5971ab4cdca696a90d00`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bc02b5ee6d6bf62c9fc44ccf0b85ea7eef82add30f8d72018b08b29a57aa9b10`  
-		Last Modified: Tue, 24 Nov 2026 08:13:24 GMT  
-		Size: 23.1 MB (23085144 bytes)  
+	-	`sha256:feb7fecbff9ca6b3b9f798aa1c9edd1dd06b36edbc2a79ef6df2d85f4095a59c`  
+		Last Modified: Fri, 04 Dec 2026 22:51:19 GMT  
+		Size: 23.1 MB (23085274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3d2d985563f1964626fe2c33add042b3b8062ca1753d3eaa58345f5888e273ab`  
-		Last Modified: Tue, 24 Nov 2026 08:13:23 GMT  
+	-	`sha256:668276adfa78a09f4033f991dd7faf723884da210a13ba87cf65c99a974c43ef`  
+		Last Modified: Fri, 04 Dec 2026 22:51:18 GMT  
 		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -32331,7 +32331,7 @@ $ docker pull elixir@sha256:a589549797e04315f06637bc775ad7eb39ac320d8dfcd2c3cd5e
 ## `elixir:1.19.7-otp-27`
 
 ```console
-$ docker pull elixir@sha256:dbcfacdc6623ae4f5b29ca392353a2d5cad7ce07b43a9da10aaa00b852cb45ad
+$ docker pull elixir@sha256:0ab56302960dd1fb5cefda3dbdf85152534aa637681200d59e0dfabc5c22c83d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -32348,13 +32348,13 @@ $ docker pull elixir@sha256:dbcfacdc6623ae4f5b29ca392353a2d5cad7ce07b43a9da10aaa
 ### `elixir:1.19.7-otp-27` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:036647ccc9c6125ea3a5c33d65eb66cabb5f6194a9b51d4a2ca1e560b58b975d
+$ docker pull elixir@sha256:86d9c2a9e58f0fc243f11551391aab2b1343dd9a81df7de0b0e8c611417e0a61
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **627.2 MB (627164374 bytes)**  
+-	Total Size: **627.6 MB (627604124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f6879dedee7d13b797ac2bf5e0ffa09a844d62a503ecc59e9519f5df8dcc8ad4`
+-	Image ID: `sha256:8ad8ee78dd6496e957e60826f7119a0c9f1fd327fdb466dc171d715b6a33746c`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -32364,27 +32364,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:21 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:34 GMT
+# Fri, 04 Dec 2026 22:12:01 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:33 GMT
+# Fri, 04 Dec 2026 23:06:32 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:33 GMT
+# Fri, 04 Dec 2026 23:06:32 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:33 GMT
+# Fri, 04 Dec 2026 23:06:32 GMT
 CMD ["iex"]
 ```
 
@@ -32401,48 +32401,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95ee520e653648a2abdfa82df41daf83c908a4d8e1f0ee157db639809457eef9`  
-		Last Modified: Tue, 24 Nov 2026 21:19:36 GMT  
-		Size: 269.6 MB (269639035 bytes)  
+	-	`sha256:603e40ed9b35a1e9e39af077c241aa71d686f6df7ae7bcb524ff4bea71817099`  
+		Last Modified: Fri, 04 Dec 2026 22:13:00 GMT  
+		Size: 269.6 MB (269634723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bf85d14488c4812b87cfd106cd5b15b64ef4ad5ffac8180c087c65468bf65e5`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
-		Size: 195.6 KB (195634 bytes)  
+	-	`sha256:be5aad353478d5ea4149c36573a1dca2544cf7345502ab9fe446463306489fae`  
+		Last Modified: Fri, 04 Dec 2026 22:12:54 GMT  
+		Size: 195.6 KB (195638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51e89ab81d64110eb31a2bf3cc771eeb6bc1327a7c570d1ecda12cb1506682cd`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
+	-	`sha256:31a1db53c78431840f6d3bd6a5bc8f2042a5a526dfd2b762aaae040e6bd9cabe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:55 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5688a0bbf4c11283634f5713253c95badef143e818794fe62899702c9c52867d`  
-		Last Modified: Tue, 24 Nov 2026 21:31:05 GMT  
-		Size: 7.8 MB (7778454 bytes)  
+	-	`sha256:cef57c59a17bbe9e5818ba72cac2ea19ce35f72cf4743f4601e7f5b251056925`  
+		Last Modified: Fri, 04 Dec 2026 23:07:02 GMT  
+		Size: 7.8 MB (7778489 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19.7-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:cbcb819ab794119ebaf79b6f409d6caaf65404a3a38a1e642285925a5dda1ab6
+$ docker pull elixir@sha256:f9d98f0ef7af25482a164dd92c661032d68dc62e7af2621f5f3abbd419d4989e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23789396 bytes)**  
+-	Total Size: **23.8 MB (23789526 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:84988cde706d4a499010d68689fd4ee7a20e5512961e62866bd18d8da10d9701`
+-	Image ID: `sha256:13b64fe01b274a5e875ac8b2bd70c9c7992963b4c08ea3b3248929a68912e2d6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99eaa8987cfbd1284fa8d3b6b8f2c28a0cc0d8c3834375a0bb831fe6d76fdbb8`  
-		Last Modified: Tue, 24 Nov 2026 21:31:06 GMT  
-		Size: 23.8 MB (23779316 bytes)  
+	-	`sha256:23fc0877922529bd3cfa110300fac7fe33e528e70ba930c3401061f8febd2205`  
+		Last Modified: Fri, 04 Dec 2026 23:07:02 GMT  
+		Size: 23.8 MB (23779446 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b2fa1eed16fce555ed3c158af3839c08c194bff031efdc24abf014bfc9da33a9`  
-		Last Modified: Tue, 24 Nov 2026 21:31:05 GMT  
+	-	`sha256:82f9ccc21d75c1b0b26f412e65242724b2fca3469e4c529e3e1c6b2f2c7f02a7`  
+		Last Modified: Fri, 04 Dec 2026 23:07:01 GMT  
 		Size: 10.1 KB (10080 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -32651,13 +32651,13 @@ $ docker pull elixir@sha256:639868738ba233aa6581bc97f58443b5392131866d4e66c44e9a
 ### `elixir:1.19.7-otp-27` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:1b674ada34ae36a4c68f3efaf61ad8b25569d799a6f97f0778a3a1e01b30e471
+$ docker pull elixir@sha256:352115de3d6bca803378294448925ec4d502dae91b57ec9ac542fcbefe229b49
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **621.9 MB (621888097 bytes)**  
+-	Total Size: **622.3 MB (622310933 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:165571e921acbd418612efdcb4fc4c46f3030f60e5dd00247654d6306f217dd6`
+-	Image ID: `sha256:ae1947909ba92e62880aad5c75199e19fe48b70fab65bafe322843fc05ee8ebc`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -32667,27 +32667,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:50:48 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:50:48 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:50:48 GMT
 CMD ["iex"]
 ```
 
@@ -32704,48 +32704,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9991c3ca78825a3a09aff85e6c1bd9e3b54e844d31c7bcc237b3c4840524724d`  
-		Last Modified: Tue, 24 Nov 2026 21:23:11 GMT  
-		Size: 7.8 MB (7778441 bytes)  
+	-	`sha256:f645125e56b2317757715016d73346ee512e8c159dda00a29b860283c732794d`  
+		Last Modified: Fri, 04 Dec 2026 22:51:12 GMT  
+		Size: 7.8 MB (7778458 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19.7-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:d034b89061b4643dbbe33f14b35f82a9df3a8813dd6480913f811aefe83880aa
+$ docker pull elixir@sha256:4a1eef9278061c15d4a37a3e2f30747766f31d9b98f01882604df0f550531d87
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23757063 bytes)**  
+-	Total Size: **23.8 MB (23757193 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:539b0e3c9fa2595f96393d8425f6fac576264c8dd063db6e28b80f4a350739d2`
+-	Image ID: `sha256:8e6f5ff9ba68bc07c1d82ceb9b170c888391e7500a6a7f53f5313840a46f8af1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ea5b423c302159e3939ba04ab2ddfb82c9f54da71580637437a98664362886b7`  
-		Last Modified: Tue, 24 Nov 2026 21:23:11 GMT  
-		Size: 23.7 MB (23747005 bytes)  
+	-	`sha256:489afd1d1be1ffe034400edc43264208121101ec25ab598215e2d5e0d0eb4c43`  
+		Last Modified: Fri, 04 Dec 2026 22:51:13 GMT  
+		Size: 23.7 MB (23747135 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:68a58a5dfbcbb80305c65f34f0a91d9cd68c44a0ba5b3f1359af0f94654b16b6`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
+	-	`sha256:d90c9e5a33f46c6e525f243d6f9f4ad4b74c1772190bfad2b4d85744dbdc47e9`  
+		Last Modified: Fri, 04 Dec 2026 22:51:12 GMT  
 		Size: 10.1 KB (10058 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -33346,7 +33346,7 @@ $ docker pull elixir@sha256:da217d0653fe80db87ac12d3fdd74a64c6a082be587a0ea84ea1
 ## `elixir:1.19.7-otp-28`
 
 ```console
-$ docker pull elixir@sha256:c30251c267e35a7252873a0573d99e401b214c34315c782a833d1c4c7c9f7dec
+$ docker pull elixir@sha256:2b85195ffed5985c5faea10f6043cd588487c9fc7eda029b71aa558303ace950
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -33363,13 +33363,13 @@ $ docker pull elixir@sha256:c30251c267e35a7252873a0573d99e401b214c34315c782a833d
 ### `elixir:1.19.7-otp-28` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:f5fbc8023b6807432eed9214c79eafae1d910951f6bc80819bdc04cb3485aebf
+$ docker pull elixir@sha256:f4b7857c9a497a75d09cccdfe9a6f473b401e2d6db4db315d3078ca536592a2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.6 MB (669590305 bytes)**  
+-	Total Size: **675.2 MB (675151417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:687a2b1b0978882add27908d74bfa77b39c84d3fcb075e1541836274dc91f913`
+-	Image ID: `sha256:e75cb88474f92bd292c71e9162b326083a76733e5fedd3c6fe0bc2bbb67e9baf`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -33379,27 +33379,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:24 GMT
+# Fri, 04 Dec 2026 23:06:30 GMT
 CMD ["iex"]
 ```
 
@@ -33416,48 +33416,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69aacae43fc29ee8e87118c9f22150078712b4ad43e92a70d223b3b3543eb481`  
-		Last Modified: Tue, 24 Nov 2026 21:30:52 GMT  
-		Size: 7.8 MB (7770256 bytes)  
+	-	`sha256:cfce04ab7e66a3cfec6d6e58838651d91d928e0b49c3c52563613cb43b8ebfa5`  
+		Last Modified: Fri, 04 Dec 2026 23:07:00 GMT  
+		Size: 7.8 MB (7770270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19.7-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:5188f4a4c62f69cfd4475c84fc5e0da5021530a3bb849f8742b1b37227de6454
+$ docker pull elixir@sha256:564e7e2e092fd7aaff5b930d724d82cffb68308a87192c870c6805e36db629c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21961260 bytes)**  
+-	Total Size: **22.0 MB (21961322 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:030a14fcd7a4c8289c4c390f1caa45ba183b440e9bed454738d6212ceb75cc94`
+-	Image ID: `sha256:22e656c045373f9754be4b833799bf1d0dcddb8be9b753ab95a8903b7b18f391`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:dd42f71d8ff65cacb1878f4ac80d37a16365ffc2380a8bd7f337c4b786518c3a`  
-		Last Modified: Tue, 24 Nov 2026 21:30:53 GMT  
-		Size: 22.0 MB (21950603 bytes)  
+	-	`sha256:f1d3d996a23cfbc3030426dfffbdfd3b8d31ff94450b2c861c88b0964dc1333a`  
+		Last Modified: Fri, 04 Dec 2026 23:07:01 GMT  
+		Size: 22.0 MB (21950665 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53d61e59f4ee0280ec731a901bdb806b03ddd5b28b9034663023184c3e0e8712`  
-		Last Modified: Tue, 24 Nov 2026 21:30:52 GMT  
+	-	`sha256:ce73730d3d64f5a906adf60267631c0d8709c73db006f9de2b59cc7a2d62f1be`  
+		Last Modified: Fri, 04 Dec 2026 23:07:00 GMT  
 		Size: 10.7 KB (10657 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -33666,13 +33666,13 @@ $ docker pull elixir@sha256:ee5c155ea17ee76c9add5a53781bbdb70312b38e758177c76f3b
 ### `elixir:1.19.7-otp-28` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:0e56d109f2555946386d3fd4258f05e549cbb367a08a861229819da7f20bce5d
+$ docker pull elixir@sha256:ef5ca47efc4b8815b6d90a7fd19d566264c2802e32ecc8a6508b4d5386bd3b6a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.4 MB (672425401 bytes)**  
+-	Total Size: **677.9 MB (677934060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:211649df0b39f1aae32ccfd11dd1c97d608cf8e8144648d1f3ebe8e59a0e6e3b`
+-	Image ID: `sha256:b8bb30fbcc3c08aada70c2ef9cfc80e3458b1fa754a441c543c6cf5e556a305f`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -33682,27 +33682,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 ENV ELIXIR_VERSION=v1.19.7 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="a8fa0829edab5fba1394df18b2db884532be320697e2f5bd8cdf78bd9af417b3" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:38 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 CMD ["iex"]
 ```
 
@@ -33719,48 +33719,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26fc192e8e2c95dcec08cb1c7e4b6f8ee97fdc238dd9fa25d9d337e449305356`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 7.8 MB (7770217 bytes)  
+	-	`sha256:a019660d5ba3bef077e5fe7a1a4fe14377c90b0b5a6fa91f8b41ec6998d78016`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
+		Size: 7.8 MB (7770270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.19.7-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:2527b1de2a9b1685e05a158987eae5089991d55e64c60c170e8b86a7c888720c
+$ docker pull elixir@sha256:0e73f93161cf64a8a849bdf056a41c9ecd980e9acf39b2d4015301f53e59f755
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21929258 bytes)**  
+-	Total Size: **21.9 MB (21929320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a3e1bd98957f166a1321ddd8acd2e78ca0044607d747de3e49efc0dc613d40e0`
+-	Image ID: `sha256:6c002fcdf17dbd0616c7a1ec5089f9fd2d00bcc091d3c9a1f732f1ea38e4366e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6d91c5b19c273ba8ad1cd4fb29a9dbfa59a9be1a027a9be74acc4366499acf6c`  
-		Last Modified: Tue, 24 Nov 2026 21:23:10 GMT  
-		Size: 21.9 MB (21918633 bytes)  
+	-	`sha256:4ad661030c6af7940739b89b3becff87aaf50ecde4a4da1864611e681608f93e`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
+		Size: 21.9 MB (21918695 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8b007268d507be31a0bd1ebfbe9059715db943fac27e245d3dd500c69ebd9392`  
-		Last Modified: Tue, 24 Nov 2026 21:23:09 GMT  
+	-	`sha256:a2729996b16ca1b136bf0bfaa71b83541d11965cb192a9eb816f1b079bfe9fca`  
+		Last Modified: Fri, 04 Dec 2026 22:51:55 GMT  
 		Size: 10.6 KB (10625 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -34654,7 +34654,7 @@ $ docker pull elixir@sha256:bf4e121fbe70a3d83f0a0995934d73dd795e63cb33c15e96e879
 ## `elixir:1.20`
 
 ```console
-$ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d3a651f1060f3
+$ docker pull elixir@sha256:c7bd11645a587e9e01ceb07653a7caaf62a1e391eaa00cbb8245f3982d53a979
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -34671,13 +34671,13 @@ $ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d
 ### `elixir:1.20` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:2ed1d92c77c84e33e160ede693d6c63640bdc65be6d141450b25995f0dc01620
+$ docker pull elixir@sha256:2d12eb34d1805f4ba080a5a596deabeb0f4b717d6c8b970ef6dc542c9f4a8e76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669303417 bytes)**  
+-	Total Size: **674.9 MB (674856310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4ed1e1531f4b43cf33ca373d0a791ef8ef0f283a2da6362a442a7681fe5632a`
+-	Image ID: `sha256:a5dfbdfa61026bd098419fe08bf8523cec9c68e95ec2e415461a0c39378c9c81`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -34687,27 +34687,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:02 GMT
+# Fri, 04 Dec 2026 22:11:37 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:14 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 CMD ["iex"]
 ```
 
@@ -34724,48 +34724,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de06753b1fb5c3e50bd0ff8f787b936e43008c67954d101ac8b59248d860241a`  
-		Last Modified: Tue, 24 Nov 2026 21:19:14 GMT  
-		Size: 279.9 MB (279881271 bytes)  
+	-	`sha256:7ce9fcf6a6367fdfd1a392194ccda37009cd8f96c4e641628560f98032ccd5fe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 279.9 MB (279880454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc0e0344e72f536d724cc0c9d8a28cf3a456cb4776924733b7b5d6e64eef616b`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
-		Size: 191.5 KB (191499 bytes)  
+	-	`sha256:e6715a92176f1ca889e44aceefc5e0c0a6bc6d415a18afed7e0c9e71d5547046`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82b7b23f475a75bc2ec01e1e86e3dc4b96c2c694bc7016bee11ff16bb2e84529`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
+	-	`sha256:2f9637eebe9026b57f6578e4ffddfbd6beae00f4cf50120e64fbd43ae6971089`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
 		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c7e997f1e633547afa5eef44e66164282f043656b1a4d07fdb233b2444297b8`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 8.1 MB (8139984 bytes)  
+	-	`sha256:3cf12b8c118d6b0948061c4594e746fe21fae28713d8cbd15236e12d294bfea5`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 8.1 MB (8140077 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:a85bcc75c0de9208dad8a288b894b25ec06e69dda0cbe8c225036d26ad0bae8b
+$ docker pull elixir@sha256:61477e37f772529356f35fa5189532132546e16764ccffd2b207b2ae8a51f3b6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21962251 bytes)**  
+-	Total Size: **22.0 MB (21962313 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7bb4572b69a63b23d641bc36ddef75e2ec4dbc87d94bb8dc8c74e9df9f8aa5bc`
+-	Image ID: `sha256:212fb17ebec955fdeaeeb4176091bd7081220485ff431b07d65c29fee42109f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b3a1d3401f150693011af0540eef0706d3632240ea31d9dc36d78f2e5c9ffd0`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 22.0 MB (21951000 bytes)  
+	-	`sha256:8c7b416ae9d4958694f9b022b5ad9bab4684b4d3b3dc1f526218746fdd2dab28`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 22.0 MB (21951062 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c41a1473c2764180e69307c5b86e04ad0a44c4c7a2999f6b5a27c9603ad8b933`  
-		Last Modified: Tue, 24 Nov 2026 21:30:31 GMT  
+	-	`sha256:558aba14fbc0be958623242ae8233ac3f6d5c35f8c2ac5145a36fab00007a19d`  
+		Last Modified: Fri, 04 Dec 2026 23:06:14 GMT  
 		Size: 11.3 KB (11251 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -34974,13 +34974,13 @@ $ docker pull elixir@sha256:91a7205cb2bb3989d23b1e610f1d492c50be7dd662a94ba2bdb9
 ### `elixir:1.20` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:dd88a257d0a8d105914fd5e228f3847e8ebc619c6d46cc110757b9b3445c2599
+$ docker pull elixir@sha256:5551d5c7addf349bd1f652c84c9823963b9a341a50406bc6eb4ec268f6aaa356
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **671.9 MB (671854444 bytes)**  
+-	Total Size: **677.4 MB (677363340 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:35873906ad39ce9d8b57548205744d81542752280db0ccaecdfee858e3bbaa37`
+-	Image ID: `sha256:b1f79e41fd2e13fa86566f4786851a5b7a609ba680adfd10ee7443646b355300`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -34990,27 +34990,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:26 GMT
+# Fri, 04 Dec 2026 22:12:09 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 CMD ["iex"]
 ```
 
@@ -35027,48 +35027,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d0b9deb827d00785e80e816aed294dce81315908b9eb43426bf839712766904`  
-		Last Modified: Tue, 24 Nov 2026 21:15:21 GMT  
-		Size: 273.6 MB (273593546 bytes)  
+	-	`sha256:18c726da4f1e4b7471b1aa075c1c8770448f838be319c5557eab6b4ccdcc6d7f`  
+		Last Modified: Fri, 04 Dec 2026 22:13:09 GMT  
+		Size: 273.6 MB (273594191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f577374bb0f3a9be2a54afc2e75175795154b77c0bb49487b7bd906f78ebdf64`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 191.5 KB (191471 bytes)  
+	-	`sha256:695a79615118626d25e10cf3764772898e3e8b626b9bc370ab7d183eecf81031`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 191.5 KB (191468 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b578d0dfa4a8cbaf17309287bfab1a37231a486d50feeec070c6e5dff2fc56ea`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 828.0 KB (828023 bytes)  
+	-	`sha256:fb11624c5691c2a97e0d9e2f206a242d6046d59deecca27c6ee0792e003054ab`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9444bff90df457b4a9b37ef1b3dc2f25ea95eb1aa59ed79fa1011c5247942755`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 8.1 MB (8139750 bytes)  
+	-	`sha256:6e88efa3ed47e1e0def8effb72bceea8dc945fa288cb1b57d58683bcae6db8b8`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
+		Size: 8.1 MB (8139982 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:574efc72e502c05f204f3ca7fd02bb542c796aea86e2fedc240caebd3a8efd98
+$ docker pull elixir@sha256:1c1647cdd7fbc15934e48a218f00d79f42b16cb1c277c92212ffce0e6eaa8656
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21930229 bytes)**  
+-	Total Size: **21.9 MB (21930291 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62026da00f4edb6af33b427fba046ddcb92145f9c9e13e4799ee71c6a5ac9c36`
+-	Image ID: `sha256:f41efc01729df160b271ccab72282054c0a1707437fbffd78fe7c59d5d233e73`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fa70ccca99722688c8ee467ef629230cc806838961ab2841a6be0845880a5e0e`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 21.9 MB (21919020 bytes)  
+	-	`sha256:6fc5b1377e414718642bd73a75f67bd06fe9d162b040f8bcaaa62d1442ff93e4`  
+		Last Modified: Fri, 04 Dec 2026 22:50:56 GMT  
+		Size: 21.9 MB (21919082 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fde3c13cd40e140a34e3031686fbb568b0f9bf41b4f5498385a65b549c2b6c9b`  
-		Last Modified: Tue, 24 Nov 2026 21:22:43 GMT  
+	-	`sha256:e1b3b85befcf5a9ac070b939e5cb72827872618aeec9988aea03a24779eb4bec`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
 		Size: 11.2 KB (11209 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -35376,7 +35376,7 @@ $ docker pull elixir@sha256:36d827ee1c05f3515edae8e55a1f9010e64d3496afe3b46f340d
 ## `elixir:1.20-otp-27`
 
 ```console
-$ docker pull elixir@sha256:d66a91e4d1ab7148a7c9e3de0da0c5e800e89933641a2c7ab27f82c0ef5b32ce
+$ docker pull elixir@sha256:b5e7d2fc4215b9573eea29067a1d12190ac8ba264ab19dc500724eea2368bfda
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -35393,13 +35393,13 @@ $ docker pull elixir@sha256:d66a91e4d1ab7148a7c9e3de0da0c5e800e89933641a2c7ab27f
 ### `elixir:1.20-otp-27` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:d23187c572a45d7be349bec60d44322d6bec7b9f1e3c6b2ab7772ae2d971a4d7
+$ docker pull elixir@sha256:65b280c647075bcd94bc2e73ee4b1e7b249079ec106c4fbb2521fafba69824e3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **627.5 MB (627538590 bytes)**  
+-	Total Size: **628.0 MB (627978337 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5193bc9d05bccbb76db43abbc40461fbb0cbf1426a243bda4db1ec087c79726e`
+-	Image ID: `sha256:bb363fb15702dd4cf29efc10f33fb3bbf33b716fe1fd21026b7ec8b8a12212b6`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -35409,27 +35409,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:21 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:34 GMT
+# Fri, 04 Dec 2026 22:12:01 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:00 GMT
+# Fri, 04 Dec 2026 23:05:58 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:00 GMT
+# Fri, 04 Dec 2026 23:05:58 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:00 GMT
+# Fri, 04 Dec 2026 23:05:58 GMT
 CMD ["iex"]
 ```
 
@@ -35446,49 +35446,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95ee520e653648a2abdfa82df41daf83c908a4d8e1f0ee157db639809457eef9`  
-		Last Modified: Tue, 24 Nov 2026 21:19:36 GMT  
-		Size: 269.6 MB (269639035 bytes)  
+	-	`sha256:603e40ed9b35a1e9e39af077c241aa71d686f6df7ae7bcb524ff4bea71817099`  
+		Last Modified: Fri, 04 Dec 2026 22:13:00 GMT  
+		Size: 269.6 MB (269634723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bf85d14488c4812b87cfd106cd5b15b64ef4ad5ffac8180c087c65468bf65e5`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
-		Size: 195.6 KB (195634 bytes)  
+	-	`sha256:be5aad353478d5ea4149c36573a1dca2544cf7345502ab9fe446463306489fae`  
+		Last Modified: Fri, 04 Dec 2026 22:12:54 GMT  
+		Size: 195.6 KB (195638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51e89ab81d64110eb31a2bf3cc771eeb6bc1327a7c570d1ecda12cb1506682cd`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
+	-	`sha256:31a1db53c78431840f6d3bd6a5bc8f2042a5a526dfd2b762aaae040e6bd9cabe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:55 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4147ca6cf919c539b4b146c9948376e20e7cf7bd8d34e3280b0d530f57e7289`  
-		Last Modified: Tue, 24 Nov 2026 21:30:27 GMT  
-		Size: 8.2 MB (8152670 bytes)  
+	-	`sha256:4b10a7a9c7f00433ca39c0557757ca568f362d83a8dfff8aabd5f94aa4af5a2b`  
+		Last Modified: Fri, 04 Dec 2026 23:06:26 GMT  
+		Size: 8.2 MB (8152702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:9c192080105e5dc7b1c189efe79c950299ec19477af41610b5114f5458fd1d3e
+$ docker pull elixir@sha256:d11cde33c6c3b322699efca066667c1e4dcc206ac603ea0a5663f036dbfe6bb0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23789991 bytes)**  
+-	Total Size: **23.8 MB (23790122 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3cd8c5c43618b9a8f1e30ad053b2c0aed693e88199e1b41fe2b1f5b1117bce32`
+-	Image ID: `sha256:23606611879155ded281a788e7fc3958c1ec40614765a81853eb4833b85269e4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6132d4eec0c3754a30268aaa83d4632889e37aa92f0eceb7ef93ea8e6b196f8b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:27 GMT  
-		Size: 23.8 MB (23779614 bytes)  
+	-	`sha256:6e6a38a7f441a7d95196f5068f79e4ee3be2ab01a2695bd287bcc4614946e1ef`  
+		Last Modified: Fri, 04 Dec 2026 23:06:26 GMT  
+		Size: 23.8 MB (23779744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a177c630831c5e59db5d36e23e0f6e112cd6c01d1dcd2abf05cbdb54f4a9a828`  
-		Last Modified: Tue, 24 Nov 2026 21:30:26 GMT  
-		Size: 10.4 KB (10377 bytes)  
+	-	`sha256:c3eb59a9d246bc4eaf47c70ed52cb4f58f0df25867ae894185235c131049d699`  
+		Last Modified: Fri, 04 Dec 2026 23:06:25 GMT  
+		Size: 10.4 KB (10378 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `elixir:1.20-otp-27` - linux; arm variant v7
@@ -35696,13 +35696,13 @@ $ docker pull elixir@sha256:6b81d59370110550081df69201e9d9dce04933c74afac25248e8
 ### `elixir:1.20-otp-27` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:79e1d545d6c15d20aa9fcdf9f042501a23442717feb74afd80b4af23df10afeb
+$ docker pull elixir@sha256:cd3c1137c389618a3dbc1d68f53b204f3ec8fd0b60e41c6db5dcc8e4cc648ece
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **622.3 MB (622262344 bytes)**  
+-	Total Size: **622.7 MB (622685209 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:77cf7937df27836b6ba40b95d2b3ec9f1aaeff6f020e0974f386acf46fded800`
+-	Image ID: `sha256:3e1ac8bccaf596b6e40085fb45706c0d2360d6680f76e7a32615796b1decaf7b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -35712,27 +35712,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:30 GMT
+# Fri, 04 Dec 2026 22:51:19 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:30 GMT
+# Fri, 04 Dec 2026 22:51:19 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:30 GMT
+# Fri, 04 Dec 2026 22:51:19 GMT
 CMD ["iex"]
 ```
 
@@ -35749,48 +35749,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e7045655a04223ddc50eaf9f5b7812ce6ded19522b0db2f3db06a670579d6c19`  
-		Last Modified: Tue, 24 Nov 2026 21:23:03 GMT  
-		Size: 8.2 MB (8152688 bytes)  
+	-	`sha256:17eea6d1fd61aa21358e8cbb48c70919624abe5d1a65669b08f51b20771aac04`  
+		Last Modified: Fri, 04 Dec 2026 22:51:51 GMT  
+		Size: 8.2 MB (8152734 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:c3fed30e45a17c16564f9927841dd3b1bfdc7bfce80c2be363739690884f1052
+$ docker pull elixir@sha256:299df612d12583319acd58ccc37106c9ad24ae8a1cefbbbee7b1e25a8a86d299
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23757649 bytes)**  
+-	Total Size: **23.8 MB (23757779 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:056b07cbaee61708633292460fbbfc32fc2c01abb3b7b644f202d6dc9230c042`
+-	Image ID: `sha256:b978d05d9759f8149b46892e9626937a3ff11126261c487bb65a8302a9dd6937`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b82cf9003d5ea0bfa28483caa3280ad83fab80405a8702b66e0b94b42236aa81`  
-		Last Modified: Tue, 24 Nov 2026 21:23:03 GMT  
-		Size: 23.7 MB (23747298 bytes)  
+	-	`sha256:cff829c2e4e1c40c1b5acd798536718aa9e3f49c381192d393f3a9852dd99e38`  
+		Last Modified: Fri, 04 Dec 2026 22:51:51 GMT  
+		Size: 23.7 MB (23747428 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aa0b99f052076131883af41188630567f6ba306db15607b7f593aa7d064c3f67`  
-		Last Modified: Tue, 24 Nov 2026 21:23:03 GMT  
+	-	`sha256:3085595c50090e4bc19b7dbe9875c498f14652929c9ea7d4fc74e715900f353f`  
+		Last Modified: Fri, 04 Dec 2026 22:51:51 GMT  
 		Size: 10.4 KB (10351 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -36391,7 +36391,7 @@ $ docker pull elixir@sha256:9a734bf393596e0decfd58b434d244248796daf4f9f09b0a5e97
 ## `elixir:1.20-otp-28`
 
 ```console
-$ docker pull elixir@sha256:617cf341e71fe0b4211e225cb56e5dca2a486866cc2659dda71c51c1d73c1f4d
+$ docker pull elixir@sha256:d3886f188af7f8a59dc9fa4ad301ca2cffbdbc2fa858c47da9af52bdacbd72e1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -36408,13 +36408,13 @@ $ docker pull elixir@sha256:617cf341e71fe0b4211e225cb56e5dca2a486866cc2659dda71c
 ### `elixir:1.20-otp-28` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:5af67a5cbd490184b3a21da850463c6420115a035ef621157b54bc0d2c7f7874
+$ docker pull elixir@sha256:2585a50dd3d9ab47ee98615da3086fd3776a8b5f2382e127f21168acd8bfd88e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **670.0 MB (669960631 bytes)**  
+-	Total Size: **675.5 MB (675521756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:147372c17a2342ce6b8aee82baff54f552ad0e7f0c9f892a0ceb948f9e11425d`
+-	Image ID: `sha256:cbb367562261e0fa21191557ab41c4720db95c55417d399270da8e1dccbdf20a`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -36424,27 +36424,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:09 GMT
+# Fri, 04 Dec 2026 23:06:31 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:09 GMT
+# Fri, 04 Dec 2026 23:06:31 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:09 GMT
+# Fri, 04 Dec 2026 23:06:31 GMT
 CMD ["iex"]
 ```
 
@@ -36461,48 +36461,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f47515ecd2eca5596b96e7f2319cfc28f84cd13bc64258678a77a4ab01f1ae6b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:40 GMT  
-		Size: 8.1 MB (8140582 bytes)  
+	-	`sha256:54c279b5d530158ce4b66f4fe6a6193e1463a2b9f9ec7455e6e84a0762285605`  
+		Last Modified: Fri, 04 Dec 2026 23:07:03 GMT  
+		Size: 8.1 MB (8140609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:859e159d637b2e42838737f0562119f250c0cec482e83521da1398b239587258
+$ docker pull elixir@sha256:add4eb07864298d68dfab8223313cd7948047f967189dd5fb7b2e389dc2ea9ef
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21960686 bytes)**  
+-	Total Size: **22.0 MB (21960748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:423e1204a01282c5d90d999aa786e00608bb2a3c50dad20c2f864119393da009`
+-	Image ID: `sha256:dc582c13eb634084312796098aa13d69566d6fc50ff463a77b1fc7f975788482`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:823dd276fc8a017885f2222c6c0aa5d88019f2d6546752f53b52134907481ae8`  
-		Last Modified: Tue, 24 Nov 2026 21:30:41 GMT  
-		Size: 22.0 MB (21950309 bytes)  
+	-	`sha256:97f0c6e887cd75feff64a368831b8fa2ef5b3717af5a4d33a91180f0fbc16dd7`  
+		Last Modified: Fri, 04 Dec 2026 23:07:03 GMT  
+		Size: 22.0 MB (21950371 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:24c3bdaa7ccd51f9ac6bfa36f8addd932fa42829e25d2192677e55470b8ec21a`  
-		Last Modified: Tue, 24 Nov 2026 21:30:40 GMT  
+	-	`sha256:1ab6ff2c6b274bb3b89a4390ab1e93baa05377876bbfc77b54f6e3087797e374`  
+		Last Modified: Fri, 04 Dec 2026 23:07:02 GMT  
 		Size: 10.4 KB (10377 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -36711,13 +36711,13 @@ $ docker pull elixir@sha256:2d19364f7c0a632249354bbe4b32fcce48341ef0c4def771f0ca
 ### `elixir:1.20-otp-28` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:c72af5d1cff8a59d65c1a0740519042bc217bb48543be95c9d66534c517ed86f
+$ docker pull elixir@sha256:33842d3a80e69c43065bf43d53298dcc3aafe1db56bba67d7a71c48cb818358b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.8 MB (672795424 bytes)**  
+-	Total Size: **678.3 MB (678304335 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d75c18b2595267b936798fe136b2ea6e7640bdb0b2972f2e3b40414ec38844`
+-	Image ID: `sha256:2d01ba9fc60aedceaadd476325d8f7d2215177a289e2052a1520b911a1b169f0`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -36727,27 +36727,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:13 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:13 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:13 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 CMD ["iex"]
 ```
 
@@ -36764,49 +36764,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d077bfdf5de9fe93f8046748638e9fad2564827855292adc5c5d15a823d09e65`  
-		Last Modified: Tue, 24 Nov 2026 21:22:35 GMT  
-		Size: 8.1 MB (8140240 bytes)  
+	-	`sha256:c607657fb684ed0b5b5a0223fd2b29c91a256d9f0ae7c796a3f9888c1e31a63c`  
+		Last Modified: Fri, 04 Dec 2026 22:51:54 GMT  
+		Size: 8.1 MB (8140545 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:0bd24f2a58f2dc41fd1e7d422e803a9dfaee4169632a99f25ec23736618fdd52
+$ docker pull elixir@sha256:e320d91f59b1763245330404bfbaeb06f92f35b9dcf5ad62db32e683530960fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21928693 bytes)**  
+-	Total Size: **21.9 MB (21928756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e855cf1e4338b5d06a87eaa7755266aadc366248f33e186bc5a9bb1df0e27a17`
+-	Image ID: `sha256:3ea6fdd45dcbbdd2a0900ee98abb5092361f341c58a04327c757acf51abcc437`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:979eb2b35fa5ee338cf46d2eb997a03097c1c168ca8bdde50db194fc92f3a39d`  
-		Last Modified: Tue, 24 Nov 2026 21:22:35 GMT  
-		Size: 21.9 MB (21918344 bytes)  
+	-	`sha256:bedabad518988b4171ac41b6ac5136ceb124ceb33f75249701602942a60f6da1`  
+		Last Modified: Fri, 04 Dec 2026 22:51:54 GMT  
+		Size: 21.9 MB (21918406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d7d433e763f83b3eb3d8a5516b85251408f16824b47ea6478af266af80ae0b7f`  
-		Last Modified: Tue, 24 Nov 2026 21:22:34 GMT  
-		Size: 10.3 KB (10349 bytes)  
+	-	`sha256:9a775d81eb67146ee1d8d09332608e365e264184a2838c9a1f415a03c3452237`  
+		Last Modified: Fri, 04 Dec 2026 22:51:53 GMT  
+		Size: 10.3 KB (10350 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.20-otp-28-alpine`
@@ -37406,7 +37406,7 @@ $ docker pull elixir@sha256:8af1a0b494f7e971672d38e0b7b87ccfdfadd475021be96d4a5d
 ## `elixir:1.20-otp-29`
 
 ```console
-$ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d3a651f1060f3
+$ docker pull elixir@sha256:c7bd11645a587e9e01ceb07653a7caaf62a1e391eaa00cbb8245f3982d53a979
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -37423,13 +37423,13 @@ $ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d
 ### `elixir:1.20-otp-29` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:2ed1d92c77c84e33e160ede693d6c63640bdc65be6d141450b25995f0dc01620
+$ docker pull elixir@sha256:2d12eb34d1805f4ba080a5a596deabeb0f4b717d6c8b970ef6dc542c9f4a8e76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669303417 bytes)**  
+-	Total Size: **674.9 MB (674856310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4ed1e1531f4b43cf33ca373d0a791ef8ef0f283a2da6362a442a7681fe5632a`
+-	Image ID: `sha256:a5dfbdfa61026bd098419fe08bf8523cec9c68e95ec2e415461a0c39378c9c81`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -37439,27 +37439,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:02 GMT
+# Fri, 04 Dec 2026 22:11:37 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:14 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 CMD ["iex"]
 ```
 
@@ -37476,48 +37476,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de06753b1fb5c3e50bd0ff8f787b936e43008c67954d101ac8b59248d860241a`  
-		Last Modified: Tue, 24 Nov 2026 21:19:14 GMT  
-		Size: 279.9 MB (279881271 bytes)  
+	-	`sha256:7ce9fcf6a6367fdfd1a392194ccda37009cd8f96c4e641628560f98032ccd5fe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 279.9 MB (279880454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc0e0344e72f536d724cc0c9d8a28cf3a456cb4776924733b7b5d6e64eef616b`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
-		Size: 191.5 KB (191499 bytes)  
+	-	`sha256:e6715a92176f1ca889e44aceefc5e0c0a6bc6d415a18afed7e0c9e71d5547046`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82b7b23f475a75bc2ec01e1e86e3dc4b96c2c694bc7016bee11ff16bb2e84529`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
+	-	`sha256:2f9637eebe9026b57f6578e4ffddfbd6beae00f4cf50120e64fbd43ae6971089`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
 		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c7e997f1e633547afa5eef44e66164282f043656b1a4d07fdb233b2444297b8`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 8.1 MB (8139984 bytes)  
+	-	`sha256:3cf12b8c118d6b0948061c4594e746fe21fae28713d8cbd15236e12d294bfea5`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 8.1 MB (8140077 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20-otp-29` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:a85bcc75c0de9208dad8a288b894b25ec06e69dda0cbe8c225036d26ad0bae8b
+$ docker pull elixir@sha256:61477e37f772529356f35fa5189532132546e16764ccffd2b207b2ae8a51f3b6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21962251 bytes)**  
+-	Total Size: **22.0 MB (21962313 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7bb4572b69a63b23d641bc36ddef75e2ec4dbc87d94bb8dc8c74e9df9f8aa5bc`
+-	Image ID: `sha256:212fb17ebec955fdeaeeb4176091bd7081220485ff431b07d65c29fee42109f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b3a1d3401f150693011af0540eef0706d3632240ea31d9dc36d78f2e5c9ffd0`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 22.0 MB (21951000 bytes)  
+	-	`sha256:8c7b416ae9d4958694f9b022b5ad9bab4684b4d3b3dc1f526218746fdd2dab28`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 22.0 MB (21951062 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c41a1473c2764180e69307c5b86e04ad0a44c4c7a2999f6b5a27c9603ad8b933`  
-		Last Modified: Tue, 24 Nov 2026 21:30:31 GMT  
+	-	`sha256:558aba14fbc0be958623242ae8233ac3f6d5c35f8c2ac5145a36fab00007a19d`  
+		Last Modified: Fri, 04 Dec 2026 23:06:14 GMT  
 		Size: 11.3 KB (11251 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -37726,13 +37726,13 @@ $ docker pull elixir@sha256:91a7205cb2bb3989d23b1e610f1d492c50be7dd662a94ba2bdb9
 ### `elixir:1.20-otp-29` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:dd88a257d0a8d105914fd5e228f3847e8ebc619c6d46cc110757b9b3445c2599
+$ docker pull elixir@sha256:5551d5c7addf349bd1f652c84c9823963b9a341a50406bc6eb4ec268f6aaa356
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **671.9 MB (671854444 bytes)**  
+-	Total Size: **677.4 MB (677363340 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:35873906ad39ce9d8b57548205744d81542752280db0ccaecdfee858e3bbaa37`
+-	Image ID: `sha256:b1f79e41fd2e13fa86566f4786851a5b7a609ba680adfd10ee7443646b355300`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -37742,27 +37742,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:26 GMT
+# Fri, 04 Dec 2026 22:12:09 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 CMD ["iex"]
 ```
 
@@ -37779,48 +37779,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d0b9deb827d00785e80e816aed294dce81315908b9eb43426bf839712766904`  
-		Last Modified: Tue, 24 Nov 2026 21:15:21 GMT  
-		Size: 273.6 MB (273593546 bytes)  
+	-	`sha256:18c726da4f1e4b7471b1aa075c1c8770448f838be319c5557eab6b4ccdcc6d7f`  
+		Last Modified: Fri, 04 Dec 2026 22:13:09 GMT  
+		Size: 273.6 MB (273594191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f577374bb0f3a9be2a54afc2e75175795154b77c0bb49487b7bd906f78ebdf64`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 191.5 KB (191471 bytes)  
+	-	`sha256:695a79615118626d25e10cf3764772898e3e8b626b9bc370ab7d183eecf81031`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 191.5 KB (191468 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b578d0dfa4a8cbaf17309287bfab1a37231a486d50feeec070c6e5dff2fc56ea`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 828.0 KB (828023 bytes)  
+	-	`sha256:fb11624c5691c2a97e0d9e2f206a242d6046d59deecca27c6ee0792e003054ab`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9444bff90df457b4a9b37ef1b3dc2f25ea95eb1aa59ed79fa1011c5247942755`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 8.1 MB (8139750 bytes)  
+	-	`sha256:6e88efa3ed47e1e0def8effb72bceea8dc945fa288cb1b57d58683bcae6db8b8`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
+		Size: 8.1 MB (8139982 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20-otp-29` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:574efc72e502c05f204f3ca7fd02bb542c796aea86e2fedc240caebd3a8efd98
+$ docker pull elixir@sha256:1c1647cdd7fbc15934e48a218f00d79f42b16cb1c277c92212ffce0e6eaa8656
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21930229 bytes)**  
+-	Total Size: **21.9 MB (21930291 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62026da00f4edb6af33b427fba046ddcb92145f9c9e13e4799ee71c6a5ac9c36`
+-	Image ID: `sha256:f41efc01729df160b271ccab72282054c0a1707437fbffd78fe7c59d5d233e73`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fa70ccca99722688c8ee467ef629230cc806838961ab2841a6be0845880a5e0e`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 21.9 MB (21919020 bytes)  
+	-	`sha256:6fc5b1377e414718642bd73a75f67bd06fe9d162b040f8bcaaa62d1442ff93e4`  
+		Last Modified: Fri, 04 Dec 2026 22:50:56 GMT  
+		Size: 21.9 MB (21919082 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fde3c13cd40e140a34e3031686fbb568b0f9bf41b4f5498385a65b549c2b6c9b`  
-		Last Modified: Tue, 24 Nov 2026 21:22:43 GMT  
+	-	`sha256:e1b3b85befcf5a9ac070b939e5cb72827872618aeec9988aea03a24779eb4bec`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
 		Size: 11.2 KB (11209 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -38714,7 +38714,7 @@ $ docker pull elixir@sha256:74d3aad12bcaa8d4e2869131dc7d580f1369b8e5594c00061ab1
 ## `elixir:1.20.5`
 
 ```console
-$ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d3a651f1060f3
+$ docker pull elixir@sha256:c7bd11645a587e9e01ceb07653a7caaf62a1e391eaa00cbb8245f3982d53a979
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -38731,13 +38731,13 @@ $ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d
 ### `elixir:1.20.5` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:2ed1d92c77c84e33e160ede693d6c63640bdc65be6d141450b25995f0dc01620
+$ docker pull elixir@sha256:2d12eb34d1805f4ba080a5a596deabeb0f4b717d6c8b970ef6dc542c9f4a8e76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669303417 bytes)**  
+-	Total Size: **674.9 MB (674856310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4ed1e1531f4b43cf33ca373d0a791ef8ef0f283a2da6362a442a7681fe5632a`
+-	Image ID: `sha256:a5dfbdfa61026bd098419fe08bf8523cec9c68e95ec2e415461a0c39378c9c81`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -38747,27 +38747,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:02 GMT
+# Fri, 04 Dec 2026 22:11:37 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:14 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 CMD ["iex"]
 ```
 
@@ -38784,48 +38784,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de06753b1fb5c3e50bd0ff8f787b936e43008c67954d101ac8b59248d860241a`  
-		Last Modified: Tue, 24 Nov 2026 21:19:14 GMT  
-		Size: 279.9 MB (279881271 bytes)  
+	-	`sha256:7ce9fcf6a6367fdfd1a392194ccda37009cd8f96c4e641628560f98032ccd5fe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 279.9 MB (279880454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc0e0344e72f536d724cc0c9d8a28cf3a456cb4776924733b7b5d6e64eef616b`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
-		Size: 191.5 KB (191499 bytes)  
+	-	`sha256:e6715a92176f1ca889e44aceefc5e0c0a6bc6d415a18afed7e0c9e71d5547046`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82b7b23f475a75bc2ec01e1e86e3dc4b96c2c694bc7016bee11ff16bb2e84529`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
+	-	`sha256:2f9637eebe9026b57f6578e4ffddfbd6beae00f4cf50120e64fbd43ae6971089`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
 		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c7e997f1e633547afa5eef44e66164282f043656b1a4d07fdb233b2444297b8`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 8.1 MB (8139984 bytes)  
+	-	`sha256:3cf12b8c118d6b0948061c4594e746fe21fae28713d8cbd15236e12d294bfea5`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 8.1 MB (8140077 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20.5` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:a85bcc75c0de9208dad8a288b894b25ec06e69dda0cbe8c225036d26ad0bae8b
+$ docker pull elixir@sha256:61477e37f772529356f35fa5189532132546e16764ccffd2b207b2ae8a51f3b6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21962251 bytes)**  
+-	Total Size: **22.0 MB (21962313 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7bb4572b69a63b23d641bc36ddef75e2ec4dbc87d94bb8dc8c74e9df9f8aa5bc`
+-	Image ID: `sha256:212fb17ebec955fdeaeeb4176091bd7081220485ff431b07d65c29fee42109f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b3a1d3401f150693011af0540eef0706d3632240ea31d9dc36d78f2e5c9ffd0`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 22.0 MB (21951000 bytes)  
+	-	`sha256:8c7b416ae9d4958694f9b022b5ad9bab4684b4d3b3dc1f526218746fdd2dab28`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 22.0 MB (21951062 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c41a1473c2764180e69307c5b86e04ad0a44c4c7a2999f6b5a27c9603ad8b933`  
-		Last Modified: Tue, 24 Nov 2026 21:30:31 GMT  
+	-	`sha256:558aba14fbc0be958623242ae8233ac3f6d5c35f8c2ac5145a36fab00007a19d`  
+		Last Modified: Fri, 04 Dec 2026 23:06:14 GMT  
 		Size: 11.3 KB (11251 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -39034,13 +39034,13 @@ $ docker pull elixir@sha256:91a7205cb2bb3989d23b1e610f1d492c50be7dd662a94ba2bdb9
 ### `elixir:1.20.5` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:dd88a257d0a8d105914fd5e228f3847e8ebc619c6d46cc110757b9b3445c2599
+$ docker pull elixir@sha256:5551d5c7addf349bd1f652c84c9823963b9a341a50406bc6eb4ec268f6aaa356
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **671.9 MB (671854444 bytes)**  
+-	Total Size: **677.4 MB (677363340 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:35873906ad39ce9d8b57548205744d81542752280db0ccaecdfee858e3bbaa37`
+-	Image ID: `sha256:b1f79e41fd2e13fa86566f4786851a5b7a609ba680adfd10ee7443646b355300`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -39050,27 +39050,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:26 GMT
+# Fri, 04 Dec 2026 22:12:09 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 CMD ["iex"]
 ```
 
@@ -39087,48 +39087,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d0b9deb827d00785e80e816aed294dce81315908b9eb43426bf839712766904`  
-		Last Modified: Tue, 24 Nov 2026 21:15:21 GMT  
-		Size: 273.6 MB (273593546 bytes)  
+	-	`sha256:18c726da4f1e4b7471b1aa075c1c8770448f838be319c5557eab6b4ccdcc6d7f`  
+		Last Modified: Fri, 04 Dec 2026 22:13:09 GMT  
+		Size: 273.6 MB (273594191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f577374bb0f3a9be2a54afc2e75175795154b77c0bb49487b7bd906f78ebdf64`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 191.5 KB (191471 bytes)  
+	-	`sha256:695a79615118626d25e10cf3764772898e3e8b626b9bc370ab7d183eecf81031`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 191.5 KB (191468 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b578d0dfa4a8cbaf17309287bfab1a37231a486d50feeec070c6e5dff2fc56ea`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 828.0 KB (828023 bytes)  
+	-	`sha256:fb11624c5691c2a97e0d9e2f206a242d6046d59deecca27c6ee0792e003054ab`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9444bff90df457b4a9b37ef1b3dc2f25ea95eb1aa59ed79fa1011c5247942755`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 8.1 MB (8139750 bytes)  
+	-	`sha256:6e88efa3ed47e1e0def8effb72bceea8dc945fa288cb1b57d58683bcae6db8b8`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
+		Size: 8.1 MB (8139982 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20.5` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:574efc72e502c05f204f3ca7fd02bb542c796aea86e2fedc240caebd3a8efd98
+$ docker pull elixir@sha256:1c1647cdd7fbc15934e48a218f00d79f42b16cb1c277c92212ffce0e6eaa8656
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21930229 bytes)**  
+-	Total Size: **21.9 MB (21930291 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62026da00f4edb6af33b427fba046ddcb92145f9c9e13e4799ee71c6a5ac9c36`
+-	Image ID: `sha256:f41efc01729df160b271ccab72282054c0a1707437fbffd78fe7c59d5d233e73`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fa70ccca99722688c8ee467ef629230cc806838961ab2841a6be0845880a5e0e`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 21.9 MB (21919020 bytes)  
+	-	`sha256:6fc5b1377e414718642bd73a75f67bd06fe9d162b040f8bcaaa62d1442ff93e4`  
+		Last Modified: Fri, 04 Dec 2026 22:50:56 GMT  
+		Size: 21.9 MB (21919082 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fde3c13cd40e140a34e3031686fbb568b0f9bf41b4f5498385a65b549c2b6c9b`  
-		Last Modified: Tue, 24 Nov 2026 21:22:43 GMT  
+	-	`sha256:e1b3b85befcf5a9ac070b939e5cb72827872618aeec9988aea03a24779eb4bec`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
 		Size: 11.2 KB (11209 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -39436,7 +39436,7 @@ $ docker pull elixir@sha256:36d827ee1c05f3515edae8e55a1f9010e64d3496afe3b46f340d
 ## `elixir:1.20.5-otp-27`
 
 ```console
-$ docker pull elixir@sha256:d66a91e4d1ab7148a7c9e3de0da0c5e800e89933641a2c7ab27f82c0ef5b32ce
+$ docker pull elixir@sha256:b5e7d2fc4215b9573eea29067a1d12190ac8ba264ab19dc500724eea2368bfda
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -39453,13 +39453,13 @@ $ docker pull elixir@sha256:d66a91e4d1ab7148a7c9e3de0da0c5e800e89933641a2c7ab27f
 ### `elixir:1.20.5-otp-27` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:d23187c572a45d7be349bec60d44322d6bec7b9f1e3c6b2ab7772ae2d971a4d7
+$ docker pull elixir@sha256:65b280c647075bcd94bc2e73ee4b1e7b249079ec106c4fbb2521fafba69824e3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **627.5 MB (627538590 bytes)**  
+-	Total Size: **628.0 MB (627978337 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5193bc9d05bccbb76db43abbc40461fbb0cbf1426a243bda4db1ec087c79726e`
+-	Image ID: `sha256:bb363fb15702dd4cf29efc10f33fb3bbf33b716fe1fd21026b7ec8b8a12212b6`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -39469,27 +39469,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:21 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:34 GMT
+# Fri, 04 Dec 2026 22:12:01 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:00 GMT
+# Fri, 04 Dec 2026 23:05:58 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:00 GMT
+# Fri, 04 Dec 2026 23:05:58 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:00 GMT
+# Fri, 04 Dec 2026 23:05:58 GMT
 CMD ["iex"]
 ```
 
@@ -39506,49 +39506,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95ee520e653648a2abdfa82df41daf83c908a4d8e1f0ee157db639809457eef9`  
-		Last Modified: Tue, 24 Nov 2026 21:19:36 GMT  
-		Size: 269.6 MB (269639035 bytes)  
+	-	`sha256:603e40ed9b35a1e9e39af077c241aa71d686f6df7ae7bcb524ff4bea71817099`  
+		Last Modified: Fri, 04 Dec 2026 22:13:00 GMT  
+		Size: 269.6 MB (269634723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bf85d14488c4812b87cfd106cd5b15b64ef4ad5ffac8180c087c65468bf65e5`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
-		Size: 195.6 KB (195634 bytes)  
+	-	`sha256:be5aad353478d5ea4149c36573a1dca2544cf7345502ab9fe446463306489fae`  
+		Last Modified: Fri, 04 Dec 2026 22:12:54 GMT  
+		Size: 195.6 KB (195638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51e89ab81d64110eb31a2bf3cc771eeb6bc1327a7c570d1ecda12cb1506682cd`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
+	-	`sha256:31a1db53c78431840f6d3bd6a5bc8f2042a5a526dfd2b762aaae040e6bd9cabe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:55 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4147ca6cf919c539b4b146c9948376e20e7cf7bd8d34e3280b0d530f57e7289`  
-		Last Modified: Tue, 24 Nov 2026 21:30:27 GMT  
-		Size: 8.2 MB (8152670 bytes)  
+	-	`sha256:4b10a7a9c7f00433ca39c0557757ca568f362d83a8dfff8aabd5f94aa4af5a2b`  
+		Last Modified: Fri, 04 Dec 2026 23:06:26 GMT  
+		Size: 8.2 MB (8152702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20.5-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:9c192080105e5dc7b1c189efe79c950299ec19477af41610b5114f5458fd1d3e
+$ docker pull elixir@sha256:d11cde33c6c3b322699efca066667c1e4dcc206ac603ea0a5663f036dbfe6bb0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23789991 bytes)**  
+-	Total Size: **23.8 MB (23790122 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3cd8c5c43618b9a8f1e30ad053b2c0aed693e88199e1b41fe2b1f5b1117bce32`
+-	Image ID: `sha256:23606611879155ded281a788e7fc3958c1ec40614765a81853eb4833b85269e4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6132d4eec0c3754a30268aaa83d4632889e37aa92f0eceb7ef93ea8e6b196f8b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:27 GMT  
-		Size: 23.8 MB (23779614 bytes)  
+	-	`sha256:6e6a38a7f441a7d95196f5068f79e4ee3be2ab01a2695bd287bcc4614946e1ef`  
+		Last Modified: Fri, 04 Dec 2026 23:06:26 GMT  
+		Size: 23.8 MB (23779744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a177c630831c5e59db5d36e23e0f6e112cd6c01d1dcd2abf05cbdb54f4a9a828`  
-		Last Modified: Tue, 24 Nov 2026 21:30:26 GMT  
-		Size: 10.4 KB (10377 bytes)  
+	-	`sha256:c3eb59a9d246bc4eaf47c70ed52cb4f58f0df25867ae894185235c131049d699`  
+		Last Modified: Fri, 04 Dec 2026 23:06:25 GMT  
+		Size: 10.4 KB (10378 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `elixir:1.20.5-otp-27` - linux; arm variant v7
@@ -39756,13 +39756,13 @@ $ docker pull elixir@sha256:6b81d59370110550081df69201e9d9dce04933c74afac25248e8
 ### `elixir:1.20.5-otp-27` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:79e1d545d6c15d20aa9fcdf9f042501a23442717feb74afd80b4af23df10afeb
+$ docker pull elixir@sha256:cd3c1137c389618a3dbc1d68f53b204f3ec8fd0b60e41c6db5dcc8e4cc648ece
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **622.3 MB (622262344 bytes)**  
+-	Total Size: **622.7 MB (622685209 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:77cf7937df27836b6ba40b95d2b3ec9f1aaeff6f020e0974f386acf46fded800`
+-	Image ID: `sha256:3e1ac8bccaf596b6e40085fb45706c0d2360d6680f76e7a32615796b1decaf7b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -39772,27 +39772,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:30 GMT
+# Fri, 04 Dec 2026 22:51:19 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:30 GMT
+# Fri, 04 Dec 2026 22:51:19 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:30 GMT
+# Fri, 04 Dec 2026 22:51:19 GMT
 CMD ["iex"]
 ```
 
@@ -39809,48 +39809,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e7045655a04223ddc50eaf9f5b7812ce6ded19522b0db2f3db06a670579d6c19`  
-		Last Modified: Tue, 24 Nov 2026 21:23:03 GMT  
-		Size: 8.2 MB (8152688 bytes)  
+	-	`sha256:17eea6d1fd61aa21358e8cbb48c70919624abe5d1a65669b08f51b20771aac04`  
+		Last Modified: Fri, 04 Dec 2026 22:51:51 GMT  
+		Size: 8.2 MB (8152734 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20.5-otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:c3fed30e45a17c16564f9927841dd3b1bfdc7bfce80c2be363739690884f1052
+$ docker pull elixir@sha256:299df612d12583319acd58ccc37106c9ad24ae8a1cefbbbee7b1e25a8a86d299
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23757649 bytes)**  
+-	Total Size: **23.8 MB (23757779 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:056b07cbaee61708633292460fbbfc32fc2c01abb3b7b644f202d6dc9230c042`
+-	Image ID: `sha256:b978d05d9759f8149b46892e9626937a3ff11126261c487bb65a8302a9dd6937`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b82cf9003d5ea0bfa28483caa3280ad83fab80405a8702b66e0b94b42236aa81`  
-		Last Modified: Tue, 24 Nov 2026 21:23:03 GMT  
-		Size: 23.7 MB (23747298 bytes)  
+	-	`sha256:cff829c2e4e1c40c1b5acd798536718aa9e3f49c381192d393f3a9852dd99e38`  
+		Last Modified: Fri, 04 Dec 2026 22:51:51 GMT  
+		Size: 23.7 MB (23747428 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aa0b99f052076131883af41188630567f6ba306db15607b7f593aa7d064c3f67`  
-		Last Modified: Tue, 24 Nov 2026 21:23:03 GMT  
+	-	`sha256:3085595c50090e4bc19b7dbe9875c498f14652929c9ea7d4fc74e715900f353f`  
+		Last Modified: Fri, 04 Dec 2026 22:51:51 GMT  
 		Size: 10.4 KB (10351 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -40451,7 +40451,7 @@ $ docker pull elixir@sha256:9a734bf393596e0decfd58b434d244248796daf4f9f09b0a5e97
 ## `elixir:1.20.5-otp-28`
 
 ```console
-$ docker pull elixir@sha256:617cf341e71fe0b4211e225cb56e5dca2a486866cc2659dda71c51c1d73c1f4d
+$ docker pull elixir@sha256:d3886f188af7f8a59dc9fa4ad301ca2cffbdbc2fa858c47da9af52bdacbd72e1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -40468,13 +40468,13 @@ $ docker pull elixir@sha256:617cf341e71fe0b4211e225cb56e5dca2a486866cc2659dda71c
 ### `elixir:1.20.5-otp-28` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:5af67a5cbd490184b3a21da850463c6420115a035ef621157b54bc0d2c7f7874
+$ docker pull elixir@sha256:2585a50dd3d9ab47ee98615da3086fd3776a8b5f2382e127f21168acd8bfd88e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **670.0 MB (669960631 bytes)**  
+-	Total Size: **675.5 MB (675521756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:147372c17a2342ce6b8aee82baff54f552ad0e7f0c9f892a0ceb948f9e11425d`
+-	Image ID: `sha256:cbb367562261e0fa21191557ab41c4720db95c55417d399270da8e1dccbdf20a`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -40484,27 +40484,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:09 GMT
+# Fri, 04 Dec 2026 23:06:31 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:09 GMT
+# Fri, 04 Dec 2026 23:06:31 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:09 GMT
+# Fri, 04 Dec 2026 23:06:31 GMT
 CMD ["iex"]
 ```
 
@@ -40521,48 +40521,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f47515ecd2eca5596b96e7f2319cfc28f84cd13bc64258678a77a4ab01f1ae6b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:40 GMT  
-		Size: 8.1 MB (8140582 bytes)  
+	-	`sha256:54c279b5d530158ce4b66f4fe6a6193e1463a2b9f9ec7455e6e84a0762285605`  
+		Last Modified: Fri, 04 Dec 2026 23:07:03 GMT  
+		Size: 8.1 MB (8140609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20.5-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:859e159d637b2e42838737f0562119f250c0cec482e83521da1398b239587258
+$ docker pull elixir@sha256:add4eb07864298d68dfab8223313cd7948047f967189dd5fb7b2e389dc2ea9ef
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21960686 bytes)**  
+-	Total Size: **22.0 MB (21960748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:423e1204a01282c5d90d999aa786e00608bb2a3c50dad20c2f864119393da009`
+-	Image ID: `sha256:dc582c13eb634084312796098aa13d69566d6fc50ff463a77b1fc7f975788482`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:823dd276fc8a017885f2222c6c0aa5d88019f2d6546752f53b52134907481ae8`  
-		Last Modified: Tue, 24 Nov 2026 21:30:41 GMT  
-		Size: 22.0 MB (21950309 bytes)  
+	-	`sha256:97f0c6e887cd75feff64a368831b8fa2ef5b3717af5a4d33a91180f0fbc16dd7`  
+		Last Modified: Fri, 04 Dec 2026 23:07:03 GMT  
+		Size: 22.0 MB (21950371 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:24c3bdaa7ccd51f9ac6bfa36f8addd932fa42829e25d2192677e55470b8ec21a`  
-		Last Modified: Tue, 24 Nov 2026 21:30:40 GMT  
+	-	`sha256:1ab6ff2c6b274bb3b89a4390ab1e93baa05377876bbfc77b54f6e3087797e374`  
+		Last Modified: Fri, 04 Dec 2026 23:07:02 GMT  
 		Size: 10.4 KB (10377 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -40771,13 +40771,13 @@ $ docker pull elixir@sha256:2d19364f7c0a632249354bbe4b32fcce48341ef0c4def771f0ca
 ### `elixir:1.20.5-otp-28` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:c72af5d1cff8a59d65c1a0740519042bc217bb48543be95c9d66534c517ed86f
+$ docker pull elixir@sha256:33842d3a80e69c43065bf43d53298dcc3aafe1db56bba67d7a71c48cb818358b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.8 MB (672795424 bytes)**  
+-	Total Size: **678.3 MB (678304335 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d75c18b2595267b936798fe136b2ea6e7640bdb0b2972f2e3b40414ec38844`
+-	Image ID: `sha256:2d01ba9fc60aedceaadd476325d8f7d2215177a289e2052a1520b911a1b169f0`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -40787,27 +40787,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:13 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:13 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:13 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 CMD ["iex"]
 ```
 
@@ -40824,49 +40824,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d077bfdf5de9fe93f8046748638e9fad2564827855292adc5c5d15a823d09e65`  
-		Last Modified: Tue, 24 Nov 2026 21:22:35 GMT  
-		Size: 8.1 MB (8140240 bytes)  
+	-	`sha256:c607657fb684ed0b5b5a0223fd2b29c91a256d9f0ae7c796a3f9888c1e31a63c`  
+		Last Modified: Fri, 04 Dec 2026 22:51:54 GMT  
+		Size: 8.1 MB (8140545 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20.5-otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:0bd24f2a58f2dc41fd1e7d422e803a9dfaee4169632a99f25ec23736618fdd52
+$ docker pull elixir@sha256:e320d91f59b1763245330404bfbaeb06f92f35b9dcf5ad62db32e683530960fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21928693 bytes)**  
+-	Total Size: **21.9 MB (21928756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e855cf1e4338b5d06a87eaa7755266aadc366248f33e186bc5a9bb1df0e27a17`
+-	Image ID: `sha256:3ea6fdd45dcbbdd2a0900ee98abb5092361f341c58a04327c757acf51abcc437`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:979eb2b35fa5ee338cf46d2eb997a03097c1c168ca8bdde50db194fc92f3a39d`  
-		Last Modified: Tue, 24 Nov 2026 21:22:35 GMT  
-		Size: 21.9 MB (21918344 bytes)  
+	-	`sha256:bedabad518988b4171ac41b6ac5136ceb124ceb33f75249701602942a60f6da1`  
+		Last Modified: Fri, 04 Dec 2026 22:51:54 GMT  
+		Size: 21.9 MB (21918406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d7d433e763f83b3eb3d8a5516b85251408f16824b47ea6478af266af80ae0b7f`  
-		Last Modified: Tue, 24 Nov 2026 21:22:34 GMT  
-		Size: 10.3 KB (10349 bytes)  
+	-	`sha256:9a775d81eb67146ee1d8d09332608e365e264184a2838c9a1f415a03c3452237`  
+		Last Modified: Fri, 04 Dec 2026 22:51:53 GMT  
+		Size: 10.3 KB (10350 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:1.20.5-otp-28-alpine`
@@ -41466,7 +41466,7 @@ $ docker pull elixir@sha256:8af1a0b494f7e971672d38e0b7b87ccfdfadd475021be96d4a5d
 ## `elixir:1.20.5-otp-29`
 
 ```console
-$ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d3a651f1060f3
+$ docker pull elixir@sha256:c7bd11645a587e9e01ceb07653a7caaf62a1e391eaa00cbb8245f3982d53a979
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -41483,13 +41483,13 @@ $ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d
 ### `elixir:1.20.5-otp-29` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:2ed1d92c77c84e33e160ede693d6c63640bdc65be6d141450b25995f0dc01620
+$ docker pull elixir@sha256:2d12eb34d1805f4ba080a5a596deabeb0f4b717d6c8b970ef6dc542c9f4a8e76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669303417 bytes)**  
+-	Total Size: **674.9 MB (674856310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4ed1e1531f4b43cf33ca373d0a791ef8ef0f283a2da6362a442a7681fe5632a`
+-	Image ID: `sha256:a5dfbdfa61026bd098419fe08bf8523cec9c68e95ec2e415461a0c39378c9c81`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -41499,27 +41499,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:02 GMT
+# Fri, 04 Dec 2026 22:11:37 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:14 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 CMD ["iex"]
 ```
 
@@ -41536,48 +41536,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de06753b1fb5c3e50bd0ff8f787b936e43008c67954d101ac8b59248d860241a`  
-		Last Modified: Tue, 24 Nov 2026 21:19:14 GMT  
-		Size: 279.9 MB (279881271 bytes)  
+	-	`sha256:7ce9fcf6a6367fdfd1a392194ccda37009cd8f96c4e641628560f98032ccd5fe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 279.9 MB (279880454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc0e0344e72f536d724cc0c9d8a28cf3a456cb4776924733b7b5d6e64eef616b`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
-		Size: 191.5 KB (191499 bytes)  
+	-	`sha256:e6715a92176f1ca889e44aceefc5e0c0a6bc6d415a18afed7e0c9e71d5547046`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82b7b23f475a75bc2ec01e1e86e3dc4b96c2c694bc7016bee11ff16bb2e84529`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
+	-	`sha256:2f9637eebe9026b57f6578e4ffddfbd6beae00f4cf50120e64fbd43ae6971089`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
 		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c7e997f1e633547afa5eef44e66164282f043656b1a4d07fdb233b2444297b8`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 8.1 MB (8139984 bytes)  
+	-	`sha256:3cf12b8c118d6b0948061c4594e746fe21fae28713d8cbd15236e12d294bfea5`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 8.1 MB (8140077 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20.5-otp-29` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:a85bcc75c0de9208dad8a288b894b25ec06e69dda0cbe8c225036d26ad0bae8b
+$ docker pull elixir@sha256:61477e37f772529356f35fa5189532132546e16764ccffd2b207b2ae8a51f3b6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21962251 bytes)**  
+-	Total Size: **22.0 MB (21962313 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7bb4572b69a63b23d641bc36ddef75e2ec4dbc87d94bb8dc8c74e9df9f8aa5bc`
+-	Image ID: `sha256:212fb17ebec955fdeaeeb4176091bd7081220485ff431b07d65c29fee42109f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b3a1d3401f150693011af0540eef0706d3632240ea31d9dc36d78f2e5c9ffd0`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 22.0 MB (21951000 bytes)  
+	-	`sha256:8c7b416ae9d4958694f9b022b5ad9bab4684b4d3b3dc1f526218746fdd2dab28`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 22.0 MB (21951062 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c41a1473c2764180e69307c5b86e04ad0a44c4c7a2999f6b5a27c9603ad8b933`  
-		Last Modified: Tue, 24 Nov 2026 21:30:31 GMT  
+	-	`sha256:558aba14fbc0be958623242ae8233ac3f6d5c35f8c2ac5145a36fab00007a19d`  
+		Last Modified: Fri, 04 Dec 2026 23:06:14 GMT  
 		Size: 11.3 KB (11251 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -41786,13 +41786,13 @@ $ docker pull elixir@sha256:91a7205cb2bb3989d23b1e610f1d492c50be7dd662a94ba2bdb9
 ### `elixir:1.20.5-otp-29` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:dd88a257d0a8d105914fd5e228f3847e8ebc619c6d46cc110757b9b3445c2599
+$ docker pull elixir@sha256:5551d5c7addf349bd1f652c84c9823963b9a341a50406bc6eb4ec268f6aaa356
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **671.9 MB (671854444 bytes)**  
+-	Total Size: **677.4 MB (677363340 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:35873906ad39ce9d8b57548205744d81542752280db0ccaecdfee858e3bbaa37`
+-	Image ID: `sha256:b1f79e41fd2e13fa86566f4786851a5b7a609ba680adfd10ee7443646b355300`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -41802,27 +41802,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:26 GMT
+# Fri, 04 Dec 2026 22:12:09 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 CMD ["iex"]
 ```
 
@@ -41839,48 +41839,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d0b9deb827d00785e80e816aed294dce81315908b9eb43426bf839712766904`  
-		Last Modified: Tue, 24 Nov 2026 21:15:21 GMT  
-		Size: 273.6 MB (273593546 bytes)  
+	-	`sha256:18c726da4f1e4b7471b1aa075c1c8770448f838be319c5557eab6b4ccdcc6d7f`  
+		Last Modified: Fri, 04 Dec 2026 22:13:09 GMT  
+		Size: 273.6 MB (273594191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f577374bb0f3a9be2a54afc2e75175795154b77c0bb49487b7bd906f78ebdf64`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 191.5 KB (191471 bytes)  
+	-	`sha256:695a79615118626d25e10cf3764772898e3e8b626b9bc370ab7d183eecf81031`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 191.5 KB (191468 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b578d0dfa4a8cbaf17309287bfab1a37231a486d50feeec070c6e5dff2fc56ea`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 828.0 KB (828023 bytes)  
+	-	`sha256:fb11624c5691c2a97e0d9e2f206a242d6046d59deecca27c6ee0792e003054ab`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9444bff90df457b4a9b37ef1b3dc2f25ea95eb1aa59ed79fa1011c5247942755`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 8.1 MB (8139750 bytes)  
+	-	`sha256:6e88efa3ed47e1e0def8effb72bceea8dc945fa288cb1b57d58683bcae6db8b8`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
+		Size: 8.1 MB (8139982 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:1.20.5-otp-29` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:574efc72e502c05f204f3ca7fd02bb542c796aea86e2fedc240caebd3a8efd98
+$ docker pull elixir@sha256:1c1647cdd7fbc15934e48a218f00d79f42b16cb1c277c92212ffce0e6eaa8656
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21930229 bytes)**  
+-	Total Size: **21.9 MB (21930291 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62026da00f4edb6af33b427fba046ddcb92145f9c9e13e4799ee71c6a5ac9c36`
+-	Image ID: `sha256:f41efc01729df160b271ccab72282054c0a1707437fbffd78fe7c59d5d233e73`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fa70ccca99722688c8ee467ef629230cc806838961ab2841a6be0845880a5e0e`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 21.9 MB (21919020 bytes)  
+	-	`sha256:6fc5b1377e414718642bd73a75f67bd06fe9d162b040f8bcaaa62d1442ff93e4`  
+		Last Modified: Fri, 04 Dec 2026 22:50:56 GMT  
+		Size: 21.9 MB (21919082 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fde3c13cd40e140a34e3031686fbb568b0f9bf41b4f5498385a65b549c2b6c9b`  
-		Last Modified: Tue, 24 Nov 2026 21:22:43 GMT  
+	-	`sha256:e1b3b85befcf5a9ac070b939e5cb72827872618aeec9988aea03a24779eb4bec`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
 		Size: 11.2 KB (11209 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -43075,7 +43075,7 @@ $ docker pull elixir@sha256:36d827ee1c05f3515edae8e55a1f9010e64d3496afe3b46f340d
 ## `elixir:latest`
 
 ```console
-$ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d3a651f1060f3
+$ docker pull elixir@sha256:c7bd11645a587e9e01ceb07653a7caaf62a1e391eaa00cbb8245f3982d53a979
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -43092,13 +43092,13 @@ $ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d
 ### `elixir:latest` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:2ed1d92c77c84e33e160ede693d6c63640bdc65be6d141450b25995f0dc01620
+$ docker pull elixir@sha256:2d12eb34d1805f4ba080a5a596deabeb0f4b717d6c8b970ef6dc542c9f4a8e76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669303417 bytes)**  
+-	Total Size: **674.9 MB (674856310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4ed1e1531f4b43cf33ca373d0a791ef8ef0f283a2da6362a442a7681fe5632a`
+-	Image ID: `sha256:a5dfbdfa61026bd098419fe08bf8523cec9c68e95ec2e415461a0c39378c9c81`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -43108,27 +43108,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:02 GMT
+# Fri, 04 Dec 2026 22:11:37 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:14 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 CMD ["iex"]
 ```
 
@@ -43145,48 +43145,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de06753b1fb5c3e50bd0ff8f787b936e43008c67954d101ac8b59248d860241a`  
-		Last Modified: Tue, 24 Nov 2026 21:19:14 GMT  
-		Size: 279.9 MB (279881271 bytes)  
+	-	`sha256:7ce9fcf6a6367fdfd1a392194ccda37009cd8f96c4e641628560f98032ccd5fe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 279.9 MB (279880454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc0e0344e72f536d724cc0c9d8a28cf3a456cb4776924733b7b5d6e64eef616b`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
-		Size: 191.5 KB (191499 bytes)  
+	-	`sha256:e6715a92176f1ca889e44aceefc5e0c0a6bc6d415a18afed7e0c9e71d5547046`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82b7b23f475a75bc2ec01e1e86e3dc4b96c2c694bc7016bee11ff16bb2e84529`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
+	-	`sha256:2f9637eebe9026b57f6578e4ffddfbd6beae00f4cf50120e64fbd43ae6971089`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
 		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c7e997f1e633547afa5eef44e66164282f043656b1a4d07fdb233b2444297b8`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 8.1 MB (8139984 bytes)  
+	-	`sha256:3cf12b8c118d6b0948061c4594e746fe21fae28713d8cbd15236e12d294bfea5`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 8.1 MB (8140077 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:latest` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:a85bcc75c0de9208dad8a288b894b25ec06e69dda0cbe8c225036d26ad0bae8b
+$ docker pull elixir@sha256:61477e37f772529356f35fa5189532132546e16764ccffd2b207b2ae8a51f3b6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21962251 bytes)**  
+-	Total Size: **22.0 MB (21962313 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7bb4572b69a63b23d641bc36ddef75e2ec4dbc87d94bb8dc8c74e9df9f8aa5bc`
+-	Image ID: `sha256:212fb17ebec955fdeaeeb4176091bd7081220485ff431b07d65c29fee42109f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b3a1d3401f150693011af0540eef0706d3632240ea31d9dc36d78f2e5c9ffd0`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 22.0 MB (21951000 bytes)  
+	-	`sha256:8c7b416ae9d4958694f9b022b5ad9bab4684b4d3b3dc1f526218746fdd2dab28`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 22.0 MB (21951062 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c41a1473c2764180e69307c5b86e04ad0a44c4c7a2999f6b5a27c9603ad8b933`  
-		Last Modified: Tue, 24 Nov 2026 21:30:31 GMT  
+	-	`sha256:558aba14fbc0be958623242ae8233ac3f6d5c35f8c2ac5145a36fab00007a19d`  
+		Last Modified: Fri, 04 Dec 2026 23:06:14 GMT  
 		Size: 11.3 KB (11251 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -43395,13 +43395,13 @@ $ docker pull elixir@sha256:91a7205cb2bb3989d23b1e610f1d492c50be7dd662a94ba2bdb9
 ### `elixir:latest` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:dd88a257d0a8d105914fd5e228f3847e8ebc619c6d46cc110757b9b3445c2599
+$ docker pull elixir@sha256:5551d5c7addf349bd1f652c84c9823963b9a341a50406bc6eb4ec268f6aaa356
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **671.9 MB (671854444 bytes)**  
+-	Total Size: **677.4 MB (677363340 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:35873906ad39ce9d8b57548205744d81542752280db0ccaecdfee858e3bbaa37`
+-	Image ID: `sha256:b1f79e41fd2e13fa86566f4786851a5b7a609ba680adfd10ee7443646b355300`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -43411,27 +43411,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:26 GMT
+# Fri, 04 Dec 2026 22:12:09 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 CMD ["iex"]
 ```
 
@@ -43448,55 +43448,55 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d0b9deb827d00785e80e816aed294dce81315908b9eb43426bf839712766904`  
-		Last Modified: Tue, 24 Nov 2026 21:15:21 GMT  
-		Size: 273.6 MB (273593546 bytes)  
+	-	`sha256:18c726da4f1e4b7471b1aa075c1c8770448f838be319c5557eab6b4ccdcc6d7f`  
+		Last Modified: Fri, 04 Dec 2026 22:13:09 GMT  
+		Size: 273.6 MB (273594191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f577374bb0f3a9be2a54afc2e75175795154b77c0bb49487b7bd906f78ebdf64`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 191.5 KB (191471 bytes)  
+	-	`sha256:695a79615118626d25e10cf3764772898e3e8b626b9bc370ab7d183eecf81031`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 191.5 KB (191468 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b578d0dfa4a8cbaf17309287bfab1a37231a486d50feeec070c6e5dff2fc56ea`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 828.0 KB (828023 bytes)  
+	-	`sha256:fb11624c5691c2a97e0d9e2f206a242d6046d59deecca27c6ee0792e003054ab`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9444bff90df457b4a9b37ef1b3dc2f25ea95eb1aa59ed79fa1011c5247942755`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 8.1 MB (8139750 bytes)  
+	-	`sha256:6e88efa3ed47e1e0def8effb72bceea8dc945fa288cb1b57d58683bcae6db8b8`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
+		Size: 8.1 MB (8139982 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:latest` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:574efc72e502c05f204f3ca7fd02bb542c796aea86e2fedc240caebd3a8efd98
+$ docker pull elixir@sha256:1c1647cdd7fbc15934e48a218f00d79f42b16cb1c277c92212ffce0e6eaa8656
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21930229 bytes)**  
+-	Total Size: **21.9 MB (21930291 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62026da00f4edb6af33b427fba046ddcb92145f9c9e13e4799ee71c6a5ac9c36`
+-	Image ID: `sha256:f41efc01729df160b271ccab72282054c0a1707437fbffd78fe7c59d5d233e73`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fa70ccca99722688c8ee467ef629230cc806838961ab2841a6be0845880a5e0e`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 21.9 MB (21919020 bytes)  
+	-	`sha256:6fc5b1377e414718642bd73a75f67bd06fe9d162b040f8bcaaa62d1442ff93e4`  
+		Last Modified: Fri, 04 Dec 2026 22:50:56 GMT  
+		Size: 21.9 MB (21919082 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fde3c13cd40e140a34e3031686fbb568b0f9bf41b4f5498385a65b549c2b6c9b`  
-		Last Modified: Tue, 24 Nov 2026 21:22:43 GMT  
+	-	`sha256:e1b3b85befcf5a9ac070b939e5cb72827872618aeec9988aea03a24779eb4bec`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
 		Size: 11.2 KB (11209 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:otp-27`
 
 ```console
-$ docker pull elixir@sha256:d66a91e4d1ab7148a7c9e3de0da0c5e800e89933641a2c7ab27f82c0ef5b32ce
+$ docker pull elixir@sha256:b5e7d2fc4215b9573eea29067a1d12190ac8ba264ab19dc500724eea2368bfda
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -43513,13 +43513,13 @@ $ docker pull elixir@sha256:d66a91e4d1ab7148a7c9e3de0da0c5e800e89933641a2c7ab27f
 ### `elixir:otp-27` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:d23187c572a45d7be349bec60d44322d6bec7b9f1e3c6b2ab7772ae2d971a4d7
+$ docker pull elixir@sha256:65b280c647075bcd94bc2e73ee4b1e7b249079ec106c4fbb2521fafba69824e3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **627.5 MB (627538590 bytes)**  
+-	Total Size: **628.0 MB (627978337 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5193bc9d05bccbb76db43abbc40461fbb0cbf1426a243bda4db1ec087c79726e`
+-	Image ID: `sha256:bb363fb15702dd4cf29efc10f33fb3bbf33b716fe1fd21026b7ec8b8a12212b6`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -43529,27 +43529,27 @@ RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:20:44 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:09 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 21:34:03 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:18:19 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:21 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:34 GMT
+# Fri, 04 Dec 2026 22:12:01 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:00 GMT
+# Fri, 04 Dec 2026 23:05:58 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:00 GMT
+# Fri, 04 Dec 2026 23:05:58 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:00 GMT
+# Fri, 04 Dec 2026 23:05:58 GMT
 CMD ["iex"]
 ```
 
@@ -43566,49 +43566,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:02 GMT  
 		Size: 64.4 MB (64432507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db1ede1885b185de542c8de726f000ae4285b7f766859ee4e398a0c5ae4f430`  
-		Last Modified: Tue, 24 Nov 2026 06:15:50 GMT  
-		Size: 211.9 MB (211884679 bytes)  
+	-	`sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b`  
+		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
+		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95ee520e653648a2abdfa82df41daf83c908a4d8e1f0ee157db639809457eef9`  
-		Last Modified: Tue, 24 Nov 2026 21:19:36 GMT  
-		Size: 269.6 MB (269639035 bytes)  
+	-	`sha256:603e40ed9b35a1e9e39af077c241aa71d686f6df7ae7bcb524ff4bea71817099`  
+		Last Modified: Fri, 04 Dec 2026 22:13:00 GMT  
+		Size: 269.6 MB (269634723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bf85d14488c4812b87cfd106cd5b15b64ef4ad5ffac8180c087c65468bf65e5`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
-		Size: 195.6 KB (195634 bytes)  
+	-	`sha256:be5aad353478d5ea4149c36573a1dca2544cf7345502ab9fe446463306489fae`  
+		Last Modified: Fri, 04 Dec 2026 22:12:54 GMT  
+		Size: 195.6 KB (195638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51e89ab81d64110eb31a2bf3cc771eeb6bc1327a7c570d1ecda12cb1506682cd`  
-		Last Modified: Tue, 24 Nov 2026 21:19:29 GMT  
+	-	`sha256:31a1db53c78431840f6d3bd6a5bc8f2042a5a526dfd2b762aaae040e6bd9cabe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:55 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4147ca6cf919c539b4b146c9948376e20e7cf7bd8d34e3280b0d530f57e7289`  
-		Last Modified: Tue, 24 Nov 2026 21:30:27 GMT  
-		Size: 8.2 MB (8152670 bytes)  
+	-	`sha256:4b10a7a9c7f00433ca39c0557757ca568f362d83a8dfff8aabd5f94aa4af5a2b`  
+		Last Modified: Fri, 04 Dec 2026 23:06:26 GMT  
+		Size: 8.2 MB (8152702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:9c192080105e5dc7b1c189efe79c950299ec19477af41610b5114f5458fd1d3e
+$ docker pull elixir@sha256:d11cde33c6c3b322699efca066667c1e4dcc206ac603ea0a5663f036dbfe6bb0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23789991 bytes)**  
+-	Total Size: **23.8 MB (23790122 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3cd8c5c43618b9a8f1e30ad053b2c0aed693e88199e1b41fe2b1f5b1117bce32`
+-	Image ID: `sha256:23606611879155ded281a788e7fc3958c1ec40614765a81853eb4833b85269e4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6132d4eec0c3754a30268aaa83d4632889e37aa92f0eceb7ef93ea8e6b196f8b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:27 GMT  
-		Size: 23.8 MB (23779614 bytes)  
+	-	`sha256:6e6a38a7f441a7d95196f5068f79e4ee3be2ab01a2695bd287bcc4614946e1ef`  
+		Last Modified: Fri, 04 Dec 2026 23:06:26 GMT  
+		Size: 23.8 MB (23779744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a177c630831c5e59db5d36e23e0f6e112cd6c01d1dcd2abf05cbdb54f4a9a828`  
-		Last Modified: Tue, 24 Nov 2026 21:30:26 GMT  
-		Size: 10.4 KB (10377 bytes)  
+	-	`sha256:c3eb59a9d246bc4eaf47c70ed52cb4f58f0df25867ae894185235c131049d699`  
+		Last Modified: Fri, 04 Dec 2026 23:06:25 GMT  
+		Size: 10.4 KB (10378 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `elixir:otp-27` - linux; arm variant v7
@@ -43816,13 +43816,13 @@ $ docker pull elixir@sha256:6b81d59370110550081df69201e9d9dce04933c74afac25248e8
 ### `elixir:otp-27` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:79e1d545d6c15d20aa9fcdf9f042501a23442717feb74afd80b4af23df10afeb
+$ docker pull elixir@sha256:cd3c1137c389618a3dbc1d68f53b204f3ec8fd0b60e41c6db5dcc8e4cc648ece
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **622.3 MB (622262344 bytes)**  
+-	Total Size: **622.7 MB (622685209 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:77cf7937df27836b6ba40b95d2b3ec9f1aaeff6f020e0974f386acf46fded800`
+-	Image ID: `sha256:3e1ac8bccaf596b6e40085fb45706c0d2360d6680f76e7a32615796b1decaf7b`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -43832,27 +43832,27 @@ RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Tue, 24 Nov 2026 05:24:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:15:21 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 21:33:05 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV OTP_VERSION=27.3.4.20 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 LABEL org.opencontainers.image.version=27.3.4.20
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff" 	&& runtimeDeps='libodbc1 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:19 GMT
+# Fri, 04 Dec 2026 22:11:39 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:23 GMT
+# Fri, 04 Dec 2026 22:11:42 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:44 GMT
+# Fri, 04 Dec 2026 22:12:02 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:30 GMT
+# Fri, 04 Dec 2026 22:51:19 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:30 GMT
+# Fri, 04 Dec 2026 22:51:19 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:30 GMT
+# Fri, 04 Dec 2026 22:51:19 GMT
 CMD ["iex"]
 ```
 
@@ -43869,48 +43869,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:24:37 GMT  
 		Size: 66.3 MB (66278926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:164dd950c3174cfd7ac3085a1ec55b674320092c296804b1c37f9bd20e938fa9`  
-		Last Modified: Tue, 24 Nov 2026 06:15:57 GMT  
-		Size: 210.8 MB (210809373 bytes)  
+	-	`sha256:1384d9ba21fe0cf33e68298d94f3f7161ecb9ae1207a96de8a44f3ff29c20891`  
+		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
+		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48def15f7b718528a143e0cf1fec47ae23bdd6a0aea8b1017b5e4100077c2a00`  
-		Last Modified: Tue, 24 Nov 2026 21:15:47 GMT  
-		Size: 261.8 MB (261771974 bytes)  
+	-	`sha256:c9edee8a4a7baad4798101e649353fb6e9c826723c12ae962ea037bd8e3dee3a`  
+		Last Modified: Fri, 04 Dec 2026 22:13:17 GMT  
+		Size: 261.8 MB (261768484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3a2f0f6d5ba2f5b1c645e57123f733b17d949101f7af23fb1c6cae2685623cd`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
-		Size: 195.6 KB (195630 bytes)  
+	-	`sha256:05fc12a4f65e620deb0781d7ddf2c822cfbcca85440012d385e7b3f35a737a21`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
+		Size: 195.7 KB (195654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8abc69bd1e242d10f6a9664730925808f440103540ef5dba9591a0b3e7ad4a10`  
-		Last Modified: Tue, 24 Nov 2026 21:15:37 GMT  
+	-	`sha256:1b09eb75058c635dba44566087a30d0b707db0be78a8957b6e48beb9852096d6`  
+		Last Modified: Fri, 04 Dec 2026 22:12:52 GMT  
 		Size: 834.4 KB (834433 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e7045655a04223ddc50eaf9f5b7812ce6ded19522b0db2f3db06a670579d6c19`  
-		Last Modified: Tue, 24 Nov 2026 21:23:03 GMT  
-		Size: 8.2 MB (8152688 bytes)  
+	-	`sha256:17eea6d1fd61aa21358e8cbb48c70919624abe5d1a65669b08f51b20771aac04`  
+		Last Modified: Fri, 04 Dec 2026 22:51:51 GMT  
+		Size: 8.2 MB (8152734 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:otp-27` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:c3fed30e45a17c16564f9927841dd3b1bfdc7bfce80c2be363739690884f1052
+$ docker pull elixir@sha256:299df612d12583319acd58ccc37106c9ad24ae8a1cefbbbee7b1e25a8a86d299
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.8 MB (23757649 bytes)**  
+-	Total Size: **23.8 MB (23757779 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:056b07cbaee61708633292460fbbfc32fc2c01abb3b7b644f202d6dc9230c042`
+-	Image ID: `sha256:b978d05d9759f8149b46892e9626937a3ff11126261c487bb65a8302a9dd6937`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b82cf9003d5ea0bfa28483caa3280ad83fab80405a8702b66e0b94b42236aa81`  
-		Last Modified: Tue, 24 Nov 2026 21:23:03 GMT  
-		Size: 23.7 MB (23747298 bytes)  
+	-	`sha256:cff829c2e4e1c40c1b5acd798536718aa9e3f49c381192d393f3a9852dd99e38`  
+		Last Modified: Fri, 04 Dec 2026 22:51:51 GMT  
+		Size: 23.7 MB (23747428 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aa0b99f052076131883af41188630567f6ba306db15607b7f593aa7d064c3f67`  
-		Last Modified: Tue, 24 Nov 2026 21:23:03 GMT  
+	-	`sha256:3085595c50090e4bc19b7dbe9875c498f14652929c9ea7d4fc74e715900f353f`  
+		Last Modified: Fri, 04 Dec 2026 22:51:51 GMT  
 		Size: 10.4 KB (10351 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -44511,7 +44511,7 @@ $ docker pull elixir@sha256:9a734bf393596e0decfd58b434d244248796daf4f9f09b0a5e97
 ## `elixir:otp-28`
 
 ```console
-$ docker pull elixir@sha256:617cf341e71fe0b4211e225cb56e5dca2a486866cc2659dda71c51c1d73c1f4d
+$ docker pull elixir@sha256:d3886f188af7f8a59dc9fa4ad301ca2cffbdbc2fa858c47da9af52bdacbd72e1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -44528,13 +44528,13 @@ $ docker pull elixir@sha256:617cf341e71fe0b4211e225cb56e5dca2a486866cc2659dda71c
 ### `elixir:otp-28` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:5af67a5cbd490184b3a21da850463c6420115a035ef621157b54bc0d2c7f7874
+$ docker pull elixir@sha256:2585a50dd3d9ab47ee98615da3086fd3776a8b5f2382e127f21168acd8bfd88e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **670.0 MB (669960631 bytes)**  
+-	Total Size: **675.5 MB (675521756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:147372c17a2342ce6b8aee82baff54f552ad0e7f0c9f892a0ceb948f9e11425d`
+-	Image ID: `sha256:cbb367562261e0fa21191557ab41c4720db95c55417d399270da8e1dccbdf20a`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -44544,27 +44544,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:56 GMT
+# Fri, 04 Dec 2026 22:11:43 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:17:58 GMT
+# Fri, 04 Dec 2026 22:11:45 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:09 GMT
+# Fri, 04 Dec 2026 22:11:55 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:09 GMT
+# Fri, 04 Dec 2026 23:06:31 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:09 GMT
+# Fri, 04 Dec 2026 23:06:31 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:09 GMT
+# Fri, 04 Dec 2026 23:06:31 GMT
 CMD ["iex"]
 ```
 
@@ -44581,48 +44581,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57735b6ca610124f1b299ab18d3e686fc810eff5e5aece002051cb4e9716f959`  
-		Last Modified: Tue, 24 Nov 2026 21:19:03 GMT  
-		Size: 280.5 MB (280536253 bytes)  
+	-	`sha256:5618190cebffeacb1e252cbaf90adeb89c4af870c8779d72b7acfae80e843753`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 280.5 MB (280543720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c5bf51c9c9601f60eaa52344ff1355fdb6c3877a7751244276b0aabdea4aa93`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 191.5 KB (191489 bytes)  
+	-	`sha256:9611addf180eaab2aff397eaf7762f1d4038a034273a99308871f6bdcd236067`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:377c5e5add071e4d01d53a4e85d72f58a357e3911948825ee84c33e8f8cfaa3e`  
-		Last Modified: Tue, 24 Nov 2026 21:18:57 GMT  
-		Size: 829.7 KB (829668 bytes)  
+	-	`sha256:6f97999c50726210c5e139a029932e9fa24284e8f1fcc0b0e874f4528a6ea991`  
+		Last Modified: Fri, 04 Dec 2026 22:12:44 GMT  
+		Size: 829.7 KB (829672 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f47515ecd2eca5596b96e7f2319cfc28f84cd13bc64258678a77a4ab01f1ae6b`  
-		Last Modified: Tue, 24 Nov 2026 21:30:40 GMT  
-		Size: 8.1 MB (8140582 bytes)  
+	-	`sha256:54c279b5d530158ce4b66f4fe6a6193e1463a2b9f9ec7455e6e84a0762285605`  
+		Last Modified: Fri, 04 Dec 2026 23:07:03 GMT  
+		Size: 8.1 MB (8140609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:859e159d637b2e42838737f0562119f250c0cec482e83521da1398b239587258
+$ docker pull elixir@sha256:add4eb07864298d68dfab8223313cd7948047f967189dd5fb7b2e389dc2ea9ef
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21960686 bytes)**  
+-	Total Size: **22.0 MB (21960748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:423e1204a01282c5d90d999aa786e00608bb2a3c50dad20c2f864119393da009`
+-	Image ID: `sha256:dc582c13eb634084312796098aa13d69566d6fc50ff463a77b1fc7f975788482`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:823dd276fc8a017885f2222c6c0aa5d88019f2d6546752f53b52134907481ae8`  
-		Last Modified: Tue, 24 Nov 2026 21:30:41 GMT  
-		Size: 22.0 MB (21950309 bytes)  
+	-	`sha256:97f0c6e887cd75feff64a368831b8fa2ef5b3717af5a4d33a91180f0fbc16dd7`  
+		Last Modified: Fri, 04 Dec 2026 23:07:03 GMT  
+		Size: 22.0 MB (21950371 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:24c3bdaa7ccd51f9ac6bfa36f8addd932fa42829e25d2192677e55470b8ec21a`  
-		Last Modified: Tue, 24 Nov 2026 21:30:40 GMT  
+	-	`sha256:1ab6ff2c6b274bb3b89a4390ab1e93baa05377876bbfc77b54f6e3087797e374`  
+		Last Modified: Fri, 04 Dec 2026 23:07:02 GMT  
 		Size: 10.4 KB (10377 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -44831,13 +44831,13 @@ $ docker pull elixir@sha256:2d19364f7c0a632249354bbe4b32fcce48341ef0c4def771f0ca
 ### `elixir:otp-28` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:c72af5d1cff8a59d65c1a0740519042bc217bb48543be95c9d66534c517ed86f
+$ docker pull elixir@sha256:33842d3a80e69c43065bf43d53298dcc3aafe1db56bba67d7a71c48cb818358b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.8 MB (672795424 bytes)**  
+-	Total Size: **678.3 MB (678304335 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d75c18b2595267b936798fe136b2ea6e7640bdb0b2972f2e3b40414ec38844`
+-	Image ID: `sha256:2d01ba9fc60aedceaadd476325d8f7d2215177a289e2052a1520b911a1b169f0`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -44847,27 +44847,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=28.5.0.9 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=28.5.0.9
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:12 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:29 GMT
+# Fri, 04 Dec 2026 22:12:06 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:13 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:13 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:13 GMT
+# Fri, 04 Dec 2026 22:51:24 GMT
 CMD ["iex"]
 ```
 
@@ -44884,49 +44884,49 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:105267d17d64b37477443577e5981ef61b20d0f2d20693de8773aa398d3e1a8c`  
-		Last Modified: Tue, 24 Nov 2026 21:15:23 GMT  
-		Size: 274.5 MB (274532384 bytes)  
+	-	`sha256:220c2edf48149faf9e6f78a95220135fd015c3ce736ecb6dc6ace4c44f3b7f85`  
+		Last Modified: Fri, 04 Dec 2026 22:13:04 GMT  
+		Size: 274.5 MB (274532966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37e74aa0e259e22277f5bfd7d7260ba684db301b01c63bbb0f5ac4d3bb722df`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 191.5 KB (191474 bytes)  
+	-	`sha256:ff57a83bb09c352879f2bf3f7e12b831548db22b93bd5895f3e70f49e1566a32`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 191.5 KB (191484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5fb6e0fc62fb5bfe9f44d191ba148f1dd6d6a968d951971e564b01a23cdf5f`  
-		Last Modified: Tue, 24 Nov 2026 21:15:17 GMT  
-		Size: 829.7 KB (829672 bytes)  
+	-	`sha256:8099900930dbefb638f0661225dbd246e00e22bf30abdfdb291660d7df857aef`  
+		Last Modified: Fri, 04 Dec 2026 22:12:53 GMT  
+		Size: 829.7 KB (829665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d077bfdf5de9fe93f8046748638e9fad2564827855292adc5c5d15a823d09e65`  
-		Last Modified: Tue, 24 Nov 2026 21:22:35 GMT  
-		Size: 8.1 MB (8140240 bytes)  
+	-	`sha256:c607657fb684ed0b5b5a0223fd2b29c91a256d9f0ae7c796a3f9888c1e31a63c`  
+		Last Modified: Fri, 04 Dec 2026 22:51:54 GMT  
+		Size: 8.1 MB (8140545 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:otp-28` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:0bd24f2a58f2dc41fd1e7d422e803a9dfaee4169632a99f25ec23736618fdd52
+$ docker pull elixir@sha256:e320d91f59b1763245330404bfbaeb06f92f35b9dcf5ad62db32e683530960fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21928693 bytes)**  
+-	Total Size: **21.9 MB (21928756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e855cf1e4338b5d06a87eaa7755266aadc366248f33e186bc5a9bb1df0e27a17`
+-	Image ID: `sha256:3ea6fdd45dcbbdd2a0900ee98abb5092361f341c58a04327c757acf51abcc437`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:979eb2b35fa5ee338cf46d2eb997a03097c1c168ca8bdde50db194fc92f3a39d`  
-		Last Modified: Tue, 24 Nov 2026 21:22:35 GMT  
-		Size: 21.9 MB (21918344 bytes)  
+	-	`sha256:bedabad518988b4171ac41b6ac5136ceb124ceb33f75249701602942a60f6da1`  
+		Last Modified: Fri, 04 Dec 2026 22:51:54 GMT  
+		Size: 21.9 MB (21918406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d7d433e763f83b3eb3d8a5516b85251408f16824b47ea6478af266af80ae0b7f`  
-		Last Modified: Tue, 24 Nov 2026 21:22:34 GMT  
-		Size: 10.3 KB (10349 bytes)  
+	-	`sha256:9a775d81eb67146ee1d8d09332608e365e264184a2838c9a1f415a03c3452237`  
+		Last Modified: Fri, 04 Dec 2026 22:51:53 GMT  
+		Size: 10.3 KB (10350 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elixir:otp-28-alpine`
@@ -45526,7 +45526,7 @@ $ docker pull elixir@sha256:8af1a0b494f7e971672d38e0b7b87ccfdfadd475021be96d4a5d
 ## `elixir:otp-29`
 
 ```console
-$ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d3a651f1060f3
+$ docker pull elixir@sha256:c7bd11645a587e9e01ceb07653a7caaf62a1e391eaa00cbb8245f3982d53a979
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -45543,13 +45543,13 @@ $ docker pull elixir@sha256:028a755eef5692f4f64b06c68104b7a326e0f610646e9d8faa8d
 ### `elixir:otp-29` - linux; amd64
 
 ```console
-$ docker pull elixir@sha256:2ed1d92c77c84e33e160ede693d6c63640bdc65be6d141450b25995f0dc01620
+$ docker pull elixir@sha256:2d12eb34d1805f4ba080a5a596deabeb0f4b717d6c8b970ef6dc542c9f4a8e76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **669.3 MB (669303417 bytes)**  
+-	Total Size: **674.9 MB (674856310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4ed1e1531f4b43cf33ca373d0a791ef8ef0f283a2da6362a442a7681fe5632a`
+-	Image ID: `sha256:a5dfbdfa61026bd098419fe08bf8523cec9c68e95ec2e415461a0c39378c9c81`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -45559,27 +45559,27 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:15:34 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 21:35:46 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:17:59 GMT
+# Fri, 04 Dec 2026 22:11:34 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:18:02 GMT
+# Fri, 04 Dec 2026 22:11:37 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:18:14 GMT
+# Fri, 04 Dec 2026 22:11:48 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:30:03 GMT
+# Fri, 04 Dec 2026 23:05:47 GMT
 CMD ["iex"]
 ```
 
@@ -45596,48 +45596,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:807982f6af4fc03f2d394347e6e9bcaab579df144f168742316271ff8f226ac1`  
-		Last Modified: Tue, 24 Nov 2026 06:16:16 GMT  
-		Size: 237.4 MB (237383741 bytes)  
+	-	`sha256:54a0408b6d3e86504c9cc8cccb51282fdd539a96dddcdd39b4f544e2033ceed1`  
+		Last Modified: Fri, 04 Dec 2026 21:36:29 GMT  
+		Size: 242.9 MB (242937372 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de06753b1fb5c3e50bd0ff8f787b936e43008c67954d101ac8b59248d860241a`  
-		Last Modified: Tue, 24 Nov 2026 21:19:14 GMT  
-		Size: 279.9 MB (279881271 bytes)  
+	-	`sha256:7ce9fcf6a6367fdfd1a392194ccda37009cd8f96c4e641628560f98032ccd5fe`  
+		Last Modified: Fri, 04 Dec 2026 22:12:49 GMT  
+		Size: 279.9 MB (279880454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc0e0344e72f536d724cc0c9d8a28cf3a456cb4776924733b7b5d6e64eef616b`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
-		Size: 191.5 KB (191499 bytes)  
+	-	`sha256:e6715a92176f1ca889e44aceefc5e0c0a6bc6d415a18afed7e0c9e71d5547046`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
+		Size: 191.5 KB (191485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:82b7b23f475a75bc2ec01e1e86e3dc4b96c2c694bc7016bee11ff16bb2e84529`  
-		Last Modified: Tue, 24 Nov 2026 21:19:08 GMT  
+	-	`sha256:2f9637eebe9026b57f6578e4ffddfbd6beae00f4cf50120e64fbd43ae6971089`  
+		Last Modified: Fri, 04 Dec 2026 22:12:42 GMT  
 		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c7e997f1e633547afa5eef44e66164282f043656b1a4d07fdb233b2444297b8`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 8.1 MB (8139984 bytes)  
+	-	`sha256:3cf12b8c118d6b0948061c4594e746fe21fae28713d8cbd15236e12d294bfea5`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 8.1 MB (8140077 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:otp-29` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:a85bcc75c0de9208dad8a288b894b25ec06e69dda0cbe8c225036d26ad0bae8b
+$ docker pull elixir@sha256:61477e37f772529356f35fa5189532132546e16764ccffd2b207b2ae8a51f3b6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **22.0 MB (21962251 bytes)**  
+-	Total Size: **22.0 MB (21962313 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7bb4572b69a63b23d641bc36ddef75e2ec4dbc87d94bb8dc8c74e9df9f8aa5bc`
+-	Image ID: `sha256:212fb17ebec955fdeaeeb4176091bd7081220485ff431b07d65c29fee42109f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b3a1d3401f150693011af0540eef0706d3632240ea31d9dc36d78f2e5c9ffd0`  
-		Last Modified: Tue, 24 Nov 2026 21:30:32 GMT  
-		Size: 22.0 MB (21951000 bytes)  
+	-	`sha256:8c7b416ae9d4958694f9b022b5ad9bab4684b4d3b3dc1f526218746fdd2dab28`  
+		Last Modified: Fri, 04 Dec 2026 23:06:15 GMT  
+		Size: 22.0 MB (21951062 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c41a1473c2764180e69307c5b86e04ad0a44c4c7a2999f6b5a27c9603ad8b933`  
-		Last Modified: Tue, 24 Nov 2026 21:30:31 GMT  
+	-	`sha256:558aba14fbc0be958623242ae8233ac3f6d5c35f8c2ac5145a36fab00007a19d`  
+		Last Modified: Fri, 04 Dec 2026 23:06:14 GMT  
 		Size: 11.3 KB (11251 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -45846,13 +45846,13 @@ $ docker pull elixir@sha256:91a7205cb2bb3989d23b1e610f1d492c50be7dd662a94ba2bdb9
 ### `elixir:otp-29` - linux; 386
 
 ```console
-$ docker pull elixir@sha256:dd88a257d0a8d105914fd5e228f3847e8ebc619c6d46cc110757b9b3445c2599
+$ docker pull elixir@sha256:5551d5c7addf349bd1f652c84c9823963b9a341a50406bc6eb4ec268f6aaa356
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **671.9 MB (671854444 bytes)**  
+-	Total Size: **677.4 MB (677363340 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:35873906ad39ce9d8b57548205744d81542752280db0ccaecdfee858e3bbaa37`
+-	Image ID: `sha256:b1f79e41fd2e13fa86566f4786851a5b7a609ba680adfd10ee7443646b355300`
 -	Default Command: `["iex"]`
 
 ```dockerfile
@@ -45862,27 +45862,27 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:16:02 GMT
-RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 21:34:53 GMT
+RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV OTP_VERSION=29.1.3 REBAR3_VERSION=3.27.0
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 LABEL org.opencontainers.image.version=29.1.3
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 RUN set -xe   && OTP_DOWNLOAD_URL="https://github.com/erlang/otp/releases/download/OTP-${OTP_VERSION}/otp_src_${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2" 	&& runtimeDeps='libodbc2 			libsctp1 			libwxgtk3.2 			libwxgtk-webview3.2-dev  ' 	&& buildDeps='unixodbc-dev 			libsctp-dev ' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make -j$(nproc) docs DOC_TARGETS=chunks 	  && make install install-docs DOC_TARGETS=chunks ) 	&& find /usr/local -name examples | xargs rm -rf 	&& apt-get purge -y --auto-remove $buildDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 CMD ["erl"]
-# Tue, 24 Nov 2026 21:14:06 GMT
+# Fri, 04 Dec 2026 22:11:46 GMT
 ENV REBAR_VERSION=2.6.4
-# Tue, 24 Nov 2026 21:14:09 GMT
+# Fri, 04 Dec 2026 22:11:49 GMT
 RUN set -xe 	&& REBAR_DOWNLOAD_URL="https://github.com/rebar/rebar/archive/${REBAR_VERSION}.tar.gz" 	&& REBAR_DOWNLOAD_SHA256="577246bafa2eb2b2c3f1d0c157408650446884555bf87901508ce71d5cc0bd07" 	&& mkdir -p /usr/src/rebar-src 	&& curl -fSL -o rebar-src.tar.gz "$REBAR_DOWNLOAD_URL" 	&& echo "$REBAR_DOWNLOAD_SHA256 rebar-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar-src.tar.gz -C /usr/src/rebar-src --strip-components=1 	&& rm rebar-src.tar.gz 	&& cd /usr/src/rebar-src 	&& ./bootstrap 	&& install -v ./rebar /usr/local/bin/ 	&& rm -rf /usr/src/rebar-src # buildkit
-# Tue, 24 Nov 2026 21:14:26 GMT
+# Fri, 04 Dec 2026 22:12:09 GMT
 RUN set -xe 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="985cae6e957334cfa549190b9f5efb9185c184a18fc181c87b8dde096ba79f38" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 ENV ELIXIR_VERSION=v1.20.5 LANG=C.UTF-8
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 RUN set -xe 	&& ELIXIR_DOWNLOAD_URL="https://github.com/elixir-lang/elixir/archive/${ELIXIR_VERSION}.tar.gz" 	&& ELIXIR_DOWNLOAD_SHA256="3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062" 	&& curl -fSL -o elixir-src.tar.gz $ELIXIR_DOWNLOAD_URL 	&& echo "$ELIXIR_DOWNLOAD_SHA256  elixir-src.tar.gz" | sha256sum -c - 	&& mkdir -p /usr/local/src/elixir 	&& tar -xzC /usr/local/src/elixir --strip-components=1 -f elixir-src.tar.gz 	&& rm elixir-src.tar.gz 	&& cd /usr/local/src/elixir 	&& make install clean 	&& find /usr/local/src/elixir/ -type f -not -regex "/usr/local/src/elixir/lib/[^\/]*/lib.*" -exec rm -rf {} + 	&& find /usr/local/src/elixir/ -type d -depth -empty -delete # buildkit
-# Tue, 24 Nov 2026 21:22:15 GMT
+# Fri, 04 Dec 2026 22:50:31 GMT
 CMD ["iex"]
 ```
 
@@ -45899,48 +45899,48 @@ CMD ["iex"]
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f440e35123eeb506442b41eb92c3382ae77889bc4582d445c76e15cec5ab3508`  
-		Last Modified: Tue, 24 Nov 2026 06:16:44 GMT  
-		Size: 241.5 MB (241508529 bytes)  
+	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
+		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
+		Size: 247.0 MB (247016550 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d0b9deb827d00785e80e816aed294dce81315908b9eb43426bf839712766904`  
-		Last Modified: Tue, 24 Nov 2026 21:15:21 GMT  
-		Size: 273.6 MB (273593546 bytes)  
+	-	`sha256:18c726da4f1e4b7471b1aa075c1c8770448f838be319c5557eab6b4ccdcc6d7f`  
+		Last Modified: Fri, 04 Dec 2026 22:13:09 GMT  
+		Size: 273.6 MB (273594191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f577374bb0f3a9be2a54afc2e75175795154b77c0bb49487b7bd906f78ebdf64`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 191.5 KB (191471 bytes)  
+	-	`sha256:695a79615118626d25e10cf3764772898e3e8b626b9bc370ab7d183eecf81031`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 191.5 KB (191468 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b578d0dfa4a8cbaf17309287bfab1a37231a486d50feeec070c6e5dff2fc56ea`  
-		Last Modified: Tue, 24 Nov 2026 21:15:15 GMT  
-		Size: 828.0 KB (828023 bytes)  
+	-	`sha256:fb11624c5691c2a97e0d9e2f206a242d6046d59deecca27c6ee0792e003054ab`  
+		Last Modified: Fri, 04 Dec 2026 22:13:03 GMT  
+		Size: 828.0 KB (828024 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9444bff90df457b4a9b37ef1b3dc2f25ea95eb1aa59ed79fa1011c5247942755`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 8.1 MB (8139750 bytes)  
+	-	`sha256:6e88efa3ed47e1e0def8effb72bceea8dc945fa288cb1b57d58683bcae6db8b8`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
+		Size: 8.1 MB (8139982 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elixir:otp-29` - unknown; unknown
 
 ```console
-$ docker pull elixir@sha256:574efc72e502c05f204f3ca7fd02bb542c796aea86e2fedc240caebd3a8efd98
+$ docker pull elixir@sha256:1c1647cdd7fbc15934e48a218f00d79f42b16cb1c277c92212ffce0e6eaa8656
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.9 MB (21930229 bytes)**  
+-	Total Size: **21.9 MB (21930291 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62026da00f4edb6af33b427fba046ddcb92145f9c9e13e4799ee71c6a5ac9c36`
+-	Image ID: `sha256:f41efc01729df160b271ccab72282054c0a1707437fbffd78fe7c59d5d233e73`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fa70ccca99722688c8ee467ef629230cc806838961ab2841a6be0845880a5e0e`  
-		Last Modified: Tue, 24 Nov 2026 21:22:44 GMT  
-		Size: 21.9 MB (21919020 bytes)  
+	-	`sha256:6fc5b1377e414718642bd73a75f67bd06fe9d162b040f8bcaaa62d1442ff93e4`  
+		Last Modified: Fri, 04 Dec 2026 22:50:56 GMT  
+		Size: 21.9 MB (21919082 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fde3c13cd40e140a34e3031686fbb568b0f9bf41b4f5498385a65b549c2b6c9b`  
-		Last Modified: Tue, 24 Nov 2026 21:22:43 GMT  
+	-	`sha256:e1b3b85befcf5a9ac070b939e5cb72827872618aeec9988aea03a24779eb4bec`  
+		Last Modified: Fri, 04 Dec 2026 22:50:55 GMT  
 		Size: 11.2 KB (11209 bytes)  
 		MIME: application/vnd.in-toto+json
 
