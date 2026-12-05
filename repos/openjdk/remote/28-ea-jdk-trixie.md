@@ -1,7 +1,7 @@
 ## `openjdk:28-ea-jdk-trixie`
 
 ```console
-$ docker pull openjdk@sha256:9ed4854b8d1797bce7524b613f8ebe3340983adbdbcb612cf01e2ae1b6b9fbb3
+$ docker pull openjdk@sha256:4d77d12b33fbf33adbe6bab121acb4acb7ad458832db70df727e68c476fa24e7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -95,13 +95,13 @@ $ docker pull openjdk@sha256:39d506019317798e80477c1b9c8ba4c0466dbc2682e559708f2
 ### `openjdk:28-ea-jdk-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:65762cb76b64213e6f8f06c6ab26d8097109d172b03a7672b1da224ae747f5bf
+$ docker pull openjdk@sha256:21aa703504b995d588f087049ec1176496e20d674dc013af4d0fe782324d93cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **401.3 MB (401267465 bytes)**  
+-	Total Size: **401.3 MB (401306816 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:02706be7678fd1c32e4e05192e64be3e5ddc1c6ae78fd2868d102c02048b99f1`
+-	Image ID: `sha256:f2815ab781f4528b15dc6792cef4b0b219af0c571ef77a2acb2123dbfef63039`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
@@ -111,19 +111,19 @@ RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:33:12 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Mon, 30 Nov 2026 22:34:59 GMT
+# Fri, 04 Dec 2026 23:24:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		bzip2 		unzip 		xz-utils 				binutils 				fontconfig libfreetype6 				ca-certificates p11-kit 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 30 Nov 2026 22:35:15 GMT
+# Fri, 04 Dec 2026 23:24:29 GMT
 ENV JAVA_HOME=/usr/local/openjdk-28
-# Mon, 30 Nov 2026 22:35:15 GMT
+# Fri, 04 Dec 2026 23:24:29 GMT
 ENV PATH=/usr/local/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:15 GMT
+# Fri, 04 Dec 2026 23:24:29 GMT
 ENV LANG=C.UTF-8
-# Mon, 30 Nov 2026 22:35:15 GMT
-ENV JAVA_VERSION=28-ea+26
-# Mon, 30 Nov 2026 22:35:15 GMT
-RUN set -eux; 		arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-x64_bin.tar.gz'; 			downloadSha256='6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d'; 			;; 		'arm64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_linux-aarch64_bin.tar.gz'; 			downloadSha256='fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		wget --progress=dot:giga -O openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		{ 		echo '#!/usr/bin/env bash'; 		echo 'set -Eeuo pipefail'; 		echo 'trust extract --overwrite --format=java-cacerts --filter=ca-anchors --purpose=server-auth "$JAVA_HOME/lib/security/cacerts"'; 	} > /etc/ca-certificates/update.d/docker-openjdk; 	chmod +x /etc/ca-certificates/update.d/docker-openjdk; 	/etc/ca-certificates/update.d/docker-openjdk; 		find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf; 	ldconfig; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Mon, 30 Nov 2026 22:35:15 GMT
+# Fri, 04 Dec 2026 23:24:29 GMT
+ENV JAVA_VERSION=28-ea+27
+# Fri, 04 Dec 2026 23:24:29 GMT
+RUN set -eux; 		arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/27/GPL/openjdk-28-ea+27_linux-x64_bin.tar.gz'; 			downloadSha256='f3b49503e055cc9607ea0204ddf822a0f83a3c552b253c0bb2250d42239217c3'; 			;; 		'arm64') 			downloadUrl='https://download.java.net/java/early_access/jdk28/27/GPL/openjdk-28-ea+27_linux-aarch64_bin.tar.gz'; 			downloadSha256='62a878d0bebddab0c58ccc1f37971b39668e628651ca39b62b844655ff450eb2'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		wget --progress=dot:giga -O openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		{ 		echo '#!/usr/bin/env bash'; 		echo 'set -Eeuo pipefail'; 		echo 'trust extract --overwrite --format=java-cacerts --filter=ca-anchors --purpose=server-auth "$JAVA_HOME/lib/security/cacerts"'; 	} > /etc/ca-certificates/update.d/docker-openjdk; 	chmod +x /etc/ca-certificates/update.d/docker-openjdk; 	/etc/ca-certificates/update.d/docker-openjdk; 		find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf; 	ldconfig; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
+# Fri, 04 Dec 2026 23:24:29 GMT
 CMD ["jshell"]
 ```
 
@@ -140,35 +140,35 @@ CMD ["jshell"]
 		Last Modified: Tue, 24 Nov 2026 05:33:30 GMT  
 		Size: 67.6 MB (67633993 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48c9a504d7a0a6662235d59140670d29fef7b797395c4a37427d34bbfe1c90ce`  
-		Last Modified: Mon, 30 Nov 2026 22:35:44 GMT  
-		Size: 16.1 MB (16071254 bytes)  
+	-	`sha256:305e3dc0877f6280ff4f122d29ef5f0a0e2a8f38d3acd3ee2bd34b342916ebcd`  
+		Last Modified: Fri, 04 Dec 2026 23:24:58 GMT  
+		Size: 16.1 MB (16071276 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de69cf8e2a414122b87ecf88c8314e99cd39a6a53992bfed2b676beb7c748988`  
-		Last Modified: Mon, 30 Nov 2026 22:35:49 GMT  
-		Size: 242.7 MB (242746251 bytes)  
+	-	`sha256:1b7705ccd97b704ddfaa344054d5b19b5ed37db5e029591794e2c4804067fca6`  
+		Last Modified: Fri, 04 Dec 2026 23:25:02 GMT  
+		Size: 242.8 MB (242785580 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:28-ea-jdk-trixie` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:e8eaf1a8512f2af0c0d9ccbb33f46acf9670e0ee90177bf86b8298d47ca851e1
+$ docker pull openjdk@sha256:9c3f7ea3f2b38161258d87a2a9b10568414d404cc439debeea5c69faad210916
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 MB (8730748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:274cb0aa799fa6aa6ff70d592a0dce84923e932876100f7f660d7f6aa01e40c9`
+-	Image ID: `sha256:65c161456bb75ae230e2f919e6ef9e7166676008fb8697c2824dcccab865075b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d08ec43f10efd9b32a860a9e04bf841fc2ee73ff0e8d0df56b7a61c3e8330354`  
-		Last Modified: Mon, 30 Nov 2026 22:35:43 GMT  
+	-	`sha256:d2ba6ac20d574048b6a39020d9eee5dadc46627e631572a5d93852d896b75d82`  
+		Last Modified: Fri, 04 Dec 2026 23:24:57 GMT  
 		Size: 8.7 MB (8712716 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3b0ee811ef0435852228856dc7359b5b40425952149b782c2844da1da2595b49`  
-		Last Modified: Mon, 30 Nov 2026 22:35:43 GMT  
+	-	`sha256:ad04e671750c24637babec0e95024b9336bf4f3abe7638d735e8b0c9e37749fb`  
+		Last Modified: Fri, 04 Dec 2026 23:24:57 GMT  
 		Size: 18.0 KB (18032 bytes)  
 		MIME: application/vnd.in-toto+json
