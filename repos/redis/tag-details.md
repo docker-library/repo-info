@@ -23424,7 +23424,7 @@ $ docker pull redis@sha256:83a1e8d94d19d1b89efcdb9f3cfb9404ccf12f69995e37a0d141b
 ## `redis:8-alpine3.22`
 
 ```console
-$ docker pull redis@sha256:00e0f2a210464fdae2bcdb00ce41c14c9b76896ada82bf4964621c337898448a
+$ docker pull redis@sha256:c64b96d6536e15e0ab770ad32fd52e8022ba87cd2c3bcc97c031e50a75176ad3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24057,13 +24057,13 @@ $ docker pull redis@sha256:ee0518161cae2382a0355944d4581cf6bbbff3b93267b21126c58
 ### `redis:8-alpine3.22` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:e25132e3dd53f43747c5b96c8f0dc4e24518f8668749b95e36a3cccb3ec74a38
+$ docker pull redis@sha256:e7fb4d9c5b8487336ac25a988156f496fe934628cdd9df340a4b73e9d5825df8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.8 MB (17794425 bytes)**  
+-	Total Size: **19.9 MB (19939715 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ad441eb35beb0a981375910a2322a26a26bcb18e48b28d2af9b358314b1adafa`
+-	Image ID: `sha256:32e5be1da3dd24aeb00799af8b792ed338913966e9302b315ac678a32310d6b7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -24072,33 +24072,33 @@ $ docker pull redis@sha256:e25132e3dd53f43747c5b96c8f0dc4e24518f8668749b95e36a3c
 ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:38:25 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 21:04:43 GMT
+# Sat, 05 Dec 2026 09:40:37 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 21:04:48 GMT
+# Sat, 05 Dec 2026 09:40:42 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
-ENV REDIS_VERSION=8.4.8
-# Wed, 11 Nov 2026 21:22:45 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz
-# Wed, 11 Nov 2026 21:22:45 GMT
-ARG REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
-# Wed, 11 Nov 2026 21:22:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:59:05 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:59:05 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:59:06 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 VOLUME [/data]
-# Wed, 11 Nov 2026 21:22:45 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 CMD ["redis-server"]
 ```
 
@@ -24107,53 +24107,53 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
 		Size: 3.5 MB (3512926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a865ef8c7403f058dea03d9e7bb79ef79eb45aeb82d6014f164af1380ebe6ff0`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 950.0 B  
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a0d0950887fdd480f11b927b3e00014406612cbf2611fd583c2b585a38d796`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 200.4 KB (200426 bytes)  
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:adbc4db508892487f77a321354a0ffac3b8ae845b4f2d2f0ba84c6849637c09d`  
-		Last Modified: Wed, 11 Nov 2026 21:23:48 GMT  
-		Size: 14.1 MB (14077884 bytes)  
+	-	`sha256:73ea50c9d065bddecc183e66b01b2f95009174d39d3aa808843676da1a894923`  
+		Last Modified: Sat, 05 Dec 2026 10:00:19 GMT  
+		Size: 16.2 MB (16223080 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df39f41be667d55242d5d77565ac83d9077b459af13b38847816cab59f88603`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 100.0 B  
+	-	`sha256:359fa6a56a35180cb757fb8ad622887580032fb3cd28ea3e56e5be5ea2b05eae`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 99.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8f7aee57fa4ce6b115539ea11709e52e6b59dad0a04be6c8089bf0dcf686d5cc`  
-		Last Modified: Wed, 11 Nov 2026 21:23:47 GMT  
-		Size: 2.1 KB (2107 bytes)  
+	-	`sha256:8d17212d2ee6fdc63d51c9311053c01916f28d00cc83766e814cef3d8654c16b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:18 GMT  
+		Size: 2.2 KB (2186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8-alpine3.22` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:eab6b308cc3141ed750957ba2cfb003634d7b218053ebbd7ed6642e9d276bdd2
+$ docker pull redis@sha256:94f405cb86f595024c8faacc92df0ce8d0dabf61bc99b558bb388fab4c84b7d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **496.9 KB (496891 bytes)**  
+-	Total Size: **496.9 KB (496894 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5443277c15e8bfa2afc65c0b082682b8733e26e24c3e72ba35fbb25cb1f7e09b`
+-	Image ID: `sha256:b0ccf36b90b38bfcb12a928f7e2db76d70e06cb58f5cc3395e29fa9dd4f934aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a49203f497d1d0e899d37f760dbbc31a0c7a18692bbf16a1f0b57cd034009c76`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 466.4 KB (466440 bytes)  
+	-	`sha256:cc4bf913ba8ca86cdf479935eab8270ab9c0fc56e1b65e658e66251e44d7a08b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 466.4 KB (466446 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:23db3cc99aaa60a4f4f9a30fac9b8bd8100e9255d072dc99d856e78b74278245`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 30.5 KB (30451 bytes)  
+	-	`sha256:4e320c69c4b0df6bef3abcef1389d464b4c6381c149af43d01a30d1e136125a3`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 30.4 KB (30448 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `redis:8-alpine3.22` - linux; s390x
@@ -39969,7 +39969,7 @@ $ docker pull redis@sha256:375d2592155d3755126e4f40a75334ffb4342bc25d1c78f4fa477
 ## `redis:8.2-alpine`
 
 ```console
-$ docker pull redis@sha256:7bf99e749e708a74bdd2834487531700d2a5d60c0898bcafcdee48a5e7ad5571
+$ docker pull redis@sha256:5e9ef054b1f251c142f0a53df4e3dba564aa7add60039bade65cf7e53cb8faa0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -40602,13 +40602,13 @@ $ docker pull redis@sha256:9b7f77ea7d6ac0a3aad102c2585e0b2b18d744aba39fd03cf38ca
 ### `redis:8.2-alpine` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:666f400eb0fcc38a523ee3f4b90eb1a09fda8c07b1a74103ad695550e2f7e9a5
+$ docker pull redis@sha256:da9866280e1f6fad26465f7e8f9af1947fa10c482c2f7fc7e47b9a13d3f34422
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.4 MB (17441760 bytes)**  
+-	Total Size: **19.6 MB (19588442 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d73e462c1650f241ac098e748f191b5cf1892e35ed48ddd4d1dbd7241ca97bca`
+-	Image ID: `sha256:f1125910e105bf170c07d63545423c3d7681b406fbfebb550eb59ee10c8678c4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -40617,33 +40617,33 @@ $ docker pull redis@sha256:666f400eb0fcc38a523ee3f4b90eb1a09fda8c07b1a74103ad695
 ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:38:25 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 21:04:43 GMT
+# Sat, 05 Dec 2026 09:40:37 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 21:04:48 GMT
+# Sat, 05 Dec 2026 09:40:42 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 21:41:45 GMT
-ENV REDIS_VERSION=8.2.11
-# Wed, 11 Nov 2026 21:41:45 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.11.tar.gz
-# Wed, 11 Nov 2026 21:41:45 GMT
-ARG REDIS_DOWNLOAD_SHA=921fa6d9210d7012782861b256e2fca18cff7d71a62c27693c293bd626def4b4
-# Wed, 11 Nov 2026 21:41:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.11.tar.gz REDIS_DOWNLOAD_SHA=921fa6d9210d7012782861b256e2fca18cff7d71a62c27693c293bd626def4b4
+# Sat, 05 Dec 2026 10:18:39 GMT
+ENV REDIS_VERSION=8.2.12
+# Sat, 05 Dec 2026 10:18:39 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz
+# Sat, 05 Dec 2026 10:18:39 GMT
+ARG REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
+# Sat, 05 Dec 2026 10:18:39 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 21:41:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.11.tar.gz REDIS_DOWNLOAD_SHA=921fa6d9210d7012782861b256e2fca18cff7d71a62c27693c293bd626def4b4
+# Sat, 05 Dec 2026 10:18:39 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 VOLUME [/data]
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 CMD ["redis-server"]
 ```
 
@@ -40652,52 +40652,52 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
 		Size: 3.5 MB (3512926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a865ef8c7403f058dea03d9e7bb79ef79eb45aeb82d6014f164af1380ebe6ff0`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 950.0 B  
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a0d0950887fdd480f11b927b3e00014406612cbf2611fd583c2b585a38d796`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 200.4 KB (200426 bytes)  
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dfcef430b369eea1cc365244888094dcc4490d988fd0e31062b0d71c1993753c`  
-		Last Modified: Wed, 11 Nov 2026 21:42:45 GMT  
-		Size: 13.7 MB (13725217 bytes)  
+	-	`sha256:048bd4d1043eec8bbec1bfa8979bce9ee4614d740ae8c89c1ce9c26bb6de866f`  
+		Last Modified: Sat, 05 Dec 2026 10:19:44 GMT  
+		Size: 15.9 MB (15871805 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:42480ef72df68aa1904cc5fb587f4b8a15d8a38de7d65784a241d38f55569a82`  
-		Last Modified: Wed, 11 Nov 2026 21:42:43 GMT  
-		Size: 100.0 B  
+	-	`sha256:e8c81115c0b0bbe84f5e2fd0ac560907d36a520fd3aef32c4551951e71d2ad97`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
+		Size: 101.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2045aac6067609e335605972665c05f7cba66284b248b80b7e851316227df7db`  
-		Last Modified: Wed, 11 Nov 2026 21:42:43 GMT  
-		Size: 2.1 KB (2109 bytes)  
+	-	`sha256:5592e715bd64a7cdb18e10742479f2d55a6a01f8bf3e55aafbc10f3a01772f61`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
+		Size: 2.2 KB (2186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.2-alpine` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:61abdc6d747c3a6cf6e6454e84c8d652f5df713407ff9da1cbf3c0ccb3447860
+$ docker pull redis@sha256:844153b51817f6d7c2ebc562d2c245f3ed81a814897bf793eefcd4524a03c165
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **495.7 KB (495661 bytes)**  
+-	Total Size: **495.7 KB (495667 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b0be1717a61b919698fa7b973f065807e565c0240581ff2c823ca05d0f3b682`
+-	Image ID: `sha256:78e78f944c47670b7c0c6dc175c81e050a9da2619a608de1645c3f01cb305e45`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:879fd9c689364f7bef206eee4822b217554ea555ee788f2e39cf2de4fa0ed565`  
-		Last Modified: Wed, 11 Nov 2026 21:42:43 GMT  
-		Size: 465.8 KB (465822 bytes)  
+	-	`sha256:2496571a6d9d9bef3e3653bff39dd9f0c962ece6aa5ebcf134a7e896bc675535`  
+		Last Modified: Sat, 05 Dec 2026 10:19:42 GMT  
+		Size: 465.8 KB (465828 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1487cddf031bd9c19f8fb082e114633581ba03e4ebe55d6ea5f427aebc062a2c`  
-		Last Modified: Wed, 11 Nov 2026 21:42:43 GMT  
+	-	`sha256:70ade14eb1df76112bbeb1774f12500d7defe292b2b62d83a898be979abfcc05`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
 		Size: 29.8 KB (29839 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -40806,7 +40806,7 @@ $ docker pull redis@sha256:7e7e96b8ed9c3de2922963072c241abd061a100cf6dbf8c465700
 ## `redis:8.2-alpine3.22`
 
 ```console
-$ docker pull redis@sha256:7bf99e749e708a74bdd2834487531700d2a5d60c0898bcafcdee48a5e7ad5571
+$ docker pull redis@sha256:5e9ef054b1f251c142f0a53df4e3dba564aa7add60039bade65cf7e53cb8faa0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -41439,13 +41439,13 @@ $ docker pull redis@sha256:9b7f77ea7d6ac0a3aad102c2585e0b2b18d744aba39fd03cf38ca
 ### `redis:8.2-alpine3.22` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:666f400eb0fcc38a523ee3f4b90eb1a09fda8c07b1a74103ad695550e2f7e9a5
+$ docker pull redis@sha256:da9866280e1f6fad26465f7e8f9af1947fa10c482c2f7fc7e47b9a13d3f34422
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.4 MB (17441760 bytes)**  
+-	Total Size: **19.6 MB (19588442 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d73e462c1650f241ac098e748f191b5cf1892e35ed48ddd4d1dbd7241ca97bca`
+-	Image ID: `sha256:f1125910e105bf170c07d63545423c3d7681b406fbfebb550eb59ee10c8678c4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -41454,33 +41454,33 @@ $ docker pull redis@sha256:666f400eb0fcc38a523ee3f4b90eb1a09fda8c07b1a74103ad695
 ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:38:25 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 21:04:43 GMT
+# Sat, 05 Dec 2026 09:40:37 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 21:04:48 GMT
+# Sat, 05 Dec 2026 09:40:42 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 21:41:45 GMT
-ENV REDIS_VERSION=8.2.11
-# Wed, 11 Nov 2026 21:41:45 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.11.tar.gz
-# Wed, 11 Nov 2026 21:41:45 GMT
-ARG REDIS_DOWNLOAD_SHA=921fa6d9210d7012782861b256e2fca18cff7d71a62c27693c293bd626def4b4
-# Wed, 11 Nov 2026 21:41:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.11.tar.gz REDIS_DOWNLOAD_SHA=921fa6d9210d7012782861b256e2fca18cff7d71a62c27693c293bd626def4b4
+# Sat, 05 Dec 2026 10:18:39 GMT
+ENV REDIS_VERSION=8.2.12
+# Sat, 05 Dec 2026 10:18:39 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz
+# Sat, 05 Dec 2026 10:18:39 GMT
+ARG REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
+# Sat, 05 Dec 2026 10:18:39 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 21:41:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.11.tar.gz REDIS_DOWNLOAD_SHA=921fa6d9210d7012782861b256e2fca18cff7d71a62c27693c293bd626def4b4
+# Sat, 05 Dec 2026 10:18:39 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 VOLUME [/data]
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 21:41:45 GMT
+# Sat, 05 Dec 2026 10:18:39 GMT
 CMD ["redis-server"]
 ```
 
@@ -41489,52 +41489,52 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
 		Size: 3.5 MB (3512926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a865ef8c7403f058dea03d9e7bb79ef79eb45aeb82d6014f164af1380ebe6ff0`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 950.0 B  
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a0d0950887fdd480f11b927b3e00014406612cbf2611fd583c2b585a38d796`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 200.4 KB (200426 bytes)  
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dfcef430b369eea1cc365244888094dcc4490d988fd0e31062b0d71c1993753c`  
-		Last Modified: Wed, 11 Nov 2026 21:42:45 GMT  
-		Size: 13.7 MB (13725217 bytes)  
+	-	`sha256:048bd4d1043eec8bbec1bfa8979bce9ee4614d740ae8c89c1ce9c26bb6de866f`  
+		Last Modified: Sat, 05 Dec 2026 10:19:44 GMT  
+		Size: 15.9 MB (15871805 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:42480ef72df68aa1904cc5fb587f4b8a15d8a38de7d65784a241d38f55569a82`  
-		Last Modified: Wed, 11 Nov 2026 21:42:43 GMT  
-		Size: 100.0 B  
+	-	`sha256:e8c81115c0b0bbe84f5e2fd0ac560907d36a520fd3aef32c4551951e71d2ad97`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
+		Size: 101.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2045aac6067609e335605972665c05f7cba66284b248b80b7e851316227df7db`  
-		Last Modified: Wed, 11 Nov 2026 21:42:43 GMT  
-		Size: 2.1 KB (2109 bytes)  
+	-	`sha256:5592e715bd64a7cdb18e10742479f2d55a6a01f8bf3e55aafbc10f3a01772f61`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
+		Size: 2.2 KB (2186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.2-alpine3.22` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:61abdc6d747c3a6cf6e6454e84c8d652f5df713407ff9da1cbf3c0ccb3447860
+$ docker pull redis@sha256:844153b51817f6d7c2ebc562d2c245f3ed81a814897bf793eefcd4524a03c165
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **495.7 KB (495661 bytes)**  
+-	Total Size: **495.7 KB (495667 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b0be1717a61b919698fa7b973f065807e565c0240581ff2c823ca05d0f3b682`
+-	Image ID: `sha256:78e78f944c47670b7c0c6dc175c81e050a9da2619a608de1645c3f01cb305e45`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:879fd9c689364f7bef206eee4822b217554ea555ee788f2e39cf2de4fa0ed565`  
-		Last Modified: Wed, 11 Nov 2026 21:42:43 GMT  
-		Size: 465.8 KB (465822 bytes)  
+	-	`sha256:2496571a6d9d9bef3e3653bff39dd9f0c962ece6aa5ebcf134a7e896bc675535`  
+		Last Modified: Sat, 05 Dec 2026 10:19:42 GMT  
+		Size: 465.8 KB (465828 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1487cddf031bd9c19f8fb082e114633581ba03e4ebe55d6ea5f427aebc062a2c`  
-		Last Modified: Wed, 11 Nov 2026 21:42:43 GMT  
+	-	`sha256:70ade14eb1df76112bbeb1774f12500d7defe292b2b62d83a898be979abfcc05`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
 		Size: 29.8 KB (29839 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -42681,11 +42681,11 @@ $ docker pull redis@sha256:375d2592155d3755126e4f40a75334ffb4342bc25d1c78f4fa477
 ## `redis:8.2.12-alpine`
 
 ```console
-$ docker pull redis@sha256:f793edec02e68dd70b8e5571b766682a3a4ae0c1213538ec0cea5b2e47b5bc92
+$ docker pull redis@sha256:5e9ef054b1f251c142f0a53df4e3dba564aa7add60039bade65cf7e53cb8faa0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -42697,6 +42697,8 @@ $ docker pull redis@sha256:f793edec02e68dd70b8e5571b766682a3a4ae0c1213538ec0cea5
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -43309,6 +43311,108 @@ $ docker pull redis@sha256:9b7f77ea7d6ac0a3aad102c2585e0b2b18d744aba39fd03cf38ca
 		Size: 29.8 KB (29839 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `redis:8.2.12-alpine` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:da9866280e1f6fad26465f7e8f9af1947fa10c482c2f7fc7e47b9a13d3f34422
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **19.6 MB (19588442 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f1125910e105bf170c07d63545423c3d7681b406fbfebb550eb59ee10c8678c4`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Sun, 08 Nov 2026 12:38:25 GMT
+ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
+# Sun, 08 Nov 2026 12:38:25 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 09:40:37 GMT
+RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
+# Sat, 05 Dec 2026 09:40:42 GMT
+RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
+# Sat, 05 Dec 2026 10:18:39 GMT
+ENV REDIS_VERSION=8.2.12
+# Sat, 05 Dec 2026 10:18:39 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz
+# Sat, 05 Dec 2026 10:18:39 GMT
+ARG REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
+# Sat, 05 Dec 2026 10:18:39 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
+# Sat, 05 Dec 2026 10:18:39 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 10:18:39 GMT
+VOLUME [/data]
+# Sat, 05 Dec 2026 10:18:39 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 10:18:39 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 10:18:39 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 10:18:39 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 10:18:39 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:89533e1a1a5a89d7e2d7d280a92bc335cdd20828db19882bac5a6d9678e1c409`  
+		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
+		Size: 3.5 MB (3512926 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:048bd4d1043eec8bbec1bfa8979bce9ee4614d740ae8c89c1ce9c26bb6de866f`  
+		Last Modified: Sat, 05 Dec 2026 10:19:44 GMT  
+		Size: 15.9 MB (15871805 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e8c81115c0b0bbe84f5e2fd0ac560907d36a520fd3aef32c4551951e71d2ad97`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
+		Size: 101.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5592e715bd64a7cdb18e10742479f2d55a6a01f8bf3e55aafbc10f3a01772f61`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
+		Size: 2.2 KB (2186 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.2.12-alpine` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:844153b51817f6d7c2ebc562d2c245f3ed81a814897bf793eefcd4524a03c165
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **495.7 KB (495667 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:78e78f944c47670b7c0c6dc175c81e050a9da2619a608de1645c3f01cb305e45`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:2496571a6d9d9bef3e3653bff39dd9f0c962ece6aa5ebcf134a7e896bc675535`  
+		Last Modified: Sat, 05 Dec 2026 10:19:42 GMT  
+		Size: 465.8 KB (465828 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:70ade14eb1df76112bbeb1774f12500d7defe292b2b62d83a898be979abfcc05`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
+		Size: 29.8 KB (29839 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `redis:8.2.12-alpine` - linux; s390x
 
 ```console
@@ -43414,11 +43518,11 @@ $ docker pull redis@sha256:7e7e96b8ed9c3de2922963072c241abd061a100cf6dbf8c465700
 ## `redis:8.2.12-alpine3.22`
 
 ```console
-$ docker pull redis@sha256:f793edec02e68dd70b8e5571b766682a3a4ae0c1213538ec0cea5b2e47b5bc92
+$ docker pull redis@sha256:5e9ef054b1f251c142f0a53df4e3dba564aa7add60039bade65cf7e53cb8faa0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -43430,6 +43534,8 @@ $ docker pull redis@sha256:f793edec02e68dd70b8e5571b766682a3a4ae0c1213538ec0cea5
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -44039,6 +44145,108 @@ $ docker pull redis@sha256:9b7f77ea7d6ac0a3aad102c2585e0b2b18d744aba39fd03cf38ca
 		MIME: application/vnd.in-toto+json
 	-	`sha256:cbcd2811f48a377ba77e2bb6ab755f894a6cf5b38a55db2aa610eb29d3db8f14`  
 		Last Modified: Fri, 04 Dec 2026 20:40:48 GMT  
+		Size: 29.8 KB (29839 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `redis:8.2.12-alpine3.22` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:da9866280e1f6fad26465f7e8f9af1947fa10c482c2f7fc7e47b9a13d3f34422
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **19.6 MB (19588442 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f1125910e105bf170c07d63545423c3d7681b406fbfebb550eb59ee10c8678c4`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Sun, 08 Nov 2026 12:38:25 GMT
+ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
+# Sun, 08 Nov 2026 12:38:25 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 09:40:37 GMT
+RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
+# Sat, 05 Dec 2026 09:40:42 GMT
+RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
+# Sat, 05 Dec 2026 10:18:39 GMT
+ENV REDIS_VERSION=8.2.12
+# Sat, 05 Dec 2026 10:18:39 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz
+# Sat, 05 Dec 2026 10:18:39 GMT
+ARG REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
+# Sat, 05 Dec 2026 10:18:39 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
+# Sat, 05 Dec 2026 10:18:39 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.2.12.tar.gz REDIS_DOWNLOAD_SHA=daa071e4efdcac4ccdadcfcb7021f973ce162455177f4d4795f2ceb7e883b796
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 10:18:39 GMT
+VOLUME [/data]
+# Sat, 05 Dec 2026 10:18:39 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 10:18:39 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 10:18:39 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 10:18:39 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 10:18:39 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:89533e1a1a5a89d7e2d7d280a92bc335cdd20828db19882bac5a6d9678e1c409`  
+		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
+		Size: 3.5 MB (3512926 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:048bd4d1043eec8bbec1bfa8979bce9ee4614d740ae8c89c1ce9c26bb6de866f`  
+		Last Modified: Sat, 05 Dec 2026 10:19:44 GMT  
+		Size: 15.9 MB (15871805 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e8c81115c0b0bbe84f5e2fd0ac560907d36a520fd3aef32c4551951e71d2ad97`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
+		Size: 101.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5592e715bd64a7cdb18e10742479f2d55a6a01f8bf3e55aafbc10f3a01772f61`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
+		Size: 2.2 KB (2186 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.2.12-alpine3.22` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:844153b51817f6d7c2ebc562d2c245f3ed81a814897bf793eefcd4524a03c165
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **495.7 KB (495667 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:78e78f944c47670b7c0c6dc175c81e050a9da2619a608de1645c3f01cb305e45`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:2496571a6d9d9bef3e3653bff39dd9f0c962ece6aa5ebcf134a7e896bc675535`  
+		Last Modified: Sat, 05 Dec 2026 10:19:42 GMT  
+		Size: 465.8 KB (465828 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:70ade14eb1df76112bbeb1774f12500d7defe292b2b62d83a898be979abfcc05`  
+		Last Modified: Sat, 05 Dec 2026 10:19:41 GMT  
 		Size: 29.8 KB (29839 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -44666,7 +44874,7 @@ $ docker pull redis@sha256:375d2592155d3755126e4f40a75334ffb4342bc25d1c78f4fa477
 ## `redis:8.4`
 
 ```console
-$ docker pull redis@sha256:16278b732894e8c3ca2f98a866f43d092610ca55a066043e5f7a58e9eaf1f4f5
+$ docker pull redis@sha256:c958b95c8b911841fd7829c2ef7bb995d8c824dfba86fe40f24a12e3ba7899b4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -45291,13 +45499,13 @@ $ docker pull redis@sha256:25c0891073520637d4ec202a2360169bd247535db7ec8509a5bd2
 ### `redis:8.4` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:0c0eed22922d2b4c614eb5e511d0800e810c3efd89a67c10e63af9df4a9cbf0f
+$ docker pull redis@sha256:cadf7001580abdfee24fc69773454a0d351eecf02c65f027b16d9892830ee7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **41.6 MB (41573596 bytes)**  
+-	Total Size: **44.2 MB (44202174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d04fda041fc02d094accb6c41261c7f8208f10609846752b31879d7cd6ec200`
+-	Image ID: `sha256:b4f372e357dd117132ef7ed80bf6bc505625c30c4bf3216e2765cd0395b25e53`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -45308,29 +45516,29 @@ RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	groupadd -r -g 999 redis; 	useradd -r -g redis -u 999 redis # buildkit
 # Thu, 26 Nov 2026 21:48:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 26 Nov 2026 23:53:40 GMT
-ENV REDIS_VERSION=8.4.8
-# Thu, 26 Nov 2026 23:53:40 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz
-# Thu, 26 Nov 2026 23:53:40 GMT
-ARG REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
-# Thu, 26 Nov 2026 23:53:40 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:37:40 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:37:40 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:37:40 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:37:40 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		wget 		dpkg-dev 		gcc 		g++ 		libc6-dev 		libssl-dev 		make; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apt-get install -y --no-install-recommends 			git 			cmake 			python3 			python3-pip 			python3-venv 			python3-dev 			unzip 			rsync 			clang 			automake 			autoconf 			libtool 			g++; 	fi; 		rm -rf /var/lib/apt/lists/*; 		wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	case "${arch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export BUILD_TLS=yes; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/cache/debconf/*; 		redis-cli --version; 	redis-server --version # buildkit
-# Thu, 26 Nov 2026 23:53:41 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:37:40 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 VOLUME [/data]
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 WORKDIR /data
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 EXPOSE map[6379/tcp:{}]
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 CMD ["redis-server"]
 ```
 
@@ -45347,44 +45555,44 @@ CMD ["redis-server"]
 		Last Modified: Thu, 26 Nov 2026 22:18:41 GMT  
 		Size: 820.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d51c6306cb7e0eb8c7be05af4a944283db1e15ec6882d8c8f8f723bc1c3b5cf`  
-		Last Modified: Thu, 26 Nov 2026 23:54:48 GMT  
-		Size: 13.2 MB (13235794 bytes)  
+	-	`sha256:9f3beb5d28c1020f9aa5467808c779ee4bc99e9959e25c36b7b53500d525375a`  
+		Last Modified: Sat, 05 Dec 2026 09:39:02 GMT  
+		Size: 15.9 MB (15864296 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4d8a9f5fe3464752e314cb98307f3111ee8e43f24f83676ad3ca858e08bbfbad`  
-		Last Modified: Thu, 26 Nov 2026 23:54:46 GMT  
-		Size: 97.0 B  
+	-	`sha256:e75be1a9ef39150210e9b862fcef8a7eeed0f82bd13bdb7cc392434ac5c25069`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 96.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e7e9ee2001898657155a8318d75763efc5770407044eae0690b57fb2b5cad71`  
-		Last Modified: Thu, 26 Nov 2026 23:54:47 GMT  
-		Size: 2.1 KB (2106 bytes)  
+	-	`sha256:d48b67f25d6b99f07a58d9a9e278423f6287559ed8f372471b3f20f47c115abd`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 2.2 KB (2183 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.4` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:af465194a29126eb17a36c7ceeb475e413a6157c2a81ce1a52067ab5b6655e93
+$ docker pull redis@sha256:bd4ae3fbb3013d6ea2ac74cf23c0e815ae41882f3c8e6dc2c1979bdd2d7d005a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2005731 bytes)**  
+-	Total Size: **2.0 MB (2005737 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5aac09f56d10aa6f14e2b4493c706e1d802c7aa0b54ff8cce7bc0769fafb8bf0`
+-	Image ID: `sha256:fb40fdb787e681e6705dc3cefa3813e0d82c8801ac044b3b57eab49babc61f2b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:69df0aac5d8d6225942ead44ce27eed8e98782129456e71bb91157809444f261`  
-		Last Modified: Thu, 26 Nov 2026 23:54:47 GMT  
-		Size: 2.0 MB (1978587 bytes)  
+	-	`sha256:25aec63b5cf8635517ffc2ebde407a54e592c73970341750cd47f61f6bbb259a`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 2.0 MB (1978593 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4ad102ebc94e40fbdc50d663cabfc0337ad6951c0132ae9576a25f52173390ae`  
-		Last Modified: Thu, 26 Nov 2026 23:54:46 GMT  
+	-	`sha256:14aa43f1b52a7026b9b3062c0ee88fb87ed270c5b1d913d1aff35bf3fbae57d8`  
+		Last Modified: Sat, 05 Dec 2026 09:38:59 GMT  
 		Size: 27.1 KB (27144 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -45491,7 +45699,7 @@ $ docker pull redis@sha256:70c6097794436f50c9c313feaa20d858170e858c0f8779eded673
 ## `redis:8.4-alpine`
 
 ```console
-$ docker pull redis@sha256:00e0f2a210464fdae2bcdb00ce41c14c9b76896ada82bf4964621c337898448a
+$ docker pull redis@sha256:c64b96d6536e15e0ab770ad32fd52e8022ba87cd2c3bcc97c031e50a75176ad3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -46124,13 +46332,13 @@ $ docker pull redis@sha256:ee0518161cae2382a0355944d4581cf6bbbff3b93267b21126c58
 ### `redis:8.4-alpine` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:e25132e3dd53f43747c5b96c8f0dc4e24518f8668749b95e36a3cccb3ec74a38
+$ docker pull redis@sha256:e7fb4d9c5b8487336ac25a988156f496fe934628cdd9df340a4b73e9d5825df8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.8 MB (17794425 bytes)**  
+-	Total Size: **19.9 MB (19939715 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ad441eb35beb0a981375910a2322a26a26bcb18e48b28d2af9b358314b1adafa`
+-	Image ID: `sha256:32e5be1da3dd24aeb00799af8b792ed338913966e9302b315ac678a32310d6b7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -46139,33 +46347,33 @@ $ docker pull redis@sha256:e25132e3dd53f43747c5b96c8f0dc4e24518f8668749b95e36a3c
 ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:38:25 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 21:04:43 GMT
+# Sat, 05 Dec 2026 09:40:37 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 21:04:48 GMT
+# Sat, 05 Dec 2026 09:40:42 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
-ENV REDIS_VERSION=8.4.8
-# Wed, 11 Nov 2026 21:22:45 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz
-# Wed, 11 Nov 2026 21:22:45 GMT
-ARG REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
-# Wed, 11 Nov 2026 21:22:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:59:05 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:59:05 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:59:06 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 VOLUME [/data]
-# Wed, 11 Nov 2026 21:22:45 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 CMD ["redis-server"]
 ```
 
@@ -46174,53 +46382,53 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
 		Size: 3.5 MB (3512926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a865ef8c7403f058dea03d9e7bb79ef79eb45aeb82d6014f164af1380ebe6ff0`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 950.0 B  
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a0d0950887fdd480f11b927b3e00014406612cbf2611fd583c2b585a38d796`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 200.4 KB (200426 bytes)  
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:adbc4db508892487f77a321354a0ffac3b8ae845b4f2d2f0ba84c6849637c09d`  
-		Last Modified: Wed, 11 Nov 2026 21:23:48 GMT  
-		Size: 14.1 MB (14077884 bytes)  
+	-	`sha256:73ea50c9d065bddecc183e66b01b2f95009174d39d3aa808843676da1a894923`  
+		Last Modified: Sat, 05 Dec 2026 10:00:19 GMT  
+		Size: 16.2 MB (16223080 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df39f41be667d55242d5d77565ac83d9077b459af13b38847816cab59f88603`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 100.0 B  
+	-	`sha256:359fa6a56a35180cb757fb8ad622887580032fb3cd28ea3e56e5be5ea2b05eae`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 99.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8f7aee57fa4ce6b115539ea11709e52e6b59dad0a04be6c8089bf0dcf686d5cc`  
-		Last Modified: Wed, 11 Nov 2026 21:23:47 GMT  
-		Size: 2.1 KB (2107 bytes)  
+	-	`sha256:8d17212d2ee6fdc63d51c9311053c01916f28d00cc83766e814cef3d8654c16b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:18 GMT  
+		Size: 2.2 KB (2186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.4-alpine` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:eab6b308cc3141ed750957ba2cfb003634d7b218053ebbd7ed6642e9d276bdd2
+$ docker pull redis@sha256:94f405cb86f595024c8faacc92df0ce8d0dabf61bc99b558bb388fab4c84b7d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **496.9 KB (496891 bytes)**  
+-	Total Size: **496.9 KB (496894 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5443277c15e8bfa2afc65c0b082682b8733e26e24c3e72ba35fbb25cb1f7e09b`
+-	Image ID: `sha256:b0ccf36b90b38bfcb12a928f7e2db76d70e06cb58f5cc3395e29fa9dd4f934aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a49203f497d1d0e899d37f760dbbc31a0c7a18692bbf16a1f0b57cd034009c76`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 466.4 KB (466440 bytes)  
+	-	`sha256:cc4bf913ba8ca86cdf479935eab8270ab9c0fc56e1b65e658e66251e44d7a08b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 466.4 KB (466446 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:23db3cc99aaa60a4f4f9a30fac9b8bd8100e9255d072dc99d856e78b74278245`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 30.5 KB (30451 bytes)  
+	-	`sha256:4e320c69c4b0df6bef3abcef1389d464b4c6381c149af43d01a30d1e136125a3`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 30.4 KB (30448 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `redis:8.4-alpine` - linux; s390x
@@ -46328,7 +46536,7 @@ $ docker pull redis@sha256:03051f5c0a376ee877e1ed2f0083f2c84d90d5e60bce3b2ac29ce
 ## `redis:8.4-alpine3.22`
 
 ```console
-$ docker pull redis@sha256:00e0f2a210464fdae2bcdb00ce41c14c9b76896ada82bf4964621c337898448a
+$ docker pull redis@sha256:c64b96d6536e15e0ab770ad32fd52e8022ba87cd2c3bcc97c031e50a75176ad3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -46961,13 +47169,13 @@ $ docker pull redis@sha256:ee0518161cae2382a0355944d4581cf6bbbff3b93267b21126c58
 ### `redis:8.4-alpine3.22` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:e25132e3dd53f43747c5b96c8f0dc4e24518f8668749b95e36a3cccb3ec74a38
+$ docker pull redis@sha256:e7fb4d9c5b8487336ac25a988156f496fe934628cdd9df340a4b73e9d5825df8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.8 MB (17794425 bytes)**  
+-	Total Size: **19.9 MB (19939715 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ad441eb35beb0a981375910a2322a26a26bcb18e48b28d2af9b358314b1adafa`
+-	Image ID: `sha256:32e5be1da3dd24aeb00799af8b792ed338913966e9302b315ac678a32310d6b7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -46976,33 +47184,33 @@ $ docker pull redis@sha256:e25132e3dd53f43747c5b96c8f0dc4e24518f8668749b95e36a3c
 ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:38:25 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 21:04:43 GMT
+# Sat, 05 Dec 2026 09:40:37 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 21:04:48 GMT
+# Sat, 05 Dec 2026 09:40:42 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
-ENV REDIS_VERSION=8.4.8
-# Wed, 11 Nov 2026 21:22:45 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz
-# Wed, 11 Nov 2026 21:22:45 GMT
-ARG REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
-# Wed, 11 Nov 2026 21:22:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:59:05 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:59:05 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:59:06 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 VOLUME [/data]
-# Wed, 11 Nov 2026 21:22:45 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 CMD ["redis-server"]
 ```
 
@@ -47011,53 +47219,53 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
 		Size: 3.5 MB (3512926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a865ef8c7403f058dea03d9e7bb79ef79eb45aeb82d6014f164af1380ebe6ff0`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 950.0 B  
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a0d0950887fdd480f11b927b3e00014406612cbf2611fd583c2b585a38d796`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 200.4 KB (200426 bytes)  
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:adbc4db508892487f77a321354a0ffac3b8ae845b4f2d2f0ba84c6849637c09d`  
-		Last Modified: Wed, 11 Nov 2026 21:23:48 GMT  
-		Size: 14.1 MB (14077884 bytes)  
+	-	`sha256:73ea50c9d065bddecc183e66b01b2f95009174d39d3aa808843676da1a894923`  
+		Last Modified: Sat, 05 Dec 2026 10:00:19 GMT  
+		Size: 16.2 MB (16223080 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df39f41be667d55242d5d77565ac83d9077b459af13b38847816cab59f88603`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 100.0 B  
+	-	`sha256:359fa6a56a35180cb757fb8ad622887580032fb3cd28ea3e56e5be5ea2b05eae`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 99.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8f7aee57fa4ce6b115539ea11709e52e6b59dad0a04be6c8089bf0dcf686d5cc`  
-		Last Modified: Wed, 11 Nov 2026 21:23:47 GMT  
-		Size: 2.1 KB (2107 bytes)  
+	-	`sha256:8d17212d2ee6fdc63d51c9311053c01916f28d00cc83766e814cef3d8654c16b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:18 GMT  
+		Size: 2.2 KB (2186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.4-alpine3.22` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:eab6b308cc3141ed750957ba2cfb003634d7b218053ebbd7ed6642e9d276bdd2
+$ docker pull redis@sha256:94f405cb86f595024c8faacc92df0ce8d0dabf61bc99b558bb388fab4c84b7d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **496.9 KB (496891 bytes)**  
+-	Total Size: **496.9 KB (496894 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5443277c15e8bfa2afc65c0b082682b8733e26e24c3e72ba35fbb25cb1f7e09b`
+-	Image ID: `sha256:b0ccf36b90b38bfcb12a928f7e2db76d70e06cb58f5cc3395e29fa9dd4f934aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a49203f497d1d0e899d37f760dbbc31a0c7a18692bbf16a1f0b57cd034009c76`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 466.4 KB (466440 bytes)  
+	-	`sha256:cc4bf913ba8ca86cdf479935eab8270ab9c0fc56e1b65e658e66251e44d7a08b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 466.4 KB (466446 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:23db3cc99aaa60a4f4f9a30fac9b8bd8100e9255d072dc99d856e78b74278245`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 30.5 KB (30451 bytes)  
+	-	`sha256:4e320c69c4b0df6bef3abcef1389d464b4c6381c149af43d01a30d1e136125a3`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 30.4 KB (30448 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `redis:8.4-alpine3.22` - linux; s390x
@@ -47165,7 +47373,7 @@ $ docker pull redis@sha256:03051f5c0a376ee877e1ed2f0083f2c84d90d5e60bce3b2ac29ce
 ## `redis:8.4-trixie`
 
 ```console
-$ docker pull redis@sha256:16278b732894e8c3ca2f98a866f43d092610ca55a066043e5f7a58e9eaf1f4f5
+$ docker pull redis@sha256:c958b95c8b911841fd7829c2ef7bb995d8c824dfba86fe40f24a12e3ba7899b4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -47790,13 +47998,13 @@ $ docker pull redis@sha256:25c0891073520637d4ec202a2360169bd247535db7ec8509a5bd2
 ### `redis:8.4-trixie` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:0c0eed22922d2b4c614eb5e511d0800e810c3efd89a67c10e63af9df4a9cbf0f
+$ docker pull redis@sha256:cadf7001580abdfee24fc69773454a0d351eecf02c65f027b16d9892830ee7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **41.6 MB (41573596 bytes)**  
+-	Total Size: **44.2 MB (44202174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d04fda041fc02d094accb6c41261c7f8208f10609846752b31879d7cd6ec200`
+-	Image ID: `sha256:b4f372e357dd117132ef7ed80bf6bc505625c30c4bf3216e2765cd0395b25e53`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -47807,29 +48015,29 @@ RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	groupadd -r -g 999 redis; 	useradd -r -g redis -u 999 redis # buildkit
 # Thu, 26 Nov 2026 21:48:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 26 Nov 2026 23:53:40 GMT
-ENV REDIS_VERSION=8.4.8
-# Thu, 26 Nov 2026 23:53:40 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz
-# Thu, 26 Nov 2026 23:53:40 GMT
-ARG REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
-# Thu, 26 Nov 2026 23:53:40 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:37:40 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:37:40 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:37:40 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:37:40 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		wget 		dpkg-dev 		gcc 		g++ 		libc6-dev 		libssl-dev 		make; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apt-get install -y --no-install-recommends 			git 			cmake 			python3 			python3-pip 			python3-venv 			python3-dev 			unzip 			rsync 			clang 			automake 			autoconf 			libtool 			g++; 	fi; 		rm -rf /var/lib/apt/lists/*; 		wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	case "${arch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export BUILD_TLS=yes; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/cache/debconf/*; 		redis-cli --version; 	redis-server --version # buildkit
-# Thu, 26 Nov 2026 23:53:41 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:37:40 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 VOLUME [/data]
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 WORKDIR /data
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 EXPOSE map[6379/tcp:{}]
-# Thu, 26 Nov 2026 23:53:41 GMT
+# Sat, 05 Dec 2026 09:37:40 GMT
 CMD ["redis-server"]
 ```
 
@@ -47846,44 +48054,44 @@ CMD ["redis-server"]
 		Last Modified: Thu, 26 Nov 2026 22:18:41 GMT  
 		Size: 820.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d51c6306cb7e0eb8c7be05af4a944283db1e15ec6882d8c8f8f723bc1c3b5cf`  
-		Last Modified: Thu, 26 Nov 2026 23:54:48 GMT  
-		Size: 13.2 MB (13235794 bytes)  
+	-	`sha256:9f3beb5d28c1020f9aa5467808c779ee4bc99e9959e25c36b7b53500d525375a`  
+		Last Modified: Sat, 05 Dec 2026 09:39:02 GMT  
+		Size: 15.9 MB (15864296 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4d8a9f5fe3464752e314cb98307f3111ee8e43f24f83676ad3ca858e08bbfbad`  
-		Last Modified: Thu, 26 Nov 2026 23:54:46 GMT  
-		Size: 97.0 B  
+	-	`sha256:e75be1a9ef39150210e9b862fcef8a7eeed0f82bd13bdb7cc392434ac5c25069`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 96.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e7e9ee2001898657155a8318d75763efc5770407044eae0690b57fb2b5cad71`  
-		Last Modified: Thu, 26 Nov 2026 23:54:47 GMT  
-		Size: 2.1 KB (2106 bytes)  
+	-	`sha256:d48b67f25d6b99f07a58d9a9e278423f6287559ed8f372471b3f20f47c115abd`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 2.2 KB (2183 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.4-trixie` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:af465194a29126eb17a36c7ceeb475e413a6157c2a81ce1a52067ab5b6655e93
+$ docker pull redis@sha256:bd4ae3fbb3013d6ea2ac74cf23c0e815ae41882f3c8e6dc2c1979bdd2d7d005a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2005731 bytes)**  
+-	Total Size: **2.0 MB (2005737 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5aac09f56d10aa6f14e2b4493c706e1d802c7aa0b54ff8cce7bc0769fafb8bf0`
+-	Image ID: `sha256:fb40fdb787e681e6705dc3cefa3813e0d82c8801ac044b3b57eab49babc61f2b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:69df0aac5d8d6225942ead44ce27eed8e98782129456e71bb91157809444f261`  
-		Last Modified: Thu, 26 Nov 2026 23:54:47 GMT  
-		Size: 2.0 MB (1978587 bytes)  
+	-	`sha256:25aec63b5cf8635517ffc2ebde407a54e592c73970341750cd47f61f6bbb259a`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 2.0 MB (1978593 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4ad102ebc94e40fbdc50d663cabfc0337ad6951c0132ae9576a25f52173390ae`  
-		Last Modified: Thu, 26 Nov 2026 23:54:46 GMT  
+	-	`sha256:14aa43f1b52a7026b9b3062c0ee88fb87ed270c5b1d913d1aff35bf3fbae57d8`  
+		Last Modified: Sat, 05 Dec 2026 09:38:59 GMT  
 		Size: 27.1 KB (27144 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -47990,11 +48198,11 @@ $ docker pull redis@sha256:70c6097794436f50c9c313feaa20d858170e858c0f8779eded673
 ## `redis:8.4.9`
 
 ```console
-$ docker pull redis@sha256:70c11b132994372f5acab7f4e31d7bfee8f6724a8b937fc95e6a60cac1c388fe
+$ docker pull redis@sha256:c958b95c8b911841fd7829c2ef7bb995d8c824dfba86fe40f24a12e3ba7899b4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v5
@@ -48006,6 +48214,8 @@ $ docker pull redis@sha256:70c11b132994372f5acab7f4e31d7bfee8f6724a8b937fc95e6a6
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -48610,6 +48820,106 @@ $ docker pull redis@sha256:25c0891073520637d4ec202a2360169bd247535db7ec8509a5bd2
 		Size: 27.1 KB (27144 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `redis:8.4.9` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:cadf7001580abdfee24fc69773454a0d351eecf02c65f027b16d9892830ee7c0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **44.2 MB (44202174 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b4f372e357dd117132ef7ed80bf6bc505625c30c4bf3216e2765cd0395b25e53`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
+# Thu, 26 Nov 2026 21:47:59 GMT
+RUN set -eux; 	groupadd -r -g 999 redis; 	useradd -r -g redis -u 999 redis # buildkit
+# Thu, 26 Nov 2026 21:48:31 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Sat, 05 Dec 2026 09:37:40 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:37:40 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:37:40 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:37:40 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		wget 		dpkg-dev 		gcc 		g++ 		libc6-dev 		libssl-dev 		make; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apt-get install -y --no-install-recommends 			git 			cmake 			python3 			python3-pip 			python3-venv 			python3-dev 			unzip 			rsync 			clang 			automake 			autoconf 			libtool 			g++; 	fi; 		rm -rf /var/lib/apt/lists/*; 		wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	case "${arch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export BUILD_TLS=yes; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/cache/debconf/*; 		redis-cli --version; 	redis-server --version # buildkit
+# Sat, 05 Dec 2026 09:37:40 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 09:37:40 GMT
+VOLUME [/data]
+# Sat, 05 Dec 2026 09:37:40 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 09:37:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 09:37:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 09:37:40 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 09:37:40 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:b07b5cc48f273ac97ec9a206cde2c52bcddea72c7c92bb45fdccce25449d7ee7`  
+		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
+		Size: 28.3 MB (28333648 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c962199ed6e1e13bc6f256376c81849c1c900cbe16ed0d25f138251aa5380904`  
+		Last Modified: Thu, 26 Nov 2026 22:18:40 GMT  
+		Size: 1.1 KB (1099 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b551dc3747183963f26a23ff11ba99f440595966b1013bee3b18b4f496288684`  
+		Last Modified: Thu, 26 Nov 2026 22:18:41 GMT  
+		Size: 820.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9f3beb5d28c1020f9aa5467808c779ee4bc99e9959e25c36b7b53500d525375a`  
+		Last Modified: Sat, 05 Dec 2026 09:39:02 GMT  
+		Size: 15.9 MB (15864296 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e75be1a9ef39150210e9b862fcef8a7eeed0f82bd13bdb7cc392434ac5c25069`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 96.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d48b67f25d6b99f07a58d9a9e278423f6287559ed8f372471b3f20f47c115abd`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 2.2 KB (2183 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.4.9` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:bd4ae3fbb3013d6ea2ac74cf23c0e815ae41882f3c8e6dc2c1979bdd2d7d005a
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (2005737 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:fb40fdb787e681e6705dc3cefa3813e0d82c8801ac044b3b57eab49babc61f2b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:25aec63b5cf8635517ffc2ebde407a54e592c73970341750cd47f61f6bbb259a`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 2.0 MB (1978593 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:14aa43f1b52a7026b9b3062c0ee88fb87ed270c5b1d913d1aff35bf3fbae57d8`  
+		Last Modified: Sat, 05 Dec 2026 09:38:59 GMT  
+		Size: 27.1 KB (27144 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `redis:8.4.9` - linux; s390x
 
 ```console
@@ -48713,11 +49023,11 @@ $ docker pull redis@sha256:70c6097794436f50c9c313feaa20d858170e858c0f8779eded673
 ## `redis:8.4.9-alpine`
 
 ```console
-$ docker pull redis@sha256:6a37b80cc4ed1d0fd46a2d12e871e33aa5138f71096955721b37672e628e734e
+$ docker pull redis@sha256:c64b96d6536e15e0ab770ad32fd52e8022ba87cd2c3bcc97c031e50a75176ad3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -48729,6 +49039,8 @@ $ docker pull redis@sha256:6a37b80cc4ed1d0fd46a2d12e871e33aa5138f71096955721b376
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -49341,6 +49653,108 @@ $ docker pull redis@sha256:ee0518161cae2382a0355944d4581cf6bbbff3b93267b21126c58
 		Size: 30.5 KB (30451 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `redis:8.4.9-alpine` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:e7fb4d9c5b8487336ac25a988156f496fe934628cdd9df340a4b73e9d5825df8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **19.9 MB (19939715 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:32e5be1da3dd24aeb00799af8b792ed338913966e9302b315ac678a32310d6b7`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Sun, 08 Nov 2026 12:38:25 GMT
+ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
+# Sun, 08 Nov 2026 12:38:25 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 09:40:37 GMT
+RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
+# Sat, 05 Dec 2026 09:40:42 GMT
+RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
+# Sat, 05 Dec 2026 09:59:05 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:59:05 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
+# Sat, 05 Dec 2026 09:59:06 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 09:59:06 GMT
+VOLUME [/data]
+# Sat, 05 Dec 2026 09:59:06 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 09:59:06 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 09:59:06 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 09:59:06 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 09:59:06 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:89533e1a1a5a89d7e2d7d280a92bc335cdd20828db19882bac5a6d9678e1c409`  
+		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
+		Size: 3.5 MB (3512926 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:73ea50c9d065bddecc183e66b01b2f95009174d39d3aa808843676da1a894923`  
+		Last Modified: Sat, 05 Dec 2026 10:00:19 GMT  
+		Size: 16.2 MB (16223080 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:359fa6a56a35180cb757fb8ad622887580032fb3cd28ea3e56e5be5ea2b05eae`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 99.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8d17212d2ee6fdc63d51c9311053c01916f28d00cc83766e814cef3d8654c16b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:18 GMT  
+		Size: 2.2 KB (2186 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.4.9-alpine` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:94f405cb86f595024c8faacc92df0ce8d0dabf61bc99b558bb388fab4c84b7d8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **496.9 KB (496894 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b0ccf36b90b38bfcb12a928f7e2db76d70e06cb58f5cc3395e29fa9dd4f934aa`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:cc4bf913ba8ca86cdf479935eab8270ab9c0fc56e1b65e658e66251e44d7a08b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 466.4 KB (466446 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:4e320c69c4b0df6bef3abcef1389d464b4c6381c149af43d01a30d1e136125a3`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 30.4 KB (30448 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `redis:8.4.9-alpine` - linux; s390x
 
 ```console
@@ -49446,11 +49860,11 @@ $ docker pull redis@sha256:03051f5c0a376ee877e1ed2f0083f2c84d90d5e60bce3b2ac29ce
 ## `redis:8.4.9-alpine3.22`
 
 ```console
-$ docker pull redis@sha256:6a37b80cc4ed1d0fd46a2d12e871e33aa5138f71096955721b37672e628e734e
+$ docker pull redis@sha256:c64b96d6536e15e0ab770ad32fd52e8022ba87cd2c3bcc97c031e50a75176ad3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -49462,6 +49876,8 @@ $ docker pull redis@sha256:6a37b80cc4ed1d0fd46a2d12e871e33aa5138f71096955721b376
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -50074,6 +50490,108 @@ $ docker pull redis@sha256:ee0518161cae2382a0355944d4581cf6bbbff3b93267b21126c58
 		Size: 30.5 KB (30451 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `redis:8.4.9-alpine3.22` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:e7fb4d9c5b8487336ac25a988156f496fe934628cdd9df340a4b73e9d5825df8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **19.9 MB (19939715 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:32e5be1da3dd24aeb00799af8b792ed338913966e9302b315ac678a32310d6b7`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Sun, 08 Nov 2026 12:38:25 GMT
+ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
+# Sun, 08 Nov 2026 12:38:25 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 09:40:37 GMT
+RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
+# Sat, 05 Dec 2026 09:40:42 GMT
+RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
+# Sat, 05 Dec 2026 09:59:05 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:59:05 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
+# Sat, 05 Dec 2026 09:59:06 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 09:59:06 GMT
+VOLUME [/data]
+# Sat, 05 Dec 2026 09:59:06 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 09:59:06 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 09:59:06 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 09:59:06 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 09:59:06 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:89533e1a1a5a89d7e2d7d280a92bc335cdd20828db19882bac5a6d9678e1c409`  
+		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
+		Size: 3.5 MB (3512926 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:73ea50c9d065bddecc183e66b01b2f95009174d39d3aa808843676da1a894923`  
+		Last Modified: Sat, 05 Dec 2026 10:00:19 GMT  
+		Size: 16.2 MB (16223080 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:359fa6a56a35180cb757fb8ad622887580032fb3cd28ea3e56e5be5ea2b05eae`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 99.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8d17212d2ee6fdc63d51c9311053c01916f28d00cc83766e814cef3d8654c16b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:18 GMT  
+		Size: 2.2 KB (2186 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.4.9-alpine3.22` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:94f405cb86f595024c8faacc92df0ce8d0dabf61bc99b558bb388fab4c84b7d8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **496.9 KB (496894 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b0ccf36b90b38bfcb12a928f7e2db76d70e06cb58f5cc3395e29fa9dd4f934aa`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:cc4bf913ba8ca86cdf479935eab8270ab9c0fc56e1b65e658e66251e44d7a08b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 466.4 KB (466446 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:4e320c69c4b0df6bef3abcef1389d464b4c6381c149af43d01a30d1e136125a3`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 30.4 KB (30448 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `redis:8.4.9-alpine3.22` - linux; s390x
 
 ```console
@@ -50179,11 +50697,11 @@ $ docker pull redis@sha256:03051f5c0a376ee877e1ed2f0083f2c84d90d5e60bce3b2ac29ce
 ## `redis:8.4.9-trixie`
 
 ```console
-$ docker pull redis@sha256:70c11b132994372f5acab7f4e31d7bfee8f6724a8b937fc95e6a60cac1c388fe
+$ docker pull redis@sha256:c958b95c8b911841fd7829c2ef7bb995d8c824dfba86fe40f24a12e3ba7899b4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v5
@@ -50195,6 +50713,8 @@ $ docker pull redis@sha256:70c11b132994372f5acab7f4e31d7bfee8f6724a8b937fc95e6a6
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -50799,6 +51319,106 @@ $ docker pull redis@sha256:25c0891073520637d4ec202a2360169bd247535db7ec8509a5bd2
 		Size: 27.1 KB (27144 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `redis:8.4.9-trixie` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:cadf7001580abdfee24fc69773454a0d351eecf02c65f027b16d9892830ee7c0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **44.2 MB (44202174 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b4f372e357dd117132ef7ed80bf6bc505625c30c4bf3216e2765cd0395b25e53`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
+# Thu, 26 Nov 2026 21:47:59 GMT
+RUN set -eux; 	groupadd -r -g 999 redis; 	useradd -r -g redis -u 999 redis # buildkit
+# Thu, 26 Nov 2026 21:48:31 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Sat, 05 Dec 2026 09:37:40 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:37:40 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:37:40 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:37:40 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		wget 		dpkg-dev 		gcc 		g++ 		libc6-dev 		libssl-dev 		make; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apt-get install -y --no-install-recommends 			git 			cmake 			python3 			python3-pip 			python3-venv 			python3-dev 			unzip 			rsync 			clang 			automake 			autoconf 			libtool 			g++; 	fi; 		rm -rf /var/lib/apt/lists/*; 		wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	case "${arch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export BUILD_TLS=yes; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/cache/debconf/*; 		redis-cli --version; 	redis-server --version # buildkit
+# Sat, 05 Dec 2026 09:37:40 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 09:37:40 GMT
+VOLUME [/data]
+# Sat, 05 Dec 2026 09:37:40 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 09:37:40 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 09:37:40 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 09:37:40 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 09:37:40 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:b07b5cc48f273ac97ec9a206cde2c52bcddea72c7c92bb45fdccce25449d7ee7`  
+		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
+		Size: 28.3 MB (28333648 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c962199ed6e1e13bc6f256376c81849c1c900cbe16ed0d25f138251aa5380904`  
+		Last Modified: Thu, 26 Nov 2026 22:18:40 GMT  
+		Size: 1.1 KB (1099 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b551dc3747183963f26a23ff11ba99f440595966b1013bee3b18b4f496288684`  
+		Last Modified: Thu, 26 Nov 2026 22:18:41 GMT  
+		Size: 820.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9f3beb5d28c1020f9aa5467808c779ee4bc99e9959e25c36b7b53500d525375a`  
+		Last Modified: Sat, 05 Dec 2026 09:39:02 GMT  
+		Size: 15.9 MB (15864296 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e75be1a9ef39150210e9b862fcef8a7eeed0f82bd13bdb7cc392434ac5c25069`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 96.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d48b67f25d6b99f07a58d9a9e278423f6287559ed8f372471b3f20f47c115abd`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 2.2 KB (2183 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.4.9-trixie` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:bd4ae3fbb3013d6ea2ac74cf23c0e815ae41882f3c8e6dc2c1979bdd2d7d005a
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (2005737 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:fb40fdb787e681e6705dc3cefa3813e0d82c8801ac044b3b57eab49babc61f2b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:25aec63b5cf8635517ffc2ebde407a54e592c73970341750cd47f61f6bbb259a`  
+		Last Modified: Sat, 05 Dec 2026 09:39:00 GMT  
+		Size: 2.0 MB (1978593 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:14aa43f1b52a7026b9b3062c0ee88fb87ed270c5b1d913d1aff35bf3fbae57d8`  
+		Last Modified: Sat, 05 Dec 2026 09:38:59 GMT  
+		Size: 27.1 KB (27144 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `redis:8.4.9-trixie` - linux; s390x
 
 ```console
@@ -50902,7 +51522,7 @@ $ docker pull redis@sha256:70c6097794436f50c9c313feaa20d858170e858c0f8779eded673
 ## `redis:8.6`
 
 ```console
-$ docker pull redis@sha256:e109729616e097f1029573a44a7fdc042ec653a6c5b2de205247ad1f1f375c7e
+$ docker pull redis@sha256:04db9c1325d620974d7d295eb6f9e179d3daf06933d5e2ecfd4c690d2d40f3a0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -51515,13 +52135,13 @@ $ docker pull redis@sha256:53ada38bfed8cb6c0d6ab46bdda660f62b6193aed736d8dad3500
 ### `redis:8.6` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:e1ed5f272f98bee0535789e8e67fbea292cba4e49bc15095feacf64b2e067120
+$ docker pull redis@sha256:ac7771c74865b7eacdf22e230c17e5cf8cb2549d25f9637bf027ae42d4e6dc24
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **41.9 MB (41883321 bytes)**  
+-	Total Size: **44.5 MB (44514257 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aa0875f39a403f9b864be96d65c529144d715b52b7defc93921b0866927a6b63`
+-	Image ID: `sha256:18ba2c4174fd84b0c9adcfa13d69736a3b9a5e6ae2256d2dac7c196887bcb299`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -51532,27 +52152,27 @@ RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	groupadd -r -g 999 redis; 	useradd -r -g redis -u 999 redis # buildkit
 # Thu, 26 Nov 2026 21:48:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 26 Nov 2026 23:34:53 GMT
-ENV REDIS_VERSION=8.6.8
-# Thu, 26 Nov 2026 23:34:53 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz
-# Thu, 26 Nov 2026 23:34:53 GMT
-ARG REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
-# Thu, 26 Nov 2026 23:34:53 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
+# Sat, 05 Dec 2026 08:54:01 GMT
+ENV REDIS_VERSION=8.6.9
+# Sat, 05 Dec 2026 08:54:01 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz
+# Sat, 05 Dec 2026 08:54:01 GMT
+ARG REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+# Sat, 05 Dec 2026 08:54:01 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		wget 		dpkg-dev 		gcc 		g++ 		libc6-dev 		libssl-dev 		make; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apt-get update; 		apt-get install -y --no-install-recommends 			git 			cmake 			python3 			python3-pip 			python3-venv 			python3-dev 			unzip 			rsync 			clang 			automake 			autoconf 			libtool 			g++; 	fi; 		rm -rf /var/lib/apt/lists/*; 		wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	case "${arch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export BUILD_TLS=yes; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/cache/debconf/*; 		redis-cli --version; 	redis-server --version # buildkit
-# Thu, 26 Nov 2026 23:34:53 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
+# Sat, 05 Dec 2026 08:54:02 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 WORKDIR /data
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 EXPOSE map[6379/tcp:{}]
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 CMD ["redis-server"]
 ```
 
@@ -51569,44 +52189,44 @@ CMD ["redis-server"]
 		Last Modified: Thu, 26 Nov 2026 22:18:41 GMT  
 		Size: 820.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74f84c65961451b213e12af3ad5dd50d958931a085a723076419775ad03665da`  
-		Last Modified: Thu, 26 Nov 2026 23:36:01 GMT  
-		Size: 13.5 MB (13545518 bytes)  
+	-	`sha256:3be83f08a1655943638fc69aa3e5598b6c1865ceac78e73746b50a54a9222371`  
+		Last Modified: Sat, 05 Dec 2026 08:55:24 GMT  
+		Size: 16.2 MB (16176378 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:68b7c1021a7f6031f53650d250c918e567d9e311014434f9f6c5ee8603697889`  
-		Last Modified: Thu, 26 Nov 2026 23:35:59 GMT  
+	-	`sha256:15f898e327caca05bfdf0369dd67f9137992c1e1261f664f43540e62b6fcf13b`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
 		Size: 96.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bd17929da5d5caf9bcadb5c1891021d6145c83aaf065920461e830f01db91e42`  
-		Last Modified: Thu, 26 Nov 2026 23:35:59 GMT  
-		Size: 2.1 KB (2108 bytes)  
+	-	`sha256:51b150c89695e59be22c1d0eb49ce1a540fdbe6ecb6fc8e5d5a1ec611d8f3ab9`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 2.2 KB (2184 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.6` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:1a2381a970ba53331ba8ac76c7f131eb6871c7c21ca156df392e3252e3fac51c
+$ docker pull redis@sha256:6c26a9a747809e6d0e0e898ff92831c3165e6e62537e00cf08cdbe1db4974948
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2005805 bytes)**  
+-	Total Size: **2.0 MB (2005811 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df22dd816f6a6a8f58652d30ea042a1f53531425c832c2116820a483019626e4`
+-	Image ID: `sha256:1f8ddcf0521475624d0854f969a9cd75c4544dfad0cd1e87c451f45b5da80b9a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf2432bf8223a810e11f790ad2257ae43b5ef8fb0df0527a3a96fcfb40eeabec`  
-		Last Modified: Thu, 26 Nov 2026 23:35:59 GMT  
-		Size: 2.0 MB (1978587 bytes)  
+	-	`sha256:af45fd30967b4bd467e0fcf2f6d30b8500f3d4a799e58df4b2683969db42e9d6`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 2.0 MB (1978593 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7221277bf18ab47b8fd3f18dbc8480d8c59e1ff89b08c8b730ff937dc9b83184`  
-		Last Modified: Thu, 26 Nov 2026 23:35:58 GMT  
+	-	`sha256:215c564050c48268a84fcaadb3b55e1ca0a1bf8815421786e8473e882c4b34a5`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
 		Size: 27.2 KB (27218 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -51711,7 +52331,7 @@ $ docker pull redis@sha256:6a0ffc09180551fac034ed4c1a951a014f1ad5815d0ee11ba624b
 ## `redis:8.6-alpine`
 
 ```console
-$ docker pull redis@sha256:5bb8e980bd9a7288f48cfb10c7d437e16970f269818f6cd5a7a5111c4c52b87c
+$ docker pull redis@sha256:3e3576123ca0856a7060fae01421178e45f9965ebff00b012a934b2f34995e00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -52332,13 +52952,13 @@ $ docker pull redis@sha256:8f22ff4eb4331e75c9c1e542e2a64b9599a8bd8bc5334bda33907
 ### `redis:8.6-alpine` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:c32b910f375b3ec6b0266e7aae09970e384f709e677f4371dd7c4ad5d437a079
+$ docker pull redis@sha256:f2f6ad5962b4b62511460be1129045824382e1876faae8ebe285e7643849cb8f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.3 MB (20263585 bytes)**  
+-	Total Size: **22.4 MB (22405960 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b8c496cfe1da6024e4301371b5f8e507760c426a9ab950922085dbb9bfcc5ad9`
+-	Image ID: `sha256:6718dfbd2f1568e0beb3c215aec6ec91d755f0b46349a187b5f8a17122f18088`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -52347,31 +52967,31 @@ $ docker pull redis@sha256:c32b910f375b3ec6b0266e7aae09970e384f709e677f4371dd7c4
 ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:36:05 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 18:57:25 GMT
+# Sat, 05 Dec 2026 05:49:03 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 18:57:30 GMT
+# Sat, 05 Dec 2026 05:49:07 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 21:02:02 GMT
-ENV REDIS_VERSION=8.6.8
-# Wed, 11 Nov 2026 21:02:02 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz
-# Wed, 11 Nov 2026 21:02:02 GMT
-ARG REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
-# Wed, 11 Nov 2026 21:02:02 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
+# Sat, 05 Dec 2026 09:16:49 GMT
+ENV REDIS_VERSION=8.6.9
+# Sat, 05 Dec 2026 09:16:49 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz
+# Sat, 05 Dec 2026 09:16:49 GMT
+ARG REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+# Sat, 05 Dec 2026 09:16:49 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang21 		clang21-static 		clang21-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm21-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export PATH="/usr/lib/llvm21/bin:$PATH"; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 21:02:02 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
+# Sat, 05 Dec 2026 09:16:50 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 CMD ["redis-server"]
 ```
 
@@ -52380,53 +53000,53 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
 		Size: 3.6 MB (3580129 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33f4dc669a328ca1b3b016467665dddd042f74bc086d2544749f327d159835b8`  
-		Last Modified: Wed, 11 Nov 2026 19:32:01 GMT  
-		Size: 950.0 B  
+	-	`sha256:4ea26385b8a45f413f2ee0799395b324f67bfaf03e711cb8b1fd362f7f1228f0`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 951.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa403044859ea6388f2747a324294d74dd72c086bd7f934d36ea92ed3dbd718e`  
-		Last Modified: Wed, 11 Nov 2026 19:32:01 GMT  
-		Size: 201.2 KB (201209 bytes)  
+	-	`sha256:69df4e2dc96c6865a6d28cdc3007baeca0fe75c017b3bb871fa36790b44ba43a`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 201.2 KB (201221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:397daf9ac3b1067a556be7299dc287bef426dd4db27745bef6cf1101804d385d`  
-		Last Modified: Wed, 11 Nov 2026 21:03:06 GMT  
-		Size: 16.5 MB (16479061 bytes)  
+	-	`sha256:d23b4f3cc48f22979cea3cbe386b5d375882c3692ed1af6bf556e94a01c22b62`  
+		Last Modified: Sat, 05 Dec 2026 09:17:55 GMT  
+		Size: 18.6 MB (18621340 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33b3787b4d33f8cc895143136f9fbf3b74bfc08e3e69e4457d149431af45d5a3`  
-		Last Modified: Wed, 11 Nov 2026 21:03:04 GMT  
-		Size: 99.0 B  
+	-	`sha256:f995e01514ca73a3ebea9d23b4a5b986a0cdd3fe2835633dd325271efd954291`  
+		Last Modified: Sat, 05 Dec 2026 09:17:53 GMT  
+		Size: 101.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0195891d7f9a7e798732edaf0bedd2dacfcadf3b731a4dfd1f1538574463e5d0`  
-		Last Modified: Wed, 11 Nov 2026 21:03:04 GMT  
-		Size: 2.1 KB (2105 bytes)  
+	-	`sha256:10a840fae5170208acd129e5bb6346d6c7f25858db7294fad9df503f432bf59a`  
+		Last Modified: Sat, 05 Dec 2026 09:17:52 GMT  
+		Size: 2.2 KB (2186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.6-alpine` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:dcf4493e9192f70840d09730812cbdbee998b30ec95b687e69ecc299fd8db2c2
+$ docker pull redis@sha256:4fe873ef4f95316e6e775ded61a1f745e09c5a10822ae4a76af97e128942d3e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **495.8 KB (495803 bytes)**  
+-	Total Size: **495.8 KB (495812 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d8fb394f9981687727c4a2a9bd4e39d4d979d31a9828934d18d342edd8f6758`
+-	Image ID: `sha256:dbca7dffd077ec6b46198b6e4106221c4eebe3f280eb002c3a3b2ab8d204a1dd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:544e58818525667dec831914a29d82f3c918d9760418e65c0386b0079b3bb053`  
-		Last Modified: Wed, 11 Nov 2026 21:03:04 GMT  
-		Size: 465.8 KB (465832 bytes)  
+	-	`sha256:9c12d2527212e3cfc337b4bcd1b771b7a9834d4da6728cc8555b089e24d662c6`  
+		Last Modified: Sat, 05 Dec 2026 09:17:53 GMT  
+		Size: 465.8 KB (465838 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:eb1b031d012e1c7051b08c50650d3e0e787990607c3bd94fefea43e941c12b0e`  
-		Last Modified: Wed, 11 Nov 2026 21:03:04 GMT  
-		Size: 30.0 KB (29971 bytes)  
+	-	`sha256:afebcb4916ba4db9211911972fdb56dc570948e617f4a56e4009fb908c9fe18c`  
+		Last Modified: Sat, 05 Dec 2026 09:17:52 GMT  
+		Size: 30.0 KB (29974 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `redis:8.6-alpine` - linux; s390x
@@ -52532,7 +53152,7 @@ $ docker pull redis@sha256:f4663348b88f4d4189ef943392b6676bdb526c0d2211d3f2154cf
 ## `redis:8.6-alpine3.23`
 
 ```console
-$ docker pull redis@sha256:5bb8e980bd9a7288f48cfb10c7d437e16970f269818f6cd5a7a5111c4c52b87c
+$ docker pull redis@sha256:3e3576123ca0856a7060fae01421178e45f9965ebff00b012a934b2f34995e00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -53153,13 +53773,13 @@ $ docker pull redis@sha256:8f22ff4eb4331e75c9c1e542e2a64b9599a8bd8bc5334bda33907
 ### `redis:8.6-alpine3.23` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:c32b910f375b3ec6b0266e7aae09970e384f709e677f4371dd7c4ad5d437a079
+$ docker pull redis@sha256:f2f6ad5962b4b62511460be1129045824382e1876faae8ebe285e7643849cb8f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.3 MB (20263585 bytes)**  
+-	Total Size: **22.4 MB (22405960 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b8c496cfe1da6024e4301371b5f8e507760c426a9ab950922085dbb9bfcc5ad9`
+-	Image ID: `sha256:6718dfbd2f1568e0beb3c215aec6ec91d755f0b46349a187b5f8a17122f18088`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -53168,31 +53788,31 @@ $ docker pull redis@sha256:c32b910f375b3ec6b0266e7aae09970e384f709e677f4371dd7c4
 ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:36:05 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 18:57:25 GMT
+# Sat, 05 Dec 2026 05:49:03 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 18:57:30 GMT
+# Sat, 05 Dec 2026 05:49:07 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 21:02:02 GMT
-ENV REDIS_VERSION=8.6.8
-# Wed, 11 Nov 2026 21:02:02 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz
-# Wed, 11 Nov 2026 21:02:02 GMT
-ARG REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
-# Wed, 11 Nov 2026 21:02:02 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
+# Sat, 05 Dec 2026 09:16:49 GMT
+ENV REDIS_VERSION=8.6.9
+# Sat, 05 Dec 2026 09:16:49 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz
+# Sat, 05 Dec 2026 09:16:49 GMT
+ARG REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+# Sat, 05 Dec 2026 09:16:49 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang21 		clang21-static 		clang21-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm21-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export PATH="/usr/lib/llvm21/bin:$PATH"; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 21:02:02 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
+# Sat, 05 Dec 2026 09:16:50 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 21:02:03 GMT
+# Sat, 05 Dec 2026 09:16:50 GMT
 CMD ["redis-server"]
 ```
 
@@ -53201,53 +53821,53 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
 		Size: 3.6 MB (3580129 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33f4dc669a328ca1b3b016467665dddd042f74bc086d2544749f327d159835b8`  
-		Last Modified: Wed, 11 Nov 2026 19:32:01 GMT  
-		Size: 950.0 B  
+	-	`sha256:4ea26385b8a45f413f2ee0799395b324f67bfaf03e711cb8b1fd362f7f1228f0`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 951.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa403044859ea6388f2747a324294d74dd72c086bd7f934d36ea92ed3dbd718e`  
-		Last Modified: Wed, 11 Nov 2026 19:32:01 GMT  
-		Size: 201.2 KB (201209 bytes)  
+	-	`sha256:69df4e2dc96c6865a6d28cdc3007baeca0fe75c017b3bb871fa36790b44ba43a`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 201.2 KB (201221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:397daf9ac3b1067a556be7299dc287bef426dd4db27745bef6cf1101804d385d`  
-		Last Modified: Wed, 11 Nov 2026 21:03:06 GMT  
-		Size: 16.5 MB (16479061 bytes)  
+	-	`sha256:d23b4f3cc48f22979cea3cbe386b5d375882c3692ed1af6bf556e94a01c22b62`  
+		Last Modified: Sat, 05 Dec 2026 09:17:55 GMT  
+		Size: 18.6 MB (18621340 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33b3787b4d33f8cc895143136f9fbf3b74bfc08e3e69e4457d149431af45d5a3`  
-		Last Modified: Wed, 11 Nov 2026 21:03:04 GMT  
-		Size: 99.0 B  
+	-	`sha256:f995e01514ca73a3ebea9d23b4a5b986a0cdd3fe2835633dd325271efd954291`  
+		Last Modified: Sat, 05 Dec 2026 09:17:53 GMT  
+		Size: 101.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0195891d7f9a7e798732edaf0bedd2dacfcadf3b731a4dfd1f1538574463e5d0`  
-		Last Modified: Wed, 11 Nov 2026 21:03:04 GMT  
-		Size: 2.1 KB (2105 bytes)  
+	-	`sha256:10a840fae5170208acd129e5bb6346d6c7f25858db7294fad9df503f432bf59a`  
+		Last Modified: Sat, 05 Dec 2026 09:17:52 GMT  
+		Size: 2.2 KB (2186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.6-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:dcf4493e9192f70840d09730812cbdbee998b30ec95b687e69ecc299fd8db2c2
+$ docker pull redis@sha256:4fe873ef4f95316e6e775ded61a1f745e09c5a10822ae4a76af97e128942d3e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **495.8 KB (495803 bytes)**  
+-	Total Size: **495.8 KB (495812 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d8fb394f9981687727c4a2a9bd4e39d4d979d31a9828934d18d342edd8f6758`
+-	Image ID: `sha256:dbca7dffd077ec6b46198b6e4106221c4eebe3f280eb002c3a3b2ab8d204a1dd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:544e58818525667dec831914a29d82f3c918d9760418e65c0386b0079b3bb053`  
-		Last Modified: Wed, 11 Nov 2026 21:03:04 GMT  
-		Size: 465.8 KB (465832 bytes)  
+	-	`sha256:9c12d2527212e3cfc337b4bcd1b771b7a9834d4da6728cc8555b089e24d662c6`  
+		Last Modified: Sat, 05 Dec 2026 09:17:53 GMT  
+		Size: 465.8 KB (465838 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:eb1b031d012e1c7051b08c50650d3e0e787990607c3bd94fefea43e941c12b0e`  
-		Last Modified: Wed, 11 Nov 2026 21:03:04 GMT  
-		Size: 30.0 KB (29971 bytes)  
+	-	`sha256:afebcb4916ba4db9211911972fdb56dc570948e617f4a56e4009fb908c9fe18c`  
+		Last Modified: Sat, 05 Dec 2026 09:17:52 GMT  
+		Size: 30.0 KB (29974 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `redis:8.6-alpine3.23` - linux; s390x
@@ -53353,7 +53973,7 @@ $ docker pull redis@sha256:f4663348b88f4d4189ef943392b6676bdb526c0d2211d3f2154cf
 ## `redis:8.6-trixie`
 
 ```console
-$ docker pull redis@sha256:e109729616e097f1029573a44a7fdc042ec653a6c5b2de205247ad1f1f375c7e
+$ docker pull redis@sha256:04db9c1325d620974d7d295eb6f9e179d3daf06933d5e2ecfd4c690d2d40f3a0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -53966,13 +54586,13 @@ $ docker pull redis@sha256:53ada38bfed8cb6c0d6ab46bdda660f62b6193aed736d8dad3500
 ### `redis:8.6-trixie` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:e1ed5f272f98bee0535789e8e67fbea292cba4e49bc15095feacf64b2e067120
+$ docker pull redis@sha256:ac7771c74865b7eacdf22e230c17e5cf8cb2549d25f9637bf027ae42d4e6dc24
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **41.9 MB (41883321 bytes)**  
+-	Total Size: **44.5 MB (44514257 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aa0875f39a403f9b864be96d65c529144d715b52b7defc93921b0866927a6b63`
+-	Image ID: `sha256:18ba2c4174fd84b0c9adcfa13d69736a3b9a5e6ae2256d2dac7c196887bcb299`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -53983,27 +54603,27 @@ RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	groupadd -r -g 999 redis; 	useradd -r -g redis -u 999 redis # buildkit
 # Thu, 26 Nov 2026 21:48:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 26 Nov 2026 23:34:53 GMT
-ENV REDIS_VERSION=8.6.8
-# Thu, 26 Nov 2026 23:34:53 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz
-# Thu, 26 Nov 2026 23:34:53 GMT
-ARG REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
-# Thu, 26 Nov 2026 23:34:53 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
+# Sat, 05 Dec 2026 08:54:01 GMT
+ENV REDIS_VERSION=8.6.9
+# Sat, 05 Dec 2026 08:54:01 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz
+# Sat, 05 Dec 2026 08:54:01 GMT
+ARG REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+# Sat, 05 Dec 2026 08:54:01 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		wget 		dpkg-dev 		gcc 		g++ 		libc6-dev 		libssl-dev 		make; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apt-get update; 		apt-get install -y --no-install-recommends 			git 			cmake 			python3 			python3-pip 			python3-venv 			python3-dev 			unzip 			rsync 			clang 			automake 			autoconf 			libtool 			g++; 	fi; 		rm -rf /var/lib/apt/lists/*; 		wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	case "${arch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export BUILD_TLS=yes; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/cache/debconf/*; 		redis-cli --version; 	redis-server --version # buildkit
-# Thu, 26 Nov 2026 23:34:53 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.8.tar.gz REDIS_DOWNLOAD_SHA=decabd6a6b910ee2a3a01286c7dc2c05f544d111388819f55a8ccc5d066eddf9
+# Sat, 05 Dec 2026 08:54:02 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 WORKDIR /data
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 EXPOSE map[6379/tcp:{}]
-# Thu, 26 Nov 2026 23:34:54 GMT
+# Sat, 05 Dec 2026 08:54:02 GMT
 CMD ["redis-server"]
 ```
 
@@ -54020,44 +54640,44 @@ CMD ["redis-server"]
 		Last Modified: Thu, 26 Nov 2026 22:18:41 GMT  
 		Size: 820.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74f84c65961451b213e12af3ad5dd50d958931a085a723076419775ad03665da`  
-		Last Modified: Thu, 26 Nov 2026 23:36:01 GMT  
-		Size: 13.5 MB (13545518 bytes)  
+	-	`sha256:3be83f08a1655943638fc69aa3e5598b6c1865ceac78e73746b50a54a9222371`  
+		Last Modified: Sat, 05 Dec 2026 08:55:24 GMT  
+		Size: 16.2 MB (16176378 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:68b7c1021a7f6031f53650d250c918e567d9e311014434f9f6c5ee8603697889`  
-		Last Modified: Thu, 26 Nov 2026 23:35:59 GMT  
+	-	`sha256:15f898e327caca05bfdf0369dd67f9137992c1e1261f664f43540e62b6fcf13b`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
 		Size: 96.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bd17929da5d5caf9bcadb5c1891021d6145c83aaf065920461e830f01db91e42`  
-		Last Modified: Thu, 26 Nov 2026 23:35:59 GMT  
-		Size: 2.1 KB (2108 bytes)  
+	-	`sha256:51b150c89695e59be22c1d0eb49ce1a540fdbe6ecb6fc8e5d5a1ec611d8f3ab9`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 2.2 KB (2184 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.6-trixie` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:1a2381a970ba53331ba8ac76c7f131eb6871c7c21ca156df392e3252e3fac51c
+$ docker pull redis@sha256:6c26a9a747809e6d0e0e898ff92831c3165e6e62537e00cf08cdbe1db4974948
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2005805 bytes)**  
+-	Total Size: **2.0 MB (2005811 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df22dd816f6a6a8f58652d30ea042a1f53531425c832c2116820a483019626e4`
+-	Image ID: `sha256:1f8ddcf0521475624d0854f969a9cd75c4544dfad0cd1e87c451f45b5da80b9a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf2432bf8223a810e11f790ad2257ae43b5ef8fb0df0527a3a96fcfb40eeabec`  
-		Last Modified: Thu, 26 Nov 2026 23:35:59 GMT  
-		Size: 2.0 MB (1978587 bytes)  
+	-	`sha256:af45fd30967b4bd467e0fcf2f6d30b8500f3d4a799e58df4b2683969db42e9d6`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 2.0 MB (1978593 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7221277bf18ab47b8fd3f18dbc8480d8c59e1ff89b08c8b730ff937dc9b83184`  
-		Last Modified: Thu, 26 Nov 2026 23:35:58 GMT  
+	-	`sha256:215c564050c48268a84fcaadb3b55e1ca0a1bf8815421786e8473e882c4b34a5`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
 		Size: 27.2 KB (27218 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -54162,11 +54782,11 @@ $ docker pull redis@sha256:6a0ffc09180551fac034ed4c1a951a014f1ad5815d0ee11ba624b
 ## `redis:8.6.9`
 
 ```console
-$ docker pull redis@sha256:925d83f82f0313fe4a1619c1f750fa74f145bdee1427a5b37aa91a33d1ce2854
+$ docker pull redis@sha256:04db9c1325d620974d7d295eb6f9e179d3daf06933d5e2ecfd4c690d2d40f3a0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v5
@@ -54178,6 +54798,8 @@ $ docker pull redis@sha256:925d83f82f0313fe4a1619c1f750fa74f145bdee1427a5b37aa91
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -54770,6 +55392,104 @@ $ docker pull redis@sha256:53ada38bfed8cb6c0d6ab46bdda660f62b6193aed736d8dad3500
 		Size: 27.2 KB (27217 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `redis:8.6.9` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:ac7771c74865b7eacdf22e230c17e5cf8cb2549d25f9637bf027ae42d4e6dc24
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **44.5 MB (44514257 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:18ba2c4174fd84b0c9adcfa13d69736a3b9a5e6ae2256d2dac7c196887bcb299`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
+# Thu, 26 Nov 2026 21:47:59 GMT
+RUN set -eux; 	groupadd -r -g 999 redis; 	useradd -r -g redis -u 999 redis # buildkit
+# Thu, 26 Nov 2026 21:48:31 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Sat, 05 Dec 2026 08:54:01 GMT
+ENV REDIS_VERSION=8.6.9
+# Sat, 05 Dec 2026 08:54:01 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz
+# Sat, 05 Dec 2026 08:54:01 GMT
+ARG REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+# Sat, 05 Dec 2026 08:54:01 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		wget 		dpkg-dev 		gcc 		g++ 		libc6-dev 		libssl-dev 		make; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apt-get update; 		apt-get install -y --no-install-recommends 			git 			cmake 			python3 			python3-pip 			python3-venv 			python3-dev 			unzip 			rsync 			clang 			automake 			autoconf 			libtool 			g++; 	fi; 		rm -rf /var/lib/apt/lists/*; 		wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	case "${arch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export BUILD_TLS=yes; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/cache/debconf/*; 		redis-cli --version; 	redis-server --version # buildkit
+# Sat, 05 Dec 2026 08:54:02 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 08:54:02 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 08:54:02 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 08:54:02 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 08:54:02 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 08:54:02 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:b07b5cc48f273ac97ec9a206cde2c52bcddea72c7c92bb45fdccce25449d7ee7`  
+		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
+		Size: 28.3 MB (28333648 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c962199ed6e1e13bc6f256376c81849c1c900cbe16ed0d25f138251aa5380904`  
+		Last Modified: Thu, 26 Nov 2026 22:18:40 GMT  
+		Size: 1.1 KB (1099 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b551dc3747183963f26a23ff11ba99f440595966b1013bee3b18b4f496288684`  
+		Last Modified: Thu, 26 Nov 2026 22:18:41 GMT  
+		Size: 820.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3be83f08a1655943638fc69aa3e5598b6c1865ceac78e73746b50a54a9222371`  
+		Last Modified: Sat, 05 Dec 2026 08:55:24 GMT  
+		Size: 16.2 MB (16176378 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:15f898e327caca05bfdf0369dd67f9137992c1e1261f664f43540e62b6fcf13b`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 96.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:51b150c89695e59be22c1d0eb49ce1a540fdbe6ecb6fc8e5d5a1ec611d8f3ab9`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 2.2 KB (2184 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.6.9` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:6c26a9a747809e6d0e0e898ff92831c3165e6e62537e00cf08cdbe1db4974948
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (2005811 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1f8ddcf0521475624d0854f969a9cd75c4544dfad0cd1e87c451f45b5da80b9a`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:af45fd30967b4bd467e0fcf2f6d30b8500f3d4a799e58df4b2683969db42e9d6`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 2.0 MB (1978593 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:215c564050c48268a84fcaadb3b55e1ca0a1bf8815421786e8473e882c4b34a5`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 27.2 KB (27218 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `redis:8.6.9` - linux; s390x
 
 ```console
@@ -54871,11 +55591,11 @@ $ docker pull redis@sha256:6a0ffc09180551fac034ed4c1a951a014f1ad5815d0ee11ba624b
 ## `redis:8.6.9-alpine`
 
 ```console
-$ docker pull redis@sha256:a7899374aeef41f2dfe1767cbb07ff47bfcdb6688ab47d5b3dd7c3998e4554c7
+$ docker pull redis@sha256:3e3576123ca0856a7060fae01421178e45f9965ebff00b012a934b2f34995e00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -54887,6 +55607,8 @@ $ docker pull redis@sha256:a7899374aeef41f2dfe1767cbb07ff47bfcdb6688ab47d5b3dd7c
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -55487,6 +56209,106 @@ $ docker pull redis@sha256:8f22ff4eb4331e75c9c1e542e2a64b9599a8bd8bc5334bda33907
 		Size: 30.0 KB (29974 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `redis:8.6.9-alpine` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:f2f6ad5962b4b62511460be1129045824382e1876faae8ebe285e7643849cb8f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **22.4 MB (22405960 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6718dfbd2f1568e0beb3c215aec6ec91d755f0b46349a187b5f8a17122f18088`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Sun, 08 Nov 2026 12:36:05 GMT
+ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
+# Sun, 08 Nov 2026 12:36:05 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 05:49:03 GMT
+RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
+# Sat, 05 Dec 2026 05:49:07 GMT
+RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
+# Sat, 05 Dec 2026 09:16:49 GMT
+ENV REDIS_VERSION=8.6.9
+# Sat, 05 Dec 2026 09:16:49 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz
+# Sat, 05 Dec 2026 09:16:49 GMT
+ARG REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+# Sat, 05 Dec 2026 09:16:49 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang21 		clang21-static 		clang21-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm21-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export PATH="/usr/lib/llvm21/bin:$PATH"; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
+# Sat, 05 Dec 2026 09:16:50 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 09:16:50 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 09:16:50 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 09:16:50 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 09:16:50 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 09:16:50 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:40d8941112ffcb85e567141e79f094eb8ab795e6e171c6548ddc812cd9b19486`  
+		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
+		Size: 3.6 MB (3580129 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4ea26385b8a45f413f2ee0799395b324f67bfaf03e711cb8b1fd362f7f1228f0`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 951.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:69df4e2dc96c6865a6d28cdc3007baeca0fe75c017b3bb871fa36790b44ba43a`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 201.2 KB (201221 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d23b4f3cc48f22979cea3cbe386b5d375882c3692ed1af6bf556e94a01c22b62`  
+		Last Modified: Sat, 05 Dec 2026 09:17:55 GMT  
+		Size: 18.6 MB (18621340 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f995e01514ca73a3ebea9d23b4a5b986a0cdd3fe2835633dd325271efd954291`  
+		Last Modified: Sat, 05 Dec 2026 09:17:53 GMT  
+		Size: 101.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:10a840fae5170208acd129e5bb6346d6c7f25858db7294fad9df503f432bf59a`  
+		Last Modified: Sat, 05 Dec 2026 09:17:52 GMT  
+		Size: 2.2 KB (2186 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.6.9-alpine` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:4fe873ef4f95316e6e775ded61a1f745e09c5a10822ae4a76af97e128942d3e6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **495.8 KB (495812 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dbca7dffd077ec6b46198b6e4106221c4eebe3f280eb002c3a3b2ab8d204a1dd`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9c12d2527212e3cfc337b4bcd1b771b7a9834d4da6728cc8555b089e24d662c6`  
+		Last Modified: Sat, 05 Dec 2026 09:17:53 GMT  
+		Size: 465.8 KB (465838 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:afebcb4916ba4db9211911972fdb56dc570948e617f4a56e4009fb908c9fe18c`  
+		Last Modified: Sat, 05 Dec 2026 09:17:52 GMT  
+		Size: 30.0 KB (29974 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `redis:8.6.9-alpine` - linux; s390x
 
 ```console
@@ -55590,11 +56412,11 @@ $ docker pull redis@sha256:f4663348b88f4d4189ef943392b6676bdb526c0d2211d3f2154cf
 ## `redis:8.6.9-alpine3.23`
 
 ```console
-$ docker pull redis@sha256:a7899374aeef41f2dfe1767cbb07ff47bfcdb6688ab47d5b3dd7c3998e4554c7
+$ docker pull redis@sha256:3e3576123ca0856a7060fae01421178e45f9965ebff00b012a934b2f34995e00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -55606,6 +56428,8 @@ $ docker pull redis@sha256:a7899374aeef41f2dfe1767cbb07ff47bfcdb6688ab47d5b3dd7c
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -56206,6 +57030,106 @@ $ docker pull redis@sha256:8f22ff4eb4331e75c9c1e542e2a64b9599a8bd8bc5334bda33907
 		Size: 30.0 KB (29974 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `redis:8.6.9-alpine3.23` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:f2f6ad5962b4b62511460be1129045824382e1876faae8ebe285e7643849cb8f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **22.4 MB (22405960 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6718dfbd2f1568e0beb3c215aec6ec91d755f0b46349a187b5f8a17122f18088`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Sun, 08 Nov 2026 12:36:05 GMT
+ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
+# Sun, 08 Nov 2026 12:36:05 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 05:49:03 GMT
+RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
+# Sat, 05 Dec 2026 05:49:07 GMT
+RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
+# Sat, 05 Dec 2026 09:16:49 GMT
+ENV REDIS_VERSION=8.6.9
+# Sat, 05 Dec 2026 09:16:49 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz
+# Sat, 05 Dec 2026 09:16:49 GMT
+ARG REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+# Sat, 05 Dec 2026 09:16:49 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang21 		clang21-static 		clang21-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm21-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export PATH="/usr/lib/llvm21/bin:$PATH"; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
+# Sat, 05 Dec 2026 09:16:50 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 09:16:50 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 09:16:50 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 09:16:50 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 09:16:50 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 09:16:50 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:40d8941112ffcb85e567141e79f094eb8ab795e6e171c6548ddc812cd9b19486`  
+		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
+		Size: 3.6 MB (3580129 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4ea26385b8a45f413f2ee0799395b324f67bfaf03e711cb8b1fd362f7f1228f0`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 951.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:69df4e2dc96c6865a6d28cdc3007baeca0fe75c017b3bb871fa36790b44ba43a`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 201.2 KB (201221 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d23b4f3cc48f22979cea3cbe386b5d375882c3692ed1af6bf556e94a01c22b62`  
+		Last Modified: Sat, 05 Dec 2026 09:17:55 GMT  
+		Size: 18.6 MB (18621340 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f995e01514ca73a3ebea9d23b4a5b986a0cdd3fe2835633dd325271efd954291`  
+		Last Modified: Sat, 05 Dec 2026 09:17:53 GMT  
+		Size: 101.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:10a840fae5170208acd129e5bb6346d6c7f25858db7294fad9df503f432bf59a`  
+		Last Modified: Sat, 05 Dec 2026 09:17:52 GMT  
+		Size: 2.2 KB (2186 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.6.9-alpine3.23` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:4fe873ef4f95316e6e775ded61a1f745e09c5a10822ae4a76af97e128942d3e6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **495.8 KB (495812 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dbca7dffd077ec6b46198b6e4106221c4eebe3f280eb002c3a3b2ab8d204a1dd`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9c12d2527212e3cfc337b4bcd1b771b7a9834d4da6728cc8555b089e24d662c6`  
+		Last Modified: Sat, 05 Dec 2026 09:17:53 GMT  
+		Size: 465.8 KB (465838 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:afebcb4916ba4db9211911972fdb56dc570948e617f4a56e4009fb908c9fe18c`  
+		Last Modified: Sat, 05 Dec 2026 09:17:52 GMT  
+		Size: 30.0 KB (29974 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `redis:8.6.9-alpine3.23` - linux; s390x
 
 ```console
@@ -56309,11 +57233,11 @@ $ docker pull redis@sha256:f4663348b88f4d4189ef943392b6676bdb526c0d2211d3f2154cf
 ## `redis:8.6.9-trixie`
 
 ```console
-$ docker pull redis@sha256:925d83f82f0313fe4a1619c1f750fa74f145bdee1427a5b37aa91a33d1ce2854
+$ docker pull redis@sha256:04db9c1325d620974d7d295eb6f9e179d3daf06933d5e2ecfd4c690d2d40f3a0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v5
@@ -56325,6 +57249,8 @@ $ docker pull redis@sha256:925d83f82f0313fe4a1619c1f750fa74f145bdee1427a5b37aa91
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -56915,6 +57841,104 @@ $ docker pull redis@sha256:53ada38bfed8cb6c0d6ab46bdda660f62b6193aed736d8dad3500
 	-	`sha256:066b824b5e8c1a442e7e9e6fd2de1f207efb25e19bf72d7c751467d312f27e64`  
 		Last Modified: Fri, 04 Dec 2026 20:36:56 GMT  
 		Size: 27.2 KB (27217 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `redis:8.6.9-trixie` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:ac7771c74865b7eacdf22e230c17e5cf8cb2549d25f9637bf027ae42d4e6dc24
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **44.5 MB (44514257 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:18ba2c4174fd84b0c9adcfa13d69736a3b9a5e6ae2256d2dac7c196887bcb299`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
+# Thu, 26 Nov 2026 21:47:59 GMT
+RUN set -eux; 	groupadd -r -g 999 redis; 	useradd -r -g redis -u 999 redis # buildkit
+# Thu, 26 Nov 2026 21:48:31 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Sat, 05 Dec 2026 08:54:01 GMT
+ENV REDIS_VERSION=8.6.9
+# Sat, 05 Dec 2026 08:54:01 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz
+# Sat, 05 Dec 2026 08:54:01 GMT
+ARG REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+# Sat, 05 Dec 2026 08:54:01 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		wget 		dpkg-dev 		gcc 		g++ 		libc6-dev 		libssl-dev 		make; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apt-get update; 		apt-get install -y --no-install-recommends 			git 			cmake 			python3 			python3-pip 			python3-venv 			python3-dev 			unzip 			rsync 			clang 			automake 			autoconf 			libtool 			g++; 	fi; 		rm -rf /var/lib/apt/lists/*; 		wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	case "${arch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export BUILD_TLS=yes; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/cache/debconf/*; 		redis-cli --version; 	redis-server --version # buildkit
+# Sat, 05 Dec 2026 08:54:02 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.6.9.tar.gz REDIS_DOWNLOAD_SHA=edd715a4de6acc0af4e6d0e0c684ee09808e5b998254c350a5d9645614ae71b1
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 08:54:02 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 08:54:02 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 08:54:02 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 08:54:02 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 08:54:02 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:b07b5cc48f273ac97ec9a206cde2c52bcddea72c7c92bb45fdccce25449d7ee7`  
+		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
+		Size: 28.3 MB (28333648 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c962199ed6e1e13bc6f256376c81849c1c900cbe16ed0d25f138251aa5380904`  
+		Last Modified: Thu, 26 Nov 2026 22:18:40 GMT  
+		Size: 1.1 KB (1099 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b551dc3747183963f26a23ff11ba99f440595966b1013bee3b18b4f496288684`  
+		Last Modified: Thu, 26 Nov 2026 22:18:41 GMT  
+		Size: 820.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3be83f08a1655943638fc69aa3e5598b6c1865ceac78e73746b50a54a9222371`  
+		Last Modified: Sat, 05 Dec 2026 08:55:24 GMT  
+		Size: 16.2 MB (16176378 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:15f898e327caca05bfdf0369dd67f9137992c1e1261f664f43540e62b6fcf13b`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 96.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:51b150c89695e59be22c1d0eb49ce1a540fdbe6ecb6fc8e5d5a1ec611d8f3ab9`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 2.2 KB (2184 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.6.9-trixie` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:6c26a9a747809e6d0e0e898ff92831c3165e6e62537e00cf08cdbe1db4974948
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (2005811 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1f8ddcf0521475624d0854f969a9cd75c4544dfad0cd1e87c451f45b5da80b9a`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:af45fd30967b4bd467e0fcf2f6d30b8500f3d4a799e58df4b2683969db42e9d6`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 2.0 MB (1978593 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:215c564050c48268a84fcaadb3b55e1ca0a1bf8815421786e8473e882c4b34a5`  
+		Last Modified: Sat, 05 Dec 2026 08:55:21 GMT  
+		Size: 27.2 KB (27218 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `redis:8.6.9-trixie` - linux; s390x
@@ -57827,7 +58851,7 @@ $ docker pull redis@sha256:be7472538bae5f9c665544c89904b6725d1f47d53433cca314ab8
 ## `redis:8.8-alpine`
 
 ```console
-$ docker pull redis@sha256:678a12421ca838fe615338d89af288f52671934aac65019a5ad3d12729bb5200
+$ docker pull redis@sha256:32fb980644407920ae4a8879ae4a92146b118f8efe9f512647f6700bfca01ca4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -58448,13 +59472,13 @@ $ docker pull redis@sha256:ca288da562a285ba4d24497b71d267311878b9d04a70431dd93cb
 ### `redis:8.8-alpine` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:3c7e2374565d65bab538127b78ca16e64dc4d3925a861c54dc0ddd2efbfae1c8
+$ docker pull redis@sha256:6397bdbac9f02c47b5a8ffd54d75942c5b7b1d74aa5ed9409e253f8c81b15273
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **19.3 MB (19313629 bytes)**  
+-	Total Size: **21.5 MB (21460406 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2aa1c24ba7051c4b9cd912e43366d4d5cc0396fb558d487b17b1cc7ae843ebf9`
+-	Image ID: `sha256:dcb54472b5d7e8795d1452005f47664ff72f3ac7db62e3686920062288c32006`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -58463,31 +59487,31 @@ $ docker pull redis@sha256:3c7e2374565d65bab538127b78ca16e64dc4d3925a861c54dc0dd
 ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:36:05 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 18:57:25 GMT
+# Sat, 05 Dec 2026 05:49:03 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 18:57:30 GMT
+# Sat, 05 Dec 2026 05:49:07 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 20:39:00 GMT
-ENV REDIS_VERSION=8.8.4
-# Wed, 11 Nov 2026 20:39:00 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.4.tar.gz
-# Wed, 11 Nov 2026 20:39:00 GMT
-ARG REDIS_DOWNLOAD_SHA=78fc7904efc3275c25e3a931b777c55a89e37b1707cf740413301f1dfd123d9c
-# Wed, 11 Nov 2026 20:39:00 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.4.tar.gz REDIS_DOWNLOAD_SHA=78fc7904efc3275c25e3a931b777c55a89e37b1707cf740413301f1dfd123d9c
+# Sat, 05 Dec 2026 08:32:23 GMT
+ENV REDIS_VERSION=8.8.5
+# Sat, 05 Dec 2026 08:32:23 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz
+# Sat, 05 Dec 2026 08:32:23 GMT
+ARG REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
+# Sat, 05 Dec 2026 08:32:23 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang21 		clang21-static 		clang21-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm21-dev 		lld21 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export PATH="/usr/lib/llvm21/bin:$PATH"; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		export LTO=1; 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 20:39:00 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.4.tar.gz REDIS_DOWNLOAD_SHA=78fc7904efc3275c25e3a931b777c55a89e37b1707cf740413301f1dfd123d9c
+# Sat, 05 Dec 2026 08:32:23 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 20:39:00 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 20:39:01 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 20:39:01 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 20:39:01 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 20:39:01 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 CMD ["redis-server"]
 ```
 
@@ -58496,53 +59520,53 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
 		Size: 3.6 MB (3580129 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33f4dc669a328ca1b3b016467665dddd042f74bc086d2544749f327d159835b8`  
-		Last Modified: Wed, 11 Nov 2026 19:32:01 GMT  
-		Size: 950.0 B  
+	-	`sha256:4ea26385b8a45f413f2ee0799395b324f67bfaf03e711cb8b1fd362f7f1228f0`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 951.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa403044859ea6388f2747a324294d74dd72c086bd7f934d36ea92ed3dbd718e`  
-		Last Modified: Wed, 11 Nov 2026 19:32:01 GMT  
-		Size: 201.2 KB (201209 bytes)  
+	-	`sha256:69df4e2dc96c6865a6d28cdc3007baeca0fe75c017b3bb871fa36790b44ba43a`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 201.2 KB (201221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:629d674fb49a9636e0452a336c939e6738f3f08c2b31834a7d3db01d68d9f23c`  
-		Last Modified: Wed, 11 Nov 2026 20:40:36 GMT  
-		Size: 15.5 MB (15529103 bytes)  
+	-	`sha256:f9ff398dcb2810bb034cf374a8fd138fcbfd0707333095c5fa01432886396a22`  
+		Last Modified: Sat, 05 Dec 2026 08:34:03 GMT  
+		Size: 17.7 MB (17675785 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e1004952697f28e7a991be4809edc623e3f7e8821a1106ff2f3562bdcc5af808`  
-		Last Modified: Wed, 11 Nov 2026 20:40:34 GMT  
-		Size: 99.0 B  
+	-	`sha256:3529f1c02b11aca68c150f5b1d0bd690bea5a81890214faa114c7aa8dd82c699`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 100.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:afe45f9b9186fbda2bf1b0689b20ff8dbe14e7add37044d7a419aec270f3ef04`  
-		Last Modified: Wed, 11 Nov 2026 20:40:34 GMT  
-		Size: 2.1 KB (2107 bytes)  
+	-	`sha256:e8cdf10af7832a8beecb086f417c2bac902c5669f0fa443fdb921187da3d4957`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 2.2 KB (2188 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.8-alpine` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:78d54147831a4e351ecf41bd9e7dbfbdda6f5224efd011fd0f0b63520714d45b
+$ docker pull redis@sha256:514d773d1e81250cf2a68dd2fde7848e24787c926c4aba66165b789a4bc6ad56
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **491.0 KB (490975 bytes)**  
+-	Total Size: **491.0 KB (490984 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b8115e69d08cff923926e04bf3cd8c403605ed2d78401f1d5fa790905ea61101`
+-	Image ID: `sha256:a6fc00b710574d280e79273fe6639ee1dcecfc4ac277177eeff82eafce242207`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fe1b122cba4331cf36125911ea4618b00e8f6745a2278bfebc7a0e885ff7e97c`  
-		Last Modified: Wed, 11 Nov 2026 20:40:34 GMT  
-		Size: 460.9 KB (460852 bytes)  
+	-	`sha256:f2336c517a8d875bd0728af522978ec151f6dcc5da21e4ba8ffaa4ad47a4408c`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 460.9 KB (460858 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:15765447bd59cfefe6a16e8755befae75ef42db02205b2f98cfc3081c6cddf26`  
-		Last Modified: Wed, 11 Nov 2026 20:40:33 GMT  
-		Size: 30.1 KB (30123 bytes)  
+	-	`sha256:ae7816d1e8cdd2f911de57bd99b9b36b28af0b6bbc35ca715ab59218af1ec1fa`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 30.1 KB (30126 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `redis:8.8-alpine` - linux; s390x
@@ -58648,7 +59672,7 @@ $ docker pull redis@sha256:6354e5d12980f96abc4996e6e1e731f40ad561fbafdd2e9d6ae2c
 ## `redis:8.8-alpine3.23`
 
 ```console
-$ docker pull redis@sha256:678a12421ca838fe615338d89af288f52671934aac65019a5ad3d12729bb5200
+$ docker pull redis@sha256:32fb980644407920ae4a8879ae4a92146b118f8efe9f512647f6700bfca01ca4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -59269,13 +60293,13 @@ $ docker pull redis@sha256:ca288da562a285ba4d24497b71d267311878b9d04a70431dd93cb
 ### `redis:8.8-alpine3.23` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:3c7e2374565d65bab538127b78ca16e64dc4d3925a861c54dc0ddd2efbfae1c8
+$ docker pull redis@sha256:6397bdbac9f02c47b5a8ffd54d75942c5b7b1d74aa5ed9409e253f8c81b15273
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **19.3 MB (19313629 bytes)**  
+-	Total Size: **21.5 MB (21460406 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2aa1c24ba7051c4b9cd912e43366d4d5cc0396fb558d487b17b1cc7ae843ebf9`
+-	Image ID: `sha256:dcb54472b5d7e8795d1452005f47664ff72f3ac7db62e3686920062288c32006`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -59284,31 +60308,31 @@ $ docker pull redis@sha256:3c7e2374565d65bab538127b78ca16e64dc4d3925a861c54dc0dd
 ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:36:05 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 18:57:25 GMT
+# Sat, 05 Dec 2026 05:49:03 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 18:57:30 GMT
+# Sat, 05 Dec 2026 05:49:07 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 20:39:00 GMT
-ENV REDIS_VERSION=8.8.4
-# Wed, 11 Nov 2026 20:39:00 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.4.tar.gz
-# Wed, 11 Nov 2026 20:39:00 GMT
-ARG REDIS_DOWNLOAD_SHA=78fc7904efc3275c25e3a931b777c55a89e37b1707cf740413301f1dfd123d9c
-# Wed, 11 Nov 2026 20:39:00 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.4.tar.gz REDIS_DOWNLOAD_SHA=78fc7904efc3275c25e3a931b777c55a89e37b1707cf740413301f1dfd123d9c
+# Sat, 05 Dec 2026 08:32:23 GMT
+ENV REDIS_VERSION=8.8.5
+# Sat, 05 Dec 2026 08:32:23 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz
+# Sat, 05 Dec 2026 08:32:23 GMT
+ARG REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
+# Sat, 05 Dec 2026 08:32:23 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang21 		clang21-static 		clang21-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm21-dev 		lld21 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export PATH="/usr/lib/llvm21/bin:$PATH"; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		export LTO=1; 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 20:39:00 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.4.tar.gz REDIS_DOWNLOAD_SHA=78fc7904efc3275c25e3a931b777c55a89e37b1707cf740413301f1dfd123d9c
+# Sat, 05 Dec 2026 08:32:23 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 20:39:00 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 20:39:01 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 20:39:01 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 20:39:01 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 20:39:01 GMT
+# Sat, 05 Dec 2026 08:32:23 GMT
 CMD ["redis-server"]
 ```
 
@@ -59317,53 +60341,53 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
 		Size: 3.6 MB (3580129 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:33f4dc669a328ca1b3b016467665dddd042f74bc086d2544749f327d159835b8`  
-		Last Modified: Wed, 11 Nov 2026 19:32:01 GMT  
-		Size: 950.0 B  
+	-	`sha256:4ea26385b8a45f413f2ee0799395b324f67bfaf03e711cb8b1fd362f7f1228f0`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 951.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa403044859ea6388f2747a324294d74dd72c086bd7f934d36ea92ed3dbd718e`  
-		Last Modified: Wed, 11 Nov 2026 19:32:01 GMT  
-		Size: 201.2 KB (201209 bytes)  
+	-	`sha256:69df4e2dc96c6865a6d28cdc3007baeca0fe75c017b3bb871fa36790b44ba43a`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 201.2 KB (201221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:629d674fb49a9636e0452a336c939e6738f3f08c2b31834a7d3db01d68d9f23c`  
-		Last Modified: Wed, 11 Nov 2026 20:40:36 GMT  
-		Size: 15.5 MB (15529103 bytes)  
+	-	`sha256:f9ff398dcb2810bb034cf374a8fd138fcbfd0707333095c5fa01432886396a22`  
+		Last Modified: Sat, 05 Dec 2026 08:34:03 GMT  
+		Size: 17.7 MB (17675785 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e1004952697f28e7a991be4809edc623e3f7e8821a1106ff2f3562bdcc5af808`  
-		Last Modified: Wed, 11 Nov 2026 20:40:34 GMT  
-		Size: 99.0 B  
+	-	`sha256:3529f1c02b11aca68c150f5b1d0bd690bea5a81890214faa114c7aa8dd82c699`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 100.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:afe45f9b9186fbda2bf1b0689b20ff8dbe14e7add37044d7a419aec270f3ef04`  
-		Last Modified: Wed, 11 Nov 2026 20:40:34 GMT  
-		Size: 2.1 KB (2107 bytes)  
+	-	`sha256:e8cdf10af7832a8beecb086f417c2bac902c5669f0fa443fdb921187da3d4957`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 2.2 KB (2188 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:8.8-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:78d54147831a4e351ecf41bd9e7dbfbdda6f5224efd011fd0f0b63520714d45b
+$ docker pull redis@sha256:514d773d1e81250cf2a68dd2fde7848e24787c926c4aba66165b789a4bc6ad56
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **491.0 KB (490975 bytes)**  
+-	Total Size: **491.0 KB (490984 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b8115e69d08cff923926e04bf3cd8c403605ed2d78401f1d5fa790905ea61101`
+-	Image ID: `sha256:a6fc00b710574d280e79273fe6639ee1dcecfc4ac277177eeff82eafce242207`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fe1b122cba4331cf36125911ea4618b00e8f6745a2278bfebc7a0e885ff7e97c`  
-		Last Modified: Wed, 11 Nov 2026 20:40:34 GMT  
-		Size: 460.9 KB (460852 bytes)  
+	-	`sha256:f2336c517a8d875bd0728af522978ec151f6dcc5da21e4ba8ffaa4ad47a4408c`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 460.9 KB (460858 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:15765447bd59cfefe6a16e8755befae75ef42db02205b2f98cfc3081c6cddf26`  
-		Last Modified: Wed, 11 Nov 2026 20:40:33 GMT  
-		Size: 30.1 KB (30123 bytes)  
+	-	`sha256:ae7816d1e8cdd2f911de57bd99b9b36b28af0b6bbc35ca715ab59218af1ec1fa`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 30.1 KB (30126 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `redis:8.8-alpine3.23` - linux; s390x
@@ -61087,11 +62111,11 @@ $ docker pull redis@sha256:be7472538bae5f9c665544c89904b6725d1f47d53433cca314ab8
 ## `redis:8.8.5-alpine`
 
 ```console
-$ docker pull redis@sha256:83d8462d991ddfb50e6d9602c6b04392599574d3a7c29285b8e39736b1c59d75
+$ docker pull redis@sha256:32fb980644407920ae4a8879ae4a92146b118f8efe9f512647f6700bfca01ca4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -61103,6 +62127,8 @@ $ docker pull redis@sha256:83d8462d991ddfb50e6d9602c6b04392599574d3a7c29285b8e39
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -61703,6 +62729,106 @@ $ docker pull redis@sha256:ca288da562a285ba4d24497b71d267311878b9d04a70431dd93cb
 		Size: 30.1 KB (30126 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `redis:8.8.5-alpine` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:6397bdbac9f02c47b5a8ffd54d75942c5b7b1d74aa5ed9409e253f8c81b15273
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **21.5 MB (21460406 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dcb54472b5d7e8795d1452005f47664ff72f3ac7db62e3686920062288c32006`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Sun, 08 Nov 2026 12:36:05 GMT
+ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
+# Sun, 08 Nov 2026 12:36:05 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 05:49:03 GMT
+RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
+# Sat, 05 Dec 2026 05:49:07 GMT
+RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
+# Sat, 05 Dec 2026 08:32:23 GMT
+ENV REDIS_VERSION=8.8.5
+# Sat, 05 Dec 2026 08:32:23 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz
+# Sat, 05 Dec 2026 08:32:23 GMT
+ARG REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
+# Sat, 05 Dec 2026 08:32:23 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang21 		clang21-static 		clang21-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm21-dev 		lld21 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export PATH="/usr/lib/llvm21/bin:$PATH"; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		export LTO=1; 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
+# Sat, 05 Dec 2026 08:32:23 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 08:32:23 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 08:32:23 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 08:32:23 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 08:32:23 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 08:32:23 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:40d8941112ffcb85e567141e79f094eb8ab795e6e171c6548ddc812cd9b19486`  
+		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
+		Size: 3.6 MB (3580129 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4ea26385b8a45f413f2ee0799395b324f67bfaf03e711cb8b1fd362f7f1228f0`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 951.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:69df4e2dc96c6865a6d28cdc3007baeca0fe75c017b3bb871fa36790b44ba43a`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 201.2 KB (201221 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f9ff398dcb2810bb034cf374a8fd138fcbfd0707333095c5fa01432886396a22`  
+		Last Modified: Sat, 05 Dec 2026 08:34:03 GMT  
+		Size: 17.7 MB (17675785 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3529f1c02b11aca68c150f5b1d0bd690bea5a81890214faa114c7aa8dd82c699`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 100.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e8cdf10af7832a8beecb086f417c2bac902c5669f0fa443fdb921187da3d4957`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 2.2 KB (2188 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.8.5-alpine` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:514d773d1e81250cf2a68dd2fde7848e24787c926c4aba66165b789a4bc6ad56
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **491.0 KB (490984 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a6fc00b710574d280e79273fe6639ee1dcecfc4ac277177eeff82eafce242207`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f2336c517a8d875bd0728af522978ec151f6dcc5da21e4ba8ffaa4ad47a4408c`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 460.9 KB (460858 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ae7816d1e8cdd2f911de57bd99b9b36b28af0b6bbc35ca715ab59218af1ec1fa`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 30.1 KB (30126 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `redis:8.8.5-alpine` - linux; s390x
 
 ```console
@@ -61806,11 +62932,11 @@ $ docker pull redis@sha256:6354e5d12980f96abc4996e6e1e731f40ad561fbafdd2e9d6ae2c
 ## `redis:8.8.5-alpine3.23`
 
 ```console
-$ docker pull redis@sha256:83d8462d991ddfb50e6d9602c6b04392599574d3a7c29285b8e39736b1c59d75
+$ docker pull redis@sha256:32fb980644407920ae4a8879ae4a92146b118f8efe9f512647f6700bfca01ca4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -61822,6 +62948,8 @@ $ docker pull redis@sha256:83d8462d991ddfb50e6d9602c6b04392599574d3a7c29285b8e39
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -62419,6 +63547,106 @@ $ docker pull redis@sha256:ca288da562a285ba4d24497b71d267311878b9d04a70431dd93cb
 		MIME: application/vnd.in-toto+json
 	-	`sha256:928eae5bb8509e332fa34ba07bcab8aac8e0f86bb7258f35484953eed598e6dd`  
 		Last Modified: Fri, 04 Dec 2026 20:34:32 GMT  
+		Size: 30.1 KB (30126 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `redis:8.8.5-alpine3.23` - linux; riscv64
+
+```console
+$ docker pull redis@sha256:6397bdbac9f02c47b5a8ffd54d75942c5b7b1d74aa5ed9409e253f8c81b15273
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **21.5 MB (21460406 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dcb54472b5d7e8795d1452005f47664ff72f3ac7db62e3686920062288c32006`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["redis-server"]`
+
+```dockerfile
+# Sun, 08 Nov 2026 12:36:05 GMT
+ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
+# Sun, 08 Nov 2026 12:36:05 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 05:49:03 GMT
+RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
+# Sat, 05 Dec 2026 05:49:07 GMT
+RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
+# Sat, 05 Dec 2026 08:32:23 GMT
+ENV REDIS_VERSION=8.8.5
+# Sat, 05 Dec 2026 08:32:23 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz
+# Sat, 05 Dec 2026 08:32:23 GMT
+ARG REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
+# Sat, 05 Dec 2026 08:32:23 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang21 		clang21-static 		clang21-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm21-dev 		lld21 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export PATH="/usr/lib/llvm21/bin:$PATH"; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		export LTO=1; 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
+# Sat, 05 Dec 2026 08:32:23 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.8.5.tar.gz REDIS_DOWNLOAD_SHA=f295721e49d6ef12ab9536d8ee1a45c83baf48e01ff906e9d1da653218516712
+RUN mkdir /data && chown redis:redis /data # buildkit
+# Sat, 05 Dec 2026 08:32:23 GMT
+WORKDIR /data
+# Sat, 05 Dec 2026 08:32:23 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 08:32:23 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 08:32:23 GMT
+EXPOSE map[6379/tcp:{}]
+# Sat, 05 Dec 2026 08:32:23 GMT
+CMD ["redis-server"]
+```
+
+-	Layers:
+	-	`sha256:40d8941112ffcb85e567141e79f094eb8ab795e6e171c6548ddc812cd9b19486`  
+		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
+		Size: 3.6 MB (3580129 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4ea26385b8a45f413f2ee0799395b324f67bfaf03e711cb8b1fd362f7f1228f0`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 951.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:69df4e2dc96c6865a6d28cdc3007baeca0fe75c017b3bb871fa36790b44ba43a`  
+		Last Modified: Sat, 05 Dec 2026 06:23:50 GMT  
+		Size: 201.2 KB (201221 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f9ff398dcb2810bb034cf374a8fd138fcbfd0707333095c5fa01432886396a22`  
+		Last Modified: Sat, 05 Dec 2026 08:34:03 GMT  
+		Size: 17.7 MB (17675785 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3529f1c02b11aca68c150f5b1d0bd690bea5a81890214faa114c7aa8dd82c699`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 100.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e8cdf10af7832a8beecb086f417c2bac902c5669f0fa443fdb921187da3d4957`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 2.2 KB (2188 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `redis:8.8.5-alpine3.23` - unknown; unknown
+
+```console
+$ docker pull redis@sha256:514d773d1e81250cf2a68dd2fde7848e24787c926c4aba66165b789a4bc6ad56
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **491.0 KB (490984 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a6fc00b710574d280e79273fe6639ee1dcecfc4ac277177eeff82eafce242207`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f2336c517a8d875bd0728af522978ec151f6dcc5da21e4ba8ffaa4ad47a4408c`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
+		Size: 460.9 KB (460858 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ae7816d1e8cdd2f911de57bd99b9b36b28af0b6bbc35ca715ab59218af1ec1fa`  
+		Last Modified: Sat, 05 Dec 2026 08:34:00 GMT  
 		Size: 30.1 KB (30126 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -64155,7 +65383,7 @@ $ docker pull redis@sha256:83a1e8d94d19d1b89efcdb9f3cfb9404ccf12f69995e37a0d141b
 ## `redis:alpine3.22`
 
 ```console
-$ docker pull redis@sha256:00e0f2a210464fdae2bcdb00ce41c14c9b76896ada82bf4964621c337898448a
+$ docker pull redis@sha256:c64b96d6536e15e0ab770ad32fd52e8022ba87cd2c3bcc97c031e50a75176ad3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -64788,13 +66016,13 @@ $ docker pull redis@sha256:ee0518161cae2382a0355944d4581cf6bbbff3b93267b21126c58
 ### `redis:alpine3.22` - linux; riscv64
 
 ```console
-$ docker pull redis@sha256:e25132e3dd53f43747c5b96c8f0dc4e24518f8668749b95e36a3cccb3ec74a38
+$ docker pull redis@sha256:e7fb4d9c5b8487336ac25a988156f496fe934628cdd9df340a4b73e9d5825df8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.8 MB (17794425 bytes)**  
+-	Total Size: **19.9 MB (19939715 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ad441eb35beb0a981375910a2322a26a26bcb18e48b28d2af9b358314b1adafa`
+-	Image ID: `sha256:32e5be1da3dd24aeb00799af8b792ed338913966e9302b315ac678a32310d6b7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["redis-server"]`
 
@@ -64803,33 +66031,33 @@ $ docker pull redis@sha256:e25132e3dd53f43747c5b96c8f0dc4e24518f8668749b95e36a3c
 ADD alpine-minirootfs-3.22.8-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:38:25 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 21:04:43 GMT
+# Sat, 05 Dec 2026 09:40:37 GMT
 RUN set -eux; 	addgroup -S -g 1000 redis; 	adduser -S -G redis -u 999 redis # buildkit
-# Wed, 11 Nov 2026 21:04:48 GMT
+# Sat, 05 Dec 2026 09:40:42 GMT
 RUN set -eux; 	apk add --no-cache 		tzdata 		setpriv 	; # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
-ENV REDIS_VERSION=8.4.8
-# Wed, 11 Nov 2026 21:22:45 GMT
-ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz
-# Wed, 11 Nov 2026 21:22:45 GMT
-ARG REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
-# Wed, 11 Nov 2026 21:22:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:59:05 GMT
+ENV REDIS_VERSION=8.4.9
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz
+# Sat, 05 Dec 2026 09:59:05 GMT
+ARG REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
+# Sat, 05 Dec 2026 09:59:05 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		coreutils 		dpkg-dev dpkg 		gcc 		linux-headers 		make 		musl-dev 		openssl-dev 		g++; 		arch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	case "$arch" in 		'amd64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		'arm64') export BUILD_WITH_MODULES=yes; export INSTALL_RUST_TOOLCHAIN=yes; export DISABLE_WERRORS=yes ;; 		*) echo >&2 "Modules are NOT supported! unsupported architecture: '$arch'"; export BUILD_WITH_MODULES=no ;; 	esac; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 	apk add --no-cache --virtual .module-build-deps 		autoconf 		automake 		bash 		bsd-compat-headers 		build-base 		cargo 		clang 		clang-static 		clang-libclang 		cmake 		curl 		g++ 		git 		libffi-dev 		libgcc 		libtool 		llvm-dev 		ncurses-dev 		openssh 		openssl  		py-virtualenv 		py3-cryptography 		py3-pip 		py3-virtualenv 		python3 		python3-dev 		rsync 		tar 		unzip 		which 		xsimd 		xz; 	fi; 		pip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;	wget -O redis.tar.gz "$REDIS_DOWNLOAD_URL"; 	echo "$REDIS_DOWNLOAD_SHA *redis.tar.gz" | sha256sum -c -; 	mkdir -p /usr/src/redis; 	tar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; 	rm redis.tar.gz; 		grep -E '^ *createBoolConfig[(]"protected-mode",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; 	sed -ri 's!^( *createBoolConfig[(]"protected-mode",.*, *)1( *,.*[)],)$!\10\2!' /usr/src/redis/src/config.c; 	grep -E '^ *createBoolConfig[(]"protected-mode",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	extraJemallocConfigureFlags="--build=$gnuArch"; 	dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		amd64 | i386 | x32) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=12" ;; 		*) extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-page=16" ;; 	esac; 	extraJemallocConfigureFlags="$extraJemallocConfigureFlags --with-lg-hugepage=21"; 	grep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; 	sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /usr/src/redis/deps/Makefile; 	grep -F "cd jemalloc && ./configure $extraJemallocConfigureFlags " /usr/src/redis/deps/Makefile; 		export RUST_DYN_CRT=1; 	export BUILD_TLS=yes; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		make -C /usr/src/redis/modules/redisjson get_source; 		sed -i 's/^RUST_FLAGS=$/RUST_FLAGS += -C target-feature=-crt-static/' /usr/src/redis/modules/redisjson/src/Makefile ; 		grep -E 'RUST_FLAGS' /usr/src/redis/modules/redisjson/src/Makefile; 	fi; 	make -C /usr/src/redis -j "$(nproc)" all; 	make -C /usr/src/redis install; 	make -C /usr/src/redis distclean; 	rm -r /usr/src/redis; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .redis-rundeps $runDeps; 	if [ "$BUILD_WITH_MODULES" = "yes" ]; then 		apk del --no-network .module-build-deps; 	fi; 	apk del --no-network .build-deps; 	rm -rf ~/.cache ~/.gitconfig; 		redis-cli --version; 	redis-server --version; # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
-# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.8.tar.gz REDIS_DOWNLOAD_SHA=540ea095ead87cf9eb1cfd3788287a16c180e95997bdda7cfebca106d9f5284d
+# Sat, 05 Dec 2026 09:59:06 GMT
+# ARGS: REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.9.tar.gz REDIS_DOWNLOAD_SHA=384765acf473928d39f47fa29e6bc55a8fb13d4a8f5a29277e3d96db7e074d09
 RUN mkdir /data && chown redis:redis /data # buildkit
-# Wed, 11 Nov 2026 21:22:45 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 VOLUME [/data]
-# Wed, 11 Nov 2026 21:22:45 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 WORKDIR /data
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 EXPOSE map[6379/tcp:{}]
-# Wed, 11 Nov 2026 21:22:46 GMT
+# Sat, 05 Dec 2026 09:59:06 GMT
 CMD ["redis-server"]
 ```
 
@@ -64838,53 +66066,53 @@ CMD ["redis-server"]
 		Last Modified: Sun, 08 Nov 2026 12:39:00 GMT  
 		Size: 3.5 MB (3512926 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a865ef8c7403f058dea03d9e7bb79ef79eb45aeb82d6014f164af1380ebe6ff0`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 950.0 B  
+	-	`sha256:7088e0fdea08925c61794e2664a31d5c3a28a3421b7747848c4e679280ebf8af`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 952.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a0d0950887fdd480f11b927b3e00014406612cbf2611fd583c2b585a38d796`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 200.4 KB (200426 bytes)  
+	-	`sha256:c6bdca3dcc5546f8f93663411d44ad3f44be6819736e2d440deb87d08491a1fd`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 200.4 KB (200440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:adbc4db508892487f77a321354a0ffac3b8ae845b4f2d2f0ba84c6849637c09d`  
-		Last Modified: Wed, 11 Nov 2026 21:23:48 GMT  
-		Size: 14.1 MB (14077884 bytes)  
+	-	`sha256:73ea50c9d065bddecc183e66b01b2f95009174d39d3aa808843676da1a894923`  
+		Last Modified: Sat, 05 Dec 2026 10:00:19 GMT  
+		Size: 16.2 MB (16223080 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df39f41be667d55242d5d77565ac83d9077b459af13b38847816cab59f88603`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 100.0 B  
+	-	`sha256:359fa6a56a35180cb757fb8ad622887580032fb3cd28ea3e56e5be5ea2b05eae`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 99.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8f7aee57fa4ce6b115539ea11709e52e6b59dad0a04be6c8089bf0dcf686d5cc`  
-		Last Modified: Wed, 11 Nov 2026 21:23:47 GMT  
-		Size: 2.1 KB (2107 bytes)  
+	-	`sha256:8d17212d2ee6fdc63d51c9311053c01916f28d00cc83766e814cef3d8654c16b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:18 GMT  
+		Size: 2.2 KB (2186 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redis:alpine3.22` - unknown; unknown
 
 ```console
-$ docker pull redis@sha256:eab6b308cc3141ed750957ba2cfb003634d7b218053ebbd7ed6642e9d276bdd2
+$ docker pull redis@sha256:94f405cb86f595024c8faacc92df0ce8d0dabf61bc99b558bb388fab4c84b7d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **496.9 KB (496891 bytes)**  
+-	Total Size: **496.9 KB (496894 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5443277c15e8bfa2afc65c0b082682b8733e26e24c3e72ba35fbb25cb1f7e09b`
+-	Image ID: `sha256:b0ccf36b90b38bfcb12a928f7e2db76d70e06cb58f5cc3395e29fa9dd4f934aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a49203f497d1d0e899d37f760dbbc31a0c7a18692bbf16a1f0b57cd034009c76`  
-		Last Modified: Wed, 11 Nov 2026 21:23:46 GMT  
-		Size: 466.4 KB (466440 bytes)  
+	-	`sha256:cc4bf913ba8ca86cdf479935eab8270ab9c0fc56e1b65e658e66251e44d7a08b`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 466.4 KB (466446 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:23db3cc99aaa60a4f4f9a30fac9b8bd8100e9255d072dc99d856e78b74278245`  
-		Last Modified: Wed, 11 Nov 2026 21:23:45 GMT  
-		Size: 30.5 KB (30451 bytes)  
+	-	`sha256:4e320c69c4b0df6bef3abcef1389d464b4c6381c149af43d01a30d1e136125a3`  
+		Last Modified: Sat, 05 Dec 2026 10:00:16 GMT  
+		Size: 30.4 KB (30448 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `redis:alpine3.22` - linux; s390x
