@@ -22,7 +22,7 @@
 ## `memcached:1`
 
 ```console
-$ docker pull memcached@sha256:b18278b4d0cd4316627808ca5cef85060c13a3122fd8acb1db7a0e5888cc182b
+$ docker pull memcached@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -507,42 +507,42 @@ $ docker pull memcached@sha256:1e88083c5d621ff9042da043dada5ba02054fd7e4d9c589ba
 ### `memcached:1` - linux; ppc64le
 
 ```console
-$ docker pull memcached@sha256:a602390d6aa03f00e8de8289d9ec867ab894d81996f26458eba0ea75b6cbcc1c
+$ docker pull memcached@sha256:cd1f82e51f71e459a6674f41798cdb50e1f83cba2cd5cdbf75aa3200524c8073
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **36.2 MB (36224406 bytes)**  
+-	Total Size: **62.4 MB (62394705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd6865b6573bafa76b53145da202779723af72cf6729aad843c116ab4a096d4d`
+-	Image ID: `sha256:049bc03d353856aad072f9038fcea3afce398357835cfedb0f09ed4e0c280dc7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:28:44 GMT
+# Sat, 05 Dec 2026 03:25:18 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Tue, 24 Nov 2026 04:28:51 GMT
+# Sat, 05 Dec 2026 03:25:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Tue, 24 Nov 2026 04:32:00 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Tue, 24 Nov 2026 04:32:01 GMT
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:00:27 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 USER memcache
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 EXPOSE map[11211/tcp:{}]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 CMD ["memcached"]
 ```
 
@@ -551,90 +551,90 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b988998d1b2874de4249dfedaddcd2c7162040443b9397ca859c2e9c5a944c7c`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 1.1 KB (1108 bytes)  
+	-	`sha256:9c5cbdc56841cd7c4ec7a1963a48fee38a8e2976867df8cfac03f1ee31958861`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c623467254ea58a849bdfbe68cd1e8ffc0ffbb5cd141f38b781982dbef0a9544`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 170.4 KB (170436 bytes)  
+	-	`sha256:4fe5e24384e8642c08299f2ffa254ede83323e4f25969f74c1745d18d501f3c6`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 170.5 KB (170453 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:458076179cacbf351db857493f15543be474e6a515306f9e136c740f9403494b`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.4 MB (2399820 bytes)  
+	-	`sha256:3e112752072874bd5ef89ce2e0e241490fdef6c94995a9ddb0dc0876aaa2507e`  
+		Last Modified: Sat, 05 Dec 2026 04:00:51 GMT  
+		Size: 28.6 MB (28570099 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54e22ddec44426a7040b184a662eefe70fa01bb710fd2aac11241bd723cbdb06`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 281.0 B  
+	-	`sha256:5b45daf1cedff15eddd63ac7df5d31399965031f20ee52b9a7419a29ef319088`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:29cc6f28b0dbc96b7925f467d55b572e512cd19c7fc74b02eaf4919cd102bdbe`  
-		Last Modified: Tue, 24 Nov 2026 04:32:15 GMT  
+	-	`sha256:cca56dd7ae4ce5b96b0e45e7669b7a0030abc8622bccaab40ba752c12904ea0d`  
+		Last Modified: Sat, 05 Dec 2026 04:00:52 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:cc399a264ddebdcb81cba43c36356608e501d7faa5da95807473a1f51dbbc04a
+$ docker pull memcached@sha256:1bde2fd7d08bf90742a7c424ea4062624727e07e2527894809af173e47bfeec9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2040188 bytes)**  
+-	Total Size: **2.0 MB (2040264 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ef950347a24ea78081b2fa78b6ae0c3a8b563870b21da47c992c5eefc2ebc4d`
+-	Image ID: `sha256:3b351ab3ed72b7f650440dc870df9dc5311013a8281bd912b4be90eccee67bc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffae7d1fd6c1477cccd326e8c8eb5b166a5638df50a7e9237c0366cb6447e2a9`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.0 MB (2017961 bytes)  
+	-	`sha256:03eeb890fca6fcbfa7c5dcabfaddfe8b8db3cb8e035d31da12331f59c7b44258`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 2.0 MB (2017967 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fbe12c2390e8c6e01fdb916debdc7bb7d0e2ed7838f7eb690308bac4bce00492`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:26a3298576834d5e94d2855c72eff730733ab19c90bd243cc8bf70817fab0bf9`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 22.3 KB (22297 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:1` - linux; riscv64
 
 ```console
-$ docker pull memcached@sha256:a72cdc16790776d51120b22dbffdc3886255ed56c0b90bc13eb9184c14310780
+$ docker pull memcached@sha256:cc25c12c75022d07dbe7b86f53aa09d650171b2a04008f4148d11c9de2b40f00
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **30.7 MB (30681702 bytes)**  
+-	Total Size: **33.4 MB (33362745 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ad65519ea29ed26ec822a0311c84b1de592af7c2a952c2e0685cd8ae1c1d15c`
+-	Image ID: `sha256:99ca546e432dfd4d7bbfbd7c02c6825ac1eb113def227b9fda60914fd6f41636`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
-# Wed, 25 Nov 2026 01:45:34 GMT
+# Sat, 05 Dec 2026 04:03:28 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Wed, 25 Nov 2026 01:46:16 GMT
+# Sat, 05 Dec 2026 04:04:10 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Wed, 25 Nov 2026 02:19:07 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:36:37 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 USER memcache
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 EXPOSE map[11211/tcp:{}]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 CMD ["memcached"]
 ```
 
@@ -643,49 +643,49 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
 		Size: 28.3 MB (28333648 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d82221534e39b0cd3ddea28c8982254cd5db77540dea35805149cc3e370ff31`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 1.1 KB (1109 bytes)  
+	-	`sha256:caec8ff0d26ae86b39b2b65014a90eb26d60f8780c155ae13b52970b4e364edb`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39173649c751debe7a16c7152d007020c222c533cd57fe3a821a4c344c490320`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 133.2 KB (133157 bytes)  
+	-	`sha256:1b25eddf729b32848b10b59184901fb53050293d3836c56a81c678697a283e39`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 133.2 KB (133168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed70f7b7b5c56f63b2c0210cbcb0d58e6a0cc3633683ccf7b9fcb194958b6126`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
-		Size: 2.2 MB (2213382 bytes)  
+	-	`sha256:ab6c1cff29fbce415b19005848999b8de7e895d66c8d9cac3d1f0d1dbda419b7`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 4.9 MB (4894417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:451930ad5f9c210de25e35f4af1aed95fd4b12ba196abec22accaa73b9096fc1`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 284.0 B  
+	-	`sha256:61db29bbaebb8cfa67d9722ef1027c3fce5f6cc83d5050055414cedc369bbd90`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8dd6419dd06a1b6ffbb7b466732d9a9854342e23273dc8bf9661e027e77ce8c8`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
+	-	`sha256:df5b0d3fe6562157a3dd39ce6ba052db1e0eb7bc4844190d93300ea557e2a66f`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:28e061d6e836dccc1f0ba502b27bb128c51bb1ac12810aa7489d0001fc635e0a
+$ docker pull memcached@sha256:a529552a7197b631a07a0109116795d9155888764d4d1b8d3cbb397a17eb466f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2030551 bytes)**  
+-	Total Size: **2.0 MB (2030625 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a2193466244e58106e3478b34c13f04f7490f7b4d255a6edb1911e59ea20a83`
+-	Image ID: `sha256:707e366330039dc976468055e765cc7069dd23bd6769008361f78da3784b2540`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:362eec74f446f16459c6c323c9239ce89ea4c0d1b1b28504ac141fa8a5552f1a`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 2.0 MB (2008324 bytes)  
+	-	`sha256:3296585efc55c3acddada9026c09d6ad133d18d46f66bbf48b4f125326f55bca`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 2.0 MB (2008330 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:603fd0f75820dea24c9ae4438a7f3b77311cad050c6cbf98ea814d5fbf858f10`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:e2bb4389b1d089ea7794bafd84320ad2004ac7f41173e51815222119888dc239`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 22.3 KB (22295 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:1` - linux; s390x
@@ -783,7 +783,7 @@ $ docker pull memcached@sha256:eb528dd14a53bfc9a6d15bdda29bfffb614a2a6911967c55b
 ## `memcached:1-alpine`
 
 ```console
-$ docker pull memcached@sha256:e0f3081dca7fd76731e5276a55b5f06746f91886a068f1fbcc0c83c0d616292c
+$ docker pull memcached@sha256:2b1de6807b41db34b16c9c51941253c14c5058cbdaea22b8d7758cbb3753deb5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1274,94 +1274,94 @@ $ docker pull memcached@sha256:6cc0e22fa98461ae963edc998dcb8bed9bc90286e46090ec5
 ### `memcached:1-alpine` - linux; ppc64le
 
 ```console
-$ docker pull memcached@sha256:8a2bc458dc90b9a052857c25d88c5b516599ff5e67d72239c33b7681761d4fba
+$ docker pull memcached@sha256:5351d0ad023225757af33c92504f03346d0c6f2d1723314122ab1c4dbdc91759
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.0 MB (6013134 bytes)**  
+-	Total Size: **6.1 MB (6082912 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:36682c2ca6810176b0e8d4159856a26599d6d0c10cc2a09b6b9231417e2aaffe`
+-	Image ID: `sha256:1a8209b1fd71b051a4b68049539f3ae21cc9734edbc9343b6c0653d0d9bb3616`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:43:48 GMT
-ADD alpine-minirootfs-3.24.4-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:43:48 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:33:36 GMT
+# Sat, 05 Dec 2026 03:25:31 GMT
 RUN set -eux; 	addgroup -g 11211 memcache; 	adduser -D -u 11211 -G memcache memcache # buildkit
-# Thu, 05 Nov 2026 21:33:37 GMT
+# Sat, 05 Dec 2026 03:25:38 GMT
 RUN apk add --no-cache libsasl # buildkit
-# Thu, 05 Nov 2026 21:36:29 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Thu, 05 Nov 2026 21:36:29 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Thu, 05 Nov 2026 21:36:29 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Thu, 05 Nov 2026 21:36:29 GMT
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 03:48:48 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		ca-certificates 		coreutils 		cyrus-sasl-dev 		dpkg-dev dpkg 		gcc 		libc-dev 		libevent-dev 		linux-headers 		make 		openssl 		openssl-dev 		perl 		perl-io-socket-ssl 		perl-utils 	; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		make test PARALLEL="$nproc" || make test; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .memcached-rundeps $runDeps; 	apk del --no-network .build-deps; 		memcached -V # buildkit
-# Thu, 05 Nov 2026 21:36:29 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 USER memcache
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 EXPOSE map[11211/tcp:{}]
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 CMD ["memcached"]
 ```
 
 -	Layers:
-	-	`sha256:63173c91ecfa1a1b450c7163702444fba0c00b8e569a0f194cae56e03a995608`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 3.8 MB (3821920 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:156126366920d60fd8a8106a96980f2ab2db8f951c53fbf8a1854dfaaaac4c0c`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 952.0 B  
+	-	`sha256:d738c8a0768cbbd59f0fc8f30523e128256473b5a9d121499b502aa34232757f`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 959.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ffb93e587b784ec833af11ebab3ac570e4402d47bb2abaae01d43186f4c3e7b`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 126.3 KB (126261 bytes)  
+	-	`sha256:ab47cf2f63c36142d17b40b2b6e0ccd6b07e0ca8b8e93e4ee073009877abacbb`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 126.3 KB (126267 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:333c1248c93b4e6b8a9de4fe416f334f86b86c3596f2ff74299e22e8cd4a1c5d`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 2.1 MB (2063597 bytes)  
+	-	`sha256:b5d7d343e440323caa25d3ee430865294efbed8a6ac830e58240e5d45acb7691`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 2.1 MB (2118067 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:629a8440eb748bfaa01e51c02b3dc1e8ab1459aaf9db8ab6ebd453351f6d05bb`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 282.0 B  
+	-	`sha256:97f5923c55116209ba2b62969f13fd99c7c1cffdd76e737e923542d973749f17`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 280.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aff77b814681dfa5dcb11c8abc31a14802ac7f74983c29390ec95486e99a086`  
-		Last Modified: Thu, 05 Nov 2026 21:37:10 GMT  
+	-	`sha256:74d8e500a21889bf314afbaabe8d3e8f4be1be6b97e64c31196013cdfa0836e4`  
+		Last Modified: Sat, 05 Dec 2026 03:49:04 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1-alpine` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:5d8c0e4a8f2e2e3e659d4308b93c5566dd8ae84633c35558c1db47ff2d1ca7b0
+$ docker pull memcached@sha256:d23d083eac7171b004e4eed0d432bcb4886d6a2736e75b98c2d7268f01a79212
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **114.9 KB (114909 bytes)**  
+-	Total Size: **114.9 KB (114911 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cdd19ce149dee775c2dcb51401df3e6e7fdc1806b220a09e5b2590357e85b5cd`
+-	Image ID: `sha256:4dd8544173803bd1c2a308e16450e1bb47f3d5450ad93deaeb9cec3db399f2f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:487d711e089796e51bac90b572a0b07bbf18e6a86352749cbb002c8b08c865ec`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 94.3 KB (94304 bytes)  
+	-	`sha256:2809a792f015fd3bb52b815c6bdfe01c570a0b4fde60b8d1090b3ea499a0819c`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 94.3 KB (94306 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e4aa71a818694dda22327b106e1cd7adc9bb98bc237b37f25b58d697cc57233f`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
+	-	`sha256:7a48a2b4b00fba045893e669a1e13bd510179b29a3dac03529030d60f157d8bc`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
 		Size: 20.6 KB (20605 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1556,11 +1556,11 @@ $ docker pull memcached@sha256:04e0c7c448a5ba2b417da908cafc0ad98c56212df4590eba1
 ## `memcached:1-alpine3.25`
 
 ```console
-$ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcbdf5aa802ea94de1
+$ docker pull memcached@sha256:f25ece104a4d5f334fcc206ac30475414415b6a2944294f987b71810719585fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -1570,6 +1570,8 @@ $ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcb
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -2040,6 +2042,100 @@ $ docker pull memcached@sha256:6cc0e22fa98461ae963edc998dcb8bed9bc90286e46090ec5
 		Size: 20.5 KB (20473 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `memcached:1-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull memcached@sha256:5351d0ad023225757af33c92504f03346d0c6f2d1723314122ab1c4dbdc91759
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.1 MB (6082912 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1a8209b1fd71b051a4b68049539f3ae21cc9734edbc9343b6c0653d0d9bb3616`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["memcached"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 03:25:31 GMT
+RUN set -eux; 	addgroup -g 11211 memcache; 	adduser -D -u 11211 -G memcache memcache # buildkit
+# Sat, 05 Dec 2026 03:25:38 GMT
+RUN apk add --no-cache libsasl # buildkit
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 03:48:48 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		ca-certificates 		coreutils 		cyrus-sasl-dev 		dpkg-dev dpkg 		gcc 		libc-dev 		libevent-dev 		linux-headers 		make 		openssl 		openssl-dev 		perl 		perl-io-socket-ssl 		perl-utils 	; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		make test PARALLEL="$nproc" || make test; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .memcached-rundeps $runDeps; 	apk del --no-network .build-deps; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 03:48:49 GMT
+USER memcache
+# Sat, 05 Dec 2026 03:48:49 GMT
+EXPOSE map[11211/tcp:{}]
+# Sat, 05 Dec 2026 03:48:49 GMT
+CMD ["memcached"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d738c8a0768cbbd59f0fc8f30523e128256473b5a9d121499b502aa34232757f`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 959.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ab47cf2f63c36142d17b40b2b6e0ccd6b07e0ca8b8e93e4ee073009877abacbb`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 126.3 KB (126267 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b5d7d343e440323caa25d3ee430865294efbed8a6ac830e58240e5d45acb7691`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 2.1 MB (2118067 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:97f5923c55116209ba2b62969f13fd99c7c1cffdd76e737e923542d973749f17`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 280.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:74d8e500a21889bf314afbaabe8d3e8f4be1be6b97e64c31196013cdfa0836e4`  
+		Last Modified: Sat, 05 Dec 2026 03:49:04 GMT  
+		Size: 122.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `memcached:1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull memcached@sha256:d23d083eac7171b004e4eed0d432bcb4886d6a2736e75b98c2d7268f01a79212
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **114.9 KB (114911 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4dd8544173803bd1c2a308e16450e1bb47f3d5450ad93deaeb9cec3db399f2f5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:2809a792f015fd3bb52b815c6bdfe01c570a0b4fde60b8d1090b3ea499a0819c`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 94.3 KB (94306 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7a48a2b4b00fba045893e669a1e13bd510179b29a3dac03529030d60f157d8bc`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 20.6 KB (20605 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `memcached:1-alpine3.25` - linux; s390x
 
 ```console
@@ -2137,7 +2233,7 @@ $ docker pull memcached@sha256:04e0c7c448a5ba2b417da908cafc0ad98c56212df4590eba1
 ## `memcached:1-trixie`
 
 ```console
-$ docker pull memcached@sha256:b18278b4d0cd4316627808ca5cef85060c13a3122fd8acb1db7a0e5888cc182b
+$ docker pull memcached@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2622,42 +2718,42 @@ $ docker pull memcached@sha256:1e88083c5d621ff9042da043dada5ba02054fd7e4d9c589ba
 ### `memcached:1-trixie` - linux; ppc64le
 
 ```console
-$ docker pull memcached@sha256:a602390d6aa03f00e8de8289d9ec867ab894d81996f26458eba0ea75b6cbcc1c
+$ docker pull memcached@sha256:cd1f82e51f71e459a6674f41798cdb50e1f83cba2cd5cdbf75aa3200524c8073
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **36.2 MB (36224406 bytes)**  
+-	Total Size: **62.4 MB (62394705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd6865b6573bafa76b53145da202779723af72cf6729aad843c116ab4a096d4d`
+-	Image ID: `sha256:049bc03d353856aad072f9038fcea3afce398357835cfedb0f09ed4e0c280dc7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:28:44 GMT
+# Sat, 05 Dec 2026 03:25:18 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Tue, 24 Nov 2026 04:28:51 GMT
+# Sat, 05 Dec 2026 03:25:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Tue, 24 Nov 2026 04:32:00 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Tue, 24 Nov 2026 04:32:01 GMT
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:00:27 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 USER memcache
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 EXPOSE map[11211/tcp:{}]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 CMD ["memcached"]
 ```
 
@@ -2666,90 +2762,90 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b988998d1b2874de4249dfedaddcd2c7162040443b9397ca859c2e9c5a944c7c`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 1.1 KB (1108 bytes)  
+	-	`sha256:9c5cbdc56841cd7c4ec7a1963a48fee38a8e2976867df8cfac03f1ee31958861`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c623467254ea58a849bdfbe68cd1e8ffc0ffbb5cd141f38b781982dbef0a9544`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 170.4 KB (170436 bytes)  
+	-	`sha256:4fe5e24384e8642c08299f2ffa254ede83323e4f25969f74c1745d18d501f3c6`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 170.5 KB (170453 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:458076179cacbf351db857493f15543be474e6a515306f9e136c740f9403494b`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.4 MB (2399820 bytes)  
+	-	`sha256:3e112752072874bd5ef89ce2e0e241490fdef6c94995a9ddb0dc0876aaa2507e`  
+		Last Modified: Sat, 05 Dec 2026 04:00:51 GMT  
+		Size: 28.6 MB (28570099 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54e22ddec44426a7040b184a662eefe70fa01bb710fd2aac11241bd723cbdb06`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 281.0 B  
+	-	`sha256:5b45daf1cedff15eddd63ac7df5d31399965031f20ee52b9a7419a29ef319088`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:29cc6f28b0dbc96b7925f467d55b572e512cd19c7fc74b02eaf4919cd102bdbe`  
-		Last Modified: Tue, 24 Nov 2026 04:32:15 GMT  
+	-	`sha256:cca56dd7ae4ce5b96b0e45e7669b7a0030abc8622bccaab40ba752c12904ea0d`  
+		Last Modified: Sat, 05 Dec 2026 04:00:52 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1-trixie` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:cc399a264ddebdcb81cba43c36356608e501d7faa5da95807473a1f51dbbc04a
+$ docker pull memcached@sha256:1bde2fd7d08bf90742a7c424ea4062624727e07e2527894809af173e47bfeec9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2040188 bytes)**  
+-	Total Size: **2.0 MB (2040264 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ef950347a24ea78081b2fa78b6ae0c3a8b563870b21da47c992c5eefc2ebc4d`
+-	Image ID: `sha256:3b351ab3ed72b7f650440dc870df9dc5311013a8281bd912b4be90eccee67bc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffae7d1fd6c1477cccd326e8c8eb5b166a5638df50a7e9237c0366cb6447e2a9`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.0 MB (2017961 bytes)  
+	-	`sha256:03eeb890fca6fcbfa7c5dcabfaddfe8b8db3cb8e035d31da12331f59c7b44258`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 2.0 MB (2017967 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fbe12c2390e8c6e01fdb916debdc7bb7d0e2ed7838f7eb690308bac4bce00492`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:26a3298576834d5e94d2855c72eff730733ab19c90bd243cc8bf70817fab0bf9`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 22.3 KB (22297 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:1-trixie` - linux; riscv64
 
 ```console
-$ docker pull memcached@sha256:a72cdc16790776d51120b22dbffdc3886255ed56c0b90bc13eb9184c14310780
+$ docker pull memcached@sha256:cc25c12c75022d07dbe7b86f53aa09d650171b2a04008f4148d11c9de2b40f00
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **30.7 MB (30681702 bytes)**  
+-	Total Size: **33.4 MB (33362745 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ad65519ea29ed26ec822a0311c84b1de592af7c2a952c2e0685cd8ae1c1d15c`
+-	Image ID: `sha256:99ca546e432dfd4d7bbfbd7c02c6825ac1eb113def227b9fda60914fd6f41636`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
-# Wed, 25 Nov 2026 01:45:34 GMT
+# Sat, 05 Dec 2026 04:03:28 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Wed, 25 Nov 2026 01:46:16 GMT
+# Sat, 05 Dec 2026 04:04:10 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Wed, 25 Nov 2026 02:19:07 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:36:37 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 USER memcache
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 EXPOSE map[11211/tcp:{}]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 CMD ["memcached"]
 ```
 
@@ -2758,49 +2854,49 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
 		Size: 28.3 MB (28333648 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d82221534e39b0cd3ddea28c8982254cd5db77540dea35805149cc3e370ff31`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 1.1 KB (1109 bytes)  
+	-	`sha256:caec8ff0d26ae86b39b2b65014a90eb26d60f8780c155ae13b52970b4e364edb`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39173649c751debe7a16c7152d007020c222c533cd57fe3a821a4c344c490320`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 133.2 KB (133157 bytes)  
+	-	`sha256:1b25eddf729b32848b10b59184901fb53050293d3836c56a81c678697a283e39`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 133.2 KB (133168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed70f7b7b5c56f63b2c0210cbcb0d58e6a0cc3633683ccf7b9fcb194958b6126`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
-		Size: 2.2 MB (2213382 bytes)  
+	-	`sha256:ab6c1cff29fbce415b19005848999b8de7e895d66c8d9cac3d1f0d1dbda419b7`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 4.9 MB (4894417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:451930ad5f9c210de25e35f4af1aed95fd4b12ba196abec22accaa73b9096fc1`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 284.0 B  
+	-	`sha256:61db29bbaebb8cfa67d9722ef1027c3fce5f6cc83d5050055414cedc369bbd90`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8dd6419dd06a1b6ffbb7b466732d9a9854342e23273dc8bf9661e027e77ce8c8`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
+	-	`sha256:df5b0d3fe6562157a3dd39ce6ba052db1e0eb7bc4844190d93300ea557e2a66f`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1-trixie` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:28e061d6e836dccc1f0ba502b27bb128c51bb1ac12810aa7489d0001fc635e0a
+$ docker pull memcached@sha256:a529552a7197b631a07a0109116795d9155888764d4d1b8d3cbb397a17eb466f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2030551 bytes)**  
+-	Total Size: **2.0 MB (2030625 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a2193466244e58106e3478b34c13f04f7490f7b4d255a6edb1911e59ea20a83`
+-	Image ID: `sha256:707e366330039dc976468055e765cc7069dd23bd6769008361f78da3784b2540`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:362eec74f446f16459c6c323c9239ce89ea4c0d1b1b28504ac141fa8a5552f1a`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 2.0 MB (2008324 bytes)  
+	-	`sha256:3296585efc55c3acddada9026c09d6ad133d18d46f66bbf48b4f125326f55bca`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 2.0 MB (2008330 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:603fd0f75820dea24c9ae4438a7f3b77311cad050c6cbf98ea814d5fbf858f10`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:e2bb4389b1d089ea7794bafd84320ad2004ac7f41173e51815222119888dc239`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 22.3 KB (22295 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:1-trixie` - linux; s390x
@@ -2898,7 +2994,7 @@ $ docker pull memcached@sha256:eb528dd14a53bfc9a6d15bdda29bfffb614a2a6911967c55b
 ## `memcached:1.6`
 
 ```console
-$ docker pull memcached@sha256:b18278b4d0cd4316627808ca5cef85060c13a3122fd8acb1db7a0e5888cc182b
+$ docker pull memcached@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3383,42 +3479,42 @@ $ docker pull memcached@sha256:1e88083c5d621ff9042da043dada5ba02054fd7e4d9c589ba
 ### `memcached:1.6` - linux; ppc64le
 
 ```console
-$ docker pull memcached@sha256:a602390d6aa03f00e8de8289d9ec867ab894d81996f26458eba0ea75b6cbcc1c
+$ docker pull memcached@sha256:cd1f82e51f71e459a6674f41798cdb50e1f83cba2cd5cdbf75aa3200524c8073
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **36.2 MB (36224406 bytes)**  
+-	Total Size: **62.4 MB (62394705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd6865b6573bafa76b53145da202779723af72cf6729aad843c116ab4a096d4d`
+-	Image ID: `sha256:049bc03d353856aad072f9038fcea3afce398357835cfedb0f09ed4e0c280dc7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:28:44 GMT
+# Sat, 05 Dec 2026 03:25:18 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Tue, 24 Nov 2026 04:28:51 GMT
+# Sat, 05 Dec 2026 03:25:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Tue, 24 Nov 2026 04:32:00 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Tue, 24 Nov 2026 04:32:01 GMT
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:00:27 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 USER memcache
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 EXPOSE map[11211/tcp:{}]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 CMD ["memcached"]
 ```
 
@@ -3427,90 +3523,90 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b988998d1b2874de4249dfedaddcd2c7162040443b9397ca859c2e9c5a944c7c`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 1.1 KB (1108 bytes)  
+	-	`sha256:9c5cbdc56841cd7c4ec7a1963a48fee38a8e2976867df8cfac03f1ee31958861`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c623467254ea58a849bdfbe68cd1e8ffc0ffbb5cd141f38b781982dbef0a9544`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 170.4 KB (170436 bytes)  
+	-	`sha256:4fe5e24384e8642c08299f2ffa254ede83323e4f25969f74c1745d18d501f3c6`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 170.5 KB (170453 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:458076179cacbf351db857493f15543be474e6a515306f9e136c740f9403494b`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.4 MB (2399820 bytes)  
+	-	`sha256:3e112752072874bd5ef89ce2e0e241490fdef6c94995a9ddb0dc0876aaa2507e`  
+		Last Modified: Sat, 05 Dec 2026 04:00:51 GMT  
+		Size: 28.6 MB (28570099 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54e22ddec44426a7040b184a662eefe70fa01bb710fd2aac11241bd723cbdb06`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 281.0 B  
+	-	`sha256:5b45daf1cedff15eddd63ac7df5d31399965031f20ee52b9a7419a29ef319088`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:29cc6f28b0dbc96b7925f467d55b572e512cd19c7fc74b02eaf4919cd102bdbe`  
-		Last Modified: Tue, 24 Nov 2026 04:32:15 GMT  
+	-	`sha256:cca56dd7ae4ce5b96b0e45e7669b7a0030abc8622bccaab40ba752c12904ea0d`  
+		Last Modified: Sat, 05 Dec 2026 04:00:52 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1.6` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:cc399a264ddebdcb81cba43c36356608e501d7faa5da95807473a1f51dbbc04a
+$ docker pull memcached@sha256:1bde2fd7d08bf90742a7c424ea4062624727e07e2527894809af173e47bfeec9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2040188 bytes)**  
+-	Total Size: **2.0 MB (2040264 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ef950347a24ea78081b2fa78b6ae0c3a8b563870b21da47c992c5eefc2ebc4d`
+-	Image ID: `sha256:3b351ab3ed72b7f650440dc870df9dc5311013a8281bd912b4be90eccee67bc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffae7d1fd6c1477cccd326e8c8eb5b166a5638df50a7e9237c0366cb6447e2a9`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.0 MB (2017961 bytes)  
+	-	`sha256:03eeb890fca6fcbfa7c5dcabfaddfe8b8db3cb8e035d31da12331f59c7b44258`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 2.0 MB (2017967 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fbe12c2390e8c6e01fdb916debdc7bb7d0e2ed7838f7eb690308bac4bce00492`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:26a3298576834d5e94d2855c72eff730733ab19c90bd243cc8bf70817fab0bf9`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 22.3 KB (22297 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:1.6` - linux; riscv64
 
 ```console
-$ docker pull memcached@sha256:a72cdc16790776d51120b22dbffdc3886255ed56c0b90bc13eb9184c14310780
+$ docker pull memcached@sha256:cc25c12c75022d07dbe7b86f53aa09d650171b2a04008f4148d11c9de2b40f00
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **30.7 MB (30681702 bytes)**  
+-	Total Size: **33.4 MB (33362745 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ad65519ea29ed26ec822a0311c84b1de592af7c2a952c2e0685cd8ae1c1d15c`
+-	Image ID: `sha256:99ca546e432dfd4d7bbfbd7c02c6825ac1eb113def227b9fda60914fd6f41636`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
-# Wed, 25 Nov 2026 01:45:34 GMT
+# Sat, 05 Dec 2026 04:03:28 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Wed, 25 Nov 2026 01:46:16 GMT
+# Sat, 05 Dec 2026 04:04:10 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Wed, 25 Nov 2026 02:19:07 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:36:37 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 USER memcache
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 EXPOSE map[11211/tcp:{}]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 CMD ["memcached"]
 ```
 
@@ -3519,49 +3615,49 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
 		Size: 28.3 MB (28333648 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d82221534e39b0cd3ddea28c8982254cd5db77540dea35805149cc3e370ff31`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 1.1 KB (1109 bytes)  
+	-	`sha256:caec8ff0d26ae86b39b2b65014a90eb26d60f8780c155ae13b52970b4e364edb`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39173649c751debe7a16c7152d007020c222c533cd57fe3a821a4c344c490320`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 133.2 KB (133157 bytes)  
+	-	`sha256:1b25eddf729b32848b10b59184901fb53050293d3836c56a81c678697a283e39`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 133.2 KB (133168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed70f7b7b5c56f63b2c0210cbcb0d58e6a0cc3633683ccf7b9fcb194958b6126`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
-		Size: 2.2 MB (2213382 bytes)  
+	-	`sha256:ab6c1cff29fbce415b19005848999b8de7e895d66c8d9cac3d1f0d1dbda419b7`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 4.9 MB (4894417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:451930ad5f9c210de25e35f4af1aed95fd4b12ba196abec22accaa73b9096fc1`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 284.0 B  
+	-	`sha256:61db29bbaebb8cfa67d9722ef1027c3fce5f6cc83d5050055414cedc369bbd90`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8dd6419dd06a1b6ffbb7b466732d9a9854342e23273dc8bf9661e027e77ce8c8`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
+	-	`sha256:df5b0d3fe6562157a3dd39ce6ba052db1e0eb7bc4844190d93300ea557e2a66f`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1.6` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:28e061d6e836dccc1f0ba502b27bb128c51bb1ac12810aa7489d0001fc635e0a
+$ docker pull memcached@sha256:a529552a7197b631a07a0109116795d9155888764d4d1b8d3cbb397a17eb466f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2030551 bytes)**  
+-	Total Size: **2.0 MB (2030625 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a2193466244e58106e3478b34c13f04f7490f7b4d255a6edb1911e59ea20a83`
+-	Image ID: `sha256:707e366330039dc976468055e765cc7069dd23bd6769008361f78da3784b2540`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:362eec74f446f16459c6c323c9239ce89ea4c0d1b1b28504ac141fa8a5552f1a`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 2.0 MB (2008324 bytes)  
+	-	`sha256:3296585efc55c3acddada9026c09d6ad133d18d46f66bbf48b4f125326f55bca`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 2.0 MB (2008330 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:603fd0f75820dea24c9ae4438a7f3b77311cad050c6cbf98ea814d5fbf858f10`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:e2bb4389b1d089ea7794bafd84320ad2004ac7f41173e51815222119888dc239`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 22.3 KB (22295 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:1.6` - linux; s390x
@@ -3659,7 +3755,7 @@ $ docker pull memcached@sha256:eb528dd14a53bfc9a6d15bdda29bfffb614a2a6911967c55b
 ## `memcached:1.6-alpine`
 
 ```console
-$ docker pull memcached@sha256:e0f3081dca7fd76731e5276a55b5f06746f91886a068f1fbcc0c83c0d616292c
+$ docker pull memcached@sha256:2b1de6807b41db34b16c9c51941253c14c5058cbdaea22b8d7758cbb3753deb5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4150,94 +4246,94 @@ $ docker pull memcached@sha256:6cc0e22fa98461ae963edc998dcb8bed9bc90286e46090ec5
 ### `memcached:1.6-alpine` - linux; ppc64le
 
 ```console
-$ docker pull memcached@sha256:8a2bc458dc90b9a052857c25d88c5b516599ff5e67d72239c33b7681761d4fba
+$ docker pull memcached@sha256:5351d0ad023225757af33c92504f03346d0c6f2d1723314122ab1c4dbdc91759
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.0 MB (6013134 bytes)**  
+-	Total Size: **6.1 MB (6082912 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:36682c2ca6810176b0e8d4159856a26599d6d0c10cc2a09b6b9231417e2aaffe`
+-	Image ID: `sha256:1a8209b1fd71b051a4b68049539f3ae21cc9734edbc9343b6c0653d0d9bb3616`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:43:48 GMT
-ADD alpine-minirootfs-3.24.4-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:43:48 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:33:36 GMT
+# Sat, 05 Dec 2026 03:25:31 GMT
 RUN set -eux; 	addgroup -g 11211 memcache; 	adduser -D -u 11211 -G memcache memcache # buildkit
-# Thu, 05 Nov 2026 21:33:37 GMT
+# Sat, 05 Dec 2026 03:25:38 GMT
 RUN apk add --no-cache libsasl # buildkit
-# Thu, 05 Nov 2026 21:36:29 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Thu, 05 Nov 2026 21:36:29 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Thu, 05 Nov 2026 21:36:29 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Thu, 05 Nov 2026 21:36:29 GMT
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 03:48:48 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		ca-certificates 		coreutils 		cyrus-sasl-dev 		dpkg-dev dpkg 		gcc 		libc-dev 		libevent-dev 		linux-headers 		make 		openssl 		openssl-dev 		perl 		perl-io-socket-ssl 		perl-utils 	; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		make test PARALLEL="$nproc" || make test; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .memcached-rundeps $runDeps; 	apk del --no-network .build-deps; 		memcached -V # buildkit
-# Thu, 05 Nov 2026 21:36:29 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 USER memcache
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 EXPOSE map[11211/tcp:{}]
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 CMD ["memcached"]
 ```
 
 -	Layers:
-	-	`sha256:63173c91ecfa1a1b450c7163702444fba0c00b8e569a0f194cae56e03a995608`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 3.8 MB (3821920 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:156126366920d60fd8a8106a96980f2ab2db8f951c53fbf8a1854dfaaaac4c0c`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 952.0 B  
+	-	`sha256:d738c8a0768cbbd59f0fc8f30523e128256473b5a9d121499b502aa34232757f`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 959.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ffb93e587b784ec833af11ebab3ac570e4402d47bb2abaae01d43186f4c3e7b`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 126.3 KB (126261 bytes)  
+	-	`sha256:ab47cf2f63c36142d17b40b2b6e0ccd6b07e0ca8b8e93e4ee073009877abacbb`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 126.3 KB (126267 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:333c1248c93b4e6b8a9de4fe416f334f86b86c3596f2ff74299e22e8cd4a1c5d`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 2.1 MB (2063597 bytes)  
+	-	`sha256:b5d7d343e440323caa25d3ee430865294efbed8a6ac830e58240e5d45acb7691`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 2.1 MB (2118067 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:629a8440eb748bfaa01e51c02b3dc1e8ab1459aaf9db8ab6ebd453351f6d05bb`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 282.0 B  
+	-	`sha256:97f5923c55116209ba2b62969f13fd99c7c1cffdd76e737e923542d973749f17`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 280.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aff77b814681dfa5dcb11c8abc31a14802ac7f74983c29390ec95486e99a086`  
-		Last Modified: Thu, 05 Nov 2026 21:37:10 GMT  
+	-	`sha256:74d8e500a21889bf314afbaabe8d3e8f4be1be6b97e64c31196013cdfa0836e4`  
+		Last Modified: Sat, 05 Dec 2026 03:49:04 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1.6-alpine` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:5d8c0e4a8f2e2e3e659d4308b93c5566dd8ae84633c35558c1db47ff2d1ca7b0
+$ docker pull memcached@sha256:d23d083eac7171b004e4eed0d432bcb4886d6a2736e75b98c2d7268f01a79212
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **114.9 KB (114909 bytes)**  
+-	Total Size: **114.9 KB (114911 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cdd19ce149dee775c2dcb51401df3e6e7fdc1806b220a09e5b2590357e85b5cd`
+-	Image ID: `sha256:4dd8544173803bd1c2a308e16450e1bb47f3d5450ad93deaeb9cec3db399f2f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:487d711e089796e51bac90b572a0b07bbf18e6a86352749cbb002c8b08c865ec`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 94.3 KB (94304 bytes)  
+	-	`sha256:2809a792f015fd3bb52b815c6bdfe01c570a0b4fde60b8d1090b3ea499a0819c`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 94.3 KB (94306 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e4aa71a818694dda22327b106e1cd7adc9bb98bc237b37f25b58d697cc57233f`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
+	-	`sha256:7a48a2b4b00fba045893e669a1e13bd510179b29a3dac03529030d60f157d8bc`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
 		Size: 20.6 KB (20605 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4432,11 +4528,11 @@ $ docker pull memcached@sha256:04e0c7c448a5ba2b417da908cafc0ad98c56212df4590eba1
 ## `memcached:1.6-alpine3.25`
 
 ```console
-$ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcbdf5aa802ea94de1
+$ docker pull memcached@sha256:f25ece104a4d5f334fcc206ac30475414415b6a2944294f987b71810719585fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -4446,6 +4542,8 @@ $ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcb
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -4916,6 +5014,100 @@ $ docker pull memcached@sha256:6cc0e22fa98461ae963edc998dcb8bed9bc90286e46090ec5
 		Size: 20.5 KB (20473 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `memcached:1.6-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull memcached@sha256:5351d0ad023225757af33c92504f03346d0c6f2d1723314122ab1c4dbdc91759
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.1 MB (6082912 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1a8209b1fd71b051a4b68049539f3ae21cc9734edbc9343b6c0653d0d9bb3616`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["memcached"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 03:25:31 GMT
+RUN set -eux; 	addgroup -g 11211 memcache; 	adduser -D -u 11211 -G memcache memcache # buildkit
+# Sat, 05 Dec 2026 03:25:38 GMT
+RUN apk add --no-cache libsasl # buildkit
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 03:48:48 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		ca-certificates 		coreutils 		cyrus-sasl-dev 		dpkg-dev dpkg 		gcc 		libc-dev 		libevent-dev 		linux-headers 		make 		openssl 		openssl-dev 		perl 		perl-io-socket-ssl 		perl-utils 	; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		make test PARALLEL="$nproc" || make test; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .memcached-rundeps $runDeps; 	apk del --no-network .build-deps; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 03:48:49 GMT
+USER memcache
+# Sat, 05 Dec 2026 03:48:49 GMT
+EXPOSE map[11211/tcp:{}]
+# Sat, 05 Dec 2026 03:48:49 GMT
+CMD ["memcached"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d738c8a0768cbbd59f0fc8f30523e128256473b5a9d121499b502aa34232757f`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 959.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ab47cf2f63c36142d17b40b2b6e0ccd6b07e0ca8b8e93e4ee073009877abacbb`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 126.3 KB (126267 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b5d7d343e440323caa25d3ee430865294efbed8a6ac830e58240e5d45acb7691`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 2.1 MB (2118067 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:97f5923c55116209ba2b62969f13fd99c7c1cffdd76e737e923542d973749f17`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 280.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:74d8e500a21889bf314afbaabe8d3e8f4be1be6b97e64c31196013cdfa0836e4`  
+		Last Modified: Sat, 05 Dec 2026 03:49:04 GMT  
+		Size: 122.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `memcached:1.6-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull memcached@sha256:d23d083eac7171b004e4eed0d432bcb4886d6a2736e75b98c2d7268f01a79212
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **114.9 KB (114911 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4dd8544173803bd1c2a308e16450e1bb47f3d5450ad93deaeb9cec3db399f2f5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:2809a792f015fd3bb52b815c6bdfe01c570a0b4fde60b8d1090b3ea499a0819c`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 94.3 KB (94306 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7a48a2b4b00fba045893e669a1e13bd510179b29a3dac03529030d60f157d8bc`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 20.6 KB (20605 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `memcached:1.6-alpine3.25` - linux; s390x
 
 ```console
@@ -5013,7 +5205,7 @@ $ docker pull memcached@sha256:04e0c7c448a5ba2b417da908cafc0ad98c56212df4590eba1
 ## `memcached:1.6-trixie`
 
 ```console
-$ docker pull memcached@sha256:b18278b4d0cd4316627808ca5cef85060c13a3122fd8acb1db7a0e5888cc182b
+$ docker pull memcached@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5498,42 +5690,42 @@ $ docker pull memcached@sha256:1e88083c5d621ff9042da043dada5ba02054fd7e4d9c589ba
 ### `memcached:1.6-trixie` - linux; ppc64le
 
 ```console
-$ docker pull memcached@sha256:a602390d6aa03f00e8de8289d9ec867ab894d81996f26458eba0ea75b6cbcc1c
+$ docker pull memcached@sha256:cd1f82e51f71e459a6674f41798cdb50e1f83cba2cd5cdbf75aa3200524c8073
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **36.2 MB (36224406 bytes)**  
+-	Total Size: **62.4 MB (62394705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd6865b6573bafa76b53145da202779723af72cf6729aad843c116ab4a096d4d`
+-	Image ID: `sha256:049bc03d353856aad072f9038fcea3afce398357835cfedb0f09ed4e0c280dc7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:28:44 GMT
+# Sat, 05 Dec 2026 03:25:18 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Tue, 24 Nov 2026 04:28:51 GMT
+# Sat, 05 Dec 2026 03:25:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Tue, 24 Nov 2026 04:32:00 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Tue, 24 Nov 2026 04:32:01 GMT
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:00:27 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 USER memcache
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 EXPOSE map[11211/tcp:{}]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 CMD ["memcached"]
 ```
 
@@ -5542,90 +5734,90 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b988998d1b2874de4249dfedaddcd2c7162040443b9397ca859c2e9c5a944c7c`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 1.1 KB (1108 bytes)  
+	-	`sha256:9c5cbdc56841cd7c4ec7a1963a48fee38a8e2976867df8cfac03f1ee31958861`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c623467254ea58a849bdfbe68cd1e8ffc0ffbb5cd141f38b781982dbef0a9544`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 170.4 KB (170436 bytes)  
+	-	`sha256:4fe5e24384e8642c08299f2ffa254ede83323e4f25969f74c1745d18d501f3c6`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 170.5 KB (170453 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:458076179cacbf351db857493f15543be474e6a515306f9e136c740f9403494b`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.4 MB (2399820 bytes)  
+	-	`sha256:3e112752072874bd5ef89ce2e0e241490fdef6c94995a9ddb0dc0876aaa2507e`  
+		Last Modified: Sat, 05 Dec 2026 04:00:51 GMT  
+		Size: 28.6 MB (28570099 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54e22ddec44426a7040b184a662eefe70fa01bb710fd2aac11241bd723cbdb06`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 281.0 B  
+	-	`sha256:5b45daf1cedff15eddd63ac7df5d31399965031f20ee52b9a7419a29ef319088`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:29cc6f28b0dbc96b7925f467d55b572e512cd19c7fc74b02eaf4919cd102bdbe`  
-		Last Modified: Tue, 24 Nov 2026 04:32:15 GMT  
+	-	`sha256:cca56dd7ae4ce5b96b0e45e7669b7a0030abc8622bccaab40ba752c12904ea0d`  
+		Last Modified: Sat, 05 Dec 2026 04:00:52 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1.6-trixie` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:cc399a264ddebdcb81cba43c36356608e501d7faa5da95807473a1f51dbbc04a
+$ docker pull memcached@sha256:1bde2fd7d08bf90742a7c424ea4062624727e07e2527894809af173e47bfeec9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2040188 bytes)**  
+-	Total Size: **2.0 MB (2040264 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ef950347a24ea78081b2fa78b6ae0c3a8b563870b21da47c992c5eefc2ebc4d`
+-	Image ID: `sha256:3b351ab3ed72b7f650440dc870df9dc5311013a8281bd912b4be90eccee67bc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffae7d1fd6c1477cccd326e8c8eb5b166a5638df50a7e9237c0366cb6447e2a9`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.0 MB (2017961 bytes)  
+	-	`sha256:03eeb890fca6fcbfa7c5dcabfaddfe8b8db3cb8e035d31da12331f59c7b44258`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 2.0 MB (2017967 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fbe12c2390e8c6e01fdb916debdc7bb7d0e2ed7838f7eb690308bac4bce00492`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:26a3298576834d5e94d2855c72eff730733ab19c90bd243cc8bf70817fab0bf9`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 22.3 KB (22297 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:1.6-trixie` - linux; riscv64
 
 ```console
-$ docker pull memcached@sha256:a72cdc16790776d51120b22dbffdc3886255ed56c0b90bc13eb9184c14310780
+$ docker pull memcached@sha256:cc25c12c75022d07dbe7b86f53aa09d650171b2a04008f4148d11c9de2b40f00
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **30.7 MB (30681702 bytes)**  
+-	Total Size: **33.4 MB (33362745 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ad65519ea29ed26ec822a0311c84b1de592af7c2a952c2e0685cd8ae1c1d15c`
+-	Image ID: `sha256:99ca546e432dfd4d7bbfbd7c02c6825ac1eb113def227b9fda60914fd6f41636`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
-# Wed, 25 Nov 2026 01:45:34 GMT
+# Sat, 05 Dec 2026 04:03:28 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Wed, 25 Nov 2026 01:46:16 GMT
+# Sat, 05 Dec 2026 04:04:10 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Wed, 25 Nov 2026 02:19:07 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:36:37 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 USER memcache
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 EXPOSE map[11211/tcp:{}]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 CMD ["memcached"]
 ```
 
@@ -5634,49 +5826,49 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
 		Size: 28.3 MB (28333648 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d82221534e39b0cd3ddea28c8982254cd5db77540dea35805149cc3e370ff31`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 1.1 KB (1109 bytes)  
+	-	`sha256:caec8ff0d26ae86b39b2b65014a90eb26d60f8780c155ae13b52970b4e364edb`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39173649c751debe7a16c7152d007020c222c533cd57fe3a821a4c344c490320`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 133.2 KB (133157 bytes)  
+	-	`sha256:1b25eddf729b32848b10b59184901fb53050293d3836c56a81c678697a283e39`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 133.2 KB (133168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed70f7b7b5c56f63b2c0210cbcb0d58e6a0cc3633683ccf7b9fcb194958b6126`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
-		Size: 2.2 MB (2213382 bytes)  
+	-	`sha256:ab6c1cff29fbce415b19005848999b8de7e895d66c8d9cac3d1f0d1dbda419b7`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 4.9 MB (4894417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:451930ad5f9c210de25e35f4af1aed95fd4b12ba196abec22accaa73b9096fc1`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 284.0 B  
+	-	`sha256:61db29bbaebb8cfa67d9722ef1027c3fce5f6cc83d5050055414cedc369bbd90`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8dd6419dd06a1b6ffbb7b466732d9a9854342e23273dc8bf9661e027e77ce8c8`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
+	-	`sha256:df5b0d3fe6562157a3dd39ce6ba052db1e0eb7bc4844190d93300ea557e2a66f`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:1.6-trixie` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:28e061d6e836dccc1f0ba502b27bb128c51bb1ac12810aa7489d0001fc635e0a
+$ docker pull memcached@sha256:a529552a7197b631a07a0109116795d9155888764d4d1b8d3cbb397a17eb466f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2030551 bytes)**  
+-	Total Size: **2.0 MB (2030625 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a2193466244e58106e3478b34c13f04f7490f7b4d255a6edb1911e59ea20a83`
+-	Image ID: `sha256:707e366330039dc976468055e765cc7069dd23bd6769008361f78da3784b2540`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:362eec74f446f16459c6c323c9239ce89ea4c0d1b1b28504ac141fa8a5552f1a`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 2.0 MB (2008324 bytes)  
+	-	`sha256:3296585efc55c3acddada9026c09d6ad133d18d46f66bbf48b4f125326f55bca`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 2.0 MB (2008330 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:603fd0f75820dea24c9ae4438a7f3b77311cad050c6cbf98ea814d5fbf858f10`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:e2bb4389b1d089ea7794bafd84320ad2004ac7f41173e51815222119888dc239`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 22.3 KB (22295 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:1.6-trixie` - linux; s390x
@@ -5774,11 +5966,11 @@ $ docker pull memcached@sha256:eb528dd14a53bfc9a6d15bdda29bfffb614a2a6911967c55b
 ## `memcached:1.6.46`
 
 ```console
-$ docker pull memcached@sha256:52e4762ea3b6f3915ea007a875d35300cd6a2b3722f3a0c60e719553bfffbbb6
+$ docker pull memcached@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v5
@@ -5788,6 +5980,10 @@ $ docker pull memcached@sha256:52e4762ea3b6f3915ea007a875d35300cd6a2b3722f3a0c60
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -6252,6 +6448,190 @@ $ docker pull memcached@sha256:1e88083c5d621ff9042da043dada5ba02054fd7e4d9c589ba
 		Size: 22.2 KB (22163 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `memcached:1.6.46` - linux; ppc64le
+
+```console
+$ docker pull memcached@sha256:cd1f82e51f71e459a6674f41798cdb50e1f83cba2cd5cdbf75aa3200524c8073
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.4 MB (62394705 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:049bc03d353856aad072f9038fcea3afce398357835cfedb0f09ed4e0c280dc7`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["memcached"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
+# Sat, 05 Dec 2026 03:25:18 GMT
+RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
+# Sat, 05 Dec 2026 03:25:26 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:00:27 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
+RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 04:00:28 GMT
+USER memcache
+# Sat, 05 Dec 2026 04:00:28 GMT
+EXPOSE map[11211/tcp:{}]
+# Sat, 05 Dec 2026 04:00:28 GMT
+CMD ["memcached"]
+```
+
+-	Layers:
+	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
+		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
+		Size: 33.7 MB (33652639 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9c5cbdc56841cd7c4ec7a1963a48fee38a8e2976867df8cfac03f1ee31958861`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 1.1 KB (1110 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4fe5e24384e8642c08299f2ffa254ede83323e4f25969f74c1745d18d501f3c6`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 170.5 KB (170453 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3e112752072874bd5ef89ce2e0e241490fdef6c94995a9ddb0dc0876aaa2507e`  
+		Last Modified: Sat, 05 Dec 2026 04:00:51 GMT  
+		Size: 28.6 MB (28570099 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5b45daf1cedff15eddd63ac7df5d31399965031f20ee52b9a7419a29ef319088`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 282.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cca56dd7ae4ce5b96b0e45e7669b7a0030abc8622bccaab40ba752c12904ea0d`  
+		Last Modified: Sat, 05 Dec 2026 04:00:52 GMT  
+		Size: 122.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `memcached:1.6.46` - unknown; unknown
+
+```console
+$ docker pull memcached@sha256:1bde2fd7d08bf90742a7c424ea4062624727e07e2527894809af173e47bfeec9
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (2040264 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:3b351ab3ed72b7f650440dc870df9dc5311013a8281bd912b4be90eccee67bc3`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:03eeb890fca6fcbfa7c5dcabfaddfe8b8db3cb8e035d31da12331f59c7b44258`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 2.0 MB (2017967 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:26a3298576834d5e94d2855c72eff730733ab19c90bd243cc8bf70817fab0bf9`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 22.3 KB (22297 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `memcached:1.6.46` - linux; riscv64
+
+```console
+$ docker pull memcached@sha256:cc25c12c75022d07dbe7b86f53aa09d650171b2a04008f4148d11c9de2b40f00
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **33.4 MB (33362745 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:99ca546e432dfd4d7bbfbd7c02c6825ac1eb113def227b9fda60914fd6f41636`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["memcached"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
+# Sat, 05 Dec 2026 04:03:28 GMT
+RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
+# Sat, 05 Dec 2026 04:04:10 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:36:37 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 04:36:38 GMT
+RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
+# Sat, 05 Dec 2026 04:36:38 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 04:36:38 GMT
+USER memcache
+# Sat, 05 Dec 2026 04:36:38 GMT
+EXPOSE map[11211/tcp:{}]
+# Sat, 05 Dec 2026 04:36:38 GMT
+CMD ["memcached"]
+```
+
+-	Layers:
+	-	`sha256:b07b5cc48f273ac97ec9a206cde2c52bcddea72c7c92bb45fdccce25449d7ee7`  
+		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
+		Size: 28.3 MB (28333648 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:caec8ff0d26ae86b39b2b65014a90eb26d60f8780c155ae13b52970b4e364edb`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 1.1 KB (1108 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1b25eddf729b32848b10b59184901fb53050293d3836c56a81c678697a283e39`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 133.2 KB (133168 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ab6c1cff29fbce415b19005848999b8de7e895d66c8d9cac3d1f0d1dbda419b7`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 4.9 MB (4894417 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:61db29bbaebb8cfa67d9722ef1027c3fce5f6cc83d5050055414cedc369bbd90`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 282.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:df5b0d3fe6562157a3dd39ce6ba052db1e0eb7bc4844190d93300ea557e2a66f`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 122.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `memcached:1.6.46` - unknown; unknown
+
+```console
+$ docker pull memcached@sha256:a529552a7197b631a07a0109116795d9155888764d4d1b8d3cbb397a17eb466f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (2030625 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:707e366330039dc976468055e765cc7069dd23bd6769008361f78da3784b2540`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:3296585efc55c3acddada9026c09d6ad133d18d46f66bbf48b4f125326f55bca`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 2.0 MB (2008330 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:e2bb4389b1d089ea7794bafd84320ad2004ac7f41173e51815222119888dc239`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 22.3 KB (22295 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `memcached:1.6.46` - linux; s390x
 
 ```console
@@ -6347,11 +6727,11 @@ $ docker pull memcached@sha256:eb528dd14a53bfc9a6d15bdda29bfffb614a2a6911967c55b
 ## `memcached:1.6.46-alpine`
 
 ```console
-$ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcbdf5aa802ea94de1
+$ docker pull memcached@sha256:f25ece104a4d5f334fcc206ac30475414415b6a2944294f987b71810719585fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -6361,6 +6741,8 @@ $ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcb
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -6831,6 +7213,100 @@ $ docker pull memcached@sha256:6cc0e22fa98461ae963edc998dcb8bed9bc90286e46090ec5
 		Size: 20.5 KB (20473 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `memcached:1.6.46-alpine` - linux; ppc64le
+
+```console
+$ docker pull memcached@sha256:5351d0ad023225757af33c92504f03346d0c6f2d1723314122ab1c4dbdc91759
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.1 MB (6082912 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1a8209b1fd71b051a4b68049539f3ae21cc9734edbc9343b6c0653d0d9bb3616`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["memcached"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 03:25:31 GMT
+RUN set -eux; 	addgroup -g 11211 memcache; 	adduser -D -u 11211 -G memcache memcache # buildkit
+# Sat, 05 Dec 2026 03:25:38 GMT
+RUN apk add --no-cache libsasl # buildkit
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 03:48:48 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		ca-certificates 		coreutils 		cyrus-sasl-dev 		dpkg-dev dpkg 		gcc 		libc-dev 		libevent-dev 		linux-headers 		make 		openssl 		openssl-dev 		perl 		perl-io-socket-ssl 		perl-utils 	; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		make test PARALLEL="$nproc" || make test; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .memcached-rundeps $runDeps; 	apk del --no-network .build-deps; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 03:48:49 GMT
+USER memcache
+# Sat, 05 Dec 2026 03:48:49 GMT
+EXPOSE map[11211/tcp:{}]
+# Sat, 05 Dec 2026 03:48:49 GMT
+CMD ["memcached"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d738c8a0768cbbd59f0fc8f30523e128256473b5a9d121499b502aa34232757f`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 959.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ab47cf2f63c36142d17b40b2b6e0ccd6b07e0ca8b8e93e4ee073009877abacbb`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 126.3 KB (126267 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b5d7d343e440323caa25d3ee430865294efbed8a6ac830e58240e5d45acb7691`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 2.1 MB (2118067 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:97f5923c55116209ba2b62969f13fd99c7c1cffdd76e737e923542d973749f17`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 280.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:74d8e500a21889bf314afbaabe8d3e8f4be1be6b97e64c31196013cdfa0836e4`  
+		Last Modified: Sat, 05 Dec 2026 03:49:04 GMT  
+		Size: 122.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `memcached:1.6.46-alpine` - unknown; unknown
+
+```console
+$ docker pull memcached@sha256:d23d083eac7171b004e4eed0d432bcb4886d6a2736e75b98c2d7268f01a79212
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **114.9 KB (114911 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4dd8544173803bd1c2a308e16450e1bb47f3d5450ad93deaeb9cec3db399f2f5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:2809a792f015fd3bb52b815c6bdfe01c570a0b4fde60b8d1090b3ea499a0819c`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 94.3 KB (94306 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7a48a2b4b00fba045893e669a1e13bd510179b29a3dac03529030d60f157d8bc`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 20.6 KB (20605 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `memcached:1.6.46-alpine` - linux; s390x
 
 ```console
@@ -6928,11 +7404,11 @@ $ docker pull memcached@sha256:04e0c7c448a5ba2b417da908cafc0ad98c56212df4590eba1
 ## `memcached:1.6.46-alpine3.25`
 
 ```console
-$ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcbdf5aa802ea94de1
+$ docker pull memcached@sha256:f25ece104a4d5f334fcc206ac30475414415b6a2944294f987b71810719585fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -6942,6 +7418,8 @@ $ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcb
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -7412,6 +7890,100 @@ $ docker pull memcached@sha256:6cc0e22fa98461ae963edc998dcb8bed9bc90286e46090ec5
 		Size: 20.5 KB (20473 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `memcached:1.6.46-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull memcached@sha256:5351d0ad023225757af33c92504f03346d0c6f2d1723314122ab1c4dbdc91759
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.1 MB (6082912 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1a8209b1fd71b051a4b68049539f3ae21cc9734edbc9343b6c0653d0d9bb3616`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["memcached"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 03:25:31 GMT
+RUN set -eux; 	addgroup -g 11211 memcache; 	adduser -D -u 11211 -G memcache memcache # buildkit
+# Sat, 05 Dec 2026 03:25:38 GMT
+RUN apk add --no-cache libsasl # buildkit
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 03:48:48 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		ca-certificates 		coreutils 		cyrus-sasl-dev 		dpkg-dev dpkg 		gcc 		libc-dev 		libevent-dev 		linux-headers 		make 		openssl 		openssl-dev 		perl 		perl-io-socket-ssl 		perl-utils 	; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		make test PARALLEL="$nproc" || make test; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .memcached-rundeps $runDeps; 	apk del --no-network .build-deps; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 03:48:49 GMT
+USER memcache
+# Sat, 05 Dec 2026 03:48:49 GMT
+EXPOSE map[11211/tcp:{}]
+# Sat, 05 Dec 2026 03:48:49 GMT
+CMD ["memcached"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d738c8a0768cbbd59f0fc8f30523e128256473b5a9d121499b502aa34232757f`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 959.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ab47cf2f63c36142d17b40b2b6e0ccd6b07e0ca8b8e93e4ee073009877abacbb`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 126.3 KB (126267 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b5d7d343e440323caa25d3ee430865294efbed8a6ac830e58240e5d45acb7691`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 2.1 MB (2118067 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:97f5923c55116209ba2b62969f13fd99c7c1cffdd76e737e923542d973749f17`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 280.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:74d8e500a21889bf314afbaabe8d3e8f4be1be6b97e64c31196013cdfa0836e4`  
+		Last Modified: Sat, 05 Dec 2026 03:49:04 GMT  
+		Size: 122.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `memcached:1.6.46-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull memcached@sha256:d23d083eac7171b004e4eed0d432bcb4886d6a2736e75b98c2d7268f01a79212
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **114.9 KB (114911 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4dd8544173803bd1c2a308e16450e1bb47f3d5450ad93deaeb9cec3db399f2f5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:2809a792f015fd3bb52b815c6bdfe01c570a0b4fde60b8d1090b3ea499a0819c`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 94.3 KB (94306 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7a48a2b4b00fba045893e669a1e13bd510179b29a3dac03529030d60f157d8bc`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 20.6 KB (20605 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `memcached:1.6.46-alpine3.25` - linux; s390x
 
 ```console
@@ -7509,11 +8081,11 @@ $ docker pull memcached@sha256:04e0c7c448a5ba2b417da908cafc0ad98c56212df4590eba1
 ## `memcached:1.6.46-trixie`
 
 ```console
-$ docker pull memcached@sha256:52e4762ea3b6f3915ea007a875d35300cd6a2b3722f3a0c60e719553bfffbbb6
+$ docker pull memcached@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v5
@@ -7523,6 +8095,10 @@ $ docker pull memcached@sha256:52e4762ea3b6f3915ea007a875d35300cd6a2b3722f3a0c60
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -7987,6 +8563,190 @@ $ docker pull memcached@sha256:1e88083c5d621ff9042da043dada5ba02054fd7e4d9c589ba
 		Size: 22.2 KB (22163 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `memcached:1.6.46-trixie` - linux; ppc64le
+
+```console
+$ docker pull memcached@sha256:cd1f82e51f71e459a6674f41798cdb50e1f83cba2cd5cdbf75aa3200524c8073
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **62.4 MB (62394705 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:049bc03d353856aad072f9038fcea3afce398357835cfedb0f09ed4e0c280dc7`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["memcached"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
+# Sat, 05 Dec 2026 03:25:18 GMT
+RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
+# Sat, 05 Dec 2026 03:25:26 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:00:27 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
+RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 04:00:28 GMT
+USER memcache
+# Sat, 05 Dec 2026 04:00:28 GMT
+EXPOSE map[11211/tcp:{}]
+# Sat, 05 Dec 2026 04:00:28 GMT
+CMD ["memcached"]
+```
+
+-	Layers:
+	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
+		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
+		Size: 33.7 MB (33652639 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9c5cbdc56841cd7c4ec7a1963a48fee38a8e2976867df8cfac03f1ee31958861`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 1.1 KB (1110 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4fe5e24384e8642c08299f2ffa254ede83323e4f25969f74c1745d18d501f3c6`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 170.5 KB (170453 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3e112752072874bd5ef89ce2e0e241490fdef6c94995a9ddb0dc0876aaa2507e`  
+		Last Modified: Sat, 05 Dec 2026 04:00:51 GMT  
+		Size: 28.6 MB (28570099 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5b45daf1cedff15eddd63ac7df5d31399965031f20ee52b9a7419a29ef319088`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 282.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cca56dd7ae4ce5b96b0e45e7669b7a0030abc8622bccaab40ba752c12904ea0d`  
+		Last Modified: Sat, 05 Dec 2026 04:00:52 GMT  
+		Size: 122.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `memcached:1.6.46-trixie` - unknown; unknown
+
+```console
+$ docker pull memcached@sha256:1bde2fd7d08bf90742a7c424ea4062624727e07e2527894809af173e47bfeec9
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (2040264 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:3b351ab3ed72b7f650440dc870df9dc5311013a8281bd912b4be90eccee67bc3`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:03eeb890fca6fcbfa7c5dcabfaddfe8b8db3cb8e035d31da12331f59c7b44258`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 2.0 MB (2017967 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:26a3298576834d5e94d2855c72eff730733ab19c90bd243cc8bf70817fab0bf9`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 22.3 KB (22297 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `memcached:1.6.46-trixie` - linux; riscv64
+
+```console
+$ docker pull memcached@sha256:cc25c12c75022d07dbe7b86f53aa09d650171b2a04008f4148d11c9de2b40f00
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **33.4 MB (33362745 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:99ca546e432dfd4d7bbfbd7c02c6825ac1eb113def227b9fda60914fd6f41636`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["memcached"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
+# Sat, 05 Dec 2026 04:03:28 GMT
+RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
+# Sat, 05 Dec 2026 04:04:10 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:36:37 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 04:36:38 GMT
+RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
+# Sat, 05 Dec 2026 04:36:38 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 04:36:38 GMT
+USER memcache
+# Sat, 05 Dec 2026 04:36:38 GMT
+EXPOSE map[11211/tcp:{}]
+# Sat, 05 Dec 2026 04:36:38 GMT
+CMD ["memcached"]
+```
+
+-	Layers:
+	-	`sha256:b07b5cc48f273ac97ec9a206cde2c52bcddea72c7c92bb45fdccce25449d7ee7`  
+		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
+		Size: 28.3 MB (28333648 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:caec8ff0d26ae86b39b2b65014a90eb26d60f8780c155ae13b52970b4e364edb`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 1.1 KB (1108 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1b25eddf729b32848b10b59184901fb53050293d3836c56a81c678697a283e39`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 133.2 KB (133168 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ab6c1cff29fbce415b19005848999b8de7e895d66c8d9cac3d1f0d1dbda419b7`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 4.9 MB (4894417 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:61db29bbaebb8cfa67d9722ef1027c3fce5f6cc83d5050055414cedc369bbd90`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 282.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:df5b0d3fe6562157a3dd39ce6ba052db1e0eb7bc4844190d93300ea557e2a66f`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 122.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `memcached:1.6.46-trixie` - unknown; unknown
+
+```console
+$ docker pull memcached@sha256:a529552a7197b631a07a0109116795d9155888764d4d1b8d3cbb397a17eb466f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (2030625 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:707e366330039dc976468055e765cc7069dd23bd6769008361f78da3784b2540`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:3296585efc55c3acddada9026c09d6ad133d18d46f66bbf48b4f125326f55bca`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 2.0 MB (2008330 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:e2bb4389b1d089ea7794bafd84320ad2004ac7f41173e51815222119888dc239`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 22.3 KB (22295 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `memcached:1.6.46-trixie` - linux; s390x
 
 ```console
@@ -8082,7 +8842,7 @@ $ docker pull memcached@sha256:eb528dd14a53bfc9a6d15bdda29bfffb614a2a6911967c55b
 ## `memcached:alpine`
 
 ```console
-$ docker pull memcached@sha256:e0f3081dca7fd76731e5276a55b5f06746f91886a068f1fbcc0c83c0d616292c
+$ docker pull memcached@sha256:2b1de6807b41db34b16c9c51941253c14c5058cbdaea22b8d7758cbb3753deb5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8573,94 +9333,94 @@ $ docker pull memcached@sha256:6cc0e22fa98461ae963edc998dcb8bed9bc90286e46090ec5
 ### `memcached:alpine` - linux; ppc64le
 
 ```console
-$ docker pull memcached@sha256:8a2bc458dc90b9a052857c25d88c5b516599ff5e67d72239c33b7681761d4fba
+$ docker pull memcached@sha256:5351d0ad023225757af33c92504f03346d0c6f2d1723314122ab1c4dbdc91759
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.0 MB (6013134 bytes)**  
+-	Total Size: **6.1 MB (6082912 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:36682c2ca6810176b0e8d4159856a26599d6d0c10cc2a09b6b9231417e2aaffe`
+-	Image ID: `sha256:1a8209b1fd71b051a4b68049539f3ae21cc9734edbc9343b6c0653d0d9bb3616`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:43:48 GMT
-ADD alpine-minirootfs-3.24.4-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:43:48 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:33:36 GMT
+# Sat, 05 Dec 2026 03:25:31 GMT
 RUN set -eux; 	addgroup -g 11211 memcache; 	adduser -D -u 11211 -G memcache memcache # buildkit
-# Thu, 05 Nov 2026 21:33:37 GMT
+# Sat, 05 Dec 2026 03:25:38 GMT
 RUN apk add --no-cache libsasl # buildkit
-# Thu, 05 Nov 2026 21:36:29 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Thu, 05 Nov 2026 21:36:29 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Thu, 05 Nov 2026 21:36:29 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Thu, 05 Nov 2026 21:36:29 GMT
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 03:48:48 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		ca-certificates 		coreutils 		cyrus-sasl-dev 		dpkg-dev dpkg 		gcc 		libc-dev 		libevent-dev 		linux-headers 		make 		openssl 		openssl-dev 		perl 		perl-io-socket-ssl 		perl-utils 	; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		make test PARALLEL="$nproc" || make test; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .memcached-rundeps $runDeps; 	apk del --no-network .build-deps; 		memcached -V # buildkit
-# Thu, 05 Nov 2026 21:36:29 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 USER memcache
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 EXPOSE map[11211/tcp:{}]
-# Thu, 05 Nov 2026 21:36:30 GMT
+# Sat, 05 Dec 2026 03:48:49 GMT
 CMD ["memcached"]
 ```
 
 -	Layers:
-	-	`sha256:63173c91ecfa1a1b450c7163702444fba0c00b8e569a0f194cae56e03a995608`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 3.8 MB (3821920 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:156126366920d60fd8a8106a96980f2ab2db8f951c53fbf8a1854dfaaaac4c0c`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 952.0 B  
+	-	`sha256:d738c8a0768cbbd59f0fc8f30523e128256473b5a9d121499b502aa34232757f`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 959.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ffb93e587b784ec833af11ebab3ac570e4402d47bb2abaae01d43186f4c3e7b`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 126.3 KB (126261 bytes)  
+	-	`sha256:ab47cf2f63c36142d17b40b2b6e0ccd6b07e0ca8b8e93e4ee073009877abacbb`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 126.3 KB (126267 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:333c1248c93b4e6b8a9de4fe416f334f86b86c3596f2ff74299e22e8cd4a1c5d`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 2.1 MB (2063597 bytes)  
+	-	`sha256:b5d7d343e440323caa25d3ee430865294efbed8a6ac830e58240e5d45acb7691`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 2.1 MB (2118067 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:629a8440eb748bfaa01e51c02b3dc1e8ab1459aaf9db8ab6ebd453351f6d05bb`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 282.0 B  
+	-	`sha256:97f5923c55116209ba2b62969f13fd99c7c1cffdd76e737e923542d973749f17`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 280.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aff77b814681dfa5dcb11c8abc31a14802ac7f74983c29390ec95486e99a086`  
-		Last Modified: Thu, 05 Nov 2026 21:37:10 GMT  
+	-	`sha256:74d8e500a21889bf314afbaabe8d3e8f4be1be6b97e64c31196013cdfa0836e4`  
+		Last Modified: Sat, 05 Dec 2026 03:49:04 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:alpine` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:5d8c0e4a8f2e2e3e659d4308b93c5566dd8ae84633c35558c1db47ff2d1ca7b0
+$ docker pull memcached@sha256:d23d083eac7171b004e4eed0d432bcb4886d6a2736e75b98c2d7268f01a79212
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **114.9 KB (114909 bytes)**  
+-	Total Size: **114.9 KB (114911 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cdd19ce149dee775c2dcb51401df3e6e7fdc1806b220a09e5b2590357e85b5cd`
+-	Image ID: `sha256:4dd8544173803bd1c2a308e16450e1bb47f3d5450ad93deaeb9cec3db399f2f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:487d711e089796e51bac90b572a0b07bbf18e6a86352749cbb002c8b08c865ec`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
-		Size: 94.3 KB (94304 bytes)  
+	-	`sha256:2809a792f015fd3bb52b815c6bdfe01c570a0b4fde60b8d1090b3ea499a0819c`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 94.3 KB (94306 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e4aa71a818694dda22327b106e1cd7adc9bb98bc237b37f25b58d697cc57233f`  
-		Last Modified: Thu, 05 Nov 2026 21:37:09 GMT  
+	-	`sha256:7a48a2b4b00fba045893e669a1e13bd510179b29a3dac03529030d60f157d8bc`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
 		Size: 20.6 KB (20605 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8855,11 +9615,11 @@ $ docker pull memcached@sha256:04e0c7c448a5ba2b417da908cafc0ad98c56212df4590eba1
 ## `memcached:alpine3.25`
 
 ```console
-$ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcbdf5aa802ea94de1
+$ docker pull memcached@sha256:f25ece104a4d5f334fcc206ac30475414415b6a2944294f987b71810719585fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -8869,6 +9629,8 @@ $ docker pull memcached@sha256:c94b9c73464c072b38c90017c54e4a9cce06e718168a50dcb
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -9339,6 +10101,100 @@ $ docker pull memcached@sha256:6cc0e22fa98461ae963edc998dcb8bed9bc90286e46090ec5
 		Size: 20.5 KB (20473 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `memcached:alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull memcached@sha256:5351d0ad023225757af33c92504f03346d0c6f2d1723314122ab1c4dbdc91759
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.1 MB (6082912 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1a8209b1fd71b051a4b68049539f3ae21cc9734edbc9343b6c0653d0d9bb3616`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["memcached"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Sat, 05 Dec 2026 03:25:31 GMT
+RUN set -eux; 	addgroup -g 11211 memcache; 	adduser -D -u 11211 -G memcache memcache # buildkit
+# Sat, 05 Dec 2026 03:25:38 GMT
+RUN apk add --no-cache libsasl # buildkit
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 03:48:48 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 03:48:48 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		ca-certificates 		coreutils 		cyrus-sasl-dev 		dpkg-dev dpkg 		gcc 		libc-dev 		libevent-dev 		linux-headers 		make 		openssl 		openssl-dev 		perl 		perl-io-socket-ssl 		perl-utils 	; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		make test PARALLEL="$nproc" || make test; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .memcached-rundeps $runDeps; 	apk del --no-network .build-deps; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
+# Sat, 05 Dec 2026 03:48:49 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Sat, 05 Dec 2026 03:48:49 GMT
+USER memcache
+# Sat, 05 Dec 2026 03:48:49 GMT
+EXPOSE map[11211/tcp:{}]
+# Sat, 05 Dec 2026 03:48:49 GMT
+CMD ["memcached"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d738c8a0768cbbd59f0fc8f30523e128256473b5a9d121499b502aa34232757f`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 959.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ab47cf2f63c36142d17b40b2b6e0ccd6b07e0ca8b8e93e4ee073009877abacbb`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 126.3 KB (126267 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b5d7d343e440323caa25d3ee430865294efbed8a6ac830e58240e5d45acb7691`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 2.1 MB (2118067 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:97f5923c55116209ba2b62969f13fd99c7c1cffdd76e737e923542d973749f17`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 280.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:74d8e500a21889bf314afbaabe8d3e8f4be1be6b97e64c31196013cdfa0836e4`  
+		Last Modified: Sat, 05 Dec 2026 03:49:04 GMT  
+		Size: 122.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `memcached:alpine3.25` - unknown; unknown
+
+```console
+$ docker pull memcached@sha256:d23d083eac7171b004e4eed0d432bcb4886d6a2736e75b98c2d7268f01a79212
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **114.9 KB (114911 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4dd8544173803bd1c2a308e16450e1bb47f3d5450ad93deaeb9cec3db399f2f5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:2809a792f015fd3bb52b815c6bdfe01c570a0b4fde60b8d1090b3ea499a0819c`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 94.3 KB (94306 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7a48a2b4b00fba045893e669a1e13bd510179b29a3dac03529030d60f157d8bc`  
+		Last Modified: Sat, 05 Dec 2026 03:49:03 GMT  
+		Size: 20.6 KB (20605 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `memcached:alpine3.25` - linux; s390x
 
 ```console
@@ -9436,7 +10292,7 @@ $ docker pull memcached@sha256:04e0c7c448a5ba2b417da908cafc0ad98c56212df4590eba1
 ## `memcached:latest`
 
 ```console
-$ docker pull memcached@sha256:b18278b4d0cd4316627808ca5cef85060c13a3122fd8acb1db7a0e5888cc182b
+$ docker pull memcached@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9921,42 +10777,42 @@ $ docker pull memcached@sha256:1e88083c5d621ff9042da043dada5ba02054fd7e4d9c589ba
 ### `memcached:latest` - linux; ppc64le
 
 ```console
-$ docker pull memcached@sha256:a602390d6aa03f00e8de8289d9ec867ab894d81996f26458eba0ea75b6cbcc1c
+$ docker pull memcached@sha256:cd1f82e51f71e459a6674f41798cdb50e1f83cba2cd5cdbf75aa3200524c8073
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **36.2 MB (36224406 bytes)**  
+-	Total Size: **62.4 MB (62394705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd6865b6573bafa76b53145da202779723af72cf6729aad843c116ab4a096d4d`
+-	Image ID: `sha256:049bc03d353856aad072f9038fcea3afce398357835cfedb0f09ed4e0c280dc7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:28:44 GMT
+# Sat, 05 Dec 2026 03:25:18 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Tue, 24 Nov 2026 04:28:51 GMT
+# Sat, 05 Dec 2026 03:25:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Tue, 24 Nov 2026 04:32:00 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Tue, 24 Nov 2026 04:32:01 GMT
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:00:27 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 USER memcache
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 EXPOSE map[11211/tcp:{}]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 CMD ["memcached"]
 ```
 
@@ -9965,90 +10821,90 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b988998d1b2874de4249dfedaddcd2c7162040443b9397ca859c2e9c5a944c7c`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 1.1 KB (1108 bytes)  
+	-	`sha256:9c5cbdc56841cd7c4ec7a1963a48fee38a8e2976867df8cfac03f1ee31958861`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c623467254ea58a849bdfbe68cd1e8ffc0ffbb5cd141f38b781982dbef0a9544`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 170.4 KB (170436 bytes)  
+	-	`sha256:4fe5e24384e8642c08299f2ffa254ede83323e4f25969f74c1745d18d501f3c6`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 170.5 KB (170453 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:458076179cacbf351db857493f15543be474e6a515306f9e136c740f9403494b`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.4 MB (2399820 bytes)  
+	-	`sha256:3e112752072874bd5ef89ce2e0e241490fdef6c94995a9ddb0dc0876aaa2507e`  
+		Last Modified: Sat, 05 Dec 2026 04:00:51 GMT  
+		Size: 28.6 MB (28570099 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54e22ddec44426a7040b184a662eefe70fa01bb710fd2aac11241bd723cbdb06`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 281.0 B  
+	-	`sha256:5b45daf1cedff15eddd63ac7df5d31399965031f20ee52b9a7419a29ef319088`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:29cc6f28b0dbc96b7925f467d55b572e512cd19c7fc74b02eaf4919cd102bdbe`  
-		Last Modified: Tue, 24 Nov 2026 04:32:15 GMT  
+	-	`sha256:cca56dd7ae4ce5b96b0e45e7669b7a0030abc8622bccaab40ba752c12904ea0d`  
+		Last Modified: Sat, 05 Dec 2026 04:00:52 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:latest` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:cc399a264ddebdcb81cba43c36356608e501d7faa5da95807473a1f51dbbc04a
+$ docker pull memcached@sha256:1bde2fd7d08bf90742a7c424ea4062624727e07e2527894809af173e47bfeec9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2040188 bytes)**  
+-	Total Size: **2.0 MB (2040264 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ef950347a24ea78081b2fa78b6ae0c3a8b563870b21da47c992c5eefc2ebc4d`
+-	Image ID: `sha256:3b351ab3ed72b7f650440dc870df9dc5311013a8281bd912b4be90eccee67bc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffae7d1fd6c1477cccd326e8c8eb5b166a5638df50a7e9237c0366cb6447e2a9`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.0 MB (2017961 bytes)  
+	-	`sha256:03eeb890fca6fcbfa7c5dcabfaddfe8b8db3cb8e035d31da12331f59c7b44258`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 2.0 MB (2017967 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fbe12c2390e8c6e01fdb916debdc7bb7d0e2ed7838f7eb690308bac4bce00492`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:26a3298576834d5e94d2855c72eff730733ab19c90bd243cc8bf70817fab0bf9`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 22.3 KB (22297 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:latest` - linux; riscv64
 
 ```console
-$ docker pull memcached@sha256:a72cdc16790776d51120b22dbffdc3886255ed56c0b90bc13eb9184c14310780
+$ docker pull memcached@sha256:cc25c12c75022d07dbe7b86f53aa09d650171b2a04008f4148d11c9de2b40f00
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **30.7 MB (30681702 bytes)**  
+-	Total Size: **33.4 MB (33362745 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ad65519ea29ed26ec822a0311c84b1de592af7c2a952c2e0685cd8ae1c1d15c`
+-	Image ID: `sha256:99ca546e432dfd4d7bbfbd7c02c6825ac1eb113def227b9fda60914fd6f41636`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
-# Wed, 25 Nov 2026 01:45:34 GMT
+# Sat, 05 Dec 2026 04:03:28 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Wed, 25 Nov 2026 01:46:16 GMT
+# Sat, 05 Dec 2026 04:04:10 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Wed, 25 Nov 2026 02:19:07 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:36:37 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 USER memcache
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 EXPOSE map[11211/tcp:{}]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 CMD ["memcached"]
 ```
 
@@ -10057,49 +10913,49 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
 		Size: 28.3 MB (28333648 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d82221534e39b0cd3ddea28c8982254cd5db77540dea35805149cc3e370ff31`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 1.1 KB (1109 bytes)  
+	-	`sha256:caec8ff0d26ae86b39b2b65014a90eb26d60f8780c155ae13b52970b4e364edb`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39173649c751debe7a16c7152d007020c222c533cd57fe3a821a4c344c490320`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 133.2 KB (133157 bytes)  
+	-	`sha256:1b25eddf729b32848b10b59184901fb53050293d3836c56a81c678697a283e39`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 133.2 KB (133168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed70f7b7b5c56f63b2c0210cbcb0d58e6a0cc3633683ccf7b9fcb194958b6126`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
-		Size: 2.2 MB (2213382 bytes)  
+	-	`sha256:ab6c1cff29fbce415b19005848999b8de7e895d66c8d9cac3d1f0d1dbda419b7`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 4.9 MB (4894417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:451930ad5f9c210de25e35f4af1aed95fd4b12ba196abec22accaa73b9096fc1`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 284.0 B  
+	-	`sha256:61db29bbaebb8cfa67d9722ef1027c3fce5f6cc83d5050055414cedc369bbd90`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8dd6419dd06a1b6ffbb7b466732d9a9854342e23273dc8bf9661e027e77ce8c8`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
+	-	`sha256:df5b0d3fe6562157a3dd39ce6ba052db1e0eb7bc4844190d93300ea557e2a66f`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:latest` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:28e061d6e836dccc1f0ba502b27bb128c51bb1ac12810aa7489d0001fc635e0a
+$ docker pull memcached@sha256:a529552a7197b631a07a0109116795d9155888764d4d1b8d3cbb397a17eb466f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2030551 bytes)**  
+-	Total Size: **2.0 MB (2030625 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a2193466244e58106e3478b34c13f04f7490f7b4d255a6edb1911e59ea20a83`
+-	Image ID: `sha256:707e366330039dc976468055e765cc7069dd23bd6769008361f78da3784b2540`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:362eec74f446f16459c6c323c9239ce89ea4c0d1b1b28504ac141fa8a5552f1a`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 2.0 MB (2008324 bytes)  
+	-	`sha256:3296585efc55c3acddada9026c09d6ad133d18d46f66bbf48b4f125326f55bca`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 2.0 MB (2008330 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:603fd0f75820dea24c9ae4438a7f3b77311cad050c6cbf98ea814d5fbf858f10`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:e2bb4389b1d089ea7794bafd84320ad2004ac7f41173e51815222119888dc239`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 22.3 KB (22295 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:latest` - linux; s390x
@@ -10197,7 +11053,7 @@ $ docker pull memcached@sha256:eb528dd14a53bfc9a6d15bdda29bfffb614a2a6911967c55b
 ## `memcached:trixie`
 
 ```console
-$ docker pull memcached@sha256:b18278b4d0cd4316627808ca5cef85060c13a3122fd8acb1db7a0e5888cc182b
+$ docker pull memcached@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10682,42 +11538,42 @@ $ docker pull memcached@sha256:1e88083c5d621ff9042da043dada5ba02054fd7e4d9c589ba
 ### `memcached:trixie` - linux; ppc64le
 
 ```console
-$ docker pull memcached@sha256:a602390d6aa03f00e8de8289d9ec867ab894d81996f26458eba0ea75b6cbcc1c
+$ docker pull memcached@sha256:cd1f82e51f71e459a6674f41798cdb50e1f83cba2cd5cdbf75aa3200524c8073
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **36.2 MB (36224406 bytes)**  
+-	Total Size: **62.4 MB (62394705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd6865b6573bafa76b53145da202779723af72cf6729aad843c116ab4a096d4d`
+-	Image ID: `sha256:049bc03d353856aad072f9038fcea3afce398357835cfedb0f09ed4e0c280dc7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:28:44 GMT
+# Sat, 05 Dec 2026 03:25:18 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Tue, 24 Nov 2026 04:28:51 GMT
+# Sat, 05 Dec 2026 03:25:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Tue, 24 Nov 2026 04:32:00 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Tue, 24 Nov 2026 04:32:00 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Tue, 24 Nov 2026 04:32:01 GMT
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:00:27 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:00:27 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:00:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 USER memcache
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 EXPOSE map[11211/tcp:{}]
-# Tue, 24 Nov 2026 04:32:02 GMT
+# Sat, 05 Dec 2026 04:00:28 GMT
 CMD ["memcached"]
 ```
 
@@ -10726,90 +11582,90 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b988998d1b2874de4249dfedaddcd2c7162040443b9397ca859c2e9c5a944c7c`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 1.1 KB (1108 bytes)  
+	-	`sha256:9c5cbdc56841cd7c4ec7a1963a48fee38a8e2976867df8cfac03f1ee31958861`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c623467254ea58a849bdfbe68cd1e8ffc0ffbb5cd141f38b781982dbef0a9544`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 170.4 KB (170436 bytes)  
+	-	`sha256:4fe5e24384e8642c08299f2ffa254ede83323e4f25969f74c1745d18d501f3c6`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 170.5 KB (170453 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:458076179cacbf351db857493f15543be474e6a515306f9e136c740f9403494b`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.4 MB (2399820 bytes)  
+	-	`sha256:3e112752072874bd5ef89ce2e0e241490fdef6c94995a9ddb0dc0876aaa2507e`  
+		Last Modified: Sat, 05 Dec 2026 04:00:51 GMT  
+		Size: 28.6 MB (28570099 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54e22ddec44426a7040b184a662eefe70fa01bb710fd2aac11241bd723cbdb06`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 281.0 B  
+	-	`sha256:5b45daf1cedff15eddd63ac7df5d31399965031f20ee52b9a7419a29ef319088`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:29cc6f28b0dbc96b7925f467d55b572e512cd19c7fc74b02eaf4919cd102bdbe`  
-		Last Modified: Tue, 24 Nov 2026 04:32:15 GMT  
+	-	`sha256:cca56dd7ae4ce5b96b0e45e7669b7a0030abc8622bccaab40ba752c12904ea0d`  
+		Last Modified: Sat, 05 Dec 2026 04:00:52 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:trixie` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:cc399a264ddebdcb81cba43c36356608e501d7faa5da95807473a1f51dbbc04a
+$ docker pull memcached@sha256:1bde2fd7d08bf90742a7c424ea4062624727e07e2527894809af173e47bfeec9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2040188 bytes)**  
+-	Total Size: **2.0 MB (2040264 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ef950347a24ea78081b2fa78b6ae0c3a8b563870b21da47c992c5eefc2ebc4d`
+-	Image ID: `sha256:3b351ab3ed72b7f650440dc870df9dc5311013a8281bd912b4be90eccee67bc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffae7d1fd6c1477cccd326e8c8eb5b166a5638df50a7e9237c0366cb6447e2a9`  
-		Last Modified: Tue, 24 Nov 2026 04:32:14 GMT  
-		Size: 2.0 MB (2017961 bytes)  
+	-	`sha256:03eeb890fca6fcbfa7c5dcabfaddfe8b8db3cb8e035d31da12331f59c7b44258`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 2.0 MB (2017967 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fbe12c2390e8c6e01fdb916debdc7bb7d0e2ed7838f7eb690308bac4bce00492`  
-		Last Modified: Tue, 24 Nov 2026 04:32:13 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:26a3298576834d5e94d2855c72eff730733ab19c90bd243cc8bf70817fab0bf9`  
+		Last Modified: Sat, 05 Dec 2026 04:00:50 GMT  
+		Size: 22.3 KB (22297 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:trixie` - linux; riscv64
 
 ```console
-$ docker pull memcached@sha256:a72cdc16790776d51120b22dbffdc3886255ed56c0b90bc13eb9184c14310780
+$ docker pull memcached@sha256:cc25c12c75022d07dbe7b86f53aa09d650171b2a04008f4148d11c9de2b40f00
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **30.7 MB (30681702 bytes)**  
+-	Total Size: **33.4 MB (33362745 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ad65519ea29ed26ec822a0311c84b1de592af7c2a952c2e0685cd8ae1c1d15c`
+-	Image ID: `sha256:99ca546e432dfd4d7bbfbd7c02c6825ac1eb113def227b9fda60914fd6f41636`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["memcached"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
-# Wed, 25 Nov 2026 01:45:34 GMT
+# Sat, 05 Dec 2026 04:03:28 GMT
 RUN set -eux; 	groupadd --system --gid 11211 memcache; 	useradd --system --gid memcache --uid 11211 memcache # buildkit
-# Wed, 25 Nov 2026 01:46:16 GMT
+# Sat, 05 Dec 2026 04:04:10 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libsasl2-modules 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_VERSION=1.6.45
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.45.tar.gz
-# Wed, 25 Nov 2026 02:19:07 GMT
-ENV MEMCACHED_SHA1=45038980ea7045a548b9b5b5125ef7116312a768
-# Wed, 25 Nov 2026 02:19:07 GMT
-RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_VERSION=1.6.46
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz
+# Sat, 05 Dec 2026 04:36:37 GMT
+ENV MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec
+# Sat, 05 Dec 2026 04:36:37 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		dpkg-dev 		gcc 		libc6-dev 		libevent-dev 		libio-socket-ssl-perl 		libsasl2-dev 		libssl-dev 		make 		perl 		pkgconf 		wget 	; 	rm -rf /var/lib/apt/lists/*; 		wget -O memcached.tar.gz "$MEMCACHED_URL"; 	echo "$MEMCACHED_SHA1  memcached.tar.gz" | sha1sum -c -; 	mkdir -p /usr/src/memcached; 	tar -xzf memcached.tar.gz -C /usr/src/memcached --strip-components=1; 	rm memcached.tar.gz; 		cd /usr/src/memcached; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		arm-*abihf) export ac_cv_c_alignment=need ;; 	esac; 	./configure 		--build="$gnuArch" 		--enable-extstore 		--enable-proxy 		--enable-sasl 		--enable-sasl-pwdb 		--enable-tls 	; 	nproc="$(nproc)"; 	make -j "$nproc"; 		sed -i.bak 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf; 	make test PARALLEL="$nproc" || make test; 	mv /etc/ssl/openssl.cnf.bak /etc/ssl/openssl.cnf; 		make install; 		cd /; 	rm -rf /usr/src/memcached; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		memcached -V # buildkit
+# Sat, 05 Dec 2026 04:36:37 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 RUN ln -s usr/local/bin/docker-entrypoint.sh /entrypoint.sh # backwards compat # buildkit
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 USER memcache
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 EXPOSE map[11211/tcp:{}]
-# Wed, 25 Nov 2026 02:19:08 GMT
+# Sat, 05 Dec 2026 04:36:38 GMT
 CMD ["memcached"]
 ```
 
@@ -10818,49 +11674,49 @@ CMD ["memcached"]
 		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
 		Size: 28.3 MB (28333648 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d82221534e39b0cd3ddea28c8982254cd5db77540dea35805149cc3e370ff31`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 1.1 KB (1109 bytes)  
+	-	`sha256:caec8ff0d26ae86b39b2b65014a90eb26d60f8780c155ae13b52970b4e364edb`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39173649c751debe7a16c7152d007020c222c533cd57fe3a821a4c344c490320`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 133.2 KB (133157 bytes)  
+	-	`sha256:1b25eddf729b32848b10b59184901fb53050293d3836c56a81c678697a283e39`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 133.2 KB (133168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed70f7b7b5c56f63b2c0210cbcb0d58e6a0cc3633683ccf7b9fcb194958b6126`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
-		Size: 2.2 MB (2213382 bytes)  
+	-	`sha256:ab6c1cff29fbce415b19005848999b8de7e895d66c8d9cac3d1f0d1dbda419b7`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
+		Size: 4.9 MB (4894417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:451930ad5f9c210de25e35f4af1aed95fd4b12ba196abec22accaa73b9096fc1`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 284.0 B  
+	-	`sha256:61db29bbaebb8cfa67d9722ef1027c3fce5f6cc83d5050055414cedc369bbd90`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8dd6419dd06a1b6ffbb7b466732d9a9854342e23273dc8bf9661e027e77ce8c8`  
-		Last Modified: Wed, 25 Nov 2026 02:19:56 GMT  
+	-	`sha256:df5b0d3fe6562157a3dd39ce6ba052db1e0eb7bc4844190d93300ea557e2a66f`  
+		Last Modified: Sat, 05 Dec 2026 04:37:39 GMT  
 		Size: 122.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `memcached:trixie` - unknown; unknown
 
 ```console
-$ docker pull memcached@sha256:28e061d6e836dccc1f0ba502b27bb128c51bb1ac12810aa7489d0001fc635e0a
+$ docker pull memcached@sha256:a529552a7197b631a07a0109116795d9155888764d4d1b8d3cbb397a17eb466f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.0 MB (2030551 bytes)**  
+-	Total Size: **2.0 MB (2030625 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a2193466244e58106e3478b34c13f04f7490f7b4d255a6edb1911e59ea20a83`
+-	Image ID: `sha256:707e366330039dc976468055e765cc7069dd23bd6769008361f78da3784b2540`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:362eec74f446f16459c6c323c9239ce89ea4c0d1b1b28504ac141fa8a5552f1a`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 2.0 MB (2008324 bytes)  
+	-	`sha256:3296585efc55c3acddada9026c09d6ad133d18d46f66bbf48b4f125326f55bca`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 2.0 MB (2008330 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:603fd0f75820dea24c9ae4438a7f3b77311cad050c6cbf98ea814d5fbf858f10`  
-		Last Modified: Wed, 25 Nov 2026 02:19:55 GMT  
-		Size: 22.2 KB (22227 bytes)  
+	-	`sha256:e2bb4389b1d089ea7794bafd84320ad2004ac7f41173e51815222119888dc239`  
+		Last Modified: Sat, 05 Dec 2026 04:37:38 GMT  
+		Size: 22.3 KB (22295 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `memcached:trixie` - linux; s390x
