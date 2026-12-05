@@ -1859,14 +1859,9 @@ Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/o
 - `GPL-1`
 - `GPL-1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris openssl=3.0.13-0ubuntu3.17
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.13.orig.tar.gz' openssl_3.0.13.orig.tar.gz 15294843 SHA512:22f4096781f0b075f5bf81bd39a0f97e111760dfa73b6f858f6bb54968a7847944d74969ae10f9a51cc21a2f4af20d9a4c463649dc824f5e439e196d6764c4f9
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.17.debian.tar.xz' openssl_3.0.13-0ubuntu3.17.debian.tar.xz 224044 SHA512:946bfaa7d726ebf35e61651f26f116a90626931cabeb3bdba0a417e11d8e77cce22c84073016ce2aa026f72c0bdc9a15aaced24d77f5f9b405eb083333a29395
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.17.dsc' openssl_3.0.13-0ubuntu3.17.dsc 2516 SHA512:6249186dddc29234343594d3629e31e492e285430fd57424880477a557249e3801e318254f40934a72838fbb636a49fa3e2b4721bfc165127e19ad25f014167b
-```
 
 ### `dpkg` source package: `p11-kit=0.25.3-4ubuntu2.2`
 
@@ -2273,15 +2268,9 @@ Licenses: (parsed from: `/usr/share/doc/libsqlite3-0/copyright`)
 - `GPL-2+`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sqlite3=3.45.1-1ubuntu2.11
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.45.1.orig-www.tar.xz' sqlite3_3.45.1.orig-www.tar.xz 5693812 SHA512:dbbf32bad3912dca4d1d3366053c66dc53745d4e5c6892c10470b7452f338de03eee1406cb6c5a972c9890bd71a7b30563e4863f27bf0f2813a92ffdfd95832f
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.45.1.orig.tar.xz' sqlite3_3.45.1.orig.tar.xz 8257884 SHA512:8ea4a50fe730b072271978bbeee074d567bc8cbaa3bb4a8b8802e012d470fd482d800532eedea48a54fd64785f3b02aab7b033c8e2767a5e8b9f02a9cc844b80
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.45.1-1ubuntu2.11.debian.tar.xz' sqlite3_3.45.1-1ubuntu2.11.debian.tar.xz 37596 SHA512:0b7739a1f6113015ca40aa625dee35d10c2c4d3e15f8bf7b214ba923a6263e28a179e7f7bf640f381048cbdbcbdaf05dd91622a560219fc24693f47957881381
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.45.1-1ubuntu2.11.dsc' sqlite3_3.45.1-1ubuntu2.11.dsc 2000 SHA512:a56ce7cd70494a3047e50f67a9c6508a300001d25018a91552fe9dce8cca2aeb2bccdad925bda0277a7d02ad1c69e3c73fc43ed967fd7cbbfcccd874c830f8ac
-```
 
 ### `dpkg` source package: `sysstat=12.6.1-2`
 
