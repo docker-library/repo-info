@@ -213,7 +213,12 @@ $ docker pull bonita@sha256:5daef0d2a7e7970088d6bef889173ad5238a749d2cbab570ac7e
 
 ## `bonita:11.1.5`
 
-**does not exist** (yet?)
+```console
+$ docker pull bonita@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `bonita:2026.2`
 
@@ -420,7 +425,12 @@ $ docker pull bonita@sha256:5daef0d2a7e7970088d6bef889173ad5238a749d2cbab570ac7e
 
 ## `bonita:2026.2-u5`
 
-**does not exist** (yet?)
+```console
+$ docker pull bonita@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `bonita:latest`
 
