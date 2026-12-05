@@ -1,10 +1,10 @@
-# `registry:3.1.2`
+# `registry:3.1.3`
 
 ## Docker Metadata
 
-- Image ID: `sha256:39a2a88344598be51c03d6829b40dd29fcda04ce1e01ef1f7596b5af744276ce`
-- Created: `2026-11-05T19:11:07.111876456Z`
-- Virtual Size: ~ 64.67 Mb  
+- Image ID: `sha256:ea940e4240a2c09fc1b8e72130902193bbdd03f6ede684cd8209ebe04ff0f26e`
+- Created: `2026-12-04T00:08:35.029196704Z`
+- Virtual Size: ~ 51.67 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/entrypoint.sh"]`
