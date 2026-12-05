@@ -1,17 +1,17 @@
-# `redis:8.12.0-alpine`
+# `redis:8.12.1-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:78195281e51dbd6fe9bb58e1d804282afa7092b7f6eaa2312423729f56276c10`
-- Created: `2026-11-23T19:09:58.151104616Z`
-- Virtual Size: ~ 128.72 Mb  
+- Image ID: `sha256:d58692085df2aa2578185151a82c0890cf7f5831d9c0e1f0b285959f792388ff`
+- Created: `2026-12-04T20:37:07.888827985Z`
+- Virtual Size: ~ 134.75 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["redis-server"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `REDIS_VERSION=8.12.0`
+  - `REDIS_VERSION=8.12.1`
 
 ## `apk` (`.apk`-based packages)
 
@@ -188,16 +188,16 @@ GPL-2.0-or-later AND LGPL-2.1-or-later
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r0 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r0 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r0 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r0 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -222,16 +222,16 @@ GPL-2.0-or-later AND LGPL-2.1-or-later
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r0 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r0 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r0 installed size:
-823 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r0 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -375,16 +375,16 @@ Zlib
 ### `apk` package: `zstd-libs`
 
 ```console
-zstd-libs-1.5.7-r2 description:
+zstd-libs-1.6.0-r1 description:
 Zstandard - Fast real-time compression algorithm (libraries)
 
-zstd-libs-1.5.7-r2 webpage:
+zstd-libs-1.6.0-r1 webpage:
 https://facebook.github.io/zstd/
 
-zstd-libs-1.5.7-r2 installed size:
-693 KiB
+zstd-libs-1.6.0-r1 installed size:
+645 KiB
 
-zstd-libs-1.5.7-r2 license:
+zstd-libs-1.6.0-r1 license:
 BSD-3-Clause OR GPL-2.0-or-later
 
 ```
