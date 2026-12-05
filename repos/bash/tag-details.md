@@ -24266,7 +24266,12 @@ $ docker pull bash@sha256:e538b7c27f0d8831c8f3c0c657d5d889592309eb7e158ce9392571
 
 ## `bash:5-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull bash@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `bash:5.0`
 
@@ -32351,7 +32356,12 @@ $ docker pull bash@sha256:e538b7c27f0d8831c8f3c0c657d5d889592309eb7e158ce9392571
 
 ## `bash:5.3-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull bash@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `bash:5.3.20`
 
@@ -32952,11 +32962,21 @@ $ docker pull bash@sha256:e538b7c27f0d8831c8f3c0c657d5d889592309eb7e158ce9392571
 
 ## `bash:5.3.20-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull bash@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `bash:alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull bash@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `bash:devel`
 
@@ -34218,11 +34238,21 @@ $ docker pull bash@sha256:b505e76bf5b70741c854210595cba0a11d400f90d612f1f962c858
 
 ## `bash:devel-20261117-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull bash@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `bash:devel-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull bash@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `bash:latest`
 
