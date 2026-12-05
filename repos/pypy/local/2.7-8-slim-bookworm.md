@@ -1,17 +1,17 @@
-# `pypy:2.7-8.0.1-slim-bookworm`
+# `pypy:2.7-8.1.1-slim-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:f66643ec753883b54caac5303dd0a89ff8449522469374bf3bed5cdd5baa1a85`
-- Created: `2026-11-24T04:51:10.442451708Z`
-- Virtual Size: ~ 192.25 Mb  
+- Image ID: `sha256:e36d92ece5f3c38e4854ce50faec8d539c2ba1805be3d926e2c8f01d54bdc774`
+- Created: `2026-12-04T01:20:17.321390442Z`
+- Virtual Size: ~ 192.06 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["pypy"]`
 - Environment:
   - `PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `PYPY_VERSION=8.0.1`
+  - `PYPY_VERSION=8.1.1`
 
 ## `dpkg` (`.deb`-based packages)
 

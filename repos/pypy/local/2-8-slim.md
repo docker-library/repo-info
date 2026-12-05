@@ -1,17 +1,17 @@
-# `pypy:2.7-8.0.1-slim`
+# `pypy:2.7-8.1.1-slim`
 
 ## Docker Metadata
 
-- Image ID: `sha256:1623157f25c3cdbdc3c62a6b14ed592c158f68b0dbbd79f7c620b9ae8907fb80`
-- Created: `2026-11-24T04:51:11.074981042Z`
-- Virtual Size: ~ 191.23 Mb  
+- Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+- Created: `2026-12-04T01:20:04.683597261Z`
+- Virtual Size: ~ 191.05 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["pypy"]`
 - Environment:
   - `PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `PYPY_VERSION=8.0.1`
+  - `PYPY_VERSION=8.1.1`
 
 ## `dpkg` (`.deb`-based packages)
 
