@@ -145,15 +145,15 @@ Licenses (from `rpm --query`): LGPL-2.1-or-later
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `curl-8.12.1-6.el10.x86_64`
+### `rpm` package: `curl-8.12.1-9.el10_3.x86_64`
 
 Licenses (from `rpm --query`): curl
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url curl-8.12.1-6.el10
-http://vault.almalinux.org/10.3/BaseOS/Source/Packages/curl-8.12.1-6.el10.src.rpm
+$ dnf --quiet download --source --url curl-8.12.1-9.el10_3
+http://vault.almalinux.org/10.3/BaseOS/Source/Packages/curl-8.12.1-9.el10_3.src.rpm
 ```
 
 ### `rpm` package: `cyrus-sasl-lib-2.1.28-30.el10_2.x86_64`
@@ -273,11 +273,16 @@ $ dnf --quiet download --source --url elfutils-libs-0.195-1.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/elfutils-0.195-1.el10.src.rpm
 ```
 
-### `rpm` package: `expat-2.7.3-1.el10_2.7.x86_64`
+### `rpm` package: `expat-2.7.3-2.el10_3.8.x86_64`
 
 Licenses (from `rpm --query`): MIT
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url expat-2.7.3-2.el10_3.8
+http://vault.almalinux.org/10.3/BaseOS/Source/Packages/expat-2.7.3-2.el10_3.8.src.rpm
+```
 
 ### `rpm` package: `file-libs-5.45-12.el10.x86_64`
 
@@ -345,11 +350,16 @@ $ dnf --quiet download --source --url gdbm-libs-1.23-12.el10_0
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/gdbm-1.23-12.el10_0.src.rpm
 ```
 
-### `rpm` package: `glib2-2.80.4-22.el10.x86_64`
+### `rpm` package: `glib2-2.80.4-22.el10_3.23.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url glib2-2.80.4-22.el10_3.23
+http://vault.almalinux.org/10.3/BaseOS/Source/Packages/glib2-2.80.4-22.el10_3.23.src.rpm
+```
 
 ### `rpm` package: `glibc-2.39-145.0.1.el10_2.x86_64`
 
@@ -487,7 +497,7 @@ $ dnf --quiet download --source --url keyutils-libs-1.6.3-5.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/keyutils-1.6.3-5.el10.src.rpm
 ```
 
-### `rpm` package: `krb5-libs-1.21.3-11.0.1.el10.x86_64`
+### `rpm` package: `krb5-libs-1.21.3-11.0.1.el10_3.2.x86_64`
 
 Licenses (from `rpm --query`): Brian-Gladman-2-Clause AND BSD-2-Clause AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision
 
@@ -526,7 +536,7 @@ $ dnf --quiet download --source --url libattr-2.6.0-2.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/attr-2.6.0-2.el10.src.rpm
 ```
 
-### `rpm` package: `libblkid-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libblkid-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
@@ -593,15 +603,15 @@ $ dnf --quiet download --source --url libcomps-0.1.21-3.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/libcomps-0.1.21-3.el10.src.rpm
 ```
 
-### `rpm` package: `libcurl-8.12.1-6.el10.x86_64`
+### `rpm` package: `libcurl-8.12.1-9.el10_3.x86_64`
 
 Licenses (from `rpm --query`): curl
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libcurl-8.12.1-6.el10
-http://vault.almalinux.org/10.3/BaseOS/Source/Packages/curl-8.12.1-6.el10.src.rpm
+$ dnf --quiet download --source --url libcurl-8.12.1-9.el10_3
+http://vault.almalinux.org/10.3/BaseOS/Source/Packages/curl-8.12.1-9.el10_3.src.rpm
 ```
 
 ### `rpm` package: `libdnf-0.73.1-17.0.1.el10.x86_64`
@@ -665,7 +675,7 @@ $ dnf --quiet download --source --url libfastjson-1.2304.0-6.el10
 http://vault.almalinux.org/10.3/AppStream/Source/Packages/libfastjson-1.2304.0-6.el10.src.rpm
 ```
 
-### `rpm` package: `libfdisk-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libfdisk-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
@@ -727,7 +737,7 @@ $ dnf --quiet download --source --url libmodulemd-2.15.0-12.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/libmodulemd-2.15.0-12.el10.src.rpm
 ```
 
-### `rpm` package: `libmount-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libmount-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
@@ -832,7 +842,7 @@ $ dnf --quiet download --source --url libsepol-3.11-2.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/libsepol-3.11-2.el10.src.rpm
 ```
 
-### `rpm` package: `libsmartcols-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libsmartcols-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
@@ -905,7 +915,7 @@ $ dnf --quiet download --source --url libutempter-1.2.1-15.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/libutempter-1.2.1-15.el10.src.rpm
 ```
 
-### `rpm` package: `libuuid-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `libuuid-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause
 
@@ -933,11 +943,16 @@ $ dnf --quiet download --source --url libxcrypt-4.4.36-10.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/libxcrypt-4.4.36-10.el10.src.rpm
 ```
 
-### `rpm` package: `libxml2-2.12.5-15.el10.x86_64`
+### `rpm` package: `libxml2-2.12.5-15.el10_3.2.x86_64`
 
 Licenses (from `rpm --query`): MIT AND ISC-Veillard AND W3C
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url libxml2-2.12.5-15.el10_3.2
+http://vault.almalinux.org/10.3/BaseOS/Source/Packages/libxml2-2.12.5-15.el10_3.2.src.rpm
+```
 
 ### `rpm` package: `libyaml-0.2.5-16.el10.x86_64`
 
@@ -1038,19 +1053,19 @@ $ dnf --quiet download --source --url openldap-2.6.13-1.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/openldap-2.6.13-1.el10.src.rpm
 ```
 
-### `rpm` package: `openssh-9.9p1-33.0.1.el10_3.x86_64`
+### `rpm` package: `openssh-9.9p1-34.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `openssh-clients-9.9p1-33.0.1.el10_3.x86_64`
+### `rpm` package: `openssh-clients-9.9p1-34.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `openssh-server-9.9p1-33.0.1.el10_3.x86_64`
+### `rpm` package: `openssh-server-9.9p1-34.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 
@@ -1068,7 +1083,7 @@ Licenses (from `rpm --query`): ASL 2.0
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `openssl-libs-3.5.8-2.0.1.el10_2.x86_64`
+### `rpm` package: `openssl-libs-3.5.9-1.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): Apache-2.0
 
@@ -1186,7 +1201,7 @@ $ dnf --quiet download --source --url publicsuffix-list-dafsa-20240107-5.el10.no
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/publicsuffix-list-20240107-5.el10.src.rpm
 ```
 
-### `rpm` package: `python3-3.12.15-1.0.1.el10_2.x86_64`
+### `rpm` package: `python3-3.12.16-2.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): Python-2.0.1
 
@@ -1249,7 +1264,7 @@ Licenses (from `rpm --query`): LGPL-2.1-or-later
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `python3-libs-3.12.15-1.0.1.el10_2.x86_64`
+### `rpm` package: `python3-libs-3.12.16-2.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): Python-2.0.1 AND CC0-1.0
 
@@ -1266,7 +1281,7 @@ $ dnf --quiet download --source --url python3-pip-wheel-23.3.2-11.el10_2.noarch
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/python-pip-23.3.2-11.el10_2.src.rpm
 ```
 
-### `rpm` package: `python3-rpm-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `python3-rpm-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
@@ -1322,25 +1337,25 @@ $ dnf --quiet download --source --url rootfiles-8.1-54.el10.noarch
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/rootfiles-8.1-54.el10.src.rpm
 ```
 
-### `rpm` package: `rpm-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `rpm-build-libs-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-build-libs-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `rpm-libs-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-libs-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later OR LGPL-2.1-or-later
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `rpm-plugin-syslog-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-plugin-syslog-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
@@ -1357,17 +1372,22 @@ $ dnf --quiet download --source --url rpm-sequoia-1.10.2.3-1.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/rust-rpm-sequoia-1.10.2.3-1.el10.src.rpm
 ```
 
-### `rpm` package: `rpm-sign-libs-4.19.1.1-25.el10.x86_64`
+### `rpm` package: `rpm-sign-libs-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `rsyslog-8.2604.0-5.el10.x86_64`
+### `rpm` package: `rsyslog-8.2604.0-5.el10_3.1.x86_64`
 
 Licenses (from `rpm --query`): GPL-3.0-or-later AND Apache-2.0
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url rsyslog-8.2604.0-5.el10_3.1
+http://vault.almalinux.org/10.3/AppStream/Source/Packages/rsyslog-8.2604.0-5.el10_3.1.src.rpm
+```
 
 ### `rpm` package: `sed-4.9-5.el10.x86_64`
 
@@ -1402,15 +1422,15 @@ $ dnf --quiet download --source --url shadow-utils-4.15.0-13.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/shadow-utils-4.15.0-13.el10.src.rpm
 ```
 
-### `rpm` package: `sqlite-libs-3.46.1-6.el10_2.x86_64`
+### `rpm` package: `sqlite-libs-3.46.1-7.el10_3.x86_64`
 
 Licenses (from `rpm --query`): blessing
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url sqlite-libs-3.46.1-6.el10_2
-http://vault.almalinux.org/10.3/BaseOS/Source/Packages/sqlite-3.46.1-6.el10_2.src.rpm
+$ dnf --quiet download --source --url sqlite-libs-3.46.1-7.el10_3
+http://vault.almalinux.org/10.3/BaseOS/Source/Packages/sqlite-3.46.1-7.el10_3.src.rpm
 ```
 
 ### `rpm` package: `systemd-257-33.0.1.el10.x86_64`
@@ -1453,31 +1473,36 @@ $ dnf --quiet download --source --url tpm2-tss-4.1.3-6.el10
 http://vault.almalinux.org/10.3/BaseOS/Source/Packages/tpm2-tss-4.1.3-6.el10.src.rpm
 ```
 
-### `rpm` package: `tzdata-2026f-1.el10_2.noarch`
+### `rpm` package: `tzdata-2026f-1.el10_3.noarch`
 
 Licenses (from `rpm --query`): LicenseRef-Fedora-Public-Domain AND (GPL-2.0-only WITH ClassPath-exception-2.0)
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `util-linux-2.40.2-23.0.1.el10_3.x86_64`
+```console
+$ dnf --quiet download --source --url tzdata-2026f-1.el10_3.noarch
+http://vault.almalinux.org/10.3/BaseOS/Source/Packages/tzdata-2026f-1.el10_3.src.rpm
+```
+
+### `rpm` package: `util-linux-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): GPL-1.0-or-later AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND EUPL-1.2 AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND LicenseRef-Fedora-Public-Domain
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `util-linux-core-2.40.2-23.0.1.el10_3.x86_64`
+### `rpm` package: `util-linux-core-2.40.2-24.0.1.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-only AND GPL-2.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND LicenseRef-Fedora-Public-Domain
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `vim-data-9.1.083-25.0.1.el10_3.noarch`
+### `rpm` package: `vim-data-9.1.083-26.0.1.el10_3.noarch`
 
 Licenses (from `rpm --query`): Vim AND LGPL-2.1-or-later AND MIT AND GPL-1.0-only AND (GPL-2.0-only OR Vim) AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later AND OPUBL-1.0
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `vim-minimal-9.1.083-25.0.1.el10_3.x86_64`
+### `rpm` package: `vim-minimal-9.1.083-26.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): Vim AND LGPL-2.1-or-later AND MIT AND GPL-1.0-only AND (GPL-2.0-only OR Vim) AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later AND OPUBL-1.0
 
