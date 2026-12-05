@@ -1,7 +1,7 @@
 ## `rocket.chat:latest`
 
 ```console
-$ docker pull rocket.chat@sha256:c7280a4c020eef9d7c51dff6a91c423b095d638cafefe3a4ffa09b54acaa5e77
+$ docker pull rocket.chat@sha256:17b4165782fb1dc927014f8040b1174c4e82d31cd6b858b7576d5a5df215414a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12,13 +12,13 @@ $ docker pull rocket.chat@sha256:c7280a4c020eef9d7c51dff6a91c423b095d638cafefe3a
 ### `rocket.chat:latest` - linux; amd64
 
 ```console
-$ docker pull rocket.chat@sha256:fcbf3a9589631fb4fc3317ccfc27ba139ae8c0939f948343f9440179811c8fd3
+$ docker pull rocket.chat@sha256:ea5f49ea08a4d33ff6d32a60c45898715a6d571e68fd23f6e14395321f153704
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **411.1 MB (411146849 bytes)**  
+-	Total Size: **430.7 MB (430651992 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2a92990a43d7c154615777cb209fe1b95c040fc900933539a316c3307c20c594`
+-	Image ID: `sha256:2b49175e1c7a86bee89e16fbb0bafc26ee325c23b47f24704d4438ff1d97b624`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node","main.js"]`
 
@@ -41,27 +41,27 @@ COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
 ENTRYPOINT ["docker-entrypoint.sh"]
 # Tue, 01 Dec 2026 00:20:44 GMT
 CMD ["node"]
-# Tue, 01 Dec 2026 01:08:38 GMT
+# Fri, 04 Dec 2026 23:03:54 GMT
 RUN groupadd -r rocketchat   && useradd -r -g rocketchat rocketchat   && mkdir -p /app/uploads   && chown rocketchat:rocketchat /app/uploads # buildkit
-# Tue, 01 Dec 2026 01:08:38 GMT
+# Fri, 04 Dec 2026 23:03:54 GMT
 VOLUME [/app/uploads]
-# Tue, 01 Dec 2026 01:08:38 GMT
+# Fri, 04 Dec 2026 23:03:54 GMT
 WORKDIR /app
-# Tue, 01 Dec 2026 01:08:38 GMT
+# Fri, 04 Dec 2026 23:03:54 GMT
 ENV NODE_ENV=production
-# Tue, 01 Dec 2026 01:08:38 GMT
-ENV RC_VERSION=9.0.0
-# Tue, 01 Dec 2026 01:09:42 GMT
+# Fri, 04 Dec 2026 23:03:54 GMT
+ENV RC_VERSION=9.1.0
+# Fri, 04 Dec 2026 23:04:50 GMT
 RUN set -eux   && apt-get update   && apt-get install -y --no-install-recommends fontconfig   && aptMark="$(apt-mark showmanual)"   && apt-get install -y --no-install-recommends g++ make python3 ca-certificates curl gnupg   && rm -rf /var/lib/apt/lists/*   && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 0E163286C20D07B9787EBE9FD7F9D0414FD08104   && curl -fSL "https://releases.rocket.chat/${RC_VERSION}/download" -o rocket.chat.tgz   && curl -fSL "https://releases.rocket.chat/${RC_VERSION}/asc" -o rocket.chat.tgz.asc   && gpg --batch --verify rocket.chat.tgz.asc rocket.chat.tgz   && tar zxf rocket.chat.tgz   && rm rocket.chat.tgz rocket.chat.tgz.asc   && cd bundle/programs/server   && npm install --unsafe-perm=true   && apt-mark auto '.*' > /dev/null   && apt-mark manual $aptMark > /dev/null   && find /usr/local -type f -executable -exec ldd '{}' ';'   | awk '/=>/ { print $(NF-1) }'   | sort -u   | xargs -r dpkg-query --search   | cut -d: -f1   | sort -u   | xargs -r apt-mark manual   && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false   && npm cache clear --force   && chown -R rocketchat:rocketchat /app # buildkit
-# Tue, 01 Dec 2026 01:09:42 GMT
+# Fri, 04 Dec 2026 23:04:50 GMT
 USER rocketchat
-# Tue, 01 Dec 2026 01:09:42 GMT
+# Fri, 04 Dec 2026 23:04:51 GMT
 WORKDIR /app/bundle
-# Tue, 01 Dec 2026 01:09:42 GMT
+# Fri, 04 Dec 2026 23:04:51 GMT
 ENV DEPLOY_METHOD=docker-official MONGO_URL=mongodb://db:27017/meteor HOME=/tmp PORT=3000 ROOT_URL=http://localhost:3000
-# Tue, 01 Dec 2026 01:09:42 GMT
+# Fri, 04 Dec 2026 23:04:51 GMT
 EXPOSE map[3000/tcp:{}]
-# Tue, 01 Dec 2026 01:09:42 GMT
+# Fri, 04 Dec 2026 23:04:51 GMT
 CMD ["node" "main.js"]
 ```
 
@@ -86,17 +86,17 @@ CMD ["node" "main.js"]
 		Last Modified: Tue, 01 Dec 2026 00:20:57 GMT  
 		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e74ee4131d76d1a0f64ea54a8995f9c53aed1f95c22097867bf32d8de71c16f`  
-		Last Modified: Tue, 01 Dec 2026 01:10:20 GMT  
-		Size: 1.2 KB (1171 bytes)  
+	-	`sha256:23fea84effccbe88337a8e4c960256a1f967efcf25abbbc0fece4073738363c9`  
+		Last Modified: Fri, 04 Dec 2026 23:05:28 GMT  
+		Size: 1.2 KB (1174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6594acc39a2504cee596d8580bbd59cac079944cb8af75404c921c007f5ea559`  
-		Last Modified: Tue, 01 Dec 2026 01:10:27 GMT  
-		Size: 328.3 MB (328269718 bytes)  
+	-	`sha256:2340b2d3ed5973bdb442a5661eb98fabe179349be8f265d5dc503de23926f425`  
+		Last Modified: Fri, 04 Dec 2026 23:05:35 GMT  
+		Size: 347.8 MB (347774858 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -106,19 +106,19 @@ CMD ["node" "main.js"]
 ### `rocket.chat:latest` - unknown; unknown
 
 ```console
-$ docker pull rocket.chat@sha256:f2d1000e1d62697c97c2e20cf67b721afb61ff2f769867bc7e9f106295598a9c
+$ docker pull rocket.chat@sha256:d19d3d5ed15100e8d2b4be9fb21964da2045db4ae708f0bb211955a3f980b2cb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **17.5 KB (17485 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1bb16bda4cdd7d037405ec965e2584592d5fb489fc69693c0d0dd70754637e61`
+-	Image ID: `sha256:2c3fdcf39f75b4487ff712a1c4f33544954fc60801b04d95b9875da393b98b33`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d505ad44a13cd83a18ed3012fac72ecbcdf774ab2b7afc7f9a51de4a36879ca8`  
-		Last Modified: Tue, 01 Dec 2026 01:10:19 GMT  
+	-	`sha256:ed15ce3d6811221ca32dc16c30109a8608cb38086ec24b85d8e55d4cff7a82ec`  
+		Last Modified: Fri, 04 Dec 2026 23:05:28 GMT  
 		Size: 17.5 KB (17485 bytes)  
 		MIME: application/vnd.in-toto+json
