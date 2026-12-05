@@ -2,16 +2,16 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:bb364c6f1ea3d2f1376412bac975d7eea689c90ee95bb61022662264367f38be`
-- Created: `2026-11-24T05:39:18.699982917Z`
-- Virtual Size: ~ 218.62 Mb  
+- Image ID: `sha256:b76e1b29bc160bc0c77455186c2e8ea589d540e22778af1f91c4d329df6ac54a`
+- Created: `2026-12-04T01:26:01.881424477Z`
+- Virtual Size: ~ 218.56 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["hy"]`
 - Environment:
   - `PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `PYPY_VERSION=8.0.1`
+  - `PYPY_VERSION=8.1.1`
   - `HY_VERSION=1.3.1`
   - `HYRULE_VERSION=1.1.0`
 
