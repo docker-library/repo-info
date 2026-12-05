@@ -1,4 +1,4 @@
-# `node:26-alpine`
+# `node:26-alpine3.24`
 
 ## Docker Metadata
 
