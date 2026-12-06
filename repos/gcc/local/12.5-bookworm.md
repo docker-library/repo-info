@@ -2828,20 +2828,13 @@ Licenses: (parsed from: `/usr/share/doc/libheif1/copyright`)
 - `LGPL-3+`
 - `MIT`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libheif=1.15.1-1+deb12u2
-'http://deb.debian.org/debian-security/pool/updates/main/libh/libheif/libheif_1.15.1-1%2bdeb12u2.dsc' libheif_1.15.1-1+deb12u2.dsc 2324 SHA256:a4a8a19171b53e800c89a587446bae91b79eb3f826877d096cde7d31c3489d6a
-'http://deb.debian.org/debian-security/pool/updates/main/libh/libheif/libheif_1.15.1.orig.tar.gz' libheif_1.15.1.orig.tar.gz 1749018 SHA256:28d5a376fe7954d2d03453f983aaa0b7486f475c27c7806bda31df9102325556
-'http://deb.debian.org/debian-security/pool/updates/main/libh/libheif/libheif_1.15.1-1%2bdeb12u2.debian.tar.xz' libheif_1.15.1-1+deb12u2.debian.tar.xz 26284 SHA256:3f1365656fda3f60131146eccac0ca3e3dc4cc32c7c63619f89fd3e62e7190ab
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libheif/1.15.1-1+deb12u2/
 
-- https://sources.debian.net/src/libheif/1.15.1-1+deb12u2/ (for browsing the source)
-- https://sources.debian.net/src/libheif/1.15.1-1+deb12u2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libheif/1.15.1-1+deb12u2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libice=2:1.0.10-1`
 
