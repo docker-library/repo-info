@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:5e693436a860bc9fb856c4caec1322956ec6c37f8ff03c1f588a4e0b04b75338`
-- Created: `2026-12-02T06:16:25.575734505Z`
-- Virtual Size: ~ 597.61 Mb  
+- Image ID: `sha256:bd3b6fa79dbab40460e5d7fbdce4acb02084b1dfcabf97b60ab18c3007864fa2`
+- Created: `2026-12-03T22:56:11.727338323Z`
+- Virtual Size: ~ 597.62 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -16,8 +16,8 @@
   - `LANGUAGE=en_US:en`
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk-21.0.13.1+2`
-  - `JRUBY_VERSION=10.1.3.0`
-  - `JRUBY_SHA256=3d76fe1fce6aa9f56fd7efb1015a9db95a0aa6f95fe9ec868f9e75d9ddc1871c`
+  - `JRUBY_VERSION=10.1.3.1`
+  - `JRUBY_SHA256=4da206f15b041475e50ba738b8ee1b15ea3808c4944a4bfe905f991ee88f1b02`
   - `GEM_HOME=/usr/local/bundle`
   - `BUNDLE_SILENCE_ROOT_WARNING=1`
   - `BUNDLE_APP_CONFIG=/usr/local/bundle`
@@ -1508,9 +1508,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris linux=6.8.0-151.151
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0.orig.tar.gz' linux_6.8.0.orig.tar.gz 230060117 SHA512:296f93b24e1f7d116377ba8ccd0d8a977e82248ef469586e52db496190092572e90bc05704760424d215261fcbf62e7240819dffd0976b0f6407361e1eac380c
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-151.151.diff.gz' linux_6.8.0-151.151.diff.gz 12538342 SHA512:37672a423f619fddfc054beedff085c4ebbb5e803eacc4837cb741111bcbacc9bbd9a9cf5cfc5c2ee9b2813819a26b5e5b6c953d306e6eae8c8e40fadec807ff
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-151.151.dsc' linux_6.8.0-151.151.dsc 9351 SHA512:d3e448bd38af86dbcfdeda8775373d8cdc2ed46735479a87a81b727b343fbde454d77c01e5906fa0ef0d3454106644ef8bbee7d4b3afae0a6667909e56a74694
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0.orig.tar.gz' linux_6.8.0.orig.tar.gz 230060117 SHA512:296f93b24e1f7d116377ba8ccd0d8a977e82248ef469586e52db496190092572e90bc05704760424d215261fcbf62e7240819dffd0976b0f6407361e1eac380c
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-151.151.diff.gz' linux_6.8.0-151.151.diff.gz 12538342 SHA512:37672a423f619fddfc054beedff085c4ebbb5e803eacc4837cb741111bcbacc9bbd9a9cf5cfc5c2ee9b2813819a26b5e5b6c953d306e6eae8c8e40fadec807ff
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-151.151.dsc' linux_6.8.0-151.151.dsc 9351 SHA512:d3e448bd38af86dbcfdeda8775373d8cdc2ed46735479a87a81b727b343fbde454d77c01e5906fa0ef0d3454106644ef8bbee7d4b3afae0a6667909e56a74694
 ```
 
 ### `dpkg` source package: `lz4=1.9.4-1build1.1`
