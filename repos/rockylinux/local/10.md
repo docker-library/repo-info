@@ -631,7 +631,7 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libestr-0.1.11-11.el10
-http://mirror.rnet.missouri.edu/rocky/10.3/AppStream/source/tree/Packages/l/libestr-0.1.11-11.el10.src.rpm
+https://us.mirrors.cicku.me/rocky/10.3/AppStream/source/tree/Packages/l/libestr-0.1.11-11.el10.src.rpm
 ```
 
 ### `rpm` package: `libevent-2.1.13-1.el10_2.x86_64`
@@ -653,7 +653,7 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url libfastjson-1.2304.0-6.el10
-http://mirror.rnet.missouri.edu/rocky/10.3/AppStream/source/tree/Packages/l/libfastjson-1.2304.0-6.el10.src.rpm
+https://us.mirrors.cicku.me/rocky/10.3/AppStream/source/tree/Packages/l/libfastjson-1.2304.0-6.el10.src.rpm
 ```
 
 ### `rpm` package: `libfdisk-2.40.2-24.0.1.el10_3.24.x86_64`
@@ -1402,7 +1402,7 @@ Source:
 
 ```console
 $ dnf --quiet download --source --url rsyslog-8.2604.0-5.el10_3.1
-http://mirror.rnet.missouri.edu/rocky/10.3/AppStream/source/tree/Packages/r/rsyslog-8.2604.0-5.el10_3.1.src.rpm
+https://us.mirrors.cicku.me/rocky/10.3/AppStream/source/tree/Packages/r/rsyslog-8.2604.0-5.el10_3.1.src.rpm
 ```
 
 ### `rpm` package: `sed-4.9-5.el10.x86_64`
