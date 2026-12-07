@@ -1,10 +1,10 @@
-# `redmine:7.0.3-alpine3.23`
+# `redmine:7.0.4-alpine3.23`
 
 ## Docker Metadata
 
-- Image ID: `sha256:8d49774d688692d4eb67aafe5d1fa1af0bd0cef0b01b59df2d7b89d2bb1a79d3`
-- Created: `2026-11-19T00:36:12.620306163Z`
-- Virtual Size: ~ 495.94 Mb  
+- Image ID: `sha256:ef42e3c08b4189fa29e97ba6a295e30c946baf01a2179bdf2e26448d3c01dfdf`
+- Created: `2026-12-04T01:22:29.343581788Z`
+- Virtual Size: ~ 502.47 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
@@ -21,9 +21,9 @@
   - `GOSU_VERSION=1.19`
   - `RAILS_ENV=production`
   - `HOME=/home/redmine`
-  - `REDMINE_VERSION=7.0.3`
-  - `REDMINE_DOWNLOAD_URL=https://www.redmine.org/releases/redmine-7.0.3.tar.gz`
-  - `REDMINE_DOWNLOAD_SHA256=0b6b24c033341a9d7ad52cfcfa7b1bc913c191c7a604f740d863f16249dd3c15`
+  - `REDMINE_VERSION=7.0.4`
+  - `REDMINE_DOWNLOAD_URL=https://www.redmine.org/releases/redmine-7.0.4.tar.gz`
+  - `REDMINE_DOWNLOAD_SHA256=0dbe5ecee80f68df2719e4c46f8cc956000c158ef609e56cde408eddeee533a5`
   - `RAILS_LOG_TO_STDOUT=true`
 
 ## `apk` (`.apk`-based packages)
@@ -558,16 +558,16 @@ LGPL-3.0-or-later OR GPL-2.0-or-later
 ### `apk` package: `gnutls`
 
 ```console
-gnutls-3.8.13-r0 description:
+gnutls-3.8.14-r0 description:
 TLS protocol implementation
 
-gnutls-3.8.13-r0 webpage:
+gnutls-3.8.14-r0 webpage:
 https://www.gnutls.org/
 
-gnutls-3.8.13-r0 installed size:
-2012 KiB
+gnutls-3.8.14-r0 installed size:
+2020 KiB
 
-gnutls-3.8.13-r0 license:
+gnutls-3.8.14-r0 license:
 LGPL-2.1-or-later
 
 ```
@@ -830,16 +830,16 @@ bzip2-1.0.6
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r0 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r0 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r0 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r0 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -898,16 +898,16 @@ BSD-3-Clause
 ### `apk` package: `libexpat`
 
 ```console
-libexpat-2.10.0-r0 description:
+libexpat-2.11.0-r0 description:
 XML Parser library written in C (libraries)
 
-libexpat-2.10.0-r0 webpage:
+libexpat-2.11.0-r0 webpage:
 https://libexpat.github.io/
 
-libexpat-2.10.0-r0 installed size:
-141 KiB
+libexpat-2.11.0-r0 installed size:
+145 KiB
 
-libexpat-2.10.0-r0 license:
+libexpat-2.11.0-r0 license:
 MIT
 
 ```
@@ -1221,16 +1221,16 @@ MIT
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r0 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r0 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r0 installed size:
-823 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r0 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -1442,16 +1442,16 @@ MIT
 ### `apk` package: `libxml2`
 
 ```console
-libxml2-2.13.9-r1 description:
+libxml2-2.13.9-r2 description:
 XML parsing library, version 2
 
-libxml2-2.13.9-r1 webpage:
+libxml2-2.13.9-r2 webpage:
 https://gitlab.gnome.org/GNOME/libxml2
 
-libxml2-2.13.9-r1 installed size:
-1046 KiB
+libxml2-2.13.9-r2 installed size:
+1050 KiB
 
-libxml2-2.13.9-r1 license:
+libxml2-2.13.9-r2 license:
 MIT
 
 ```
@@ -2258,16 +2258,16 @@ Zlib
 ### `apk` package: `zstd-libs`
 
 ```console
-zstd-libs-1.5.7-r2 description:
+zstd-libs-1.6.0-r1 description:
 Zstandard - Fast real-time compression algorithm (libraries)
 
-zstd-libs-1.5.7-r2 webpage:
+zstd-libs-1.6.0-r1 webpage:
 https://facebook.github.io/zstd/
 
-zstd-libs-1.5.7-r2 installed size:
-693 KiB
+zstd-libs-1.6.0-r1 installed size:
+645 KiB
 
-zstd-libs-1.5.7-r2 license:
+zstd-libs-1.6.0-r1 license:
 BSD-3-Clause OR GPL-2.0-or-later
 
 ```

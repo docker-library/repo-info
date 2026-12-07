@@ -1,10 +1,10 @@
-# `redmine:6.1.6`
+# `redmine:6.1.7`
 
 ## Docker Metadata
 
-- Image ID: `sha256:21630a781151a37ab4ec2fc42cb4cf7f93865464f1df69a52e94482e3d457346`
-- Created: `2026-11-24T05:40:43.470192493Z`
-- Virtual Size: ~ 617 Mb  
+- Image ID: `sha256:2af55b73aad3f8fec378a788811134115c94cb67b70f0701db25b656fdd12724`
+- Created: `2026-12-04T01:23:14.781803588Z`
+- Virtual Size: ~ 617.78 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
@@ -21,9 +21,9 @@
   - `GOSU_VERSION=1.19`
   - `RAILS_ENV=production`
   - `HOME=/home/redmine`
-  - `REDMINE_VERSION=6.1.6`
-  - `REDMINE_DOWNLOAD_URL=https://www.redmine.org/releases/redmine-6.1.6.tar.gz`
-  - `REDMINE_DOWNLOAD_SHA256=a09f0541e3ef5579de8be1c21fc9cabbd7625d77ec4dd2ddddc39ad9c2c5a483`
+  - `REDMINE_VERSION=6.1.7`
+  - `REDMINE_DOWNLOAD_URL=https://www.redmine.org/releases/redmine-6.1.7.tar.gz`
+  - `REDMINE_DOWNLOAD_SHA256=607d24bcbcb44665d3423ec214818150a61167c1d4e1a0d2b5ec020d766a85e3`
   - `RAILS_LOG_TO_STDOUT=true`
 
 ## `dpkg` (`.deb`-based packages)
@@ -3351,12 +3351,12 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/media-types/13.0.0/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/media-types/13.0.0/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `mercurial=7.0.1-2`
+### `dpkg` source package: `mercurial=7.0.1-2+deb13u2`
 
 Binary Packages:
 
-- `mercurial=7.0.1-2`
-- `mercurial-common=7.0.1-2`
+- `mercurial=7.0.1-2+deb13u2`
+- `mercurial-common=7.0.1-2+deb13u2`
 
 Licenses: (parsed from: `/usr/share/doc/mercurial/copyright`, `/usr/share/doc/mercurial-common/copyright`)
 
@@ -3368,18 +3368,18 @@ Licenses: (parsed from: `/usr/share/doc/mercurial/copyright`, `/usr/share/doc/me
 Source:
 
 ```console
-$ apt-get source -qq --print-uris mercurial=7.0.1-2
-'http://deb.debian.org/debian/pool/main/m/mercurial/mercurial_7.0.1-2.dsc' mercurial_7.0.1-2.dsc 2881 SHA256:3d1958d526d16d78ed122d50b89643bca044b26a3e5fedf8998c64b0afe55e7e
-'http://deb.debian.org/debian/pool/main/m/mercurial/mercurial_7.0.1.orig.tar.gz' mercurial_7.0.1.orig.tar.gz 8981165 SHA256:0f4cde42ec6c15f7ff93d421e7a842fdb30ee7951b1dbc4aacaac06eac764b48
-'http://deb.debian.org/debian/pool/main/m/mercurial/mercurial_7.0.1.orig.tar.gz.asc' mercurial_7.0.1.orig.tar.gz.asc 833 SHA256:2859deaa308deabe4a0437cfe13a7b219bb5d0024cfb4a94988418c8b9a76f32
-'http://deb.debian.org/debian/pool/main/m/mercurial/mercurial_7.0.1-2.debian.tar.xz' mercurial_7.0.1-2.debian.tar.xz 55672 SHA256:6016199cbd596b930015b1224281c7f92641e2a89f42a7ac9025c6bc9a538338
+$ apt-get source -qq --print-uris mercurial=7.0.1-2+deb13u2
+'http://deb.debian.org/debian-security/pool/updates/main/m/mercurial/mercurial_7.0.1-2%2bdeb13u2.dsc' mercurial_7.0.1-2+deb13u2.dsc 2943 SHA256:d9555ac474ce1dcf9a349367bce16d7ec8087edd014b72dfcdf47e8aeb09a040
+'http://deb.debian.org/debian-security/pool/updates/main/m/mercurial/mercurial_7.0.1.orig.tar.gz' mercurial_7.0.1.orig.tar.gz 8981165 SHA256:0f4cde42ec6c15f7ff93d421e7a842fdb30ee7951b1dbc4aacaac06eac764b48
+'http://deb.debian.org/debian-security/pool/updates/main/m/mercurial/mercurial_7.0.1.orig.tar.gz.asc' mercurial_7.0.1.orig.tar.gz.asc 833 SHA256:2859deaa308deabe4a0437cfe13a7b219bb5d0024cfb4a94988418c8b9a76f32
+'http://deb.debian.org/debian-security/pool/updates/main/m/mercurial/mercurial_7.0.1-2%2bdeb13u2.debian.tar.xz' mercurial_7.0.1-2+deb13u2.debian.tar.xz 88516 SHA256:80e315c17d2d2b63cf0cf27f710fd5ec381fc5a433e98c3e9632db0571ebda65
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/mercurial/7.0.1-2/ (for browsing the source)
-- https://sources.debian.net/src/mercurial/7.0.1-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/mercurial/7.0.1-2/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/mercurial/7.0.1-2+deb13u2/ (for browsing the source)
+- https://sources.debian.net/src/mercurial/7.0.1-2+deb13u2/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/mercurial/7.0.1-2+deb13u2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `mysql-defaults=1.1.1`
 
@@ -4023,6 +4023,31 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/procps/2:4.0.4-9/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/procps/2:4.0.4-9/ (for access to the source package after it no longer exists in the archive)
 
+### `dpkg` source package: `python-cffi=1.17.1-3`
+
+Binary Packages:
+
+- `python3-cffi-backend:amd64=1.17.1-3`
+
+Licenses: (parsed from: `/usr/share/doc/python3-cffi-backend/copyright`)
+
+- `Expat`
+
+Source:
+
+```console
+$ apt-get source -qq --print-uris python-cffi=1.17.1-3
+'http://deb.debian.org/debian/pool/main/p/python-cffi/python-cffi_1.17.1-3.dsc' python-cffi_1.17.1-3.dsc 1995 SHA256:465ac6632e51996214d8177d1570ece272d1cf5570f0c4759f8365d1e9cd8805
+'http://deb.debian.org/debian/pool/main/p/python-cffi/python-cffi_1.17.1.orig.tar.gz' python-cffi_1.17.1.orig.tar.gz 516621 SHA256:1c39c6016c32bc48dd54561950ebd6836e1670f2ae46128f67cf49e789c52824
+'http://deb.debian.org/debian/pool/main/p/python-cffi/python-cffi_1.17.1-3.debian.tar.xz' python-cffi_1.17.1-3.debian.tar.xz 9036 SHA256:2edcc85676584164c01f9f8f1ec16ee29f033e71b9ebb3564650f3b2e75996ae
+```
+
+Other potentially useful URLs:
+
+- https://sources.debian.net/src/python-cffi/1.17.1-3/ (for browsing the source)
+- https://sources.debian.net/src/python-cffi/1.17.1-3/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/python-cffi/1.17.1-3/ (for access to the source package after it no longer exists in the archive)
+
 ### `dpkg` source package: `python-fastbencode=0.2-1`
 
 Binary Packages:
@@ -4124,6 +4149,35 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/python-urllib3/2.3.0-3+deb13u2/ (for browsing the source)
 - https://sources.debian.net/src/python-urllib3/2.3.0-3+deb13u2/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/python-urllib3/2.3.0-3+deb13u2/ (for access to the source package after it no longer exists in the archive)
+
+### `dpkg` source package: `python-zstandard=0.23.0-4`
+
+Binary Packages:
+
+- `python3-zstandard=0.23.0-4`
+
+Licenses: (parsed from: `/usr/share/doc/python3-zstandard/copyright`)
+
+- `BSD-3-Clause`
+- `CC0-1.0`
+- `Expat`
+- `GPL-2`
+- `GPL-2.0-only`
+
+Source:
+
+```console
+$ apt-get source -qq --print-uris python-zstandard=0.23.0-4
+'http://deb.debian.org/debian/pool/main/p/python-zstandard/python-zstandard_0.23.0-4.dsc' python-zstandard_0.23.0-4.dsc 2358 SHA256:1bb1b231e7e70bfbc62fd677b683d95ed2e1f74013e4cf993a3b19a7e9347d07
+'http://deb.debian.org/debian/pool/main/p/python-zstandard/python-zstandard_0.23.0.orig.tar.gz' python-zstandard_0.23.0.orig.tar.gz 732448 SHA256:f29233338bcef11f233737eb58aba85074f0fd3163bec1a20303de1270e6fb16
+'http://deb.debian.org/debian/pool/main/p/python-zstandard/python-zstandard_0.23.0-4.debian.tar.xz' python-zstandard_0.23.0-4.debian.tar.xz 87776 SHA256:76f194d53903ef1751254687ab2be9c8ffb5453235f2c712bb65b8f6df870fe4
+```
+
+Other potentially useful URLs:
+
+- https://sources.debian.net/src/python-zstandard/0.23.0-4/ (for browsing the source)
+- https://sources.debian.net/src/python-zstandard/0.23.0-4/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/python-zstandard/0.23.0-4/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `python3-defaults=3.13.5-1`
 
