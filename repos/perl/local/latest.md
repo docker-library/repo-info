@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:9db1197010313c57df001ac07d01cab86d52bf571e789aaa18ff4f505dbfcb8e`
-- Created: `2026-11-24T07:23:39.546706011Z`
-- Virtual Size: ~ 1.09 Gb  
+- Image ID: `sha256:6fd364c74511a79dac81055aa9732bd1fd6bd6cdae3aa1a2f8c042f6219aec2d`
+- Created: `2026-12-04T22:17:12.596873927Z`
+- Virtual Size: ~ 1.1 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["perl5.44.0","-de0"]`
@@ -3948,12 +3948,12 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libyaml/0.2.5-2/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libyaml/0.2.5-2/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libzstd=1.5.7+dfsg-1`
+### `dpkg` source package: `libzstd=1.5.7+dfsg-1+deb13u1`
 
 Binary Packages:
 
-- `libzstd-dev:amd64=1.5.7+dfsg-1`
-- `libzstd1:amd64=1.5.7+dfsg-1`
+- `libzstd-dev:amd64=1.5.7+dfsg-1+deb13u1`
+- `libzstd1:amd64=1.5.7+dfsg-1+deb13u1`
 
 Licenses: (parsed from: `/usr/share/doc/libzstd-dev/copyright`, `/usr/share/doc/libzstd1/copyright`)
 
@@ -3965,17 +3965,17 @@ Licenses: (parsed from: `/usr/share/doc/libzstd-dev/copyright`, `/usr/share/doc/
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-1
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-1.dsc' libzstd_1.5.7+dfsg-1.dsc 2371 SHA256:8f6ab97fa772d921334e50fa5756a0951e23c718dc913e43a228f28c1a23adf9
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg.orig.tar.xz' libzstd_1.5.7+dfsg.orig.tar.xz 1834780 SHA256:0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-1.debian.tar.xz' libzstd_1.5.7+dfsg-1.debian.tar.xz 23036 SHA256:5e88424d919941291f79e1bfada6cb1a6f748671d9de7d4b7d931f361f183a15
+$ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-1+deb13u1
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.7%2bdfsg-1%2bdeb13u1.dsc' libzstd_1.5.7+dfsg-1+deb13u1.dsc 2403 SHA256:32f2d49685864a4f03f639ac59cfd19674b650e1f2b007705b01342cb0fd5cc3
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.7%2bdfsg.orig.tar.xz' libzstd_1.5.7+dfsg.orig.tar.xz 1834780 SHA256:0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.7%2bdfsg-1%2bdeb13u1.debian.tar.xz' libzstd_1.5.7+dfsg-1+deb13u1.debian.tar.xz 24276 SHA256:adc44c628b74a7a4eff4fbed4681e8fdc8ffe8e4bc31aa9ea6a41a07a2281d23
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/libzstd/1.5.7+dfsg-1/ (for browsing the source)
-- https://sources.debian.net/src/libzstd/1.5.7+dfsg-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libzstd/1.5.7+dfsg-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/libzstd/1.5.7+dfsg-1+deb13u1/ (for browsing the source)
+- https://sources.debian.net/src/libzstd/1.5.7+dfsg-1+deb13u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libzstd/1.5.7+dfsg-1+deb13u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `linux=6.12.118-1`
 
@@ -4682,14 +4682,14 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/openssh/1:10.0p1-7+deb13u4/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/openssh/1:10.0p1-7+deb13u4/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `openssl=3.5.9-1~deb13u1`
+### `dpkg` source package: `openssl=3.5.10-1~deb13u1`
 
 Binary Packages:
 
-- `libssl-dev:amd64=3.5.9-1~deb13u1`
-- `libssl3t64:amd64=3.5.9-1~deb13u1`
-- `openssl=3.5.9-1~deb13u1`
-- `openssl-provider-legacy=3.5.9-1~deb13u1`
+- `libssl-dev:amd64=3.5.10-1~deb13u1`
+- `libssl3t64:amd64=3.5.10-1~deb13u1`
+- `openssl=3.5.10-1~deb13u1`
+- `openssl-provider-legacy=3.5.10-1~deb13u1`
 
 Licenses: (parsed from: `/usr/share/doc/libssl-dev/copyright`, `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/openssl/copyright`, `/usr/share/doc/openssl-provider-legacy/copyright`)
 
@@ -4701,18 +4701,18 @@ Licenses: (parsed from: `/usr/share/doc/libssl-dev/copyright`, `/usr/share/doc/l
 Source:
 
 ```console
-$ apt-get source -qq --print-uris openssl=3.5.9-1~deb13u1
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9-1%7edeb13u1.dsc' openssl_3.5.9-1~deb13u1.dsc 2707 SHA256:b038dfab5ee111242b7439e07c820d228519273e7fd1f514014b039e929aad9f
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9.orig.tar.gz' openssl_3.5.9.orig.tar.gz 53279637 SHA256:603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9.orig.tar.gz.asc' openssl_3.5.9.orig.tar.gz.asc 931 SHA256:bdccf2057a7c4ae377b40e832cb8c632ae8b532d4fb64cc7b843066eee748f89
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9-1%7edeb13u1.debian.tar.xz' openssl_3.5.9-1~deb13u1.debian.tar.xz 54612 SHA256:7d5158a87cd24641316b050de419be4ebddb1f180afd7ebaa3bc990036c38ec6
+$ apt-get source -qq --print-uris openssl=3.5.10-1~deb13u1
+'http://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.10-1%7edeb13u1.dsc' openssl_3.5.10-1~deb13u1.dsc 2717 SHA256:6f27da43277909bd1552ee6b8e3b004d42d49f3482366fb5a87338f354771b8f
+'http://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.10.orig.tar.gz' openssl_3.5.10.orig.tar.gz 53337293 SHA256:809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
+'http://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.10.orig.tar.gz.asc' openssl_3.5.10.orig.tar.gz.asc 931 SHA256:4e5d2a47208b18db1859b1c612bdb09b57a53c2941b643ace215081a0582798d
+'http://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.10-1%7edeb13u1.debian.tar.xz' openssl_3.5.10-1~deb13u1.debian.tar.xz 55316 SHA256:f7070b93df6b523fedf2c54e1e4e9d7081e01d9bc1d34f8a305ba82390648d50
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/openssl/3.5.9-1~deb13u1/ (for browsing the source)
-- https://sources.debian.net/src/openssl/3.5.9-1~deb13u1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/openssl/3.5.9-1~deb13u1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/openssl/3.5.10-1~deb13u1/ (for browsing the source)
+- https://sources.debian.net/src/openssl/3.5.10-1~deb13u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/openssl/3.5.10-1~deb13u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `p11-kit=0.25.5-3`
 
