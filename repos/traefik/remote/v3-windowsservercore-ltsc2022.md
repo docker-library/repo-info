@@ -1,7 +1,7 @@
 ## `traefik:v3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull traefik@sha256:e123e1ddf2d715ac7ee1836d5b1a0b5a92b85ae6d856c01de152078dfdad613b
+$ docker pull traefik@sha256:10acbb60af4fa4b67a70f13187da875754aa56710d123f5a08aeda7684298f02
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
@@ -11,14 +11,14 @@ $ docker pull traefik@sha256:e123e1ddf2d715ac7ee1836d5b1a0b5a92b85ae6d856c01de15
 ### `traefik:v3-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
 
 ```console
-$ docker pull traefik@sha256:569a1cdb9d16178ae917b9b0080eb8993599bf0c4dd9200ff26aaed26371c1a1
+$ docker pull traefik@sha256:5ba740f7b1044979d2ab4ff50a47d1227d9b72832fde047bfd1bde0fe86178cb
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2307261985 bytes)**  
+-	Total Size: **2.3 GB (2307302156 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f561ff24d1255b6c33311c2f02aa11034661e10a9d67a5ee22c38e5a53b0379f`
+-	Image ID: `sha256:10a6a918fd03fdc54f435046fc273c250d3d11072e39d19cc2cf7ac65053b87f`
 -	Entrypoint: `["\/traefik"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
@@ -27,16 +27,16 @@ $ docker pull traefik@sha256:569a1cdb9d16178ae917b9b0080eb8993599bf0c4dd9200ff26
 RUN Apply image 10.0.20348.4294
 # Thu, 12 Nov 2026 02:40:01 GMT
 RUN Install update 10.0.20348.5873
-# Mon, 23 Nov 2026 19:38:40 GMT
+# Mon, 07 Dec 2026 19:40:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 23 Nov 2026 19:40:16 GMT
-RUN Invoke-WebRequest         -Uri "https://github.com/traefik/traefik/releases/download/v3.8.0/traefik_v3.8.0_windows_amd64.zip"         -OutFile "/traefik.zip";     Expand-Archive -Path "/traefik.zip" -DestinationPath "/" -Force;     Remove-Item "/traefik.zip" -Force
-# Mon, 23 Nov 2026 19:40:17 GMT
+# Mon, 07 Dec 2026 19:43:12 GMT
+RUN Invoke-WebRequest         -Uri "https://github.com/traefik/traefik/releases/download/v3.8.1/traefik_v3.8.1_windows_amd64.zip"         -OutFile "/traefik.zip";     Expand-Archive -Path "/traefik.zip" -DestinationPath "/" -Force;     Remove-Item "/traefik.zip" -Force
+# Mon, 07 Dec 2026 19:43:13 GMT
 EXPOSE 80
-# Mon, 23 Nov 2026 19:40:19 GMT
+# Mon, 07 Dec 2026 19:43:15 GMT
 ENTRYPOINT ["/traefik"]
-# Mon, 23 Nov 2026 19:40:21 GMT
-LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.0 org.opencontainers.image.documentation=https://docs.traefik.io
+# Mon, 07 Dec 2026 19:43:17 GMT
+LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.1 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
@@ -48,23 +48,23 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
 		Size: 757.1 MB (757071602 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:707bcb7787b53a43c8288077e43b50d8dc51a74448142779b3b05c31d8910728`  
-		Last Modified: Mon, 23 Nov 2026 19:40:26 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:b595a6b87e76754223cf2cd3ca92826359d7e285bd469d4342f868591e51ab4e`  
+		Last Modified: Mon, 07 Dec 2026 19:43:26 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c07b3f7b19050d4f8f6777215218dd1576d72784b2f5fd927fbc8c9d2a9c0825`  
-		Last Modified: Mon, 23 Nov 2026 19:41:22 GMT  
-		Size: 61.2 MB (61166109 bytes)  
+	-	`sha256:7c376b4843a9bee240d9c8d91432c54dd07e9a2a99cb470261e7e958df69e02e`  
+		Last Modified: Mon, 07 Dec 2026 19:44:19 GMT  
+		Size: 61.2 MB (61206186 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:44158ffb186b88ddeb0be89d3abc990b637c71197e5e6803b7ed630498abf965`  
-		Last Modified: Mon, 23 Nov 2026 19:40:26 GMT  
-		Size: 1.3 KB (1288 bytes)  
+	-	`sha256:9b284d6351bb6702f4ae4c67564a0bb7411e40e9a109577f7473cc182526d656`  
+		Last Modified: Mon, 07 Dec 2026 19:43:26 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d578370136e915b676acde85c0144bc8e63e587bcd447a80deacd4049abb3a4b`  
-		Last Modified: Mon, 23 Nov 2026 19:40:26 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:58c2d1e0b06e2cc01a1049e8dfdeeefa3fc3692be5fa0a4244067bc9815f97ed`  
+		Last Modified: Mon, 07 Dec 2026 19:43:26 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:eafdb68d0e6ef584fafe34219a80a627d7958ca91e0cc8427bdc88f9b72a0cb6`  
-		Last Modified: Mon, 23 Nov 2026 19:40:26 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:2a0e42954031753128ea9d84b045158165b1a10b0ba8f20005100537ee953541`  
+		Last Modified: Mon, 07 Dec 2026 19:43:26 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
