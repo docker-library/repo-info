@@ -1,7 +1,7 @@
 ## `flink:scala_2.12-java17`
 
 ```console
-$ docker pull flink@sha256:43c18970cecde9a661b7bd12f6b75419684487425a7bda2379fdf471f2ce3529
+$ docker pull flink@sha256:e8682efa4e1a27bc5ede22867656d7837c364b08d52fc89962ce92892c7b181a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,13 +14,13 @@ $ docker pull flink@sha256:43c18970cecde9a661b7bd12f6b75419684487425a7bda2379fdf
 ### `flink:scala_2.12-java17` - linux; amd64
 
 ```console
-$ docker pull flink@sha256:23335fd098317d2320bb2fa2a5f807d3073471df23ca22e4224d1acd9681181a
+$ docker pull flink@sha256:9b7a848f45644f9eb63283e66da76e2b0c271fc7bf88bfa9a4423e64ca8f3e4b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **703.7 MB (703711664 bytes)**  
+-	Total Size: **700.7 MB (700652869 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2c98b8375963609ea5baa361311041c348595cd399667ca3e37a3b027be6bc0c`
+-	Image ID: `sha256:51a51cfb56be4e1d6ac992ed98e07ca0292e5c21ade93eaf1085bfb5ea60ed75`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["help"]`
 
@@ -53,29 +53,29 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:55 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:13:30 GMT
+# Mon, 07 Dec 2026 19:11:49 GMT
 RUN set -ex;   apt-get update;   apt-get -y install gpg libsnappy1v5 gettext-base libjemalloc-dev;   rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:13:30 GMT
-ENV FLINK_TGZ_URL=https://dlcdn.apache.org/flink/flink-2.3.0/flink-2.3.0-bin-scala_2.12.tgz FLINK_ASC_URL=https://downloads.apache.org/flink/flink-2.3.0/flink-2.3.0-bin-scala_2.12.tgz.asc GPG_KEY=E11F792053638C56C98ACFADB5B638DCA5F94E4A CHECK_GPG=true
-# Wed, 02 Dec 2026 06:13:30 GMT
+# Mon, 07 Dec 2026 19:11:49 GMT
+ENV FLINK_TGZ_URL=https://dlcdn.apache.org/flink/flink-2.3.1/flink-2.3.1-bin-scala_2.12.tgz FLINK_ASC_URL=https://downloads.apache.org/flink/flink-2.3.1/flink-2.3.1-bin-scala_2.12.tgz.asc GPG_KEY=DD8E6D700C7B5D22CEF711C557DD44DE3590F304 CHECK_GPG=true
+# Mon, 07 Dec 2026 19:11:49 GMT
 ENV FLINK_HOME=/opt/flink
-# Wed, 02 Dec 2026 06:13:30 GMT
+# Mon, 07 Dec 2026 19:11:49 GMT
 ENV PATH=/opt/flink/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:13:30 GMT
+# Mon, 07 Dec 2026 19:11:49 GMT
 RUN groupadd --system --gid=9999 flink &&     useradd --system --home-dir $FLINK_HOME --uid=9999 --gid=flink flink # buildkit
-# Wed, 02 Dec 2026 06:13:30 GMT
+# Mon, 07 Dec 2026 19:11:49 GMT
 WORKDIR /opt/flink
-# Wed, 02 Dec 2026 06:13:44 GMT
+# Mon, 07 Dec 2026 19:12:01 GMT
 RUN set -ex;   wget -nv -O flink.tgz "$FLINK_TGZ_URL";     if [ "$CHECK_GPG" = "true" ]; then     wget -nv -O flink.tgz.asc "$FLINK_ASC_URL";     export GNUPGHOME="$(mktemp -d)";     for server in hkps://keys.openpgp.org $(shuf -e                             keyserver.ubuntu.com                             hkp://keyserver.ubuntu.com:80                             pgp.mit.edu) ; do         gpg --batch --keyserver "$server" --recv-keys "$GPG_KEY" && break || : ;     done &&     gpg --batch --verify flink.tgz.asc flink.tgz;     gpgconf --kill all;     rm -rf "$GNUPGHOME" flink.tgz.asc;   fi;     tar -xf flink.tgz --strip-components=1;   rm flink.tgz;     chown -R flink:flink .;     CONF_FILE="${FLINK_HOME}/conf/config.yaml";   /bin/bash "$FLINK_HOME/bin/config-parser-utils.sh" "${FLINK_HOME}/conf" "${FLINK_HOME}/bin" "${FLINK_HOME}/lib"     "-repKV" "rest.address,localhost,0.0.0.0"     "-repKV" "rest.bind-address,localhost,0.0.0.0"     "-repKV" "jobmanager.bind-host,localhost,0.0.0.0"     "-repKV" "taskmanager.bind-host,localhost,0.0.0.0"     "-rmKV" "taskmanager.host=localhost"; # buildkit
-# Wed, 02 Dec 2026 06:13:44 GMT
+# Mon, 07 Dec 2026 19:12:01 GMT
 USER flink
-# Wed, 02 Dec 2026 06:13:44 GMT
+# Mon, 07 Dec 2026 19:12:01 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 02 Dec 2026 06:13:44 GMT
+# Mon, 07 Dec 2026 19:12:01 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 06:13:44 GMT
+# Mon, 07 Dec 2026 19:12:01 GMT
 EXPOSE map[6123/tcp:{} 8081/tcp:{}]
-# Wed, 02 Dec 2026 06:13:44 GMT
+# Mon, 07 Dec 2026 19:12:01 GMT
 CMD ["help"]
 ```
 
@@ -100,61 +100,61 @@ CMD ["help"]
 		Last Modified: Wed, 02 Dec 2026 05:10:07 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:775745fc6e1e93e4a59536a9cde9edced4b322ea8f94838b31672012c5034ac5`  
-		Last Modified: Wed, 02 Dec 2026 06:14:13 GMT  
-		Size: 1.3 MB (1323711 bytes)  
+	-	`sha256:a34edf3f67d3de50c122997e2d0343d28f2db61b4a50d3b7a6141ec2c11fb9c1`  
+		Last Modified: Mon, 07 Dec 2026 19:12:33 GMT  
+		Size: 1.3 MB (1323724 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:98cfea97409968c97b59da14ca3672cd81451e4d213ddfde9b6856dc26c09f95`  
-		Last Modified: Wed, 02 Dec 2026 06:14:13 GMT  
-		Size: 1.2 KB (1158 bytes)  
+	-	`sha256:1a7cf120a7f57a86a3d7ff876481621021e558f4033b2d13cac07fdc74e3c3e4`  
+		Last Modified: Mon, 07 Dec 2026 19:12:33 GMT  
+		Size: 1.2 KB (1156 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d5f0f7c74b1bcfcf216f950d55932354b4a1191e074b4143a69ff7393c27b4d`  
-		Last Modified: Wed, 02 Dec 2026 06:14:13 GMT  
+	-	`sha256:af1b51989455354f3c1d1e8d8f08a9b319b23a31642685a96cb99d6f70989558`  
+		Last Modified: Mon, 07 Dec 2026 19:12:33 GMT  
 		Size: 115.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e8cd8755358e4de308f672c126322957ef6b71fb62b96a3f145cb067671871e`  
-		Last Modified: Wed, 02 Dec 2026 06:14:24 GMT  
-		Size: 605.6 MB (605594417 bytes)  
+	-	`sha256:eb6d181035ae011add6c09ec02eb1ad72383f470cf6fad35d9a80d1dfa1954c4`  
+		Last Modified: Mon, 07 Dec 2026 19:12:44 GMT  
+		Size: 602.5 MB (602535614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b0313afe1e6583c33a79baf8af045a9b801605c5e2e52330faf8aa2766b7d050`  
-		Last Modified: Wed, 02 Dec 2026 06:14:14 GMT  
-		Size: 2.2 KB (2240 bytes)  
+	-	`sha256:ea90b6f6e290bb5b88724aadd513cadbea40aaec144201184861cbe5d6cc0ca4`  
+		Last Modified: Mon, 07 Dec 2026 19:12:34 GMT  
+		Size: 2.2 KB (2237 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `flink:scala_2.12-java17` - unknown; unknown
 
 ```console
-$ docker pull flink@sha256:b3ca79ae6c8e3be6d161b5799a93ff3c7842b246a607f926607910b3650a5a3d
+$ docker pull flink@sha256:40e67d758d2f7cac5d39b50aa63661c0ce5e9483760d9e7846fef918a83996fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.4 MB (3401408 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5d5ff248e34d73a8a4e3eed551c65592a822de28f0476bfd3a4faf60c431d142`
+-	Image ID: `sha256:10bdbbd7b85ffdb47a76bcbf887302cf170f7420b9ee6af95685b8969d7ccc97`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7df82919abe2be8394c39ae622cc864cac849178a3a8411d50834b6b1538fa3f`  
-		Last Modified: Wed, 02 Dec 2026 06:14:13 GMT  
+	-	`sha256:3a6813d28b0ccc7b20531c99e7ce70db90dad64f342b152ff6248c4dbf5ebd19`  
+		Last Modified: Mon, 07 Dec 2026 19:12:33 GMT  
 		Size: 3.4 MB (3375821 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7201ef43798c256a19e03fdef2939eb334314aebfb60ccc48746e94e1adcbc69`  
-		Last Modified: Wed, 02 Dec 2026 06:14:13 GMT  
+	-	`sha256:95a5130d7ecdd8c0e5e35f16c52eca797904f94eb2e53beaeb3e8362f5c455a8`  
+		Last Modified: Mon, 07 Dec 2026 19:12:33 GMT  
 		Size: 25.6 KB (25587 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `flink:scala_2.12-java17` - linux; arm64 variant v8
 
 ```console
-$ docker pull flink@sha256:3541547fce15f43c46bba261cddc85f3e4581df26694bb75a21df62084c74fb5
+$ docker pull flink@sha256:50dca5455b121f00c19ba900157eeabebd22f9ecd9ed7a1c8619b2c50332d461
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **702.1 MB (702136910 bytes)**  
+-	Total Size: **699.1 MB (699078228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3b11062b6f4c91c7d41cea5ccf44f07f677a7ea26ba1bf7d5ae4c6532483698`
+-	Image ID: `sha256:5d818fb200c07e57c055e5c5d4f195d2267813a1e86da90c5580db70147096e2`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["help"]`
 
@@ -187,29 +187,29 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:39 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:13:17 GMT
+# Mon, 07 Dec 2026 19:11:18 GMT
 RUN set -ex;   apt-get update;   apt-get -y install gpg libsnappy1v5 gettext-base libjemalloc-dev;   rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:13:17 GMT
-ENV FLINK_TGZ_URL=https://dlcdn.apache.org/flink/flink-2.3.0/flink-2.3.0-bin-scala_2.12.tgz FLINK_ASC_URL=https://downloads.apache.org/flink/flink-2.3.0/flink-2.3.0-bin-scala_2.12.tgz.asc GPG_KEY=E11F792053638C56C98ACFADB5B638DCA5F94E4A CHECK_GPG=true
-# Wed, 02 Dec 2026 06:13:17 GMT
+# Mon, 07 Dec 2026 19:11:18 GMT
+ENV FLINK_TGZ_URL=https://dlcdn.apache.org/flink/flink-2.3.1/flink-2.3.1-bin-scala_2.12.tgz FLINK_ASC_URL=https://downloads.apache.org/flink/flink-2.3.1/flink-2.3.1-bin-scala_2.12.tgz.asc GPG_KEY=DD8E6D700C7B5D22CEF711C557DD44DE3590F304 CHECK_GPG=true
+# Mon, 07 Dec 2026 19:11:18 GMT
 ENV FLINK_HOME=/opt/flink
-# Wed, 02 Dec 2026 06:13:17 GMT
+# Mon, 07 Dec 2026 19:11:18 GMT
 ENV PATH=/opt/flink/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:13:17 GMT
+# Mon, 07 Dec 2026 19:11:18 GMT
 RUN groupadd --system --gid=9999 flink &&     useradd --system --home-dir $FLINK_HOME --uid=9999 --gid=flink flink # buildkit
-# Wed, 02 Dec 2026 06:13:17 GMT
+# Mon, 07 Dec 2026 19:11:18 GMT
 WORKDIR /opt/flink
-# Wed, 02 Dec 2026 06:14:16 GMT
+# Mon, 07 Dec 2026 19:11:40 GMT
 RUN set -ex;   wget -nv -O flink.tgz "$FLINK_TGZ_URL";     if [ "$CHECK_GPG" = "true" ]; then     wget -nv -O flink.tgz.asc "$FLINK_ASC_URL";     export GNUPGHOME="$(mktemp -d)";     for server in hkps://keys.openpgp.org $(shuf -e                             keyserver.ubuntu.com                             hkp://keyserver.ubuntu.com:80                             pgp.mit.edu) ; do         gpg --batch --keyserver "$server" --recv-keys "$GPG_KEY" && break || : ;     done &&     gpg --batch --verify flink.tgz.asc flink.tgz;     gpgconf --kill all;     rm -rf "$GNUPGHOME" flink.tgz.asc;   fi;     tar -xf flink.tgz --strip-components=1;   rm flink.tgz;     chown -R flink:flink .;     CONF_FILE="${FLINK_HOME}/conf/config.yaml";   /bin/bash "$FLINK_HOME/bin/config-parser-utils.sh" "${FLINK_HOME}/conf" "${FLINK_HOME}/bin" "${FLINK_HOME}/lib"     "-repKV" "rest.address,localhost,0.0.0.0"     "-repKV" "rest.bind-address,localhost,0.0.0.0"     "-repKV" "jobmanager.bind-host,localhost,0.0.0.0"     "-repKV" "taskmanager.bind-host,localhost,0.0.0.0"     "-rmKV" "taskmanager.host=localhost"; # buildkit
-# Wed, 02 Dec 2026 06:14:16 GMT
+# Mon, 07 Dec 2026 19:11:40 GMT
 USER flink
-# Wed, 02 Dec 2026 06:14:16 GMT
+# Mon, 07 Dec 2026 19:11:40 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 02 Dec 2026 06:14:16 GMT
+# Mon, 07 Dec 2026 19:11:40 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 06:14:16 GMT
+# Mon, 07 Dec 2026 19:11:40 GMT
 EXPOSE map[6123/tcp:{} 8081/tcp:{}]
-# Wed, 02 Dec 2026 06:14:16 GMT
+# Mon, 07 Dec 2026 19:11:40 GMT
 CMD ["help"]
 ```
 
@@ -234,47 +234,47 @@ CMD ["help"]
 		Last Modified: Wed, 02 Dec 2026 05:09:50 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e60f396025067cb3d9d34556eb6f14040a6c5effb85a1dae83262bd0ce5c8259`  
-		Last Modified: Wed, 02 Dec 2026 06:14:51 GMT  
-		Size: 1.2 MB (1188165 bytes)  
+	-	`sha256:501d47192b2a4094c0f0975007a7ed0e2dcd2e953a21f601d237c3497b798a7f`  
+		Last Modified: Mon, 07 Dec 2026 19:12:14 GMT  
+		Size: 1.2 MB (1188418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa5ded8863b80d0505c349298d9432ae068dcdc0040f389616a0aecc125ff5e8`  
-		Last Modified: Wed, 02 Dec 2026 06:14:51 GMT  
-		Size: 1.2 KB (1158 bytes)  
+	-	`sha256:571a11db20bb9049171228209221fd5d76311c62df20aaeee599f36872c7bb6f`  
+		Last Modified: Mon, 07 Dec 2026 19:12:13 GMT  
+		Size: 1.2 KB (1157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:938c0e975a6d7aa0cee8dd71bcf4f9d3fdaaeda8c7a3a870cb6e99937dd6f8cb`  
-		Last Modified: Wed, 02 Dec 2026 06:14:51 GMT  
-		Size: 114.0 B  
+	-	`sha256:f2753505ea82521f176ca7512e7ebd53ed0ee24db778cea5ab86592aceec241c`  
+		Last Modified: Mon, 07 Dec 2026 19:12:14 GMT  
+		Size: 115.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cfd88ec3a88f0e80b33b741eca92dabe30f3bfa4f4c5a263a0013e695ba276d3`  
-		Last Modified: Wed, 02 Dec 2026 06:15:02 GMT  
-		Size: 605.6 MB (605594516 bytes)  
+	-	`sha256:80e8be8dc54118cacb3a5e6b00a1bee7ed5e3742eeb44621fa1fd4b1c2b4cc18`  
+		Last Modified: Mon, 07 Dec 2026 19:12:27 GMT  
+		Size: 602.5 MB (602535584 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bec1ab8b579340d7e48c9321d84f24e484eba127e9902d3bcfaa7e0e8ec8806c`  
-		Last Modified: Wed, 02 Dec 2026 06:14:53 GMT  
-		Size: 2.2 KB (2240 bytes)  
+	-	`sha256:d35ae869d4871292fcb18dc56545248e8796dc40273284a1cd87fc7574eb8ae1`  
+		Last Modified: Mon, 07 Dec 2026 19:12:15 GMT  
+		Size: 2.2 KB (2237 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `flink:scala_2.12-java17` - unknown; unknown
 
 ```console
-$ docker pull flink@sha256:b391f64383b6c89fba4448a19258bd3ee4297acb3a3feb88abb8e40c34b0e4c4
+$ docker pull flink@sha256:f2251b52341e2304df366233c47688ff0eb6f7ad8bf81ac8b086dd0dbc279998
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.4 MB (3402210 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4317302ec8054782a8649e363f43af21a76a7349bfba2bd4a410faf905033063`
+-	Image ID: `sha256:27c0e221144407e616a0a6aa33233d4024e02bbe2c46eff6538089d5e75f1173`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d7a808be5191b8f72e7f32eace9e114df82de192734a16ce897f538e5bc9f68`  
-		Last Modified: Wed, 02 Dec 2026 06:14:51 GMT  
+	-	`sha256:53ea68cca5a931afea4776418135bba401624c40f1af1016d41dd6e16566c28e`  
+		Last Modified: Mon, 07 Dec 2026 19:12:14 GMT  
 		Size: 3.4 MB (3376393 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:10f896cfc585a4f6a4ccf53a89d22bdf2bee7935078fe4e6679f5787bd5b2682`  
-		Last Modified: Wed, 02 Dec 2026 06:14:51 GMT  
+	-	`sha256:e8a2c2936169eefc9811a00b29173dabd475ca938258d24d9a83e89f70032b1a`  
+		Last Modified: Mon, 07 Dec 2026 19:12:13 GMT  
 		Size: 25.8 KB (25817 bytes)  
 		MIME: application/vnd.in-toto+json
