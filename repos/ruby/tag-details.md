@@ -2291,7 +2291,12 @@ $ docker pull ruby@sha256:816c9e57b7d38274713c5e748adbcbfc82a12c1e3e9428474da183
 
 ## `ruby:3-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:3-bookworm`
 
@@ -7709,7 +7714,12 @@ $ docker pull ruby@sha256:1162d6b7e72accf144a8ccb9204ac4018dd1ac7942639135d00bfc
 
 ## `ruby:3.3-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:3.3-bookworm`
 
@@ -13127,7 +13137,12 @@ $ docker pull ruby@sha256:1162d6b7e72accf144a8ccb9204ac4018dd1ac7942639135d00bfc
 
 ## `ruby:3.3.14-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:3.3.14-bookworm`
 
@@ -18545,7 +18560,12 @@ $ docker pull ruby@sha256:816c9e57b7d38274713c5e748adbcbfc82a12c1e3e9428474da183
 
 ## `ruby:3.4-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:3.4-bookworm`
 
@@ -23963,7 +23983,12 @@ $ docker pull ruby@sha256:816c9e57b7d38274713c5e748adbcbfc82a12c1e3e9428474da183
 
 ## `ruby:3.4.13-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:3.4.13-bookworm`
 
@@ -29381,7 +29406,12 @@ $ docker pull ruby@sha256:5ba0ab830edb956d7349f1f4c3a70756530118ec636a08d5b8c557
 
 ## `ruby:4-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:4-bookworm`
 
@@ -34799,7 +34829,12 @@ $ docker pull ruby@sha256:5ba0ab830edb956d7349f1f4c3a70756530118ec636a08d5b8c557
 
 ## `ruby:4.0-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:4.0-bookworm`
 
@@ -40217,7 +40252,12 @@ $ docker pull ruby@sha256:5ba0ab830edb956d7349f1f4c3a70756530118ec636a08d5b8c557
 
 ## `ruby:4.0.10-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:4.0.10-bookworm`
 
@@ -45635,7 +45675,12 @@ $ docker pull ruby@sha256:4285b4602286cad301b6bcb1f3e02786d35cc702a0db9cb8dfbdaa
 
 ## `ruby:4.1-rc-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:4.1-rc-bookworm`
 
@@ -51053,7 +51098,12 @@ $ docker pull ruby@sha256:4285b4602286cad301b6bcb1f3e02786d35cc702a0db9cb8dfbdaa
 
 ## `ruby:4.1.0-preview1-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:4.1.0-preview1-bookworm`
 
@@ -55654,7 +55704,12 @@ $ docker pull ruby@sha256:5ba0ab830edb956d7349f1f4c3a70756530118ec636a08d5b8c557
 
 ## `ruby:alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull ruby@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `ruby:bookworm`
 
