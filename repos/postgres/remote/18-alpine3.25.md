@@ -1,11 +1,11 @@
 ## `postgres:18-alpine3.25`
 
 ```console
-$ docker pull postgres@sha256:4eb13de708a64eaf62abcffd1e3a79a3da2b997c19e3ed4bbb418b928f925733
+$ docker pull postgres@sha256:28d7b78a525431923d3d0131e6c35b0daea76c6f05d764fecfadc72f6203e607
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -15,6 +15,8 @@ $ docker pull postgres@sha256:4eb13de708a64eaf62abcffd1e3a79a3da2b997c19e3ed4bbb
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -593,6 +595,122 @@ $ docker pull postgres@sha256:0a2ed0bfd2e921ad8d8d0e8818c849ed3ff25e069bc7607afc
 	-	`sha256:ac3297bbfffafdd11abf63cc7af35c9af3c20b0aa9a0cb3c88ff3fb31818e51e`  
 		Last Modified: Tue, 08 Dec 2026 01:27:08 GMT  
 		Size: 38.7 KB (38688 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `postgres:18-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull postgres@sha256:ca0b63681435cbb270c7a2de166e0e20d02aed8b760507debca0402624aaecc3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **125.6 MB (125602925 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1da329ea92bf9cd8e03dfcea0eab9dd1dc0fe78dc359ae9056643b43c963c02e`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["postgres"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 05:07:11 GMT
+RUN set -eux; 	addgroup -g 70 -S postgres; 	adduser -u 70 -S -D -G postgres -H -h /var/lib/postgresql -s /bin/sh postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql # buildkit
+# Tue, 08 Dec 2026 05:07:17 GMT
+ENV GOSU_VERSION=1.20
+# Tue, 08 Dec 2026 05:07:17 GMT
+RUN set -eux; 		apk add --no-cache --virtual .gosu-deps 		ca-certificates 		dpkg 		gnupg 	; 		dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 		apk del --no-network .gosu-deps; 		chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
+# Tue, 08 Dec 2026 05:07:17 GMT
+ENV LANG=en_US.utf8
+# Tue, 08 Dec 2026 05:07:17 GMT
+RUN mkdir /docker-entrypoint-initdb.d # buildkit
+# Tue, 08 Dec 2026 05:07:17 GMT
+ENV PG_MAJOR=18
+# Tue, 08 Dec 2026 05:07:17 GMT
+ENV PG_VERSION=18.7
+# Tue, 08 Dec 2026 05:07:17 GMT
+ENV PG_SHA256=441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd
+# Tue, 08 Dec 2026 05:07:17 GMT
+ENV DOCKER_PG_LLVM_DEPS=llvm22-dev 		clang22
+# Tue, 08 Dec 2026 05:16:20 GMT
+RUN set -eux; 		wget -O postgresql.tar.bz2 "https://ftp.postgresql.org/pub/source/v$PG_VERSION/postgresql-$PG_VERSION.tar.bz2"; 	echo "$PG_SHA256 *postgresql.tar.bz2" | sha256sum -c -; 	mkdir -p /usr/src/postgresql; 	tar 		--extract 		--file postgresql.tar.bz2 		--directory /usr/src/postgresql 		--strip-components 1 	; 	rm postgresql.tar.bz2; 		apk add --no-cache --virtual .build-deps 		$DOCKER_PG_LLVM_DEPS 		bison 		coreutils 		dpkg-dev dpkg 		flex 		g++ 		gcc 		krb5-dev 		libc-dev 		libedit-dev 		libxml2-dev 		libxslt-dev 		linux-headers 		make 		openldap-dev 		openssl-dev 		perl-dev 		perl-ipc-run 		perl-utils 		python3-dev 		tcl-dev 		util-linux-dev 		zlib-dev 		icu-dev 		lz4-dev 		zstd-dev 		curl-dev 		liburing-dev 	; 		cd /usr/src/postgresql; 	awk '$1 == "#define" && $2 == "DEFAULT_PGSOCKET_DIR" && $3 == "\"/tmp\"" { $3 = "\"/run/postgresql\""; print; next } { print }' src/include/pg_config_manual.h > src/include/pg_config_manual.h.new; 	grep '/run/postgresql' src/include/pg_config_manual.h.new; 	mv src/include/pg_config_manual.h.new src/include/pg_config_manual.h; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		export LLVM_CONFIG="/usr/lib/llvm22/bin/llvm-config"; 	export CLANG=clang-22; 		./configure 		--enable-option-checking=fatal 		--build="$gnuArch" 		--enable-integer-datetimes 		--enable-tap-tests 		--disable-rpath 		--with-uuid=e2fs 		--with-pgport=5432 		--with-system-tzdata=/usr/share/zoneinfo 		--prefix=/usr/local 		--with-includes=/usr/local/include 		--with-libraries=/usr/local/lib 		--with-gssapi 		--with-icu 		--with-ldap 		--with-libcurl 		--with-liburing 		--with-libxml 		--with-libxslt 		--with-llvm 		--with-lz4 		--with-openssl 		--with-perl 		--with-python 		--with-tcl 		--with-zstd 	; 	make -j "$(nproc)" world-bin; 	make install-world-bin; 	make -C contrib install; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 			| grep -v -e perl -e python -e tcl 	)"; 	apk add --no-cache --virtual .postgresql-rundeps 		$runDeps 		bash 		tzdata 		zstd 		icu-data-full 		$([ "$(apk --print-arch)" != 'ppc64le' ] && echo 'nss_wrapper') 	; 	apk del --no-network .build-deps; 	cd /; 	rm -rf 		/usr/src/postgresql 		/usr/local/share/doc 		/usr/local/share/man 	; 		postgres --version # buildkit
+# Tue, 08 Dec 2026 05:16:20 GMT
+RUN set -eux; 	cp -v /usr/local/share/postgresql/postgresql.conf.sample /usr/local/share/postgresql/postgresql.conf.sample.orig; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/local/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/local/share/postgresql/postgresql.conf.sample # buildkit
+# Tue, 08 Dec 2026 05:16:20 GMT
+ENV PGDATA=/var/lib/postgresql/18/docker
+# Tue, 08 Dec 2026 05:16:20 GMT
+VOLUME [/var/lib/postgresql]
+# Tue, 08 Dec 2026 05:16:22 GMT
+COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 05:16:22 GMT
+RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
+# Tue, 08 Dec 2026 05:16:22 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 05:16:22 GMT
+STOPSIGNAL SIGINT
+# Tue, 08 Dec 2026 05:16:22 GMT
+EXPOSE map[5432/tcp:{}]
+# Tue, 08 Dec 2026 05:16:22 GMT
+CMD ["postgres"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e3f9dff9a67810cefe068758f47ae7cf9930cd9a87576240f9268477416692c0`  
+		Last Modified: Tue, 08 Dec 2026 05:12:10 GMT  
+		Size: 1.0 KB (1002 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9302544eb3a1208745e41f22f1db2829fc2a38a27d4fd3b41cef28640afa7044`  
+		Last Modified: Tue, 08 Dec 2026 05:12:10 GMT  
+		Size: 858.0 KB (858000 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:9ed8821e8fd5025e2b2b8634e4acb10b1e7a695625f34acdf44c8d2a443738b0`  
+		Last Modified: Tue, 08 Dec 2026 05:12:10 GMT  
+		Size: 116.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b6880de69572ef36d1cb9ea5b0085f1b18712d7540e6ab9f3778e47d46d35fd9`  
+		Last Modified: Tue, 08 Dec 2026 05:17:01 GMT  
+		Size: 120.9 MB (120881285 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:877d1d82a49aa923f8b4a4f73a03e648ca8b64bfe10a294a921d847235a42e81`  
+		Last Modified: Tue, 08 Dec 2026 05:16:58 GMT  
+		Size: 19.0 KB (19012 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:98283da74b55e615020696c98439a1ba61db8eaef856c2aca562df8650381f02`  
+		Last Modified: Tue, 08 Dec 2026 05:16:58 GMT  
+		Size: 6.1 KB (6108 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:48699af5fbbf5526819ca1b8f4188d0d9e951af4a87a157dcb18a275d5b22510`  
+		Last Modified: Tue, 08 Dec 2026 05:16:58 GMT  
+		Size: 185.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `postgres:18-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull postgres@sha256:7bc8fd925337a9f21aabe8cb59a02bae75be1d4f0930da7ed6a9a10bdd6e685c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **654.0 KB (653980 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:3f141420f7213f9b34ea980be2a11f0a896226b4b9075f809142b25ed72d81b2`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:52602aca5add21df93c32704b6259a0cf0d8e3b868074746edc6e6b081129a07`  
+		Last Modified: Tue, 08 Dec 2026 05:16:58 GMT  
+		Size: 615.2 KB (615196 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:9ada1f8f4a3a839f2222420d47c3eba1f4c7d2e1f006ec0adad162031303b14d`  
+		Last Modified: Tue, 08 Dec 2026 05:16:58 GMT  
+		Size: 38.8 KB (38784 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18-alpine3.25` - linux; s390x
