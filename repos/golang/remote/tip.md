@@ -1,7 +1,7 @@
 ## `golang:tip`
 
 ```console
-$ docker pull golang@sha256:e98df1ff88944bfc715dcdc9384e9c2fc0dd9ceb766879822f9f2c8295be3140
+$ docker pull golang@sha256:3522d0197d77e5a1b51d417d191005602fdcf13736a9d508ed48cbc0fea48729
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24,13 +24,13 @@ $ docker pull golang@sha256:e98df1ff88944bfc715dcdc9384e9c2fc0dd9ceb766879822f9f
 ### `golang:tip` - linux; amd64
 
 ```console
-$ docker pull golang@sha256:b939a8f88c260faa132351ee527a338f2b20087aca946672bf54fa583775e55e
+$ docker pull golang@sha256:0a535062f267fa2ee69fe4dda3238fdf8da153587f1ff46bdf2450a08abd640a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **354.8 MB (354828600 bytes)**  
+-	Total Size: **361.6 MB (361627718 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f1b6d7d86240778ec3a2078f3a5e855336c24e632f39bdd07e23ab171f005041`
+-	Image ID: `sha256:34768345c78f172642624f154f47595af49484d85dda3eed85e68168f28101ed`
 -	Default Command: `["bash"]`
 
 ```dockerfile
@@ -40,19 +40,19 @@ RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:21:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 18:32:42 GMT
-RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkg-config 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 01 Dec 2026 18:33:53 GMT
+# Tue, 08 Dec 2026 18:22:26 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkgconf 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Tue, 08 Dec 2026 18:23:37 GMT
 ENV GOTOOLCHAIN=local
-# Tue, 01 Dec 2026 18:33:53 GMT
+# Tue, 08 Dec 2026 18:23:37 GMT
 ENV GOPATH=/go
-# Tue, 01 Dec 2026 18:33:53 GMT
+# Tue, 08 Dec 2026 18:23:37 GMT
 ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:33:53 GMT
+# Tue, 08 Dec 2026 18:23:37 GMT
 COPY /target/ / # buildkit
-# Tue, 01 Dec 2026 18:33:56 GMT
+# Tue, 08 Dec 2026 18:23:40 GMT
 RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
-# Tue, 01 Dec 2026 18:33:56 GMT
+# Tue, 08 Dec 2026 18:23:40 GMT
 WORKDIR /go
 ```
 
@@ -69,17 +69,17 @@ WORKDIR /go
 		Last Modified: Tue, 24 Nov 2026 05:21:36 GMT  
 		Size: 67.8 MB (67818732 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67c29f9024387bc1c36e62e8a833d0e09009c27fe5e9b6b714800d6004cb7ef2`  
-		Last Modified: Tue, 01 Dec 2026 18:34:24 GMT  
-		Size: 102.5 MB (102526243 bytes)  
+	-	`sha256:f211ee2fef03028286e23ae4253bf0a24dbd8f3f79fb962d08fab6f8edf13f69`  
+		Last Modified: Tue, 08 Dec 2026 18:24:08 GMT  
+		Size: 109.2 MB (109170281 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e43f7386e8a2dc60dc80af9ed5c2b78f0f177d267fad9f68bb3ca4c7678cb38b`  
-		Last Modified: Tue, 01 Dec 2026 18:34:24 GMT  
-		Size: 109.4 MB (109423300 bytes)  
+	-	`sha256:3e502abc33173d628bbf8c2a0616b0e31eb64ee22c0fafd67e6de7a14a2f96d7`  
+		Last Modified: Tue, 08 Dec 2026 18:23:47 GMT  
+		Size: 109.6 MB (109578381 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56f17a840613496012b9f6cdcba149dc4ca9fe8d0f74c108d0fb2967f0fb19ec`  
-		Last Modified: Tue, 01 Dec 2026 18:34:20 GMT  
-		Size: 127.0 B  
+	-	`sha256:71092ac48778f0cc08d8ea7bd25344e8c78185464b9ff6b4891dec293469bddf`  
+		Last Modified: Tue, 08 Dec 2026 18:23:56 GMT  
+		Size: 126.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -89,37 +89,37 @@ WORKDIR /go
 ### `golang:tip` - unknown; unknown
 
 ```console
-$ docker pull golang@sha256:31b9c6c627de3155527e893eb4301688bbff8ab8fe6647c6fe79885433bbc8e5
+$ docker pull golang@sha256:f0487d0a6da7776abb2d86dc040763896724146c37d1fe9a88cdb98ad12fdb4d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.8 MB (10823376 bytes)**  
+-	Total Size: **10.8 MB (10815895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:39fe4fb2a877a32fb349f27d57d34aef84a30eab430b87e7f78a8f65faa624c0`
+-	Image ID: `sha256:8011331088c0b47736cd40bf91f86bade05ae837f6ce8dd07865f1c4f27ce955`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3c446dfe5a44a75b84f657717faae6b21d3482e7c46fdd277931aca0982dd9b3`  
-		Last Modified: Tue, 01 Dec 2026 18:34:21 GMT  
-		Size: 10.8 MB (10794691 bytes)  
+	-	`sha256:6810b6f0e5714c1ccbf1c295aaa56e7786813c2d9177dcf2593f433467c26f48`  
+		Last Modified: Tue, 08 Dec 2026 18:24:06 GMT  
+		Size: 10.8 MB (10787219 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a094ef9eb7940856f04b3b83bbcc5eeb11b11aec1c11312e49d23f1bb8e8d4`  
-		Last Modified: Tue, 01 Dec 2026 18:34:20 GMT  
-		Size: 28.7 KB (28685 bytes)  
+	-	`sha256:926e5c5d10fde9990e20a8b0981eb51d0ff3b921ee19724708f8c3b348bb50ab`  
+		Last Modified: Tue, 08 Dec 2026 18:24:05 GMT  
+		Size: 28.7 KB (28676 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `golang:tip` - linux; arm variant v7
 
 ```console
-$ docker pull golang@sha256:6c87be8f0b2855749e03913cd8b09ba088fe5ca599ebf54ad8064e7fb547de15
+$ docker pull golang@sha256:2429bca1bb2dbd00df1582bc4ca97b55dee1a966d71027935a7393eb84b493da
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **310.6 MB (310573775 bytes)**  
+-	Total Size: **316.8 MB (316783986 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aafe35c267f8824b1cad0b8bed26f79148311e7686841ed1f219111e2c4d72be`
+-	Image ID: `sha256:902198af08b7d5a73bcd408e0ba3c3c95690ba17e9673930892ccb2fcd1ab0b6`
 -	Default Command: `["bash"]`
 
 ```dockerfile
@@ -129,19 +129,19 @@ RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 06:42:10 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 18:33:24 GMT
-RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkg-config 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 01 Dec 2026 18:34:59 GMT
+# Tue, 08 Dec 2026 18:23:11 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkgconf 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Tue, 08 Dec 2026 18:24:41 GMT
 ENV GOTOOLCHAIN=local
-# Tue, 01 Dec 2026 18:34:59 GMT
+# Tue, 08 Dec 2026 18:24:41 GMT
 ENV GOPATH=/go
-# Tue, 01 Dec 2026 18:34:59 GMT
+# Tue, 08 Dec 2026 18:24:41 GMT
 ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:34:59 GMT
+# Tue, 08 Dec 2026 18:24:41 GMT
 COPY /target/ / # buildkit
-# Tue, 01 Dec 2026 18:35:02 GMT
+# Tue, 08 Dec 2026 18:24:45 GMT
 RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
-# Tue, 01 Dec 2026 18:35:02 GMT
+# Tue, 08 Dec 2026 18:24:45 GMT
 WORKDIR /go
 ```
 
@@ -158,17 +158,17 @@ WORKDIR /go
 		Last Modified: Tue, 24 Nov 2026 06:42:28 GMT  
 		Size: 62.8 MB (62752711 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48f26d09558df517ac3a1959dc857114829081aef3298633e417cec5f71a650e`  
-		Last Modified: Tue, 01 Dec 2026 18:35:29 GMT  
-		Size: 73.2 MB (73163593 bytes)  
+	-	`sha256:7bc5ab1cb61b8c210d4072f4e125ae4c35129bad2b952417a0f1a03576fb92d8`  
+		Last Modified: Tue, 08 Dec 2026 18:25:12 GMT  
+		Size: 79.2 MB (79200505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e376dc9981f22e39b7af8a34a5c278d0215a274112276ebedd9bb2ecfeb335a`  
-		Last Modified: Tue, 01 Dec 2026 18:35:30 GMT  
-		Size: 105.2 MB (105161038 bytes)  
+	-	`sha256:82eb6dc378be74fb3ee31838745f6c9effc3c6ff851a9dc75b0cfba0b5e38ed3`  
+		Last Modified: Tue, 08 Dec 2026 18:25:13 GMT  
+		Size: 105.3 MB (105334338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5dfe8f74c9c7199fc56b0458557fcc118961a453a1207c878a47ae80a5ed56a9`  
-		Last Modified: Tue, 01 Dec 2026 18:35:26 GMT  
-		Size: 127.0 B  
+	-	`sha256:8e32706cd2c411b31bbb246baf5b7d46403252a7a91b05b8aa89fced5e8d751f`  
+		Last Modified: Tue, 08 Dec 2026 18:25:09 GMT  
+		Size: 126.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -178,37 +178,37 @@ WORKDIR /go
 ### `golang:tip` - unknown; unknown
 
 ```console
-$ docker pull golang@sha256:d63becdd46a412fa2b3ebf7674a7b27da100f7c73e694842000ca3870499019c
+$ docker pull golang@sha256:1d8f3fc00aeb2a484db6acdae20b0a31ace6f51f7f2eec34b06f9e295fa5663d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 MB (10619387 bytes)**  
+-	Total Size: **10.6 MB (10611908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aa48dc01b7907c502a347f9b34537fa5526e33354340a62a1c3c3f1900be5860`
+-	Image ID: `sha256:5ae7cda70e965fed9a080327ce3c0a70da7add06c756a41219b1c2e0427e6c13`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:30b5abc81d996b6304f0057523efcaa1e21d749cb05da0e9134baf10c66c561c`  
-		Last Modified: Tue, 01 Dec 2026 18:35:27 GMT  
-		Size: 10.6 MB (10590579 bytes)  
+	-	`sha256:ee843fbadb6eaf601492b26f91bb045387e46e2378c3e8207de96af3483c1941`  
+		Last Modified: Tue, 08 Dec 2026 18:25:09 GMT  
+		Size: 10.6 MB (10583107 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5ed581bc13920967c7c075d226c4380d01557ee3fbd9f68eba59fff62c09caa0`  
-		Last Modified: Tue, 01 Dec 2026 18:35:26 GMT  
-		Size: 28.8 KB (28808 bytes)  
+	-	`sha256:dd4cbe9063257aaacd017a98b74794c8e1f50211e0e8528d309b34c607b695c2`  
+		Last Modified: Tue, 08 Dec 2026 18:25:09 GMT  
+		Size: 28.8 KB (28801 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `golang:tip` - linux; arm64 variant v8
 
 ```console
-$ docker pull golang@sha256:5171de8d69bbb5be6cb4cb534733c70a505dce1c5131bd02c28dfeb6d562ae19
+$ docker pull golang@sha256:d0c8ac439716e425b7a875912c73dd97594b4bba074177252e296990947ecde0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **344.8 MB (344800398 bytes)**  
+-	Total Size: **351.7 MB (351660370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5cc5754871864f00f85c54d52c4dc8c4ba5e677702ca53f29a736cc8b2c69098`
+-	Image ID: `sha256:27b7634bdd7d766bcf97f35126811d0c8f46a85b3d8df8d27ba75e53f330de56`
 -	Default Command: `["bash"]`
 
 ```dockerfile
@@ -218,19 +218,19 @@ RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:33:12 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 18:33:16 GMT
-RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkg-config 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 01 Dec 2026 18:34:18 GMT
+# Tue, 08 Dec 2026 18:25:02 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkgconf 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Tue, 08 Dec 2026 18:25:58 GMT
 ENV GOTOOLCHAIN=local
-# Tue, 01 Dec 2026 18:34:18 GMT
+# Tue, 08 Dec 2026 18:25:58 GMT
 ENV GOPATH=/go
-# Tue, 01 Dec 2026 18:34:18 GMT
+# Tue, 08 Dec 2026 18:25:58 GMT
 ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:34:18 GMT
+# Tue, 08 Dec 2026 18:25:58 GMT
 COPY /target/ / # buildkit
-# Tue, 01 Dec 2026 18:34:21 GMT
+# Tue, 08 Dec 2026 18:26:02 GMT
 RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
-# Tue, 01 Dec 2026 18:34:21 GMT
+# Tue, 08 Dec 2026 18:26:02 GMT
 WORKDIR /go
 ```
 
@@ -247,17 +247,17 @@ WORKDIR /go
 		Last Modified: Tue, 24 Nov 2026 05:33:30 GMT  
 		Size: 67.6 MB (67633993 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b749dafe8804724b7554cd4be9e3b5128a53bfc635357e18e4438f02f7206e56`  
-		Last Modified: Tue, 01 Dec 2026 18:34:50 GMT  
-		Size: 98.7 MB (98674783 bytes)  
+	-	`sha256:fa6683de786346aec099b9ca91f6f298efa33806f83a2426e79a1aca1eff9311`  
+		Last Modified: Tue, 08 Dec 2026 18:26:30 GMT  
+		Size: 105.4 MB (105352244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30a374968284194a2b3619fa757ff215a0c121811470e4abef41dbde8b5fd1bf`  
-		Last Modified: Tue, 01 Dec 2026 18:34:51 GMT  
-		Size: 103.7 MB (103675496 bytes)  
+	-	`sha256:c7d7e95d5f7c69b145d1ad48ec4385e5c7c407e1e0ffa277715804db8ad9b897`  
+		Last Modified: Tue, 08 Dec 2026 18:26:16 GMT  
+		Size: 103.9 MB (103858008 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9af3f00c85831fb666984ba4ec5336e35d3fe4085ac1beaf5c0320e1cc7925a`  
-		Last Modified: Tue, 01 Dec 2026 18:34:46 GMT  
-		Size: 127.0 B  
+	-	`sha256:5fbdbad7a002b0bb7796f540c5d71e96fc6d4c3de50bd9cea362b4d10a8cc936`  
+		Last Modified: Tue, 08 Dec 2026 18:26:25 GMT  
+		Size: 126.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -267,37 +267,37 @@ WORKDIR /go
 ### `golang:tip` - unknown; unknown
 
 ```console
-$ docker pull golang@sha256:373cbfb5ff49b8ba8528fc380b395ae8f87704975308c9c11e98beae7a36c936
+$ docker pull golang@sha256:2e9bfe6925a3e551697eea8a6c302e18d6bf1075033534b97fa88b464fc03481
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.9 MB (10943350 bytes)**  
+-	Total Size: **10.9 MB (10935876 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0463ddfff9b3b5eec0eeb5368bae8fa99b54ce98059bad5e0532a132f113b853`
+-	Image ID: `sha256:e3dd4304cb2a8893e2bae700bcb8c24d11a61b32cc3b79232d1308ac579c2d70`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8b826c51becc3473e730f311a386e548047fe5fb2b4c079e3e7460c5e8c39d55`  
-		Last Modified: Tue, 01 Dec 2026 18:34:47 GMT  
-		Size: 10.9 MB (10914510 bytes)  
+	-	`sha256:4e9ce695ab0165c8e235891eac1df174c8d0463684e9c3a15a36712460cea3ca`  
+		Last Modified: Tue, 08 Dec 2026 18:26:27 GMT  
+		Size: 10.9 MB (10907038 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ddfb2f0da95b1b0b2480c2dd2d8ab1100609d0ceb4bbb52f3f0f879e1e4da756`  
-		Last Modified: Tue, 01 Dec 2026 18:34:46 GMT  
-		Size: 28.8 KB (28840 bytes)  
+	-	`sha256:68ffe9647b1e53f3a8b769cdd53f6f8f5c54be956d9b9a7bfd70942135d42849`  
+		Last Modified: Tue, 08 Dec 2026 18:26:27 GMT  
+		Size: 28.8 KB (28838 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `golang:tip` - linux; 386
 
 ```console
-$ docker pull golang@sha256:ec3b04792f3bd7180c83d71b7aea82b0c3cfdceeac412bcbb0ef913ae0a6793b
+$ docker pull golang@sha256:e8738f3542868eca841420a94d11be181c20c705e1bc250c55ab02e2f4d0ec86
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **355.7 MB (355709826 bytes)**  
+-	Total Size: **362.1 MB (362133115 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8953ec5bdccd13e3c3e83e2139c2e0ad742d115b4c2eed8680599f8bddc46e8`
+-	Image ID: `sha256:9e98002f155d3cbb8729aec57618e60d3dff9e4bb76ebc1494f939d1740344c3`
 -	Default Command: `["bash"]`
 
 ```dockerfile
@@ -307,19 +307,19 @@ RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:25:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 18:33:15 GMT
-RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkg-config 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 01 Dec 2026 18:34:47 GMT
+# Tue, 08 Dec 2026 18:23:23 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkgconf 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Tue, 08 Dec 2026 18:24:38 GMT
 ENV GOTOOLCHAIN=local
-# Tue, 01 Dec 2026 18:34:47 GMT
+# Tue, 08 Dec 2026 18:24:38 GMT
 ENV GOPATH=/go
-# Tue, 01 Dec 2026 18:34:47 GMT
+# Tue, 08 Dec 2026 18:24:38 GMT
 ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:34:47 GMT
+# Tue, 08 Dec 2026 18:24:38 GMT
 COPY /target/ / # buildkit
-# Tue, 01 Dec 2026 18:34:49 GMT
+# Tue, 08 Dec 2026 18:24:41 GMT
 RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
-# Tue, 01 Dec 2026 18:34:50 GMT
+# Tue, 08 Dec 2026 18:24:41 GMT
 WORKDIR /go
 ```
 
@@ -336,16 +336,16 @@ WORKDIR /go
 		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
 		Size: 69.9 MB (69857338 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d533ceb70ae4934b00743f1ccf9b3c74e24db2632bfff51112aaf7d9f7eb1b06`  
-		Last Modified: Tue, 01 Dec 2026 18:35:19 GMT  
-		Size: 101.0 MB (100967425 bytes)  
+	-	`sha256:63503f596d449551e6402f2912f625e7ef90a4cfbb9af0137cd2acddfc51dcf4`  
+		Last Modified: Tue, 08 Dec 2026 18:25:10 GMT  
+		Size: 107.2 MB (107226217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f020dc9b04d22c43b5e4961c260f2301eedc09ed6da33aacc9936a1b322ccc3d`  
-		Last Modified: Tue, 01 Dec 2026 18:35:19 GMT  
-		Size: 107.1 MB (107149118 bytes)  
+	-	`sha256:3e498f448ba586635732ffd10c458b228a762814dbf5b74186b524f45bc53ea9`  
+		Last Modified: Tue, 08 Dec 2026 18:25:11 GMT  
+		Size: 107.3 MB (107313615 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:340bd9fb2213d218993040846e35b02e230db7668b45986170e558b151410761`  
-		Last Modified: Tue, 01 Dec 2026 18:35:15 GMT  
+	-	`sha256:c8e8e99ca7ff1594131c8d22bacb181dfb61188dff72bd37ac4e23461882c58b`  
+		Last Modified: Tue, 08 Dec 2026 18:25:06 GMT  
 		Size: 126.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -356,37 +356,37 @@ WORKDIR /go
 ### `golang:tip` - unknown; unknown
 
 ```console
-$ docker pull golang@sha256:ad0fd1eb588e861fca491d1a7ca6aff22ffce891ff06d53f6a70ea96df3c5cc0
+$ docker pull golang@sha256:3cdb5b7c4ece8d529df300c8d1e471857edaf64ef7d5e687ca56c73f68269997
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.8 MB (10794596 bytes)**  
+-	Total Size: **10.8 MB (10787121 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f0dd62c8d3db6ba5b964cc5b1c9ca3cc9044ab8ba07346441ec7feb0f77d3074`
+-	Image ID: `sha256:4c0ce5ec2f4f603a49d2ba6bda487912a4d81f1536f55fbc3eb672783594beaa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:07ecf0458d2ce694c894ffbece16098d8b30c315d5074440952f749d70316db2`  
-		Last Modified: Tue, 01 Dec 2026 18:35:15 GMT  
-		Size: 10.8 MB (10765954 bytes)  
+	-	`sha256:4240383e40a84c0b209b644f299604bd60baf1ec12a1bb4e75e6c103236f3ef1`  
+		Last Modified: Tue, 08 Dec 2026 18:25:07 GMT  
+		Size: 10.8 MB (10758486 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2442e7933f45831d6310f33e24b1850db5122f5021a880579e3c6ce186e90e2c`  
-		Last Modified: Tue, 01 Dec 2026 18:35:15 GMT  
-		Size: 28.6 KB (28642 bytes)  
+	-	`sha256:f387af9c06be66f8503de0239ce391a5715fe741a53a05f29b52d4b7cec1898f`  
+		Last Modified: Tue, 08 Dec 2026 18:25:06 GMT  
+		Size: 28.6 KB (28635 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `golang:tip` - linux; ppc64le
 
 ```console
-$ docker pull golang@sha256:db736bd908c600cef945590b1c708c2273e3591a55d6169f0a217d84d156a1fa
+$ docker pull golang@sha256:8af0963815a2f3f30ede119add29629159a7745cb1edd2b63d1cf3e2145aca17
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **352.3 MB (352339502 bytes)**  
+-	Total Size: **359.9 MB (359945179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ca628ac113c8ea5f59ba4ae0062af5b2efe56567d58b755c4825dc4efd80fee`
+-	Image ID: `sha256:69fdec824fbdcdb569ff827e835fd9c41662105daead92ad8cf50ec630559dd9`
 -	Default Command: `["bash"]`
 
 ```dockerfile
@@ -396,19 +396,19 @@ RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 14:04:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 18:34:56 GMT
-RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkg-config 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 01 Dec 2026 18:34:24 GMT
+# Tue, 08 Dec 2026 18:29:06 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkgconf 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Tue, 08 Dec 2026 18:42:34 GMT
 ENV GOTOOLCHAIN=local
-# Tue, 01 Dec 2026 18:34:24 GMT
+# Tue, 08 Dec 2026 18:42:34 GMT
 ENV GOPATH=/go
-# Tue, 01 Dec 2026 18:34:24 GMT
+# Tue, 08 Dec 2026 18:42:34 GMT
 ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:34:24 GMT
+# Tue, 08 Dec 2026 18:42:34 GMT
 COPY /target/ / # buildkit
-# Tue, 01 Dec 2026 18:35:00 GMT
+# Tue, 08 Dec 2026 18:42:41 GMT
 RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
-# Tue, 01 Dec 2026 18:35:01 GMT
+# Tue, 08 Dec 2026 18:42:41 GMT
 WORKDIR /go
 ```
 
@@ -425,17 +425,17 @@ WORKDIR /go
 		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
 		Size: 73.1 MB (73087385 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f14e64c9ec7ea319ae2d4f5af445cf34899c93bf7a4b00ea3e818e8967b452a6`  
-		Last Modified: Tue, 01 Dec 2026 18:36:05 GMT  
-		Size: 93.2 MB (93232891 bytes)  
+	-	`sha256:8fb5d01ca9cc56854a862bb0359026e65160ea724c363269ac15ad84e99eab5f`  
+		Last Modified: Tue, 08 Dec 2026 18:30:12 GMT  
+		Size: 100.7 MB (100680658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0076ab471dc7a4958be0364c7a3b0a65d6a9a4fc11ef514bedabee4f7f3a436`  
-		Last Modified: Tue, 01 Dec 2026 18:36:02 GMT  
-		Size: 105.7 MB (105746591 bytes)  
+	-	`sha256:05167dbe0af359c3a8fa793379c0b003bae957caa864f34a53ae4506f783bcd2`  
+		Last Modified: Tue, 08 Dec 2026 18:43:40 GMT  
+		Size: 105.9 MB (105904502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5dfe8f74c9c7199fc56b0458557fcc118961a453a1207c878a47ae80a5ed56a9`  
-		Last Modified: Tue, 01 Dec 2026 18:35:26 GMT  
-		Size: 127.0 B  
+	-	`sha256:f6b3cfb330cb668c15db95440508e4c47cf032d589be604ac201e0413ae48a2a`  
+		Last Modified: Tue, 08 Dec 2026 18:43:37 GMT  
+		Size: 126.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -445,25 +445,25 @@ WORKDIR /go
 ### `golang:tip` - unknown; unknown
 
 ```console
-$ docker pull golang@sha256:4429e902c48b603d92258feac1ad694686b1554460a3a7e8a0e2057005ce03a0
+$ docker pull golang@sha256:b2ecf8941d42948d9ca783fccb621a096d3966edba3cf9a6790a041c79d65615
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.8 MB (10819042 bytes)**  
+-	Total Size: **10.8 MB (10811737 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:64c9409a03121dac81947fbea2b36dd0a7326fe997d7415e3f07974dc9e884ec`
+-	Image ID: `sha256:d9d14fc7934ed699e50f86c42c8ed23d81fee1c93f7e689d37e56557ec3219cd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1fbf22996573694470925a83920aec9321a4c793c19368698f72da0a8568514f`  
-		Last Modified: Tue, 01 Dec 2026 18:36:01 GMT  
-		Size: 10.8 MB (10790478 bytes)  
+	-	`sha256:7032da0aed20b95f04fab71691f6cf6efac0f483f2513830079fe0fe58082494`  
+		Last Modified: Tue, 08 Dec 2026 18:43:37 GMT  
+		Size: 10.8 MB (10783002 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1011a1b71303b506333f510404faa402d83af1cc102ea3e7a54e9b4967802ed4`  
-		Last Modified: Tue, 01 Dec 2026 18:36:00 GMT  
-		Size: 28.6 KB (28564 bytes)  
+	-	`sha256:86fbcbb1221d0e93fb999b63df64df7806987155a8abf825fb8d4fc0376a1d4c`  
+		Last Modified: Tue, 08 Dec 2026 18:43:37 GMT  
+		Size: 28.7 KB (28735 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `golang:tip` - linux; riscv64
@@ -558,13 +558,13 @@ $ docker pull golang@sha256:377cbb748137501bd91db7fde17164b7a49f062f633523d40f10
 ### `golang:tip` - linux; s390x
 
 ```console
-$ docker pull golang@sha256:3145f9ad03b8841c5d99b12a602592218a5e1489fb6814cb8ec7570c73f66147
+$ docker pull golang@sha256:444505355082adab0035844ec292adfaaf93e0fbd192af56df90ff55d8286be2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **329.4 MB (329410399 bytes)**  
+-	Total Size: **335.5 MB (335510774 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ceecb019cec042f23506d04693e65b5787eba1aa284e9a546983bdde728fb597`
+-	Image ID: `sha256:416ef3137afcd9c51a40cfa955bd88b5dc00a563e8e7360a58b44a043da0dffe`
 -	Default Command: `["bash"]`
 
 ```dockerfile
@@ -574,19 +574,19 @@ RUN # debian.sh --arch 's390x' out/ 'trixie' '@1795392000'
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
 # Tue, 24 Nov 2026 05:41:58 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 18:33:16 GMT
-RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkg-config 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 01 Dec 2026 18:33:00 GMT
+# Tue, 08 Dec 2026 18:17:13 GMT
+RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkgconf 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
+# Tue, 08 Dec 2026 18:23:30 GMT
 ENV GOTOOLCHAIN=local
-# Tue, 01 Dec 2026 18:33:00 GMT
+# Tue, 08 Dec 2026 18:23:30 GMT
 ENV GOPATH=/go
-# Tue, 01 Dec 2026 18:33:00 GMT
+# Tue, 08 Dec 2026 18:23:30 GMT
 ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 01 Dec 2026 18:33:00 GMT
+# Tue, 08 Dec 2026 18:23:30 GMT
 COPY /target/ / # buildkit
-# Tue, 01 Dec 2026 18:33:19 GMT
+# Tue, 08 Dec 2026 18:23:33 GMT
 RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
-# Tue, 01 Dec 2026 18:33:19 GMT
+# Tue, 08 Dec 2026 18:23:33 GMT
 WORKDIR /go
 ```
 
@@ -603,17 +603,17 @@ WORKDIR /go
 		Last Modified: Tue, 24 Nov 2026 05:42:22 GMT  
 		Size: 68.7 MB (68663169 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e63ba80e76b6c934d63865ff1a740ff09b22cb1cb2eaa617e2361c7a63e35662`  
-		Last Modified: Tue, 01 Dec 2026 18:34:04 GMT  
-		Size: 76.3 MB (76341729 bytes)  
+	-	`sha256:cf9b0e9d6bf5e6c4b39daa50bd27694c27c12916f0c061640632d6889c6231b1`  
+		Last Modified: Tue, 08 Dec 2026 18:17:47 GMT  
+		Size: 82.3 MB (82283413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3cc59f4b0479ddd1a3f4d4baad4e4076689b0bdac98e5310098f90e4bb19223c`  
-		Last Modified: Tue, 01 Dec 2026 18:34:05 GMT  
-		Size: 108.1 MB (108093044 bytes)  
+	-	`sha256:100f9ba9adad1029b8d7b3d596ec87c6855f11cac80be11cef1833122fc897b0`  
+		Last Modified: Tue, 08 Dec 2026 18:24:10 GMT  
+		Size: 108.3 MB (108251734 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:84b70905901b383f0824094bb61aec3a3e7fa61f24d55799ed171bef4a30bd6c`  
-		Last Modified: Tue, 01 Dec 2026 18:34:02 GMT  
-		Size: 125.0 B  
+	-	`sha256:e6c0eb2dbba8ffb10d679eaf0b9e4d18cb1b3326565eeb18d0490304de798024`  
+		Last Modified: Tue, 08 Dec 2026 18:24:07 GMT  
+		Size: 126.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -623,23 +623,23 @@ WORKDIR /go
 ### `golang:tip` - unknown; unknown
 
 ```console
-$ docker pull golang@sha256:bd6608fb21790f29cba82e0488277ed83a6ef1505a9cecc0288ca7b5b3f97b7b
+$ docker pull golang@sha256:1b667fa585b95043ffa90a40ee26e74ddd84fcaaed19bc230296f1285fee935f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 MB (10633770 bytes)**  
+-	Total Size: **10.6 MB (10626291 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd9a59cecaf7c184581a5778713421a7332396b3db49307064407dfbc1ee55ec`
+-	Image ID: `sha256:a8dbc1b15a8949fa18822c6d017acce78b2a69440991135f187fb471e138013e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8baa4320312c46ff0bf3fb4bfd6c330ecc88f5159612c9be51cebf17b3453267`  
-		Last Modified: Tue, 01 Dec 2026 18:34:02 GMT  
-		Size: 10.6 MB (10605090 bytes)  
+	-	`sha256:9e947eb821028dc22f9e2977fac0ff8c6d3ec85c411122b4c8a6d80d3f06d581`  
+		Last Modified: Tue, 08 Dec 2026 18:24:07 GMT  
+		Size: 10.6 MB (10597618 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e83f73acb9cdf9a2220ecc5fee4b1c363f77e746134e46c9bb24a9bdf5effff2`  
-		Last Modified: Tue, 01 Dec 2026 18:34:02 GMT  
-		Size: 28.7 KB (28680 bytes)  
+	-	`sha256:e42d8f7217af8df9ad7948517aa9aa760d5aa9d4b26ea323bd7c0ae20c31cd15`  
+		Last Modified: Tue, 08 Dec 2026 18:24:07 GMT  
+		Size: 28.7 KB (28673 bytes)  
 		MIME: application/vnd.in-toto+json

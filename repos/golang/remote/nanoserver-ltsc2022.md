@@ -1,7 +1,7 @@
 ## `golang:nanoserver-ltsc2022`
 
 ```console
-$ docker pull golang@sha256:d40b2be48fd50c28857681d22ced7a061bfd640d6c0e585e9494bf5d59326918
+$ docker pull golang@sha256:5a9b57ff54b8b0593ff52923f90fa5007fc7312e3599a82c0af5cc35b027fe8c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
@@ -11,37 +11,37 @@ $ docker pull golang@sha256:d40b2be48fd50c28857681d22ced7a061bfd640d6c0e585e9494
 ### `golang:nanoserver-ltsc2022` - windows version 10.0.20348.5873; amd64
 
 ```console
-$ docker pull golang@sha256:b0b9893e3f749fa05bc1b238c646c3490b1240887999e14e4befd933780ed136
+$ docker pull golang@sha256:f3075f821d9b96833941951319df44d59cdd6a1e35ea4304aef612602f534cad
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **199.6 MB (199619882 bytes)**  
+-	Total Size: **199.7 MB (199697848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1b4791a3ce81a27ad2a23438f6794dfe6f7b1f4cfad4b025e9ce9552ae6792ee`
+-	Image ID: `sha256:93e1c6b314be498de516c1d62299a296d6bbb8019ab910317235ffd043622852`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
 # Thu, 12 Nov 2026 02:20:28 GMT
 RUN Apply image 10.0.20348.5873
-# Mon, 16 Nov 2026 20:36:21 GMT
+# Tue, 08 Dec 2026 18:39:42 GMT
 SHELL [cmd /S /C]
-# Mon, 16 Nov 2026 20:36:21 GMT
+# Tue, 08 Dec 2026 18:39:42 GMT
 ENV GOPATH=C:\go
-# Mon, 16 Nov 2026 20:36:22 GMT
+# Tue, 08 Dec 2026 18:39:43 GMT
 USER ContainerAdministrator
-# Mon, 16 Nov 2026 20:36:23 GMT
+# Tue, 08 Dec 2026 18:39:57 GMT
 RUN setx /m PATH "%GOPATH%\bin;C:\Program Files\Go\bin;%PATH%"
-# Mon, 16 Nov 2026 20:36:23 GMT
+# Tue, 08 Dec 2026 18:39:58 GMT
 USER ContainerUser
-# Mon, 16 Nov 2026 20:36:24 GMT
-ENV GOLANG_VERSION=1.27.4
-# Mon, 16 Nov 2026 20:38:34 GMT
-COPY dir:046e3a79934e4329b17e94daaaac02d4c5849fafce4bfbeac0b852c0ecfdd6c0 in C:\Program Files\Go 
-# Mon, 16 Nov 2026 20:38:36 GMT
+# Tue, 08 Dec 2026 18:39:58 GMT
+ENV GOLANG_VERSION=1.27.5
+# Tue, 08 Dec 2026 18:44:12 GMT
+COPY dir:d9ca626ddea26682b11fc506c6ff56233446969eb1ecfee8f3b15e10f46dfe5f in C:\Program Files\Go 
+# Tue, 08 Dec 2026 18:44:17 GMT
 RUN go version
-# Mon, 16 Nov 2026 20:38:37 GMT
+# Tue, 08 Dec 2026 18:44:19 GMT
 WORKDIR C:\go
 ```
 
@@ -50,39 +50,39 @@ WORKDIR C:\go
 		Last Modified: Fri, 13 Nov 2026 18:24:32 GMT  
 		Size: 126.3 MB (126273899 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b31d8d080a3980a52846f5a664e4f52960adcc889998dbed101e030b7db978d`  
-		Last Modified: Mon, 16 Nov 2026 20:38:51 GMT  
-		Size: 1.1 KB (1072 bytes)  
+	-	`sha256:902002f9298a310e04dff5be4751af4187f720284dfa805d3b59add84c51203f`  
+		Last Modified: Tue, 08 Dec 2026 18:44:26 GMT  
+		Size: 1.1 KB (1078 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa3254e707f708c6ae908c5fbb1a3e73f68f188457cfa40d7f67f849fba6086d`  
-		Last Modified: Mon, 16 Nov 2026 20:38:51 GMT  
+	-	`sha256:2e2b9e5364b6b225ef83f32be9f4d8990bb872b1319b4b1b71b259c0ff4ce5b2`  
+		Last Modified: Tue, 08 Dec 2026 18:44:26 GMT  
+		Size: 1.0 KB (1042 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0846fe7bbe0fa91e824a97189aef00345a8781dd0f02ab7e17745f651bbfe511`  
+		Last Modified: Tue, 08 Dec 2026 18:44:26 GMT  
 		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15d409f369a4573390a4912f800bb6f0c08b6fa381820d01c22c47dcb471dd27`  
-		Last Modified: Mon, 16 Nov 2026 20:38:51 GMT  
-		Size: 1.0 KB (1043 bytes)  
+	-	`sha256:1979bccb5178fb143e00a247f5cbfeddb7b4c8d76803d37adf76e443a5f0506d`  
+		Last Modified: Tue, 08 Dec 2026 18:44:26 GMT  
+		Size: 71.8 KB (71793 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9fdc3e79eaf315d022380258a3031a11b39adc640bede5b37feb8d4fd2eaef9`  
-		Last Modified: Mon, 16 Nov 2026 20:38:51 GMT  
-		Size: 76.2 KB (76191 bytes)  
+	-	`sha256:33cd66111c87a4bc63c7fe6eef1fbc87ccf37dd83f9588a45548ff8431eee35a`  
+		Last Modified: Tue, 08 Dec 2026 18:44:24 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf948142be4a187d7604e32ffccba740621a6a1e41f69f55c1a39e28259e5849`  
-		Last Modified: Mon, 16 Nov 2026 20:38:49 GMT  
+	-	`sha256:84b3cc756550cadd198fb12f3de15d6027c7dc2402c49a54865ee73af730f328`  
+		Last Modified: Tue, 08 Dec 2026 18:44:24 GMT  
 		Size: 1.0 KB (1040 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c0e95715b072abedf896f40175a5b53f5d2a43dcfb6e133c9d8e7e32652fc11`  
-		Last Modified: Mon, 16 Nov 2026 20:38:49 GMT  
-		Size: 1.0 KB (1043 bytes)  
+	-	`sha256:2a828c50d76283c592c58bcfbcb045a83a85d8a8f2ef0f1a5ecdb371fec86082`  
+		Last Modified: Tue, 08 Dec 2026 18:44:34 GMT  
+		Size: 73.3 MB (73271710 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fc3937e06ad7e882acff4c82f202d82c129ba213a36798cf0765a0e2b7cb044f`  
-		Last Modified: Mon, 16 Nov 2026 20:39:00 GMT  
-		Size: 73.2 MB (73178913 bytes)  
+	-	`sha256:ebe5f87c6b2b9cb074487f410970d17af437140eb941d77f585bdd92162b9656`  
+		Last Modified: Tue, 08 Dec 2026 18:44:24 GMT  
+		Size: 73.9 KB (73915 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9c42b4902da3df0ee816ab24fbb622274901f0941293150bc430b88ec7d49fdc`  
-		Last Modified: Mon, 16 Nov 2026 20:38:49 GMT  
-		Size: 84.4 KB (84365 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:89d4372c70ab9087e0f939914e42c1b104f65d5a1fc312e673f55e30eeb18821`  
-		Last Modified: Mon, 16 Nov 2026 20:38:49 GMT  
-		Size: 1.3 KB (1270 bytes)  
+	-	`sha256:cbb846166f17813a357fed72542da31d4f28b693d50b623cd82fb6109b1cd9de`  
+		Last Modified: Tue, 08 Dec 2026 18:44:24 GMT  
+		Size: 1.3 KB (1277 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
