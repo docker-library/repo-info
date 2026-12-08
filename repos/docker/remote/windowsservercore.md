@@ -1,7 +1,7 @@
 ## `docker:windowsservercore`
 
 ```console
-$ docker pull docker@sha256:ba13322d4612e7a083d4dd7aa900c0c5e2f00ead53e6225df0dd7334780f0bae
+$ docker pull docker@sha256:409c92760a8ae5403eb93264114900115e2f9ba7290aba67fa083b14660c7a22
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
@@ -12,14 +12,14 @@ $ docker pull docker@sha256:ba13322d4612e7a083d4dd7aa900c0c5e2f00ead53e6225df0dd
 ### `docker:windowsservercore` - windows version 10.0.26100.33828; amd64
 
 ```console
-$ docker pull docker@sha256:eb28dd140fb5108c96cb48c05e39d46c28bb605e12d3177eabb4d2840ebc271e
+$ docker pull docker@sha256:6724e6d84b5284790c71c2177c3998b130c35981a745f2a68581f7d16eca74e9
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2470340254 bytes)**  
+-	Total Size: **2.5 GB (2470206978 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ff9a2a0d69a476fc377a7bb0b05e685137350efa7e94c74991f0370e57d3ab80`
+-	Image ID: `sha256:46de852f8ee931fcf55c14c9dbbcde83db13059e4fe00d1d91023f480b6783d5`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
@@ -28,33 +28,33 @@ $ docker pull docker@sha256:eb28dd140fb5108c96cb48c05e39d46c28bb605e12d3177eabb4
 RUN Apply image 10.0.26100.32230
 # Wed, 11 Nov 2026 23:09:50 GMT
 RUN Install update 10.0.26100.33828
-# Wed, 25 Nov 2026 00:03:05 GMT
+# Tue, 08 Dec 2026 01:23:45 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Wed, 25 Nov 2026 00:04:27 GMT
+# Tue, 08 Dec 2026 01:24:52 GMT
 RUN $newPath = ('{0}\docker;{1}' -f $env:ProgramFiles, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Wed, 25 Nov 2026 00:04:27 GMT
+# Tue, 08 Dec 2026 01:24:53 GMT
 ENV DOCKER_VERSION=29.10.1
-# Wed, 25 Nov 2026 00:04:28 GMT
+# Tue, 08 Dec 2026 01:24:55 GMT
 ENV DOCKER_URL=https://download.docker.com/win/static/stable/x86_64/docker-29.10.1.zip
-# Wed, 25 Nov 2026 00:04:29 GMT
+# Tue, 08 Dec 2026 01:24:56 GMT
 ENV DOCKER_SHA256=cda7ca0c5d7f7373ffbeec50d811de64c22efc43d2cbd10a2e4c95fdea3f4a09
-# Wed, 25 Nov 2026 00:04:56 GMT
+# Tue, 08 Dec 2026 01:25:11 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:DOCKER_URL); 	Invoke-WebRequest -Uri $env:DOCKER_URL -OutFile 'docker.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:DOCKER_SHA256); 	if ((Get-FileHash docker.zip -Algorithm sha256).Hash -ne $env:DOCKER_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive docker.zip -DestinationPath $env:ProgramFiles; 		Write-Host 'Removing ...'; 	Remove-Item @( 			'docker.zip', 			('{0}\docker\dockerd.exe' -f $env:ProgramFiles) 		) -Force; 		Write-Host 'Verifying install ("docker --version") ...'; 	docker --version; 		Write-Host 'Complete.';
-# Wed, 25 Nov 2026 00:04:56 GMT
+# Tue, 08 Dec 2026 01:25:12 GMT
 ENV DOCKER_BUILDX_VERSION=0.39.1
-# Wed, 25 Nov 2026 00:04:57 GMT
+# Tue, 08 Dec 2026 01:25:12 GMT
 ENV DOCKER_BUILDX_URL=https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.windows-amd64.exe
-# Wed, 25 Nov 2026 00:04:57 GMT
+# Tue, 08 Dec 2026 01:25:14 GMT
 ENV DOCKER_BUILDX_SHA256=4a665d2c71f6f87a42313cb8847b8e834e2dfb1626a1b57fcdbaacf41a6c8387
-# Wed, 25 Nov 2026 00:05:06 GMT
+# Tue, 08 Dec 2026 01:25:22 GMT
 RUN $dir = ('{0}\docker\cli-plugins' -f $env:ProgramFiles); 	Write-Host ('Creating {0} ...' -f $dir); 	New-Item -ItemType Directory $dir -Force; 		$plugin = ('{0}\docker-buildx.exe' -f $dir); 	Write-Host ('Downloading {0} ...' -f $env:DOCKER_BUILDX_URL); 	Invoke-WebRequest -Uri $env:DOCKER_BUILDX_URL -OutFile $plugin; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:DOCKER_BUILDX_SHA256); 	if ((Get-FileHash $plugin -Algorithm sha256).Hash -ne $env:DOCKER_BUILDX_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Verifying install ("docker buildx version") ...'; 	docker buildx version; 		Write-Host 'Complete.';
-# Wed, 25 Nov 2026 00:05:07 GMT
-ENV DOCKER_COMPOSE_VERSION=5.8.0
-# Wed, 25 Nov 2026 00:05:07 GMT
-ENV DOCKER_COMPOSE_URL=https://github.com/docker/compose/releases/download/v5.8.0/docker-compose-windows-x86_64.exe
-# Wed, 25 Nov 2026 00:05:07 GMT
-ENV DOCKER_COMPOSE_SHA256=0c2d9245a5f61e8e3cc85009b8b4888fa82fded08239d28bd6da5ca818eda2b2
-# Wed, 25 Nov 2026 00:05:15 GMT
+# Tue, 08 Dec 2026 01:25:24 GMT
+ENV DOCKER_COMPOSE_VERSION=5.8.1
+# Tue, 08 Dec 2026 01:25:25 GMT
+ENV DOCKER_COMPOSE_URL=https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-windows-x86_64.exe
+# Tue, 08 Dec 2026 01:25:25 GMT
+ENV DOCKER_COMPOSE_SHA256=7a0e8c884521adfb5dbf7c6250f89172cd7f5cb68ce284c401cc3fe1a116f988
+# Tue, 08 Dec 2026 01:25:33 GMT
 RUN $dir = ('{0}\docker\cli-plugins' -f $env:ProgramFiles); 	Write-Host ('Creating {0} ...' -f $dir); 	New-Item -ItemType Directory $dir -Force; 		$plugin = ('{0}\docker-compose.exe' -f $dir); 	Write-Host ('Downloading {0} ...' -f $env:DOCKER_COMPOSE_URL); 	Invoke-WebRequest -Uri $env:DOCKER_COMPOSE_URL -OutFile $plugin; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:DOCKER_COMPOSE_SHA256); 	if ((Get-FileHash $plugin -Algorithm sha256).Hash -ne $env:DOCKER_COMPOSE_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Verifying install ("docker compose version") ...'; 	docker compose version; 		$link = ('{0}\docker\docker-compose.exe' -f $env:ProgramFiles); 	Write-Host ('Linking {0} to {1} ...' -f $plugin, $link); 	New-Item -ItemType SymbolicLink -Path $link -Target $plugin; 		Write-Host 'Verifying install ("docker-compose --version") ...'; 	docker-compose --version; 		Write-Host 'Complete.';
 ```
 
@@ -67,74 +67,74 @@ RUN $dir = ('{0}\docker\cli-plugins' -f $env:ProgramFiles); 	Write-Host ('Creati
 		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
 		Size: 884.0 MB (884008369 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5897894a05ce4a4758af83d4cfe6cf9ee4d497a5bcca0ab490266c71ad49f3cd`  
-		Last Modified: Wed, 25 Nov 2026 00:05:25 GMT  
-		Size: 1.3 KB (1313 bytes)  
+	-	`sha256:07905f364b437b30e584bba656282568af7d7e42d5287131ec2d66803bb5bd24`  
+		Last Modified: Tue, 08 Dec 2026 01:25:42 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b5a1f366b58fb4cbc100cf1d658c09b4de6eb0db73e381cfe202aa760957bac`  
-		Last Modified: Wed, 25 Nov 2026 00:05:25 GMT  
-		Size: 377.2 KB (377189 bytes)  
+	-	`sha256:688e3df056adcda6612061be059fa7ac97f28a900d142ddc5bfbdcf2e956f515`  
+		Last Modified: Tue, 08 Dec 2026 01:25:43 GMT  
+		Size: 377.4 KB (377413 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c5732b80346eb2934d7065f985795a0df7627ba69a72d8621dff8ba583605f63`  
-		Last Modified: Wed, 25 Nov 2026 00:05:23 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:ede5b152c4c116b3ac9595185c836fcbbb439ab8eba5c5b1257e70d59ace05a2`  
+		Last Modified: Tue, 08 Dec 2026 01:25:41 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e4c79614110b7ccc0bbbe30819a46b457b68883ac547ad22396db94cf1bc25ac`  
-		Last Modified: Wed, 25 Nov 2026 00:05:23 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:abfd38a1a3d5b6ef6bf1bb78ef58e673ee2eb661e2a8a24d83c435195e892417`  
+		Last Modified: Tue, 08 Dec 2026 01:25:41 GMT  
+		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b2aab3f533c4d6609dd1633373e35dc8cba3023abc502d85982359c709534869`  
-		Last Modified: Wed, 25 Nov 2026 00:05:23 GMT  
+	-	`sha256:ff0b01fff0c77682a54f0a438b647cae7224ed91acb325be0bf5c90bd0f70147`  
+		Last Modified: Tue, 08 Dec 2026 01:25:41 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:355d3c75d7fd37af20630ea75e6d34c3fdaf0b7ae1e4f930165c78dfccfa90c6`  
-		Last Modified: Wed, 25 Nov 2026 00:05:32 GMT  
-		Size: 25.2 MB (25212540 bytes)  
+	-	`sha256:33ff79b1d1bdf425eff7a3e4b3c0030f6bd34838f3cbdfc64e5e651ea33024f2`  
+		Last Modified: Tue, 08 Dec 2026 01:25:50 GMT  
+		Size: 25.2 MB (25212209 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b3853410f826df63a9a2e416e32835de7d9ac27cab4dfc676d87736133ab5e2`  
-		Last Modified: Wed, 25 Nov 2026 00:05:21 GMT  
-		Size: 1.3 KB (1260 bytes)  
+	-	`sha256:d6fc11ffccfee5fbe481447ebd0da3caba6b651154e0368f291a42baabd9564e`  
+		Last Modified: Tue, 08 Dec 2026 01:25:39 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f8291a4a2604feab16a57823a37bc0d01feefe6ea3cc28e487ade5680c843644`  
-		Last Modified: Wed, 25 Nov 2026 00:05:21 GMT  
-		Size: 1.3 KB (1286 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bd8929d76e941c55b73701283b4024f391d5610289f0d00c45d7788457c6cc6`  
-		Last Modified: Wed, 25 Nov 2026 00:05:21 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:efaf0927eb350a93c0699942225b71e8adce3480552e8c49245a2fdff4dbe72d`  
-		Last Modified: Wed, 25 Nov 2026 00:05:23 GMT  
-		Size: 25.0 MB (25015506 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b72489a70e2d803f8d6b9469fb08e12c44f30fc6a63ef8edbbc8faecb01abead`  
-		Last Modified: Wed, 25 Nov 2026 00:05:19 GMT  
+	-	`sha256:c51ed684a330a06d5acc3c31f3663af63470d3bce37d2baeab20533aa08a67ee`  
+		Last Modified: Tue, 08 Dec 2026 01:25:39 GMT  
 		Size: 1.3 KB (1296 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b2cedafdee7e938f0c50d8ed18a6b42ef7508a19b9cecb5ea45e4d749a15e700`  
-		Last Modified: Wed, 25 Nov 2026 00:05:19 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:355afa1ae37e9149bf5575629eea25da8d5991a56fad0321bd092c646b1d1dca`  
+		Last Modified: Tue, 08 Dec 2026 01:25:39 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:053ba58bd244c831df0cfce208571e6d7dacb882721c5d6b13bd27cc8a37fef8`  
-		Last Modified: Wed, 25 Nov 2026 00:05:19 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:44be152c645e91c0d6079ba372d564f18e714e0bada1c3e304ea9e9b756ee184`  
+		Last Modified: Tue, 08 Dec 2026 01:25:41 GMT  
+		Size: 25.0 MB (25015936 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:272b380f658ffedea7621b460ef01ce9f8666a97192892670ed4f568f55951c5`  
-		Last Modified: Wed, 25 Nov 2026 00:05:21 GMT  
-		Size: 12.7 MB (12654398 bytes)  
+	-	`sha256:2c718cb3f6e68202d0dbb0671bcb3ae959fc8df487673ebc70dd58121fc91e4e`  
+		Last Modified: Tue, 08 Dec 2026 01:25:38 GMT  
+		Size: 1.3 KB (1257 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3d55f8583445b546dd0c144621bea3637ae5dcd9252af90c47bcb479b00191c7`  
+		Last Modified: Tue, 08 Dec 2026 01:25:38 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:030e2e131d3340f482b0feef4e3362ddce3ed2ed445983b7793c9083975e3d1d`  
+		Last Modified: Tue, 08 Dec 2026 01:25:38 GMT  
+		Size: 1.3 KB (1281 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:cec49527bc1df523ae16e0c73685f5355e2f2d9d63c4b9a7e1aba32e068f2b6b`  
+		Last Modified: Tue, 08 Dec 2026 01:25:39 GMT  
+		Size: 12.5 MB (12520841 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ### `docker:windowsservercore` - windows version 10.0.20348.5873; amd64
 
 ```console
-$ docker pull docker@sha256:77120dd4ac4ccca26ab0bedf03fd3978127271a18a85322523a54409cc657c35
+$ docker pull docker@sha256:003eb222052c82db57796c28283b9046746e51ed1a78ce91fc3dc659d95b2c2a
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2309189229 bytes)**  
+-	Total Size: **2.3 GB (2309056884 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:46b68c066c58016fc3bf64f31c532401011ce09550f676d145ee8afde0ed7a03`
+-	Image ID: `sha256:a7ce4f7ee9e2b751237ab9060699f727072442e4d0db8da9abfb6cff57c617f1`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
@@ -143,33 +143,33 @@ $ docker pull docker@sha256:77120dd4ac4ccca26ab0bedf03fd3978127271a18a85322523a5
 RUN Apply image 10.0.20348.4294
 # Thu, 12 Nov 2026 02:40:01 GMT
 RUN Install update 10.0.20348.5873
-# Wed, 25 Nov 2026 00:02:34 GMT
+# Tue, 08 Dec 2026 01:24:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Wed, 25 Nov 2026 00:03:53 GMT
+# Tue, 08 Dec 2026 01:26:14 GMT
 RUN $newPath = ('{0}\docker;{1}' -f $env:ProgramFiles, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Wed, 25 Nov 2026 00:03:53 GMT
+# Tue, 08 Dec 2026 01:26:15 GMT
 ENV DOCKER_VERSION=29.10.1
-# Wed, 25 Nov 2026 00:03:55 GMT
+# Tue, 08 Dec 2026 01:26:17 GMT
 ENV DOCKER_URL=https://download.docker.com/win/static/stable/x86_64/docker-29.10.1.zip
-# Wed, 25 Nov 2026 00:03:56 GMT
+# Tue, 08 Dec 2026 01:26:20 GMT
 ENV DOCKER_SHA256=cda7ca0c5d7f7373ffbeec50d811de64c22efc43d2cbd10a2e4c95fdea3f4a09
-# Wed, 25 Nov 2026 00:04:27 GMT
+# Tue, 08 Dec 2026 01:26:54 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:DOCKER_URL); 	Invoke-WebRequest -Uri $env:DOCKER_URL -OutFile 'docker.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:DOCKER_SHA256); 	if ((Get-FileHash docker.zip -Algorithm sha256).Hash -ne $env:DOCKER_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive docker.zip -DestinationPath $env:ProgramFiles; 		Write-Host 'Removing ...'; 	Remove-Item @( 			'docker.zip', 			('{0}\docker\dockerd.exe' -f $env:ProgramFiles) 		) -Force; 		Write-Host 'Verifying install ("docker --version") ...'; 	docker --version; 		Write-Host 'Complete.';
-# Wed, 25 Nov 2026 00:04:28 GMT
+# Tue, 08 Dec 2026 01:26:55 GMT
 ENV DOCKER_BUILDX_VERSION=0.39.1
-# Wed, 25 Nov 2026 00:04:29 GMT
+# Tue, 08 Dec 2026 01:26:57 GMT
 ENV DOCKER_BUILDX_URL=https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.windows-amd64.exe
-# Wed, 25 Nov 2026 00:04:29 GMT
+# Tue, 08 Dec 2026 01:26:58 GMT
 ENV DOCKER_BUILDX_SHA256=4a665d2c71f6f87a42313cb8847b8e834e2dfb1626a1b57fcdbaacf41a6c8387
-# Wed, 25 Nov 2026 00:04:58 GMT
+# Tue, 08 Dec 2026 01:27:24 GMT
 RUN $dir = ('{0}\docker\cli-plugins' -f $env:ProgramFiles); 	Write-Host ('Creating {0} ...' -f $dir); 	New-Item -ItemType Directory $dir -Force; 		$plugin = ('{0}\docker-buildx.exe' -f $dir); 	Write-Host ('Downloading {0} ...' -f $env:DOCKER_BUILDX_URL); 	Invoke-WebRequest -Uri $env:DOCKER_BUILDX_URL -OutFile $plugin; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:DOCKER_BUILDX_SHA256); 	if ((Get-FileHash $plugin -Algorithm sha256).Hash -ne $env:DOCKER_BUILDX_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Verifying install ("docker buildx version") ...'; 	docker buildx version; 		Write-Host 'Complete.';
-# Wed, 25 Nov 2026 00:04:58 GMT
-ENV DOCKER_COMPOSE_VERSION=5.8.0
-# Wed, 25 Nov 2026 00:04:59 GMT
-ENV DOCKER_COMPOSE_URL=https://github.com/docker/compose/releases/download/v5.8.0/docker-compose-windows-x86_64.exe
-# Wed, 25 Nov 2026 00:05:00 GMT
-ENV DOCKER_COMPOSE_SHA256=0c2d9245a5f61e8e3cc85009b8b4888fa82fded08239d28bd6da5ca818eda2b2
-# Wed, 25 Nov 2026 00:05:18 GMT
+# Tue, 08 Dec 2026 01:27:25 GMT
+ENV DOCKER_COMPOSE_VERSION=5.8.1
+# Tue, 08 Dec 2026 01:27:26 GMT
+ENV DOCKER_COMPOSE_URL=https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-windows-x86_64.exe
+# Tue, 08 Dec 2026 01:27:27 GMT
+ENV DOCKER_COMPOSE_SHA256=7a0e8c884521adfb5dbf7c6250f89172cd7f5cb68ce284c401cc3fe1a116f988
+# Tue, 08 Dec 2026 01:27:42 GMT
 RUN $dir = ('{0}\docker\cli-plugins' -f $env:ProgramFiles); 	Write-Host ('Creating {0} ...' -f $dir); 	New-Item -ItemType Directory $dir -Force; 		$plugin = ('{0}\docker-compose.exe' -f $dir); 	Write-Host ('Downloading {0} ...' -f $env:DOCKER_COMPOSE_URL); 	Invoke-WebRequest -Uri $env:DOCKER_COMPOSE_URL -OutFile $plugin; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:DOCKER_COMPOSE_SHA256); 	if ((Get-FileHash $plugin -Algorithm sha256).Hash -ne $env:DOCKER_COMPOSE_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Verifying install ("docker compose version") ...'; 	docker compose version; 		$link = ('{0}\docker\docker-compose.exe' -f $env:ProgramFiles); 	Write-Host ('Linking {0} to {1} ...' -f $plugin, $link); 	New-Item -ItemType SymbolicLink -Path $link -Target $plugin; 		Write-Host 'Verifying install ("docker-compose --version") ...'; 	docker-compose --version; 		Write-Host 'Complete.';
 ```
 
@@ -182,59 +182,59 @@ RUN $dir = ('{0}\docker\cli-plugins' -f $env:ProgramFiles); 	Write-Host ('Creati
 		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
 		Size: 757.1 MB (757071602 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff58902e4503715d88f5efcd8e85d70fa0368601821e8e5a3e026020914f960`  
-		Last Modified: Wed, 25 Nov 2026 00:05:30 GMT  
-		Size: 1.3 KB (1318 bytes)  
+	-	`sha256:cbfedcf1e16652a6f2de368ef40c2f41711809728365a90a385dbbddd09fddbf`  
+		Last Modified: Tue, 08 Dec 2026 01:27:52 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ae8109207f7f07cad2f4e5dc5e864e4b0a2435177ce2cc21825237dc399c69d`  
-		Last Modified: Wed, 25 Nov 2026 00:05:30 GMT  
-		Size: 360.1 KB (360095 bytes)  
+	-	`sha256:632991acfd0b18b067b1d98f482425ef63f6f3641ece13ac058a3dd7d0c12905`  
+		Last Modified: Tue, 08 Dec 2026 01:27:52 GMT  
+		Size: 360.0 KB (359982 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9865614babe29e1f961040866d85f31f81a7c82e6281ddd51d86deadedbde0dc`  
-		Last Modified: Wed, 25 Nov 2026 00:05:28 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:60f035a5251ed022d3f20bd52aef9429c6d3a762862460cd9f8d1abb75cb8a4a`  
-		Last Modified: Wed, 25 Nov 2026 00:05:28 GMT  
-		Size: 1.3 KB (1329 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47924bf20ea1e71642ac16de811f73733154383b1be0e838c1605855ffe2edb4`  
-		Last Modified: Wed, 25 Nov 2026 00:05:28 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:126b61a23ca2a149511a27c250df05da14b2ef1efbf38bc3bec2475481bbbe2d`  
-		Last Modified: Wed, 25 Nov 2026 00:05:38 GMT  
-		Size: 25.2 MB (25156797 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9f6c94c9695d569cff05ca5ab893146eb2d937c35010660dc5881ff4804495ea`  
-		Last Modified: Wed, 25 Nov 2026 00:05:27 GMT  
+	-	`sha256:3f91b6e0f9a64a630eba576051768968af9a5884a746f80a3fd60cf310a62ef6`  
+		Last Modified: Tue, 08 Dec 2026 01:27:50 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2c6808d3f9af6079a1d877b74c08765c06a91b64a4bf040bc9ba97cd326f4afc`  
-		Last Modified: Wed, 25 Nov 2026 00:05:27 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:c8753c74647c6d962975b497f06aca36c5dbdf9165686445f514020a5d0e7886`  
+		Last Modified: Tue, 08 Dec 2026 01:27:50 GMT  
+		Size: 1.3 KB (1308 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b13f43e30146da8262ad868feeb14f8e02a090218bbe49b1ad5f9661a472dfbf`  
-		Last Modified: Wed, 25 Nov 2026 00:05:27 GMT  
+	-	`sha256:c1f71670543c6336932b6610fa6a83b5a081228c0020dfd80377557bd95e5f46`  
+		Last Modified: Tue, 08 Dec 2026 01:27:50 GMT  
+		Size: 1.3 KB (1338 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dcc17af7b43b67e765623d98e69925889e0699d7efa47d6c798cde579a00cad8`  
+		Last Modified: Tue, 08 Dec 2026 01:27:58 GMT  
+		Size: 25.2 MB (25157070 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5969bde12a656b28c244d4f82037a5713bb13a488e48fb9b7b69a0d81e432a3e`  
+		Last Modified: Tue, 08 Dec 2026 01:27:48 GMT  
+		Size: 1.3 KB (1331 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3ab27170346f0279d59ee3f236ca24f30aeb68ef8fc7c08ac94460bb83a3bbe6`  
+		Last Modified: Tue, 08 Dec 2026 01:27:48 GMT  
+		Size: 1.3 KB (1295 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3546c1489734d40668c05a73bf6a657f4aa6bc566a07fff86ca9da6c8b825bd4`  
+		Last Modified: Tue, 08 Dec 2026 01:27:48 GMT  
+		Size: 1.3 KB (1291 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d464e4e9fdce520d92e15a98e2b41a45b6ddfed4beb2d466ae112e1075f2273a`  
+		Last Modified: Tue, 08 Dec 2026 01:28:04 GMT  
+		Size: 25.0 MB (24968143 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c0e5c79459672b8e613f0720e5196eaa8cc61d45be9983938855c359dc7872f7`  
+		Last Modified: Tue, 08 Dec 2026 01:27:46 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:afb676a054685c7377167844ae72dedab8098d43c3387c2aa369f0b43f1f1ecc`  
+		Last Modified: Tue, 08 Dec 2026 01:27:46 GMT  
+		Size: 1.3 KB (1334 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92698d600a6056cc9fe48207c9f2b7f14139acab407f5665e0322ca68f19661c`  
+		Last Modified: Tue, 08 Dec 2026 01:27:46 GMT  
 		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9112d64b9b2e18230082f94e7f4c0bd6955c22a7cd30246c18206190ccd6227c`  
-		Last Modified: Wed, 25 Nov 2026 00:05:39 GMT  
-		Size: 25.0 MB (24968095 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e6270dcee0cca46c1b45aeb774a26e77c605bc4b7c9441f653ac11d7ce6ecf7d`  
-		Last Modified: Wed, 25 Nov 2026 00:05:25 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb645a7514ca46a538498096baa121728a0af64e40345282b09dde5775d5b6bf`  
-		Last Modified: Wed, 25 Nov 2026 00:05:25 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9b5f989ab82aa4dbf189d3c164d61af14326ac60b556458f8f112df6194a5200`  
-		Last Modified: Wed, 25 Nov 2026 00:05:25 GMT  
-		Size: 1.3 KB (1326 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3da3b72d9b68c133451ab5d93981a3d02a3eb34ad2d7023410a587567a37cab1`  
-		Last Modified: Wed, 25 Nov 2026 00:05:27 GMT  
-		Size: 12.6 MB (12600381 bytes)  
+	-	`sha256:bf314ece83e3ab1857eda77e0796b891d620e2cb286f248220c7d37fe4a3d661`  
+		Last Modified: Tue, 08 Dec 2026 01:27:48 GMT  
+		Size: 12.5 MB (12467857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
