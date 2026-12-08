@@ -2330,7 +2330,12 @@ $ docker pull python@sha256:a8babd22b236b065bf18d4006f1c7800a54fa9e35de2f054881c
 
 ## `python:3-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3-bookworm`
 
@@ -7621,7 +7626,12 @@ $ docker pull python@sha256:46114afbe3cb5b6be2e19d37d3f23ad4ac6cadab6345268fa962
 
 ## `python:3.11-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.11-bookworm`
 
@@ -12681,7 +12691,12 @@ $ docker pull python@sha256:46114afbe3cb5b6be2e19d37d3f23ad4ac6cadab6345268fa962
 
 ## `python:3.11.18-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.11.18-bookworm`
 
@@ -17741,7 +17756,12 @@ $ docker pull python@sha256:e2bcf369c491f633c2e693e3319d80e4b6b3501ce02b64d5bd47
 
 ## `python:3.12-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.12-bookworm`
 
@@ -22801,7 +22821,12 @@ $ docker pull python@sha256:e2bcf369c491f633c2e693e3319d80e4b6b3501ce02b64d5bd47
 
 ## `python:3.12.16-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.12.16-bookworm`
 
@@ -27861,7 +27886,12 @@ $ docker pull python@sha256:a56bfbb347011c940b2561dd48c731ffeb27727a065da5b49f86
 
 ## `python:3.13-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.13-bookworm`
 
@@ -32921,7 +32951,12 @@ $ docker pull python@sha256:a56bfbb347011c940b2561dd48c731ffeb27727a065da5b49f86
 
 ## `python:3.13.18-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.13.18-bookworm`
 
@@ -38069,7 +38104,12 @@ $ docker pull python@sha256:46ec522cbbcdeea1d3559dff680b2600e3de2d632683b5b308a5
 
 ## `python:3.14-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.14-bookworm`
 
@@ -43448,7 +43488,12 @@ $ docker pull python@sha256:46ec522cbbcdeea1d3559dff680b2600e3de2d632683b5b308a5
 
 ## `python:3.14.10-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.14.10-bookworm`
 
@@ -48827,7 +48872,12 @@ $ docker pull python@sha256:a8babd22b236b065bf18d4006f1c7800a54fa9e35de2f054881c
 
 ## `python:3.15-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.15-bookworm`
 
@@ -54206,7 +54256,12 @@ $ docker pull python@sha256:a8babd22b236b065bf18d4006f1c7800a54fa9e35de2f054881c
 
 ## `python:3.15.2-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.15.2-bookworm`
 
@@ -59585,7 +59640,12 @@ $ docker pull python@sha256:53be21bd9d6284a9bef7c2058b77541f7306ae57c271038adf9f
 
 ## `python:3.16-rc-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.16-rc-slim`
 
@@ -64086,7 +64146,12 @@ $ docker pull python@sha256:53be21bd9d6284a9bef7c2058b77541f7306ae57c271038adf9f
 
 ## `python:3.16.0a2-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:3.16.0a2-slim`
 
@@ -67682,7 +67747,12 @@ $ docker pull python@sha256:a8babd22b236b065bf18d4006f1c7800a54fa9e35de2f054881c
 
 ## `python:alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull python@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `python:bookworm`
 
