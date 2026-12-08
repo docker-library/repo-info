@@ -8,416 +8,516 @@
 -	[`sapmachine:17-jdk-headless-ubuntu`](#sapmachine17-jdk-headless-ubuntu)
 -	[`sapmachine:17-jdk-headless-ubuntu-22.04`](#sapmachine17-jdk-headless-ubuntu-2204)
 -	[`sapmachine:17-jdk-headless-ubuntu-24.04`](#sapmachine17-jdk-headless-ubuntu-2404)
+-	[`sapmachine:17-jdk-headless-ubuntu-26.04`](#sapmachine17-jdk-headless-ubuntu-2604)
 -	[`sapmachine:17-jdk-headless-ubuntu-jammy`](#sapmachine17-jdk-headless-ubuntu-jammy)
 -	[`sapmachine:17-jdk-headless-ubuntu-noble`](#sapmachine17-jdk-headless-ubuntu-noble)
+-	[`sapmachine:17-jdk-headless-ubuntu-resolute`](#sapmachine17-jdk-headless-ubuntu-resolute)
 -	[`sapmachine:17-jdk-ubuntu`](#sapmachine17-jdk-ubuntu)
 -	[`sapmachine:17-jdk-ubuntu-22.04`](#sapmachine17-jdk-ubuntu-2204)
 -	[`sapmachine:17-jdk-ubuntu-24.04`](#sapmachine17-jdk-ubuntu-2404)
+-	[`sapmachine:17-jdk-ubuntu-26.04`](#sapmachine17-jdk-ubuntu-2604)
 -	[`sapmachine:17-jdk-ubuntu-jammy`](#sapmachine17-jdk-ubuntu-jammy)
 -	[`sapmachine:17-jdk-ubuntu-noble`](#sapmachine17-jdk-ubuntu-noble)
+-	[`sapmachine:17-jdk-ubuntu-resolute`](#sapmachine17-jdk-ubuntu-resolute)
 -	[`sapmachine:17-jre`](#sapmachine17-jre)
 -	[`sapmachine:17-jre-headless`](#sapmachine17-jre-headless)
 -	[`sapmachine:17-jre-headless-ubuntu`](#sapmachine17-jre-headless-ubuntu)
 -	[`sapmachine:17-jre-headless-ubuntu-22.04`](#sapmachine17-jre-headless-ubuntu-2204)
 -	[`sapmachine:17-jre-headless-ubuntu-24.04`](#sapmachine17-jre-headless-ubuntu-2404)
+-	[`sapmachine:17-jre-headless-ubuntu-26.04`](#sapmachine17-jre-headless-ubuntu-2604)
 -	[`sapmachine:17-jre-headless-ubuntu-jammy`](#sapmachine17-jre-headless-ubuntu-jammy)
 -	[`sapmachine:17-jre-headless-ubuntu-noble`](#sapmachine17-jre-headless-ubuntu-noble)
+-	[`sapmachine:17-jre-headless-ubuntu-resolute`](#sapmachine17-jre-headless-ubuntu-resolute)
 -	[`sapmachine:17-jre-ubuntu`](#sapmachine17-jre-ubuntu)
 -	[`sapmachine:17-jre-ubuntu-22.04`](#sapmachine17-jre-ubuntu-2204)
 -	[`sapmachine:17-jre-ubuntu-24.04`](#sapmachine17-jre-ubuntu-2404)
+-	[`sapmachine:17-jre-ubuntu-26.04`](#sapmachine17-jre-ubuntu-2604)
 -	[`sapmachine:17-jre-ubuntu-jammy`](#sapmachine17-jre-ubuntu-jammy)
 -	[`sapmachine:17-jre-ubuntu-noble`](#sapmachine17-jre-ubuntu-noble)
+-	[`sapmachine:17-jre-ubuntu-resolute`](#sapmachine17-jre-ubuntu-resolute)
 -	[`sapmachine:17-ubuntu`](#sapmachine17-ubuntu)
 -	[`sapmachine:17-ubuntu-22.04`](#sapmachine17-ubuntu-2204)
 -	[`sapmachine:17-ubuntu-24.04`](#sapmachine17-ubuntu-2404)
+-	[`sapmachine:17-ubuntu-26.04`](#sapmachine17-ubuntu-2604)
 -	[`sapmachine:17-ubuntu-jammy`](#sapmachine17-ubuntu-jammy)
 -	[`sapmachine:17-ubuntu-noble`](#sapmachine17-ubuntu-noble)
+-	[`sapmachine:17-ubuntu-resolute`](#sapmachine17-ubuntu-resolute)
 -	[`sapmachine:17.0.21.1`](#sapmachine170211)
 -	[`sapmachine:17.0.21.1-jdk`](#sapmachine170211-jdk)
 -	[`sapmachine:17.0.21.1-jdk-headless`](#sapmachine170211-jdk-headless)
 -	[`sapmachine:17.0.21.1-jdk-headless-ubuntu`](#sapmachine170211-jdk-headless-ubuntu)
 -	[`sapmachine:17.0.21.1-jdk-headless-ubuntu-22.04`](#sapmachine170211-jdk-headless-ubuntu-2204)
 -	[`sapmachine:17.0.21.1-jdk-headless-ubuntu-24.04`](#sapmachine170211-jdk-headless-ubuntu-2404)
+-	[`sapmachine:17.0.21.1-jdk-headless-ubuntu-26.04`](#sapmachine170211-jdk-headless-ubuntu-2604)
 -	[`sapmachine:17.0.21.1-jdk-headless-ubuntu-jammy`](#sapmachine170211-jdk-headless-ubuntu-jammy)
 -	[`sapmachine:17.0.21.1-jdk-headless-ubuntu-noble`](#sapmachine170211-jdk-headless-ubuntu-noble)
+-	[`sapmachine:17.0.21.1-jdk-headless-ubuntu-resolute`](#sapmachine170211-jdk-headless-ubuntu-resolute)
 -	[`sapmachine:17.0.21.1-jdk-ubuntu`](#sapmachine170211-jdk-ubuntu)
 -	[`sapmachine:17.0.21.1-jdk-ubuntu-22.04`](#sapmachine170211-jdk-ubuntu-2204)
 -	[`sapmachine:17.0.21.1-jdk-ubuntu-24.04`](#sapmachine170211-jdk-ubuntu-2404)
+-	[`sapmachine:17.0.21.1-jdk-ubuntu-26.04`](#sapmachine170211-jdk-ubuntu-2604)
 -	[`sapmachine:17.0.21.1-jdk-ubuntu-jammy`](#sapmachine170211-jdk-ubuntu-jammy)
 -	[`sapmachine:17.0.21.1-jdk-ubuntu-noble`](#sapmachine170211-jdk-ubuntu-noble)
+-	[`sapmachine:17.0.21.1-jdk-ubuntu-resolute`](#sapmachine170211-jdk-ubuntu-resolute)
 -	[`sapmachine:17.0.21.1-jre`](#sapmachine170211-jre)
 -	[`sapmachine:17.0.21.1-jre-headless`](#sapmachine170211-jre-headless)
 -	[`sapmachine:17.0.21.1-jre-headless-ubuntu`](#sapmachine170211-jre-headless-ubuntu)
 -	[`sapmachine:17.0.21.1-jre-headless-ubuntu-22.04`](#sapmachine170211-jre-headless-ubuntu-2204)
 -	[`sapmachine:17.0.21.1-jre-headless-ubuntu-24.04`](#sapmachine170211-jre-headless-ubuntu-2404)
+-	[`sapmachine:17.0.21.1-jre-headless-ubuntu-26.04`](#sapmachine170211-jre-headless-ubuntu-2604)
 -	[`sapmachine:17.0.21.1-jre-headless-ubuntu-jammy`](#sapmachine170211-jre-headless-ubuntu-jammy)
 -	[`sapmachine:17.0.21.1-jre-headless-ubuntu-noble`](#sapmachine170211-jre-headless-ubuntu-noble)
+-	[`sapmachine:17.0.21.1-jre-headless-ubuntu-resolute`](#sapmachine170211-jre-headless-ubuntu-resolute)
 -	[`sapmachine:17.0.21.1-jre-ubuntu`](#sapmachine170211-jre-ubuntu)
 -	[`sapmachine:17.0.21.1-jre-ubuntu-22.04`](#sapmachine170211-jre-ubuntu-2204)
 -	[`sapmachine:17.0.21.1-jre-ubuntu-24.04`](#sapmachine170211-jre-ubuntu-2404)
+-	[`sapmachine:17.0.21.1-jre-ubuntu-26.04`](#sapmachine170211-jre-ubuntu-2604)
 -	[`sapmachine:17.0.21.1-jre-ubuntu-jammy`](#sapmachine170211-jre-ubuntu-jammy)
 -	[`sapmachine:17.0.21.1-jre-ubuntu-noble`](#sapmachine170211-jre-ubuntu-noble)
+-	[`sapmachine:17.0.21.1-jre-ubuntu-resolute`](#sapmachine170211-jre-ubuntu-resolute)
 -	[`sapmachine:17.0.21.1-ubuntu`](#sapmachine170211-ubuntu)
 -	[`sapmachine:17.0.21.1-ubuntu-22.04`](#sapmachine170211-ubuntu-2204)
 -	[`sapmachine:17.0.21.1-ubuntu-24.04`](#sapmachine170211-ubuntu-2404)
+-	[`sapmachine:17.0.21.1-ubuntu-26.04`](#sapmachine170211-ubuntu-2604)
 -	[`sapmachine:17.0.21.1-ubuntu-jammy`](#sapmachine170211-ubuntu-jammy)
 -	[`sapmachine:17.0.21.1-ubuntu-noble`](#sapmachine170211-ubuntu-noble)
+-	[`sapmachine:17.0.21.1-ubuntu-resolute`](#sapmachine170211-ubuntu-resolute)
 -	[`sapmachine:21`](#sapmachine21)
 -	[`sapmachine:21-alpine`](#sapmachine21-alpine)
--	[`sapmachine:21-alpine-3.21`](#sapmachine21-alpine-321)
 -	[`sapmachine:21-alpine-3.22`](#sapmachine21-alpine-322)
 -	[`sapmachine:21-alpine-3.23`](#sapmachine21-alpine-323)
 -	[`sapmachine:21-alpine-3.24`](#sapmachine21-alpine-324)
+-	[`sapmachine:21-alpine-3.25`](#sapmachine21-alpine-325)
 -	[`sapmachine:21-jdk`](#sapmachine21-jdk)
 -	[`sapmachine:21-jdk-alpine`](#sapmachine21-jdk-alpine)
--	[`sapmachine:21-jdk-alpine-3.21`](#sapmachine21-jdk-alpine-321)
 -	[`sapmachine:21-jdk-alpine-3.22`](#sapmachine21-jdk-alpine-322)
 -	[`sapmachine:21-jdk-alpine-3.23`](#sapmachine21-jdk-alpine-323)
 -	[`sapmachine:21-jdk-alpine-3.24`](#sapmachine21-jdk-alpine-324)
+-	[`sapmachine:21-jdk-alpine-3.25`](#sapmachine21-jdk-alpine-325)
 -	[`sapmachine:21-jdk-headless`](#sapmachine21-jdk-headless)
 -	[`sapmachine:21-jdk-headless-ubuntu`](#sapmachine21-jdk-headless-ubuntu)
 -	[`sapmachine:21-jdk-headless-ubuntu-22.04`](#sapmachine21-jdk-headless-ubuntu-2204)
 -	[`sapmachine:21-jdk-headless-ubuntu-24.04`](#sapmachine21-jdk-headless-ubuntu-2404)
+-	[`sapmachine:21-jdk-headless-ubuntu-26.04`](#sapmachine21-jdk-headless-ubuntu-2604)
 -	[`sapmachine:21-jdk-headless-ubuntu-jammy`](#sapmachine21-jdk-headless-ubuntu-jammy)
 -	[`sapmachine:21-jdk-headless-ubuntu-noble`](#sapmachine21-jdk-headless-ubuntu-noble)
+-	[`sapmachine:21-jdk-headless-ubuntu-resolute`](#sapmachine21-jdk-headless-ubuntu-resolute)
 -	[`sapmachine:21-jdk-ubuntu`](#sapmachine21-jdk-ubuntu)
 -	[`sapmachine:21-jdk-ubuntu-22.04`](#sapmachine21-jdk-ubuntu-2204)
 -	[`sapmachine:21-jdk-ubuntu-24.04`](#sapmachine21-jdk-ubuntu-2404)
+-	[`sapmachine:21-jdk-ubuntu-26.04`](#sapmachine21-jdk-ubuntu-2604)
 -	[`sapmachine:21-jdk-ubuntu-jammy`](#sapmachine21-jdk-ubuntu-jammy)
 -	[`sapmachine:21-jdk-ubuntu-noble`](#sapmachine21-jdk-ubuntu-noble)
+-	[`sapmachine:21-jdk-ubuntu-resolute`](#sapmachine21-jdk-ubuntu-resolute)
 -	[`sapmachine:21-jre`](#sapmachine21-jre)
 -	[`sapmachine:21-jre-alpine`](#sapmachine21-jre-alpine)
--	[`sapmachine:21-jre-alpine-3.21`](#sapmachine21-jre-alpine-321)
 -	[`sapmachine:21-jre-alpine-3.22`](#sapmachine21-jre-alpine-322)
 -	[`sapmachine:21-jre-alpine-3.23`](#sapmachine21-jre-alpine-323)
 -	[`sapmachine:21-jre-alpine-3.24`](#sapmachine21-jre-alpine-324)
+-	[`sapmachine:21-jre-alpine-3.25`](#sapmachine21-jre-alpine-325)
 -	[`sapmachine:21-jre-headless`](#sapmachine21-jre-headless)
 -	[`sapmachine:21-jre-headless-ubuntu`](#sapmachine21-jre-headless-ubuntu)
 -	[`sapmachine:21-jre-headless-ubuntu-22.04`](#sapmachine21-jre-headless-ubuntu-2204)
 -	[`sapmachine:21-jre-headless-ubuntu-24.04`](#sapmachine21-jre-headless-ubuntu-2404)
+-	[`sapmachine:21-jre-headless-ubuntu-26.04`](#sapmachine21-jre-headless-ubuntu-2604)
 -	[`sapmachine:21-jre-headless-ubuntu-jammy`](#sapmachine21-jre-headless-ubuntu-jammy)
 -	[`sapmachine:21-jre-headless-ubuntu-noble`](#sapmachine21-jre-headless-ubuntu-noble)
+-	[`sapmachine:21-jre-headless-ubuntu-resolute`](#sapmachine21-jre-headless-ubuntu-resolute)
 -	[`sapmachine:21-jre-ubuntu`](#sapmachine21-jre-ubuntu)
 -	[`sapmachine:21-jre-ubuntu-22.04`](#sapmachine21-jre-ubuntu-2204)
 -	[`sapmachine:21-jre-ubuntu-24.04`](#sapmachine21-jre-ubuntu-2404)
+-	[`sapmachine:21-jre-ubuntu-26.04`](#sapmachine21-jre-ubuntu-2604)
 -	[`sapmachine:21-jre-ubuntu-jammy`](#sapmachine21-jre-ubuntu-jammy)
 -	[`sapmachine:21-jre-ubuntu-noble`](#sapmachine21-jre-ubuntu-noble)
+-	[`sapmachine:21-jre-ubuntu-resolute`](#sapmachine21-jre-ubuntu-resolute)
 -	[`sapmachine:21-ubuntu`](#sapmachine21-ubuntu)
 -	[`sapmachine:21-ubuntu-22.04`](#sapmachine21-ubuntu-2204)
 -	[`sapmachine:21-ubuntu-24.04`](#sapmachine21-ubuntu-2404)
+-	[`sapmachine:21-ubuntu-26.04`](#sapmachine21-ubuntu-2604)
 -	[`sapmachine:21-ubuntu-jammy`](#sapmachine21-ubuntu-jammy)
 -	[`sapmachine:21-ubuntu-noble`](#sapmachine21-ubuntu-noble)
+-	[`sapmachine:21-ubuntu-resolute`](#sapmachine21-ubuntu-resolute)
 -	[`sapmachine:21.0.13.1`](#sapmachine210131)
 -	[`sapmachine:21.0.13.1-alpine`](#sapmachine210131-alpine)
--	[`sapmachine:21.0.13.1-alpine-3.21`](#sapmachine210131-alpine-321)
 -	[`sapmachine:21.0.13.1-alpine-3.22`](#sapmachine210131-alpine-322)
 -	[`sapmachine:21.0.13.1-alpine-3.23`](#sapmachine210131-alpine-323)
 -	[`sapmachine:21.0.13.1-alpine-3.24`](#sapmachine210131-alpine-324)
+-	[`sapmachine:21.0.13.1-alpine-3.25`](#sapmachine210131-alpine-325)
 -	[`sapmachine:21.0.13.1-jdk`](#sapmachine210131-jdk)
 -	[`sapmachine:21.0.13.1-jdk-alpine`](#sapmachine210131-jdk-alpine)
--	[`sapmachine:21.0.13.1-jdk-alpine-3.21`](#sapmachine210131-jdk-alpine-321)
 -	[`sapmachine:21.0.13.1-jdk-alpine-3.22`](#sapmachine210131-jdk-alpine-322)
 -	[`sapmachine:21.0.13.1-jdk-alpine-3.23`](#sapmachine210131-jdk-alpine-323)
 -	[`sapmachine:21.0.13.1-jdk-alpine-3.24`](#sapmachine210131-jdk-alpine-324)
+-	[`sapmachine:21.0.13.1-jdk-alpine-3.25`](#sapmachine210131-jdk-alpine-325)
 -	[`sapmachine:21.0.13.1-jdk-headless`](#sapmachine210131-jdk-headless)
 -	[`sapmachine:21.0.13.1-jdk-headless-ubuntu`](#sapmachine210131-jdk-headless-ubuntu)
 -	[`sapmachine:21.0.13.1-jdk-headless-ubuntu-22.04`](#sapmachine210131-jdk-headless-ubuntu-2204)
 -	[`sapmachine:21.0.13.1-jdk-headless-ubuntu-24.04`](#sapmachine210131-jdk-headless-ubuntu-2404)
+-	[`sapmachine:21.0.13.1-jdk-headless-ubuntu-26.04`](#sapmachine210131-jdk-headless-ubuntu-2604)
 -	[`sapmachine:21.0.13.1-jdk-headless-ubuntu-jammy`](#sapmachine210131-jdk-headless-ubuntu-jammy)
 -	[`sapmachine:21.0.13.1-jdk-headless-ubuntu-noble`](#sapmachine210131-jdk-headless-ubuntu-noble)
+-	[`sapmachine:21.0.13.1-jdk-headless-ubuntu-resolute`](#sapmachine210131-jdk-headless-ubuntu-resolute)
 -	[`sapmachine:21.0.13.1-jdk-ubuntu`](#sapmachine210131-jdk-ubuntu)
 -	[`sapmachine:21.0.13.1-jdk-ubuntu-22.04`](#sapmachine210131-jdk-ubuntu-2204)
 -	[`sapmachine:21.0.13.1-jdk-ubuntu-24.04`](#sapmachine210131-jdk-ubuntu-2404)
+-	[`sapmachine:21.0.13.1-jdk-ubuntu-26.04`](#sapmachine210131-jdk-ubuntu-2604)
 -	[`sapmachine:21.0.13.1-jdk-ubuntu-jammy`](#sapmachine210131-jdk-ubuntu-jammy)
 -	[`sapmachine:21.0.13.1-jdk-ubuntu-noble`](#sapmachine210131-jdk-ubuntu-noble)
+-	[`sapmachine:21.0.13.1-jdk-ubuntu-resolute`](#sapmachine210131-jdk-ubuntu-resolute)
 -	[`sapmachine:21.0.13.1-jre`](#sapmachine210131-jre)
 -	[`sapmachine:21.0.13.1-jre-alpine`](#sapmachine210131-jre-alpine)
--	[`sapmachine:21.0.13.1-jre-alpine-3.21`](#sapmachine210131-jre-alpine-321)
 -	[`sapmachine:21.0.13.1-jre-alpine-3.22`](#sapmachine210131-jre-alpine-322)
 -	[`sapmachine:21.0.13.1-jre-alpine-3.23`](#sapmachine210131-jre-alpine-323)
 -	[`sapmachine:21.0.13.1-jre-alpine-3.24`](#sapmachine210131-jre-alpine-324)
+-	[`sapmachine:21.0.13.1-jre-alpine-3.25`](#sapmachine210131-jre-alpine-325)
 -	[`sapmachine:21.0.13.1-jre-headless`](#sapmachine210131-jre-headless)
 -	[`sapmachine:21.0.13.1-jre-headless-ubuntu`](#sapmachine210131-jre-headless-ubuntu)
 -	[`sapmachine:21.0.13.1-jre-headless-ubuntu-22.04`](#sapmachine210131-jre-headless-ubuntu-2204)
 -	[`sapmachine:21.0.13.1-jre-headless-ubuntu-24.04`](#sapmachine210131-jre-headless-ubuntu-2404)
+-	[`sapmachine:21.0.13.1-jre-headless-ubuntu-26.04`](#sapmachine210131-jre-headless-ubuntu-2604)
 -	[`sapmachine:21.0.13.1-jre-headless-ubuntu-jammy`](#sapmachine210131-jre-headless-ubuntu-jammy)
 -	[`sapmachine:21.0.13.1-jre-headless-ubuntu-noble`](#sapmachine210131-jre-headless-ubuntu-noble)
+-	[`sapmachine:21.0.13.1-jre-headless-ubuntu-resolute`](#sapmachine210131-jre-headless-ubuntu-resolute)
 -	[`sapmachine:21.0.13.1-jre-ubuntu`](#sapmachine210131-jre-ubuntu)
 -	[`sapmachine:21.0.13.1-jre-ubuntu-22.04`](#sapmachine210131-jre-ubuntu-2204)
 -	[`sapmachine:21.0.13.1-jre-ubuntu-24.04`](#sapmachine210131-jre-ubuntu-2404)
+-	[`sapmachine:21.0.13.1-jre-ubuntu-26.04`](#sapmachine210131-jre-ubuntu-2604)
 -	[`sapmachine:21.0.13.1-jre-ubuntu-jammy`](#sapmachine210131-jre-ubuntu-jammy)
 -	[`sapmachine:21.0.13.1-jre-ubuntu-noble`](#sapmachine210131-jre-ubuntu-noble)
+-	[`sapmachine:21.0.13.1-jre-ubuntu-resolute`](#sapmachine210131-jre-ubuntu-resolute)
 -	[`sapmachine:21.0.13.1-ubuntu`](#sapmachine210131-ubuntu)
 -	[`sapmachine:21.0.13.1-ubuntu-22.04`](#sapmachine210131-ubuntu-2204)
 -	[`sapmachine:21.0.13.1-ubuntu-24.04`](#sapmachine210131-ubuntu-2404)
+-	[`sapmachine:21.0.13.1-ubuntu-26.04`](#sapmachine210131-ubuntu-2604)
 -	[`sapmachine:21.0.13.1-ubuntu-jammy`](#sapmachine210131-ubuntu-jammy)
 -	[`sapmachine:21.0.13.1-ubuntu-noble`](#sapmachine210131-ubuntu-noble)
+-	[`sapmachine:21.0.13.1-ubuntu-resolute`](#sapmachine210131-ubuntu-resolute)
 -	[`sapmachine:25`](#sapmachine25)
 -	[`sapmachine:25-alpine`](#sapmachine25-alpine)
--	[`sapmachine:25-alpine-3.21`](#sapmachine25-alpine-321)
 -	[`sapmachine:25-alpine-3.22`](#sapmachine25-alpine-322)
 -	[`sapmachine:25-alpine-3.23`](#sapmachine25-alpine-323)
 -	[`sapmachine:25-alpine-3.24`](#sapmachine25-alpine-324)
+-	[`sapmachine:25-alpine-3.25`](#sapmachine25-alpine-325)
 -	[`sapmachine:25-jdk`](#sapmachine25-jdk)
 -	[`sapmachine:25-jdk-alpine`](#sapmachine25-jdk-alpine)
--	[`sapmachine:25-jdk-alpine-3.21`](#sapmachine25-jdk-alpine-321)
 -	[`sapmachine:25-jdk-alpine-3.22`](#sapmachine25-jdk-alpine-322)
 -	[`sapmachine:25-jdk-alpine-3.23`](#sapmachine25-jdk-alpine-323)
 -	[`sapmachine:25-jdk-alpine-3.24`](#sapmachine25-jdk-alpine-324)
+-	[`sapmachine:25-jdk-alpine-3.25`](#sapmachine25-jdk-alpine-325)
 -	[`sapmachine:25-jdk-headless`](#sapmachine25-jdk-headless)
 -	[`sapmachine:25-jdk-headless-ubuntu`](#sapmachine25-jdk-headless-ubuntu)
 -	[`sapmachine:25-jdk-headless-ubuntu-22.04`](#sapmachine25-jdk-headless-ubuntu-2204)
 -	[`sapmachine:25-jdk-headless-ubuntu-24.04`](#sapmachine25-jdk-headless-ubuntu-2404)
+-	[`sapmachine:25-jdk-headless-ubuntu-26.04`](#sapmachine25-jdk-headless-ubuntu-2604)
 -	[`sapmachine:25-jdk-headless-ubuntu-jammy`](#sapmachine25-jdk-headless-ubuntu-jammy)
 -	[`sapmachine:25-jdk-headless-ubuntu-noble`](#sapmachine25-jdk-headless-ubuntu-noble)
+-	[`sapmachine:25-jdk-headless-ubuntu-resolute`](#sapmachine25-jdk-headless-ubuntu-resolute)
 -	[`sapmachine:25-jdk-ubuntu`](#sapmachine25-jdk-ubuntu)
 -	[`sapmachine:25-jdk-ubuntu-22.04`](#sapmachine25-jdk-ubuntu-2204)
 -	[`sapmachine:25-jdk-ubuntu-24.04`](#sapmachine25-jdk-ubuntu-2404)
+-	[`sapmachine:25-jdk-ubuntu-26.04`](#sapmachine25-jdk-ubuntu-2604)
 -	[`sapmachine:25-jdk-ubuntu-jammy`](#sapmachine25-jdk-ubuntu-jammy)
 -	[`sapmachine:25-jdk-ubuntu-noble`](#sapmachine25-jdk-ubuntu-noble)
+-	[`sapmachine:25-jdk-ubuntu-resolute`](#sapmachine25-jdk-ubuntu-resolute)
 -	[`sapmachine:25-jre`](#sapmachine25-jre)
 -	[`sapmachine:25-jre-alpine`](#sapmachine25-jre-alpine)
--	[`sapmachine:25-jre-alpine-3.21`](#sapmachine25-jre-alpine-321)
 -	[`sapmachine:25-jre-alpine-3.22`](#sapmachine25-jre-alpine-322)
 -	[`sapmachine:25-jre-alpine-3.23`](#sapmachine25-jre-alpine-323)
 -	[`sapmachine:25-jre-alpine-3.24`](#sapmachine25-jre-alpine-324)
+-	[`sapmachine:25-jre-alpine-3.25`](#sapmachine25-jre-alpine-325)
 -	[`sapmachine:25-jre-headless`](#sapmachine25-jre-headless)
 -	[`sapmachine:25-jre-headless-ubuntu`](#sapmachine25-jre-headless-ubuntu)
 -	[`sapmachine:25-jre-headless-ubuntu-22.04`](#sapmachine25-jre-headless-ubuntu-2204)
 -	[`sapmachine:25-jre-headless-ubuntu-24.04`](#sapmachine25-jre-headless-ubuntu-2404)
+-	[`sapmachine:25-jre-headless-ubuntu-26.04`](#sapmachine25-jre-headless-ubuntu-2604)
 -	[`sapmachine:25-jre-headless-ubuntu-jammy`](#sapmachine25-jre-headless-ubuntu-jammy)
 -	[`sapmachine:25-jre-headless-ubuntu-noble`](#sapmachine25-jre-headless-ubuntu-noble)
+-	[`sapmachine:25-jre-headless-ubuntu-resolute`](#sapmachine25-jre-headless-ubuntu-resolute)
 -	[`sapmachine:25-jre-ubuntu`](#sapmachine25-jre-ubuntu)
 -	[`sapmachine:25-jre-ubuntu-22.04`](#sapmachine25-jre-ubuntu-2204)
 -	[`sapmachine:25-jre-ubuntu-24.04`](#sapmachine25-jre-ubuntu-2404)
+-	[`sapmachine:25-jre-ubuntu-26.04`](#sapmachine25-jre-ubuntu-2604)
 -	[`sapmachine:25-jre-ubuntu-jammy`](#sapmachine25-jre-ubuntu-jammy)
 -	[`sapmachine:25-jre-ubuntu-noble`](#sapmachine25-jre-ubuntu-noble)
+-	[`sapmachine:25-jre-ubuntu-resolute`](#sapmachine25-jre-ubuntu-resolute)
 -	[`sapmachine:25-ubuntu`](#sapmachine25-ubuntu)
 -	[`sapmachine:25-ubuntu-22.04`](#sapmachine25-ubuntu-2204)
 -	[`sapmachine:25-ubuntu-24.04`](#sapmachine25-ubuntu-2404)
+-	[`sapmachine:25-ubuntu-26.04`](#sapmachine25-ubuntu-2604)
 -	[`sapmachine:25-ubuntu-jammy`](#sapmachine25-ubuntu-jammy)
 -	[`sapmachine:25-ubuntu-noble`](#sapmachine25-ubuntu-noble)
+-	[`sapmachine:25-ubuntu-resolute`](#sapmachine25-ubuntu-resolute)
 -	[`sapmachine:25.0.5.1`](#sapmachine25051)
 -	[`sapmachine:25.0.5.1-alpine`](#sapmachine25051-alpine)
--	[`sapmachine:25.0.5.1-alpine-3.21`](#sapmachine25051-alpine-321)
 -	[`sapmachine:25.0.5.1-alpine-3.22`](#sapmachine25051-alpine-322)
 -	[`sapmachine:25.0.5.1-alpine-3.23`](#sapmachine25051-alpine-323)
 -	[`sapmachine:25.0.5.1-alpine-3.24`](#sapmachine25051-alpine-324)
+-	[`sapmachine:25.0.5.1-alpine-3.25`](#sapmachine25051-alpine-325)
 -	[`sapmachine:25.0.5.1-jdk`](#sapmachine25051-jdk)
 -	[`sapmachine:25.0.5.1-jdk-alpine`](#sapmachine25051-jdk-alpine)
--	[`sapmachine:25.0.5.1-jdk-alpine-3.21`](#sapmachine25051-jdk-alpine-321)
 -	[`sapmachine:25.0.5.1-jdk-alpine-3.22`](#sapmachine25051-jdk-alpine-322)
 -	[`sapmachine:25.0.5.1-jdk-alpine-3.23`](#sapmachine25051-jdk-alpine-323)
 -	[`sapmachine:25.0.5.1-jdk-alpine-3.24`](#sapmachine25051-jdk-alpine-324)
+-	[`sapmachine:25.0.5.1-jdk-alpine-3.25`](#sapmachine25051-jdk-alpine-325)
 -	[`sapmachine:25.0.5.1-jdk-headless`](#sapmachine25051-jdk-headless)
 -	[`sapmachine:25.0.5.1-jdk-headless-ubuntu`](#sapmachine25051-jdk-headless-ubuntu)
 -	[`sapmachine:25.0.5.1-jdk-headless-ubuntu-22.04`](#sapmachine25051-jdk-headless-ubuntu-2204)
 -	[`sapmachine:25.0.5.1-jdk-headless-ubuntu-24.04`](#sapmachine25051-jdk-headless-ubuntu-2404)
+-	[`sapmachine:25.0.5.1-jdk-headless-ubuntu-26.04`](#sapmachine25051-jdk-headless-ubuntu-2604)
 -	[`sapmachine:25.0.5.1-jdk-headless-ubuntu-jammy`](#sapmachine25051-jdk-headless-ubuntu-jammy)
 -	[`sapmachine:25.0.5.1-jdk-headless-ubuntu-noble`](#sapmachine25051-jdk-headless-ubuntu-noble)
+-	[`sapmachine:25.0.5.1-jdk-headless-ubuntu-resolute`](#sapmachine25051-jdk-headless-ubuntu-resolute)
 -	[`sapmachine:25.0.5.1-jdk-ubuntu`](#sapmachine25051-jdk-ubuntu)
 -	[`sapmachine:25.0.5.1-jdk-ubuntu-22.04`](#sapmachine25051-jdk-ubuntu-2204)
 -	[`sapmachine:25.0.5.1-jdk-ubuntu-24.04`](#sapmachine25051-jdk-ubuntu-2404)
+-	[`sapmachine:25.0.5.1-jdk-ubuntu-26.04`](#sapmachine25051-jdk-ubuntu-2604)
 -	[`sapmachine:25.0.5.1-jdk-ubuntu-jammy`](#sapmachine25051-jdk-ubuntu-jammy)
 -	[`sapmachine:25.0.5.1-jdk-ubuntu-noble`](#sapmachine25051-jdk-ubuntu-noble)
+-	[`sapmachine:25.0.5.1-jdk-ubuntu-resolute`](#sapmachine25051-jdk-ubuntu-resolute)
 -	[`sapmachine:25.0.5.1-jre`](#sapmachine25051-jre)
 -	[`sapmachine:25.0.5.1-jre-alpine`](#sapmachine25051-jre-alpine)
--	[`sapmachine:25.0.5.1-jre-alpine-3.21`](#sapmachine25051-jre-alpine-321)
 -	[`sapmachine:25.0.5.1-jre-alpine-3.22`](#sapmachine25051-jre-alpine-322)
 -	[`sapmachine:25.0.5.1-jre-alpine-3.23`](#sapmachine25051-jre-alpine-323)
 -	[`sapmachine:25.0.5.1-jre-alpine-3.24`](#sapmachine25051-jre-alpine-324)
+-	[`sapmachine:25.0.5.1-jre-alpine-3.25`](#sapmachine25051-jre-alpine-325)
 -	[`sapmachine:25.0.5.1-jre-headless`](#sapmachine25051-jre-headless)
 -	[`sapmachine:25.0.5.1-jre-headless-ubuntu`](#sapmachine25051-jre-headless-ubuntu)
 -	[`sapmachine:25.0.5.1-jre-headless-ubuntu-22.04`](#sapmachine25051-jre-headless-ubuntu-2204)
 -	[`sapmachine:25.0.5.1-jre-headless-ubuntu-24.04`](#sapmachine25051-jre-headless-ubuntu-2404)
+-	[`sapmachine:25.0.5.1-jre-headless-ubuntu-26.04`](#sapmachine25051-jre-headless-ubuntu-2604)
 -	[`sapmachine:25.0.5.1-jre-headless-ubuntu-jammy`](#sapmachine25051-jre-headless-ubuntu-jammy)
 -	[`sapmachine:25.0.5.1-jre-headless-ubuntu-noble`](#sapmachine25051-jre-headless-ubuntu-noble)
+-	[`sapmachine:25.0.5.1-jre-headless-ubuntu-resolute`](#sapmachine25051-jre-headless-ubuntu-resolute)
 -	[`sapmachine:25.0.5.1-jre-ubuntu`](#sapmachine25051-jre-ubuntu)
 -	[`sapmachine:25.0.5.1-jre-ubuntu-22.04`](#sapmachine25051-jre-ubuntu-2204)
 -	[`sapmachine:25.0.5.1-jre-ubuntu-24.04`](#sapmachine25051-jre-ubuntu-2404)
+-	[`sapmachine:25.0.5.1-jre-ubuntu-26.04`](#sapmachine25051-jre-ubuntu-2604)
 -	[`sapmachine:25.0.5.1-jre-ubuntu-jammy`](#sapmachine25051-jre-ubuntu-jammy)
 -	[`sapmachine:25.0.5.1-jre-ubuntu-noble`](#sapmachine25051-jre-ubuntu-noble)
+-	[`sapmachine:25.0.5.1-jre-ubuntu-resolute`](#sapmachine25051-jre-ubuntu-resolute)
 -	[`sapmachine:25.0.5.1-ubuntu`](#sapmachine25051-ubuntu)
 -	[`sapmachine:25.0.5.1-ubuntu-22.04`](#sapmachine25051-ubuntu-2204)
 -	[`sapmachine:25.0.5.1-ubuntu-24.04`](#sapmachine25051-ubuntu-2404)
+-	[`sapmachine:25.0.5.1-ubuntu-26.04`](#sapmachine25051-ubuntu-2604)
 -	[`sapmachine:25.0.5.1-ubuntu-jammy`](#sapmachine25051-ubuntu-jammy)
 -	[`sapmachine:25.0.5.1-ubuntu-noble`](#sapmachine25051-ubuntu-noble)
+-	[`sapmachine:25.0.5.1-ubuntu-resolute`](#sapmachine25051-ubuntu-resolute)
 -	[`sapmachine:27`](#sapmachine27)
 -	[`sapmachine:27-alpine`](#sapmachine27-alpine)
--	[`sapmachine:27-alpine-3.21`](#sapmachine27-alpine-321)
 -	[`sapmachine:27-alpine-3.22`](#sapmachine27-alpine-322)
 -	[`sapmachine:27-alpine-3.23`](#sapmachine27-alpine-323)
 -	[`sapmachine:27-alpine-3.24`](#sapmachine27-alpine-324)
+-	[`sapmachine:27-alpine-3.25`](#sapmachine27-alpine-325)
 -	[`sapmachine:27-jdk`](#sapmachine27-jdk)
 -	[`sapmachine:27-jdk-alpine`](#sapmachine27-jdk-alpine)
--	[`sapmachine:27-jdk-alpine-3.21`](#sapmachine27-jdk-alpine-321)
 -	[`sapmachine:27-jdk-alpine-3.22`](#sapmachine27-jdk-alpine-322)
 -	[`sapmachine:27-jdk-alpine-3.23`](#sapmachine27-jdk-alpine-323)
 -	[`sapmachine:27-jdk-alpine-3.24`](#sapmachine27-jdk-alpine-324)
+-	[`sapmachine:27-jdk-alpine-3.25`](#sapmachine27-jdk-alpine-325)
 -	[`sapmachine:27-jdk-headless`](#sapmachine27-jdk-headless)
 -	[`sapmachine:27-jdk-headless-ubuntu`](#sapmachine27-jdk-headless-ubuntu)
 -	[`sapmachine:27-jdk-headless-ubuntu-22.04`](#sapmachine27-jdk-headless-ubuntu-2204)
 -	[`sapmachine:27-jdk-headless-ubuntu-24.04`](#sapmachine27-jdk-headless-ubuntu-2404)
+-	[`sapmachine:27-jdk-headless-ubuntu-26.04`](#sapmachine27-jdk-headless-ubuntu-2604)
 -	[`sapmachine:27-jdk-headless-ubuntu-jammy`](#sapmachine27-jdk-headless-ubuntu-jammy)
 -	[`sapmachine:27-jdk-headless-ubuntu-noble`](#sapmachine27-jdk-headless-ubuntu-noble)
+-	[`sapmachine:27-jdk-headless-ubuntu-resolute`](#sapmachine27-jdk-headless-ubuntu-resolute)
 -	[`sapmachine:27-jdk-ubuntu`](#sapmachine27-jdk-ubuntu)
 -	[`sapmachine:27-jdk-ubuntu-22.04`](#sapmachine27-jdk-ubuntu-2204)
 -	[`sapmachine:27-jdk-ubuntu-24.04`](#sapmachine27-jdk-ubuntu-2404)
+-	[`sapmachine:27-jdk-ubuntu-26.04`](#sapmachine27-jdk-ubuntu-2604)
 -	[`sapmachine:27-jdk-ubuntu-jammy`](#sapmachine27-jdk-ubuntu-jammy)
 -	[`sapmachine:27-jdk-ubuntu-noble`](#sapmachine27-jdk-ubuntu-noble)
+-	[`sapmachine:27-jdk-ubuntu-resolute`](#sapmachine27-jdk-ubuntu-resolute)
 -	[`sapmachine:27-jre`](#sapmachine27-jre)
 -	[`sapmachine:27-jre-alpine`](#sapmachine27-jre-alpine)
--	[`sapmachine:27-jre-alpine-3.21`](#sapmachine27-jre-alpine-321)
 -	[`sapmachine:27-jre-alpine-3.22`](#sapmachine27-jre-alpine-322)
 -	[`sapmachine:27-jre-alpine-3.23`](#sapmachine27-jre-alpine-323)
 -	[`sapmachine:27-jre-alpine-3.24`](#sapmachine27-jre-alpine-324)
+-	[`sapmachine:27-jre-alpine-3.25`](#sapmachine27-jre-alpine-325)
 -	[`sapmachine:27-jre-headless`](#sapmachine27-jre-headless)
 -	[`sapmachine:27-jre-headless-ubuntu`](#sapmachine27-jre-headless-ubuntu)
 -	[`sapmachine:27-jre-headless-ubuntu-22.04`](#sapmachine27-jre-headless-ubuntu-2204)
 -	[`sapmachine:27-jre-headless-ubuntu-24.04`](#sapmachine27-jre-headless-ubuntu-2404)
+-	[`sapmachine:27-jre-headless-ubuntu-26.04`](#sapmachine27-jre-headless-ubuntu-2604)
 -	[`sapmachine:27-jre-headless-ubuntu-jammy`](#sapmachine27-jre-headless-ubuntu-jammy)
 -	[`sapmachine:27-jre-headless-ubuntu-noble`](#sapmachine27-jre-headless-ubuntu-noble)
+-	[`sapmachine:27-jre-headless-ubuntu-resolute`](#sapmachine27-jre-headless-ubuntu-resolute)
 -	[`sapmachine:27-jre-ubuntu`](#sapmachine27-jre-ubuntu)
 -	[`sapmachine:27-jre-ubuntu-22.04`](#sapmachine27-jre-ubuntu-2204)
 -	[`sapmachine:27-jre-ubuntu-24.04`](#sapmachine27-jre-ubuntu-2404)
+-	[`sapmachine:27-jre-ubuntu-26.04`](#sapmachine27-jre-ubuntu-2604)
 -	[`sapmachine:27-jre-ubuntu-jammy`](#sapmachine27-jre-ubuntu-jammy)
 -	[`sapmachine:27-jre-ubuntu-noble`](#sapmachine27-jre-ubuntu-noble)
+-	[`sapmachine:27-jre-ubuntu-resolute`](#sapmachine27-jre-ubuntu-resolute)
 -	[`sapmachine:27-ubuntu`](#sapmachine27-ubuntu)
 -	[`sapmachine:27-ubuntu-22.04`](#sapmachine27-ubuntu-2204)
 -	[`sapmachine:27-ubuntu-24.04`](#sapmachine27-ubuntu-2404)
+-	[`sapmachine:27-ubuntu-26.04`](#sapmachine27-ubuntu-2604)
 -	[`sapmachine:27-ubuntu-jammy`](#sapmachine27-ubuntu-jammy)
 -	[`sapmachine:27-ubuntu-noble`](#sapmachine27-ubuntu-noble)
+-	[`sapmachine:27-ubuntu-resolute`](#sapmachine27-ubuntu-resolute)
 -	[`sapmachine:27.0.1.1`](#sapmachine27011)
 -	[`sapmachine:27.0.1.1-alpine`](#sapmachine27011-alpine)
--	[`sapmachine:27.0.1.1-alpine-3.21`](#sapmachine27011-alpine-321)
 -	[`sapmachine:27.0.1.1-alpine-3.22`](#sapmachine27011-alpine-322)
 -	[`sapmachine:27.0.1.1-alpine-3.23`](#sapmachine27011-alpine-323)
 -	[`sapmachine:27.0.1.1-alpine-3.24`](#sapmachine27011-alpine-324)
+-	[`sapmachine:27.0.1.1-alpine-3.25`](#sapmachine27011-alpine-325)
 -	[`sapmachine:27.0.1.1-jdk`](#sapmachine27011-jdk)
 -	[`sapmachine:27.0.1.1-jdk-alpine`](#sapmachine27011-jdk-alpine)
--	[`sapmachine:27.0.1.1-jdk-alpine-3.21`](#sapmachine27011-jdk-alpine-321)
 -	[`sapmachine:27.0.1.1-jdk-alpine-3.22`](#sapmachine27011-jdk-alpine-322)
 -	[`sapmachine:27.0.1.1-jdk-alpine-3.23`](#sapmachine27011-jdk-alpine-323)
 -	[`sapmachine:27.0.1.1-jdk-alpine-3.24`](#sapmachine27011-jdk-alpine-324)
+-	[`sapmachine:27.0.1.1-jdk-alpine-3.25`](#sapmachine27011-jdk-alpine-325)
 -	[`sapmachine:27.0.1.1-jdk-headless`](#sapmachine27011-jdk-headless)
 -	[`sapmachine:27.0.1.1-jdk-headless-ubuntu`](#sapmachine27011-jdk-headless-ubuntu)
 -	[`sapmachine:27.0.1.1-jdk-headless-ubuntu-22.04`](#sapmachine27011-jdk-headless-ubuntu-2204)
 -	[`sapmachine:27.0.1.1-jdk-headless-ubuntu-24.04`](#sapmachine27011-jdk-headless-ubuntu-2404)
+-	[`sapmachine:27.0.1.1-jdk-headless-ubuntu-26.04`](#sapmachine27011-jdk-headless-ubuntu-2604)
 -	[`sapmachine:27.0.1.1-jdk-headless-ubuntu-jammy`](#sapmachine27011-jdk-headless-ubuntu-jammy)
 -	[`sapmachine:27.0.1.1-jdk-headless-ubuntu-noble`](#sapmachine27011-jdk-headless-ubuntu-noble)
+-	[`sapmachine:27.0.1.1-jdk-headless-ubuntu-resolute`](#sapmachine27011-jdk-headless-ubuntu-resolute)
 -	[`sapmachine:27.0.1.1-jdk-ubuntu`](#sapmachine27011-jdk-ubuntu)
 -	[`sapmachine:27.0.1.1-jdk-ubuntu-22.04`](#sapmachine27011-jdk-ubuntu-2204)
 -	[`sapmachine:27.0.1.1-jdk-ubuntu-24.04`](#sapmachine27011-jdk-ubuntu-2404)
+-	[`sapmachine:27.0.1.1-jdk-ubuntu-26.04`](#sapmachine27011-jdk-ubuntu-2604)
 -	[`sapmachine:27.0.1.1-jdk-ubuntu-jammy`](#sapmachine27011-jdk-ubuntu-jammy)
 -	[`sapmachine:27.0.1.1-jdk-ubuntu-noble`](#sapmachine27011-jdk-ubuntu-noble)
+-	[`sapmachine:27.0.1.1-jdk-ubuntu-resolute`](#sapmachine27011-jdk-ubuntu-resolute)
 -	[`sapmachine:27.0.1.1-jre`](#sapmachine27011-jre)
 -	[`sapmachine:27.0.1.1-jre-alpine`](#sapmachine27011-jre-alpine)
--	[`sapmachine:27.0.1.1-jre-alpine-3.21`](#sapmachine27011-jre-alpine-321)
 -	[`sapmachine:27.0.1.1-jre-alpine-3.22`](#sapmachine27011-jre-alpine-322)
 -	[`sapmachine:27.0.1.1-jre-alpine-3.23`](#sapmachine27011-jre-alpine-323)
 -	[`sapmachine:27.0.1.1-jre-alpine-3.24`](#sapmachine27011-jre-alpine-324)
+-	[`sapmachine:27.0.1.1-jre-alpine-3.25`](#sapmachine27011-jre-alpine-325)
 -	[`sapmachine:27.0.1.1-jre-headless`](#sapmachine27011-jre-headless)
 -	[`sapmachine:27.0.1.1-jre-headless-ubuntu`](#sapmachine27011-jre-headless-ubuntu)
 -	[`sapmachine:27.0.1.1-jre-headless-ubuntu-22.04`](#sapmachine27011-jre-headless-ubuntu-2204)
 -	[`sapmachine:27.0.1.1-jre-headless-ubuntu-24.04`](#sapmachine27011-jre-headless-ubuntu-2404)
+-	[`sapmachine:27.0.1.1-jre-headless-ubuntu-26.04`](#sapmachine27011-jre-headless-ubuntu-2604)
 -	[`sapmachine:27.0.1.1-jre-headless-ubuntu-jammy`](#sapmachine27011-jre-headless-ubuntu-jammy)
 -	[`sapmachine:27.0.1.1-jre-headless-ubuntu-noble`](#sapmachine27011-jre-headless-ubuntu-noble)
+-	[`sapmachine:27.0.1.1-jre-headless-ubuntu-resolute`](#sapmachine27011-jre-headless-ubuntu-resolute)
 -	[`sapmachine:27.0.1.1-jre-ubuntu`](#sapmachine27011-jre-ubuntu)
 -	[`sapmachine:27.0.1.1-jre-ubuntu-22.04`](#sapmachine27011-jre-ubuntu-2204)
 -	[`sapmachine:27.0.1.1-jre-ubuntu-24.04`](#sapmachine27011-jre-ubuntu-2404)
+-	[`sapmachine:27.0.1.1-jre-ubuntu-26.04`](#sapmachine27011-jre-ubuntu-2604)
 -	[`sapmachine:27.0.1.1-jre-ubuntu-jammy`](#sapmachine27011-jre-ubuntu-jammy)
 -	[`sapmachine:27.0.1.1-jre-ubuntu-noble`](#sapmachine27011-jre-ubuntu-noble)
+-	[`sapmachine:27.0.1.1-jre-ubuntu-resolute`](#sapmachine27011-jre-ubuntu-resolute)
 -	[`sapmachine:27.0.1.1-ubuntu`](#sapmachine27011-ubuntu)
 -	[`sapmachine:27.0.1.1-ubuntu-22.04`](#sapmachine27011-ubuntu-2204)
 -	[`sapmachine:27.0.1.1-ubuntu-24.04`](#sapmachine27011-ubuntu-2404)
+-	[`sapmachine:27.0.1.1-ubuntu-26.04`](#sapmachine27011-ubuntu-2604)
 -	[`sapmachine:27.0.1.1-ubuntu-jammy`](#sapmachine27011-ubuntu-jammy)
 -	[`sapmachine:27.0.1.1-ubuntu-noble`](#sapmachine27011-ubuntu-noble)
+-	[`sapmachine:27.0.1.1-ubuntu-resolute`](#sapmachine27011-ubuntu-resolute)
 -	[`sapmachine:alpine`](#sapmachinealpine)
--	[`sapmachine:alpine-3.21`](#sapmachinealpine-321)
 -	[`sapmachine:alpine-3.22`](#sapmachinealpine-322)
 -	[`sapmachine:alpine-3.23`](#sapmachinealpine-323)
 -	[`sapmachine:alpine-3.24`](#sapmachinealpine-324)
+-	[`sapmachine:alpine-3.25`](#sapmachinealpine-325)
 -	[`sapmachine:jdk`](#sapmachinejdk)
 -	[`sapmachine:jdk-alpine`](#sapmachinejdk-alpine)
--	[`sapmachine:jdk-alpine-3.21`](#sapmachinejdk-alpine-321)
 -	[`sapmachine:jdk-alpine-3.22`](#sapmachinejdk-alpine-322)
 -	[`sapmachine:jdk-alpine-3.23`](#sapmachinejdk-alpine-323)
 -	[`sapmachine:jdk-alpine-3.24`](#sapmachinejdk-alpine-324)
+-	[`sapmachine:jdk-alpine-3.25`](#sapmachinejdk-alpine-325)
 -	[`sapmachine:jdk-headless`](#sapmachinejdk-headless)
 -	[`sapmachine:jdk-headless-ubuntu`](#sapmachinejdk-headless-ubuntu)
 -	[`sapmachine:jdk-headless-ubuntu-22.04`](#sapmachinejdk-headless-ubuntu-2204)
 -	[`sapmachine:jdk-headless-ubuntu-24.04`](#sapmachinejdk-headless-ubuntu-2404)
+-	[`sapmachine:jdk-headless-ubuntu-26.04`](#sapmachinejdk-headless-ubuntu-2604)
 -	[`sapmachine:jdk-headless-ubuntu-jammy`](#sapmachinejdk-headless-ubuntu-jammy)
 -	[`sapmachine:jdk-headless-ubuntu-noble`](#sapmachinejdk-headless-ubuntu-noble)
+-	[`sapmachine:jdk-headless-ubuntu-resolute`](#sapmachinejdk-headless-ubuntu-resolute)
 -	[`sapmachine:jdk-ubuntu`](#sapmachinejdk-ubuntu)
 -	[`sapmachine:jdk-ubuntu-22.04`](#sapmachinejdk-ubuntu-2204)
 -	[`sapmachine:jdk-ubuntu-24.04`](#sapmachinejdk-ubuntu-2404)
+-	[`sapmachine:jdk-ubuntu-26.04`](#sapmachinejdk-ubuntu-2604)
 -	[`sapmachine:jdk-ubuntu-jammy`](#sapmachinejdk-ubuntu-jammy)
 -	[`sapmachine:jdk-ubuntu-noble`](#sapmachinejdk-ubuntu-noble)
+-	[`sapmachine:jdk-ubuntu-resolute`](#sapmachinejdk-ubuntu-resolute)
 -	[`sapmachine:jre`](#sapmachinejre)
 -	[`sapmachine:jre-alpine`](#sapmachinejre-alpine)
--	[`sapmachine:jre-alpine-3.21`](#sapmachinejre-alpine-321)
 -	[`sapmachine:jre-alpine-3.22`](#sapmachinejre-alpine-322)
 -	[`sapmachine:jre-alpine-3.23`](#sapmachinejre-alpine-323)
 -	[`sapmachine:jre-alpine-3.24`](#sapmachinejre-alpine-324)
+-	[`sapmachine:jre-alpine-3.25`](#sapmachinejre-alpine-325)
 -	[`sapmachine:jre-headless`](#sapmachinejre-headless)
 -	[`sapmachine:jre-headless-ubuntu`](#sapmachinejre-headless-ubuntu)
 -	[`sapmachine:jre-headless-ubuntu-22.04`](#sapmachinejre-headless-ubuntu-2204)
 -	[`sapmachine:jre-headless-ubuntu-24.04`](#sapmachinejre-headless-ubuntu-2404)
+-	[`sapmachine:jre-headless-ubuntu-26.04`](#sapmachinejre-headless-ubuntu-2604)
 -	[`sapmachine:jre-headless-ubuntu-jammy`](#sapmachinejre-headless-ubuntu-jammy)
 -	[`sapmachine:jre-headless-ubuntu-noble`](#sapmachinejre-headless-ubuntu-noble)
+-	[`sapmachine:jre-headless-ubuntu-resolute`](#sapmachinejre-headless-ubuntu-resolute)
 -	[`sapmachine:jre-ubuntu`](#sapmachinejre-ubuntu)
 -	[`sapmachine:jre-ubuntu-22.04`](#sapmachinejre-ubuntu-2204)
 -	[`sapmachine:jre-ubuntu-24.04`](#sapmachinejre-ubuntu-2404)
+-	[`sapmachine:jre-ubuntu-26.04`](#sapmachinejre-ubuntu-2604)
 -	[`sapmachine:jre-ubuntu-jammy`](#sapmachinejre-ubuntu-jammy)
 -	[`sapmachine:jre-ubuntu-noble`](#sapmachinejre-ubuntu-noble)
+-	[`sapmachine:jre-ubuntu-resolute`](#sapmachinejre-ubuntu-resolute)
 -	[`sapmachine:latest`](#sapmachinelatest)
 -	[`sapmachine:lts`](#sapmachinelts)
 -	[`sapmachine:lts-alpine`](#sapmachinelts-alpine)
--	[`sapmachine:lts-alpine-3.21`](#sapmachinelts-alpine-321)
 -	[`sapmachine:lts-alpine-3.22`](#sapmachinelts-alpine-322)
 -	[`sapmachine:lts-alpine-3.23`](#sapmachinelts-alpine-323)
 -	[`sapmachine:lts-alpine-3.24`](#sapmachinelts-alpine-324)
+-	[`sapmachine:lts-alpine-3.25`](#sapmachinelts-alpine-325)
 -	[`sapmachine:lts-jdk-alpine`](#sapmachinelts-jdk-alpine)
--	[`sapmachine:lts-jdk-alpine-3.21`](#sapmachinelts-jdk-alpine-321)
 -	[`sapmachine:lts-jdk-alpine-3.22`](#sapmachinelts-jdk-alpine-322)
 -	[`sapmachine:lts-jdk-alpine-3.23`](#sapmachinelts-jdk-alpine-323)
 -	[`sapmachine:lts-jdk-alpine-3.24`](#sapmachinelts-jdk-alpine-324)
+-	[`sapmachine:lts-jdk-alpine-3.25`](#sapmachinelts-jdk-alpine-325)
 -	[`sapmachine:lts-jdk-headless-ubuntu`](#sapmachinelts-jdk-headless-ubuntu)
 -	[`sapmachine:lts-jdk-headless-ubuntu-22.04`](#sapmachinelts-jdk-headless-ubuntu-2204)
 -	[`sapmachine:lts-jdk-headless-ubuntu-24.04`](#sapmachinelts-jdk-headless-ubuntu-2404)
+-	[`sapmachine:lts-jdk-headless-ubuntu-26.04`](#sapmachinelts-jdk-headless-ubuntu-2604)
 -	[`sapmachine:lts-jdk-headless-ubuntu-jammy`](#sapmachinelts-jdk-headless-ubuntu-jammy)
 -	[`sapmachine:lts-jdk-headless-ubuntu-noble`](#sapmachinelts-jdk-headless-ubuntu-noble)
+-	[`sapmachine:lts-jdk-headless-ubuntu-resolute`](#sapmachinelts-jdk-headless-ubuntu-resolute)
 -	[`sapmachine:lts-jdk-ubuntu`](#sapmachinelts-jdk-ubuntu)
 -	[`sapmachine:lts-jdk-ubuntu-22.04`](#sapmachinelts-jdk-ubuntu-2204)
 -	[`sapmachine:lts-jdk-ubuntu-24.04`](#sapmachinelts-jdk-ubuntu-2404)
+-	[`sapmachine:lts-jdk-ubuntu-26.04`](#sapmachinelts-jdk-ubuntu-2604)
 -	[`sapmachine:lts-jdk-ubuntu-jammy`](#sapmachinelts-jdk-ubuntu-jammy)
 -	[`sapmachine:lts-jdk-ubuntu-noble`](#sapmachinelts-jdk-ubuntu-noble)
+-	[`sapmachine:lts-jdk-ubuntu-resolute`](#sapmachinelts-jdk-ubuntu-resolute)
 -	[`sapmachine:lts-jre-alpine`](#sapmachinelts-jre-alpine)
--	[`sapmachine:lts-jre-alpine-3.21`](#sapmachinelts-jre-alpine-321)
 -	[`sapmachine:lts-jre-alpine-3.22`](#sapmachinelts-jre-alpine-322)
 -	[`sapmachine:lts-jre-alpine-3.23`](#sapmachinelts-jre-alpine-323)
 -	[`sapmachine:lts-jre-alpine-3.24`](#sapmachinelts-jre-alpine-324)
+-	[`sapmachine:lts-jre-alpine-3.25`](#sapmachinelts-jre-alpine-325)
 -	[`sapmachine:lts-jre-headless-ubuntu`](#sapmachinelts-jre-headless-ubuntu)
 -	[`sapmachine:lts-jre-headless-ubuntu-22.04`](#sapmachinelts-jre-headless-ubuntu-2204)
 -	[`sapmachine:lts-jre-headless-ubuntu-24.04`](#sapmachinelts-jre-headless-ubuntu-2404)
+-	[`sapmachine:lts-jre-headless-ubuntu-26.04`](#sapmachinelts-jre-headless-ubuntu-2604)
 -	[`sapmachine:lts-jre-headless-ubuntu-jammy`](#sapmachinelts-jre-headless-ubuntu-jammy)
 -	[`sapmachine:lts-jre-headless-ubuntu-noble`](#sapmachinelts-jre-headless-ubuntu-noble)
+-	[`sapmachine:lts-jre-headless-ubuntu-resolute`](#sapmachinelts-jre-headless-ubuntu-resolute)
 -	[`sapmachine:lts-jre-ubuntu`](#sapmachinelts-jre-ubuntu)
 -	[`sapmachine:lts-jre-ubuntu-22.04`](#sapmachinelts-jre-ubuntu-2204)
 -	[`sapmachine:lts-jre-ubuntu-24.04`](#sapmachinelts-jre-ubuntu-2404)
+-	[`sapmachine:lts-jre-ubuntu-26.04`](#sapmachinelts-jre-ubuntu-2604)
 -	[`sapmachine:lts-jre-ubuntu-jammy`](#sapmachinelts-jre-ubuntu-jammy)
 -	[`sapmachine:lts-jre-ubuntu-noble`](#sapmachinelts-jre-ubuntu-noble)
+-	[`sapmachine:lts-jre-ubuntu-resolute`](#sapmachinelts-jre-ubuntu-resolute)
 -	[`sapmachine:lts-ubuntu`](#sapmachinelts-ubuntu)
 -	[`sapmachine:lts-ubuntu-22.04`](#sapmachinelts-ubuntu-2204)
 -	[`sapmachine:lts-ubuntu-24.04`](#sapmachinelts-ubuntu-2404)
+-	[`sapmachine:lts-ubuntu-26.04`](#sapmachinelts-ubuntu-2604)
 -	[`sapmachine:lts-ubuntu-jammy`](#sapmachinelts-ubuntu-jammy)
 -	[`sapmachine:lts-ubuntu-noble`](#sapmachinelts-ubuntu-noble)
+-	[`sapmachine:lts-ubuntu-resolute`](#sapmachinelts-ubuntu-resolute)
 -	[`sapmachine:ubuntu`](#sapmachineubuntu)
 -	[`sapmachine:ubuntu-22.04`](#sapmachineubuntu-2204)
 -	[`sapmachine:ubuntu-24.04`](#sapmachineubuntu-2404)
+-	[`sapmachine:ubuntu-26.04`](#sapmachineubuntu-2604)
 -	[`sapmachine:ubuntu-jammy`](#sapmachineubuntu-jammy)
 -	[`sapmachine:ubuntu-noble`](#sapmachineubuntu-noble)
+-	[`sapmachine:ubuntu-resolute`](#sapmachineubuntu-resolute)
 
 ## `sapmachine:17`
 
@@ -875,6 +975,10 @@ $ docker pull sapmachine@sha256:b178a4dbee7168852176a89d4a5cf56611261e5b2be3c137
 		Size: 11.0 KB (10956 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17-jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17-jdk-headless-ubuntu-jammy`
 
 ```console
@@ -1026,6 +1130,10 @@ $ docker pull sapmachine@sha256:b178a4dbee7168852176a89d4a5cf56611261e5b2be3c137
 		Last Modified: Wed, 02 Dec 2026 05:24:08 GMT  
 		Size: 11.0 KB (10956 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17-jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:17-jdk-ubuntu`
 
@@ -1255,6 +1363,10 @@ $ docker pull sapmachine@sha256:9e49aaca69a27cf858c1860e1f08df09642eb194d81dd799
 		Size: 13.3 KB (13344 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17-jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17-jdk-ubuntu-jammy`
 
 ```console
@@ -1406,6 +1518,10 @@ $ docker pull sapmachine@sha256:9e49aaca69a27cf858c1860e1f08df09642eb194d81dd799
 		Last Modified: Wed, 02 Dec 2026 05:24:16 GMT  
 		Size: 13.3 KB (13344 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17-jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:17-jre`
 
@@ -1787,6 +1903,10 @@ $ docker pull sapmachine@sha256:ae5107d57dd0a9103a7838ec5a3162907418b9c833a7d5a9
 		Size: 10.9 KB (10950 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17-jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17-jre-headless-ubuntu-jammy`
 
 ```console
@@ -1938,6 +2058,10 @@ $ docker pull sapmachine@sha256:ae5107d57dd0a9103a7838ec5a3162907418b9c833a7d5a9
 		Last Modified: Wed, 02 Dec 2026 05:24:00 GMT  
 		Size: 10.9 KB (10950 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17-jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:17-jre-ubuntu`
 
@@ -2167,6 +2291,10 @@ $ docker pull sapmachine@sha256:dd93764a285a18d1b368a71bfa7509f54bfdbeb03597a239
 		Size: 10.8 KB (10767 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17-jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17-jre-ubuntu-jammy`
 
 ```console
@@ -2318,6 +2446,10 @@ $ docker pull sapmachine@sha256:dd93764a285a18d1b368a71bfa7509f54bfdbeb03597a239
 		Last Modified: Wed, 02 Dec 2026 05:23:54 GMT  
 		Size: 10.8 KB (10767 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17-jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:17-ubuntu`
 
@@ -2547,6 +2679,10 @@ $ docker pull sapmachine@sha256:9e49aaca69a27cf858c1860e1f08df09642eb194d81dd799
 		Size: 13.3 KB (13344 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17-ubuntu-jammy`
 
 ```console
@@ -2698,6 +2834,10 @@ $ docker pull sapmachine@sha256:9e49aaca69a27cf858c1860e1f08df09642eb194d81dd799
 		Last Modified: Wed, 02 Dec 2026 05:24:16 GMT  
 		Size: 13.3 KB (13344 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:17.0.21.1`
 
@@ -3155,6 +3295,10 @@ $ docker pull sapmachine@sha256:b178a4dbee7168852176a89d4a5cf56611261e5b2be3c137
 		Size: 11.0 KB (10956 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17.0.21.1-jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17.0.21.1-jdk-headless-ubuntu-jammy`
 
 ```console
@@ -3306,6 +3450,10 @@ $ docker pull sapmachine@sha256:b178a4dbee7168852176a89d4a5cf56611261e5b2be3c137
 		Last Modified: Wed, 02 Dec 2026 05:24:08 GMT  
 		Size: 11.0 KB (10956 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17.0.21.1-jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:17.0.21.1-jdk-ubuntu`
 
@@ -3535,6 +3683,10 @@ $ docker pull sapmachine@sha256:9e49aaca69a27cf858c1860e1f08df09642eb194d81dd799
 		Size: 13.3 KB (13344 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17.0.21.1-jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17.0.21.1-jdk-ubuntu-jammy`
 
 ```console
@@ -3686,6 +3838,10 @@ $ docker pull sapmachine@sha256:9e49aaca69a27cf858c1860e1f08df09642eb194d81dd799
 		Last Modified: Wed, 02 Dec 2026 05:24:16 GMT  
 		Size: 13.3 KB (13344 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17.0.21.1-jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:17.0.21.1-jre`
 
@@ -4067,6 +4223,10 @@ $ docker pull sapmachine@sha256:ae5107d57dd0a9103a7838ec5a3162907418b9c833a7d5a9
 		Size: 10.9 KB (10950 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17.0.21.1-jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17.0.21.1-jre-headless-ubuntu-jammy`
 
 ```console
@@ -4218,6 +4378,10 @@ $ docker pull sapmachine@sha256:ae5107d57dd0a9103a7838ec5a3162907418b9c833a7d5a9
 		Last Modified: Wed, 02 Dec 2026 05:24:00 GMT  
 		Size: 10.9 KB (10950 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17.0.21.1-jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:17.0.21.1-jre-ubuntu`
 
@@ -4447,6 +4611,10 @@ $ docker pull sapmachine@sha256:dd93764a285a18d1b368a71bfa7509f54bfdbeb03597a239
 		Size: 10.8 KB (10767 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17.0.21.1-jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17.0.21.1-jre-ubuntu-jammy`
 
 ```console
@@ -4598,6 +4766,10 @@ $ docker pull sapmachine@sha256:dd93764a285a18d1b368a71bfa7509f54bfdbeb03597a239
 		Last Modified: Wed, 02 Dec 2026 05:23:54 GMT  
 		Size: 10.8 KB (10767 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17.0.21.1-jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:17.0.21.1-ubuntu`
 
@@ -4827,6 +4999,10 @@ $ docker pull sapmachine@sha256:9e49aaca69a27cf858c1860e1f08df09642eb194d81dd799
 		Size: 13.3 KB (13344 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:17.0.21.1-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:17.0.21.1-ubuntu-jammy`
 
 ```console
@@ -4978,6 +5154,10 @@ $ docker pull sapmachine@sha256:9e49aaca69a27cf858c1860e1f08df09642eb194d81dd799
 		Last Modified: Wed, 02 Dec 2026 05:24:16 GMT  
 		Size: 13.3 KB (13344 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:17.0.21.1-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21`
 
@@ -5259,76 +5439,6 @@ $ docker pull sapmachine@sha256:8f0f2b766d1b4a64435c6f58eb0228cf7489453356fbcd6a
 		Size: 8.9 KB (8925 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:21-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:611acbddc5cdf4bcf85fc247196ef2d000490c408f549b687ddd8733d20f85cd
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:21-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:44c2ba81f4b719237326898c90ad7810e630fe7166e97677b06b43750bb5a6ee
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **223.3 MB (223298764 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e6837728b9018ad235e73cdbbcdb6f3786200b00b1cdd628a5e8fb32ba81d58`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:42:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-21-jdk=21.0.13.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:42:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-21-sapmachine-jdk
-# Wed, 18 Nov 2026 16:42:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:055ad34c633ef4518bd41b73677a9548911e227ea932de3fccfcc7c8db184ead`  
-		Last Modified: Wed, 18 Nov 2026 16:42:57 GMT  
-		Size: 219.7 MB (219673362 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:21-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:88b8369bcd4f4f08732c61800834bf936a5f95f91c26167cca7d02218c83071b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **523.7 KB (523699 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0587e0c72d19299e61608567e36b33f18e7a3d08029bc85faa3becdd95249ab9`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e2e956db6e86f489bc550d4ba23a7509945c004c3953f1b0a29c55b534a9969b`  
-		Last Modified: Wed, 18 Nov 2026 16:42:53 GMT  
-		Size: 516.1 KB (516068 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:f8cb6d39de50991c0a80fd1d5555c1fa0f0e97162a65f671646dcb470640d0f5`  
-		Last Modified: Wed, 18 Nov 2026 16:42:53 GMT  
-		Size: 7.6 KB (7631 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:21-alpine-3.22`
 
 ```console
@@ -5538,6 +5648,10 @@ $ docker pull sapmachine@sha256:3809c1ab9668190bd97a90a7c31694ef3f5fa285697a5149
 		Last Modified: Wed, 18 Nov 2026 16:42:21 GMT  
 		Size: 7.6 KB (7633 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21-jdk`
 
@@ -5819,76 +5933,6 @@ $ docker pull sapmachine@sha256:8f0f2b766d1b4a64435c6f58eb0228cf7489453356fbcd6a
 		Size: 8.9 KB (8925 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:21-jdk-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:611acbddc5cdf4bcf85fc247196ef2d000490c408f549b687ddd8733d20f85cd
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:21-jdk-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:44c2ba81f4b719237326898c90ad7810e630fe7166e97677b06b43750bb5a6ee
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **223.3 MB (223298764 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e6837728b9018ad235e73cdbbcdb6f3786200b00b1cdd628a5e8fb32ba81d58`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:42:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-21-jdk=21.0.13.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:42:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-21-sapmachine-jdk
-# Wed, 18 Nov 2026 16:42:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:055ad34c633ef4518bd41b73677a9548911e227ea932de3fccfcc7c8db184ead`  
-		Last Modified: Wed, 18 Nov 2026 16:42:57 GMT  
-		Size: 219.7 MB (219673362 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:21-jdk-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:88b8369bcd4f4f08732c61800834bf936a5f95f91c26167cca7d02218c83071b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **523.7 KB (523699 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0587e0c72d19299e61608567e36b33f18e7a3d08029bc85faa3becdd95249ab9`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e2e956db6e86f489bc550d4ba23a7509945c004c3953f1b0a29c55b534a9969b`  
-		Last Modified: Wed, 18 Nov 2026 16:42:53 GMT  
-		Size: 516.1 KB (516068 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:f8cb6d39de50991c0a80fd1d5555c1fa0f0e97162a65f671646dcb470640d0f5`  
-		Last Modified: Wed, 18 Nov 2026 16:42:53 GMT  
-		Size: 7.6 KB (7631 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:21-jdk-alpine-3.22`
 
 ```console
@@ -6098,6 +6142,10 @@ $ docker pull sapmachine@sha256:3809c1ab9668190bd97a90a7c31694ef3f5fa285697a5149
 		Last Modified: Wed, 18 Nov 2026 16:42:21 GMT  
 		Size: 7.6 KB (7633 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21-jdk-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21-jdk-headless`
 
@@ -6939,6 +6987,10 @@ $ docker pull sapmachine@sha256:c59b8edaa91400f84b84b379f81b5761f6e1a7f7911200a8
 		Size: 11.1 KB (11058 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21-jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21-jdk-headless-ubuntu-jammy`
 
 ```console
@@ -7358,6 +7410,10 @@ $ docker pull sapmachine@sha256:c59b8edaa91400f84b84b379f81b5761f6e1a7f7911200a8
 		Last Modified: Wed, 02 Dec 2026 06:35:15 GMT  
 		Size: 11.1 KB (11058 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21-jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21-jdk-ubuntu`
 
@@ -7989,6 +8045,10 @@ $ docker pull sapmachine@sha256:93c4558b68839a40fe09d0c6f91915733b085a6b6e62c317
 		Size: 13.5 KB (13495 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21-jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21-jdk-ubuntu-jammy`
 
 ```console
@@ -8409,6 +8469,10 @@ $ docker pull sapmachine@sha256:93c4558b68839a40fe09d0c6f91915733b085a6b6e62c317
 		Size: 13.5 KB (13495 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21-jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21-jre`
 
 ```console
@@ -8689,76 +8753,6 @@ $ docker pull sapmachine@sha256:e5bf6299693757dfc9ea6ebbf05d218a30133c6f576f832f
 		Size: 7.6 KB (7624 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:21-jre-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:9a91ff458f25802f04948f1fa48c03a49036640927ef3321092be597c62717ea
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:21-jre-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:6abf568af2cf2fe8ad9b522f97e106031fe5d45ca5c910ccf04b2f7d21d652a6
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **66.2 MB (66226919 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e1b14039bc5acd65099018ce366326fee678671ffcc4b0c023b9a672fde6e9b9`
--	Default Command: `["sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:42:29 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-21-jre=21.0.13.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:42:29 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-21-sapmachine-jre
-# Wed, 18 Nov 2026 16:42:29 GMT
-CMD ["sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:527cb201648fb20ed828ec116d4074c3b414bd188153d11df955513c5d9f5fa3`  
-		Last Modified: Wed, 18 Nov 2026 16:42:41 GMT  
-		Size: 62.6 MB (62601517 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:21-jre-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:3c6b2cd1e60b82d47b91c1185aa541637be572f40392604ddf1055daaa4fce4e
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **435.2 KB (435163 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bb7fe6f362cc12d14658150224ad6e30637c0495365dbd80fca3564aefa3d879`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:12409ed07f89fae56d57a3403263db69e9dd465cf17af76f43da60766556862d`  
-		Last Modified: Wed, 18 Nov 2026 16:42:39 GMT  
-		Size: 428.2 KB (428193 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a67c7919840fd6353707a9a4d80079d7260655ec1c3e028233095a5b6b5b3c9b`  
-		Last Modified: Wed, 18 Nov 2026 16:42:39 GMT  
-		Size: 7.0 KB (6970 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:21-jre-alpine-3.22`
 
 ```console
@@ -8968,6 +8962,10 @@ $ docker pull sapmachine@sha256:cf0e8ea16e83e3cd681a282508a2613b258ab6c892220953
 		Last Modified: Wed, 18 Nov 2026 16:42:09 GMT  
 		Size: 7.0 KB (6970 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21-jre-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21-jre-headless`
 
@@ -9809,6 +9807,10 @@ $ docker pull sapmachine@sha256:99f984a628f20c1bcf2361cf163fcb52e2902ac2f9074d3a
 		Size: 11.1 KB (11053 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21-jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21-jre-headless-ubuntu-jammy`
 
 ```console
@@ -10228,6 +10230,10 @@ $ docker pull sapmachine@sha256:99f984a628f20c1bcf2361cf163fcb52e2902ac2f9074d3a
 		Last Modified: Wed, 02 Dec 2026 06:33:20 GMT  
 		Size: 11.1 KB (11053 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21-jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21-jre-ubuntu`
 
@@ -10859,6 +10865,10 @@ $ docker pull sapmachine@sha256:33cf18de1b196cde683a363f183ab074b1bd3d49c1fa1de0
 		Size: 10.9 KB (10870 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21-jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21-jre-ubuntu-jammy`
 
 ```console
@@ -11278,6 +11288,10 @@ $ docker pull sapmachine@sha256:33cf18de1b196cde683a363f183ab074b1bd3d49c1fa1de0
 		Last Modified: Wed, 02 Dec 2026 06:33:25 GMT  
 		Size: 10.9 KB (10870 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21-jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21-ubuntu`
 
@@ -11909,6 +11923,10 @@ $ docker pull sapmachine@sha256:93c4558b68839a40fe09d0c6f91915733b085a6b6e62c317
 		Size: 13.5 KB (13495 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21-ubuntu-jammy`
 
 ```console
@@ -12329,6 +12347,10 @@ $ docker pull sapmachine@sha256:93c4558b68839a40fe09d0c6f91915733b085a6b6e62c317
 		Size: 13.5 KB (13495 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21.0.13.1`
 
 ```console
@@ -12609,76 +12631,6 @@ $ docker pull sapmachine@sha256:8f0f2b766d1b4a64435c6f58eb0228cf7489453356fbcd6a
 		Size: 8.9 KB (8925 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:21.0.13.1-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:611acbddc5cdf4bcf85fc247196ef2d000490c408f549b687ddd8733d20f85cd
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:21.0.13.1-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:44c2ba81f4b719237326898c90ad7810e630fe7166e97677b06b43750bb5a6ee
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **223.3 MB (223298764 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e6837728b9018ad235e73cdbbcdb6f3786200b00b1cdd628a5e8fb32ba81d58`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:42:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-21-jdk=21.0.13.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:42:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-21-sapmachine-jdk
-# Wed, 18 Nov 2026 16:42:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:055ad34c633ef4518bd41b73677a9548911e227ea932de3fccfcc7c8db184ead`  
-		Last Modified: Wed, 18 Nov 2026 16:42:57 GMT  
-		Size: 219.7 MB (219673362 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:21.0.13.1-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:88b8369bcd4f4f08732c61800834bf936a5f95f91c26167cca7d02218c83071b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **523.7 KB (523699 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0587e0c72d19299e61608567e36b33f18e7a3d08029bc85faa3becdd95249ab9`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e2e956db6e86f489bc550d4ba23a7509945c004c3953f1b0a29c55b534a9969b`  
-		Last Modified: Wed, 18 Nov 2026 16:42:53 GMT  
-		Size: 516.1 KB (516068 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:f8cb6d39de50991c0a80fd1d5555c1fa0f0e97162a65f671646dcb470640d0f5`  
-		Last Modified: Wed, 18 Nov 2026 16:42:53 GMT  
-		Size: 7.6 KB (7631 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:21.0.13.1-alpine-3.22`
 
 ```console
@@ -12888,6 +12840,10 @@ $ docker pull sapmachine@sha256:3809c1ab9668190bd97a90a7c31694ef3f5fa285697a5149
 		Last Modified: Wed, 18 Nov 2026 16:42:21 GMT  
 		Size: 7.6 KB (7633 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21.0.13.1-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21.0.13.1-jdk`
 
@@ -13169,76 +13125,6 @@ $ docker pull sapmachine@sha256:8f0f2b766d1b4a64435c6f58eb0228cf7489453356fbcd6a
 		Size: 8.9 KB (8925 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:21.0.13.1-jdk-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:611acbddc5cdf4bcf85fc247196ef2d000490c408f549b687ddd8733d20f85cd
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:21.0.13.1-jdk-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:44c2ba81f4b719237326898c90ad7810e630fe7166e97677b06b43750bb5a6ee
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **223.3 MB (223298764 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e6837728b9018ad235e73cdbbcdb6f3786200b00b1cdd628a5e8fb32ba81d58`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:42:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-21-jdk=21.0.13.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:42:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-21-sapmachine-jdk
-# Wed, 18 Nov 2026 16:42:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:055ad34c633ef4518bd41b73677a9548911e227ea932de3fccfcc7c8db184ead`  
-		Last Modified: Wed, 18 Nov 2026 16:42:57 GMT  
-		Size: 219.7 MB (219673362 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:21.0.13.1-jdk-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:88b8369bcd4f4f08732c61800834bf936a5f95f91c26167cca7d02218c83071b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **523.7 KB (523699 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0587e0c72d19299e61608567e36b33f18e7a3d08029bc85faa3becdd95249ab9`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e2e956db6e86f489bc550d4ba23a7509945c004c3953f1b0a29c55b534a9969b`  
-		Last Modified: Wed, 18 Nov 2026 16:42:53 GMT  
-		Size: 516.1 KB (516068 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:f8cb6d39de50991c0a80fd1d5555c1fa0f0e97162a65f671646dcb470640d0f5`  
-		Last Modified: Wed, 18 Nov 2026 16:42:53 GMT  
-		Size: 7.6 KB (7631 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:21.0.13.1-jdk-alpine-3.22`
 
 ```console
@@ -13448,6 +13334,10 @@ $ docker pull sapmachine@sha256:3809c1ab9668190bd97a90a7c31694ef3f5fa285697a5149
 		Last Modified: Wed, 18 Nov 2026 16:42:21 GMT  
 		Size: 7.6 KB (7633 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21.0.13.1-jdk-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21.0.13.1-jdk-headless`
 
@@ -14289,6 +14179,10 @@ $ docker pull sapmachine@sha256:c59b8edaa91400f84b84b379f81b5761f6e1a7f7911200a8
 		Size: 11.1 KB (11058 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21.0.13.1-jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21.0.13.1-jdk-headless-ubuntu-jammy`
 
 ```console
@@ -14708,6 +14602,10 @@ $ docker pull sapmachine@sha256:c59b8edaa91400f84b84b379f81b5761f6e1a7f7911200a8
 		Last Modified: Wed, 02 Dec 2026 06:35:15 GMT  
 		Size: 11.1 KB (11058 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21.0.13.1-jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21.0.13.1-jdk-ubuntu`
 
@@ -15339,6 +15237,10 @@ $ docker pull sapmachine@sha256:93c4558b68839a40fe09d0c6f91915733b085a6b6e62c317
 		Size: 13.5 KB (13495 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21.0.13.1-jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21.0.13.1-jdk-ubuntu-jammy`
 
 ```console
@@ -15759,6 +15661,10 @@ $ docker pull sapmachine@sha256:93c4558b68839a40fe09d0c6f91915733b085a6b6e62c317
 		Size: 13.5 KB (13495 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21.0.13.1-jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21.0.13.1-jre`
 
 ```console
@@ -16039,76 +15945,6 @@ $ docker pull sapmachine@sha256:e5bf6299693757dfc9ea6ebbf05d218a30133c6f576f832f
 		Size: 7.6 KB (7624 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:21.0.13.1-jre-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:9a91ff458f25802f04948f1fa48c03a49036640927ef3321092be597c62717ea
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:21.0.13.1-jre-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:6abf568af2cf2fe8ad9b522f97e106031fe5d45ca5c910ccf04b2f7d21d652a6
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **66.2 MB (66226919 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e1b14039bc5acd65099018ce366326fee678671ffcc4b0c023b9a672fde6e9b9`
--	Default Command: `["sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:42:29 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-21-jre=21.0.13.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:42:29 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-21-sapmachine-jre
-# Wed, 18 Nov 2026 16:42:29 GMT
-CMD ["sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:527cb201648fb20ed828ec116d4074c3b414bd188153d11df955513c5d9f5fa3`  
-		Last Modified: Wed, 18 Nov 2026 16:42:41 GMT  
-		Size: 62.6 MB (62601517 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:21.0.13.1-jre-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:3c6b2cd1e60b82d47b91c1185aa541637be572f40392604ddf1055daaa4fce4e
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **435.2 KB (435163 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bb7fe6f362cc12d14658150224ad6e30637c0495365dbd80fca3564aefa3d879`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:12409ed07f89fae56d57a3403263db69e9dd465cf17af76f43da60766556862d`  
-		Last Modified: Wed, 18 Nov 2026 16:42:39 GMT  
-		Size: 428.2 KB (428193 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a67c7919840fd6353707a9a4d80079d7260655ec1c3e028233095a5b6b5b3c9b`  
-		Last Modified: Wed, 18 Nov 2026 16:42:39 GMT  
-		Size: 7.0 KB (6970 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:21.0.13.1-jre-alpine-3.22`
 
 ```console
@@ -16318,6 +16154,10 @@ $ docker pull sapmachine@sha256:cf0e8ea16e83e3cd681a282508a2613b258ab6c892220953
 		Last Modified: Wed, 18 Nov 2026 16:42:09 GMT  
 		Size: 7.0 KB (6970 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21.0.13.1-jre-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21.0.13.1-jre-headless`
 
@@ -17159,6 +16999,10 @@ $ docker pull sapmachine@sha256:99f984a628f20c1bcf2361cf163fcb52e2902ac2f9074d3a
 		Size: 11.1 KB (11053 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21.0.13.1-jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21.0.13.1-jre-headless-ubuntu-jammy`
 
 ```console
@@ -17578,6 +17422,10 @@ $ docker pull sapmachine@sha256:99f984a628f20c1bcf2361cf163fcb52e2902ac2f9074d3a
 		Last Modified: Wed, 02 Dec 2026 06:33:20 GMT  
 		Size: 11.1 KB (11053 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21.0.13.1-jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21.0.13.1-jre-ubuntu`
 
@@ -18209,6 +18057,10 @@ $ docker pull sapmachine@sha256:33cf18de1b196cde683a363f183ab074b1bd3d49c1fa1de0
 		Size: 10.9 KB (10870 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21.0.13.1-jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21.0.13.1-jre-ubuntu-jammy`
 
 ```console
@@ -18628,6 +18480,10 @@ $ docker pull sapmachine@sha256:33cf18de1b196cde683a363f183ab074b1bd3d49c1fa1de0
 		Last Modified: Wed, 02 Dec 2026 06:33:25 GMT  
 		Size: 10.9 KB (10870 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:21.0.13.1-jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:21.0.13.1-ubuntu`
 
@@ -19259,6 +19115,10 @@ $ docker pull sapmachine@sha256:93c4558b68839a40fe09d0c6f91915733b085a6b6e62c317
 		Size: 13.5 KB (13495 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21.0.13.1-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:21.0.13.1-ubuntu-jammy`
 
 ```console
@@ -19679,6 +19539,10 @@ $ docker pull sapmachine@sha256:93c4558b68839a40fe09d0c6f91915733b085a6b6e62c317
 		Size: 13.5 KB (13495 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:21.0.13.1-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25`
 
 ```console
@@ -19959,76 +19823,6 @@ $ docker pull sapmachine@sha256:177bb214ed621d17890557badf9ffeb7908e1ac4ae207fec
 		Size: 10.2 KB (10207 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:25-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:81565ac5cbcb9a8d033982b5446b88eaff8b12ac0fe7de1e54dea6066ffe372a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:25-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:ba960286957375fc7ab56e372aa052aee51dec91efa4ff02d35a432e90305678
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.3 MB (141321090 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:240b9f6a268f5b3fe572c3cfca8f418b9ce4de3ad4f3cdef2af3fc0926e5be11`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jdk=25.0.5.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bd908e450c55d2513e7a61779db6b90b7fa016b58f4959e417e7495c4be3d68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:51 GMT  
-		Size: 137.7 MB (137695688 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:25-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:a78288c2557167f1798b118c7026267634f463d303b0abbdb1e3bac17662bb03
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **468.5 KB (468459 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b5c74bed8b40e416969001e03f7bd1d2f38839f139d105148914f15aa97eba48`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:69b078055bb14ddaaabc06b4f870fc6f58f594818555aaf8e46f865b2b9d6fed`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 460.2 KB (460175 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:89a8c81b601f34bb90b5237593c7d9ddaad8de25f5565ffb7591c3a225a01a68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 8.3 KB (8284 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:25-alpine-3.22`
 
 ```console
@@ -20238,6 +20032,10 @@ $ docker pull sapmachine@sha256:1d35b2fe2f6f5e485df69e4b9b6ae025976b290870ae3476
 		Last Modified: Wed, 18 Nov 2026 16:41:30 GMT  
 		Size: 8.3 KB (8284 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25-jdk`
 
@@ -20519,76 +20317,6 @@ $ docker pull sapmachine@sha256:177bb214ed621d17890557badf9ffeb7908e1ac4ae207fec
 		Size: 10.2 KB (10207 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:25-jdk-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:81565ac5cbcb9a8d033982b5446b88eaff8b12ac0fe7de1e54dea6066ffe372a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:25-jdk-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:ba960286957375fc7ab56e372aa052aee51dec91efa4ff02d35a432e90305678
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.3 MB (141321090 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:240b9f6a268f5b3fe572c3cfca8f418b9ce4de3ad4f3cdef2af3fc0926e5be11`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jdk=25.0.5.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bd908e450c55d2513e7a61779db6b90b7fa016b58f4959e417e7495c4be3d68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:51 GMT  
-		Size: 137.7 MB (137695688 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:25-jdk-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:a78288c2557167f1798b118c7026267634f463d303b0abbdb1e3bac17662bb03
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **468.5 KB (468459 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b5c74bed8b40e416969001e03f7bd1d2f38839f139d105148914f15aa97eba48`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:69b078055bb14ddaaabc06b4f870fc6f58f594818555aaf8e46f865b2b9d6fed`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 460.2 KB (460175 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:89a8c81b601f34bb90b5237593c7d9ddaad8de25f5565ffb7591c3a225a01a68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 8.3 KB (8284 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:25-jdk-alpine-3.22`
 
 ```console
@@ -20798,6 +20526,10 @@ $ docker pull sapmachine@sha256:1d35b2fe2f6f5e485df69e4b9b6ae025976b290870ae3476
 		Last Modified: Wed, 18 Nov 2026 16:41:30 GMT  
 		Size: 8.3 KB (8284 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25-jdk-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25-jdk-headless`
 
@@ -21639,6 +21371,10 @@ $ docker pull sapmachine@sha256:2cf63e2e0e534fac544c6e514927a6b8ccc01712ceac3333
 		Size: 12.1 KB (12107 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25-jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25-jdk-headless-ubuntu-jammy`
 
 ```console
@@ -22058,6 +21794,10 @@ $ docker pull sapmachine@sha256:2cf63e2e0e534fac544c6e514927a6b8ccc01712ceac3333
 		Last Modified: Wed, 02 Dec 2026 06:31:41 GMT  
 		Size: 12.1 KB (12107 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25-jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25-jdk-ubuntu`
 
@@ -22689,6 +22429,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25-jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25-jdk-ubuntu-jammy`
 
 ```console
@@ -23109,6 +22853,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25-jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25-jre`
 
 ```console
@@ -23389,76 +23137,6 @@ $ docker pull sapmachine@sha256:e9fd95604f3d516d1d7ab6c107a488f391573ddd37fd735c
 		Size: 8.3 KB (8273 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:25-jre-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:d837c2cbd7b88e9aed041a2024509527159879a3ca3be5b3af100c42ae0947df
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:25-jre-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:d43fd93195094ac9eb30ffa263147f0572a094df6585398f06bba9812011309f
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.4 MB (63444366 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b316caf81bdb14e4713db36ac8f37bba21d9282a0d647d2a5da9b47dcbebe65d`
--	Default Command: `["sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:32 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jre=25.0.5.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:32 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jre
-# Wed, 18 Nov 2026 16:41:32 GMT
-CMD ["sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59d14698fe8627495d95cfc1c8492a7d3af78b7181853384415073fd9c978346`  
-		Last Modified: Wed, 18 Nov 2026 16:41:45 GMT  
-		Size: 59.8 MB (59818964 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:25-jre-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:501c536077374b66df03767e468b2dfc0fadc503ee6743076f55c3f08025fbed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **440.4 KB (440377 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1fbea35e254011d551eb9f1d05231211dddf9dfd79cbf7eaedd0eb0b80eea6d2`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:953828c5feeabf0f08931acc81e055dfa4147c15225888162964c3df95d4e301`  
-		Last Modified: Wed, 18 Nov 2026 16:41:43 GMT  
-		Size: 433.1 KB (433078 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:8926764e9ac24ad25fc5eb6588278d13439451dfcea0a290fdd2a0a6753b481e`  
-		Last Modified: Wed, 18 Nov 2026 16:41:43 GMT  
-		Size: 7.3 KB (7299 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:25-jre-alpine-3.22`
 
 ```console
@@ -23668,6 +23346,10 @@ $ docker pull sapmachine@sha256:91b065e6ae6177643de0589b064fd14409b5906a75d51dd0
 		Last Modified: Wed, 18 Nov 2026 16:41:18 GMT  
 		Size: 7.3 KB (7299 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25-jre-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25-jre-headless`
 
@@ -24509,6 +24191,10 @@ $ docker pull sapmachine@sha256:f3eb6d13bffc62321656fd3f54f2645f7a862ce17a9cf60a
 		Size: 12.1 KB (12106 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25-jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25-jre-headless-ubuntu-jammy`
 
 ```console
@@ -24928,6 +24614,10 @@ $ docker pull sapmachine@sha256:f3eb6d13bffc62321656fd3f54f2645f7a862ce17a9cf60a
 		Last Modified: Wed, 02 Dec 2026 06:30:01 GMT  
 		Size: 12.1 KB (12106 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25-jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25-jre-ubuntu`
 
@@ -25559,6 +25249,10 @@ $ docker pull sapmachine@sha256:f611328e6be2648e873703eac2c8aa53537611dcfe07b26f
 		Size: 11.9 KB (11867 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25-jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25-jre-ubuntu-jammy`
 
 ```console
@@ -25978,6 +25672,10 @@ $ docker pull sapmachine@sha256:f611328e6be2648e873703eac2c8aa53537611dcfe07b26f
 		Last Modified: Wed, 02 Dec 2026 06:30:04 GMT  
 		Size: 11.9 KB (11867 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25-jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25-ubuntu`
 
@@ -26609,6 +26307,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25-ubuntu-jammy`
 
 ```console
@@ -27029,6 +26731,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25.0.5.1`
 
 ```console
@@ -27309,76 +27015,6 @@ $ docker pull sapmachine@sha256:177bb214ed621d17890557badf9ffeb7908e1ac4ae207fec
 		Size: 10.2 KB (10207 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:25.0.5.1-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:81565ac5cbcb9a8d033982b5446b88eaff8b12ac0fe7de1e54dea6066ffe372a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:25.0.5.1-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:ba960286957375fc7ab56e372aa052aee51dec91efa4ff02d35a432e90305678
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.3 MB (141321090 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:240b9f6a268f5b3fe572c3cfca8f418b9ce4de3ad4f3cdef2af3fc0926e5be11`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jdk=25.0.5.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bd908e450c55d2513e7a61779db6b90b7fa016b58f4959e417e7495c4be3d68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:51 GMT  
-		Size: 137.7 MB (137695688 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:25.0.5.1-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:a78288c2557167f1798b118c7026267634f463d303b0abbdb1e3bac17662bb03
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **468.5 KB (468459 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b5c74bed8b40e416969001e03f7bd1d2f38839f139d105148914f15aa97eba48`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:69b078055bb14ddaaabc06b4f870fc6f58f594818555aaf8e46f865b2b9d6fed`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 460.2 KB (460175 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:89a8c81b601f34bb90b5237593c7d9ddaad8de25f5565ffb7591c3a225a01a68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 8.3 KB (8284 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:25.0.5.1-alpine-3.22`
 
 ```console
@@ -27588,6 +27224,10 @@ $ docker pull sapmachine@sha256:1d35b2fe2f6f5e485df69e4b9b6ae025976b290870ae3476
 		Last Modified: Wed, 18 Nov 2026 16:41:30 GMT  
 		Size: 8.3 KB (8284 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25.0.5.1-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25.0.5.1-jdk`
 
@@ -27869,76 +27509,6 @@ $ docker pull sapmachine@sha256:177bb214ed621d17890557badf9ffeb7908e1ac4ae207fec
 		Size: 10.2 KB (10207 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:25.0.5.1-jdk-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:81565ac5cbcb9a8d033982b5446b88eaff8b12ac0fe7de1e54dea6066ffe372a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:25.0.5.1-jdk-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:ba960286957375fc7ab56e372aa052aee51dec91efa4ff02d35a432e90305678
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.3 MB (141321090 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:240b9f6a268f5b3fe572c3cfca8f418b9ce4de3ad4f3cdef2af3fc0926e5be11`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jdk=25.0.5.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bd908e450c55d2513e7a61779db6b90b7fa016b58f4959e417e7495c4be3d68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:51 GMT  
-		Size: 137.7 MB (137695688 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:25.0.5.1-jdk-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:a78288c2557167f1798b118c7026267634f463d303b0abbdb1e3bac17662bb03
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **468.5 KB (468459 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b5c74bed8b40e416969001e03f7bd1d2f38839f139d105148914f15aa97eba48`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:69b078055bb14ddaaabc06b4f870fc6f58f594818555aaf8e46f865b2b9d6fed`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 460.2 KB (460175 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:89a8c81b601f34bb90b5237593c7d9ddaad8de25f5565ffb7591c3a225a01a68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 8.3 KB (8284 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:25.0.5.1-jdk-alpine-3.22`
 
 ```console
@@ -28148,6 +27718,10 @@ $ docker pull sapmachine@sha256:1d35b2fe2f6f5e485df69e4b9b6ae025976b290870ae3476
 		Last Modified: Wed, 18 Nov 2026 16:41:30 GMT  
 		Size: 8.3 KB (8284 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25.0.5.1-jdk-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25.0.5.1-jdk-headless`
 
@@ -28989,6 +28563,10 @@ $ docker pull sapmachine@sha256:2cf63e2e0e534fac544c6e514927a6b8ccc01712ceac3333
 		Size: 12.1 KB (12107 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25.0.5.1-jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25.0.5.1-jdk-headless-ubuntu-jammy`
 
 ```console
@@ -29408,6 +28986,10 @@ $ docker pull sapmachine@sha256:2cf63e2e0e534fac544c6e514927a6b8ccc01712ceac3333
 		Last Modified: Wed, 02 Dec 2026 06:31:41 GMT  
 		Size: 12.1 KB (12107 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25.0.5.1-jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25.0.5.1-jdk-ubuntu`
 
@@ -30039,6 +29621,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25.0.5.1-jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25.0.5.1-jdk-ubuntu-jammy`
 
 ```console
@@ -30459,6 +30045,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25.0.5.1-jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25.0.5.1-jre`
 
 ```console
@@ -30739,76 +30329,6 @@ $ docker pull sapmachine@sha256:e9fd95604f3d516d1d7ab6c107a488f391573ddd37fd735c
 		Size: 8.3 KB (8273 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:25.0.5.1-jre-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:d837c2cbd7b88e9aed041a2024509527159879a3ca3be5b3af100c42ae0947df
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:25.0.5.1-jre-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:d43fd93195094ac9eb30ffa263147f0572a094df6585398f06bba9812011309f
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.4 MB (63444366 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b316caf81bdb14e4713db36ac8f37bba21d9282a0d647d2a5da9b47dcbebe65d`
--	Default Command: `["sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:32 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jre=25.0.5.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:32 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jre
-# Wed, 18 Nov 2026 16:41:32 GMT
-CMD ["sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59d14698fe8627495d95cfc1c8492a7d3af78b7181853384415073fd9c978346`  
-		Last Modified: Wed, 18 Nov 2026 16:41:45 GMT  
-		Size: 59.8 MB (59818964 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:25.0.5.1-jre-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:501c536077374b66df03767e468b2dfc0fadc503ee6743076f55c3f08025fbed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **440.4 KB (440377 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1fbea35e254011d551eb9f1d05231211dddf9dfd79cbf7eaedd0eb0b80eea6d2`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:953828c5feeabf0f08931acc81e055dfa4147c15225888162964c3df95d4e301`  
-		Last Modified: Wed, 18 Nov 2026 16:41:43 GMT  
-		Size: 433.1 KB (433078 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:8926764e9ac24ad25fc5eb6588278d13439451dfcea0a290fdd2a0a6753b481e`  
-		Last Modified: Wed, 18 Nov 2026 16:41:43 GMT  
-		Size: 7.3 KB (7299 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:25.0.5.1-jre-alpine-3.22`
 
 ```console
@@ -31018,6 +30538,10 @@ $ docker pull sapmachine@sha256:91b065e6ae6177643de0589b064fd14409b5906a75d51dd0
 		Last Modified: Wed, 18 Nov 2026 16:41:18 GMT  
 		Size: 7.3 KB (7299 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25.0.5.1-jre-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25.0.5.1-jre-headless`
 
@@ -31859,6 +31383,10 @@ $ docker pull sapmachine@sha256:f3eb6d13bffc62321656fd3f54f2645f7a862ce17a9cf60a
 		Size: 12.1 KB (12106 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25.0.5.1-jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25.0.5.1-jre-headless-ubuntu-jammy`
 
 ```console
@@ -32278,6 +31806,10 @@ $ docker pull sapmachine@sha256:f3eb6d13bffc62321656fd3f54f2645f7a862ce17a9cf60a
 		Last Modified: Wed, 02 Dec 2026 06:30:01 GMT  
 		Size: 12.1 KB (12106 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25.0.5.1-jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25.0.5.1-jre-ubuntu`
 
@@ -32909,6 +32441,10 @@ $ docker pull sapmachine@sha256:f611328e6be2648e873703eac2c8aa53537611dcfe07b26f
 		Size: 11.9 KB (11867 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25.0.5.1-jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25.0.5.1-jre-ubuntu-jammy`
 
 ```console
@@ -33328,6 +32864,10 @@ $ docker pull sapmachine@sha256:f611328e6be2648e873703eac2c8aa53537611dcfe07b26f
 		Last Modified: Wed, 02 Dec 2026 06:30:04 GMT  
 		Size: 11.9 KB (11867 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:25.0.5.1-jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:25.0.5.1-ubuntu`
 
@@ -33959,6 +33499,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25.0.5.1-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:25.0.5.1-ubuntu-jammy`
 
 ```console
@@ -34379,6 +33923,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:25.0.5.1-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27`
 
 ```console
@@ -34659,76 +34207,6 @@ $ docker pull sapmachine@sha256:486c0987108df2ab45602bcb737cccc1617d9f4f798808a8
 		Size: 10.2 KB (10176 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:27-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:20841c8be65db58940d658b8fa547f31915a1298f95894b12f6d04b2ac90552a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:27-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:dd0e609ac740235c88cfb7e53fe546c7a38449d7b6a61449bb91e49a29e1d942
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.5 MB (142513288 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6c84fd46f2aea56f84d3ee6d1e38ebf84945e3fcea10cca79fae87f2b4e4c5ef`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:04 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-27-jdk=27.0.1.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:04 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-27-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:04 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:074d680a2ae9c296bd410de1ab59ecb3400113e08df43e4ba60dfc82ab5ad676`  
-		Last Modified: Wed, 18 Nov 2026 16:41:20 GMT  
-		Size: 138.9 MB (138887886 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:27-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:3b10249ac4df61441994edac85269467872698c279844f71258f22808b8e3f5d
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **465.0 KB (465043 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:099f8e4bd6ad92628b930ec0d99b1d6258fe0d5bcf4abab0d1fd048da47b846c`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e511a2e1da5074dab2e391cc4e9903af211c3856f2c15753d6e46b75677a2fb4`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 456.8 KB (456775 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a81c59d221e985f3c9bfe7c8120d06e9abe51a813b0d986607cb452a9dc1e871`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 8.3 KB (8268 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:27-alpine-3.22`
 
 ```console
@@ -34938,6 +34416,10 @@ $ docker pull sapmachine@sha256:d19d0cc6b02f5bc8ec8bf6eac6ee5e9102cffd3a654b39df
 		Last Modified: Wed, 18 Nov 2026 16:39:50 GMT  
 		Size: 8.3 KB (8268 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27-jdk`
 
@@ -35219,76 +34701,6 @@ $ docker pull sapmachine@sha256:486c0987108df2ab45602bcb737cccc1617d9f4f798808a8
 		Size: 10.2 KB (10176 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:27-jdk-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:20841c8be65db58940d658b8fa547f31915a1298f95894b12f6d04b2ac90552a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:27-jdk-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:dd0e609ac740235c88cfb7e53fe546c7a38449d7b6a61449bb91e49a29e1d942
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.5 MB (142513288 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6c84fd46f2aea56f84d3ee6d1e38ebf84945e3fcea10cca79fae87f2b4e4c5ef`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:04 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-27-jdk=27.0.1.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:04 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-27-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:04 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:074d680a2ae9c296bd410de1ab59ecb3400113e08df43e4ba60dfc82ab5ad676`  
-		Last Modified: Wed, 18 Nov 2026 16:41:20 GMT  
-		Size: 138.9 MB (138887886 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:27-jdk-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:3b10249ac4df61441994edac85269467872698c279844f71258f22808b8e3f5d
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **465.0 KB (465043 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:099f8e4bd6ad92628b930ec0d99b1d6258fe0d5bcf4abab0d1fd048da47b846c`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e511a2e1da5074dab2e391cc4e9903af211c3856f2c15753d6e46b75677a2fb4`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 456.8 KB (456775 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a81c59d221e985f3c9bfe7c8120d06e9abe51a813b0d986607cb452a9dc1e871`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 8.3 KB (8268 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:27-jdk-alpine-3.22`
 
 ```console
@@ -35498,6 +34910,10 @@ $ docker pull sapmachine@sha256:d19d0cc6b02f5bc8ec8bf6eac6ee5e9102cffd3a654b39df
 		Last Modified: Wed, 18 Nov 2026 16:39:50 GMT  
 		Size: 8.3 KB (8268 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27-jdk-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27-jdk-headless`
 
@@ -36339,6 +35755,10 @@ $ docker pull sapmachine@sha256:fbbe06f7888c3224c300fea26dc38b0ea37cc7675f656633
 		Size: 12.4 KB (12407 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27-jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27-jdk-headless-ubuntu-jammy`
 
 ```console
@@ -36758,6 +36178,10 @@ $ docker pull sapmachine@sha256:fbbe06f7888c3224c300fea26dc38b0ea37cc7675f656633
 		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
 		Size: 12.4 KB (12407 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27-jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27-jdk-ubuntu`
 
@@ -37389,6 +36813,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27-jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27-jdk-ubuntu-jammy`
 
 ```console
@@ -37809,6 +37237,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27-jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27-jre`
 
 ```console
@@ -38089,76 +37521,6 @@ $ docker pull sapmachine@sha256:2249c6365f41b377fb057ab0148c19d98e53fd269228a240
 		Size: 8.3 KB (8257 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:27-jre-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:7f01c1c39f1263abcc5c028a4e9b09bf4624e7a09298b545571f120b6a9e0f22
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:27-jre-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:77d08a40564447003ccfeeb7a4b08e99ffa0d96ce12a1e56de1b4ab4be0f5045
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.7 MB (63688414 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44f5bce2631beb02efeb5f3087eae4c4a448d8c219fafc5f4dec96ee73bfdf07`
--	Default Command: `["sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:00 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-27-jre=27.0.1.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:00 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-27-sapmachine-jre
-# Wed, 18 Nov 2026 16:41:00 GMT
-CMD ["sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aa200c492666c28902ae3a906687a8ea6487cbc06fba33c27bdff825bf4db1a`  
-		Last Modified: Wed, 18 Nov 2026 16:41:12 GMT  
-		Size: 60.1 MB (60063012 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:27-jre-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:9d19c08da5b1437e9683fd83a8fbb12e09792fb34eb13704ba6c7577d521a9c6
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **438.3 KB (438275 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07fc67e4be5e85c1a84f138bfcb4108facc198ecbf090bddf2db15c5f39f99ef`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:a258bdc7ccf052b41aa73ad750a83763c6b89230334624acf0a295c07818fbf5`  
-		Last Modified: Wed, 18 Nov 2026 16:41:11 GMT  
-		Size: 431.0 KB (430984 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:292638cc5f97a957f8d3993fcb9528483c5af05ee6c8fee657f78f1d23d90de3`  
-		Last Modified: Wed, 18 Nov 2026 16:41:10 GMT  
-		Size: 7.3 KB (7291 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:27-jre-alpine-3.22`
 
 ```console
@@ -38368,6 +37730,10 @@ $ docker pull sapmachine@sha256:2c92b0edf63581496dbe4d2834af090d3dfb4c10d64cd102
 		Last Modified: Wed, 18 Nov 2026 16:39:35 GMT  
 		Size: 7.3 KB (7291 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27-jre-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27-jre-headless`
 
@@ -39209,6 +38575,10 @@ $ docker pull sapmachine@sha256:cbe6f1a3ca741ca024d6ebab83cb428ce5b2ea08276c5bd0
 		Size: 12.4 KB (12406 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27-jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27-jre-headless-ubuntu-jammy`
 
 ```console
@@ -39628,6 +38998,10 @@ $ docker pull sapmachine@sha256:cbe6f1a3ca741ca024d6ebab83cb428ce5b2ea08276c5bd0
 		Last Modified: Wed, 02 Dec 2026 06:26:33 GMT  
 		Size: 12.4 KB (12406 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27-jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27-jre-ubuntu`
 
@@ -40259,6 +39633,10 @@ $ docker pull sapmachine@sha256:dd7cf6d79b7f59c9d7dfc774fd877ee2a3afa3f436ff6763
 		Size: 12.2 KB (12150 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27-jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27-jre-ubuntu-jammy`
 
 ```console
@@ -40678,6 +40056,10 @@ $ docker pull sapmachine@sha256:dd7cf6d79b7f59c9d7dfc774fd877ee2a3afa3f436ff6763
 		Last Modified: Wed, 02 Dec 2026 06:26:33 GMT  
 		Size: 12.2 KB (12150 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27-jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27-ubuntu`
 
@@ -41309,6 +40691,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27-ubuntu-jammy`
 
 ```console
@@ -41729,6 +41115,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27.0.1.1`
 
 ```console
@@ -42009,76 +41399,6 @@ $ docker pull sapmachine@sha256:486c0987108df2ab45602bcb737cccc1617d9f4f798808a8
 		Size: 10.2 KB (10176 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:27.0.1.1-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:20841c8be65db58940d658b8fa547f31915a1298f95894b12f6d04b2ac90552a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:27.0.1.1-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:dd0e609ac740235c88cfb7e53fe546c7a38449d7b6a61449bb91e49a29e1d942
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.5 MB (142513288 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6c84fd46f2aea56f84d3ee6d1e38ebf84945e3fcea10cca79fae87f2b4e4c5ef`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:04 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-27-jdk=27.0.1.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:04 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-27-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:04 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:074d680a2ae9c296bd410de1ab59ecb3400113e08df43e4ba60dfc82ab5ad676`  
-		Last Modified: Wed, 18 Nov 2026 16:41:20 GMT  
-		Size: 138.9 MB (138887886 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:27.0.1.1-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:3b10249ac4df61441994edac85269467872698c279844f71258f22808b8e3f5d
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **465.0 KB (465043 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:099f8e4bd6ad92628b930ec0d99b1d6258fe0d5bcf4abab0d1fd048da47b846c`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e511a2e1da5074dab2e391cc4e9903af211c3856f2c15753d6e46b75677a2fb4`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 456.8 KB (456775 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a81c59d221e985f3c9bfe7c8120d06e9abe51a813b0d986607cb452a9dc1e871`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 8.3 KB (8268 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:27.0.1.1-alpine-3.22`
 
 ```console
@@ -42288,6 +41608,10 @@ $ docker pull sapmachine@sha256:d19d0cc6b02f5bc8ec8bf6eac6ee5e9102cffd3a654b39df
 		Last Modified: Wed, 18 Nov 2026 16:39:50 GMT  
 		Size: 8.3 KB (8268 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27.0.1.1-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27.0.1.1-jdk`
 
@@ -42569,76 +41893,6 @@ $ docker pull sapmachine@sha256:486c0987108df2ab45602bcb737cccc1617d9f4f798808a8
 		Size: 10.2 KB (10176 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:27.0.1.1-jdk-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:20841c8be65db58940d658b8fa547f31915a1298f95894b12f6d04b2ac90552a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:27.0.1.1-jdk-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:dd0e609ac740235c88cfb7e53fe546c7a38449d7b6a61449bb91e49a29e1d942
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.5 MB (142513288 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6c84fd46f2aea56f84d3ee6d1e38ebf84945e3fcea10cca79fae87f2b4e4c5ef`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:04 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-27-jdk=27.0.1.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:04 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-27-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:04 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:074d680a2ae9c296bd410de1ab59ecb3400113e08df43e4ba60dfc82ab5ad676`  
-		Last Modified: Wed, 18 Nov 2026 16:41:20 GMT  
-		Size: 138.9 MB (138887886 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:27.0.1.1-jdk-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:3b10249ac4df61441994edac85269467872698c279844f71258f22808b8e3f5d
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **465.0 KB (465043 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:099f8e4bd6ad92628b930ec0d99b1d6258fe0d5bcf4abab0d1fd048da47b846c`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e511a2e1da5074dab2e391cc4e9903af211c3856f2c15753d6e46b75677a2fb4`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 456.8 KB (456775 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a81c59d221e985f3c9bfe7c8120d06e9abe51a813b0d986607cb452a9dc1e871`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 8.3 KB (8268 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:27.0.1.1-jdk-alpine-3.22`
 
 ```console
@@ -42848,6 +42102,10 @@ $ docker pull sapmachine@sha256:d19d0cc6b02f5bc8ec8bf6eac6ee5e9102cffd3a654b39df
 		Last Modified: Wed, 18 Nov 2026 16:39:50 GMT  
 		Size: 8.3 KB (8268 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27.0.1.1-jdk-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27.0.1.1-jdk-headless`
 
@@ -43689,6 +42947,10 @@ $ docker pull sapmachine@sha256:fbbe06f7888c3224c300fea26dc38b0ea37cc7675f656633
 		Size: 12.4 KB (12407 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27.0.1.1-jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27.0.1.1-jdk-headless-ubuntu-jammy`
 
 ```console
@@ -44108,6 +43370,10 @@ $ docker pull sapmachine@sha256:fbbe06f7888c3224c300fea26dc38b0ea37cc7675f656633
 		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
 		Size: 12.4 KB (12407 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27.0.1.1-jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27.0.1.1-jdk-ubuntu`
 
@@ -44739,6 +44005,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27.0.1.1-jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27.0.1.1-jdk-ubuntu-jammy`
 
 ```console
@@ -45159,6 +44429,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27.0.1.1-jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27.0.1.1-jre`
 
 ```console
@@ -45439,76 +44713,6 @@ $ docker pull sapmachine@sha256:2249c6365f41b377fb057ab0148c19d98e53fd269228a240
 		Size: 8.3 KB (8257 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:27.0.1.1-jre-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:7f01c1c39f1263abcc5c028a4e9b09bf4624e7a09298b545571f120b6a9e0f22
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:27.0.1.1-jre-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:77d08a40564447003ccfeeb7a4b08e99ffa0d96ce12a1e56de1b4ab4be0f5045
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.7 MB (63688414 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44f5bce2631beb02efeb5f3087eae4c4a448d8c219fafc5f4dec96ee73bfdf07`
--	Default Command: `["sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:00 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-27-jre=27.0.1.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:00 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-27-sapmachine-jre
-# Wed, 18 Nov 2026 16:41:00 GMT
-CMD ["sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aa200c492666c28902ae3a906687a8ea6487cbc06fba33c27bdff825bf4db1a`  
-		Last Modified: Wed, 18 Nov 2026 16:41:12 GMT  
-		Size: 60.1 MB (60063012 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:27.0.1.1-jre-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:9d19c08da5b1437e9683fd83a8fbb12e09792fb34eb13704ba6c7577d521a9c6
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **438.3 KB (438275 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07fc67e4be5e85c1a84f138bfcb4108facc198ecbf090bddf2db15c5f39f99ef`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:a258bdc7ccf052b41aa73ad750a83763c6b89230334624acf0a295c07818fbf5`  
-		Last Modified: Wed, 18 Nov 2026 16:41:11 GMT  
-		Size: 431.0 KB (430984 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:292638cc5f97a957f8d3993fcb9528483c5af05ee6c8fee657f78f1d23d90de3`  
-		Last Modified: Wed, 18 Nov 2026 16:41:10 GMT  
-		Size: 7.3 KB (7291 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:27.0.1.1-jre-alpine-3.22`
 
 ```console
@@ -45718,6 +44922,10 @@ $ docker pull sapmachine@sha256:2c92b0edf63581496dbe4d2834af090d3dfb4c10d64cd102
 		Last Modified: Wed, 18 Nov 2026 16:39:35 GMT  
 		Size: 7.3 KB (7291 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27.0.1.1-jre-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27.0.1.1-jre-headless`
 
@@ -46559,6 +45767,10 @@ $ docker pull sapmachine@sha256:cbe6f1a3ca741ca024d6ebab83cb428ce5b2ea08276c5bd0
 		Size: 12.4 KB (12406 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27.0.1.1-jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27.0.1.1-jre-headless-ubuntu-jammy`
 
 ```console
@@ -46978,6 +46190,10 @@ $ docker pull sapmachine@sha256:cbe6f1a3ca741ca024d6ebab83cb428ce5b2ea08276c5bd0
 		Last Modified: Wed, 02 Dec 2026 06:26:33 GMT  
 		Size: 12.4 KB (12406 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27.0.1.1-jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27.0.1.1-jre-ubuntu`
 
@@ -47609,6 +46825,10 @@ $ docker pull sapmachine@sha256:dd7cf6d79b7f59c9d7dfc774fd877ee2a3afa3f436ff6763
 		Size: 12.2 KB (12150 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27.0.1.1-jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27.0.1.1-jre-ubuntu-jammy`
 
 ```console
@@ -48028,6 +47248,10 @@ $ docker pull sapmachine@sha256:dd7cf6d79b7f59c9d7dfc774fd877ee2a3afa3f436ff6763
 		Last Modified: Wed, 02 Dec 2026 06:26:33 GMT  
 		Size: 12.2 KB (12150 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:27.0.1.1-jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:27.0.1.1-ubuntu`
 
@@ -48659,6 +47883,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27.0.1.1-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:27.0.1.1-ubuntu-jammy`
 
 ```console
@@ -49079,6 +48307,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:27.0.1.1-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:alpine`
 
 ```console
@@ -49147,76 +48379,6 @@ $ docker pull sapmachine@sha256:486c0987108df2ab45602bcb737cccc1617d9f4f798808a8
 	-	`sha256:3f219176de4706aa1aa54c0b7cd115a26ad3f3e1909639e370ca655c974b491b`  
 		Last Modified: Wed, 18 Nov 2026 16:40:20 GMT  
 		Size: 10.2 KB (10176 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `sapmachine:alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:20841c8be65db58940d658b8fa547f31915a1298f95894b12f6d04b2ac90552a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:dd0e609ac740235c88cfb7e53fe546c7a38449d7b6a61449bb91e49a29e1d942
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.5 MB (142513288 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6c84fd46f2aea56f84d3ee6d1e38ebf84945e3fcea10cca79fae87f2b4e4c5ef`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:04 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-27-jdk=27.0.1.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:04 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-27-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:04 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:074d680a2ae9c296bd410de1ab59ecb3400113e08df43e4ba60dfc82ab5ad676`  
-		Last Modified: Wed, 18 Nov 2026 16:41:20 GMT  
-		Size: 138.9 MB (138887886 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:3b10249ac4df61441994edac85269467872698c279844f71258f22808b8e3f5d
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **465.0 KB (465043 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:099f8e4bd6ad92628b930ec0d99b1d6258fe0d5bcf4abab0d1fd048da47b846c`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e511a2e1da5074dab2e391cc4e9903af211c3856f2c15753d6e46b75677a2fb4`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 456.8 KB (456775 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a81c59d221e985f3c9bfe7c8120d06e9abe51a813b0d986607cb452a9dc1e871`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 8.3 KB (8268 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `sapmachine:alpine-3.22`
@@ -49428,6 +48590,10 @@ $ docker pull sapmachine@sha256:d19d0cc6b02f5bc8ec8bf6eac6ee5e9102cffd3a654b39df
 		Last Modified: Wed, 18 Nov 2026 16:39:50 GMT  
 		Size: 8.3 KB (8268 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:jdk`
 
@@ -49709,76 +48875,6 @@ $ docker pull sapmachine@sha256:486c0987108df2ab45602bcb737cccc1617d9f4f798808a8
 		Size: 10.2 KB (10176 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:jdk-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:20841c8be65db58940d658b8fa547f31915a1298f95894b12f6d04b2ac90552a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:jdk-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:dd0e609ac740235c88cfb7e53fe546c7a38449d7b6a61449bb91e49a29e1d942
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.5 MB (142513288 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6c84fd46f2aea56f84d3ee6d1e38ebf84945e3fcea10cca79fae87f2b4e4c5ef`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:04 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-27-jdk=27.0.1.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:04 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-27-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:04 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:074d680a2ae9c296bd410de1ab59ecb3400113e08df43e4ba60dfc82ab5ad676`  
-		Last Modified: Wed, 18 Nov 2026 16:41:20 GMT  
-		Size: 138.9 MB (138887886 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:jdk-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:3b10249ac4df61441994edac85269467872698c279844f71258f22808b8e3f5d
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **465.0 KB (465043 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:099f8e4bd6ad92628b930ec0d99b1d6258fe0d5bcf4abab0d1fd048da47b846c`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:e511a2e1da5074dab2e391cc4e9903af211c3856f2c15753d6e46b75677a2fb4`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 456.8 KB (456775 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a81c59d221e985f3c9bfe7c8120d06e9abe51a813b0d986607cb452a9dc1e871`  
-		Last Modified: Wed, 18 Nov 2026 16:41:17 GMT  
-		Size: 8.3 KB (8268 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:jdk-alpine-3.22`
 
 ```console
@@ -49988,6 +49084,10 @@ $ docker pull sapmachine@sha256:d19d0cc6b02f5bc8ec8bf6eac6ee5e9102cffd3a654b39df
 		Last Modified: Wed, 18 Nov 2026 16:39:50 GMT  
 		Size: 8.3 KB (8268 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:jdk-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:jdk-headless`
 
@@ -50829,6 +49929,10 @@ $ docker pull sapmachine@sha256:fbbe06f7888c3224c300fea26dc38b0ea37cc7675f656633
 		Size: 12.4 KB (12407 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:jdk-headless-ubuntu-jammy`
 
 ```console
@@ -51248,6 +50352,10 @@ $ docker pull sapmachine@sha256:fbbe06f7888c3224c300fea26dc38b0ea37cc7675f656633
 		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
 		Size: 12.4 KB (12407 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:jdk-ubuntu`
 
@@ -51879,6 +50987,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:jdk-ubuntu-jammy`
 
 ```console
@@ -52299,6 +51411,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:jre`
 
 ```console
@@ -52579,76 +51695,6 @@ $ docker pull sapmachine@sha256:2249c6365f41b377fb057ab0148c19d98e53fd269228a240
 		Size: 8.3 KB (8257 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:jre-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:7f01c1c39f1263abcc5c028a4e9b09bf4624e7a09298b545571f120b6a9e0f22
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:jre-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:77d08a40564447003ccfeeb7a4b08e99ffa0d96ce12a1e56de1b4ab4be0f5045
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.7 MB (63688414 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44f5bce2631beb02efeb5f3087eae4c4a448d8c219fafc5f4dec96ee73bfdf07`
--	Default Command: `["sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:00 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-27-jre=27.0.1.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:00 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-27-sapmachine-jre
-# Wed, 18 Nov 2026 16:41:00 GMT
-CMD ["sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aa200c492666c28902ae3a906687a8ea6487cbc06fba33c27bdff825bf4db1a`  
-		Last Modified: Wed, 18 Nov 2026 16:41:12 GMT  
-		Size: 60.1 MB (60063012 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:jre-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:9d19c08da5b1437e9683fd83a8fbb12e09792fb34eb13704ba6c7577d521a9c6
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **438.3 KB (438275 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07fc67e4be5e85c1a84f138bfcb4108facc198ecbf090bddf2db15c5f39f99ef`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:a258bdc7ccf052b41aa73ad750a83763c6b89230334624acf0a295c07818fbf5`  
-		Last Modified: Wed, 18 Nov 2026 16:41:11 GMT  
-		Size: 431.0 KB (430984 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:292638cc5f97a957f8d3993fcb9528483c5af05ee6c8fee657f78f1d23d90de3`  
-		Last Modified: Wed, 18 Nov 2026 16:41:10 GMT  
-		Size: 7.3 KB (7291 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:jre-alpine-3.22`
 
 ```console
@@ -52858,6 +51904,10 @@ $ docker pull sapmachine@sha256:2c92b0edf63581496dbe4d2834af090d3dfb4c10d64cd102
 		Last Modified: Wed, 18 Nov 2026 16:39:35 GMT  
 		Size: 7.3 KB (7291 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:jre-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:jre-headless`
 
@@ -53699,6 +52749,10 @@ $ docker pull sapmachine@sha256:cbe6f1a3ca741ca024d6ebab83cb428ce5b2ea08276c5bd0
 		Size: 12.4 KB (12406 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:jre-headless-ubuntu-jammy`
 
 ```console
@@ -54118,6 +53172,10 @@ $ docker pull sapmachine@sha256:cbe6f1a3ca741ca024d6ebab83cb428ce5b2ea08276c5bd0
 		Last Modified: Wed, 02 Dec 2026 06:26:33 GMT  
 		Size: 12.4 KB (12406 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:jre-ubuntu`
 
@@ -54749,6 +53807,10 @@ $ docker pull sapmachine@sha256:dd7cf6d79b7f59c9d7dfc774fd877ee2a3afa3f436ff6763
 		Size: 12.2 KB (12150 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:jre-ubuntu-jammy`
 
 ```console
@@ -55168,6 +54230,10 @@ $ docker pull sapmachine@sha256:dd7cf6d79b7f59c9d7dfc774fd877ee2a3afa3f436ff6763
 		Last Modified: Wed, 02 Dec 2026 06:26:33 GMT  
 		Size: 12.2 KB (12150 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:latest`
 
@@ -55659,76 +54725,6 @@ $ docker pull sapmachine@sha256:177bb214ed621d17890557badf9ffeb7908e1ac4ae207fec
 		Size: 10.2 KB (10207 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `sapmachine:lts-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:81565ac5cbcb9a8d033982b5446b88eaff8b12ac0fe7de1e54dea6066ffe372a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:lts-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:ba960286957375fc7ab56e372aa052aee51dec91efa4ff02d35a432e90305678
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.3 MB (141321090 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:240b9f6a268f5b3fe572c3cfca8f418b9ce4de3ad4f3cdef2af3fc0926e5be11`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jdk=25.0.5.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bd908e450c55d2513e7a61779db6b90b7fa016b58f4959e417e7495c4be3d68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:51 GMT  
-		Size: 137.7 MB (137695688 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:lts-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:a78288c2557167f1798b118c7026267634f463d303b0abbdb1e3bac17662bb03
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **468.5 KB (468459 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b5c74bed8b40e416969001e03f7bd1d2f38839f139d105148914f15aa97eba48`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:69b078055bb14ddaaabc06b4f870fc6f58f594818555aaf8e46f865b2b9d6fed`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 460.2 KB (460175 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:89a8c81b601f34bb90b5237593c7d9ddaad8de25f5565ffb7591c3a225a01a68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 8.3 KB (8284 bytes)  
-		MIME: application/vnd.in-toto+json
-
 ## `sapmachine:lts-alpine-3.22`
 
 ```console
@@ -55939,6 +54935,10 @@ $ docker pull sapmachine@sha256:1d35b2fe2f6f5e485df69e4b9b6ae025976b290870ae3476
 		Size: 8.3 KB (8284 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:lts-alpine-3.25`
+
+**does not exist** (yet?)
+
 ## `sapmachine:lts-jdk-alpine`
 
 ```console
@@ -56007,76 +55007,6 @@ $ docker pull sapmachine@sha256:177bb214ed621d17890557badf9ffeb7908e1ac4ae207fec
 	-	`sha256:7db35cf2fe7a674769375a157955d97f78e7a37840a1cf1a8e2c696a6acab798`  
 		Last Modified: Wed, 18 Nov 2026 16:41:40 GMT  
 		Size: 10.2 KB (10207 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `sapmachine:lts-jdk-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:81565ac5cbcb9a8d033982b5446b88eaff8b12ac0fe7de1e54dea6066ffe372a
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:lts-jdk-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:ba960286957375fc7ab56e372aa052aee51dec91efa4ff02d35a432e90305678
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.3 MB (141321090 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:240b9f6a268f5b3fe572c3cfca8f418b9ce4de3ad4f3cdef2af3fc0926e5be11`
--	Default Command: `["jshell"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:35 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jdk=25.0.5.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jdk
-# Wed, 18 Nov 2026 16:41:35 GMT
-CMD ["jshell"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bd908e450c55d2513e7a61779db6b90b7fa016b58f4959e417e7495c4be3d68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:51 GMT  
-		Size: 137.7 MB (137695688 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:lts-jdk-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:a78288c2557167f1798b118c7026267634f463d303b0abbdb1e3bac17662bb03
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **468.5 KB (468459 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b5c74bed8b40e416969001e03f7bd1d2f38839f139d105148914f15aa97eba48`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:69b078055bb14ddaaabc06b4f870fc6f58f594818555aaf8e46f865b2b9d6fed`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 460.2 KB (460175 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:89a8c81b601f34bb90b5237593c7d9ddaad8de25f5565ffb7591c3a225a01a68`  
-		Last Modified: Wed, 18 Nov 2026 16:41:48 GMT  
-		Size: 8.3 KB (8284 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `sapmachine:lts-jdk-alpine-3.22`
@@ -56288,6 +55218,10 @@ $ docker pull sapmachine@sha256:1d35b2fe2f6f5e485df69e4b9b6ae025976b290870ae3476
 		Last Modified: Wed, 18 Nov 2026 16:41:30 GMT  
 		Size: 8.3 KB (8284 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:lts-jdk-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:lts-jdk-headless-ubuntu`
 
@@ -56919,6 +55853,10 @@ $ docker pull sapmachine@sha256:2cf63e2e0e534fac544c6e514927a6b8ccc01712ceac3333
 		Size: 12.1 KB (12107 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:lts-jdk-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:lts-jdk-headless-ubuntu-jammy`
 
 ```console
@@ -57338,6 +56276,10 @@ $ docker pull sapmachine@sha256:2cf63e2e0e534fac544c6e514927a6b8ccc01712ceac3333
 		Last Modified: Wed, 02 Dec 2026 06:31:41 GMT  
 		Size: 12.1 KB (12107 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:lts-jdk-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:lts-jdk-ubuntu`
 
@@ -57969,6 +56911,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:lts-jdk-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:lts-jdk-ubuntu-jammy`
 
 ```console
@@ -58389,6 +57335,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:lts-jdk-ubuntu-resolute`
+
+**does not exist** (yet?)
+
 ## `sapmachine:lts-jre-alpine`
 
 ```console
@@ -58457,76 +57407,6 @@ $ docker pull sapmachine@sha256:e9fd95604f3d516d1d7ab6c107a488f391573ddd37fd735c
 	-	`sha256:6b5dd8e510a97dacfe5f519692e61c1c06ded919e2a6dd000b8b7efa7c5b5a0a`  
 		Last Modified: Wed, 18 Nov 2026 16:41:33 GMT  
 		Size: 8.3 KB (8273 bytes)  
-		MIME: application/vnd.in-toto+json
-
-## `sapmachine:lts-jre-alpine-3.21`
-
-```console
-$ docker pull sapmachine@sha256:d837c2cbd7b88e9aed041a2024509527159879a3ca3be5b3af100c42ae0947df
-```
-
--	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 2
-	-	linux; amd64
-	-	unknown; unknown
-
-### `sapmachine:lts-jre-alpine-3.21` - linux; amd64
-
-```console
-$ docker pull sapmachine@sha256:d43fd93195094ac9eb30ffa263147f0572a094df6585398f06bba9812011309f
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.4 MB (63444366 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b316caf81bdb14e4713db36ac8f37bba21d9282a0d647d2a5da9b47dcbebe65d`
--	Default Command: `["sh"]`
-
-```dockerfile
-# Thu, 05 Nov 2026 18:00:43 GMT
-ADD alpine-minirootfs-3.21.10-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:00:43 GMT
-CMD ["/bin/sh"]
-# Wed, 18 Nov 2026 16:41:32 GMT
-RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jre=25.0.5.1-r0 # buildkit
-# Wed, 18 Nov 2026 16:41:32 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jre
-# Wed, 18 Nov 2026 16:41:32 GMT
-CMD ["sh"]
-```
-
--	Layers:
-	-	`sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda`  
-		Last Modified: Thu, 05 Nov 2026 18:00:48 GMT  
-		Size: 3.6 MB (3625402 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59d14698fe8627495d95cfc1c8492a7d3af78b7181853384415073fd9c978346`  
-		Last Modified: Wed, 18 Nov 2026 16:41:45 GMT  
-		Size: 59.8 MB (59818964 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `sapmachine:lts-jre-alpine-3.21` - unknown; unknown
-
-```console
-$ docker pull sapmachine@sha256:501c536077374b66df03767e468b2dfc0fadc503ee6743076f55c3f08025fbed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **440.4 KB (440377 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1fbea35e254011d551eb9f1d05231211dddf9dfd79cbf7eaedd0eb0b80eea6d2`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:953828c5feeabf0f08931acc81e055dfa4147c15225888162964c3df95d4e301`  
-		Last Modified: Wed, 18 Nov 2026 16:41:43 GMT  
-		Size: 433.1 KB (433078 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:8926764e9ac24ad25fc5eb6588278d13439451dfcea0a290fdd2a0a6753b481e`  
-		Last Modified: Wed, 18 Nov 2026 16:41:43 GMT  
-		Size: 7.3 KB (7299 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `sapmachine:lts-jre-alpine-3.22`
@@ -58738,6 +57618,10 @@ $ docker pull sapmachine@sha256:91b065e6ae6177643de0589b064fd14409b5906a75d51dd0
 		Last Modified: Wed, 18 Nov 2026 16:41:18 GMT  
 		Size: 7.3 KB (7299 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:lts-jre-alpine-3.25`
+
+**does not exist** (yet?)
 
 ## `sapmachine:lts-jre-headless-ubuntu`
 
@@ -59369,6 +58253,10 @@ $ docker pull sapmachine@sha256:f3eb6d13bffc62321656fd3f54f2645f7a862ce17a9cf60a
 		Size: 12.1 KB (12106 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:lts-jre-headless-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:lts-jre-headless-ubuntu-jammy`
 
 ```console
@@ -59788,6 +58676,10 @@ $ docker pull sapmachine@sha256:f3eb6d13bffc62321656fd3f54f2645f7a862ce17a9cf60a
 		Last Modified: Wed, 02 Dec 2026 06:30:01 GMT  
 		Size: 12.1 KB (12106 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:lts-jre-headless-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:lts-jre-ubuntu`
 
@@ -60419,6 +59311,10 @@ $ docker pull sapmachine@sha256:f611328e6be2648e873703eac2c8aa53537611dcfe07b26f
 		Size: 11.9 KB (11867 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:lts-jre-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:lts-jre-ubuntu-jammy`
 
 ```console
@@ -60838,6 +59734,10 @@ $ docker pull sapmachine@sha256:f611328e6be2648e873703eac2c8aa53537611dcfe07b26f
 		Last Modified: Wed, 02 Dec 2026 06:30:04 GMT  
 		Size: 11.9 KB (11867 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:lts-jre-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:lts-ubuntu`
 
@@ -61469,6 +60369,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:lts-ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:lts-ubuntu-jammy`
 
 ```console
@@ -61888,6 +60792,10 @@ $ docker pull sapmachine@sha256:c5b3392d2ac1646d46fbcb57b1dd01b41657dcc2690f2028
 		Last Modified: Wed, 02 Dec 2026 06:31:41 GMT  
 		Size: 15.8 KB (15772 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:lts-ubuntu-resolute`
+
+**does not exist** (yet?)
 
 ## `sapmachine:ubuntu`
 
@@ -62519,6 +61427,10 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `sapmachine:ubuntu-26.04`
+
+**does not exist** (yet?)
+
 ## `sapmachine:ubuntu-jammy`
 
 ```console
@@ -62938,3 +61850,7 @@ $ docker pull sapmachine@sha256:3915e007fdd1771290208d12fc13419491ad637cb329b71a
 		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
 		Size: 16.0 KB (16036 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `sapmachine:ubuntu-resolute`
+
+**does not exist** (yet?)
