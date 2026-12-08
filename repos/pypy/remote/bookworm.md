@@ -1,7 +1,7 @@
 ## `pypy:bookworm`
 
 ```console
-$ docker pull pypy@sha256:e204074b5b012986a4b00c29f3977c2cdae270a49ea0b07e31353b381ade5c18
+$ docker pull pypy@sha256:76b0c7182cda077574f26cbfcc853059d1b74a86c0c6a59809515e5717b68e88
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16,13 +16,13 @@ $ docker pull pypy@sha256:e204074b5b012986a4b00c29f3977c2cdae270a49ea0b07e31353b
 ### `pypy:bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:68ad9664beb4f422375e302f7e18b278e63d173c323e44a746e289deada4d267
+$ docker pull pypy@sha256:b62e15fbe6abf3b0fb59cf78c71d810b3e833f892572c9bc0c4b32165e0423fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **384.9 MB (384917789 bytes)**  
+-	Total Size: **382.8 MB (382814846 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e182675bf600d537e800c70c0f9a9cdde6bcca9afdc40359ef9380c66d8775fd`
+-	Image ID: `sha256:6136348ff7cff5b0dd66c5b15719f1b9fa1bc8dc01e52798f187794ae6a0f600`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
@@ -34,17 +34,17 @@ RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Fri, 04 Dec 2026 21:34:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:22:32 GMT
+# Tue, 08 Dec 2026 19:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tcl 		tk 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:23:27 GMT
+# Tue, 08 Dec 2026 19:51:40 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:23:27 GMT
+# Tue, 08 Dec 2026 19:51:40 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:23:27 GMT
-ENV PYPY_VERSION=8.0.1
-# Fri, 04 Dec 2026 22:23:27 GMT
-RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.11-v8.0.1-linux64.tar.gz'; 			sha256='706965bcf372752ba69dafd59d860e51bc2fadbb0f8a47cec3426125d7058ceb'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.11-v8.0.1-aarch64.tar.gz'; 			sha256='5b568e1515dee46df58c9844dba95921c69dfd9f38ebf9e0f091caad5e10cd0c'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.11-v8.0.1-linux32.tar.gz'; 			sha256='fdafc3aa7a17e25f7ba63a6a2baa91c4a765c1c9a99149759e583f68e68115e5'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.11; 	if [ -f _gdbm_build.py ]; then 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 22:23:27 GMT
+# Tue, 08 Dec 2026 19:51:40 GMT
+ENV PYPY_VERSION=8.1.1
+# Tue, 08 Dec 2026 19:51:40 GMT
+RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
+# Tue, 08 Dec 2026 19:51:40 GMT
 CMD ["pypy3"]
 ```
 
@@ -65,49 +65,49 @@ CMD ["pypy3"]
 		Last Modified: Fri, 04 Dec 2026 21:34:42 GMT  
 		Size: 212.3 MB (212328702 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff765dda55cdb0ce13ab2a7f675d2f1030fbd75960133ed4a4e3eba485511860`  
-		Last Modified: Fri, 04 Dec 2026 22:23:04 GMT  
-		Size: 3.0 MB (3000355 bytes)  
+	-	`sha256:f7f7dfbf1c15f492ee923b8291e7b664bd4d7e44e323fa2c0d6f3f5a4e5bb1e7`  
+		Last Modified: Tue, 08 Dec 2026 19:52:01 GMT  
+		Size: 3.0 MB (3000382 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b8fa3be6e193fb1e28f09e511cd88424abeeb88adfc1049317ffd5b29c76558`  
-		Last Modified: Fri, 04 Dec 2026 22:23:46 GMT  
-		Size: 32.8 MB (32756593 bytes)  
+	-	`sha256:6d16e2d4fbdcf94371355b1fbefe761742400984062692d3fe9beb1753d2b60a`  
+		Last Modified: Tue, 08 Dec 2026 19:52:02 GMT  
+		Size: 30.7 MB (30653623 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:8bc39d61acc443873997aedc277dc4ef10a2d7c877c82f2723eaf1eec66f70ed
+$ docker pull pypy@sha256:e7500b4452809cc18e69f0b225a33ba3e1ba2928f8d1943e7b3a5e93e9885256
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16259865 bytes)**  
+-	Total Size: **16.2 MB (16214532 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c2de755d18e10f2fd226b48e2e7ca37df0949b21a752886565eac85c18de13c7`
+-	Image ID: `sha256:a3aadabe7d9390e1a106095960d0ab3883180b4b9cb4cda0d0dc4cb0dd7836bc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a0d3f96d61905eb3b4835388db882b2fcda9e8a6824c0cb39bb7432dea5c146c`  
-		Last Modified: Fri, 04 Dec 2026 22:23:46 GMT  
-		Size: 16.2 MB (16236597 bytes)  
+	-	`sha256:74878e35935469f9331ab417eecc5c577752872c9c8304855c8c6d79e04f2f90`  
+		Last Modified: Tue, 08 Dec 2026 19:52:02 GMT  
+		Size: 16.2 MB (16191735 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7cf1c8c319247945710a34603cd5236f0b141ccf5be582a5a6f0193ea330ea35`  
-		Last Modified: Fri, 04 Dec 2026 22:23:45 GMT  
-		Size: 23.3 KB (23268 bytes)  
+	-	`sha256:7965e27bf964efd039dec46476636f9a5b0bf39419f87ee25d06e379808ef8ac`  
+		Last Modified: Tue, 08 Dec 2026 19:52:01 GMT  
+		Size: 22.8 KB (22797 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:ba98d6fd0a5a31c8bcb25f7679291a6f929cf1bc6a5e0a3198bc3162282c2d12
+$ docker pull pypy@sha256:ddda2d0fc614b5377cceee6d165a296cdba6717736051691b6025b9d2033064e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **374.2 MB (374199559 bytes)**  
+-	Total Size: **372.1 MB (372142321 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a02a3c67d181ecd388cc18b99adc0bb47585bc0d0ec24f70eaae3b1d2a874247`
+-	Image ID: `sha256:b6a3126f4c0b97f990bed2be6b2c47383645172c8bad72101b4410cf4c2c1425`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
@@ -119,17 +119,17 @@ RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Fri, 04 Dec 2026 21:34:02 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:27:07 GMT
+# Tue, 08 Dec 2026 19:52:39 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tcl 		tk 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:27:27 GMT
+# Tue, 08 Dec 2026 19:52:57 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:27:27 GMT
+# Tue, 08 Dec 2026 19:52:57 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:27:27 GMT
-ENV PYPY_VERSION=8.0.1
-# Fri, 04 Dec 2026 22:27:27 GMT
-RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.11-v8.0.1-linux64.tar.gz'; 			sha256='706965bcf372752ba69dafd59d860e51bc2fadbb0f8a47cec3426125d7058ceb'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.11-v8.0.1-aarch64.tar.gz'; 			sha256='5b568e1515dee46df58c9844dba95921c69dfd9f38ebf9e0f091caad5e10cd0c'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.11-v8.0.1-linux32.tar.gz'; 			sha256='fdafc3aa7a17e25f7ba63a6a2baa91c4a765c1c9a99149759e583f68e68115e5'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.11; 	if [ -f _gdbm_build.py ]; then 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 22:27:27 GMT
+# Tue, 08 Dec 2026 19:52:57 GMT
+ENV PYPY_VERSION=8.1.1
+# Tue, 08 Dec 2026 19:52:57 GMT
+RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
+# Tue, 08 Dec 2026 19:52:57 GMT
 CMD ["pypy3"]
 ```
 
@@ -150,49 +150,49 @@ CMD ["pypy3"]
 		Last Modified: Fri, 04 Dec 2026 21:34:43 GMT  
 		Size: 203.8 MB (203837295 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:adae4261973911d7322aa6ba6b42b86d2e91e6ad03e81c1c619bc534ad23f6d3`  
-		Last Modified: Fri, 04 Dec 2026 22:27:47 GMT  
-		Size: 3.0 MB (2990040 bytes)  
+	-	`sha256:c04a0123344f4d3c555468ed6f6a64b1d670587504d591eff854fa738c422704`  
+		Last Modified: Tue, 08 Dec 2026 19:53:20 GMT  
+		Size: 3.0 MB (2990045 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:489b4c42b608075ab54665c98c90c5ecb62558136d603805eedddcc41bf50dcb`  
-		Last Modified: Fri, 04 Dec 2026 22:27:48 GMT  
-		Size: 31.0 MB (30991045 bytes)  
+	-	`sha256:60f98c81d4298b32290120e1ba3a81f29383ff4997df37c11ecf1ee169535b9a`  
+		Last Modified: Tue, 08 Dec 2026 19:53:21 GMT  
+		Size: 28.9 MB (28933802 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:dd5f5360b14277a738c7f8bc4f6acb1165d1895ac9f0d454f1d8c958471b67b2
+$ docker pull pypy@sha256:ee6e090f0a939f0a6d71a01f97ba1129f4ba76bdcad1f2fa6b9cb58b6b9ab702
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16288634 bytes)**  
+-	Total Size: **16.2 MB (16243302 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6a5e043e08afcaeeea2dfe071100befebf97f26051735ad19533efa7d8d25808`
+-	Image ID: `sha256:2d06e601940731dedb878a7fc5a26fdb62fb414190cc14b79c3af712929a752e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:15e48b572f8a0f6963129a95490f22c87fad61eedcfd4ef1e0c90b9ea13ac75f`  
-		Last Modified: Fri, 04 Dec 2026 22:27:48 GMT  
-		Size: 16.3 MB (16265188 bytes)  
+	-	`sha256:150a4f4102fb336576f8f9f56ad32daaac39b7dee0e4ef6a6edde3668d116604`  
+		Last Modified: Tue, 08 Dec 2026 19:53:21 GMT  
+		Size: 16.2 MB (16220326 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ec9e55b8763fc50b2be0b0d73d95cd15c75e0383031495620e31883d1aba3a02`  
-		Last Modified: Fri, 04 Dec 2026 22:27:47 GMT  
-		Size: 23.4 KB (23446 bytes)  
+	-	`sha256:5cdd20e7d6e36657bed2bd6e20d22d78666a46ab6f0dba329ed6ef5511da2f22`  
+		Last Modified: Tue, 08 Dec 2026 19:53:20 GMT  
+		Size: 23.0 KB (22976 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:bookworm` - linux; 386
 
 ```console
-$ docker pull pypy@sha256:6169d600d2027b43c3edff3c87c9c99521a431a9de67b752999bb000f44612b8
+$ docker pull pypy@sha256:499fe0b1cb68760f523dd658063be07cbaf77d8b51a809b5b7b5a732d5a66028
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **384.3 MB (384306723 bytes)**  
+-	Total Size: **382.2 MB (382223304 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:659814bc3bd0494ab8e1877ce98417017c0d5ebb73dcf70e0aae08e42448d4a8`
+-	Image ID: `sha256:9ef8958a997e9b20b0d8862bb856c94024aa90cf2fe6fb08eabf65a8f9b0f03e`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
@@ -204,17 +204,17 @@ RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 # Fri, 04 Dec 2026 21:33:05 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:16:01 GMT
+# Tue, 08 Dec 2026 19:53:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		tcl 		tk 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:16:18 GMT
+# Tue, 08 Dec 2026 19:54:05 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:16:18 GMT
+# Tue, 08 Dec 2026 19:54:05 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:16:18 GMT
-ENV PYPY_VERSION=8.0.1
-# Fri, 04 Dec 2026 22:16:18 GMT
-RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.11-v8.0.1-linux64.tar.gz'; 			sha256='706965bcf372752ba69dafd59d860e51bc2fadbb0f8a47cec3426125d7058ceb'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.11-v8.0.1-aarch64.tar.gz'; 			sha256='5b568e1515dee46df58c9844dba95921c69dfd9f38ebf9e0f091caad5e10cd0c'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.11-v8.0.1-linux32.tar.gz'; 			sha256='fdafc3aa7a17e25f7ba63a6a2baa91c4a765c1c9a99149759e583f68e68115e5'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.11; 	if [ -f _gdbm_build.py ]; then 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 22:16:18 GMT
+# Tue, 08 Dec 2026 19:54:05 GMT
+ENV PYPY_VERSION=8.1.1
+# Tue, 08 Dec 2026 19:54:05 GMT
+RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
+# Tue, 08 Dec 2026 19:54:05 GMT
 CMD ["pypy3"]
 ```
 
@@ -235,35 +235,35 @@ CMD ["pypy3"]
 		Last Modified: Fri, 04 Dec 2026 21:33:42 GMT  
 		Size: 211.2 MB (211235658 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:729e0a37ca38f33b9c26001f1cf5e4d69108a3809d10c8922a2273aadaad2fe2`  
-		Last Modified: Fri, 04 Dec 2026 22:16:35 GMT  
-		Size: 3.1 MB (3143505 bytes)  
+	-	`sha256:234bc416e5a3d7a63a7465c5105d49ed93679edd26a69ae054737445757cd919`  
+		Last Modified: Tue, 08 Dec 2026 19:54:28 GMT  
+		Size: 3.1 MB (3143466 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bb6af5089bb64e6059fac33bfa82f2bba96f36f7c1220c69ff1d06e48544686`  
-		Last Modified: Fri, 04 Dec 2026 22:16:36 GMT  
-		Size: 29.4 MB (29429314 bytes)  
+	-	`sha256:7cf5a85a1a55eff41176550924c58fc77c132168d74cec7c62252185640f9484`  
+		Last Modified: Tue, 08 Dec 2026 19:54:29 GMT  
+		Size: 27.3 MB (27345934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:b3609961d3fcf6dd53e27db5cff0c45a7bfd6c80a579ab0ea67cfb27562aff9c
+$ docker pull pypy@sha256:7c320ef0c54cfbffd03b438ff608d19b642c865ad7573439c228743c499a2b99
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.2 MB (16237992 bytes)**  
+-	Total Size: **16.2 MB (16192659 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:56eadb2f4a069ffbe75a28720d256f25c2e45dc9f54ba2434762349a59229c7b`
+-	Image ID: `sha256:e2f4418b7929b4e243f5446689edf4956b9decc5852f911b022ea71c1bc1aaaf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:11cc983372f4d6dfcf246065fa5caa74157350e06bb27c1770a77f90b862597c`  
-		Last Modified: Fri, 04 Dec 2026 22:16:36 GMT  
-		Size: 16.2 MB (16214783 bytes)  
+	-	`sha256:4f277293cdf74765165d6b8089c4afb58f7e03d362f8b4ac3aa48c4b078e22bd`  
+		Last Modified: Tue, 08 Dec 2026 19:54:28 GMT  
+		Size: 16.2 MB (16169921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:63371ce302e956c97a62d7e98f1f67b1fd16c56596a3c44293ad80a81d6f645a`  
-		Last Modified: Fri, 04 Dec 2026 22:16:35 GMT  
-		Size: 23.2 KB (23209 bytes)  
+	-	`sha256:1c3c5c9c8d4050b1f383e1fb7b9f91134b92071bcd2eca0865191a34c78772f6`  
+		Last Modified: Tue, 08 Dec 2026 19:54:28 GMT  
+		Size: 22.7 KB (22738 bytes)  
 		MIME: application/vnd.in-toto+json

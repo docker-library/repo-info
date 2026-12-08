@@ -1,7 +1,7 @@
 ## `pypy:windowsservercore-ltsc2025`
 
 ```console
-$ docker pull pypy@sha256:6b487915356f6449b15d48f0148370418253c1a48d8782ebceb662f8ecc1bda2
+$ docker pull pypy@sha256:8b3d5ffe542b27525e9b432a1bdf91861a47b285f1146f0e5ee603cb6be83d17
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
@@ -11,14 +11,14 @@ $ docker pull pypy@sha256:6b487915356f6449b15d48f0148370418253c1a48d8782ebceb662
 ### `pypy:windowsservercore-ltsc2025` - windows version 10.0.26100.33828; amd64
 
 ```console
-$ docker pull pypy@sha256:80e5aa3f52dd05104694fe10fa570a475173cc3a220a65bf0afd7fba7024f33a
+$ docker pull pypy@sha256:7931b614396b99c7bea147024ee102b0d13bcdae49aca941df89ca981ebc17b4
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2455886673 bytes)**  
+-	Total Size: **2.5 GB (2451945307 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bee22d920ce70e54034369c581e331be45ea3544211ca1fe09c09fd0d7895c4`
+-	Image ID: `sha256:db0ae9e10496db45701643f28fbad8a98a93e7f365ebadc8fdd27def3cd9b08d`
 -	Default Command: `["pypy"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
@@ -27,17 +27,17 @@ $ docker pull pypy@sha256:80e5aa3f52dd05104694fe10fa570a475173cc3a220a65bf0afd7f
 RUN Apply image 10.0.26100.32230
 # Wed, 11 Nov 2026 23:09:50 GMT
 RUN Install update 10.0.26100.33828
-# Mon, 16 Nov 2026 19:53:54 GMT
+# Tue, 08 Dec 2026 19:56:30 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 16 Nov 2026 20:07:10 GMT
+# Tue, 08 Dec 2026 19:57:58 GMT
 RUN $newPath = ('C:\pypy;C:\pypy\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Mon, 16 Nov 2026 20:07:18 GMT
+# Tue, 08 Dec 2026 19:58:42 GMT
 RUN $url = 'https://download.microsoft.com/download/6/A/A/6AA4EDFF-645B-48C5-81CC-ED5963AEAD48/vc_redist.x64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	Invoke-WebRequest -Uri $url -OutFile 'vc.exe'; 		$sha256 = 'da66717784c192f1004e856bbcf7b3e13b7bf3ea45932c48e4c9b9a50ca80965'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash vc.exe -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process 		-NoNewWindow 		-Wait 		-FilePath .\vc.exe 		-ArgumentList @( 			'/install', 			'/quiet', 			'/norestart' 		); 		Write-Host 'Removing ...'; 	Remove-Item vc.exe -Force; 		Write-Host 'Complete.'
-# Mon, 16 Nov 2026 20:07:19 GMT
-ENV PYPY_VERSION=8.0.1
-# Mon, 16 Nov 2026 20:07:55 GMT
-RUN $url = 'https://downloads.python.org/pypy/pypy3.11-v8.0.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	Invoke-WebRequest -Uri $url -OutFile 'pypy.zip'; 		$sha256 = 'cba5f9e9543c679ea5d31b6c81b7a6667d836e3c18bf3eb6cb8c72147f829896'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash pypy.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive pypy.zip -DestinationPath C:\; 		Write-Host 'Removing ...'; 	Remove-Item pypy.zip -Force; 		Write-Host 'Renaming ...'; 	Rename-Item -Path C:\pypy3.11-v8.0.1-win64 -NewName C:\pypy; 		Write-Host 'Verifying install ("pypy --version") ...'; 	pypy --version; 		Write-Host 'Installing pip ...'; 	pypy -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Installing "wheel" (backwards compat) ...'; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		Write-Host 'Cleanup install ...'; 	Get-ChildItem 		-Path C:\pypy 		-Include @( 'test', 'tests' ) 		-Directory 		-Recurse 		| Remove-Item -Force -Recurse; 	Get-ChildItem 		-Path C:\pypy 		-Include @( '*.pyc', '*.pyo' ) 		-File 		-Recurse 		| Remove-Item -Force; 		Write-Host 'Complete.'
-# Mon, 16 Nov 2026 20:07:56 GMT
+# Tue, 08 Dec 2026 19:58:44 GMT
+ENV PYPY_VERSION=8.1.1
+# Tue, 08 Dec 2026 19:59:46 GMT
+RUN $url = 'https://downloads.python.org/pypy/pypy3.12-v8.1.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	Invoke-WebRequest -Uri $url -OutFile 'pypy.zip'; 		$sha256 = '39b99a9d44966eb7e3daddb62263667d36015d8a6cb781f66a98e9e5c6791db7'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash pypy.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive pypy.zip -DestinationPath C:\; 		Write-Host 'Removing ...'; 	Remove-Item pypy.zip -Force; 		Write-Host 'Renaming ...'; 	Rename-Item -Path C:\pypy3.12-v8.1.1-win64 -NewName C:\pypy; 		Write-Host 'Verifying install ("pypy --version") ...'; 	pypy --version; 		Write-Host 'Installing pip ...'; 	pypy -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Cleanup install ...'; 	Get-ChildItem 		-Path C:\pypy 		-Include @( 'test', 'tests' ) 		-Directory 		-Recurse 		| Remove-Item -Force -Recurse; 	Get-ChildItem 		-Path C:\pypy 		-Include @( '*.pyc', '*.pyo' ) 		-File 		-Recurse 		| Remove-Item -Force; 		Write-Host 'Complete.'
+# Tue, 08 Dec 2026 19:59:47 GMT
 CMD ["pypy"]
 ```
 
@@ -50,27 +50,27 @@ CMD ["pypy"]
 		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
 		Size: 884.0 MB (884008369 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4a24e968073693c0d1ed9c45c4556a135eba4f87ff4c51c418006c014c4b34e7`  
-		Last Modified: Mon, 16 Nov 2026 19:54:26 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:ab84843ea75167c079d85d4f404ce43c80fd97a648d942bf95bb37ac6c137ea8`  
+		Last Modified: Tue, 08 Dec 2026 19:59:54 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eb2ec6738af6997a76a2c90e92f41e4ca0d39637ef7ee0fc54cbe7d3f6d5b76`  
-		Last Modified: Mon, 16 Nov 2026 20:08:01 GMT  
-		Size: 342.4 KB (342399 bytes)  
+	-	`sha256:7acaf8964bb3f386b28d8238a28c72c02b103ccabead6ff980ce9a30f48bebd4`  
+		Last Modified: Tue, 08 Dec 2026 19:59:52 GMT  
+		Size: 377.6 KB (377611 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7108db0be1d8c0192023fe7bf47b47e3e32de42eb95633ea2ad86be5e195acb5`  
-		Last Modified: Mon, 16 Nov 2026 20:08:07 GMT  
-		Size: 15.5 MB (15523354 bytes)  
+	-	`sha256:c937e82b8da4a999fabd71261556aeba3899e39d3d9eee19013ef34bcfdc9c37`  
+		Last Modified: Tue, 08 Dec 2026 19:59:58 GMT  
+		Size: 15.6 MB (15555254 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e1b893dabc1652a1aef326f625d82a406e156a24302f2c23193c422c895d1374`  
-		Last Modified: Mon, 16 Nov 2026 20:08:01 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:a50ffc0d52c308c86097ece77ad8729b350705cd4aaaf09fc82ad68112e8af42`  
+		Last Modified: Tue, 08 Dec 2026 19:59:52 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6ed825f3d69b8bd3361d1534e234c9c339b9bfa270e19f7c16ee7d931c7a5f00`  
-		Last Modified: Mon, 16 Nov 2026 20:08:06 GMT  
-		Size: 32.9 MB (32949350 bytes)  
+	-	`sha256:0545ec926de9e85706b112360b707e15d1c50457fd0517e829d8fb6a13a8b1b0`  
+		Last Modified: Tue, 08 Dec 2026 19:59:56 GMT  
+		Size: 28.9 MB (28940862 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1a4d069231a92bfe0f9059ff0dbed82786eb67af9dc8e69224a8c37770bdf28`  
-		Last Modified: Mon, 16 Nov 2026 20:08:01 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:f5589b837e67dde677da4f201482e00df60b7848a643030ea42622a1f2f2a430`  
+		Last Modified: Tue, 08 Dec 2026 19:59:52 GMT  
+		Size: 1.3 KB (1281 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
