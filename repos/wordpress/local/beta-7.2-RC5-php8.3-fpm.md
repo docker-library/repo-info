@@ -1,10 +1,10 @@
-# `wordpress:beta-7.2-RC4-php8.2-fpm`
+# `wordpress:beta-7.2-RC5-fpm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:2634c9ac850211405f3500f3c7b11cfd49d27b76d144d0ce2dbd58403d8c3940`
-- Created: `2026-12-01T23:08:03.176844434Z`
-- Virtual Size: ~ 802.84 Mb  
+- Image ID: `sha256:23d0df5fa0c44777aff31361c09c913ecd38fb5baf95c8ee9e9d9a2d4ca8d650`
+- Created: `2026-12-04T23:01:07.379031365Z`
+- Virtual Size: ~ 807.66 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -16,11 +16,11 @@
   - `PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_LDFLAGS=-Wl,-O1 -pie`
-  - `GPG_KEYS=39B641343D8C104B2B146DC3F9C39DC0B9698544 E60913E4DF209907D8E30D96659A97C9CF2A795A 1198C0117593497A5EC5C199286AF1F9897469DC`
-  - `PHP_VERSION=8.2.36`
-  - `PHP_URL=https://www.php.net/distributions/php-8.2.36.tar.xz`
-  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.2.36.tar.xz.asc`
-  - `PHP_SHA256=df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa`
+  - `GPG_KEYS=1198C0117593497A5EC5C199286AF1F9897469DC C28D937575603EB4ABB725861C0779DC5C0A9DE4 AFD8691FDAEDF03BDF6E460563F15A9B715376CA`
+  - `PHP_VERSION=8.3.37`
+  - `PHP_URL=https://www.php.net/distributions/php-8.3.37.tar.xz`
+  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.3.37.tar.xz.asc`
+  - `PHP_SHA256=0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb`
 
 ## `dpkg` (`.deb`-based packages)
 

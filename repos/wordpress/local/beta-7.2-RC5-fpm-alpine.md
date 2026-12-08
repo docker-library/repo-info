@@ -1,10 +1,10 @@
-# `wordpress:beta-7.2-RC4-php8.6-fpm-alpine`
+# `wordpress:beta-7.2-RC5-fpm-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:404639a6dbcfe0bd2f7b561d65339c0ad3c57a41e15224d83c002441e37fa6da`
-- Created: `2026-12-01T23:09:32.94791594Z`
-- Virtual Size: ~ 376.09 Mb  
+- Image ID: `sha256:098c56d21fdcc86316ffd81b0b5682e1018287423cc84e49b71c8f05be7a20be`
+- Created: `2026-12-04T23:00:13.642605117Z`
+- Virtual Size: ~ 356.35 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -16,11 +16,11 @@
   - `PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_LDFLAGS=-Wl,-O1 -pie`
-  - `GPG_KEYS=D95C03BC702BE9515344AE3374E44BC9067701A5 016895DE9A475111D537A6E69134FF30BC5A99B5 5CFF17B64DC1C244F5D0EAC3E43535E2EB19010E`
-  - `PHP_VERSION=8.6.0`
-  - `PHP_URL=https://www.php.net/distributions/php-8.6.0.tar.xz`
-  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.6.0.tar.xz.asc`
-  - `PHP_SHA256=5f84beaa3d763aee1e4feed99bf54ec692c383b322e25626807b589238c3a087`
+  - `GPG_KEYS=1198C0117593497A5EC5C199286AF1F9897469DC C28D937575603EB4ABB725861C0779DC5C0A9DE4 AFD8691FDAEDF03BDF6E460563F15A9B715376CA`
+  - `PHP_VERSION=8.3.37`
+  - `PHP_URL=https://www.php.net/distributions/php-8.3.37.tar.xz`
+  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.3.37.tar.xz.asc`
+  - `PHP_SHA256=0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb`
 
 ## `apk` (`.apk`-based packages)
 
@@ -571,16 +571,16 @@ ICU
 ### `apk` package: `imagemagick`
 
 ```console
-imagemagick-7.1.2.35-r0 description:
+imagemagick-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats
 
-imagemagick-7.1.2.35-r0 webpage:
+imagemagick-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-7.1.2.35-r0 installed size:
+imagemagick-7.1.2.36-r0 installed size:
 3777 KiB
 
-imagemagick-7.1.2.35-r0 license:
+imagemagick-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -588,16 +588,16 @@ ImageMagick
 ### `apk` package: `imagemagick-heic`
 
 ```console
-imagemagick-heic-7.1.2.35-r0 description:
+imagemagick-heic-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (HEIC support modules)
 
-imagemagick-heic-7.1.2.35-r0 webpage:
+imagemagick-heic-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-heic-7.1.2.35-r0 installed size:
+imagemagick-heic-7.1.2.36-r0 installed size:
 50 KiB
 
-imagemagick-heic-7.1.2.35-r0 license:
+imagemagick-heic-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -605,16 +605,16 @@ ImageMagick
 ### `apk` package: `imagemagick-jp2`
 
 ```console
-imagemagick-jp2-7.1.2.35-r0 description:
+imagemagick-jp2-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (JPEG2000 support modules)
 
-imagemagick-jp2-7.1.2.35-r0 webpage:
+imagemagick-jp2-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-jp2-7.1.2.35-r0 installed size:
+imagemagick-jp2-7.1.2.36-r0 installed size:
 26 KiB
 
-imagemagick-jp2-7.1.2.35-r0 license:
+imagemagick-jp2-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -622,16 +622,16 @@ ImageMagick
 ### `apk` package: `imagemagick-jpeg`
 
 ```console
-imagemagick-jpeg-7.1.2.35-r0 description:
+imagemagick-jpeg-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (JPEG support modules)
 
-imagemagick-jpeg-7.1.2.35-r0 webpage:
+imagemagick-jpeg-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-jpeg-7.1.2.35-r0 installed size:
+imagemagick-jpeg-7.1.2.36-r0 installed size:
 62 KiB
 
-imagemagick-jpeg-7.1.2.35-r0 license:
+imagemagick-jpeg-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -639,16 +639,16 @@ ImageMagick
 ### `apk` package: `imagemagick-libs`
 
 ```console
-imagemagick-libs-7.1.2.35-r0 description:
+imagemagick-libs-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (libraries)
 
-imagemagick-libs-7.1.2.35-r0 webpage:
+imagemagick-libs-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-libs-7.1.2.35-r0 installed size:
-4321 KiB
+imagemagick-libs-7.1.2.36-r0 installed size:
+4325 KiB
 
-imagemagick-libs-7.1.2.35-r0 license:
+imagemagick-libs-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -656,16 +656,16 @@ ImageMagick
 ### `apk` package: `imagemagick-pdf`
 
 ```console
-imagemagick-pdf-7.1.2.35-r0 description:
+imagemagick-pdf-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (PDF support modules)
 
-imagemagick-pdf-7.1.2.35-r0 webpage:
+imagemagick-pdf-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-pdf-7.1.2.35-r0 installed size:
+imagemagick-pdf-7.1.2.36-r0 installed size:
 133 KiB
 
-imagemagick-pdf-7.1.2.35-r0 license:
+imagemagick-pdf-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -673,16 +673,16 @@ ImageMagick
 ### `apk` package: `imagemagick-tiff`
 
 ```console
-imagemagick-tiff-7.1.2.35-r0 description:
+imagemagick-tiff-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (TIFF support modules)
 
-imagemagick-tiff-7.1.2.35-r0 webpage:
+imagemagick-tiff-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-tiff-7.1.2.35-r0 installed size:
+imagemagick-tiff-7.1.2.36-r0 installed size:
 119 KiB
 
-imagemagick-tiff-7.1.2.35-r0 license:
+imagemagick-tiff-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -690,16 +690,16 @@ ImageMagick
 ### `apk` package: `imagemagick-webp`
 
 ```console
-imagemagick-webp-7.1.2.35-r0 description:
+imagemagick-webp-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (WebP support modules)
 
-imagemagick-webp-7.1.2.35-r0 webpage:
+imagemagick-webp-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-webp-7.1.2.35-r0 installed size:
+imagemagick-webp-7.1.2.36-r0 installed size:
 30 KiB
 
-imagemagick-webp-7.1.2.35-r0 license:
+imagemagick-webp-7.1.2.36-r0 license:
 ImageMagick
 
 ```
