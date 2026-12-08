@@ -376,7 +376,7 @@
 ## `drupal:10`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1215,7 +1215,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -1395,24 +1395,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1827,7 +1827,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10-apache`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2666,7 +2666,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -2846,24 +2846,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3278,7 +3278,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:7b4ea3ec80762e1725c8d0d25b52a850e14425a5b3943a6c04031404aefc9780
+$ docker pull drupal@sha256:0b1a1f67cd181e636b2c5e60ce64e7c4cfa54341df2883f407dd60a072de378c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4113,7 +4113,7 @@ $ docker pull drupal@sha256:4198f66a38784c61b3ceeb3ec79e09ad5cfd28e34031812c017e
 ### `drupal:10-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:41178d7634da1012565b2fd4a605102f50ba7b5a35b2926fceb0b3593d8b7e79
+$ docker pull drupal@sha256:8a0536cc00ce7491f3a73272da653ce51eadc92dd6d0a9e0f273bbfea6763ba8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -4293,31 +4293,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:73b4f5c9f76e76f5d9d9140676c3993e66b19361001a1b32e04f0abe79df80ed
+$ docker pull drupal@sha256:761e1509da6d29f5c5a069220d50e7daa2cf5a98c4f6eb2302544997a767d471
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7170799 bytes)**  
+-	Total Size: **7.2 MB (7170800 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a848316bfb301a3519011abf6f4ad85ae51cb33ac65599ff1d01e323b1e41ab`
+-	Image ID: `sha256:2d26580f08de44bc0769c36ba36bd4187dac3f899cfaa72102ede376c25bfdf9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0712573a63f2966aafdbe000abcea27fe1aabc155e1132dfb7df8b8a3bbbbd04`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
+	-	`sha256:73c608714ce41b7fac21d28e0838e29fa628d039b12abc66733ff8393b84f249`  
+		Last Modified: Tue, 08 Dec 2026 07:01:47 GMT  
 		Size: 7.1 MB (7127279 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:694e9032483679753b54ca24d51bdbdc9aa64e7447a41fc0cab441fd0b74f96f`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
-		Size: 43.5 KB (43520 bytes)  
+	-	`sha256:550dd9338fbdd928d135d7e494741d26c70d7cb112550aa7af8f6a9cbc0a1bc0`  
+		Last Modified: Tue, 08 Dec 2026 07:01:46 GMT  
+		Size: 43.5 KB (43521 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5156,7 +5156,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -5336,24 +5336,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5768,7 +5768,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10-fpm`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6495,7 +6495,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -6647,24 +6647,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7023,7 +7023,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7934,7 +7934,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -8088,25 +8088,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-fpm-alpine` - linux; riscv64
@@ -8468,7 +8468,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:38a31c20d77ad65046b2596809f71bfd3c254c0527d578a7cbec7749ec184ed5
+$ docker pull drupal@sha256:ac3ead5e6fa43467e4de04e2444841ae073a5386af3002b1c2fc3d064f36b9be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9379,7 +9379,7 @@ $ docker pull drupal@sha256:b161616d5e1a0a29882ae263aa52d796824ae7f6794b2bae4a25
 ### `drupal:10-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a74da70f9f34da9d9a11faf8439327bd4d524e33b16675680490407cf6dda386
+$ docker pull drupal@sha256:06e0bb577f4aac5ddf937f1b096675fb33a9a83353ed89f01ded800ca96616ac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -9533,25 +9533,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:11a1eaca89b4d970b6a5e27e69fd93da77c3e100454155d9d99ea9aa0fb87381
+$ docker pull drupal@sha256:1acf275df67e0d2d3d2627e4231aed04fdc6d34c66420b84867162bb1bd94049
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **395.4 KB (395368 bytes)**  
+-	Total Size: **395.2 KB (395171 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1b621178e0bb692bf760fc2df92a796df0aa435ebda6ec5868ff5af1b655185e`
+-	Image ID: `sha256:3f54d929d4ae4b9567f5fe0c7645b245ef6f09b6a33b8f30f46ec2a747ec3764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8a01ee7b5e18cbf5cff7aaec1fc686771797fdf509c02e9ad9fc358885a8ea30`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
+	-	`sha256:19f8097ceb55c751c54d6c37b2941c50615f00ad0fb2b1a7c7a7e0e2048f46c9`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
 		Size: 361.3 KB (361274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c611b4072570f22226d716cb4a3b6e94a2db5826a49927a5dec3ee0a7c88b0c5`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
-		Size: 34.1 KB (34094 bytes)  
+	-	`sha256:55e5aeac8619bbd57680dea6f8a517ff9dfa9c2c0b4fa8305e5e4d94f9df2e48`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
+		Size: 33.9 KB (33897 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-fpm-alpine3.23` - linux; riscv64
@@ -9913,7 +9913,7 @@ $ docker pull drupal@sha256:93dde2ed5ed8ccad07eac3e39929a962db8c392263557c3d76c9
 ## `drupal:10-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10824,7 +10824,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -10978,25 +10978,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-fpm-alpine3.24` - linux; riscv64
@@ -11358,7 +11358,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:e2a4d46534f064aec0b26f3fe627f130141b7d091adefc140dc5630e54d8f5be
+$ docker pull drupal@sha256:73f20ba4244824d8c638c2f3e6b1588300250f8d4d69af9ce429d3b50bfa2b65
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12081,7 +12081,7 @@ $ docker pull drupal@sha256:71540e0d7989062486f883cc5eed9e1b665a7f73562058955a0b
 ### `drupal:10-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b25900404ac1416a0226d3ce7850d292f3dd1eb4742700b4817d86a7d1b62186
+$ docker pull drupal@sha256:dd8e08ac306fca927d84fb6069abc070ba8498c87b6d37fd319ea83a3f614a02
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -12233,31 +12233,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:7d081d085d703a97b85d22bcfd15938d16e7dc1b90159be865d08faa7d7b2166
+$ docker pull drupal@sha256:73ec9fd17fe4af5375ff0f847152fc36359ebbafa981bd85f90f0207a2ad8c2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6633747 bytes)**  
+-	Total Size: **6.6 MB (6633748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0c75b14f090beabd6d8970a0f3b8dded09ffbc401fa5c65de4b047a1275903c3`
+-	Image ID: `sha256:dae041be9b5a570361b9e74caf5860da6eb085a53249f1d10c8d86ea8890e91e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d929c817b664dfa0a0878bfcdf21641798b2fb7d769a99f471c316c05822c37`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
+	-	`sha256:dbec0733ad0202a93e5f55606dc8ee415f317521c664ff32364d11faac7647a3`  
+		Last Modified: Tue, 08 Dec 2026 07:02:32 GMT  
 		Size: 6.6 MB (6598406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5f675733983f762c8bfab116efc74f3a1456af1f748102adb83141f77b08b41`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
-		Size: 35.3 KB (35341 bytes)  
+	-	`sha256:8b6e2a816c8763d7eac13252e2248cc8affa9c47fa38a7dacbb23762fa236cf7`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 35.3 KB (35342 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12984,7 +12984,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -13136,24 +13136,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -13512,7 +13512,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10-php8.3`
 
 ```console
-$ docker pull drupal@sha256:99ad81fca968e41fcab89e2f27691d16296fcb2433fe43d986b2994f6258110d
+$ docker pull drupal@sha256:d93f3f0c3cbd6c399b1b752ad1644e02d7ea64be344ff7ad95d0e4b5da1e973e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14351,7 +14351,7 @@ $ docker pull drupal@sha256:0d26ee658700a8d04ba9ba9dc3881dec15f0e04cf9310001c743
 ### `drupal:10-php8.3` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:7aae3e7923a35f05189a4e9bb031412c1e1ff710a8a5983ba5a63fc6930cc691
+$ docker pull drupal@sha256:a1bd2ecab0dafe26eb43bdf84021eb8f3423139000582a49a6f180cd2ce49497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -14531,25 +14531,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9422a7cbb29579a62ee1f8ee75eb7de2ef09fb27e15341a7a482feb072002648
+$ docker pull drupal@sha256:18faa7da3533f916b2c74fd77790350ce85118b1176b272128ac60a413f2906a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7503770 bytes)**  
+-	Total Size: **7.5 MB (7503771 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e71ca7a631f28c68696cf09a191ba0b8ab4f1d5b3a95dd95997d241a534c14`
+-	Image ID: `sha256:e82b5167cb85c5853f2c476c575665ecdd437e3b078372adb59b527a2933979c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c2e3d944767eef7878da5c0e9ae962fa9e14d96ee4a55ee870410961e20cc32a`  
-		Last Modified: Thu, 26 Nov 2026 02:24:58 GMT  
+	-	`sha256:bd3cf605edd04bf253f186aec3f9516630a3c3989f23702d105bb3253b89f64e`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
 		Size: 7.5 MB (7459347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21ec74bb0ac49fe6f8a7ce19ea792e056456a174d6e0b707ad87c7bddb7812db`  
-		Last Modified: Thu, 26 Nov 2026 02:24:57 GMT  
-		Size: 44.4 KB (44423 bytes)  
+	-	`sha256:690363bf5110eccae629bea0a23449a32b05449352c4e65adee211bea4d96c3c`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
+		Size: 44.4 KB (44424 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-php8.3` - linux; riscv64
@@ -14963,7 +14963,7 @@ $ docker pull drupal@sha256:8313687ec93f9ac95dbca51202c0d98399f131d11a355b983f4f
 ## `drupal:10-php8.3-apache`
 
 ```console
-$ docker pull drupal@sha256:99ad81fca968e41fcab89e2f27691d16296fcb2433fe43d986b2994f6258110d
+$ docker pull drupal@sha256:d93f3f0c3cbd6c399b1b752ad1644e02d7ea64be344ff7ad95d0e4b5da1e973e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15802,7 +15802,7 @@ $ docker pull drupal@sha256:0d26ee658700a8d04ba9ba9dc3881dec15f0e04cf9310001c743
 ### `drupal:10-php8.3-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:7aae3e7923a35f05189a4e9bb031412c1e1ff710a8a5983ba5a63fc6930cc691
+$ docker pull drupal@sha256:a1bd2ecab0dafe26eb43bdf84021eb8f3423139000582a49a6f180cd2ce49497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -15982,25 +15982,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9422a7cbb29579a62ee1f8ee75eb7de2ef09fb27e15341a7a482feb072002648
+$ docker pull drupal@sha256:18faa7da3533f916b2c74fd77790350ce85118b1176b272128ac60a413f2906a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7503770 bytes)**  
+-	Total Size: **7.5 MB (7503771 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e71ca7a631f28c68696cf09a191ba0b8ab4f1d5b3a95dd95997d241a534c14`
+-	Image ID: `sha256:e82b5167cb85c5853f2c476c575665ecdd437e3b078372adb59b527a2933979c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c2e3d944767eef7878da5c0e9ae962fa9e14d96ee4a55ee870410961e20cc32a`  
-		Last Modified: Thu, 26 Nov 2026 02:24:58 GMT  
+	-	`sha256:bd3cf605edd04bf253f186aec3f9516630a3c3989f23702d105bb3253b89f64e`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
 		Size: 7.5 MB (7459347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21ec74bb0ac49fe6f8a7ce19ea792e056456a174d6e0b707ad87c7bddb7812db`  
-		Last Modified: Thu, 26 Nov 2026 02:24:57 GMT  
-		Size: 44.4 KB (44423 bytes)  
+	-	`sha256:690363bf5110eccae629bea0a23449a32b05449352c4e65adee211bea4d96c3c`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
+		Size: 44.4 KB (44424 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-php8.3-apache` - linux; riscv64
@@ -16414,7 +16414,7 @@ $ docker pull drupal@sha256:8313687ec93f9ac95dbca51202c0d98399f131d11a355b983f4f
 ## `drupal:10-php8.3-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:8b49a1f7c9cc2b02a3ee86365d9d2422838afea8dd5e477e40120ff8a5f9ac2c
+$ docker pull drupal@sha256:e6f3b04e88721a3062c5a54577b7d873c1c872ecb12df8aa4e3ac443fd0b971a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17249,7 +17249,7 @@ $ docker pull drupal@sha256:7eabea43910b1d4f05a9d7633f472a5e63a857b42c81a5b0a9d1
 ### `drupal:10-php8.3-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b29fc305c9d33daf7cb65c72cb89375251dfdb6cfe3d1d58726b80581668c1d8
+$ docker pull drupal@sha256:b376bb18e0f17ce6220f44f48995d0c22e825354750d24f0292d9a1abc0c5e7e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -17429,31 +17429,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9cb443a5f4d2357b8e7453b54059511dcef4f18775bd7854d5f133c58b9e3a0a
+$ docker pull drupal@sha256:bf9b0ac69e928f05087b1fe8fb592e28a9b65489395f6cfec578b57763ecdb82
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7168804 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d476e89867446f8bb2762476343cd608ffc230f3842e5750940a23c3af40c5a`
+-	Image ID: `sha256:df5f89a26cc3aca841405d0d945b76e4857a28efe48314ba73ea6c2d3705f0b8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:869b871f033f6ed4ab34ccf83cfe751710cc884fd07b87f46defb27af76acacf`  
-		Last Modified: Thu, 26 Nov 2026 02:27:10 GMT  
+	-	`sha256:4ca476a138ccf6b1cd8117a609aa41aeeb81ae4ad5e0cc4ac538664a071ef906`  
+		Last Modified: Tue, 08 Dec 2026 07:04:43 GMT  
 		Size: 7.1 MB (7126281 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0d0c54d0b756d7b5bf87fff67a4fbb44bafa7efe32f332e83304d759079874f1`  
-		Last Modified: Thu, 26 Nov 2026 02:27:09 GMT  
+	-	`sha256:2883f912351ee66579f80acb4e8437c9648d100f9b1a5b955d2469694add20ab`  
+		Last Modified: Tue, 08 Dec 2026 07:04:42 GMT  
 		Size: 42.5 KB (42523 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10-php8.3-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:99ad81fca968e41fcab89e2f27691d16296fcb2433fe43d986b2994f6258110d
+$ docker pull drupal@sha256:d93f3f0c3cbd6c399b1b752ad1644e02d7ea64be344ff7ad95d0e4b5da1e973e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18292,7 +18292,7 @@ $ docker pull drupal@sha256:0d26ee658700a8d04ba9ba9dc3881dec15f0e04cf9310001c743
 ### `drupal:10-php8.3-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:7aae3e7923a35f05189a4e9bb031412c1e1ff710a8a5983ba5a63fc6930cc691
+$ docker pull drupal@sha256:a1bd2ecab0dafe26eb43bdf84021eb8f3423139000582a49a6f180cd2ce49497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -18472,25 +18472,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9422a7cbb29579a62ee1f8ee75eb7de2ef09fb27e15341a7a482feb072002648
+$ docker pull drupal@sha256:18faa7da3533f916b2c74fd77790350ce85118b1176b272128ac60a413f2906a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7503770 bytes)**  
+-	Total Size: **7.5 MB (7503771 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e71ca7a631f28c68696cf09a191ba0b8ab4f1d5b3a95dd95997d241a534c14`
+-	Image ID: `sha256:e82b5167cb85c5853f2c476c575665ecdd437e3b078372adb59b527a2933979c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c2e3d944767eef7878da5c0e9ae962fa9e14d96ee4a55ee870410961e20cc32a`  
-		Last Modified: Thu, 26 Nov 2026 02:24:58 GMT  
+	-	`sha256:bd3cf605edd04bf253f186aec3f9516630a3c3989f23702d105bb3253b89f64e`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
 		Size: 7.5 MB (7459347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21ec74bb0ac49fe6f8a7ce19ea792e056456a174d6e0b707ad87c7bddb7812db`  
-		Last Modified: Thu, 26 Nov 2026 02:24:57 GMT  
-		Size: 44.4 KB (44423 bytes)  
+	-	`sha256:690363bf5110eccae629bea0a23449a32b05449352c4e65adee211bea4d96c3c`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
+		Size: 44.4 KB (44424 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-php8.3-apache-trixie` - linux; riscv64
@@ -18904,7 +18904,7 @@ $ docker pull drupal@sha256:8313687ec93f9ac95dbca51202c0d98399f131d11a355b983f4f
 ## `drupal:10-php8.3-fpm`
 
 ```console
-$ docker pull drupal@sha256:de87dded2099a91730b3944921bd6ab2c8877c4fea432f15a2c49f223820a7c0
+$ docker pull drupal@sha256:2f769440a47c5eba0e88404ed503443b5aee28cd3ded13a0b91407ec6bb9a3f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -19631,7 +19631,7 @@ $ docker pull drupal@sha256:b8a268794431bdf76c75668321514adf6e8b778922bb43da9781
 ### `drupal:10-php8.3-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:93b73107be42ff63d2bfbb3bbeb54b4359f62d22fc9e56afcb00a43367b1d67d
+$ docker pull drupal@sha256:91174e8d573eaaa7c56241e60ed1a9e4b916f49afbb420df9fe4f8b03bf5ef62
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -19783,24 +19783,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:51670b18dea165dcdf580ee1b09f0c4e6597fad59afbc7dd86343f3bbdd66a34
+$ docker pull drupal@sha256:0a3387e25ae630794491f404d7e93320cdde19af796f68872f515bf7c7b13148
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6964009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5c2d646b23288ce31184661b52c1dde90df546b866d598d7b784ee5713bb751`
+-	Image ID: `sha256:5ce526bf8f387ad81ef81ddee67ff38c562fb4ad6978b4e6a70bcddbbb470379`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41f8ea3ce8bef306b8200e19fa612150224ea47a2015db4f2c1194736a524318`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:b04fa9a844ed24a89ba9aed9f587af4a9b18b81fd63c5c923cb9d6d1c5d7cbc4`  
+		Last Modified: Tue, 08 Dec 2026 07:04:43 GMT  
 		Size: 6.9 MB (6928701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:45430aba9b57d6a5d535fb06398bd3411b03de595585adfaeb75004bb3eb27f3`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:7396ddc6b2b9c7b7277e8239d85bfd3c612a81e8b74b8e588cc4ea53f751f36e`  
+		Last Modified: Tue, 08 Dec 2026 07:04:42 GMT  
 		Size: 35.3 KB (35308 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -20159,7 +20159,7 @@ $ docker pull drupal@sha256:b6f9dff79850d156208134c52d2e2dbc017d77ea6dcd32351178
 ## `drupal:10-php8.3-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:5a64ff4616ff36274429bbd1a2d29a863ae28697aab13b6c070fd04561b9e448
+$ docker pull drupal@sha256:f551e9858ad02c283f880524f5fd780c563600245eaca1b27a02514f1b86d6c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21070,7 +21070,7 @@ $ docker pull drupal@sha256:914d0c175a5c46a0a018f22eca07ff6f031a5306bead1fae5e66
 ### `drupal:10-php8.3-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:faf6fb1bdf1491f0f718bd8b825541dd7a4f9f7ba3242b6df342dcdb6eb85d15
+$ docker pull drupal@sha256:f7fc9ec1592ea8a81bfe5e3f1dd0ad008a2c23312bf51bcf7e6f127ad58ee4a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -21224,24 +21224,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2cc92213742df393a5fff4ee3ec501e699a2cf1a9abd23dcb33f627c726e8188
+$ docker pull drupal@sha256:75986efc5872ecc0a39622936f107af74b2573c3b257cca99ee52a0e58629a71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **395.3 KB (395309 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:13dfa6b4faf67438bfad413aeaaf2dd5be2d0305f010e038fd281cd466b3750a`
+-	Image ID: `sha256:b1fc3d75fa7f6e261a8363b3fc69eb9dba984bc4bb890bed7d2305952fe86647`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:88d8492eb725f9f4cc934d342f3e905836eb1d68afa9d9157fa62256ed8ebaea`  
-		Last Modified: Thu, 26 Nov 2026 02:29:04 GMT  
+	-	`sha256:daf3a7e43cb2926843fe15ac0aa1b10e137b407fffa77198fa4207fa0c2fe673`  
+		Last Modified: Tue, 08 Dec 2026 07:05:45 GMT  
 		Size: 361.2 KB (361202 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2da248818fd142edac81c7e4b234d0b6794aa0035c9d2ad4c6879f56fc21ce5`  
-		Last Modified: Thu, 26 Nov 2026 02:29:03 GMT  
+	-	`sha256:f4c524ff116d93336938f0113350455a7b5bc5290717d800f3a8658cdd35ae57`  
+		Last Modified: Tue, 08 Dec 2026 07:05:44 GMT  
 		Size: 34.1 KB (34107 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -21604,7 +21604,7 @@ $ docker pull drupal@sha256:ef46fb65365e1328e3fc2e6c7523433bfcdfd799aa7368b3e3d1
 ## `drupal:10-php8.3-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:5e6531bf9533895e0e1f757f1783e0ca4aef9c1237b824fe80a3c7c877ef96bf
+$ docker pull drupal@sha256:159a1dc678d0306e5d19f7e6e905c4d994f1230a4ddcdc5cd76ab7cf3993c8db
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22515,7 +22515,7 @@ $ docker pull drupal@sha256:e1c80850e49fd65aa3b7fcbadd378bdca4a845d65aa5c212030a
 ### `drupal:10-php8.3-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:019de54dcf1193d379cf0efa4de15cdc64a562c91e9c61344e3b6c142d9cc268
+$ docker pull drupal@sha256:22d8fea7111981a9597a5be852fee7a23d9a812c48503c08b70478572588cb80
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -22669,25 +22669,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e438f9f9a81ced7d6648fd09727323c95200615058b6d417a75562d1e210f854
+$ docker pull drupal@sha256:6e52f4e1671c4c6e9cae5d87739fbf8410903bee5fa80c255bf653a237ce3833
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.4 KB (393384 bytes)**  
+-	Total Size: **393.2 KB (393188 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b6813f116afbeae7ee6e7d9bbad40c10e1514fd405210c99e78ced7a45c45399`
+-	Image ID: `sha256:0e50ed9680fbe218b530b7eda18f2cd4e19fb994f120a6d3d15d1fd46010d3ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:939545faf203aa219799234a99aba5edbe30183c0745a808b3523f5fb77b6a62`  
-		Last Modified: Thu, 26 Nov 2026 02:29:11 GMT  
+	-	`sha256:3f90d0d0a03b54ab97b832831613f1a4147104ec1bc9b4a3c72d9ee184d3956a`  
+		Last Modified: Tue, 08 Dec 2026 07:06:35 GMT  
 		Size: 360.3 KB (360282 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1de5b2807ded9baaef2b96ea083fb3260aed1f3c2b096273af3809f7ea8897be`  
-		Last Modified: Thu, 26 Nov 2026 02:29:10 GMT  
-		Size: 33.1 KB (33102 bytes)  
+	-	`sha256:0e0c82ea502f7e6aaac76b6699b8d53f91b25c6016af0d0686aab33307fd80a9`  
+		Last Modified: Tue, 08 Dec 2026 07:06:35 GMT  
+		Size: 32.9 KB (32906 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-php8.3-fpm-alpine3.23` - linux; riscv64
@@ -23049,7 +23049,7 @@ $ docker pull drupal@sha256:767bfc876d432dbc7a2aab37a799bc8b17308083bf1320857705
 ## `drupal:10-php8.3-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:5a64ff4616ff36274429bbd1a2d29a863ae28697aab13b6c070fd04561b9e448
+$ docker pull drupal@sha256:f551e9858ad02c283f880524f5fd780c563600245eaca1b27a02514f1b86d6c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23960,7 +23960,7 @@ $ docker pull drupal@sha256:914d0c175a5c46a0a018f22eca07ff6f031a5306bead1fae5e66
 ### `drupal:10-php8.3-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:faf6fb1bdf1491f0f718bd8b825541dd7a4f9f7ba3242b6df342dcdb6eb85d15
+$ docker pull drupal@sha256:f7fc9ec1592ea8a81bfe5e3f1dd0ad008a2c23312bf51bcf7e6f127ad58ee4a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -24114,24 +24114,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2cc92213742df393a5fff4ee3ec501e699a2cf1a9abd23dcb33f627c726e8188
+$ docker pull drupal@sha256:75986efc5872ecc0a39622936f107af74b2573c3b257cca99ee52a0e58629a71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **395.3 KB (395309 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:13dfa6b4faf67438bfad413aeaaf2dd5be2d0305f010e038fd281cd466b3750a`
+-	Image ID: `sha256:b1fc3d75fa7f6e261a8363b3fc69eb9dba984bc4bb890bed7d2305952fe86647`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:88d8492eb725f9f4cc934d342f3e905836eb1d68afa9d9157fa62256ed8ebaea`  
-		Last Modified: Thu, 26 Nov 2026 02:29:04 GMT  
+	-	`sha256:daf3a7e43cb2926843fe15ac0aa1b10e137b407fffa77198fa4207fa0c2fe673`  
+		Last Modified: Tue, 08 Dec 2026 07:05:45 GMT  
 		Size: 361.2 KB (361202 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2da248818fd142edac81c7e4b234d0b6794aa0035c9d2ad4c6879f56fc21ce5`  
-		Last Modified: Thu, 26 Nov 2026 02:29:03 GMT  
+	-	`sha256:f4c524ff116d93336938f0113350455a7b5bc5290717d800f3a8658cdd35ae57`  
+		Last Modified: Tue, 08 Dec 2026 07:05:44 GMT  
 		Size: 34.1 KB (34107 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -24494,7 +24494,7 @@ $ docker pull drupal@sha256:ef46fb65365e1328e3fc2e6c7523433bfcdfd799aa7368b3e3d1
 ## `drupal:10-php8.3-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:df6a7cf2c2e4a8776dfb65e1fecc7fc9d0029c50416ada199cfb665c65aaa839
+$ docker pull drupal@sha256:9befeb419479de5e4a23f289282dd1190f2a7172b69e54132b052f9826476dfd
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25217,7 +25217,7 @@ $ docker pull drupal@sha256:c2f05a2d7687f4a1c1cbe007dce3b7e74c3f7c487ee782b23313
 ### `drupal:10-php8.3-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:9d1c9023bf836df81e98580741a511f0858cee842148bdb524133e1e734cbffe
+$ docker pull drupal@sha256:675a3863a91a7d5835c2ebcd54c87e20b4d9df3281f2ba4d16d1989e46b4bf0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -25369,31 +25369,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:1bc8350f5cc0863931c4f16c721c6be68f18c0eb60d829f6703b4635773c07e8
+$ docker pull drupal@sha256:bf10b7134382b8e630ab0e22ec603e88a0c5feef986072c6bad60dc7e7c4aa1f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6631787 bytes)**  
+-	Total Size: **6.6 MB (6631788 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:318516321f7d51ad7dffe654cc70434e0058a028274eee1655503eb5cb07bd97`
+-	Image ID: `sha256:5c450527d87117f1df9e0e53220ed043a77e7b145606a751d505c128afab4573`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:220f425ea5d7f2a6d8fe538d7d2f2fe87495d2ce49d6679fc6659bf34a4ac086`  
-		Last Modified: Thu, 26 Nov 2026 02:27:15 GMT  
+	-	`sha256:d83d52301231c56565d2e6b9c3e4059ee0a3505962596b3634a5f9f394b9c5f6`  
+		Last Modified: Tue, 08 Dec 2026 07:05:52 GMT  
 		Size: 6.6 MB (6597426 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:22657397b0e990f883f126d23110d8d295c5987e79470b87fc80ae693a6bf014`  
-		Last Modified: Thu, 26 Nov 2026 02:27:15 GMT  
-		Size: 34.4 KB (34361 bytes)  
+	-	`sha256:87e5c973d7b45f09e9965a227347b6862e6e10bdda054d1659505d30546e0abb`  
+		Last Modified: Tue, 08 Dec 2026 07:05:52 GMT  
+		Size: 34.4 KB (34362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10-php8.3-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:de87dded2099a91730b3944921bd6ab2c8877c4fea432f15a2c49f223820a7c0
+$ docker pull drupal@sha256:2f769440a47c5eba0e88404ed503443b5aee28cd3ded13a0b91407ec6bb9a3f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26120,7 +26120,7 @@ $ docker pull drupal@sha256:b8a268794431bdf76c75668321514adf6e8b778922bb43da9781
 ### `drupal:10-php8.3-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:93b73107be42ff63d2bfbb3bbeb54b4359f62d22fc9e56afcb00a43367b1d67d
+$ docker pull drupal@sha256:91174e8d573eaaa7c56241e60ed1a9e4b916f49afbb420df9fe4f8b03bf5ef62
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -26272,24 +26272,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.3-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:51670b18dea165dcdf580ee1b09f0c4e6597fad59afbc7dd86343f3bbdd66a34
+$ docker pull drupal@sha256:0a3387e25ae630794491f404d7e93320cdde19af796f68872f515bf7c7b13148
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6964009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5c2d646b23288ce31184661b52c1dde90df546b866d598d7b784ee5713bb751`
+-	Image ID: `sha256:5ce526bf8f387ad81ef81ddee67ff38c562fb4ad6978b4e6a70bcddbbb470379`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41f8ea3ce8bef306b8200e19fa612150224ea47a2015db4f2c1194736a524318`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:b04fa9a844ed24a89ba9aed9f587af4a9b18b81fd63c5c923cb9d6d1c5d7cbc4`  
+		Last Modified: Tue, 08 Dec 2026 07:04:43 GMT  
 		Size: 6.9 MB (6928701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:45430aba9b57d6a5d535fb06398bd3411b03de595585adfaeb75004bb3eb27f3`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:7396ddc6b2b9c7b7277e8239d85bfd3c612a81e8b74b8e588cc4ea53f751f36e`  
+		Last Modified: Tue, 08 Dec 2026 07:04:42 GMT  
 		Size: 35.3 KB (35308 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -26648,7 +26648,7 @@ $ docker pull drupal@sha256:b6f9dff79850d156208134c52d2e2dbc017d77ea6dcd32351178
 ## `drupal:10-php8.4`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27487,7 +27487,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -27667,24 +27667,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -28099,7 +28099,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28938,7 +28938,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -29118,24 +29118,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -29550,7 +29550,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:7b4ea3ec80762e1725c8d0d25b52a850e14425a5b3943a6c04031404aefc9780
+$ docker pull drupal@sha256:0b1a1f67cd181e636b2c5e60ce64e7c4cfa54341df2883f407dd60a072de378c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30385,7 +30385,7 @@ $ docker pull drupal@sha256:4198f66a38784c61b3ceeb3ec79e09ad5cfd28e34031812c017e
 ### `drupal:10-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:41178d7634da1012565b2fd4a605102f50ba7b5a35b2926fceb0b3593d8b7e79
+$ docker pull drupal@sha256:8a0536cc00ce7491f3a73272da653ce51eadc92dd6d0a9e0f273bbfea6763ba8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -30565,31 +30565,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:73b4f5c9f76e76f5d9d9140676c3993e66b19361001a1b32e04f0abe79df80ed
+$ docker pull drupal@sha256:761e1509da6d29f5c5a069220d50e7daa2cf5a98c4f6eb2302544997a767d471
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7170799 bytes)**  
+-	Total Size: **7.2 MB (7170800 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a848316bfb301a3519011abf6f4ad85ae51cb33ac65599ff1d01e323b1e41ab`
+-	Image ID: `sha256:2d26580f08de44bc0769c36ba36bd4187dac3f899cfaa72102ede376c25bfdf9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0712573a63f2966aafdbe000abcea27fe1aabc155e1132dfb7df8b8a3bbbbd04`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
+	-	`sha256:73c608714ce41b7fac21d28e0838e29fa628d039b12abc66733ff8393b84f249`  
+		Last Modified: Tue, 08 Dec 2026 07:01:47 GMT  
 		Size: 7.1 MB (7127279 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:694e9032483679753b54ca24d51bdbdc9aa64e7447a41fc0cab441fd0b74f96f`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
-		Size: 43.5 KB (43520 bytes)  
+	-	`sha256:550dd9338fbdd928d135d7e494741d26c70d7cb112550aa7af8f6a9cbc0a1bc0`  
+		Last Modified: Tue, 08 Dec 2026 07:01:46 GMT  
+		Size: 43.5 KB (43521 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -31428,7 +31428,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -31608,24 +31608,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -32040,7 +32040,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -32767,7 +32767,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -32919,24 +32919,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -33295,7 +33295,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -34206,7 +34206,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -34360,25 +34360,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-php8.4-fpm-alpine` - linux; riscv64
@@ -34740,7 +34740,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:38a31c20d77ad65046b2596809f71bfd3c254c0527d578a7cbec7749ec184ed5
+$ docker pull drupal@sha256:ac3ead5e6fa43467e4de04e2444841ae073a5386af3002b1c2fc3d064f36b9be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -35651,7 +35651,7 @@ $ docker pull drupal@sha256:b161616d5e1a0a29882ae263aa52d796824ae7f6794b2bae4a25
 ### `drupal:10-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a74da70f9f34da9d9a11faf8439327bd4d524e33b16675680490407cf6dda386
+$ docker pull drupal@sha256:06e0bb577f4aac5ddf937f1b096675fb33a9a83353ed89f01ded800ca96616ac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -35805,25 +35805,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:11a1eaca89b4d970b6a5e27e69fd93da77c3e100454155d9d99ea9aa0fb87381
+$ docker pull drupal@sha256:1acf275df67e0d2d3d2627e4231aed04fdc6d34c66420b84867162bb1bd94049
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **395.4 KB (395368 bytes)**  
+-	Total Size: **395.2 KB (395171 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1b621178e0bb692bf760fc2df92a796df0aa435ebda6ec5868ff5af1b655185e`
+-	Image ID: `sha256:3f54d929d4ae4b9567f5fe0c7645b245ef6f09b6a33b8f30f46ec2a747ec3764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8a01ee7b5e18cbf5cff7aaec1fc686771797fdf509c02e9ad9fc358885a8ea30`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
+	-	`sha256:19f8097ceb55c751c54d6c37b2941c50615f00ad0fb2b1a7c7a7e0e2048f46c9`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
 		Size: 361.3 KB (361274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c611b4072570f22226d716cb4a3b6e94a2db5826a49927a5dec3ee0a7c88b0c5`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
-		Size: 34.1 KB (34094 bytes)  
+	-	`sha256:55e5aeac8619bbd57680dea6f8a517ff9dfa9c2c0b4fa8305e5e4d94f9df2e48`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
+		Size: 33.9 KB (33897 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -36185,7 +36185,7 @@ $ docker pull drupal@sha256:93dde2ed5ed8ccad07eac3e39929a962db8c392263557c3d76c9
 ## `drupal:10-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -37096,7 +37096,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -37250,25 +37250,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10-php8.4-fpm-alpine3.24` - linux; riscv64
@@ -37630,7 +37630,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:e2a4d46534f064aec0b26f3fe627f130141b7d091adefc140dc5630e54d8f5be
+$ docker pull drupal@sha256:73f20ba4244824d8c638c2f3e6b1588300250f8d4d69af9ce429d3b50bfa2b65
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -38353,7 +38353,7 @@ $ docker pull drupal@sha256:71540e0d7989062486f883cc5eed9e1b665a7f73562058955a0b
 ### `drupal:10-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b25900404ac1416a0226d3ce7850d292f3dd1eb4742700b4817d86a7d1b62186
+$ docker pull drupal@sha256:dd8e08ac306fca927d84fb6069abc070ba8498c87b6d37fd319ea83a3f614a02
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -38505,31 +38505,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:7d081d085d703a97b85d22bcfd15938d16e7dc1b90159be865d08faa7d7b2166
+$ docker pull drupal@sha256:73ec9fd17fe4af5375ff0f847152fc36359ebbafa981bd85f90f0207a2ad8c2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6633747 bytes)**  
+-	Total Size: **6.6 MB (6633748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0c75b14f090beabd6d8970a0f3b8dded09ffbc401fa5c65de4b047a1275903c3`
+-	Image ID: `sha256:dae041be9b5a570361b9e74caf5860da6eb085a53249f1d10c8d86ea8890e91e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d929c817b664dfa0a0878bfcdf21641798b2fb7d769a99f471c316c05822c37`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
+	-	`sha256:dbec0733ad0202a93e5f55606dc8ee415f317521c664ff32364d11faac7647a3`  
+		Last Modified: Tue, 08 Dec 2026 07:02:32 GMT  
 		Size: 6.6 MB (6598406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5f675733983f762c8bfab116efc74f3a1456af1f748102adb83141f77b08b41`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
-		Size: 35.3 KB (35341 bytes)  
+	-	`sha256:8b6e2a816c8763d7eac13252e2248cc8affa9c47fa38a7dacbb23762fa236cf7`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 35.3 KB (35342 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -39256,7 +39256,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -39408,24 +39408,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -39784,7 +39784,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10.6`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -40623,7 +40623,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -40803,24 +40803,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -41235,7 +41235,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6-apache`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -42074,7 +42074,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -42254,24 +42254,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -42686,7 +42686,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:7b4ea3ec80762e1725c8d0d25b52a850e14425a5b3943a6c04031404aefc9780
+$ docker pull drupal@sha256:0b1a1f67cd181e636b2c5e60ce64e7c4cfa54341df2883f407dd60a072de378c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -43521,7 +43521,7 @@ $ docker pull drupal@sha256:4198f66a38784c61b3ceeb3ec79e09ad5cfd28e34031812c017e
 ### `drupal:10.6-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:41178d7634da1012565b2fd4a605102f50ba7b5a35b2926fceb0b3593d8b7e79
+$ docker pull drupal@sha256:8a0536cc00ce7491f3a73272da653ce51eadc92dd6d0a9e0f273bbfea6763ba8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -43701,31 +43701,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:73b4f5c9f76e76f5d9d9140676c3993e66b19361001a1b32e04f0abe79df80ed
+$ docker pull drupal@sha256:761e1509da6d29f5c5a069220d50e7daa2cf5a98c4f6eb2302544997a767d471
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7170799 bytes)**  
+-	Total Size: **7.2 MB (7170800 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a848316bfb301a3519011abf6f4ad85ae51cb33ac65599ff1d01e323b1e41ab`
+-	Image ID: `sha256:2d26580f08de44bc0769c36ba36bd4187dac3f899cfaa72102ede376c25bfdf9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0712573a63f2966aafdbe000abcea27fe1aabc155e1132dfb7df8b8a3bbbbd04`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
+	-	`sha256:73c608714ce41b7fac21d28e0838e29fa628d039b12abc66733ff8393b84f249`  
+		Last Modified: Tue, 08 Dec 2026 07:01:47 GMT  
 		Size: 7.1 MB (7127279 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:694e9032483679753b54ca24d51bdbdc9aa64e7447a41fc0cab441fd0b74f96f`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
-		Size: 43.5 KB (43520 bytes)  
+	-	`sha256:550dd9338fbdd928d135d7e494741d26c70d7cb112550aa7af8f6a9cbc0a1bc0`  
+		Last Modified: Tue, 08 Dec 2026 07:01:46 GMT  
+		Size: 43.5 KB (43521 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -44564,7 +44564,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -44744,24 +44744,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -45176,7 +45176,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6-fpm`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -45903,7 +45903,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10.6-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -46055,24 +46055,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -46431,7 +46431,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10.6-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -47342,7 +47342,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10.6-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -47496,25 +47496,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-fpm-alpine` - linux; riscv64
@@ -47876,7 +47876,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10.6-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:38a31c20d77ad65046b2596809f71bfd3c254c0527d578a7cbec7749ec184ed5
+$ docker pull drupal@sha256:ac3ead5e6fa43467e4de04e2444841ae073a5386af3002b1c2fc3d064f36b9be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -48787,7 +48787,7 @@ $ docker pull drupal@sha256:b161616d5e1a0a29882ae263aa52d796824ae7f6794b2bae4a25
 ### `drupal:10.6-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a74da70f9f34da9d9a11faf8439327bd4d524e33b16675680490407cf6dda386
+$ docker pull drupal@sha256:06e0bb577f4aac5ddf937f1b096675fb33a9a83353ed89f01ded800ca96616ac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -48941,25 +48941,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:11a1eaca89b4d970b6a5e27e69fd93da77c3e100454155d9d99ea9aa0fb87381
+$ docker pull drupal@sha256:1acf275df67e0d2d3d2627e4231aed04fdc6d34c66420b84867162bb1bd94049
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **395.4 KB (395368 bytes)**  
+-	Total Size: **395.2 KB (395171 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1b621178e0bb692bf760fc2df92a796df0aa435ebda6ec5868ff5af1b655185e`
+-	Image ID: `sha256:3f54d929d4ae4b9567f5fe0c7645b245ef6f09b6a33b8f30f46ec2a747ec3764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8a01ee7b5e18cbf5cff7aaec1fc686771797fdf509c02e9ad9fc358885a8ea30`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
+	-	`sha256:19f8097ceb55c751c54d6c37b2941c50615f00ad0fb2b1a7c7a7e0e2048f46c9`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
 		Size: 361.3 KB (361274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c611b4072570f22226d716cb4a3b6e94a2db5826a49927a5dec3ee0a7c88b0c5`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
-		Size: 34.1 KB (34094 bytes)  
+	-	`sha256:55e5aeac8619bbd57680dea6f8a517ff9dfa9c2c0b4fa8305e5e4d94f9df2e48`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
+		Size: 33.9 KB (33897 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-fpm-alpine3.23` - linux; riscv64
@@ -49321,7 +49321,7 @@ $ docker pull drupal@sha256:93dde2ed5ed8ccad07eac3e39929a962db8c392263557c3d76c9
 ## `drupal:10.6-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -50232,7 +50232,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10.6-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -50386,25 +50386,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-fpm-alpine3.24` - linux; riscv64
@@ -50766,7 +50766,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10.6-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:e2a4d46534f064aec0b26f3fe627f130141b7d091adefc140dc5630e54d8f5be
+$ docker pull drupal@sha256:73f20ba4244824d8c638c2f3e6b1588300250f8d4d69af9ce429d3b50bfa2b65
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -51489,7 +51489,7 @@ $ docker pull drupal@sha256:71540e0d7989062486f883cc5eed9e1b665a7f73562058955a0b
 ### `drupal:10.6-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b25900404ac1416a0226d3ce7850d292f3dd1eb4742700b4817d86a7d1b62186
+$ docker pull drupal@sha256:dd8e08ac306fca927d84fb6069abc070ba8498c87b6d37fd319ea83a3f614a02
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -51641,31 +51641,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:7d081d085d703a97b85d22bcfd15938d16e7dc1b90159be865d08faa7d7b2166
+$ docker pull drupal@sha256:73ec9fd17fe4af5375ff0f847152fc36359ebbafa981bd85f90f0207a2ad8c2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6633747 bytes)**  
+-	Total Size: **6.6 MB (6633748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0c75b14f090beabd6d8970a0f3b8dded09ffbc401fa5c65de4b047a1275903c3`
+-	Image ID: `sha256:dae041be9b5a570361b9e74caf5860da6eb085a53249f1d10c8d86ea8890e91e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d929c817b664dfa0a0878bfcdf21641798b2fb7d769a99f471c316c05822c37`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
+	-	`sha256:dbec0733ad0202a93e5f55606dc8ee415f317521c664ff32364d11faac7647a3`  
+		Last Modified: Tue, 08 Dec 2026 07:02:32 GMT  
 		Size: 6.6 MB (6598406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5f675733983f762c8bfab116efc74f3a1456af1f748102adb83141f77b08b41`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
-		Size: 35.3 KB (35341 bytes)  
+	-	`sha256:8b6e2a816c8763d7eac13252e2248cc8affa9c47fa38a7dacbb23762fa236cf7`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 35.3 KB (35342 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -52392,7 +52392,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10.6-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -52544,24 +52544,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -52920,7 +52920,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10.6-php8.3`
 
 ```console
-$ docker pull drupal@sha256:99ad81fca968e41fcab89e2f27691d16296fcb2433fe43d986b2994f6258110d
+$ docker pull drupal@sha256:d93f3f0c3cbd6c399b1b752ad1644e02d7ea64be344ff7ad95d0e4b5da1e973e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -53759,7 +53759,7 @@ $ docker pull drupal@sha256:0d26ee658700a8d04ba9ba9dc3881dec15f0e04cf9310001c743
 ### `drupal:10.6-php8.3` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:7aae3e7923a35f05189a4e9bb031412c1e1ff710a8a5983ba5a63fc6930cc691
+$ docker pull drupal@sha256:a1bd2ecab0dafe26eb43bdf84021eb8f3423139000582a49a6f180cd2ce49497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -53939,25 +53939,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9422a7cbb29579a62ee1f8ee75eb7de2ef09fb27e15341a7a482feb072002648
+$ docker pull drupal@sha256:18faa7da3533f916b2c74fd77790350ce85118b1176b272128ac60a413f2906a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7503770 bytes)**  
+-	Total Size: **7.5 MB (7503771 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e71ca7a631f28c68696cf09a191ba0b8ab4f1d5b3a95dd95997d241a534c14`
+-	Image ID: `sha256:e82b5167cb85c5853f2c476c575665ecdd437e3b078372adb59b527a2933979c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c2e3d944767eef7878da5c0e9ae962fa9e14d96ee4a55ee870410961e20cc32a`  
-		Last Modified: Thu, 26 Nov 2026 02:24:58 GMT  
+	-	`sha256:bd3cf605edd04bf253f186aec3f9516630a3c3989f23702d105bb3253b89f64e`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
 		Size: 7.5 MB (7459347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21ec74bb0ac49fe6f8a7ce19ea792e056456a174d6e0b707ad87c7bddb7812db`  
-		Last Modified: Thu, 26 Nov 2026 02:24:57 GMT  
-		Size: 44.4 KB (44423 bytes)  
+	-	`sha256:690363bf5110eccae629bea0a23449a32b05449352c4e65adee211bea4d96c3c`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
+		Size: 44.4 KB (44424 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-php8.3` - linux; riscv64
@@ -54371,7 +54371,7 @@ $ docker pull drupal@sha256:8313687ec93f9ac95dbca51202c0d98399f131d11a355b983f4f
 ## `drupal:10.6-php8.3-apache`
 
 ```console
-$ docker pull drupal@sha256:99ad81fca968e41fcab89e2f27691d16296fcb2433fe43d986b2994f6258110d
+$ docker pull drupal@sha256:d93f3f0c3cbd6c399b1b752ad1644e02d7ea64be344ff7ad95d0e4b5da1e973e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -55210,7 +55210,7 @@ $ docker pull drupal@sha256:0d26ee658700a8d04ba9ba9dc3881dec15f0e04cf9310001c743
 ### `drupal:10.6-php8.3-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:7aae3e7923a35f05189a4e9bb031412c1e1ff710a8a5983ba5a63fc6930cc691
+$ docker pull drupal@sha256:a1bd2ecab0dafe26eb43bdf84021eb8f3423139000582a49a6f180cd2ce49497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -55390,25 +55390,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9422a7cbb29579a62ee1f8ee75eb7de2ef09fb27e15341a7a482feb072002648
+$ docker pull drupal@sha256:18faa7da3533f916b2c74fd77790350ce85118b1176b272128ac60a413f2906a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7503770 bytes)**  
+-	Total Size: **7.5 MB (7503771 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e71ca7a631f28c68696cf09a191ba0b8ab4f1d5b3a95dd95997d241a534c14`
+-	Image ID: `sha256:e82b5167cb85c5853f2c476c575665ecdd437e3b078372adb59b527a2933979c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c2e3d944767eef7878da5c0e9ae962fa9e14d96ee4a55ee870410961e20cc32a`  
-		Last Modified: Thu, 26 Nov 2026 02:24:58 GMT  
+	-	`sha256:bd3cf605edd04bf253f186aec3f9516630a3c3989f23702d105bb3253b89f64e`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
 		Size: 7.5 MB (7459347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21ec74bb0ac49fe6f8a7ce19ea792e056456a174d6e0b707ad87c7bddb7812db`  
-		Last Modified: Thu, 26 Nov 2026 02:24:57 GMT  
-		Size: 44.4 KB (44423 bytes)  
+	-	`sha256:690363bf5110eccae629bea0a23449a32b05449352c4e65adee211bea4d96c3c`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
+		Size: 44.4 KB (44424 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-php8.3-apache` - linux; riscv64
@@ -55822,7 +55822,7 @@ $ docker pull drupal@sha256:8313687ec93f9ac95dbca51202c0d98399f131d11a355b983f4f
 ## `drupal:10.6-php8.3-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:8b49a1f7c9cc2b02a3ee86365d9d2422838afea8dd5e477e40120ff8a5f9ac2c
+$ docker pull drupal@sha256:e6f3b04e88721a3062c5a54577b7d873c1c872ecb12df8aa4e3ac443fd0b971a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -56657,7 +56657,7 @@ $ docker pull drupal@sha256:7eabea43910b1d4f05a9d7633f472a5e63a857b42c81a5b0a9d1
 ### `drupal:10.6-php8.3-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b29fc305c9d33daf7cb65c72cb89375251dfdb6cfe3d1d58726b80581668c1d8
+$ docker pull drupal@sha256:b376bb18e0f17ce6220f44f48995d0c22e825354750d24f0292d9a1abc0c5e7e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -56837,31 +56837,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9cb443a5f4d2357b8e7453b54059511dcef4f18775bd7854d5f133c58b9e3a0a
+$ docker pull drupal@sha256:bf9b0ac69e928f05087b1fe8fb592e28a9b65489395f6cfec578b57763ecdb82
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7168804 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d476e89867446f8bb2762476343cd608ffc230f3842e5750940a23c3af40c5a`
+-	Image ID: `sha256:df5f89a26cc3aca841405d0d945b76e4857a28efe48314ba73ea6c2d3705f0b8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:869b871f033f6ed4ab34ccf83cfe751710cc884fd07b87f46defb27af76acacf`  
-		Last Modified: Thu, 26 Nov 2026 02:27:10 GMT  
+	-	`sha256:4ca476a138ccf6b1cd8117a609aa41aeeb81ae4ad5e0cc4ac538664a071ef906`  
+		Last Modified: Tue, 08 Dec 2026 07:04:43 GMT  
 		Size: 7.1 MB (7126281 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0d0c54d0b756d7b5bf87fff67a4fbb44bafa7efe32f332e83304d759079874f1`  
-		Last Modified: Thu, 26 Nov 2026 02:27:09 GMT  
+	-	`sha256:2883f912351ee66579f80acb4e8437c9648d100f9b1a5b955d2469694add20ab`  
+		Last Modified: Tue, 08 Dec 2026 07:04:42 GMT  
 		Size: 42.5 KB (42523 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6-php8.3-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:99ad81fca968e41fcab89e2f27691d16296fcb2433fe43d986b2994f6258110d
+$ docker pull drupal@sha256:d93f3f0c3cbd6c399b1b752ad1644e02d7ea64be344ff7ad95d0e4b5da1e973e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -57700,7 +57700,7 @@ $ docker pull drupal@sha256:0d26ee658700a8d04ba9ba9dc3881dec15f0e04cf9310001c743
 ### `drupal:10.6-php8.3-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:7aae3e7923a35f05189a4e9bb031412c1e1ff710a8a5983ba5a63fc6930cc691
+$ docker pull drupal@sha256:a1bd2ecab0dafe26eb43bdf84021eb8f3423139000582a49a6f180cd2ce49497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -57880,25 +57880,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9422a7cbb29579a62ee1f8ee75eb7de2ef09fb27e15341a7a482feb072002648
+$ docker pull drupal@sha256:18faa7da3533f916b2c74fd77790350ce85118b1176b272128ac60a413f2906a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7503770 bytes)**  
+-	Total Size: **7.5 MB (7503771 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e71ca7a631f28c68696cf09a191ba0b8ab4f1d5b3a95dd95997d241a534c14`
+-	Image ID: `sha256:e82b5167cb85c5853f2c476c575665ecdd437e3b078372adb59b527a2933979c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c2e3d944767eef7878da5c0e9ae962fa9e14d96ee4a55ee870410961e20cc32a`  
-		Last Modified: Thu, 26 Nov 2026 02:24:58 GMT  
+	-	`sha256:bd3cf605edd04bf253f186aec3f9516630a3c3989f23702d105bb3253b89f64e`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
 		Size: 7.5 MB (7459347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21ec74bb0ac49fe6f8a7ce19ea792e056456a174d6e0b707ad87c7bddb7812db`  
-		Last Modified: Thu, 26 Nov 2026 02:24:57 GMT  
-		Size: 44.4 KB (44423 bytes)  
+	-	`sha256:690363bf5110eccae629bea0a23449a32b05449352c4e65adee211bea4d96c3c`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
+		Size: 44.4 KB (44424 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-php8.3-apache-trixie` - linux; riscv64
@@ -58312,7 +58312,7 @@ $ docker pull drupal@sha256:8313687ec93f9ac95dbca51202c0d98399f131d11a355b983f4f
 ## `drupal:10.6-php8.3-fpm`
 
 ```console
-$ docker pull drupal@sha256:de87dded2099a91730b3944921bd6ab2c8877c4fea432f15a2c49f223820a7c0
+$ docker pull drupal@sha256:2f769440a47c5eba0e88404ed503443b5aee28cd3ded13a0b91407ec6bb9a3f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -59039,7 +59039,7 @@ $ docker pull drupal@sha256:b8a268794431bdf76c75668321514adf6e8b778922bb43da9781
 ### `drupal:10.6-php8.3-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:93b73107be42ff63d2bfbb3bbeb54b4359f62d22fc9e56afcb00a43367b1d67d
+$ docker pull drupal@sha256:91174e8d573eaaa7c56241e60ed1a9e4b916f49afbb420df9fe4f8b03bf5ef62
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -59191,24 +59191,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:51670b18dea165dcdf580ee1b09f0c4e6597fad59afbc7dd86343f3bbdd66a34
+$ docker pull drupal@sha256:0a3387e25ae630794491f404d7e93320cdde19af796f68872f515bf7c7b13148
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6964009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5c2d646b23288ce31184661b52c1dde90df546b866d598d7b784ee5713bb751`
+-	Image ID: `sha256:5ce526bf8f387ad81ef81ddee67ff38c562fb4ad6978b4e6a70bcddbbb470379`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41f8ea3ce8bef306b8200e19fa612150224ea47a2015db4f2c1194736a524318`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:b04fa9a844ed24a89ba9aed9f587af4a9b18b81fd63c5c923cb9d6d1c5d7cbc4`  
+		Last Modified: Tue, 08 Dec 2026 07:04:43 GMT  
 		Size: 6.9 MB (6928701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:45430aba9b57d6a5d535fb06398bd3411b03de595585adfaeb75004bb3eb27f3`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:7396ddc6b2b9c7b7277e8239d85bfd3c612a81e8b74b8e588cc4ea53f751f36e`  
+		Last Modified: Tue, 08 Dec 2026 07:04:42 GMT  
 		Size: 35.3 KB (35308 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -59567,7 +59567,7 @@ $ docker pull drupal@sha256:b6f9dff79850d156208134c52d2e2dbc017d77ea6dcd32351178
 ## `drupal:10.6-php8.3-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:5a64ff4616ff36274429bbd1a2d29a863ae28697aab13b6c070fd04561b9e448
+$ docker pull drupal@sha256:f551e9858ad02c283f880524f5fd780c563600245eaca1b27a02514f1b86d6c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -60478,7 +60478,7 @@ $ docker pull drupal@sha256:914d0c175a5c46a0a018f22eca07ff6f031a5306bead1fae5e66
 ### `drupal:10.6-php8.3-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:faf6fb1bdf1491f0f718bd8b825541dd7a4f9f7ba3242b6df342dcdb6eb85d15
+$ docker pull drupal@sha256:f7fc9ec1592ea8a81bfe5e3f1dd0ad008a2c23312bf51bcf7e6f127ad58ee4a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -60632,24 +60632,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2cc92213742df393a5fff4ee3ec501e699a2cf1a9abd23dcb33f627c726e8188
+$ docker pull drupal@sha256:75986efc5872ecc0a39622936f107af74b2573c3b257cca99ee52a0e58629a71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **395.3 KB (395309 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:13dfa6b4faf67438bfad413aeaaf2dd5be2d0305f010e038fd281cd466b3750a`
+-	Image ID: `sha256:b1fc3d75fa7f6e261a8363b3fc69eb9dba984bc4bb890bed7d2305952fe86647`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:88d8492eb725f9f4cc934d342f3e905836eb1d68afa9d9157fa62256ed8ebaea`  
-		Last Modified: Thu, 26 Nov 2026 02:29:04 GMT  
+	-	`sha256:daf3a7e43cb2926843fe15ac0aa1b10e137b407fffa77198fa4207fa0c2fe673`  
+		Last Modified: Tue, 08 Dec 2026 07:05:45 GMT  
 		Size: 361.2 KB (361202 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2da248818fd142edac81c7e4b234d0b6794aa0035c9d2ad4c6879f56fc21ce5`  
-		Last Modified: Thu, 26 Nov 2026 02:29:03 GMT  
+	-	`sha256:f4c524ff116d93336938f0113350455a7b5bc5290717d800f3a8658cdd35ae57`  
+		Last Modified: Tue, 08 Dec 2026 07:05:44 GMT  
 		Size: 34.1 KB (34107 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -61012,7 +61012,7 @@ $ docker pull drupal@sha256:ef46fb65365e1328e3fc2e6c7523433bfcdfd799aa7368b3e3d1
 ## `drupal:10.6-php8.3-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:5e6531bf9533895e0e1f757f1783e0ca4aef9c1237b824fe80a3c7c877ef96bf
+$ docker pull drupal@sha256:159a1dc678d0306e5d19f7e6e905c4d994f1230a4ddcdc5cd76ab7cf3993c8db
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -61923,7 +61923,7 @@ $ docker pull drupal@sha256:e1c80850e49fd65aa3b7fcbadd378bdca4a845d65aa5c212030a
 ### `drupal:10.6-php8.3-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:019de54dcf1193d379cf0efa4de15cdc64a562c91e9c61344e3b6c142d9cc268
+$ docker pull drupal@sha256:22d8fea7111981a9597a5be852fee7a23d9a812c48503c08b70478572588cb80
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -62077,25 +62077,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e438f9f9a81ced7d6648fd09727323c95200615058b6d417a75562d1e210f854
+$ docker pull drupal@sha256:6e52f4e1671c4c6e9cae5d87739fbf8410903bee5fa80c255bf653a237ce3833
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.4 KB (393384 bytes)**  
+-	Total Size: **393.2 KB (393188 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b6813f116afbeae7ee6e7d9bbad40c10e1514fd405210c99e78ced7a45c45399`
+-	Image ID: `sha256:0e50ed9680fbe218b530b7eda18f2cd4e19fb994f120a6d3d15d1fd46010d3ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:939545faf203aa219799234a99aba5edbe30183c0745a808b3523f5fb77b6a62`  
-		Last Modified: Thu, 26 Nov 2026 02:29:11 GMT  
+	-	`sha256:3f90d0d0a03b54ab97b832831613f1a4147104ec1bc9b4a3c72d9ee184d3956a`  
+		Last Modified: Tue, 08 Dec 2026 07:06:35 GMT  
 		Size: 360.3 KB (360282 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1de5b2807ded9baaef2b96ea083fb3260aed1f3c2b096273af3809f7ea8897be`  
-		Last Modified: Thu, 26 Nov 2026 02:29:10 GMT  
-		Size: 33.1 KB (33102 bytes)  
+	-	`sha256:0e0c82ea502f7e6aaac76b6699b8d53f91b25c6016af0d0686aab33307fd80a9`  
+		Last Modified: Tue, 08 Dec 2026 07:06:35 GMT  
+		Size: 32.9 KB (32906 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-php8.3-fpm-alpine3.23` - linux; riscv64
@@ -62457,7 +62457,7 @@ $ docker pull drupal@sha256:767bfc876d432dbc7a2aab37a799bc8b17308083bf1320857705
 ## `drupal:10.6-php8.3-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:5a64ff4616ff36274429bbd1a2d29a863ae28697aab13b6c070fd04561b9e448
+$ docker pull drupal@sha256:f551e9858ad02c283f880524f5fd780c563600245eaca1b27a02514f1b86d6c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -63368,7 +63368,7 @@ $ docker pull drupal@sha256:914d0c175a5c46a0a018f22eca07ff6f031a5306bead1fae5e66
 ### `drupal:10.6-php8.3-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:faf6fb1bdf1491f0f718bd8b825541dd7a4f9f7ba3242b6df342dcdb6eb85d15
+$ docker pull drupal@sha256:f7fc9ec1592ea8a81bfe5e3f1dd0ad008a2c23312bf51bcf7e6f127ad58ee4a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -63522,24 +63522,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2cc92213742df393a5fff4ee3ec501e699a2cf1a9abd23dcb33f627c726e8188
+$ docker pull drupal@sha256:75986efc5872ecc0a39622936f107af74b2573c3b257cca99ee52a0e58629a71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **395.3 KB (395309 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:13dfa6b4faf67438bfad413aeaaf2dd5be2d0305f010e038fd281cd466b3750a`
+-	Image ID: `sha256:b1fc3d75fa7f6e261a8363b3fc69eb9dba984bc4bb890bed7d2305952fe86647`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:88d8492eb725f9f4cc934d342f3e905836eb1d68afa9d9157fa62256ed8ebaea`  
-		Last Modified: Thu, 26 Nov 2026 02:29:04 GMT  
+	-	`sha256:daf3a7e43cb2926843fe15ac0aa1b10e137b407fffa77198fa4207fa0c2fe673`  
+		Last Modified: Tue, 08 Dec 2026 07:05:45 GMT  
 		Size: 361.2 KB (361202 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2da248818fd142edac81c7e4b234d0b6794aa0035c9d2ad4c6879f56fc21ce5`  
-		Last Modified: Thu, 26 Nov 2026 02:29:03 GMT  
+	-	`sha256:f4c524ff116d93336938f0113350455a7b5bc5290717d800f3a8658cdd35ae57`  
+		Last Modified: Tue, 08 Dec 2026 07:05:44 GMT  
 		Size: 34.1 KB (34107 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -63902,7 +63902,7 @@ $ docker pull drupal@sha256:ef46fb65365e1328e3fc2e6c7523433bfcdfd799aa7368b3e3d1
 ## `drupal:10.6-php8.3-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:df6a7cf2c2e4a8776dfb65e1fecc7fc9d0029c50416ada199cfb665c65aaa839
+$ docker pull drupal@sha256:9befeb419479de5e4a23f289282dd1190f2a7172b69e54132b052f9826476dfd
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -64625,7 +64625,7 @@ $ docker pull drupal@sha256:c2f05a2d7687f4a1c1cbe007dce3b7e74c3f7c487ee782b23313
 ### `drupal:10.6-php8.3-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:9d1c9023bf836df81e98580741a511f0858cee842148bdb524133e1e734cbffe
+$ docker pull drupal@sha256:675a3863a91a7d5835c2ebcd54c87e20b4d9df3281f2ba4d16d1989e46b4bf0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -64777,31 +64777,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:1bc8350f5cc0863931c4f16c721c6be68f18c0eb60d829f6703b4635773c07e8
+$ docker pull drupal@sha256:bf10b7134382b8e630ab0e22ec603e88a0c5feef986072c6bad60dc7e7c4aa1f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6631787 bytes)**  
+-	Total Size: **6.6 MB (6631788 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:318516321f7d51ad7dffe654cc70434e0058a028274eee1655503eb5cb07bd97`
+-	Image ID: `sha256:5c450527d87117f1df9e0e53220ed043a77e7b145606a751d505c128afab4573`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:220f425ea5d7f2a6d8fe538d7d2f2fe87495d2ce49d6679fc6659bf34a4ac086`  
-		Last Modified: Thu, 26 Nov 2026 02:27:15 GMT  
+	-	`sha256:d83d52301231c56565d2e6b9c3e4059ee0a3505962596b3634a5f9f394b9c5f6`  
+		Last Modified: Tue, 08 Dec 2026 07:05:52 GMT  
 		Size: 6.6 MB (6597426 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:22657397b0e990f883f126d23110d8d295c5987e79470b87fc80ae693a6bf014`  
-		Last Modified: Thu, 26 Nov 2026 02:27:15 GMT  
-		Size: 34.4 KB (34361 bytes)  
+	-	`sha256:87e5c973d7b45f09e9965a227347b6862e6e10bdda054d1659505d30546e0abb`  
+		Last Modified: Tue, 08 Dec 2026 07:05:52 GMT  
+		Size: 34.4 KB (34362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6-php8.3-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:de87dded2099a91730b3944921bd6ab2c8877c4fea432f15a2c49f223820a7c0
+$ docker pull drupal@sha256:2f769440a47c5eba0e88404ed503443b5aee28cd3ded13a0b91407ec6bb9a3f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -65528,7 +65528,7 @@ $ docker pull drupal@sha256:b8a268794431bdf76c75668321514adf6e8b778922bb43da9781
 ### `drupal:10.6-php8.3-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:93b73107be42ff63d2bfbb3bbeb54b4359f62d22fc9e56afcb00a43367b1d67d
+$ docker pull drupal@sha256:91174e8d573eaaa7c56241e60ed1a9e4b916f49afbb420df9fe4f8b03bf5ef62
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -65680,24 +65680,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.3-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:51670b18dea165dcdf580ee1b09f0c4e6597fad59afbc7dd86343f3bbdd66a34
+$ docker pull drupal@sha256:0a3387e25ae630794491f404d7e93320cdde19af796f68872f515bf7c7b13148
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6964009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5c2d646b23288ce31184661b52c1dde90df546b866d598d7b784ee5713bb751`
+-	Image ID: `sha256:5ce526bf8f387ad81ef81ddee67ff38c562fb4ad6978b4e6a70bcddbbb470379`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41f8ea3ce8bef306b8200e19fa612150224ea47a2015db4f2c1194736a524318`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:b04fa9a844ed24a89ba9aed9f587af4a9b18b81fd63c5c923cb9d6d1c5d7cbc4`  
+		Last Modified: Tue, 08 Dec 2026 07:04:43 GMT  
 		Size: 6.9 MB (6928701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:45430aba9b57d6a5d535fb06398bd3411b03de595585adfaeb75004bb3eb27f3`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:7396ddc6b2b9c7b7277e8239d85bfd3c612a81e8b74b8e588cc4ea53f751f36e`  
+		Last Modified: Tue, 08 Dec 2026 07:04:42 GMT  
 		Size: 35.3 KB (35308 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -66056,7 +66056,7 @@ $ docker pull drupal@sha256:b6f9dff79850d156208134c52d2e2dbc017d77ea6dcd32351178
 ## `drupal:10.6-php8.4`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -66895,7 +66895,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -67075,24 +67075,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -67507,7 +67507,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -68346,7 +68346,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -68526,24 +68526,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -68958,7 +68958,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:7b4ea3ec80762e1725c8d0d25b52a850e14425a5b3943a6c04031404aefc9780
+$ docker pull drupal@sha256:0b1a1f67cd181e636b2c5e60ce64e7c4cfa54341df2883f407dd60a072de378c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -69793,7 +69793,7 @@ $ docker pull drupal@sha256:4198f66a38784c61b3ceeb3ec79e09ad5cfd28e34031812c017e
 ### `drupal:10.6-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:41178d7634da1012565b2fd4a605102f50ba7b5a35b2926fceb0b3593d8b7e79
+$ docker pull drupal@sha256:8a0536cc00ce7491f3a73272da653ce51eadc92dd6d0a9e0f273bbfea6763ba8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -69973,31 +69973,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:73b4f5c9f76e76f5d9d9140676c3993e66b19361001a1b32e04f0abe79df80ed
+$ docker pull drupal@sha256:761e1509da6d29f5c5a069220d50e7daa2cf5a98c4f6eb2302544997a767d471
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7170799 bytes)**  
+-	Total Size: **7.2 MB (7170800 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a848316bfb301a3519011abf6f4ad85ae51cb33ac65599ff1d01e323b1e41ab`
+-	Image ID: `sha256:2d26580f08de44bc0769c36ba36bd4187dac3f899cfaa72102ede376c25bfdf9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0712573a63f2966aafdbe000abcea27fe1aabc155e1132dfb7df8b8a3bbbbd04`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
+	-	`sha256:73c608714ce41b7fac21d28e0838e29fa628d039b12abc66733ff8393b84f249`  
+		Last Modified: Tue, 08 Dec 2026 07:01:47 GMT  
 		Size: 7.1 MB (7127279 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:694e9032483679753b54ca24d51bdbdc9aa64e7447a41fc0cab441fd0b74f96f`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
-		Size: 43.5 KB (43520 bytes)  
+	-	`sha256:550dd9338fbdd928d135d7e494741d26c70d7cb112550aa7af8f6a9cbc0a1bc0`  
+		Last Modified: Tue, 08 Dec 2026 07:01:46 GMT  
+		Size: 43.5 KB (43521 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -70836,7 +70836,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -71016,24 +71016,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -71448,7 +71448,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -72175,7 +72175,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10.6-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -72327,24 +72327,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -72703,7 +72703,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10.6-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -73614,7 +73614,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10.6-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -73768,25 +73768,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-php8.4-fpm-alpine` - linux; riscv64
@@ -74148,7 +74148,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10.6-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:38a31c20d77ad65046b2596809f71bfd3c254c0527d578a7cbec7749ec184ed5
+$ docker pull drupal@sha256:ac3ead5e6fa43467e4de04e2444841ae073a5386af3002b1c2fc3d064f36b9be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -75059,7 +75059,7 @@ $ docker pull drupal@sha256:b161616d5e1a0a29882ae263aa52d796824ae7f6794b2bae4a25
 ### `drupal:10.6-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a74da70f9f34da9d9a11faf8439327bd4d524e33b16675680490407cf6dda386
+$ docker pull drupal@sha256:06e0bb577f4aac5ddf937f1b096675fb33a9a83353ed89f01ded800ca96616ac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -75213,25 +75213,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:11a1eaca89b4d970b6a5e27e69fd93da77c3e100454155d9d99ea9aa0fb87381
+$ docker pull drupal@sha256:1acf275df67e0d2d3d2627e4231aed04fdc6d34c66420b84867162bb1bd94049
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **395.4 KB (395368 bytes)**  
+-	Total Size: **395.2 KB (395171 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1b621178e0bb692bf760fc2df92a796df0aa435ebda6ec5868ff5af1b655185e`
+-	Image ID: `sha256:3f54d929d4ae4b9567f5fe0c7645b245ef6f09b6a33b8f30f46ec2a747ec3764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8a01ee7b5e18cbf5cff7aaec1fc686771797fdf509c02e9ad9fc358885a8ea30`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
+	-	`sha256:19f8097ceb55c751c54d6c37b2941c50615f00ad0fb2b1a7c7a7e0e2048f46c9`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
 		Size: 361.3 KB (361274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c611b4072570f22226d716cb4a3b6e94a2db5826a49927a5dec3ee0a7c88b0c5`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
-		Size: 34.1 KB (34094 bytes)  
+	-	`sha256:55e5aeac8619bbd57680dea6f8a517ff9dfa9c2c0b4fa8305e5e4d94f9df2e48`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
+		Size: 33.9 KB (33897 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -75593,7 +75593,7 @@ $ docker pull drupal@sha256:93dde2ed5ed8ccad07eac3e39929a962db8c392263557c3d76c9
 ## `drupal:10.6-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -76504,7 +76504,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10.6-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -76658,25 +76658,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6-php8.4-fpm-alpine3.24` - linux; riscv64
@@ -77038,7 +77038,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10.6-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:e2a4d46534f064aec0b26f3fe627f130141b7d091adefc140dc5630e54d8f5be
+$ docker pull drupal@sha256:73f20ba4244824d8c638c2f3e6b1588300250f8d4d69af9ce429d3b50bfa2b65
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -77761,7 +77761,7 @@ $ docker pull drupal@sha256:71540e0d7989062486f883cc5eed9e1b665a7f73562058955a0b
 ### `drupal:10.6-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b25900404ac1416a0226d3ce7850d292f3dd1eb4742700b4817d86a7d1b62186
+$ docker pull drupal@sha256:dd8e08ac306fca927d84fb6069abc070ba8498c87b6d37fd319ea83a3f614a02
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -77913,31 +77913,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:7d081d085d703a97b85d22bcfd15938d16e7dc1b90159be865d08faa7d7b2166
+$ docker pull drupal@sha256:73ec9fd17fe4af5375ff0f847152fc36359ebbafa981bd85f90f0207a2ad8c2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6633747 bytes)**  
+-	Total Size: **6.6 MB (6633748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0c75b14f090beabd6d8970a0f3b8dded09ffbc401fa5c65de4b047a1275903c3`
+-	Image ID: `sha256:dae041be9b5a570361b9e74caf5860da6eb085a53249f1d10c8d86ea8890e91e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d929c817b664dfa0a0878bfcdf21641798b2fb7d769a99f471c316c05822c37`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
+	-	`sha256:dbec0733ad0202a93e5f55606dc8ee415f317521c664ff32364d11faac7647a3`  
+		Last Modified: Tue, 08 Dec 2026 07:02:32 GMT  
 		Size: 6.6 MB (6598406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5f675733983f762c8bfab116efc74f3a1456af1f748102adb83141f77b08b41`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
-		Size: 35.3 KB (35341 bytes)  
+	-	`sha256:8b6e2a816c8763d7eac13252e2248cc8affa9c47fa38a7dacbb23762fa236cf7`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 35.3 KB (35342 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -78664,7 +78664,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10.6-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -78816,24 +78816,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -79192,7 +79192,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10.6.23`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -80031,7 +80031,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -80211,24 +80211,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -80643,7 +80643,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6.23-apache`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -81482,7 +81482,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6.23-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -81662,24 +81662,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -82094,7 +82094,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6.23-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:7b4ea3ec80762e1725c8d0d25b52a850e14425a5b3943a6c04031404aefc9780
+$ docker pull drupal@sha256:0b1a1f67cd181e636b2c5e60ce64e7c4cfa54341df2883f407dd60a072de378c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -82929,7 +82929,7 @@ $ docker pull drupal@sha256:4198f66a38784c61b3ceeb3ec79e09ad5cfd28e34031812c017e
 ### `drupal:10.6.23-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:41178d7634da1012565b2fd4a605102f50ba7b5a35b2926fceb0b3593d8b7e79
+$ docker pull drupal@sha256:8a0536cc00ce7491f3a73272da653ce51eadc92dd6d0a9e0f273bbfea6763ba8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -83109,31 +83109,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:73b4f5c9f76e76f5d9d9140676c3993e66b19361001a1b32e04f0abe79df80ed
+$ docker pull drupal@sha256:761e1509da6d29f5c5a069220d50e7daa2cf5a98c4f6eb2302544997a767d471
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7170799 bytes)**  
+-	Total Size: **7.2 MB (7170800 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a848316bfb301a3519011abf6f4ad85ae51cb33ac65599ff1d01e323b1e41ab`
+-	Image ID: `sha256:2d26580f08de44bc0769c36ba36bd4187dac3f899cfaa72102ede376c25bfdf9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0712573a63f2966aafdbe000abcea27fe1aabc155e1132dfb7df8b8a3bbbbd04`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
+	-	`sha256:73c608714ce41b7fac21d28e0838e29fa628d039b12abc66733ff8393b84f249`  
+		Last Modified: Tue, 08 Dec 2026 07:01:47 GMT  
 		Size: 7.1 MB (7127279 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:694e9032483679753b54ca24d51bdbdc9aa64e7447a41fc0cab441fd0b74f96f`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
-		Size: 43.5 KB (43520 bytes)  
+	-	`sha256:550dd9338fbdd928d135d7e494741d26c70d7cb112550aa7af8f6a9cbc0a1bc0`  
+		Last Modified: Tue, 08 Dec 2026 07:01:46 GMT  
+		Size: 43.5 KB (43521 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6.23-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -83972,7 +83972,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6.23-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -84152,24 +84152,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -84584,7 +84584,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6.23-fpm`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -85311,7 +85311,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10.6.23-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -85463,24 +85463,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -85839,7 +85839,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10.6.23-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -86750,7 +86750,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10.6.23-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -86904,25 +86904,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-fpm-alpine` - linux; riscv64
@@ -87284,7 +87284,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10.6.23-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:38a31c20d77ad65046b2596809f71bfd3c254c0527d578a7cbec7749ec184ed5
+$ docker pull drupal@sha256:ac3ead5e6fa43467e4de04e2444841ae073a5386af3002b1c2fc3d064f36b9be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -88195,7 +88195,7 @@ $ docker pull drupal@sha256:b161616d5e1a0a29882ae263aa52d796824ae7f6794b2bae4a25
 ### `drupal:10.6.23-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a74da70f9f34da9d9a11faf8439327bd4d524e33b16675680490407cf6dda386
+$ docker pull drupal@sha256:06e0bb577f4aac5ddf937f1b096675fb33a9a83353ed89f01ded800ca96616ac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -88349,25 +88349,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:11a1eaca89b4d970b6a5e27e69fd93da77c3e100454155d9d99ea9aa0fb87381
+$ docker pull drupal@sha256:1acf275df67e0d2d3d2627e4231aed04fdc6d34c66420b84867162bb1bd94049
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **395.4 KB (395368 bytes)**  
+-	Total Size: **395.2 KB (395171 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1b621178e0bb692bf760fc2df92a796df0aa435ebda6ec5868ff5af1b655185e`
+-	Image ID: `sha256:3f54d929d4ae4b9567f5fe0c7645b245ef6f09b6a33b8f30f46ec2a747ec3764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8a01ee7b5e18cbf5cff7aaec1fc686771797fdf509c02e9ad9fc358885a8ea30`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
+	-	`sha256:19f8097ceb55c751c54d6c37b2941c50615f00ad0fb2b1a7c7a7e0e2048f46c9`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
 		Size: 361.3 KB (361274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c611b4072570f22226d716cb4a3b6e94a2db5826a49927a5dec3ee0a7c88b0c5`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
-		Size: 34.1 KB (34094 bytes)  
+	-	`sha256:55e5aeac8619bbd57680dea6f8a517ff9dfa9c2c0b4fa8305e5e4d94f9df2e48`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
+		Size: 33.9 KB (33897 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-fpm-alpine3.23` - linux; riscv64
@@ -88729,7 +88729,7 @@ $ docker pull drupal@sha256:93dde2ed5ed8ccad07eac3e39929a962db8c392263557c3d76c9
 ## `drupal:10.6.23-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -89640,7 +89640,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10.6.23-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -89794,25 +89794,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-fpm-alpine3.24` - linux; riscv64
@@ -90174,7 +90174,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10.6.23-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:e2a4d46534f064aec0b26f3fe627f130141b7d091adefc140dc5630e54d8f5be
+$ docker pull drupal@sha256:73f20ba4244824d8c638c2f3e6b1588300250f8d4d69af9ce429d3b50bfa2b65
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -90897,7 +90897,7 @@ $ docker pull drupal@sha256:71540e0d7989062486f883cc5eed9e1b665a7f73562058955a0b
 ### `drupal:10.6.23-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b25900404ac1416a0226d3ce7850d292f3dd1eb4742700b4817d86a7d1b62186
+$ docker pull drupal@sha256:dd8e08ac306fca927d84fb6069abc070ba8498c87b6d37fd319ea83a3f614a02
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -91049,31 +91049,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:7d081d085d703a97b85d22bcfd15938d16e7dc1b90159be865d08faa7d7b2166
+$ docker pull drupal@sha256:73ec9fd17fe4af5375ff0f847152fc36359ebbafa981bd85f90f0207a2ad8c2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6633747 bytes)**  
+-	Total Size: **6.6 MB (6633748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0c75b14f090beabd6d8970a0f3b8dded09ffbc401fa5c65de4b047a1275903c3`
+-	Image ID: `sha256:dae041be9b5a570361b9e74caf5860da6eb085a53249f1d10c8d86ea8890e91e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d929c817b664dfa0a0878bfcdf21641798b2fb7d769a99f471c316c05822c37`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
+	-	`sha256:dbec0733ad0202a93e5f55606dc8ee415f317521c664ff32364d11faac7647a3`  
+		Last Modified: Tue, 08 Dec 2026 07:02:32 GMT  
 		Size: 6.6 MB (6598406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5f675733983f762c8bfab116efc74f3a1456af1f748102adb83141f77b08b41`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
-		Size: 35.3 KB (35341 bytes)  
+	-	`sha256:8b6e2a816c8763d7eac13252e2248cc8affa9c47fa38a7dacbb23762fa236cf7`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 35.3 KB (35342 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6.23-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -91800,7 +91800,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10.6.23-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -91952,24 +91952,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -92328,7 +92328,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10.6.23-php8.3`
 
 ```console
-$ docker pull drupal@sha256:99ad81fca968e41fcab89e2f27691d16296fcb2433fe43d986b2994f6258110d
+$ docker pull drupal@sha256:d93f3f0c3cbd6c399b1b752ad1644e02d7ea64be344ff7ad95d0e4b5da1e973e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -93167,7 +93167,7 @@ $ docker pull drupal@sha256:0d26ee658700a8d04ba9ba9dc3881dec15f0e04cf9310001c743
 ### `drupal:10.6.23-php8.3` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:7aae3e7923a35f05189a4e9bb031412c1e1ff710a8a5983ba5a63fc6930cc691
+$ docker pull drupal@sha256:a1bd2ecab0dafe26eb43bdf84021eb8f3423139000582a49a6f180cd2ce49497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -93347,25 +93347,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9422a7cbb29579a62ee1f8ee75eb7de2ef09fb27e15341a7a482feb072002648
+$ docker pull drupal@sha256:18faa7da3533f916b2c74fd77790350ce85118b1176b272128ac60a413f2906a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7503770 bytes)**  
+-	Total Size: **7.5 MB (7503771 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e71ca7a631f28c68696cf09a191ba0b8ab4f1d5b3a95dd95997d241a534c14`
+-	Image ID: `sha256:e82b5167cb85c5853f2c476c575665ecdd437e3b078372adb59b527a2933979c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c2e3d944767eef7878da5c0e9ae962fa9e14d96ee4a55ee870410961e20cc32a`  
-		Last Modified: Thu, 26 Nov 2026 02:24:58 GMT  
+	-	`sha256:bd3cf605edd04bf253f186aec3f9516630a3c3989f23702d105bb3253b89f64e`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
 		Size: 7.5 MB (7459347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21ec74bb0ac49fe6f8a7ce19ea792e056456a174d6e0b707ad87c7bddb7812db`  
-		Last Modified: Thu, 26 Nov 2026 02:24:57 GMT  
-		Size: 44.4 KB (44423 bytes)  
+	-	`sha256:690363bf5110eccae629bea0a23449a32b05449352c4e65adee211bea4d96c3c`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
+		Size: 44.4 KB (44424 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-php8.3` - linux; riscv64
@@ -93779,7 +93779,7 @@ $ docker pull drupal@sha256:8313687ec93f9ac95dbca51202c0d98399f131d11a355b983f4f
 ## `drupal:10.6.23-php8.3-apache`
 
 ```console
-$ docker pull drupal@sha256:99ad81fca968e41fcab89e2f27691d16296fcb2433fe43d986b2994f6258110d
+$ docker pull drupal@sha256:d93f3f0c3cbd6c399b1b752ad1644e02d7ea64be344ff7ad95d0e4b5da1e973e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -94618,7 +94618,7 @@ $ docker pull drupal@sha256:0d26ee658700a8d04ba9ba9dc3881dec15f0e04cf9310001c743
 ### `drupal:10.6.23-php8.3-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:7aae3e7923a35f05189a4e9bb031412c1e1ff710a8a5983ba5a63fc6930cc691
+$ docker pull drupal@sha256:a1bd2ecab0dafe26eb43bdf84021eb8f3423139000582a49a6f180cd2ce49497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -94798,25 +94798,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9422a7cbb29579a62ee1f8ee75eb7de2ef09fb27e15341a7a482feb072002648
+$ docker pull drupal@sha256:18faa7da3533f916b2c74fd77790350ce85118b1176b272128ac60a413f2906a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7503770 bytes)**  
+-	Total Size: **7.5 MB (7503771 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e71ca7a631f28c68696cf09a191ba0b8ab4f1d5b3a95dd95997d241a534c14`
+-	Image ID: `sha256:e82b5167cb85c5853f2c476c575665ecdd437e3b078372adb59b527a2933979c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c2e3d944767eef7878da5c0e9ae962fa9e14d96ee4a55ee870410961e20cc32a`  
-		Last Modified: Thu, 26 Nov 2026 02:24:58 GMT  
+	-	`sha256:bd3cf605edd04bf253f186aec3f9516630a3c3989f23702d105bb3253b89f64e`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
 		Size: 7.5 MB (7459347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21ec74bb0ac49fe6f8a7ce19ea792e056456a174d6e0b707ad87c7bddb7812db`  
-		Last Modified: Thu, 26 Nov 2026 02:24:57 GMT  
-		Size: 44.4 KB (44423 bytes)  
+	-	`sha256:690363bf5110eccae629bea0a23449a32b05449352c4e65adee211bea4d96c3c`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
+		Size: 44.4 KB (44424 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-php8.3-apache` - linux; riscv64
@@ -95230,7 +95230,7 @@ $ docker pull drupal@sha256:8313687ec93f9ac95dbca51202c0d98399f131d11a355b983f4f
 ## `drupal:10.6.23-php8.3-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:8b49a1f7c9cc2b02a3ee86365d9d2422838afea8dd5e477e40120ff8a5f9ac2c
+$ docker pull drupal@sha256:e6f3b04e88721a3062c5a54577b7d873c1c872ecb12df8aa4e3ac443fd0b971a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -96065,7 +96065,7 @@ $ docker pull drupal@sha256:7eabea43910b1d4f05a9d7633f472a5e63a857b42c81a5b0a9d1
 ### `drupal:10.6.23-php8.3-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b29fc305c9d33daf7cb65c72cb89375251dfdb6cfe3d1d58726b80581668c1d8
+$ docker pull drupal@sha256:b376bb18e0f17ce6220f44f48995d0c22e825354750d24f0292d9a1abc0c5e7e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -96245,31 +96245,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9cb443a5f4d2357b8e7453b54059511dcef4f18775bd7854d5f133c58b9e3a0a
+$ docker pull drupal@sha256:bf9b0ac69e928f05087b1fe8fb592e28a9b65489395f6cfec578b57763ecdb82
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7168804 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d476e89867446f8bb2762476343cd608ffc230f3842e5750940a23c3af40c5a`
+-	Image ID: `sha256:df5f89a26cc3aca841405d0d945b76e4857a28efe48314ba73ea6c2d3705f0b8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:869b871f033f6ed4ab34ccf83cfe751710cc884fd07b87f46defb27af76acacf`  
-		Last Modified: Thu, 26 Nov 2026 02:27:10 GMT  
+	-	`sha256:4ca476a138ccf6b1cd8117a609aa41aeeb81ae4ad5e0cc4ac538664a071ef906`  
+		Last Modified: Tue, 08 Dec 2026 07:04:43 GMT  
 		Size: 7.1 MB (7126281 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0d0c54d0b756d7b5bf87fff67a4fbb44bafa7efe32f332e83304d759079874f1`  
-		Last Modified: Thu, 26 Nov 2026 02:27:09 GMT  
+	-	`sha256:2883f912351ee66579f80acb4e8437c9648d100f9b1a5b955d2469694add20ab`  
+		Last Modified: Tue, 08 Dec 2026 07:04:42 GMT  
 		Size: 42.5 KB (42523 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6.23-php8.3-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:99ad81fca968e41fcab89e2f27691d16296fcb2433fe43d986b2994f6258110d
+$ docker pull drupal@sha256:d93f3f0c3cbd6c399b1b752ad1644e02d7ea64be344ff7ad95d0e4b5da1e973e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -97108,7 +97108,7 @@ $ docker pull drupal@sha256:0d26ee658700a8d04ba9ba9dc3881dec15f0e04cf9310001c743
 ### `drupal:10.6.23-php8.3-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:7aae3e7923a35f05189a4e9bb031412c1e1ff710a8a5983ba5a63fc6930cc691
+$ docker pull drupal@sha256:a1bd2ecab0dafe26eb43bdf84021eb8f3423139000582a49a6f180cd2ce49497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -97288,25 +97288,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9422a7cbb29579a62ee1f8ee75eb7de2ef09fb27e15341a7a482feb072002648
+$ docker pull drupal@sha256:18faa7da3533f916b2c74fd77790350ce85118b1176b272128ac60a413f2906a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7503770 bytes)**  
+-	Total Size: **7.5 MB (7503771 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e71ca7a631f28c68696cf09a191ba0b8ab4f1d5b3a95dd95997d241a534c14`
+-	Image ID: `sha256:e82b5167cb85c5853f2c476c575665ecdd437e3b078372adb59b527a2933979c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c2e3d944767eef7878da5c0e9ae962fa9e14d96ee4a55ee870410961e20cc32a`  
-		Last Modified: Thu, 26 Nov 2026 02:24:58 GMT  
+	-	`sha256:bd3cf605edd04bf253f186aec3f9516630a3c3989f23702d105bb3253b89f64e`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
 		Size: 7.5 MB (7459347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21ec74bb0ac49fe6f8a7ce19ea792e056456a174d6e0b707ad87c7bddb7812db`  
-		Last Modified: Thu, 26 Nov 2026 02:24:57 GMT  
-		Size: 44.4 KB (44423 bytes)  
+	-	`sha256:690363bf5110eccae629bea0a23449a32b05449352c4e65adee211bea4d96c3c`  
+		Last Modified: Tue, 08 Dec 2026 07:03:38 GMT  
+		Size: 44.4 KB (44424 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-php8.3-apache-trixie` - linux; riscv64
@@ -97720,7 +97720,7 @@ $ docker pull drupal@sha256:8313687ec93f9ac95dbca51202c0d98399f131d11a355b983f4f
 ## `drupal:10.6.23-php8.3-fpm`
 
 ```console
-$ docker pull drupal@sha256:de87dded2099a91730b3944921bd6ab2c8877c4fea432f15a2c49f223820a7c0
+$ docker pull drupal@sha256:2f769440a47c5eba0e88404ed503443b5aee28cd3ded13a0b91407ec6bb9a3f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -98447,7 +98447,7 @@ $ docker pull drupal@sha256:b8a268794431bdf76c75668321514adf6e8b778922bb43da9781
 ### `drupal:10.6.23-php8.3-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:93b73107be42ff63d2bfbb3bbeb54b4359f62d22fc9e56afcb00a43367b1d67d
+$ docker pull drupal@sha256:91174e8d573eaaa7c56241e60ed1a9e4b916f49afbb420df9fe4f8b03bf5ef62
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -98599,24 +98599,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:51670b18dea165dcdf580ee1b09f0c4e6597fad59afbc7dd86343f3bbdd66a34
+$ docker pull drupal@sha256:0a3387e25ae630794491f404d7e93320cdde19af796f68872f515bf7c7b13148
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6964009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5c2d646b23288ce31184661b52c1dde90df546b866d598d7b784ee5713bb751`
+-	Image ID: `sha256:5ce526bf8f387ad81ef81ddee67ff38c562fb4ad6978b4e6a70bcddbbb470379`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41f8ea3ce8bef306b8200e19fa612150224ea47a2015db4f2c1194736a524318`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:b04fa9a844ed24a89ba9aed9f587af4a9b18b81fd63c5c923cb9d6d1c5d7cbc4`  
+		Last Modified: Tue, 08 Dec 2026 07:04:43 GMT  
 		Size: 6.9 MB (6928701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:45430aba9b57d6a5d535fb06398bd3411b03de595585adfaeb75004bb3eb27f3`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:7396ddc6b2b9c7b7277e8239d85bfd3c612a81e8b74b8e588cc4ea53f751f36e`  
+		Last Modified: Tue, 08 Dec 2026 07:04:42 GMT  
 		Size: 35.3 KB (35308 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -98975,7 +98975,7 @@ $ docker pull drupal@sha256:b6f9dff79850d156208134c52d2e2dbc017d77ea6dcd32351178
 ## `drupal:10.6.23-php8.3-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:5a64ff4616ff36274429bbd1a2d29a863ae28697aab13b6c070fd04561b9e448
+$ docker pull drupal@sha256:f551e9858ad02c283f880524f5fd780c563600245eaca1b27a02514f1b86d6c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -99886,7 +99886,7 @@ $ docker pull drupal@sha256:914d0c175a5c46a0a018f22eca07ff6f031a5306bead1fae5e66
 ### `drupal:10.6.23-php8.3-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:faf6fb1bdf1491f0f718bd8b825541dd7a4f9f7ba3242b6df342dcdb6eb85d15
+$ docker pull drupal@sha256:f7fc9ec1592ea8a81bfe5e3f1dd0ad008a2c23312bf51bcf7e6f127ad58ee4a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -100040,24 +100040,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2cc92213742df393a5fff4ee3ec501e699a2cf1a9abd23dcb33f627c726e8188
+$ docker pull drupal@sha256:75986efc5872ecc0a39622936f107af74b2573c3b257cca99ee52a0e58629a71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **395.3 KB (395309 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:13dfa6b4faf67438bfad413aeaaf2dd5be2d0305f010e038fd281cd466b3750a`
+-	Image ID: `sha256:b1fc3d75fa7f6e261a8363b3fc69eb9dba984bc4bb890bed7d2305952fe86647`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:88d8492eb725f9f4cc934d342f3e905836eb1d68afa9d9157fa62256ed8ebaea`  
-		Last Modified: Thu, 26 Nov 2026 02:29:04 GMT  
+	-	`sha256:daf3a7e43cb2926843fe15ac0aa1b10e137b407fffa77198fa4207fa0c2fe673`  
+		Last Modified: Tue, 08 Dec 2026 07:05:45 GMT  
 		Size: 361.2 KB (361202 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2da248818fd142edac81c7e4b234d0b6794aa0035c9d2ad4c6879f56fc21ce5`  
-		Last Modified: Thu, 26 Nov 2026 02:29:03 GMT  
+	-	`sha256:f4c524ff116d93336938f0113350455a7b5bc5290717d800f3a8658cdd35ae57`  
+		Last Modified: Tue, 08 Dec 2026 07:05:44 GMT  
 		Size: 34.1 KB (34107 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -100420,7 +100420,7 @@ $ docker pull drupal@sha256:ef46fb65365e1328e3fc2e6c7523433bfcdfd799aa7368b3e3d1
 ## `drupal:10.6.23-php8.3-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:5e6531bf9533895e0e1f757f1783e0ca4aef9c1237b824fe80a3c7c877ef96bf
+$ docker pull drupal@sha256:159a1dc678d0306e5d19f7e6e905c4d994f1230a4ddcdc5cd76ab7cf3993c8db
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -101331,7 +101331,7 @@ $ docker pull drupal@sha256:e1c80850e49fd65aa3b7fcbadd378bdca4a845d65aa5c212030a
 ### `drupal:10.6.23-php8.3-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:019de54dcf1193d379cf0efa4de15cdc64a562c91e9c61344e3b6c142d9cc268
+$ docker pull drupal@sha256:22d8fea7111981a9597a5be852fee7a23d9a812c48503c08b70478572588cb80
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -101485,25 +101485,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e438f9f9a81ced7d6648fd09727323c95200615058b6d417a75562d1e210f854
+$ docker pull drupal@sha256:6e52f4e1671c4c6e9cae5d87739fbf8410903bee5fa80c255bf653a237ce3833
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.4 KB (393384 bytes)**  
+-	Total Size: **393.2 KB (393188 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b6813f116afbeae7ee6e7d9bbad40c10e1514fd405210c99e78ced7a45c45399`
+-	Image ID: `sha256:0e50ed9680fbe218b530b7eda18f2cd4e19fb994f120a6d3d15d1fd46010d3ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:939545faf203aa219799234a99aba5edbe30183c0745a808b3523f5fb77b6a62`  
-		Last Modified: Thu, 26 Nov 2026 02:29:11 GMT  
+	-	`sha256:3f90d0d0a03b54ab97b832831613f1a4147104ec1bc9b4a3c72d9ee184d3956a`  
+		Last Modified: Tue, 08 Dec 2026 07:06:35 GMT  
 		Size: 360.3 KB (360282 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1de5b2807ded9baaef2b96ea083fb3260aed1f3c2b096273af3809f7ea8897be`  
-		Last Modified: Thu, 26 Nov 2026 02:29:10 GMT  
-		Size: 33.1 KB (33102 bytes)  
+	-	`sha256:0e0c82ea502f7e6aaac76b6699b8d53f91b25c6016af0d0686aab33307fd80a9`  
+		Last Modified: Tue, 08 Dec 2026 07:06:35 GMT  
+		Size: 32.9 KB (32906 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-php8.3-fpm-alpine3.23` - linux; riscv64
@@ -101865,7 +101865,7 @@ $ docker pull drupal@sha256:767bfc876d432dbc7a2aab37a799bc8b17308083bf1320857705
 ## `drupal:10.6.23-php8.3-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:5a64ff4616ff36274429bbd1a2d29a863ae28697aab13b6c070fd04561b9e448
+$ docker pull drupal@sha256:f551e9858ad02c283f880524f5fd780c563600245eaca1b27a02514f1b86d6c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -102776,7 +102776,7 @@ $ docker pull drupal@sha256:914d0c175a5c46a0a018f22eca07ff6f031a5306bead1fae5e66
 ### `drupal:10.6.23-php8.3-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:faf6fb1bdf1491f0f718bd8b825541dd7a4f9f7ba3242b6df342dcdb6eb85d15
+$ docker pull drupal@sha256:f7fc9ec1592ea8a81bfe5e3f1dd0ad008a2c23312bf51bcf7e6f127ad58ee4a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -102930,24 +102930,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2cc92213742df393a5fff4ee3ec501e699a2cf1a9abd23dcb33f627c726e8188
+$ docker pull drupal@sha256:75986efc5872ecc0a39622936f107af74b2573c3b257cca99ee52a0e58629a71
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **395.3 KB (395309 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:13dfa6b4faf67438bfad413aeaaf2dd5be2d0305f010e038fd281cd466b3750a`
+-	Image ID: `sha256:b1fc3d75fa7f6e261a8363b3fc69eb9dba984bc4bb890bed7d2305952fe86647`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:88d8492eb725f9f4cc934d342f3e905836eb1d68afa9d9157fa62256ed8ebaea`  
-		Last Modified: Thu, 26 Nov 2026 02:29:04 GMT  
+	-	`sha256:daf3a7e43cb2926843fe15ac0aa1b10e137b407fffa77198fa4207fa0c2fe673`  
+		Last Modified: Tue, 08 Dec 2026 07:05:45 GMT  
 		Size: 361.2 KB (361202 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2da248818fd142edac81c7e4b234d0b6794aa0035c9d2ad4c6879f56fc21ce5`  
-		Last Modified: Thu, 26 Nov 2026 02:29:03 GMT  
+	-	`sha256:f4c524ff116d93336938f0113350455a7b5bc5290717d800f3a8658cdd35ae57`  
+		Last Modified: Tue, 08 Dec 2026 07:05:44 GMT  
 		Size: 34.1 KB (34107 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -103310,7 +103310,7 @@ $ docker pull drupal@sha256:ef46fb65365e1328e3fc2e6c7523433bfcdfd799aa7368b3e3d1
 ## `drupal:10.6.23-php8.3-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:df6a7cf2c2e4a8776dfb65e1fecc7fc9d0029c50416ada199cfb665c65aaa839
+$ docker pull drupal@sha256:9befeb419479de5e4a23f289282dd1190f2a7172b69e54132b052f9826476dfd
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -104033,7 +104033,7 @@ $ docker pull drupal@sha256:c2f05a2d7687f4a1c1cbe007dce3b7e74c3f7c487ee782b23313
 ### `drupal:10.6.23-php8.3-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:9d1c9023bf836df81e98580741a511f0858cee842148bdb524133e1e734cbffe
+$ docker pull drupal@sha256:675a3863a91a7d5835c2ebcd54c87e20b4d9df3281f2ba4d16d1989e46b4bf0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -104185,31 +104185,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:1bc8350f5cc0863931c4f16c721c6be68f18c0eb60d829f6703b4635773c07e8
+$ docker pull drupal@sha256:bf10b7134382b8e630ab0e22ec603e88a0c5feef986072c6bad60dc7e7c4aa1f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6631787 bytes)**  
+-	Total Size: **6.6 MB (6631788 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:318516321f7d51ad7dffe654cc70434e0058a028274eee1655503eb5cb07bd97`
+-	Image ID: `sha256:5c450527d87117f1df9e0e53220ed043a77e7b145606a751d505c128afab4573`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:220f425ea5d7f2a6d8fe538d7d2f2fe87495d2ce49d6679fc6659bf34a4ac086`  
-		Last Modified: Thu, 26 Nov 2026 02:27:15 GMT  
+	-	`sha256:d83d52301231c56565d2e6b9c3e4059ee0a3505962596b3634a5f9f394b9c5f6`  
+		Last Modified: Tue, 08 Dec 2026 07:05:52 GMT  
 		Size: 6.6 MB (6597426 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:22657397b0e990f883f126d23110d8d295c5987e79470b87fc80ae693a6bf014`  
-		Last Modified: Thu, 26 Nov 2026 02:27:15 GMT  
-		Size: 34.4 KB (34361 bytes)  
+	-	`sha256:87e5c973d7b45f09e9965a227347b6862e6e10bdda054d1659505d30546e0abb`  
+		Last Modified: Tue, 08 Dec 2026 07:05:52 GMT  
+		Size: 34.4 KB (34362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6.23-php8.3-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:de87dded2099a91730b3944921bd6ab2c8877c4fea432f15a2c49f223820a7c0
+$ docker pull drupal@sha256:2f769440a47c5eba0e88404ed503443b5aee28cd3ded13a0b91407ec6bb9a3f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -104936,7 +104936,7 @@ $ docker pull drupal@sha256:b8a268794431bdf76c75668321514adf6e8b778922bb43da9781
 ### `drupal:10.6.23-php8.3-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:93b73107be42ff63d2bfbb3bbeb54b4359f62d22fc9e56afcb00a43367b1d67d
+$ docker pull drupal@sha256:91174e8d573eaaa7c56241e60ed1a9e4b916f49afbb420df9fe4f8b03bf5ef62
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -105088,24 +105088,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.3-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:51670b18dea165dcdf580ee1b09f0c4e6597fad59afbc7dd86343f3bbdd66a34
+$ docker pull drupal@sha256:0a3387e25ae630794491f404d7e93320cdde19af796f68872f515bf7c7b13148
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6964009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5c2d646b23288ce31184661b52c1dde90df546b866d598d7b784ee5713bb751`
+-	Image ID: `sha256:5ce526bf8f387ad81ef81ddee67ff38c562fb4ad6978b4e6a70bcddbbb470379`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41f8ea3ce8bef306b8200e19fa612150224ea47a2015db4f2c1194736a524318`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:b04fa9a844ed24a89ba9aed9f587af4a9b18b81fd63c5c923cb9d6d1c5d7cbc4`  
+		Last Modified: Tue, 08 Dec 2026 07:04:43 GMT  
 		Size: 6.9 MB (6928701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:45430aba9b57d6a5d535fb06398bd3411b03de595585adfaeb75004bb3eb27f3`  
-		Last Modified: Thu, 26 Nov 2026 02:25:06 GMT  
+	-	`sha256:7396ddc6b2b9c7b7277e8239d85bfd3c612a81e8b74b8e588cc4ea53f751f36e`  
+		Last Modified: Tue, 08 Dec 2026 07:04:42 GMT  
 		Size: 35.3 KB (35308 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -105464,7 +105464,7 @@ $ docker pull drupal@sha256:b6f9dff79850d156208134c52d2e2dbc017d77ea6dcd32351178
 ## `drupal:10.6.23-php8.4`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -106303,7 +106303,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6.23-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -106483,24 +106483,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -106915,7 +106915,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6.23-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -107754,7 +107754,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6.23-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -107934,24 +107934,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -108366,7 +108366,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6.23-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:7b4ea3ec80762e1725c8d0d25b52a850e14425a5b3943a6c04031404aefc9780
+$ docker pull drupal@sha256:0b1a1f67cd181e636b2c5e60ce64e7c4cfa54341df2883f407dd60a072de378c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -109201,7 +109201,7 @@ $ docker pull drupal@sha256:4198f66a38784c61b3ceeb3ec79e09ad5cfd28e34031812c017e
 ### `drupal:10.6.23-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:41178d7634da1012565b2fd4a605102f50ba7b5a35b2926fceb0b3593d8b7e79
+$ docker pull drupal@sha256:8a0536cc00ce7491f3a73272da653ce51eadc92dd6d0a9e0f273bbfea6763ba8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -109381,31 +109381,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:73b4f5c9f76e76f5d9d9140676c3993e66b19361001a1b32e04f0abe79df80ed
+$ docker pull drupal@sha256:761e1509da6d29f5c5a069220d50e7daa2cf5a98c4f6eb2302544997a767d471
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7170799 bytes)**  
+-	Total Size: **7.2 MB (7170800 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a848316bfb301a3519011abf6f4ad85ae51cb33ac65599ff1d01e323b1e41ab`
+-	Image ID: `sha256:2d26580f08de44bc0769c36ba36bd4187dac3f899cfaa72102ede376c25bfdf9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0712573a63f2966aafdbe000abcea27fe1aabc155e1132dfb7df8b8a3bbbbd04`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
+	-	`sha256:73c608714ce41b7fac21d28e0838e29fa628d039b12abc66733ff8393b84f249`  
+		Last Modified: Tue, 08 Dec 2026 07:01:47 GMT  
 		Size: 7.1 MB (7127279 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:694e9032483679753b54ca24d51bdbdc9aa64e7447a41fc0cab441fd0b74f96f`  
-		Last Modified: Thu, 26 Nov 2026 02:21:41 GMT  
-		Size: 43.5 KB (43520 bytes)  
+	-	`sha256:550dd9338fbdd928d135d7e494741d26c70d7cb112550aa7af8f6a9cbc0a1bc0`  
+		Last Modified: Tue, 08 Dec 2026 07:01:46 GMT  
+		Size: 43.5 KB (43521 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6.23-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:a46ef92afafa3d2014f3bcfc4d1eda5577c0bfc254d3116fd4f8f72c4bd7ca65
+$ docker pull drupal@sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -110244,7 +110244,7 @@ $ docker pull drupal@sha256:f38d2d1af4f3430c24009ffd32ace824630ee56131cd4846c0f6
 ### `drupal:10.6.23-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:31c07c0cb45254a6ef3564cdb8e01ea1ead008f7ae13bfb27f4f325fc6424eeb
+$ docker pull drupal@sha256:a9d113a5912e458773430049f5b2be3ec76ab12a7c4f16b6d439e33e9360ba27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -110424,24 +110424,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3903728295cf2042d8049059ea20775cca45078a9ad62c3d998d90c5fb193384
+$ docker pull drupal@sha256:3babe2d57a6517cfb51fef5e14713cd349cd545b1335d8a863539fb787e3c587
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7509434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d75cda65daa073dc6bab3f135c688078e944b0a58bd90c300d7f13af16079f0d`
+-	Image ID: `sha256:c935395fed7f213a28975e95dd183bf530ab0239641c7d7de6e6f3a3a0dd767a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:734a581dbc1094ee591445b317c2508eea8d2b85e0a98b5723f5202cfbf7ac00`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:32fdcc261f56e8e625cf97f1fc5d09e75c02787e6671c5c5e2e4effb83529a2e`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 7.5 MB (7462179 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:59293e0502281287224d72f0fa2de7ea638dcc886bc332a09d6f5dbe4873886b`  
-		Last Modified: Thu, 26 Nov 2026 02:20:39 GMT  
+	-	`sha256:e889cd6112b4ae97a6d67f007309d77341e740b0d29771d1ceef35c6ee4739b9`  
+		Last Modified: Tue, 08 Dec 2026 07:00:48 GMT  
 		Size: 47.3 KB (47255 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -110856,7 +110856,7 @@ $ docker pull drupal@sha256:95040072fa750e4a0084e2b35600de5740c03765fbdc40ebae80
 ## `drupal:10.6.23-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -111583,7 +111583,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10.6.23-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -111735,24 +111735,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -112111,7 +112111,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:10.6.23-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -113022,7 +113022,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10.6.23-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -113176,25 +113176,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-php8.4-fpm-alpine` - linux; riscv64
@@ -113556,7 +113556,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10.6.23-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:38a31c20d77ad65046b2596809f71bfd3c254c0527d578a7cbec7749ec184ed5
+$ docker pull drupal@sha256:ac3ead5e6fa43467e4de04e2444841ae073a5386af3002b1c2fc3d064f36b9be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -114467,7 +114467,7 @@ $ docker pull drupal@sha256:b161616d5e1a0a29882ae263aa52d796824ae7f6794b2bae4a25
 ### `drupal:10.6.23-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a74da70f9f34da9d9a11faf8439327bd4d524e33b16675680490407cf6dda386
+$ docker pull drupal@sha256:06e0bb577f4aac5ddf937f1b096675fb33a9a83353ed89f01ded800ca96616ac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -114621,25 +114621,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:11a1eaca89b4d970b6a5e27e69fd93da77c3e100454155d9d99ea9aa0fb87381
+$ docker pull drupal@sha256:1acf275df67e0d2d3d2627e4231aed04fdc6d34c66420b84867162bb1bd94049
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **395.4 KB (395368 bytes)**  
+-	Total Size: **395.2 KB (395171 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1b621178e0bb692bf760fc2df92a796df0aa435ebda6ec5868ff5af1b655185e`
+-	Image ID: `sha256:3f54d929d4ae4b9567f5fe0c7645b245ef6f09b6a33b8f30f46ec2a747ec3764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8a01ee7b5e18cbf5cff7aaec1fc686771797fdf509c02e9ad9fc358885a8ea30`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
+	-	`sha256:19f8097ceb55c751c54d6c37b2941c50615f00ad0fb2b1a7c7a7e0e2048f46c9`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
 		Size: 361.3 KB (361274 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c611b4072570f22226d716cb4a3b6e94a2db5826a49927a5dec3ee0a7c88b0c5`  
-		Last Modified: Thu, 26 Nov 2026 02:22:43 GMT  
-		Size: 34.1 KB (34094 bytes)  
+	-	`sha256:55e5aeac8619bbd57680dea6f8a517ff9dfa9c2c0b4fa8305e5e4d94f9df2e48`  
+		Last Modified: Tue, 08 Dec 2026 07:03:30 GMT  
+		Size: 33.9 KB (33897 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -115001,7 +115001,7 @@ $ docker pull drupal@sha256:93dde2ed5ed8ccad07eac3e39929a962db8c392263557c3d76c9
 ## `drupal:10.6.23-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:dd9bcd38162cfe31b545ee4d474e89ec9be407f1b1bbe82e4da454a0c788d5a0
+$ docker pull drupal@sha256:dd3d8bb7da810c4afbaec41c804a83dd286f51757e91c0841aa33aa6f37c23c2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -115912,7 +115912,7 @@ $ docker pull drupal@sha256:c756e8d0f835e86792e861a52addde389e146e9b00a07021b200
 ### `drupal:10.6.23-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e2ffbe6b96d0d46b85b424d52b132e37c0795581b3af03fa0147e851cc4daaca
+$ docker pull drupal@sha256:98bc407c359a5ca743b55ad12da6d5874638c0ead2ba49f5cc9fc3cad1f047de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -116066,25 +116066,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:858d60f1edfc7db9f5bed90208e0c476540904dc3fb0cab48a797ac2773af1bc
+$ docker pull drupal@sha256:f4b1d27b0a6619dbd304ec5080cfbe573b4d6787aa53c41ce4cf268faffc2c57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **399.2 KB (399229 bytes)**  
+-	Total Size: **399.2 KB (399228 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7064557b2964ba6b66c6c104188bd083f9ee89e037c71e5f46e8ae5c022151a0`
+-	Image ID: `sha256:74cc3530093eefdf7c86b853673d01f83f67575caef8da2e4e6db0cc79234702`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6262688e0b43659f17fa24835aa29e35575471ef9b6ac726d87068c64ace1e7e`  
-		Last Modified: Thu, 26 Nov 2026 02:22:31 GMT  
+	-	`sha256:07eb27a4462a116cfa2d9eea6bca9f4541f9a93f7cf58a8fe69799ab6924f6ca`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
 		Size: 363.2 KB (363162 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:51f1490f4b1ef623d5a1c281dfba9217b2e47a9800c248eeb0c65e7ead39ba2c`  
-		Last Modified: Thu, 26 Nov 2026 02:22:30 GMT  
-		Size: 36.1 KB (36067 bytes)  
+	-	`sha256:c0c63dd1f44010581c7d37fb86dc0f4eee4a50950113e5571ba2dc946ec0e200`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 36.1 KB (36066 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:10.6.23-php8.4-fpm-alpine3.24` - linux; riscv64
@@ -116446,7 +116446,7 @@ $ docker pull drupal@sha256:bbbc195d08a43f6482a47aaab97628f2fb07faeaa18ee3d962a1
 ## `drupal:10.6.23-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:e2a4d46534f064aec0b26f3fe627f130141b7d091adefc140dc5630e54d8f5be
+$ docker pull drupal@sha256:73f20ba4244824d8c638c2f3e6b1588300250f8d4d69af9ce429d3b50bfa2b65
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -117169,7 +117169,7 @@ $ docker pull drupal@sha256:71540e0d7989062486f883cc5eed9e1b665a7f73562058955a0b
 ### `drupal:10.6.23-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b25900404ac1416a0226d3ce7850d292f3dd1eb4742700b4817d86a7d1b62186
+$ docker pull drupal@sha256:dd8e08ac306fca927d84fb6069abc070ba8498c87b6d37fd319ea83a3f614a02
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -117321,31 +117321,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:7d081d085d703a97b85d22bcfd15938d16e7dc1b90159be865d08faa7d7b2166
+$ docker pull drupal@sha256:73ec9fd17fe4af5375ff0f847152fc36359ebbafa981bd85f90f0207a2ad8c2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6633747 bytes)**  
+-	Total Size: **6.6 MB (6633748 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0c75b14f090beabd6d8970a0f3b8dded09ffbc401fa5c65de4b047a1275903c3`
+-	Image ID: `sha256:dae041be9b5a570361b9e74caf5860da6eb085a53249f1d10c8d86ea8890e91e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d929c817b664dfa0a0878bfcdf21641798b2fb7d769a99f471c316c05822c37`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
+	-	`sha256:dbec0733ad0202a93e5f55606dc8ee415f317521c664ff32364d11faac7647a3`  
+		Last Modified: Tue, 08 Dec 2026 07:02:32 GMT  
 		Size: 6.6 MB (6598406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c5f675733983f762c8bfab116efc74f3a1456af1f748102adb83141f77b08b41`  
-		Last Modified: Thu, 26 Nov 2026 02:21:53 GMT  
-		Size: 35.3 KB (35341 bytes)  
+	-	`sha256:8b6e2a816c8763d7eac13252e2248cc8affa9c47fa38a7dacbb23762fa236cf7`  
+		Last Modified: Tue, 08 Dec 2026 07:02:31 GMT  
+		Size: 35.3 KB (35342 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:10.6.23-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:3077fceaf62d383e3039dab5b6acb165a7ef8aa88fc501a124f9f6c6a97b8b64
+$ docker pull drupal@sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -118072,7 +118072,7 @@ $ docker pull drupal@sha256:1c625f57f7a55e131a838c448980d7ef27d720ba99e156626037
 ### `drupal:10.6.23-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:632819953fe61c94160e80b465daaadbd96e5c7b05ba428675183de8fd37d716
+$ docker pull drupal@sha256:9794abee2e17e5d479f05187988022ea1b7dcb40d554e3ec474dc248c557fdde
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -118224,24 +118224,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:10.6.23-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2ebe693b3d6c4d26e78e8887c8fd807265934c21ebccb7247b8671065e1153b3
+$ docker pull drupal@sha256:ff56d58f172207369f01cd527f1e3f592cbc8c24ce27f13548db79ff5ce85e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6967797 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b467109ad5d24c63fe887cefc1e65bef439badec9cc07da3d93f45a83bc5c6f4`
+-	Image ID: `sha256:c767ffd9ea24d3f1214a7329dcfe62379f913cf64507efdf2c4149b5cbc6620d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1165696c78004b06054c4c4ca234a4530d253e79a5c25736f377eca178b23ec`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:f2f1cc31885b5836fb3c03c1fdf1a57030fc5d0ad9fd4fddbb574b182c227ec3`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 6.9 MB (6930595 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab53c648169381b5d1bbe2096e5aad4a5a367cade3697f278c773b86ddcb4c9e`  
-		Last Modified: Thu, 26 Nov 2026 02:20:50 GMT  
+	-	`sha256:50cd4640beaeb85edfa63bd13031b0ccb4130fe5490f48d954eb65cb55199dc9`  
+		Last Modified: Tue, 08 Dec 2026 07:01:36 GMT  
 		Size: 37.2 KB (37202 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -118600,7 +118600,7 @@ $ docker pull drupal@sha256:dce59971a502930e71bee94d9cae31a95b7218d9342af7252536
 ## `drupal:11`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -119415,7 +119415,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -119589,25 +119589,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11` - linux; riscv64
@@ -120009,7 +120009,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11-apache`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -120824,7 +120824,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -120998,25 +120998,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-apache` - linux; riscv64
@@ -121418,7 +121418,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:a4cc19811614f2fea199fa8041f35d34a99511cce14953ad377e52be911f94f4
+$ docker pull drupal@sha256:cf6092b6af83abdb75181afdb6fbfb277d2e78ecc446c5e5c1d299fbc2d654fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -122229,7 +122229,7 @@ $ docker pull drupal@sha256:5741636fe4787c755fa3f10c4b8f5c370c6be920a2973300e707
 ### `drupal:11-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2f7eebf687d833557057b997aaf9aaca6a5a0659941cd37d58c0aa717560a8a4
+$ docker pull drupal@sha256:2f49d5f9ee0aabfd39b5404c2e58c23db7b8c2ecb56f907f4206ad8a6e52a8a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -122403,31 +122403,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9353e2d4fb1846a3e6df81e3bfdf8dc73e026a717c4b4cfd135fb69b7fe5a201
+$ docker pull drupal@sha256:ad8f01c46e2cf31347942d4c7ec6d18ddcd34258552f6598f24f740944c6023f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7183334 bytes)**  
+-	Total Size: **7.2 MB (7183332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6eee431800141814d790c1f51f438f8c77bb583e41557aa35e4e6ed36c948c61`
+-	Image ID: `sha256:84caebebd220ad797e6a9fcbc923e6d3e076893b943531c142b4269f79b1cafd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d289fa3bd0894b4afdae9d9c820864c1b085735f6da1f2698b1cb040bd90923`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
+	-	`sha256:146e09f427ac7d1a8c48e0f29f57ec932e2172485f4825fe65f7283233dcbc05`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 7.1 MB (7140233 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b5d580b16f783d5bb0c16d4cce006b1b6c80929083ab880f84b0bd5c3286282`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
-		Size: 43.1 KB (43101 bytes)  
+	-	`sha256:010408ad721da693ce5a396e0285f49e19e9783d0f1bb6490546c01b5173cbbc`  
+		Last Modified: Tue, 08 Dec 2026 06:49:56 GMT  
+		Size: 43.1 KB (43099 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -123242,7 +123242,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -123416,25 +123416,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-apache-trixie` - linux; riscv64
@@ -123836,7 +123836,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11-fpm`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -124539,7 +124539,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -124685,24 +124685,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -125049,7 +125049,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -125930,7 +125930,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -126078,25 +126078,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-fpm-alpine` - linux; riscv64
@@ -126446,7 +126446,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:eb3468b52885ca1fce80d439f315fde1076a783934e6096f877876b531c14e12
+$ docker pull drupal@sha256:4c3a180e9381e55a59f82e4c672ee384d10cf41ce2db6082bf2b160e8cce9c52
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -127327,7 +127327,7 @@ $ docker pull drupal@sha256:f7938145b805e9051418e7936a973a0425e6bb0118f30e76932a
 ### `drupal:11-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8383908cb398f5f87eb263aa411a416b77938896d110bce6a342abd4c710ce7b
+$ docker pull drupal@sha256:297a9c0158a76c7d33ef9393468439b0a7b0fea50110f4aff405c55fc141cc85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -127475,25 +127475,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e3617a574906a6614597b9ec220a4d4ce270a46c234d562e51a14bf88fca2302
+$ docker pull drupal@sha256:78a052ae29bf4f13c01fea4460cdbb3577341252c5d28a8e3634edf2ef7de25a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **408.0 KB (408031 bytes)**  
+-	Total Size: **407.8 KB (407833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60474f82d48b62a04abb9f6a8f7e3ad78608193f26ec9710a9fca566051ff871`
+-	Image ID: `sha256:19bc17fc7aa880d2458e4522e916c3de8fe72776e86891d4507669e94d26492c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58c39332be7d06d7a0304681de4049a81582056b3d1fa1d2b26094657a5fddeb`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:1fc5bfc927f08b47987dd888504b5291645e3259ac4ab79b1bb3d048cd89cd41`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
 		Size: 374.2 KB (374224 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:90eb7279043e60165f7c1e481c59a97ff1a7a01bb2f45234d08838651f6317a6`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 33.8 KB (33807 bytes)  
+	-	`sha256:565da4993f7fd6a8e217ab6b8e517b04608d5395f26c90a7813e4a66f5422140`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
+		Size: 33.6 KB (33609 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-fpm-alpine3.23` - linux; riscv64
@@ -127843,7 +127843,7 @@ $ docker pull drupal@sha256:8e28bdf47f1b03f54c255cb5e0454d58b1f555c0dd6aa445c5aa
 ## `drupal:11-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -128724,7 +128724,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -128872,25 +128872,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-fpm-alpine3.24` - linux; riscv64
@@ -129240,7 +129240,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:f376e4b408f755c58964f1f21bb7583d0b2e31ff20d489988280243c1596499d
+$ docker pull drupal@sha256:18386dac371ede4178f4e5abd785051cd082e3aa6148f346b23709ccba5cf269
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -129939,7 +129939,7 @@ $ docker pull drupal@sha256:05621d9a8a4fd48d01b438392462973848cac1b482706ebc2fa9
 ### `drupal:11-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1e6033cb9e115e391a939fb4bad23ddd2b4194744478c39e981afc7c6f519f98
+$ docker pull drupal@sha256:575370a8ff53264a50f5a961399709a28b5c42259896f755b96de8b71a5a367c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -130085,31 +130085,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:aabbc246c3c94fc1a6bfaee6ac1e55d5231e7bed40bdeb812f88b83b8bd7f4ce
+$ docker pull drupal@sha256:8fee24913ae4a681e60a0b52ebe6a4ff96a5b5656786aa97b1979a309e4f2d04
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6646412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ca59c61adc496ac7ff5e64646f1489b518a2c3f537ef24209557e4d9ad39ad4`
+-	Image ID: `sha256:71c7770ac4906ce1dbbd9de333d57ce92fd3e01f56dbb56497185d01addd0e4c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:33322415dcd0bd1cc40a1eb0d57977b88fa2c6c45659c76ea6491c60bc205f7e`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:2a2ce2c5ee2c4879ae59cae5e886c7117672bd6f827a4c5ee1f8059429c4c9bc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:57 GMT  
 		Size: 6.6 MB (6611348 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5431837533b84da2226d99b2c86f09c60cc39d4ff416c3a059b6a16b8ce288c2`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:5a4abeb6a8638989bddc3e781a9334117929bf60a5e052c85cb626d24c47e7cc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:56 GMT  
 		Size: 35.1 KB (35064 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -130812,7 +130812,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -130958,24 +130958,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -131322,7 +131322,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11-php8.4`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -132161,7 +132161,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:11-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -132341,24 +132341,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -132773,7 +132773,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:11-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -133612,7 +133612,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:11-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -133792,24 +133792,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -134224,7 +134224,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:11-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:c0541460e220456a588ec93241d309ae04732d247ee31ba7cdebd799f627afd8
+$ docker pull drupal@sha256:e2bc9e391ab73d101b3c84ba995ff32a128ad22a78907f13d46b2e8c0cacf44c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -135059,7 +135059,7 @@ $ docker pull drupal@sha256:fb86574e96aa3b6af47bc6dc789838f236179c88e2a2d17a486d
 ### `drupal:11-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:5688926946676bd966846e295e00c8b5336744cd2d2208001dc257d2b82979ab
+$ docker pull drupal@sha256:8cdc1203a977d71fd29335cd644d319107c3ad7e7da93cab026b7c24aea17222
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -135239,31 +135239,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:051239b533e483fd954f62aa94faac5ab5c1e0fc42fdb37f979a2d9a352107b8
+$ docker pull drupal@sha256:5289fafa3e3af2746ea3acd5c2fe80ea06620fed27e0a57e7da0ae10a4793b33
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7183019 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3484f63856468c0dd8594ef6f8dfabc477e8f372f2c76f094231762020e3e7b9`
+-	Image ID: `sha256:0992c05358233fc9f3dd3dcf10a93897e6c7ce653868daaa61f681173137eb51`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6af3e40a7ae9264f13f6f558d9320ea2a77ad0bc07bfd8d7b3f07bc860b372e6`  
-		Last Modified: Thu, 26 Nov 2026 02:11:11 GMT  
+	-	`sha256:e9eb4ac4e5bff48bd38f9167ac3fe6283279a676d858c8ad1d390a349db739c5`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 7.1 MB (7140160 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e5f6224b5edd9ef390f16cc06ee8f27974967b20acd2c8bb80e2d614da6c76bd`  
-		Last Modified: Thu, 26 Nov 2026 02:11:11 GMT  
+	-	`sha256:96de03a0d2296f3fc33e7a8638073f44bd4b4287bbe191e1b5a1f2a0c41ee6a0`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 42.9 KB (42859 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -136102,7 +136102,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:11-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -136282,24 +136282,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -136714,7 +136714,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:11-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:b873e809438bb2ef5a94617e6acb7af088dfc3a6dc343c93940a153891063938
+$ docker pull drupal@sha256:c5930cf5584bc54f0bc4cb3b08c55e911fcf36123c803f4d9828b99d30e0c6de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -137441,7 +137441,7 @@ $ docker pull drupal@sha256:bd154ba58ad0d7220ae4debd5e5590e9ab6c2f1f0d11c7b0e925
 ### `drupal:11-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e67d8b1b0ae1ef1d8463e29fd5294e02fbb85dae6afa266b31ea7d5373567787
+$ docker pull drupal@sha256:9d0a60e1bce747aa46364bc6eeddb1d4f7e44f223f5a7fed5f8da9cfb7049f16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -137593,25 +137593,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b4068fc9d6db56ecf25970b0727aa99d24b508723de2c2687323fc334373a759
+$ docker pull drupal@sha256:0db1f8795649b23635973a7255161f6721e92929226d97a9d0639fab948c8430
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6978828 bytes)**  
+-	Total Size: **7.0 MB (6978827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:427b7f8bcdaf5bb2274f9f56eaa0b337874677db867aaf0400b89e87e990219e`
+-	Image ID: `sha256:107cc29329395d9c7c2b0364d2137ed365b50b34d93d87a0388be863f8fcc85f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f75c7f5bc261ca186a8567a043fde5366571c0f576b6d961e4427fd399732b44`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:f15e13a658fed58188f0923be78d4dbcbef03488a587e82877ac0da7ab0443c4`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 6.9 MB (6942882 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5d1df82bd4e14b1934e91153c81b8d9e5457cc9cfebe1386429161f8e83e287a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
-		Size: 35.9 KB (35946 bytes)  
+	-	`sha256:1eac169a414a524a235cc1f96b3334669620b05095ee14d70129cf54c767917e`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
+		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-php8.4-fpm` - linux; riscv64
@@ -137969,7 +137969,7 @@ $ docker pull drupal@sha256:84f6de064ecf93f4da5473a743f870dfb8b3fa4b1d7507a16239
 ## `drupal:11-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:a3b6142a16f9d95a18308a2b88ebd340abcec3a5d62ae8dd29f7c9d031e67185
+$ docker pull drupal@sha256:98cbb6a06827c73be28f7633b8b992f9a472e9e28b93f5f428ec028f6d14c417
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -138880,7 +138880,7 @@ $ docker pull drupal@sha256:05ca53b15265ad382959e0e338f07fb59c12b89d3a82ace94741
 ### `drupal:11-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0c3f88541d8cde2b72744aeb7bc3342500a161d270bfb16eb692433e1ab1ffd9
+$ docker pull drupal@sha256:986dd2c6c98e1077f2959ccbc7d0893e7f79da0c2c17f256967ec960916c48f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -139034,24 +139034,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:6dffef39390bd6a9a2f14fc2ab529165a47304eb0a2c8d392734588c11d83a83
+$ docker pull drupal@sha256:1bca45877082ee1312b3b3ce4a35b861c3a9590d091c1a5c582c8c799a07e124
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **410.2 KB (410172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d027307e2b6616a26470117af61b5d3b6776073595340c3d8e98ee79b18e709c`
+-	Image ID: `sha256:b3dbcc234dc230ea39d7db7e48811011c8f038261b590ec5e56205cf0a50b4d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6408d73f8a3cefe9c4a39674387b21a45e9d56e76cf1773ebd12d21f452e7173`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:6766e2f6743508fcafc20363f4a8938840818b3649b1950ffc107a2c9a7b6682`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 375.4 KB (375405 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c32033717065300eebdc58bbaa398b3168ae274f9eeb175e6c6b039c2bf5f59`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:c6c98a42d84e1a54d17f7274e629f97a71ab682850e16405e8ddf744c717cd67`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 34.8 KB (34767 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -139414,7 +139414,7 @@ $ docker pull drupal@sha256:d74c9ae12fa6b665bf749d4fe6ed05693d671a3e785eeeb6289a
 ## `drupal:11-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:58402c0c831b4852e6bd787419ef45fd8deae4c207bc98ef65a76f44101ff975
+$ docker pull drupal@sha256:da90fbcdf5a8f33aec048ddbc30e7cece7a1e23d4bdeec1bf14633c3ce616500
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -140325,7 +140325,7 @@ $ docker pull drupal@sha256:3db5ccf06ee0cf9db68d10b1371125f79572c5d82682ee2c55c7
 ### `drupal:11-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:bbc8b7f43ea239c9e9f34ac5d0f7cc4f6fca8bee32ee67ea86a061286dc1ae70
+$ docker pull drupal@sha256:bd670cc85ab6689153065c314cf18aa45c1194445b47c7f50bdd7f3ec0ca83b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -140479,25 +140479,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:26d5d160064494db5e58052dac93ad18ef5b32dc1e36cfe0070a4e48ed04d777
+$ docker pull drupal@sha256:abaf6fd2a5500cc1e95217305ef1d515cabc422978ea38d0bb6b1d31020c2233
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.6 KB (407595 bytes)**  
+-	Total Size: **407.4 KB (407399 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:606b6ffcb7b29e750e0ac77cf1ca5ce19def3152ab8282dd79b1b5a52653acad`
+-	Image ID: `sha256:903618980ef924b3cfa066924d42fd7f6bd5ed57d0c353ef93f6130929e38aa7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:01895ee5578eeef812f0452f91a65b945c7f8b045f4d8c7c873af55a14663310`  
-		Last Modified: Thu, 26 Nov 2026 02:13:16 GMT  
+	-	`sha256:25e9cd0226ad71c02d1d2d16f8218f5861e71d91bb1da9ab1bf2cc60d5722a41`  
+		Last Modified: Tue, 08 Dec 2026 06:55:03 GMT  
 		Size: 374.2 KB (374159 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e2e57f6000541389fbe74679da56551afc6d1b1494f0cd8fadb75f0c75342014`  
-		Last Modified: Thu, 26 Nov 2026 02:13:16 GMT  
-		Size: 33.4 KB (33436 bytes)  
+	-	`sha256:31e1bb2521c3a12168115f695b15e5b7c5d9ab5db2113e48f980bf6b8c50dc78`  
+		Last Modified: Tue, 08 Dec 2026 06:55:03 GMT  
+		Size: 33.2 KB (33240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -140859,7 +140859,7 @@ $ docker pull drupal@sha256:770c8d9d4c46c659f27fd46813829a2b17f8fd5885d1f88e5cb8
 ## `drupal:11-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:a3b6142a16f9d95a18308a2b88ebd340abcec3a5d62ae8dd29f7c9d031e67185
+$ docker pull drupal@sha256:98cbb6a06827c73be28f7633b8b992f9a472e9e28b93f5f428ec028f6d14c417
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -141770,7 +141770,7 @@ $ docker pull drupal@sha256:05ca53b15265ad382959e0e338f07fb59c12b89d3a82ace94741
 ### `drupal:11-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0c3f88541d8cde2b72744aeb7bc3342500a161d270bfb16eb692433e1ab1ffd9
+$ docker pull drupal@sha256:986dd2c6c98e1077f2959ccbc7d0893e7f79da0c2c17f256967ec960916c48f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -141924,24 +141924,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:6dffef39390bd6a9a2f14fc2ab529165a47304eb0a2c8d392734588c11d83a83
+$ docker pull drupal@sha256:1bca45877082ee1312b3b3ce4a35b861c3a9590d091c1a5c582c8c799a07e124
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **410.2 KB (410172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d027307e2b6616a26470117af61b5d3b6776073595340c3d8e98ee79b18e709c`
+-	Image ID: `sha256:b3dbcc234dc230ea39d7db7e48811011c8f038261b590ec5e56205cf0a50b4d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6408d73f8a3cefe9c4a39674387b21a45e9d56e76cf1773ebd12d21f452e7173`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:6766e2f6743508fcafc20363f4a8938840818b3649b1950ffc107a2c9a7b6682`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 375.4 KB (375405 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c32033717065300eebdc58bbaa398b3168ae274f9eeb175e6c6b039c2bf5f59`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:c6c98a42d84e1a54d17f7274e629f97a71ab682850e16405e8ddf744c717cd67`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 34.8 KB (34767 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -142304,7 +142304,7 @@ $ docker pull drupal@sha256:d74c9ae12fa6b665bf749d4fe6ed05693d671a3e785eeeb6289a
 ## `drupal:11-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:41a9a60819c44b940cfe5bf4f379fe654972a15d59104eb4984b8e6610e7d4a9
+$ docker pull drupal@sha256:b8edec91bb573f50a4f810bfe041e7923f1508a6706f0bc2d93e9fc8f6d1eca8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -143027,7 +143027,7 @@ $ docker pull drupal@sha256:2d59f5c35336ff8d486825f78614a38b993132653a4bba237ff1
 ### `drupal:11-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2223bb481656520ec13e538eca79de4c44b6df561dae6f867808994013dd327d
+$ docker pull drupal@sha256:e01ae4b1f5a2437a61f718f50d27281589bcbb2f740c5a18d1b24de33e3fc1cb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -143179,31 +143179,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:508dc1b1b4460a81d4183c480bd100f751441c6e80f6804166f62652abfbccfa
+$ docker pull drupal@sha256:44732634fb28d853b7ded64dd52af0e34c1a15ba4b335e7d73cbed78726b017b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6645990 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:242a59778efbc1e9404e0b1415a8e1eb93b49a58f76f94357b2f6c8f45158a98`
+-	Image ID: `sha256:25d1b12b13b98a99428d8669c71acd7bf040e86da4255aae12b3eed19fab29ed`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7801d877a3ec49a8d7d945a815c735fa88041ed2f5d6e86f45ffe4777a1418f2`  
-		Last Modified: Thu, 26 Nov 2026 02:11:08 GMT  
+	-	`sha256:b57185b5d5254db8695bc0512f0a8856f75fee5ddd78af0d0162fd19a8d0ef38`  
+		Last Modified: Tue, 08 Dec 2026 06:54:20 GMT  
 		Size: 6.6 MB (6611299 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8592c0c1fef87192af0f0395bac72291f62496c0768b542c01a34376371af4c2`  
-		Last Modified: Thu, 26 Nov 2026 02:11:08 GMT  
+	-	`sha256:91470b7e62d8451c031b21cd69a6649317be751ecf4d128b1faa23313883711e`  
+		Last Modified: Tue, 08 Dec 2026 06:54:20 GMT  
 		Size: 34.7 KB (34691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:b873e809438bb2ef5a94617e6acb7af088dfc3a6dc343c93940a153891063938
+$ docker pull drupal@sha256:c5930cf5584bc54f0bc4cb3b08c55e911fcf36123c803f4d9828b99d30e0c6de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -143930,7 +143930,7 @@ $ docker pull drupal@sha256:bd154ba58ad0d7220ae4debd5e5590e9ab6c2f1f0d11c7b0e925
 ### `drupal:11-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e67d8b1b0ae1ef1d8463e29fd5294e02fbb85dae6afa266b31ea7d5373567787
+$ docker pull drupal@sha256:9d0a60e1bce747aa46364bc6eeddb1d4f7e44f223f5a7fed5f8da9cfb7049f16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -144082,25 +144082,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b4068fc9d6db56ecf25970b0727aa99d24b508723de2c2687323fc334373a759
+$ docker pull drupal@sha256:0db1f8795649b23635973a7255161f6721e92929226d97a9d0639fab948c8430
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6978828 bytes)**  
+-	Total Size: **7.0 MB (6978827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:427b7f8bcdaf5bb2274f9f56eaa0b337874677db867aaf0400b89e87e990219e`
+-	Image ID: `sha256:107cc29329395d9c7c2b0364d2137ed365b50b34d93d87a0388be863f8fcc85f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f75c7f5bc261ca186a8567a043fde5366571c0f576b6d961e4427fd399732b44`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:f15e13a658fed58188f0923be78d4dbcbef03488a587e82877ac0da7ab0443c4`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 6.9 MB (6942882 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5d1df82bd4e14b1934e91153c81b8d9e5457cc9cfebe1386429161f8e83e287a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
-		Size: 35.9 KB (35946 bytes)  
+	-	`sha256:1eac169a414a524a235cc1f96b3334669620b05095ee14d70129cf54c767917e`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
+		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-php8.4-fpm-trixie` - linux; riscv64
@@ -144458,7 +144458,7 @@ $ docker pull drupal@sha256:84f6de064ecf93f4da5473a743f870dfb8b3fa4b1d7507a16239
 ## `drupal:11-php8.5`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -145273,7 +145273,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11-php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -145447,25 +145447,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-php8.5` - linux; riscv64
@@ -145867,7 +145867,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11-php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -146682,7 +146682,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11-php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -146856,25 +146856,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-php8.5-apache` - linux; riscv64
@@ -147276,7 +147276,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11-php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:a4cc19811614f2fea199fa8041f35d34a99511cce14953ad377e52be911f94f4
+$ docker pull drupal@sha256:cf6092b6af83abdb75181afdb6fbfb277d2e78ecc446c5e5c1d299fbc2d654fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -148087,7 +148087,7 @@ $ docker pull drupal@sha256:5741636fe4787c755fa3f10c4b8f5c370c6be920a2973300e707
 ### `drupal:11-php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2f7eebf687d833557057b997aaf9aaca6a5a0659941cd37d58c0aa717560a8a4
+$ docker pull drupal@sha256:2f49d5f9ee0aabfd39b5404c2e58c23db7b8c2ecb56f907f4206ad8a6e52a8a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -148261,31 +148261,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9353e2d4fb1846a3e6df81e3bfdf8dc73e026a717c4b4cfd135fb69b7fe5a201
+$ docker pull drupal@sha256:ad8f01c46e2cf31347942d4c7ec6d18ddcd34258552f6598f24f740944c6023f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7183334 bytes)**  
+-	Total Size: **7.2 MB (7183332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6eee431800141814d790c1f51f438f8c77bb583e41557aa35e4e6ed36c948c61`
+-	Image ID: `sha256:84caebebd220ad797e6a9fcbc923e6d3e076893b943531c142b4269f79b1cafd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d289fa3bd0894b4afdae9d9c820864c1b085735f6da1f2698b1cb040bd90923`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
+	-	`sha256:146e09f427ac7d1a8c48e0f29f57ec932e2172485f4825fe65f7283233dcbc05`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 7.1 MB (7140233 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b5d580b16f783d5bb0c16d4cce006b1b6c80929083ab880f84b0bd5c3286282`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
-		Size: 43.1 KB (43101 bytes)  
+	-	`sha256:010408ad721da693ce5a396e0285f49e19e9783d0f1bb6490546c01b5173cbbc`  
+		Last Modified: Tue, 08 Dec 2026 06:49:56 GMT  
+		Size: 43.1 KB (43099 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11-php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -149100,7 +149100,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11-php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -149274,25 +149274,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-php8.5-apache-trixie` - linux; riscv64
@@ -149694,7 +149694,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11-php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -150397,7 +150397,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11-php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -150543,24 +150543,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -150907,7 +150907,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11-php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -151788,7 +151788,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -151936,25 +151936,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-php8.5-fpm-alpine` - linux; riscv64
@@ -152304,7 +152304,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11-php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:eb3468b52885ca1fce80d439f315fde1076a783934e6096f877876b531c14e12
+$ docker pull drupal@sha256:4c3a180e9381e55a59f82e4c672ee384d10cf41ce2db6082bf2b160e8cce9c52
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -153185,7 +153185,7 @@ $ docker pull drupal@sha256:f7938145b805e9051418e7936a973a0425e6bb0118f30e76932a
 ### `drupal:11-php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8383908cb398f5f87eb263aa411a416b77938896d110bce6a342abd4c710ce7b
+$ docker pull drupal@sha256:297a9c0158a76c7d33ef9393468439b0a7b0fea50110f4aff405c55fc141cc85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -153333,25 +153333,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e3617a574906a6614597b9ec220a4d4ce270a46c234d562e51a14bf88fca2302
+$ docker pull drupal@sha256:78a052ae29bf4f13c01fea4460cdbb3577341252c5d28a8e3634edf2ef7de25a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **408.0 KB (408031 bytes)**  
+-	Total Size: **407.8 KB (407833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60474f82d48b62a04abb9f6a8f7e3ad78608193f26ec9710a9fca566051ff871`
+-	Image ID: `sha256:19bc17fc7aa880d2458e4522e916c3de8fe72776e86891d4507669e94d26492c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58c39332be7d06d7a0304681de4049a81582056b3d1fa1d2b26094657a5fddeb`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:1fc5bfc927f08b47987dd888504b5291645e3259ac4ab79b1bb3d048cd89cd41`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
 		Size: 374.2 KB (374224 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:90eb7279043e60165f7c1e481c59a97ff1a7a01bb2f45234d08838651f6317a6`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 33.8 KB (33807 bytes)  
+	-	`sha256:565da4993f7fd6a8e217ab6b8e517b04608d5395f26c90a7813e4a66f5422140`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
+		Size: 33.6 KB (33609 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-php8.5-fpm-alpine3.23` - linux; riscv64
@@ -153701,7 +153701,7 @@ $ docker pull drupal@sha256:8e28bdf47f1b03f54c255cb5e0454d58b1f555c0dd6aa445c5aa
 ## `drupal:11-php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -154582,7 +154582,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11-php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -154730,25 +154730,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11-php8.5-fpm-alpine3.24` - linux; riscv64
@@ -155098,7 +155098,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11-php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:f376e4b408f755c58964f1f21bb7583d0b2e31ff20d489988280243c1596499d
+$ docker pull drupal@sha256:18386dac371ede4178f4e5abd785051cd082e3aa6148f346b23709ccba5cf269
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -155797,7 +155797,7 @@ $ docker pull drupal@sha256:05621d9a8a4fd48d01b438392462973848cac1b482706ebc2fa9
 ### `drupal:11-php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1e6033cb9e115e391a939fb4bad23ddd2b4194744478c39e981afc7c6f519f98
+$ docker pull drupal@sha256:575370a8ff53264a50f5a961399709a28b5c42259896f755b96de8b71a5a367c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -155943,31 +155943,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:aabbc246c3c94fc1a6bfaee6ac1e55d5231e7bed40bdeb812f88b83b8bd7f4ce
+$ docker pull drupal@sha256:8fee24913ae4a681e60a0b52ebe6a4ff96a5b5656786aa97b1979a309e4f2d04
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6646412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ca59c61adc496ac7ff5e64646f1489b518a2c3f537ef24209557e4d9ad39ad4`
+-	Image ID: `sha256:71c7770ac4906ce1dbbd9de333d57ce92fd3e01f56dbb56497185d01addd0e4c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:33322415dcd0bd1cc40a1eb0d57977b88fa2c6c45659c76ea6491c60bc205f7e`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:2a2ce2c5ee2c4879ae59cae5e886c7117672bd6f827a4c5ee1f8059429c4c9bc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:57 GMT  
 		Size: 6.6 MB (6611348 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5431837533b84da2226d99b2c86f09c60cc39d4ff416c3a059b6a16b8ce288c2`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:5a4abeb6a8638989bddc3e781a9334117929bf60a5e052c85cb626d24c47e7cc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:56 GMT  
 		Size: 35.1 KB (35064 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11-php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -156670,7 +156670,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11-php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -156816,24 +156816,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -157180,7 +157180,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11.3`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -158019,7 +158019,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -158199,24 +158199,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -158631,7 +158631,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3-apache`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -159470,7 +159470,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -159650,24 +159650,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -160082,7 +160082,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:ab57c2b9f4de6b49cd51c7131c032b32063b61b1298976f89f5288b0c0df7f61
+$ docker pull drupal@sha256:92e6e54523f29d45ffb7bcef610e0e36910893f873198f7bcb851505b8af6900
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -160917,7 +160917,7 @@ $ docker pull drupal@sha256:344bb510cd51397228e3f8706102439415dbeb04c21dae3ef9eb
 ### `drupal:11.3-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d04d324d0a064170bbf976c2681846464ee7544f1e2151958b6dd93750f3adcb
+$ docker pull drupal@sha256:25d318f1d8ff22309e9084c6e060eba05e8c39366a5daee6ceb7e7656fb39ce4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -161097,31 +161097,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:649848df87064e1db88dc25aad605b2c3fc99172ac780227b52d86c7c78a3cd8
+$ docker pull drupal@sha256:05eb97bf17164c6c7bb88d5e3d43ec3a6100c61907cb6495167c058c4b0633f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7177673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fd137e98c8981fbc72b624280a284eaedc3e95fd25377758693e468ccb82e0c`
+-	Image ID: `sha256:5fb38d371076b9b6c107dd6cadc8aa6a473787a3b6c9837edf0fbc324e99ac24`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f6378b6607629efcbfbc7633f27c8afc8352f2c7c3d8b558d15af7eab9f04dbe`  
-		Last Modified: Thu, 26 Nov 2026 02:17:37 GMT  
+	-	`sha256:593be2db94eb3b8e6ab02c30337758b75a0f0e7f9455596a468b940d8ebbb75d`  
+		Last Modified: Tue, 08 Dec 2026 06:59:00 GMT  
 		Size: 7.1 MB (7134822 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:24266a44425ae5cf13cac0226f1d56f51bdf2e34b0a65fd118ff7574bd08a0ea`  
-		Last Modified: Thu, 26 Nov 2026 02:17:37 GMT  
+	-	`sha256:10fd544e8c5d151295bb8cecc8970728006e2484dbf7901ccd4c110ba4447acf`  
+		Last Modified: Tue, 08 Dec 2026 06:59:00 GMT  
 		Size: 42.9 KB (42851 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -161960,7 +161960,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -162140,24 +162140,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -162572,7 +162572,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3-fpm`
 
 ```console
-$ docker pull drupal@sha256:ad264cd3720ce1c567de2a6cb5b4285a3d4ebbf8cac599df4b5fcd31c741a61e
+$ docker pull drupal@sha256:a6ed63d6b7877c057fc9059e184591c49dd99bd3b8e506ac7cd00034939b8ea9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -163299,7 +163299,7 @@ $ docker pull drupal@sha256:ee5d9eed67741c040d58c30fed9b1dcbc4e3c6419d7027025363
 ### `drupal:11.3-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e84952fe56051fddf7b3eb60b3df406360e090baacfee0fe9296f80abba4645b
+$ docker pull drupal@sha256:3893ab0e56bae46f1298f1def87160812f9c3c7ce075aaf2f58a826e9383c6d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -163451,24 +163451,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:67bd3f4d71ae82532c2ef1d14f0404ef62eb79e4e407b40bbd1b20d02bb7ba73
+$ docker pull drupal@sha256:d2766cdb8b3370d2b5cc1bb542e43ee0ab8bf6b751ec564d6513b83824b43b46
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6973465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d96afd0cc4b05f34cbe160ff972c2f3a9ae1538b6a2d65b99fc229910fa6e296`
+-	Image ID: `sha256:495b9b5583fcefa67b84c0c34e6ac1514e05d6a88f2454311e2811ffe9e1d287`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3464b23bba667c2e6e5ed21e5a047d05bcd8a85e60ca08389fea761411bb2a5e`  
-		Last Modified: Thu, 26 Nov 2026 02:17:14 GMT  
+	-	`sha256:5cb25ced3e1f01df421b551616b2cc3878664d2741938fa58ac78fc2e05fb08c`  
+		Last Modified: Tue, 08 Dec 2026 06:58:56 GMT  
 		Size: 6.9 MB (6937536 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38c83ce3910f7d9aea2fa3d45ffa9f42a56bd0cfc79a18245470a6866200bb6`  
-		Last Modified: Thu, 26 Nov 2026 02:17:13 GMT  
+	-	`sha256:35bec8b7eff42fd47b745059dba8d4966b8ecc25a205fe9bfad4fb212091bad6`  
+		Last Modified: Tue, 08 Dec 2026 06:58:55 GMT  
 		Size: 35.9 KB (35929 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -163827,7 +163827,7 @@ $ docker pull drupal@sha256:96dda1770afbd7f95a848d094124f0d14da17ec8b63f875e1408
 ## `drupal:11.3-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:b1d5a4bcfe96caf496fd41c7fe4294d62f560e955ef2fcb9c7d2fea7021ebc1b
+$ docker pull drupal@sha256:86593c98b9cf164894c14bb6c74dae8f8b2b27ea8dc9df06797987cd7b3fd862
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -164738,7 +164738,7 @@ $ docker pull drupal@sha256:4209cb2e8aeff27408747d15cecce6118c119ff8255a02224203
 ### `drupal:11.3-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:955529253310342c1d5c9edf51f90bf01a4de61cb152d9c936dadbd1742b4dd1
+$ docker pull drupal@sha256:f3dd106cf40333ee6ddd586346b57e6436b4ab8c0ce45bc9d313a855acab025a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -164892,25 +164892,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:81e8e80f7a19b5029cd06db3877aef856aa742d73bb02f271cb16698f795fc07
+$ docker pull drupal@sha256:2d908e94dc174c5dfac023d302a8d748d30b0310361eb7d137ed3ffb768822f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.8 KB (404809 bytes)**  
+-	Total Size: **404.8 KB (404810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf2cba461c906d3011410457061decf017c54b93482aa48a6099dab51b6f6dbb`
+-	Image ID: `sha256:62f87f14fb611696f2c80a45ce51ab04cdf738306489a04c2e5d38d557f43cc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d5bb683df5d77caff09d11384f511e694280be6f51398aacb64cc854415300c0`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
+	-	`sha256:ef3fbe25377a08df360e0bd96dc069a8c6033706b724fc5f3e5921c6c50dee04`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
 		Size: 370.1 KB (370059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd7f9e853754a53c2a3822c4250af874131c5cb9e8b717609b67d2aaabcdebbd`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
-		Size: 34.8 KB (34750 bytes)  
+	-	`sha256:ba8c73e799531f218897b5e2523abbb516548945032a0f3183e606d4986bc3d6`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
+		Size: 34.8 KB (34751 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-fpm-alpine` - linux; riscv64
@@ -165272,7 +165272,7 @@ $ docker pull drupal@sha256:9b6e1561736930caccc5db0763cbebb3028053f4541370b5fc75
 ## `drupal:11.3-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:9dd857483ca314996938ba5516babc9430b66cfa4413a7a0a2b53926a3afab57
+$ docker pull drupal@sha256:3034183a2b072029d8eedfc9cbfb5a84f9343912c03eb187b3ffef1005df5531
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -166183,7 +166183,7 @@ $ docker pull drupal@sha256:0dc126217e60d12a0421ee47597958bcb0bd26a1d0bc244fcd40
 ### `drupal:11.3-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:710f94d808c950ba80589dba28cb16ba9bbf3e279601543ee2776ab2431325a2
+$ docker pull drupal@sha256:e71d43a3e1ec205325b470ca74dfec13b0fe813e3ff0260dce1624173e389e03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -166337,25 +166337,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2d79d57fc7ac8b778690e15a8342fdbf35ffe8928d64877fd2203864beb3217e
+$ docker pull drupal@sha256:fdd19ca8ce08a044efd507a53687081b8ba24a83d77c2875b207081cc4331ca4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **402.2 KB (402249 bytes)**  
+-	Total Size: **402.1 KB (402053 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:95fa3905678ac02326e94f772b544502668e7271d5076eaaec63b2c01c1480a1`
+-	Image ID: `sha256:0196f02e6c6c4f5a5e123d35c4c7096faff5869205c0af72e6c701433579f09c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:69265c5cae3a171e1a9af308c5f00e80b8d372fd63dd62c3f4f1236f8c71779d`  
-		Last Modified: Thu, 26 Nov 2026 02:19:16 GMT  
+	-	`sha256:f1889c5edad3d6c0cce3c5f2212b5e3c274bce02d6370084a01c34170b1ec852`  
+		Last Modified: Tue, 08 Dec 2026 07:00:38 GMT  
 		Size: 368.8 KB (368821 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8251bb7dc672a48fff7727de81de81c99db057c2c90d4d6e1799c5c2f3de4028`  
-		Last Modified: Thu, 26 Nov 2026 02:19:15 GMT  
-		Size: 33.4 KB (33428 bytes)  
+	-	`sha256:0431e938aa4e21b409d334e48f0856d5f298bbd3ec168807cf143cd699884e46`  
+		Last Modified: Tue, 08 Dec 2026 07:00:38 GMT  
+		Size: 33.2 KB (33232 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-fpm-alpine3.23` - linux; riscv64
@@ -166717,7 +166717,7 @@ $ docker pull drupal@sha256:2507edf3292e2cc20c556b2b1541ed7e6bb718b0c5acd036ae5a
 ## `drupal:11.3-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:b1d5a4bcfe96caf496fd41c7fe4294d62f560e955ef2fcb9c7d2fea7021ebc1b
+$ docker pull drupal@sha256:86593c98b9cf164894c14bb6c74dae8f8b2b27ea8dc9df06797987cd7b3fd862
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -167628,7 +167628,7 @@ $ docker pull drupal@sha256:4209cb2e8aeff27408747d15cecce6118c119ff8255a02224203
 ### `drupal:11.3-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:955529253310342c1d5c9edf51f90bf01a4de61cb152d9c936dadbd1742b4dd1
+$ docker pull drupal@sha256:f3dd106cf40333ee6ddd586346b57e6436b4ab8c0ce45bc9d313a855acab025a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -167782,25 +167782,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:81e8e80f7a19b5029cd06db3877aef856aa742d73bb02f271cb16698f795fc07
+$ docker pull drupal@sha256:2d908e94dc174c5dfac023d302a8d748d30b0310361eb7d137ed3ffb768822f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.8 KB (404809 bytes)**  
+-	Total Size: **404.8 KB (404810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf2cba461c906d3011410457061decf017c54b93482aa48a6099dab51b6f6dbb`
+-	Image ID: `sha256:62f87f14fb611696f2c80a45ce51ab04cdf738306489a04c2e5d38d557f43cc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d5bb683df5d77caff09d11384f511e694280be6f51398aacb64cc854415300c0`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
+	-	`sha256:ef3fbe25377a08df360e0bd96dc069a8c6033706b724fc5f3e5921c6c50dee04`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
 		Size: 370.1 KB (370059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd7f9e853754a53c2a3822c4250af874131c5cb9e8b717609b67d2aaabcdebbd`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
-		Size: 34.8 KB (34750 bytes)  
+	-	`sha256:ba8c73e799531f218897b5e2523abbb516548945032a0f3183e606d4986bc3d6`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
+		Size: 34.8 KB (34751 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-fpm-alpine3.24` - linux; riscv64
@@ -168162,7 +168162,7 @@ $ docker pull drupal@sha256:9b6e1561736930caccc5db0763cbebb3028053f4541370b5fc75
 ## `drupal:11.3-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:4bcba0837bb34ac27e39ed35ccde325b32f0d01099e4f5695c1ff85938ca5caa
+$ docker pull drupal@sha256:8717b33eb54cb8e49c7c0d75cc24c7fe609de60155ba43c6426121a47254d3f2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -168885,7 +168885,7 @@ $ docker pull drupal@sha256:e162c470ea1747ac3c932f1cdd577b21f2a1b0626db6fec89f33
 ### `drupal:11.3-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8c0748054958bbfb6e67d852eeca77b65daec7d49a0a75c836702015cee5444b
+$ docker pull drupal@sha256:9c17b3f32644c362f117331021f707e7d5fa7fab5c1d0838bde567b3d9ace0a5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -169037,31 +169037,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b98789ac2bcac20f6e0381958ea0b8b62e9d45e998ff3f394ad53dd19a6868fe
+$ docker pull drupal@sha256:5d80012500564dcfe405a420a989ad2eacac4b15edd65256f777ad5e9d9ff402
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6640645 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a45c2779ffdc33964158adc87dd71604abdfca4ac5154fc7c4dfc076cb17a3c6`
+-	Image ID: `sha256:fe1bcc96ff1e01cb94c44b839d2162f8beb72ab249ef46c86821273ff25e02da`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:609ef7f69594027ee74f858ee64f44b161b3585067f517e786efe34b9431047c`  
-		Last Modified: Thu, 26 Nov 2026 02:18:20 GMT  
+	-	`sha256:fd09654e3af11d0325827981a1db07ff7f610038c8b115bca45498b71aba31fb`  
+		Last Modified: Tue, 08 Dec 2026 06:59:52 GMT  
 		Size: 6.6 MB (6605961 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a8ac49b3636cc6adc65185012260e104f13179892af8e5a2bc633cd55d4179bc`  
-		Last Modified: Thu, 26 Nov 2026 02:18:20 GMT  
+	-	`sha256:154ad4b16d1dcbb1f6972f267aea4fc04200e53132ca652f53bc97c98e08382c`  
+		Last Modified: Tue, 08 Dec 2026 06:59:52 GMT  
 		Size: 34.7 KB (34684 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:ad264cd3720ce1c567de2a6cb5b4285a3d4ebbf8cac599df4b5fcd31c741a61e
+$ docker pull drupal@sha256:a6ed63d6b7877c057fc9059e184591c49dd99bd3b8e506ac7cd00034939b8ea9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -169788,7 +169788,7 @@ $ docker pull drupal@sha256:ee5d9eed67741c040d58c30fed9b1dcbc4e3c6419d7027025363
 ### `drupal:11.3-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e84952fe56051fddf7b3eb60b3df406360e090baacfee0fe9296f80abba4645b
+$ docker pull drupal@sha256:3893ab0e56bae46f1298f1def87160812f9c3c7ce075aaf2f58a826e9383c6d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -169940,24 +169940,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:67bd3f4d71ae82532c2ef1d14f0404ef62eb79e4e407b40bbd1b20d02bb7ba73
+$ docker pull drupal@sha256:d2766cdb8b3370d2b5cc1bb542e43ee0ab8bf6b751ec564d6513b83824b43b46
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6973465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d96afd0cc4b05f34cbe160ff972c2f3a9ae1538b6a2d65b99fc229910fa6e296`
+-	Image ID: `sha256:495b9b5583fcefa67b84c0c34e6ac1514e05d6a88f2454311e2811ffe9e1d287`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3464b23bba667c2e6e5ed21e5a047d05bcd8a85e60ca08389fea761411bb2a5e`  
-		Last Modified: Thu, 26 Nov 2026 02:17:14 GMT  
+	-	`sha256:5cb25ced3e1f01df421b551616b2cc3878664d2741938fa58ac78fc2e05fb08c`  
+		Last Modified: Tue, 08 Dec 2026 06:58:56 GMT  
 		Size: 6.9 MB (6937536 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38c83ce3910f7d9aea2fa3d45ffa9f42a56bd0cfc79a18245470a6866200bb6`  
-		Last Modified: Thu, 26 Nov 2026 02:17:13 GMT  
+	-	`sha256:35bec8b7eff42fd47b745059dba8d4966b8ecc25a205fe9bfad4fb212091bad6`  
+		Last Modified: Tue, 08 Dec 2026 06:58:55 GMT  
 		Size: 35.9 KB (35929 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -170316,7 +170316,7 @@ $ docker pull drupal@sha256:96dda1770afbd7f95a848d094124f0d14da17ec8b63f875e1408
 ## `drupal:11.3-php8.4`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -171155,7 +171155,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -171335,24 +171335,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -171767,7 +171767,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -172606,7 +172606,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -172786,24 +172786,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -173218,7 +173218,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:ab57c2b9f4de6b49cd51c7131c032b32063b61b1298976f89f5288b0c0df7f61
+$ docker pull drupal@sha256:92e6e54523f29d45ffb7bcef610e0e36910893f873198f7bcb851505b8af6900
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -174053,7 +174053,7 @@ $ docker pull drupal@sha256:344bb510cd51397228e3f8706102439415dbeb04c21dae3ef9eb
 ### `drupal:11.3-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d04d324d0a064170bbf976c2681846464ee7544f1e2151958b6dd93750f3adcb
+$ docker pull drupal@sha256:25d318f1d8ff22309e9084c6e060eba05e8c39366a5daee6ceb7e7656fb39ce4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -174233,31 +174233,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:649848df87064e1db88dc25aad605b2c3fc99172ac780227b52d86c7c78a3cd8
+$ docker pull drupal@sha256:05eb97bf17164c6c7bb88d5e3d43ec3a6100c61907cb6495167c058c4b0633f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7177673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fd137e98c8981fbc72b624280a284eaedc3e95fd25377758693e468ccb82e0c`
+-	Image ID: `sha256:5fb38d371076b9b6c107dd6cadc8aa6a473787a3b6c9837edf0fbc324e99ac24`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f6378b6607629efcbfbc7633f27c8afc8352f2c7c3d8b558d15af7eab9f04dbe`  
-		Last Modified: Thu, 26 Nov 2026 02:17:37 GMT  
+	-	`sha256:593be2db94eb3b8e6ab02c30337758b75a0f0e7f9455596a468b940d8ebbb75d`  
+		Last Modified: Tue, 08 Dec 2026 06:59:00 GMT  
 		Size: 7.1 MB (7134822 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:24266a44425ae5cf13cac0226f1d56f51bdf2e34b0a65fd118ff7574bd08a0ea`  
-		Last Modified: Thu, 26 Nov 2026 02:17:37 GMT  
+	-	`sha256:10fd544e8c5d151295bb8cecc8970728006e2484dbf7901ccd4c110ba4447acf`  
+		Last Modified: Tue, 08 Dec 2026 06:59:00 GMT  
 		Size: 42.9 KB (42851 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -175096,7 +175096,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -175276,24 +175276,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -175708,7 +175708,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:ad264cd3720ce1c567de2a6cb5b4285a3d4ebbf8cac599df4b5fcd31c741a61e
+$ docker pull drupal@sha256:a6ed63d6b7877c057fc9059e184591c49dd99bd3b8e506ac7cd00034939b8ea9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -176435,7 +176435,7 @@ $ docker pull drupal@sha256:ee5d9eed67741c040d58c30fed9b1dcbc4e3c6419d7027025363
 ### `drupal:11.3-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e84952fe56051fddf7b3eb60b3df406360e090baacfee0fe9296f80abba4645b
+$ docker pull drupal@sha256:3893ab0e56bae46f1298f1def87160812f9c3c7ce075aaf2f58a826e9383c6d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -176587,24 +176587,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:67bd3f4d71ae82532c2ef1d14f0404ef62eb79e4e407b40bbd1b20d02bb7ba73
+$ docker pull drupal@sha256:d2766cdb8b3370d2b5cc1bb542e43ee0ab8bf6b751ec564d6513b83824b43b46
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6973465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d96afd0cc4b05f34cbe160ff972c2f3a9ae1538b6a2d65b99fc229910fa6e296`
+-	Image ID: `sha256:495b9b5583fcefa67b84c0c34e6ac1514e05d6a88f2454311e2811ffe9e1d287`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3464b23bba667c2e6e5ed21e5a047d05bcd8a85e60ca08389fea761411bb2a5e`  
-		Last Modified: Thu, 26 Nov 2026 02:17:14 GMT  
+	-	`sha256:5cb25ced3e1f01df421b551616b2cc3878664d2741938fa58ac78fc2e05fb08c`  
+		Last Modified: Tue, 08 Dec 2026 06:58:56 GMT  
 		Size: 6.9 MB (6937536 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38c83ce3910f7d9aea2fa3d45ffa9f42a56bd0cfc79a18245470a6866200bb6`  
-		Last Modified: Thu, 26 Nov 2026 02:17:13 GMT  
+	-	`sha256:35bec8b7eff42fd47b745059dba8d4966b8ecc25a205fe9bfad4fb212091bad6`  
+		Last Modified: Tue, 08 Dec 2026 06:58:55 GMT  
 		Size: 35.9 KB (35929 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -176963,7 +176963,7 @@ $ docker pull drupal@sha256:96dda1770afbd7f95a848d094124f0d14da17ec8b63f875e1408
 ## `drupal:11.3-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:b1d5a4bcfe96caf496fd41c7fe4294d62f560e955ef2fcb9c7d2fea7021ebc1b
+$ docker pull drupal@sha256:86593c98b9cf164894c14bb6c74dae8f8b2b27ea8dc9df06797987cd7b3fd862
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -177874,7 +177874,7 @@ $ docker pull drupal@sha256:4209cb2e8aeff27408747d15cecce6118c119ff8255a02224203
 ### `drupal:11.3-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:955529253310342c1d5c9edf51f90bf01a4de61cb152d9c936dadbd1742b4dd1
+$ docker pull drupal@sha256:f3dd106cf40333ee6ddd586346b57e6436b4ab8c0ce45bc9d313a855acab025a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -178028,25 +178028,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:81e8e80f7a19b5029cd06db3877aef856aa742d73bb02f271cb16698f795fc07
+$ docker pull drupal@sha256:2d908e94dc174c5dfac023d302a8d748d30b0310361eb7d137ed3ffb768822f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.8 KB (404809 bytes)**  
+-	Total Size: **404.8 KB (404810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf2cba461c906d3011410457061decf017c54b93482aa48a6099dab51b6f6dbb`
+-	Image ID: `sha256:62f87f14fb611696f2c80a45ce51ab04cdf738306489a04c2e5d38d557f43cc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d5bb683df5d77caff09d11384f511e694280be6f51398aacb64cc854415300c0`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
+	-	`sha256:ef3fbe25377a08df360e0bd96dc069a8c6033706b724fc5f3e5921c6c50dee04`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
 		Size: 370.1 KB (370059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd7f9e853754a53c2a3822c4250af874131c5cb9e8b717609b67d2aaabcdebbd`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
-		Size: 34.8 KB (34750 bytes)  
+	-	`sha256:ba8c73e799531f218897b5e2523abbb516548945032a0f3183e606d4986bc3d6`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
+		Size: 34.8 KB (34751 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-php8.4-fpm-alpine` - linux; riscv64
@@ -178408,7 +178408,7 @@ $ docker pull drupal@sha256:9b6e1561736930caccc5db0763cbebb3028053f4541370b5fc75
 ## `drupal:11.3-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:9dd857483ca314996938ba5516babc9430b66cfa4413a7a0a2b53926a3afab57
+$ docker pull drupal@sha256:3034183a2b072029d8eedfc9cbfb5a84f9343912c03eb187b3ffef1005df5531
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -179319,7 +179319,7 @@ $ docker pull drupal@sha256:0dc126217e60d12a0421ee47597958bcb0bd26a1d0bc244fcd40
 ### `drupal:11.3-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:710f94d808c950ba80589dba28cb16ba9bbf3e279601543ee2776ab2431325a2
+$ docker pull drupal@sha256:e71d43a3e1ec205325b470ca74dfec13b0fe813e3ff0260dce1624173e389e03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -179473,25 +179473,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2d79d57fc7ac8b778690e15a8342fdbf35ffe8928d64877fd2203864beb3217e
+$ docker pull drupal@sha256:fdd19ca8ce08a044efd507a53687081b8ba24a83d77c2875b207081cc4331ca4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **402.2 KB (402249 bytes)**  
+-	Total Size: **402.1 KB (402053 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:95fa3905678ac02326e94f772b544502668e7271d5076eaaec63b2c01c1480a1`
+-	Image ID: `sha256:0196f02e6c6c4f5a5e123d35c4c7096faff5869205c0af72e6c701433579f09c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:69265c5cae3a171e1a9af308c5f00e80b8d372fd63dd62c3f4f1236f8c71779d`  
-		Last Modified: Thu, 26 Nov 2026 02:19:16 GMT  
+	-	`sha256:f1889c5edad3d6c0cce3c5f2212b5e3c274bce02d6370084a01c34170b1ec852`  
+		Last Modified: Tue, 08 Dec 2026 07:00:38 GMT  
 		Size: 368.8 KB (368821 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8251bb7dc672a48fff7727de81de81c99db057c2c90d4d6e1799c5c2f3de4028`  
-		Last Modified: Thu, 26 Nov 2026 02:19:15 GMT  
-		Size: 33.4 KB (33428 bytes)  
+	-	`sha256:0431e938aa4e21b409d334e48f0856d5f298bbd3ec168807cf143cd699884e46`  
+		Last Modified: Tue, 08 Dec 2026 07:00:38 GMT  
+		Size: 33.2 KB (33232 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -179853,7 +179853,7 @@ $ docker pull drupal@sha256:2507edf3292e2cc20c556b2b1541ed7e6bb718b0c5acd036ae5a
 ## `drupal:11.3-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:b1d5a4bcfe96caf496fd41c7fe4294d62f560e955ef2fcb9c7d2fea7021ebc1b
+$ docker pull drupal@sha256:86593c98b9cf164894c14bb6c74dae8f8b2b27ea8dc9df06797987cd7b3fd862
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -180764,7 +180764,7 @@ $ docker pull drupal@sha256:4209cb2e8aeff27408747d15cecce6118c119ff8255a02224203
 ### `drupal:11.3-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:955529253310342c1d5c9edf51f90bf01a4de61cb152d9c936dadbd1742b4dd1
+$ docker pull drupal@sha256:f3dd106cf40333ee6ddd586346b57e6436b4ab8c0ce45bc9d313a855acab025a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -180918,25 +180918,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:81e8e80f7a19b5029cd06db3877aef856aa742d73bb02f271cb16698f795fc07
+$ docker pull drupal@sha256:2d908e94dc174c5dfac023d302a8d748d30b0310361eb7d137ed3ffb768822f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.8 KB (404809 bytes)**  
+-	Total Size: **404.8 KB (404810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf2cba461c906d3011410457061decf017c54b93482aa48a6099dab51b6f6dbb`
+-	Image ID: `sha256:62f87f14fb611696f2c80a45ce51ab04cdf738306489a04c2e5d38d557f43cc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d5bb683df5d77caff09d11384f511e694280be6f51398aacb64cc854415300c0`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
+	-	`sha256:ef3fbe25377a08df360e0bd96dc069a8c6033706b724fc5f3e5921c6c50dee04`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
 		Size: 370.1 KB (370059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd7f9e853754a53c2a3822c4250af874131c5cb9e8b717609b67d2aaabcdebbd`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
-		Size: 34.8 KB (34750 bytes)  
+	-	`sha256:ba8c73e799531f218897b5e2523abbb516548945032a0f3183e606d4986bc3d6`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
+		Size: 34.8 KB (34751 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-php8.4-fpm-alpine3.24` - linux; riscv64
@@ -181298,7 +181298,7 @@ $ docker pull drupal@sha256:9b6e1561736930caccc5db0763cbebb3028053f4541370b5fc75
 ## `drupal:11.3-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:4bcba0837bb34ac27e39ed35ccde325b32f0d01099e4f5695c1ff85938ca5caa
+$ docker pull drupal@sha256:8717b33eb54cb8e49c7c0d75cc24c7fe609de60155ba43c6426121a47254d3f2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -182021,7 +182021,7 @@ $ docker pull drupal@sha256:e162c470ea1747ac3c932f1cdd577b21f2a1b0626db6fec89f33
 ### `drupal:11.3-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8c0748054958bbfb6e67d852eeca77b65daec7d49a0a75c836702015cee5444b
+$ docker pull drupal@sha256:9c17b3f32644c362f117331021f707e7d5fa7fab5c1d0838bde567b3d9ace0a5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -182173,31 +182173,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b98789ac2bcac20f6e0381958ea0b8b62e9d45e998ff3f394ad53dd19a6868fe
+$ docker pull drupal@sha256:5d80012500564dcfe405a420a989ad2eacac4b15edd65256f777ad5e9d9ff402
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6640645 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a45c2779ffdc33964158adc87dd71604abdfca4ac5154fc7c4dfc076cb17a3c6`
+-	Image ID: `sha256:fe1bcc96ff1e01cb94c44b839d2162f8beb72ab249ef46c86821273ff25e02da`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:609ef7f69594027ee74f858ee64f44b161b3585067f517e786efe34b9431047c`  
-		Last Modified: Thu, 26 Nov 2026 02:18:20 GMT  
+	-	`sha256:fd09654e3af11d0325827981a1db07ff7f610038c8b115bca45498b71aba31fb`  
+		Last Modified: Tue, 08 Dec 2026 06:59:52 GMT  
 		Size: 6.6 MB (6605961 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a8ac49b3636cc6adc65185012260e104f13179892af8e5a2bc633cd55d4179bc`  
-		Last Modified: Thu, 26 Nov 2026 02:18:20 GMT  
+	-	`sha256:154ad4b16d1dcbb1f6972f267aea4fc04200e53132ca652f53bc97c98e08382c`  
+		Last Modified: Tue, 08 Dec 2026 06:59:52 GMT  
 		Size: 34.7 KB (34684 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:ad264cd3720ce1c567de2a6cb5b4285a3d4ebbf8cac599df4b5fcd31c741a61e
+$ docker pull drupal@sha256:a6ed63d6b7877c057fc9059e184591c49dd99bd3b8e506ac7cd00034939b8ea9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -182924,7 +182924,7 @@ $ docker pull drupal@sha256:ee5d9eed67741c040d58c30fed9b1dcbc4e3c6419d7027025363
 ### `drupal:11.3-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e84952fe56051fddf7b3eb60b3df406360e090baacfee0fe9296f80abba4645b
+$ docker pull drupal@sha256:3893ab0e56bae46f1298f1def87160812f9c3c7ce075aaf2f58a826e9383c6d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -183076,24 +183076,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:67bd3f4d71ae82532c2ef1d14f0404ef62eb79e4e407b40bbd1b20d02bb7ba73
+$ docker pull drupal@sha256:d2766cdb8b3370d2b5cc1bb542e43ee0ab8bf6b751ec564d6513b83824b43b46
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6973465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d96afd0cc4b05f34cbe160ff972c2f3a9ae1538b6a2d65b99fc229910fa6e296`
+-	Image ID: `sha256:495b9b5583fcefa67b84c0c34e6ac1514e05d6a88f2454311e2811ffe9e1d287`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3464b23bba667c2e6e5ed21e5a047d05bcd8a85e60ca08389fea761411bb2a5e`  
-		Last Modified: Thu, 26 Nov 2026 02:17:14 GMT  
+	-	`sha256:5cb25ced3e1f01df421b551616b2cc3878664d2741938fa58ac78fc2e05fb08c`  
+		Last Modified: Tue, 08 Dec 2026 06:58:56 GMT  
 		Size: 6.9 MB (6937536 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38c83ce3910f7d9aea2fa3d45ffa9f42a56bd0cfc79a18245470a6866200bb6`  
-		Last Modified: Thu, 26 Nov 2026 02:17:13 GMT  
+	-	`sha256:35bec8b7eff42fd47b745059dba8d4966b8ecc25a205fe9bfad4fb212091bad6`  
+		Last Modified: Tue, 08 Dec 2026 06:58:55 GMT  
 		Size: 35.9 KB (35929 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -183452,7 +183452,7 @@ $ docker pull drupal@sha256:96dda1770afbd7f95a848d094124f0d14da17ec8b63f875e1408
 ## `drupal:11.3-php8.5`
 
 ```console
-$ docker pull drupal@sha256:d341d329de50d25b71647aa035efebc75186b64fa5a929006b2c93aad9317690
+$ docker pull drupal@sha256:b8c4e33d6ae5c3882fcd011668dbc01fdc2c7d9effcdbf2bedc28e8c410d9cc8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -184267,7 +184267,7 @@ $ docker pull drupal@sha256:a4625088295bf18e6a135124741d8ae379cfdfecb38bafd0bbf9
 ### `drupal:11.3-php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0f0e6eb104d4c9c8e8267d6308be572bf84042d12fdcdb2cfce45ce1b1985d73
+$ docker pull drupal@sha256:887435b6b9307f96568ae8176d4f07926d6e23f96f86d75e0638ef81e7988aac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -184441,25 +184441,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:1f688917a0dcc66a4439c674a368aeede64e96db3f4d76f4250b3f7253c94c47
+$ docker pull drupal@sha256:14eab316fb8375a9ece09b4e5da04b00733303b0bc197046a74b3aa2cbec167d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7507715 bytes)**  
+-	Total Size: **7.5 MB (7507714 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:760273c2bf743eecf822bf38e9248ec16764f7ca0881f5a6d5723b9684a4959a`
+-	Image ID: `sha256:6dc246690f7311e11bd089a45d6bb64b22613b5ba49eb18c205507d96417650e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b558af48a11bdd53920a4353fabd2edf08e9bc2222204d58432edbfb4bc4a92`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:bd2ab982a487d413eb61c948e8fa5b2985f96b6e987cc3871e00b493cceb064b`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
 		Size: 7.5 MB (7465341 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b966f7320e724ab99bfa331883c6901e12a151b0583c2269969eab894b8693fa`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 42.4 KB (42374 bytes)  
+	-	`sha256:3c82059a81248bd0a260e5e4fc192349e29af2d04216aa2be3b138ba0f6a4b4f`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
+		Size: 42.4 KB (42373 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-php8.5` - linux; riscv64
@@ -184861,7 +184861,7 @@ $ docker pull drupal@sha256:bfd73d8906f3a48ae353af5837ec260f2b7ce39231e6d8fd904c
 ## `drupal:11.3-php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:d341d329de50d25b71647aa035efebc75186b64fa5a929006b2c93aad9317690
+$ docker pull drupal@sha256:b8c4e33d6ae5c3882fcd011668dbc01fdc2c7d9effcdbf2bedc28e8c410d9cc8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -185676,7 +185676,7 @@ $ docker pull drupal@sha256:a4625088295bf18e6a135124741d8ae379cfdfecb38bafd0bbf9
 ### `drupal:11.3-php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0f0e6eb104d4c9c8e8267d6308be572bf84042d12fdcdb2cfce45ce1b1985d73
+$ docker pull drupal@sha256:887435b6b9307f96568ae8176d4f07926d6e23f96f86d75e0638ef81e7988aac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -185850,25 +185850,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:1f688917a0dcc66a4439c674a368aeede64e96db3f4d76f4250b3f7253c94c47
+$ docker pull drupal@sha256:14eab316fb8375a9ece09b4e5da04b00733303b0bc197046a74b3aa2cbec167d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7507715 bytes)**  
+-	Total Size: **7.5 MB (7507714 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:760273c2bf743eecf822bf38e9248ec16764f7ca0881f5a6d5723b9684a4959a`
+-	Image ID: `sha256:6dc246690f7311e11bd089a45d6bb64b22613b5ba49eb18c205507d96417650e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b558af48a11bdd53920a4353fabd2edf08e9bc2222204d58432edbfb4bc4a92`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:bd2ab982a487d413eb61c948e8fa5b2985f96b6e987cc3871e00b493cceb064b`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
 		Size: 7.5 MB (7465341 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b966f7320e724ab99bfa331883c6901e12a151b0583c2269969eab894b8693fa`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 42.4 KB (42374 bytes)  
+	-	`sha256:3c82059a81248bd0a260e5e4fc192349e29af2d04216aa2be3b138ba0f6a4b4f`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
+		Size: 42.4 KB (42373 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-php8.5-apache` - linux; riscv64
@@ -186270,7 +186270,7 @@ $ docker pull drupal@sha256:bfd73d8906f3a48ae353af5837ec260f2b7ce39231e6d8fd904c
 ## `drupal:11.3-php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:47c44b0e9d2f4de1ebb2291552465c1c07a1ba1e67a14933c437114a1a746fdd
+$ docker pull drupal@sha256:8580f86c3ad1cb818cea757372c32f1d1b9cb7cba6dafda4b500440b8b79d440
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -187081,7 +187081,7 @@ $ docker pull drupal@sha256:2aeb5395771ceab05181edc89ab1d562abed8f6d9ff2fcb4b498
 ### `drupal:11.3-php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d698c4aba06151985554591be102cc11cfe8635b74b71417f78f536b8316ee24
+$ docker pull drupal@sha256:7d34feb2352e8ee653d725b4f8ba10f10400cd4416912ec378567745794c4369
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -187255,31 +187255,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3af0ce3570a582652afea19ae0d17b1c2a5f6b085ec0019e0f3721b68d40fc82
+$ docker pull drupal@sha256:fc0b2c01841eb55c3dde803ce842448e4628a0d7ceeff972b42644921a7306b4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7174008 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b072af8160fdb29936f896ded9ac7db725b85122856a6fb730ccb3ee98f789c8`
+-	Image ID: `sha256:7063b2eaad66e229d264d5fc813a4d22733086b6380b3346b44446d88c3d7157`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ef4a09c8227511f454960f0a64b3ef73833145f0958674bfaac16461d3e0e766`  
-		Last Modified: Thu, 26 Nov 2026 02:19:51 GMT  
+	-	`sha256:ca51332045d547d5dac11745483d387f0532d68ac0fe6aa6d79448e30ffd9633`  
+		Last Modified: Tue, 08 Dec 2026 06:56:17 GMT  
 		Size: 7.1 MB (7132905 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6f0fd092f4bb8c469e5625d9e1a8e62d61c9aa956c6e7f57305ad6db7376fee2`  
-		Last Modified: Thu, 26 Nov 2026 02:19:51 GMT  
+	-	`sha256:78590d7cfcc405099cb0b79437ea64bc250b31995d01efb2739f8857142e3e43`  
+		Last Modified: Tue, 08 Dec 2026 06:56:17 GMT  
 		Size: 41.1 KB (41103 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3-php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:d341d329de50d25b71647aa035efebc75186b64fa5a929006b2c93aad9317690
+$ docker pull drupal@sha256:b8c4e33d6ae5c3882fcd011668dbc01fdc2c7d9effcdbf2bedc28e8c410d9cc8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -188094,7 +188094,7 @@ $ docker pull drupal@sha256:a4625088295bf18e6a135124741d8ae379cfdfecb38bafd0bbf9
 ### `drupal:11.3-php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0f0e6eb104d4c9c8e8267d6308be572bf84042d12fdcdb2cfce45ce1b1985d73
+$ docker pull drupal@sha256:887435b6b9307f96568ae8176d4f07926d6e23f96f86d75e0638ef81e7988aac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -188268,25 +188268,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:1f688917a0dcc66a4439c674a368aeede64e96db3f4d76f4250b3f7253c94c47
+$ docker pull drupal@sha256:14eab316fb8375a9ece09b4e5da04b00733303b0bc197046a74b3aa2cbec167d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7507715 bytes)**  
+-	Total Size: **7.5 MB (7507714 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:760273c2bf743eecf822bf38e9248ec16764f7ca0881f5a6d5723b9684a4959a`
+-	Image ID: `sha256:6dc246690f7311e11bd089a45d6bb64b22613b5ba49eb18c205507d96417650e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b558af48a11bdd53920a4353fabd2edf08e9bc2222204d58432edbfb4bc4a92`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:bd2ab982a487d413eb61c948e8fa5b2985f96b6e987cc3871e00b493cceb064b`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
 		Size: 7.5 MB (7465341 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b966f7320e724ab99bfa331883c6901e12a151b0583c2269969eab894b8693fa`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 42.4 KB (42374 bytes)  
+	-	`sha256:3c82059a81248bd0a260e5e4fc192349e29af2d04216aa2be3b138ba0f6a4b4f`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
+		Size: 42.4 KB (42373 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-php8.5-apache-trixie` - linux; riscv64
@@ -188688,7 +188688,7 @@ $ docker pull drupal@sha256:bfd73d8906f3a48ae353af5837ec260f2b7ce39231e6d8fd904c
 ## `drupal:11.3-php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:4444d73e54ca85fc77efecb30c41cb4f749713f860f3e34eec296278dd0e59fb
+$ docker pull drupal@sha256:3286b80ee718dff5c0680575055c9b1d426f548020cb78e5a6cafbfdff76a7b4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -189391,7 +189391,7 @@ $ docker pull drupal@sha256:b741ead43555375d4c65743770fd2ec35b9ec5dd9c08963cec81
 ### `drupal:11.3-php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c0e9eb44494e7b1a8f2347d8482adf38ce413bb4bfec9f09f18e68e26eaa1965
+$ docker pull drupal@sha256:921710b676241bfeb927b6982d4b7a8030e66ab8079ad58ea021bd5828b2f918
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -189537,25 +189537,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c661efd3bf6b9a69c33a90c2f664902612fe7cd7fb649287ffafc21e7566263a
+$ docker pull drupal@sha256:f044ff952be7096ffab405a38ada0f50042e87854825df88234a30e5860c95c8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6968751 bytes)**  
+-	Total Size: **7.0 MB (6968750 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e250f2c19a6260530bcb97e1d0efd0f2dbe7ea8ab3d9247ce88c519f692ebb99`
+-	Image ID: `sha256:833441bf7a4ce531c0ce33b4a5110562b6bdc6444dea206c3082ab8961d80d2d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1d50c7c749426655066be87e6e93d18a52e3ac304fc40b27a3abc17e61c0d02`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:4ceef68d7bebbfbb61fdc4391c7bfe2fdedfa9e9a573fa52545179b3d19fc336`  
+		Last Modified: Tue, 08 Dec 2026 06:56:03 GMT  
 		Size: 6.9 MB (6935017 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd06d171f0425c5f146a2909966f23ab61eaa126f72db7b027ab13026359beef`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 33.7 KB (33734 bytes)  
+	-	`sha256:3a50ad47f97646d13270fd06bb53064595b43f30cb8b72d31081281edef80c54`  
+		Last Modified: Tue, 08 Dec 2026 06:56:03 GMT  
+		Size: 33.7 KB (33733 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-php8.5-fpm` - linux; riscv64
@@ -189901,7 +189901,7 @@ $ docker pull drupal@sha256:c43b715fd931c21c55ba880f39343b73c885523c12187d1863d6
 ## `drupal:11.3-php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:f042b0559db89111f0de64276bbf4b8d44a326e8d7c93cf1113cc40dd2e001bf
+$ docker pull drupal@sha256:0d88e96314ea288fce10f9fd5744a4eeb6990f7d0cf3c55acad3279c70ff9cb5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -190782,7 +190782,7 @@ $ docker pull drupal@sha256:d5a502190f7d7da7b2b4fb5e095356cf97636b915f501be34bd9
 ### `drupal:11.3-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b53445495e286d9461fe0b574a8b12a5ef29d36839cac6f8bcb20f200b013255
+$ docker pull drupal@sha256:50f3c14e370e8ad3d4bc4be0ad44cff6493e087ba5388624f23111bd8dd0640b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -190930,24 +190930,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:911b6dca3a33a8695f178a695a7e2371d4dd5168be4cb93f6ca9634c16a43a48
+$ docker pull drupal@sha256:b17a207e366d3118603ff415066551e19170fae937614bb56d61bc98feccba89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **400.0 KB (399995 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:334a9f19778c4b120a82faac31b5fb88b13dea5f6855288a9f15cb70bba8334b`
+-	Image ID: `sha256:65232502c2370868fabd7b2d50fd67cbc71dd0256efadc6b102428e770b2a37f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b390d7f19260c31b1c5de87a03a786b0ec708ec9cfbfaf88228b94bf24c12f5`  
-		Last Modified: Thu, 26 Nov 2026 02:15:17 GMT  
+	-	`sha256:1aa1a73926523c1f28b12a9524ad6c4b12f2341c57f4142be33e2273913b6555`  
+		Last Modified: Tue, 08 Dec 2026 06:57:08 GMT  
 		Size: 367.5 KB (367496 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:33de260bff60e9b7c3d3f9d641ab99ac9a963298280fea0f7f7a2297a17c8d04`  
-		Last Modified: Thu, 26 Nov 2026 02:15:17 GMT  
+	-	`sha256:e7a7a4425c665882b71384f527573d1882b5b7668dcb821dfd97be8e2fc8fd0d`  
+		Last Modified: Tue, 08 Dec 2026 06:57:08 GMT  
 		Size: 32.5 KB (32499 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -191298,7 +191298,7 @@ $ docker pull drupal@sha256:aa26f52e723ef8844eb0109c71e384dd21223b16def74a4b7bab
 ## `drupal:11.3-php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:c01753a4bb8390fb7ba49cc1c5ecafcde5dae598f82c054a2c2d6aa0a828f7c0
+$ docker pull drupal@sha256:1dfcd5de699d046c16a7b3a9b00d6a8589b73e445c58cd9bf290c8e9b9dd137d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -192179,7 +192179,7 @@ $ docker pull drupal@sha256:74c1e780b796f926b7a97bbc5434bb5531f5c9ddf9baabdf8e78
 ### `drupal:11.3-php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8ffbca11630a9f1cbdc859c52ac68862472bcb6dc1b06653f47d37a197665f87
+$ docker pull drupal@sha256:ef0a956bc0cd154a5d1b354af6154216730c52a05822fad3d98e53689605e138
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -192327,25 +192327,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f7f483e7f6d77abd2bbee98c43da2a0a1e2a5c4b54f1a34571cc81105ee31b1c
+$ docker pull drupal@sha256:ba57dac146d291eaced1df42acaaf41fff18806741e890cc3fb5863217e84c1e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **398.7 KB (398729 bytes)**  
+-	Total Size: **398.5 KB (398533 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c82af7cef216fb01b3625c440b9b8ac8ed508d4c0ab287b03d808af2274de919`
+-	Image ID: `sha256:1dcbfa40ed2e64bb4336fef452a3eb6d8b21dbc1dd80d1e89b5c5dfdce42f5dd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:00c053f767fde7355a6ceef1d047ec55435b6b4d6d096faabb53fcf631ac1072`  
-		Last Modified: Thu, 26 Nov 2026 02:16:09 GMT  
+	-	`sha256:60bce7c3d3ff543d0ff6d4262e883bed40579f4556f06653c9341ce1f6ddccb8`  
+		Last Modified: Tue, 08 Dec 2026 06:57:54 GMT  
 		Size: 366.9 KB (366908 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8721f9943ac6f90e84091dae8f27a5a561adc731001aa3a4d38f798783f5d83f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:09 GMT  
-		Size: 31.8 KB (31821 bytes)  
+	-	`sha256:ced40137a8bd7d657c45580b9f5189528c829424eddfb49723179d29f812dd03`  
+		Last Modified: Tue, 08 Dec 2026 06:57:54 GMT  
+		Size: 31.6 KB (31625 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-php8.5-fpm-alpine3.23` - linux; riscv64
@@ -192695,7 +192695,7 @@ $ docker pull drupal@sha256:d5e1ca00b53650037f951a7354515a9aa00e4b5c91f08cff7dea
 ## `drupal:11.3-php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:f042b0559db89111f0de64276bbf4b8d44a326e8d7c93cf1113cc40dd2e001bf
+$ docker pull drupal@sha256:0d88e96314ea288fce10f9fd5744a4eeb6990f7d0cf3c55acad3279c70ff9cb5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -193576,7 +193576,7 @@ $ docker pull drupal@sha256:d5a502190f7d7da7b2b4fb5e095356cf97636b915f501be34bd9
 ### `drupal:11.3-php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b53445495e286d9461fe0b574a8b12a5ef29d36839cac6f8bcb20f200b013255
+$ docker pull drupal@sha256:50f3c14e370e8ad3d4bc4be0ad44cff6493e087ba5388624f23111bd8dd0640b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -193724,24 +193724,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:911b6dca3a33a8695f178a695a7e2371d4dd5168be4cb93f6ca9634c16a43a48
+$ docker pull drupal@sha256:b17a207e366d3118603ff415066551e19170fae937614bb56d61bc98feccba89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **400.0 KB (399995 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:334a9f19778c4b120a82faac31b5fb88b13dea5f6855288a9f15cb70bba8334b`
+-	Image ID: `sha256:65232502c2370868fabd7b2d50fd67cbc71dd0256efadc6b102428e770b2a37f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b390d7f19260c31b1c5de87a03a786b0ec708ec9cfbfaf88228b94bf24c12f5`  
-		Last Modified: Thu, 26 Nov 2026 02:15:17 GMT  
+	-	`sha256:1aa1a73926523c1f28b12a9524ad6c4b12f2341c57f4142be33e2273913b6555`  
+		Last Modified: Tue, 08 Dec 2026 06:57:08 GMT  
 		Size: 367.5 KB (367496 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:33de260bff60e9b7c3d3f9d641ab99ac9a963298280fea0f7f7a2297a17c8d04`  
-		Last Modified: Thu, 26 Nov 2026 02:15:17 GMT  
+	-	`sha256:e7a7a4425c665882b71384f527573d1882b5b7668dcb821dfd97be8e2fc8fd0d`  
+		Last Modified: Tue, 08 Dec 2026 06:57:08 GMT  
 		Size: 32.5 KB (32499 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -194092,7 +194092,7 @@ $ docker pull drupal@sha256:aa26f52e723ef8844eb0109c71e384dd21223b16def74a4b7bab
 ## `drupal:11.3-php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:110818ddd2d0e0d420584f519b88d884e934202aef19be660dc713363339b497
+$ docker pull drupal@sha256:1ca9144d76acb6accbb6bc74765bf4cc6a1269bc9e538d9ddada54191c04dec6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -194791,7 +194791,7 @@ $ docker pull drupal@sha256:71f9633bf4e518b081769628a24b8b05dc66d2d7a00d93093aea
 ### `drupal:11.3-php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ccd6467f5e3de48349d3b84c20a874bfe9bb645ceedc7ee1d1e2becb5f81cde1
+$ docker pull drupal@sha256:bf40b289c110a1945ac6319bb5154b63d613f3a084e1d269426fba9c89655744
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -194937,31 +194937,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:7847a666d10b45663bc97525120cfca9ec995fe3b6f31b154c9d270cdf267cbf
+$ docker pull drupal@sha256:3d57e691ad7db012ec9124ea5cc309eeb2c743221b107e8182b09fe3727585de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6637158 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:380d11ca012c95afe2f3456547e930443c115b91e85ddf92a6ee7c5d1d800502`
+-	Image ID: `sha256:8ea1c018e70cdb95940a5b1e72dacfa509ca413cb650c4ee82f2d2690ac44873`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:245b72fa2c57fc5f773ef6239ae2c0b92c8b9d4a85482136371ac51f34f4ffd2`  
-		Last Modified: Thu, 26 Nov 2026 02:15:26 GMT  
+	-	`sha256:308824327329bf8a0cbe3086d029f359e7f8d1c836fd0ea1f89d121781f82d39`  
+		Last Modified: Tue, 08 Dec 2026 06:57:04 GMT  
 		Size: 6.6 MB (6604056 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:74e6f8c57d6b4c6cdfd73c2097b021b14109a9875a8769914fc2816f51403225`  
-		Last Modified: Thu, 26 Nov 2026 02:15:26 GMT  
+	-	`sha256:b4798485541d45c181168962d4f2836b227c69b6e96311b7f50cd566e9269d1a`  
+		Last Modified: Tue, 08 Dec 2026 06:57:04 GMT  
 		Size: 33.1 KB (33102 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3-php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:4444d73e54ca85fc77efecb30c41cb4f749713f860f3e34eec296278dd0e59fb
+$ docker pull drupal@sha256:3286b80ee718dff5c0680575055c9b1d426f548020cb78e5a6cafbfdff76a7b4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -195664,7 +195664,7 @@ $ docker pull drupal@sha256:b741ead43555375d4c65743770fd2ec35b9ec5dd9c08963cec81
 ### `drupal:11.3-php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c0e9eb44494e7b1a8f2347d8482adf38ce413bb4bfec9f09f18e68e26eaa1965
+$ docker pull drupal@sha256:921710b676241bfeb927b6982d4b7a8030e66ab8079ad58ea021bd5828b2f918
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -195810,25 +195810,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3-php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c661efd3bf6b9a69c33a90c2f664902612fe7cd7fb649287ffafc21e7566263a
+$ docker pull drupal@sha256:f044ff952be7096ffab405a38ada0f50042e87854825df88234a30e5860c95c8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6968751 bytes)**  
+-	Total Size: **7.0 MB (6968750 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e250f2c19a6260530bcb97e1d0efd0f2dbe7ea8ab3d9247ce88c519f692ebb99`
+-	Image ID: `sha256:833441bf7a4ce531c0ce33b4a5110562b6bdc6444dea206c3082ab8961d80d2d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1d50c7c749426655066be87e6e93d18a52e3ac304fc40b27a3abc17e61c0d02`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:4ceef68d7bebbfbb61fdc4391c7bfe2fdedfa9e9a573fa52545179b3d19fc336`  
+		Last Modified: Tue, 08 Dec 2026 06:56:03 GMT  
 		Size: 6.9 MB (6935017 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd06d171f0425c5f146a2909966f23ab61eaa126f72db7b027ab13026359beef`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 33.7 KB (33734 bytes)  
+	-	`sha256:3a50ad47f97646d13270fd06bb53064595b43f30cb8b72d31081281edef80c54`  
+		Last Modified: Tue, 08 Dec 2026 06:56:03 GMT  
+		Size: 33.7 KB (33733 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3-php8.5-fpm-trixie` - linux; riscv64
@@ -196174,7 +196174,7 @@ $ docker pull drupal@sha256:c43b715fd931c21c55ba880f39343b73c885523c12187d1863d6
 ## `drupal:11.3.23`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -197013,7 +197013,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -197193,24 +197193,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -197625,7 +197625,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3.23-apache`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -198464,7 +198464,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3.23-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -198644,24 +198644,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -199076,7 +199076,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3.23-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:ab57c2b9f4de6b49cd51c7131c032b32063b61b1298976f89f5288b0c0df7f61
+$ docker pull drupal@sha256:92e6e54523f29d45ffb7bcef610e0e36910893f873198f7bcb851505b8af6900
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -199911,7 +199911,7 @@ $ docker pull drupal@sha256:344bb510cd51397228e3f8706102439415dbeb04c21dae3ef9eb
 ### `drupal:11.3.23-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d04d324d0a064170bbf976c2681846464ee7544f1e2151958b6dd93750f3adcb
+$ docker pull drupal@sha256:25d318f1d8ff22309e9084c6e060eba05e8c39366a5daee6ceb7e7656fb39ce4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -200091,31 +200091,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:649848df87064e1db88dc25aad605b2c3fc99172ac780227b52d86c7c78a3cd8
+$ docker pull drupal@sha256:05eb97bf17164c6c7bb88d5e3d43ec3a6100c61907cb6495167c058c4b0633f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7177673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fd137e98c8981fbc72b624280a284eaedc3e95fd25377758693e468ccb82e0c`
+-	Image ID: `sha256:5fb38d371076b9b6c107dd6cadc8aa6a473787a3b6c9837edf0fbc324e99ac24`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f6378b6607629efcbfbc7633f27c8afc8352f2c7c3d8b558d15af7eab9f04dbe`  
-		Last Modified: Thu, 26 Nov 2026 02:17:37 GMT  
+	-	`sha256:593be2db94eb3b8e6ab02c30337758b75a0f0e7f9455596a468b940d8ebbb75d`  
+		Last Modified: Tue, 08 Dec 2026 06:59:00 GMT  
 		Size: 7.1 MB (7134822 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:24266a44425ae5cf13cac0226f1d56f51bdf2e34b0a65fd118ff7574bd08a0ea`  
-		Last Modified: Thu, 26 Nov 2026 02:17:37 GMT  
+	-	`sha256:10fd544e8c5d151295bb8cecc8970728006e2484dbf7901ccd4c110ba4447acf`  
+		Last Modified: Tue, 08 Dec 2026 06:59:00 GMT  
 		Size: 42.9 KB (42851 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3.23-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -200954,7 +200954,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3.23-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -201134,24 +201134,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -201566,7 +201566,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3.23-fpm`
 
 ```console
-$ docker pull drupal@sha256:ad264cd3720ce1c567de2a6cb5b4285a3d4ebbf8cac599df4b5fcd31c741a61e
+$ docker pull drupal@sha256:a6ed63d6b7877c057fc9059e184591c49dd99bd3b8e506ac7cd00034939b8ea9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -202293,7 +202293,7 @@ $ docker pull drupal@sha256:ee5d9eed67741c040d58c30fed9b1dcbc4e3c6419d7027025363
 ### `drupal:11.3.23-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e84952fe56051fddf7b3eb60b3df406360e090baacfee0fe9296f80abba4645b
+$ docker pull drupal@sha256:3893ab0e56bae46f1298f1def87160812f9c3c7ce075aaf2f58a826e9383c6d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -202445,24 +202445,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:67bd3f4d71ae82532c2ef1d14f0404ef62eb79e4e407b40bbd1b20d02bb7ba73
+$ docker pull drupal@sha256:d2766cdb8b3370d2b5cc1bb542e43ee0ab8bf6b751ec564d6513b83824b43b46
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6973465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d96afd0cc4b05f34cbe160ff972c2f3a9ae1538b6a2d65b99fc229910fa6e296`
+-	Image ID: `sha256:495b9b5583fcefa67b84c0c34e6ac1514e05d6a88f2454311e2811ffe9e1d287`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3464b23bba667c2e6e5ed21e5a047d05bcd8a85e60ca08389fea761411bb2a5e`  
-		Last Modified: Thu, 26 Nov 2026 02:17:14 GMT  
+	-	`sha256:5cb25ced3e1f01df421b551616b2cc3878664d2741938fa58ac78fc2e05fb08c`  
+		Last Modified: Tue, 08 Dec 2026 06:58:56 GMT  
 		Size: 6.9 MB (6937536 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38c83ce3910f7d9aea2fa3d45ffa9f42a56bd0cfc79a18245470a6866200bb6`  
-		Last Modified: Thu, 26 Nov 2026 02:17:13 GMT  
+	-	`sha256:35bec8b7eff42fd47b745059dba8d4966b8ecc25a205fe9bfad4fb212091bad6`  
+		Last Modified: Tue, 08 Dec 2026 06:58:55 GMT  
 		Size: 35.9 KB (35929 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -202821,7 +202821,7 @@ $ docker pull drupal@sha256:96dda1770afbd7f95a848d094124f0d14da17ec8b63f875e1408
 ## `drupal:11.3.23-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:b1d5a4bcfe96caf496fd41c7fe4294d62f560e955ef2fcb9c7d2fea7021ebc1b
+$ docker pull drupal@sha256:86593c98b9cf164894c14bb6c74dae8f8b2b27ea8dc9df06797987cd7b3fd862
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -203732,7 +203732,7 @@ $ docker pull drupal@sha256:4209cb2e8aeff27408747d15cecce6118c119ff8255a02224203
 ### `drupal:11.3.23-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:955529253310342c1d5c9edf51f90bf01a4de61cb152d9c936dadbd1742b4dd1
+$ docker pull drupal@sha256:f3dd106cf40333ee6ddd586346b57e6436b4ab8c0ce45bc9d313a855acab025a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -203886,25 +203886,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:81e8e80f7a19b5029cd06db3877aef856aa742d73bb02f271cb16698f795fc07
+$ docker pull drupal@sha256:2d908e94dc174c5dfac023d302a8d748d30b0310361eb7d137ed3ffb768822f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.8 KB (404809 bytes)**  
+-	Total Size: **404.8 KB (404810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf2cba461c906d3011410457061decf017c54b93482aa48a6099dab51b6f6dbb`
+-	Image ID: `sha256:62f87f14fb611696f2c80a45ce51ab04cdf738306489a04c2e5d38d557f43cc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d5bb683df5d77caff09d11384f511e694280be6f51398aacb64cc854415300c0`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
+	-	`sha256:ef3fbe25377a08df360e0bd96dc069a8c6033706b724fc5f3e5921c6c50dee04`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
 		Size: 370.1 KB (370059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd7f9e853754a53c2a3822c4250af874131c5cb9e8b717609b67d2aaabcdebbd`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
-		Size: 34.8 KB (34750 bytes)  
+	-	`sha256:ba8c73e799531f218897b5e2523abbb516548945032a0f3183e606d4986bc3d6`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
+		Size: 34.8 KB (34751 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-fpm-alpine` - linux; riscv64
@@ -204266,7 +204266,7 @@ $ docker pull drupal@sha256:9b6e1561736930caccc5db0763cbebb3028053f4541370b5fc75
 ## `drupal:11.3.23-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:9dd857483ca314996938ba5516babc9430b66cfa4413a7a0a2b53926a3afab57
+$ docker pull drupal@sha256:3034183a2b072029d8eedfc9cbfb5a84f9343912c03eb187b3ffef1005df5531
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -205177,7 +205177,7 @@ $ docker pull drupal@sha256:0dc126217e60d12a0421ee47597958bcb0bd26a1d0bc244fcd40
 ### `drupal:11.3.23-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:710f94d808c950ba80589dba28cb16ba9bbf3e279601543ee2776ab2431325a2
+$ docker pull drupal@sha256:e71d43a3e1ec205325b470ca74dfec13b0fe813e3ff0260dce1624173e389e03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -205331,25 +205331,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2d79d57fc7ac8b778690e15a8342fdbf35ffe8928d64877fd2203864beb3217e
+$ docker pull drupal@sha256:fdd19ca8ce08a044efd507a53687081b8ba24a83d77c2875b207081cc4331ca4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **402.2 KB (402249 bytes)**  
+-	Total Size: **402.1 KB (402053 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:95fa3905678ac02326e94f772b544502668e7271d5076eaaec63b2c01c1480a1`
+-	Image ID: `sha256:0196f02e6c6c4f5a5e123d35c4c7096faff5869205c0af72e6c701433579f09c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:69265c5cae3a171e1a9af308c5f00e80b8d372fd63dd62c3f4f1236f8c71779d`  
-		Last Modified: Thu, 26 Nov 2026 02:19:16 GMT  
+	-	`sha256:f1889c5edad3d6c0cce3c5f2212b5e3c274bce02d6370084a01c34170b1ec852`  
+		Last Modified: Tue, 08 Dec 2026 07:00:38 GMT  
 		Size: 368.8 KB (368821 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8251bb7dc672a48fff7727de81de81c99db057c2c90d4d6e1799c5c2f3de4028`  
-		Last Modified: Thu, 26 Nov 2026 02:19:15 GMT  
-		Size: 33.4 KB (33428 bytes)  
+	-	`sha256:0431e938aa4e21b409d334e48f0856d5f298bbd3ec168807cf143cd699884e46`  
+		Last Modified: Tue, 08 Dec 2026 07:00:38 GMT  
+		Size: 33.2 KB (33232 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-fpm-alpine3.23` - linux; riscv64
@@ -205711,7 +205711,7 @@ $ docker pull drupal@sha256:2507edf3292e2cc20c556b2b1541ed7e6bb718b0c5acd036ae5a
 ## `drupal:11.3.23-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:b1d5a4bcfe96caf496fd41c7fe4294d62f560e955ef2fcb9c7d2fea7021ebc1b
+$ docker pull drupal@sha256:86593c98b9cf164894c14bb6c74dae8f8b2b27ea8dc9df06797987cd7b3fd862
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -206622,7 +206622,7 @@ $ docker pull drupal@sha256:4209cb2e8aeff27408747d15cecce6118c119ff8255a02224203
 ### `drupal:11.3.23-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:955529253310342c1d5c9edf51f90bf01a4de61cb152d9c936dadbd1742b4dd1
+$ docker pull drupal@sha256:f3dd106cf40333ee6ddd586346b57e6436b4ab8c0ce45bc9d313a855acab025a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -206776,25 +206776,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:81e8e80f7a19b5029cd06db3877aef856aa742d73bb02f271cb16698f795fc07
+$ docker pull drupal@sha256:2d908e94dc174c5dfac023d302a8d748d30b0310361eb7d137ed3ffb768822f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.8 KB (404809 bytes)**  
+-	Total Size: **404.8 KB (404810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf2cba461c906d3011410457061decf017c54b93482aa48a6099dab51b6f6dbb`
+-	Image ID: `sha256:62f87f14fb611696f2c80a45ce51ab04cdf738306489a04c2e5d38d557f43cc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d5bb683df5d77caff09d11384f511e694280be6f51398aacb64cc854415300c0`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
+	-	`sha256:ef3fbe25377a08df360e0bd96dc069a8c6033706b724fc5f3e5921c6c50dee04`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
 		Size: 370.1 KB (370059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd7f9e853754a53c2a3822c4250af874131c5cb9e8b717609b67d2aaabcdebbd`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
-		Size: 34.8 KB (34750 bytes)  
+	-	`sha256:ba8c73e799531f218897b5e2523abbb516548945032a0f3183e606d4986bc3d6`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
+		Size: 34.8 KB (34751 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-fpm-alpine3.24` - linux; riscv64
@@ -207156,7 +207156,7 @@ $ docker pull drupal@sha256:9b6e1561736930caccc5db0763cbebb3028053f4541370b5fc75
 ## `drupal:11.3.23-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:4bcba0837bb34ac27e39ed35ccde325b32f0d01099e4f5695c1ff85938ca5caa
+$ docker pull drupal@sha256:8717b33eb54cb8e49c7c0d75cc24c7fe609de60155ba43c6426121a47254d3f2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -207879,7 +207879,7 @@ $ docker pull drupal@sha256:e162c470ea1747ac3c932f1cdd577b21f2a1b0626db6fec89f33
 ### `drupal:11.3.23-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8c0748054958bbfb6e67d852eeca77b65daec7d49a0a75c836702015cee5444b
+$ docker pull drupal@sha256:9c17b3f32644c362f117331021f707e7d5fa7fab5c1d0838bde567b3d9ace0a5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -208031,31 +208031,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b98789ac2bcac20f6e0381958ea0b8b62e9d45e998ff3f394ad53dd19a6868fe
+$ docker pull drupal@sha256:5d80012500564dcfe405a420a989ad2eacac4b15edd65256f777ad5e9d9ff402
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6640645 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a45c2779ffdc33964158adc87dd71604abdfca4ac5154fc7c4dfc076cb17a3c6`
+-	Image ID: `sha256:fe1bcc96ff1e01cb94c44b839d2162f8beb72ab249ef46c86821273ff25e02da`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:609ef7f69594027ee74f858ee64f44b161b3585067f517e786efe34b9431047c`  
-		Last Modified: Thu, 26 Nov 2026 02:18:20 GMT  
+	-	`sha256:fd09654e3af11d0325827981a1db07ff7f610038c8b115bca45498b71aba31fb`  
+		Last Modified: Tue, 08 Dec 2026 06:59:52 GMT  
 		Size: 6.6 MB (6605961 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a8ac49b3636cc6adc65185012260e104f13179892af8e5a2bc633cd55d4179bc`  
-		Last Modified: Thu, 26 Nov 2026 02:18:20 GMT  
+	-	`sha256:154ad4b16d1dcbb1f6972f267aea4fc04200e53132ca652f53bc97c98e08382c`  
+		Last Modified: Tue, 08 Dec 2026 06:59:52 GMT  
 		Size: 34.7 KB (34684 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3.23-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:ad264cd3720ce1c567de2a6cb5b4285a3d4ebbf8cac599df4b5fcd31c741a61e
+$ docker pull drupal@sha256:a6ed63d6b7877c057fc9059e184591c49dd99bd3b8e506ac7cd00034939b8ea9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -208782,7 +208782,7 @@ $ docker pull drupal@sha256:ee5d9eed67741c040d58c30fed9b1dcbc4e3c6419d7027025363
 ### `drupal:11.3.23-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e84952fe56051fddf7b3eb60b3df406360e090baacfee0fe9296f80abba4645b
+$ docker pull drupal@sha256:3893ab0e56bae46f1298f1def87160812f9c3c7ce075aaf2f58a826e9383c6d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -208934,24 +208934,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:67bd3f4d71ae82532c2ef1d14f0404ef62eb79e4e407b40bbd1b20d02bb7ba73
+$ docker pull drupal@sha256:d2766cdb8b3370d2b5cc1bb542e43ee0ab8bf6b751ec564d6513b83824b43b46
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6973465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d96afd0cc4b05f34cbe160ff972c2f3a9ae1538b6a2d65b99fc229910fa6e296`
+-	Image ID: `sha256:495b9b5583fcefa67b84c0c34e6ac1514e05d6a88f2454311e2811ffe9e1d287`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3464b23bba667c2e6e5ed21e5a047d05bcd8a85e60ca08389fea761411bb2a5e`  
-		Last Modified: Thu, 26 Nov 2026 02:17:14 GMT  
+	-	`sha256:5cb25ced3e1f01df421b551616b2cc3878664d2741938fa58ac78fc2e05fb08c`  
+		Last Modified: Tue, 08 Dec 2026 06:58:56 GMT  
 		Size: 6.9 MB (6937536 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38c83ce3910f7d9aea2fa3d45ffa9f42a56bd0cfc79a18245470a6866200bb6`  
-		Last Modified: Thu, 26 Nov 2026 02:17:13 GMT  
+	-	`sha256:35bec8b7eff42fd47b745059dba8d4966b8ecc25a205fe9bfad4fb212091bad6`  
+		Last Modified: Tue, 08 Dec 2026 06:58:55 GMT  
 		Size: 35.9 KB (35929 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -209310,7 +209310,7 @@ $ docker pull drupal@sha256:96dda1770afbd7f95a848d094124f0d14da17ec8b63f875e1408
 ## `drupal:11.3.23-php8.4`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -210149,7 +210149,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3.23-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -210329,24 +210329,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -210761,7 +210761,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3.23-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -211600,7 +211600,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3.23-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -211780,24 +211780,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -212212,7 +212212,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3.23-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:ab57c2b9f4de6b49cd51c7131c032b32063b61b1298976f89f5288b0c0df7f61
+$ docker pull drupal@sha256:92e6e54523f29d45ffb7bcef610e0e36910893f873198f7bcb851505b8af6900
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -213047,7 +213047,7 @@ $ docker pull drupal@sha256:344bb510cd51397228e3f8706102439415dbeb04c21dae3ef9eb
 ### `drupal:11.3.23-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d04d324d0a064170bbf976c2681846464ee7544f1e2151958b6dd93750f3adcb
+$ docker pull drupal@sha256:25d318f1d8ff22309e9084c6e060eba05e8c39366a5daee6ceb7e7656fb39ce4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -213227,31 +213227,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:649848df87064e1db88dc25aad605b2c3fc99172ac780227b52d86c7c78a3cd8
+$ docker pull drupal@sha256:05eb97bf17164c6c7bb88d5e3d43ec3a6100c61907cb6495167c058c4b0633f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7177673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fd137e98c8981fbc72b624280a284eaedc3e95fd25377758693e468ccb82e0c`
+-	Image ID: `sha256:5fb38d371076b9b6c107dd6cadc8aa6a473787a3b6c9837edf0fbc324e99ac24`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f6378b6607629efcbfbc7633f27c8afc8352f2c7c3d8b558d15af7eab9f04dbe`  
-		Last Modified: Thu, 26 Nov 2026 02:17:37 GMT  
+	-	`sha256:593be2db94eb3b8e6ab02c30337758b75a0f0e7f9455596a468b940d8ebbb75d`  
+		Last Modified: Tue, 08 Dec 2026 06:59:00 GMT  
 		Size: 7.1 MB (7134822 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:24266a44425ae5cf13cac0226f1d56f51bdf2e34b0a65fd118ff7574bd08a0ea`  
-		Last Modified: Thu, 26 Nov 2026 02:17:37 GMT  
+	-	`sha256:10fd544e8c5d151295bb8cecc8970728006e2484dbf7901ccd4c110ba4447acf`  
+		Last Modified: Tue, 08 Dec 2026 06:59:00 GMT  
 		Size: 42.9 KB (42851 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3.23-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:e09cb70c27d2f1a14f97d75133b25b7abf8e251ba00b0355e24acf58ece8db84
+$ docker pull drupal@sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -214090,7 +214090,7 @@ $ docker pull drupal@sha256:583a38db1d81624f1478a177cd6ce1db44cca177acd989b56c37
 ### `drupal:11.3.23-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:f3aa1747ec43210169cdf28c4d8e1cb6cfd83b311b268b89677b0390f4a886ea
+$ docker pull drupal@sha256:461bbb02daa4e011d33849bea8760bc47c4fa46a6ff5353f8858f107cb28676e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -214270,24 +214270,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:5fd593d9acbce9f4e418ac67ef23b04f20639089f8f2d7189d400e05b838080d
+$ docker pull drupal@sha256:5a4e34dbab4b9945892d664c4775daa199a474428b709a663ee636bddec77927
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7513844 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db0790c391948b8898e5b376fb75f0d00bab03fa0248a15c1e86a0c6208c1b65`
+-	Image ID: `sha256:45224864f965f3868c54e7b0cc15f940905ccc47055cb9ff0f2479c8d1e58783`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1ea354a1cd57c3aa85bf1284588b1eb58defb4020807934f11afc28f5a3f43a`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:12af267eea4ce1ad9d05cef104d8d8677a753824933788cb6ad1c8652297be0e`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 7.5 MB (7468490 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b4c03ebe8a0628122dee02ab75ac0560282c6d3055feb18b3036fd892b6a08f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:32 GMT  
+	-	`sha256:4e38c876380241b7b899978b3034d102e76504e8029ca446e48e1143f412067d`  
+		Last Modified: Tue, 08 Dec 2026 06:58:03 GMT  
 		Size: 45.4 KB (45354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -214702,7 +214702,7 @@ $ docker pull drupal@sha256:86071e3335d3370e6b436c7be32dce40cce7b0f10ea70a8c210e
 ## `drupal:11.3.23-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:ad264cd3720ce1c567de2a6cb5b4285a3d4ebbf8cac599df4b5fcd31c741a61e
+$ docker pull drupal@sha256:a6ed63d6b7877c057fc9059e184591c49dd99bd3b8e506ac7cd00034939b8ea9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -215429,7 +215429,7 @@ $ docker pull drupal@sha256:ee5d9eed67741c040d58c30fed9b1dcbc4e3c6419d7027025363
 ### `drupal:11.3.23-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e84952fe56051fddf7b3eb60b3df406360e090baacfee0fe9296f80abba4645b
+$ docker pull drupal@sha256:3893ab0e56bae46f1298f1def87160812f9c3c7ce075aaf2f58a826e9383c6d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -215581,24 +215581,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:67bd3f4d71ae82532c2ef1d14f0404ef62eb79e4e407b40bbd1b20d02bb7ba73
+$ docker pull drupal@sha256:d2766cdb8b3370d2b5cc1bb542e43ee0ab8bf6b751ec564d6513b83824b43b46
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6973465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d96afd0cc4b05f34cbe160ff972c2f3a9ae1538b6a2d65b99fc229910fa6e296`
+-	Image ID: `sha256:495b9b5583fcefa67b84c0c34e6ac1514e05d6a88f2454311e2811ffe9e1d287`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3464b23bba667c2e6e5ed21e5a047d05bcd8a85e60ca08389fea761411bb2a5e`  
-		Last Modified: Thu, 26 Nov 2026 02:17:14 GMT  
+	-	`sha256:5cb25ced3e1f01df421b551616b2cc3878664d2741938fa58ac78fc2e05fb08c`  
+		Last Modified: Tue, 08 Dec 2026 06:58:56 GMT  
 		Size: 6.9 MB (6937536 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38c83ce3910f7d9aea2fa3d45ffa9f42a56bd0cfc79a18245470a6866200bb6`  
-		Last Modified: Thu, 26 Nov 2026 02:17:13 GMT  
+	-	`sha256:35bec8b7eff42fd47b745059dba8d4966b8ecc25a205fe9bfad4fb212091bad6`  
+		Last Modified: Tue, 08 Dec 2026 06:58:55 GMT  
 		Size: 35.9 KB (35929 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -215957,7 +215957,7 @@ $ docker pull drupal@sha256:96dda1770afbd7f95a848d094124f0d14da17ec8b63f875e1408
 ## `drupal:11.3.23-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:b1d5a4bcfe96caf496fd41c7fe4294d62f560e955ef2fcb9c7d2fea7021ebc1b
+$ docker pull drupal@sha256:86593c98b9cf164894c14bb6c74dae8f8b2b27ea8dc9df06797987cd7b3fd862
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -216868,7 +216868,7 @@ $ docker pull drupal@sha256:4209cb2e8aeff27408747d15cecce6118c119ff8255a02224203
 ### `drupal:11.3.23-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:955529253310342c1d5c9edf51f90bf01a4de61cb152d9c936dadbd1742b4dd1
+$ docker pull drupal@sha256:f3dd106cf40333ee6ddd586346b57e6436b4ab8c0ce45bc9d313a855acab025a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -217022,25 +217022,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:81e8e80f7a19b5029cd06db3877aef856aa742d73bb02f271cb16698f795fc07
+$ docker pull drupal@sha256:2d908e94dc174c5dfac023d302a8d748d30b0310361eb7d137ed3ffb768822f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.8 KB (404809 bytes)**  
+-	Total Size: **404.8 KB (404810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf2cba461c906d3011410457061decf017c54b93482aa48a6099dab51b6f6dbb`
+-	Image ID: `sha256:62f87f14fb611696f2c80a45ce51ab04cdf738306489a04c2e5d38d557f43cc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d5bb683df5d77caff09d11384f511e694280be6f51398aacb64cc854415300c0`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
+	-	`sha256:ef3fbe25377a08df360e0bd96dc069a8c6033706b724fc5f3e5921c6c50dee04`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
 		Size: 370.1 KB (370059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd7f9e853754a53c2a3822c4250af874131c5cb9e8b717609b67d2aaabcdebbd`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
-		Size: 34.8 KB (34750 bytes)  
+	-	`sha256:ba8c73e799531f218897b5e2523abbb516548945032a0f3183e606d4986bc3d6`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
+		Size: 34.8 KB (34751 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-php8.4-fpm-alpine` - linux; riscv64
@@ -217402,7 +217402,7 @@ $ docker pull drupal@sha256:9b6e1561736930caccc5db0763cbebb3028053f4541370b5fc75
 ## `drupal:11.3.23-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:9dd857483ca314996938ba5516babc9430b66cfa4413a7a0a2b53926a3afab57
+$ docker pull drupal@sha256:3034183a2b072029d8eedfc9cbfb5a84f9343912c03eb187b3ffef1005df5531
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -218313,7 +218313,7 @@ $ docker pull drupal@sha256:0dc126217e60d12a0421ee47597958bcb0bd26a1d0bc244fcd40
 ### `drupal:11.3.23-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:710f94d808c950ba80589dba28cb16ba9bbf3e279601543ee2776ab2431325a2
+$ docker pull drupal@sha256:e71d43a3e1ec205325b470ca74dfec13b0fe813e3ff0260dce1624173e389e03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -218467,25 +218467,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2d79d57fc7ac8b778690e15a8342fdbf35ffe8928d64877fd2203864beb3217e
+$ docker pull drupal@sha256:fdd19ca8ce08a044efd507a53687081b8ba24a83d77c2875b207081cc4331ca4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **402.2 KB (402249 bytes)**  
+-	Total Size: **402.1 KB (402053 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:95fa3905678ac02326e94f772b544502668e7271d5076eaaec63b2c01c1480a1`
+-	Image ID: `sha256:0196f02e6c6c4f5a5e123d35c4c7096faff5869205c0af72e6c701433579f09c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:69265c5cae3a171e1a9af308c5f00e80b8d372fd63dd62c3f4f1236f8c71779d`  
-		Last Modified: Thu, 26 Nov 2026 02:19:16 GMT  
+	-	`sha256:f1889c5edad3d6c0cce3c5f2212b5e3c274bce02d6370084a01c34170b1ec852`  
+		Last Modified: Tue, 08 Dec 2026 07:00:38 GMT  
 		Size: 368.8 KB (368821 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8251bb7dc672a48fff7727de81de81c99db057c2c90d4d6e1799c5c2f3de4028`  
-		Last Modified: Thu, 26 Nov 2026 02:19:15 GMT  
-		Size: 33.4 KB (33428 bytes)  
+	-	`sha256:0431e938aa4e21b409d334e48f0856d5f298bbd3ec168807cf143cd699884e46`  
+		Last Modified: Tue, 08 Dec 2026 07:00:38 GMT  
+		Size: 33.2 KB (33232 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -218847,7 +218847,7 @@ $ docker pull drupal@sha256:2507edf3292e2cc20c556b2b1541ed7e6bb718b0c5acd036ae5a
 ## `drupal:11.3.23-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:b1d5a4bcfe96caf496fd41c7fe4294d62f560e955ef2fcb9c7d2fea7021ebc1b
+$ docker pull drupal@sha256:86593c98b9cf164894c14bb6c74dae8f8b2b27ea8dc9df06797987cd7b3fd862
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -219758,7 +219758,7 @@ $ docker pull drupal@sha256:4209cb2e8aeff27408747d15cecce6118c119ff8255a02224203
 ### `drupal:11.3.23-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:955529253310342c1d5c9edf51f90bf01a4de61cb152d9c936dadbd1742b4dd1
+$ docker pull drupal@sha256:f3dd106cf40333ee6ddd586346b57e6436b4ab8c0ce45bc9d313a855acab025a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -219912,25 +219912,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:81e8e80f7a19b5029cd06db3877aef856aa742d73bb02f271cb16698f795fc07
+$ docker pull drupal@sha256:2d908e94dc174c5dfac023d302a8d748d30b0310361eb7d137ed3ffb768822f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.8 KB (404809 bytes)**  
+-	Total Size: **404.8 KB (404810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf2cba461c906d3011410457061decf017c54b93482aa48a6099dab51b6f6dbb`
+-	Image ID: `sha256:62f87f14fb611696f2c80a45ce51ab04cdf738306489a04c2e5d38d557f43cc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d5bb683df5d77caff09d11384f511e694280be6f51398aacb64cc854415300c0`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
+	-	`sha256:ef3fbe25377a08df360e0bd96dc069a8c6033706b724fc5f3e5921c6c50dee04`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
 		Size: 370.1 KB (370059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd7f9e853754a53c2a3822c4250af874131c5cb9e8b717609b67d2aaabcdebbd`  
-		Last Modified: Thu, 26 Nov 2026 02:18:31 GMT  
-		Size: 34.8 KB (34750 bytes)  
+	-	`sha256:ba8c73e799531f218897b5e2523abbb516548945032a0f3183e606d4986bc3d6`  
+		Last Modified: Tue, 08 Dec 2026 06:59:48 GMT  
+		Size: 34.8 KB (34751 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-php8.4-fpm-alpine3.24` - linux; riscv64
@@ -220292,7 +220292,7 @@ $ docker pull drupal@sha256:9b6e1561736930caccc5db0763cbebb3028053f4541370b5fc75
 ## `drupal:11.3.23-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:4bcba0837bb34ac27e39ed35ccde325b32f0d01099e4f5695c1ff85938ca5caa
+$ docker pull drupal@sha256:8717b33eb54cb8e49c7c0d75cc24c7fe609de60155ba43c6426121a47254d3f2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -221015,7 +221015,7 @@ $ docker pull drupal@sha256:e162c470ea1747ac3c932f1cdd577b21f2a1b0626db6fec89f33
 ### `drupal:11.3.23-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8c0748054958bbfb6e67d852eeca77b65daec7d49a0a75c836702015cee5444b
+$ docker pull drupal@sha256:9c17b3f32644c362f117331021f707e7d5fa7fab5c1d0838bde567b3d9ace0a5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -221167,31 +221167,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b98789ac2bcac20f6e0381958ea0b8b62e9d45e998ff3f394ad53dd19a6868fe
+$ docker pull drupal@sha256:5d80012500564dcfe405a420a989ad2eacac4b15edd65256f777ad5e9d9ff402
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6640645 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a45c2779ffdc33964158adc87dd71604abdfca4ac5154fc7c4dfc076cb17a3c6`
+-	Image ID: `sha256:fe1bcc96ff1e01cb94c44b839d2162f8beb72ab249ef46c86821273ff25e02da`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:609ef7f69594027ee74f858ee64f44b161b3585067f517e786efe34b9431047c`  
-		Last Modified: Thu, 26 Nov 2026 02:18:20 GMT  
+	-	`sha256:fd09654e3af11d0325827981a1db07ff7f610038c8b115bca45498b71aba31fb`  
+		Last Modified: Tue, 08 Dec 2026 06:59:52 GMT  
 		Size: 6.6 MB (6605961 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a8ac49b3636cc6adc65185012260e104f13179892af8e5a2bc633cd55d4179bc`  
-		Last Modified: Thu, 26 Nov 2026 02:18:20 GMT  
+	-	`sha256:154ad4b16d1dcbb1f6972f267aea4fc04200e53132ca652f53bc97c98e08382c`  
+		Last Modified: Tue, 08 Dec 2026 06:59:52 GMT  
 		Size: 34.7 KB (34684 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3.23-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:ad264cd3720ce1c567de2a6cb5b4285a3d4ebbf8cac599df4b5fcd31c741a61e
+$ docker pull drupal@sha256:a6ed63d6b7877c057fc9059e184591c49dd99bd3b8e506ac7cd00034939b8ea9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -221918,7 +221918,7 @@ $ docker pull drupal@sha256:ee5d9eed67741c040d58c30fed9b1dcbc4e3c6419d7027025363
 ### `drupal:11.3.23-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e84952fe56051fddf7b3eb60b3df406360e090baacfee0fe9296f80abba4645b
+$ docker pull drupal@sha256:3893ab0e56bae46f1298f1def87160812f9c3c7ce075aaf2f58a826e9383c6d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -222070,24 +222070,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:67bd3f4d71ae82532c2ef1d14f0404ef62eb79e4e407b40bbd1b20d02bb7ba73
+$ docker pull drupal@sha256:d2766cdb8b3370d2b5cc1bb542e43ee0ab8bf6b751ec564d6513b83824b43b46
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6973465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d96afd0cc4b05f34cbe160ff972c2f3a9ae1538b6a2d65b99fc229910fa6e296`
+-	Image ID: `sha256:495b9b5583fcefa67b84c0c34e6ac1514e05d6a88f2454311e2811ffe9e1d287`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3464b23bba667c2e6e5ed21e5a047d05bcd8a85e60ca08389fea761411bb2a5e`  
-		Last Modified: Thu, 26 Nov 2026 02:17:14 GMT  
+	-	`sha256:5cb25ced3e1f01df421b551616b2cc3878664d2741938fa58ac78fc2e05fb08c`  
+		Last Modified: Tue, 08 Dec 2026 06:58:56 GMT  
 		Size: 6.9 MB (6937536 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38c83ce3910f7d9aea2fa3d45ffa9f42a56bd0cfc79a18245470a6866200bb6`  
-		Last Modified: Thu, 26 Nov 2026 02:17:13 GMT  
+	-	`sha256:35bec8b7eff42fd47b745059dba8d4966b8ecc25a205fe9bfad4fb212091bad6`  
+		Last Modified: Tue, 08 Dec 2026 06:58:55 GMT  
 		Size: 35.9 KB (35929 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -222446,7 +222446,7 @@ $ docker pull drupal@sha256:96dda1770afbd7f95a848d094124f0d14da17ec8b63f875e1408
 ## `drupal:11.3.23-php8.5`
 
 ```console
-$ docker pull drupal@sha256:d341d329de50d25b71647aa035efebc75186b64fa5a929006b2c93aad9317690
+$ docker pull drupal@sha256:b8c4e33d6ae5c3882fcd011668dbc01fdc2c7d9effcdbf2bedc28e8c410d9cc8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -223261,7 +223261,7 @@ $ docker pull drupal@sha256:a4625088295bf18e6a135124741d8ae379cfdfecb38bafd0bbf9
 ### `drupal:11.3.23-php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0f0e6eb104d4c9c8e8267d6308be572bf84042d12fdcdb2cfce45ce1b1985d73
+$ docker pull drupal@sha256:887435b6b9307f96568ae8176d4f07926d6e23f96f86d75e0638ef81e7988aac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -223435,25 +223435,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:1f688917a0dcc66a4439c674a368aeede64e96db3f4d76f4250b3f7253c94c47
+$ docker pull drupal@sha256:14eab316fb8375a9ece09b4e5da04b00733303b0bc197046a74b3aa2cbec167d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7507715 bytes)**  
+-	Total Size: **7.5 MB (7507714 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:760273c2bf743eecf822bf38e9248ec16764f7ca0881f5a6d5723b9684a4959a`
+-	Image ID: `sha256:6dc246690f7311e11bd089a45d6bb64b22613b5ba49eb18c205507d96417650e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b558af48a11bdd53920a4353fabd2edf08e9bc2222204d58432edbfb4bc4a92`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:bd2ab982a487d413eb61c948e8fa5b2985f96b6e987cc3871e00b493cceb064b`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
 		Size: 7.5 MB (7465341 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b966f7320e724ab99bfa331883c6901e12a151b0583c2269969eab894b8693fa`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 42.4 KB (42374 bytes)  
+	-	`sha256:3c82059a81248bd0a260e5e4fc192349e29af2d04216aa2be3b138ba0f6a4b4f`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
+		Size: 42.4 KB (42373 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-php8.5` - linux; riscv64
@@ -223855,7 +223855,7 @@ $ docker pull drupal@sha256:bfd73d8906f3a48ae353af5837ec260f2b7ce39231e6d8fd904c
 ## `drupal:11.3.23-php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:d341d329de50d25b71647aa035efebc75186b64fa5a929006b2c93aad9317690
+$ docker pull drupal@sha256:b8c4e33d6ae5c3882fcd011668dbc01fdc2c7d9effcdbf2bedc28e8c410d9cc8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -224670,7 +224670,7 @@ $ docker pull drupal@sha256:a4625088295bf18e6a135124741d8ae379cfdfecb38bafd0bbf9
 ### `drupal:11.3.23-php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0f0e6eb104d4c9c8e8267d6308be572bf84042d12fdcdb2cfce45ce1b1985d73
+$ docker pull drupal@sha256:887435b6b9307f96568ae8176d4f07926d6e23f96f86d75e0638ef81e7988aac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -224844,25 +224844,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:1f688917a0dcc66a4439c674a368aeede64e96db3f4d76f4250b3f7253c94c47
+$ docker pull drupal@sha256:14eab316fb8375a9ece09b4e5da04b00733303b0bc197046a74b3aa2cbec167d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7507715 bytes)**  
+-	Total Size: **7.5 MB (7507714 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:760273c2bf743eecf822bf38e9248ec16764f7ca0881f5a6d5723b9684a4959a`
+-	Image ID: `sha256:6dc246690f7311e11bd089a45d6bb64b22613b5ba49eb18c205507d96417650e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b558af48a11bdd53920a4353fabd2edf08e9bc2222204d58432edbfb4bc4a92`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:bd2ab982a487d413eb61c948e8fa5b2985f96b6e987cc3871e00b493cceb064b`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
 		Size: 7.5 MB (7465341 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b966f7320e724ab99bfa331883c6901e12a151b0583c2269969eab894b8693fa`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 42.4 KB (42374 bytes)  
+	-	`sha256:3c82059a81248bd0a260e5e4fc192349e29af2d04216aa2be3b138ba0f6a4b4f`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
+		Size: 42.4 KB (42373 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-php8.5-apache` - linux; riscv64
@@ -225264,7 +225264,7 @@ $ docker pull drupal@sha256:bfd73d8906f3a48ae353af5837ec260f2b7ce39231e6d8fd904c
 ## `drupal:11.3.23-php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:47c44b0e9d2f4de1ebb2291552465c1c07a1ba1e67a14933c437114a1a746fdd
+$ docker pull drupal@sha256:8580f86c3ad1cb818cea757372c32f1d1b9cb7cba6dafda4b500440b8b79d440
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -226075,7 +226075,7 @@ $ docker pull drupal@sha256:2aeb5395771ceab05181edc89ab1d562abed8f6d9ff2fcb4b498
 ### `drupal:11.3.23-php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d698c4aba06151985554591be102cc11cfe8635b74b71417f78f536b8316ee24
+$ docker pull drupal@sha256:7d34feb2352e8ee653d725b4f8ba10f10400cd4416912ec378567745794c4369
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -226249,31 +226249,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3af0ce3570a582652afea19ae0d17b1c2a5f6b085ec0019e0f3721b68d40fc82
+$ docker pull drupal@sha256:fc0b2c01841eb55c3dde803ce842448e4628a0d7ceeff972b42644921a7306b4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7174008 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b072af8160fdb29936f896ded9ac7db725b85122856a6fb730ccb3ee98f789c8`
+-	Image ID: `sha256:7063b2eaad66e229d264d5fc813a4d22733086b6380b3346b44446d88c3d7157`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ef4a09c8227511f454960f0a64b3ef73833145f0958674bfaac16461d3e0e766`  
-		Last Modified: Thu, 26 Nov 2026 02:19:51 GMT  
+	-	`sha256:ca51332045d547d5dac11745483d387f0532d68ac0fe6aa6d79448e30ffd9633`  
+		Last Modified: Tue, 08 Dec 2026 06:56:17 GMT  
 		Size: 7.1 MB (7132905 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6f0fd092f4bb8c469e5625d9e1a8e62d61c9aa956c6e7f57305ad6db7376fee2`  
-		Last Modified: Thu, 26 Nov 2026 02:19:51 GMT  
+	-	`sha256:78590d7cfcc405099cb0b79437ea64bc250b31995d01efb2739f8857142e3e43`  
+		Last Modified: Tue, 08 Dec 2026 06:56:17 GMT  
 		Size: 41.1 KB (41103 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3.23-php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:d341d329de50d25b71647aa035efebc75186b64fa5a929006b2c93aad9317690
+$ docker pull drupal@sha256:b8c4e33d6ae5c3882fcd011668dbc01fdc2c7d9effcdbf2bedc28e8c410d9cc8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -227088,7 +227088,7 @@ $ docker pull drupal@sha256:a4625088295bf18e6a135124741d8ae379cfdfecb38bafd0bbf9
 ### `drupal:11.3.23-php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0f0e6eb104d4c9c8e8267d6308be572bf84042d12fdcdb2cfce45ce1b1985d73
+$ docker pull drupal@sha256:887435b6b9307f96568ae8176d4f07926d6e23f96f86d75e0638ef81e7988aac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -227262,25 +227262,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:1f688917a0dcc66a4439c674a368aeede64e96db3f4d76f4250b3f7253c94c47
+$ docker pull drupal@sha256:14eab316fb8375a9ece09b4e5da04b00733303b0bc197046a74b3aa2cbec167d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7507715 bytes)**  
+-	Total Size: **7.5 MB (7507714 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:760273c2bf743eecf822bf38e9248ec16764f7ca0881f5a6d5723b9684a4959a`
+-	Image ID: `sha256:6dc246690f7311e11bd089a45d6bb64b22613b5ba49eb18c205507d96417650e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b558af48a11bdd53920a4353fabd2edf08e9bc2222204d58432edbfb4bc4a92`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:bd2ab982a487d413eb61c948e8fa5b2985f96b6e987cc3871e00b493cceb064b`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
 		Size: 7.5 MB (7465341 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b966f7320e724ab99bfa331883c6901e12a151b0583c2269969eab894b8693fa`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 42.4 KB (42374 bytes)  
+	-	`sha256:3c82059a81248bd0a260e5e4fc192349e29af2d04216aa2be3b138ba0f6a4b4f`  
+		Last Modified: Tue, 08 Dec 2026 06:55:20 GMT  
+		Size: 42.4 KB (42373 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-php8.5-apache-trixie` - linux; riscv64
@@ -227682,7 +227682,7 @@ $ docker pull drupal@sha256:bfd73d8906f3a48ae353af5837ec260f2b7ce39231e6d8fd904c
 ## `drupal:11.3.23-php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:4444d73e54ca85fc77efecb30c41cb4f749713f860f3e34eec296278dd0e59fb
+$ docker pull drupal@sha256:3286b80ee718dff5c0680575055c9b1d426f548020cb78e5a6cafbfdff76a7b4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -228385,7 +228385,7 @@ $ docker pull drupal@sha256:b741ead43555375d4c65743770fd2ec35b9ec5dd9c08963cec81
 ### `drupal:11.3.23-php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c0e9eb44494e7b1a8f2347d8482adf38ce413bb4bfec9f09f18e68e26eaa1965
+$ docker pull drupal@sha256:921710b676241bfeb927b6982d4b7a8030e66ab8079ad58ea021bd5828b2f918
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -228531,25 +228531,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c661efd3bf6b9a69c33a90c2f664902612fe7cd7fb649287ffafc21e7566263a
+$ docker pull drupal@sha256:f044ff952be7096ffab405a38ada0f50042e87854825df88234a30e5860c95c8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6968751 bytes)**  
+-	Total Size: **7.0 MB (6968750 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e250f2c19a6260530bcb97e1d0efd0f2dbe7ea8ab3d9247ce88c519f692ebb99`
+-	Image ID: `sha256:833441bf7a4ce531c0ce33b4a5110562b6bdc6444dea206c3082ab8961d80d2d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1d50c7c749426655066be87e6e93d18a52e3ac304fc40b27a3abc17e61c0d02`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:4ceef68d7bebbfbb61fdc4391c7bfe2fdedfa9e9a573fa52545179b3d19fc336`  
+		Last Modified: Tue, 08 Dec 2026 06:56:03 GMT  
 		Size: 6.9 MB (6935017 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd06d171f0425c5f146a2909966f23ab61eaa126f72db7b027ab13026359beef`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 33.7 KB (33734 bytes)  
+	-	`sha256:3a50ad47f97646d13270fd06bb53064595b43f30cb8b72d31081281edef80c54`  
+		Last Modified: Tue, 08 Dec 2026 06:56:03 GMT  
+		Size: 33.7 KB (33733 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-php8.5-fpm` - linux; riscv64
@@ -228895,7 +228895,7 @@ $ docker pull drupal@sha256:c43b715fd931c21c55ba880f39343b73c885523c12187d1863d6
 ## `drupal:11.3.23-php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:9c132ef7e914464109719c9fbf7ec23aec8537b886cc7fe771bac08b0acde568
+$ docker pull drupal@sha256:c5a5387ce861f01be1eff5f5b39f63046bbd3fe87e7eeef7ec8b3cec7960a8d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -229606,7 +229606,7 @@ $ docker pull drupal@sha256:d5a502190f7d7da7b2b4fb5e095356cf97636b915f501be34bd9
 ### `drupal:11.3.23-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b53445495e286d9461fe0b574a8b12a5ef29d36839cac6f8bcb20f200b013255
+$ docker pull drupal@sha256:50f3c14e370e8ad3d4bc4be0ad44cff6493e087ba5388624f23111bd8dd0640b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -229754,24 +229754,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:911b6dca3a33a8695f178a695a7e2371d4dd5168be4cb93f6ca9634c16a43a48
+$ docker pull drupal@sha256:b17a207e366d3118603ff415066551e19170fae937614bb56d61bc98feccba89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **400.0 KB (399995 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:334a9f19778c4b120a82faac31b5fb88b13dea5f6855288a9f15cb70bba8334b`
+-	Image ID: `sha256:65232502c2370868fabd7b2d50fd67cbc71dd0256efadc6b102428e770b2a37f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b390d7f19260c31b1c5de87a03a786b0ec708ec9cfbfaf88228b94bf24c12f5`  
-		Last Modified: Thu, 26 Nov 2026 02:15:17 GMT  
+	-	`sha256:1aa1a73926523c1f28b12a9524ad6c4b12f2341c57f4142be33e2273913b6555`  
+		Last Modified: Tue, 08 Dec 2026 06:57:08 GMT  
 		Size: 367.5 KB (367496 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:33de260bff60e9b7c3d3f9d641ab99ac9a963298280fea0f7f7a2297a17c8d04`  
-		Last Modified: Thu, 26 Nov 2026 02:15:17 GMT  
+	-	`sha256:e7a7a4425c665882b71384f527573d1882b5b7668dcb821dfd97be8e2fc8fd0d`  
+		Last Modified: Tue, 08 Dec 2026 06:57:08 GMT  
 		Size: 32.5 KB (32499 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -230122,7 +230122,7 @@ $ docker pull drupal@sha256:aa26f52e723ef8844eb0109c71e384dd21223b16def74a4b7bab
 ## `drupal:11.3.23-php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:08bd575cfe464c320a59a61099194c549d691d0fcc8f90234d4694acf0804356
+$ docker pull drupal@sha256:50332ee182d8a669cdad6b620467e12ac479f9c92d92abedb1afeb98666823fc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -230833,7 +230833,7 @@ $ docker pull drupal@sha256:74c1e780b796f926b7a97bbc5434bb5531f5c9ddf9baabdf8e78
 ### `drupal:11.3.23-php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8ffbca11630a9f1cbdc859c52ac68862472bcb6dc1b06653f47d37a197665f87
+$ docker pull drupal@sha256:ef0a956bc0cd154a5d1b354af6154216730c52a05822fad3d98e53689605e138
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -230981,25 +230981,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f7f483e7f6d77abd2bbee98c43da2a0a1e2a5c4b54f1a34571cc81105ee31b1c
+$ docker pull drupal@sha256:ba57dac146d291eaced1df42acaaf41fff18806741e890cc3fb5863217e84c1e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **398.7 KB (398729 bytes)**  
+-	Total Size: **398.5 KB (398533 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c82af7cef216fb01b3625c440b9b8ac8ed508d4c0ab287b03d808af2274de919`
+-	Image ID: `sha256:1dcbfa40ed2e64bb4336fef452a3eb6d8b21dbc1dd80d1e89b5c5dfdce42f5dd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:00c053f767fde7355a6ceef1d047ec55435b6b4d6d096faabb53fcf631ac1072`  
-		Last Modified: Thu, 26 Nov 2026 02:16:09 GMT  
+	-	`sha256:60bce7c3d3ff543d0ff6d4262e883bed40579f4556f06653c9341ce1f6ddccb8`  
+		Last Modified: Tue, 08 Dec 2026 06:57:54 GMT  
 		Size: 366.9 KB (366908 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8721f9943ac6f90e84091dae8f27a5a561adc731001aa3a4d38f798783f5d83f`  
-		Last Modified: Thu, 26 Nov 2026 02:16:09 GMT  
-		Size: 31.8 KB (31821 bytes)  
+	-	`sha256:ced40137a8bd7d657c45580b9f5189528c829424eddfb49723179d29f812dd03`  
+		Last Modified: Tue, 08 Dec 2026 06:57:54 GMT  
+		Size: 31.6 KB (31625 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-php8.5-fpm-alpine3.23` - linux; riscv64
@@ -231349,7 +231349,7 @@ $ docker pull drupal@sha256:d5e1ca00b53650037f951a7354515a9aa00e4b5c91f08cff7dea
 ## `drupal:11.3.23-php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:9c132ef7e914464109719c9fbf7ec23aec8537b886cc7fe771bac08b0acde568
+$ docker pull drupal@sha256:c5a5387ce861f01be1eff5f5b39f63046bbd3fe87e7eeef7ec8b3cec7960a8d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -232060,7 +232060,7 @@ $ docker pull drupal@sha256:d5a502190f7d7da7b2b4fb5e095356cf97636b915f501be34bd9
 ### `drupal:11.3.23-php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b53445495e286d9461fe0b574a8b12a5ef29d36839cac6f8bcb20f200b013255
+$ docker pull drupal@sha256:50f3c14e370e8ad3d4bc4be0ad44cff6493e087ba5388624f23111bd8dd0640b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -232208,24 +232208,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:911b6dca3a33a8695f178a695a7e2371d4dd5168be4cb93f6ca9634c16a43a48
+$ docker pull drupal@sha256:b17a207e366d3118603ff415066551e19170fae937614bb56d61bc98feccba89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **400.0 KB (399995 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:334a9f19778c4b120a82faac31b5fb88b13dea5f6855288a9f15cb70bba8334b`
+-	Image ID: `sha256:65232502c2370868fabd7b2d50fd67cbc71dd0256efadc6b102428e770b2a37f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b390d7f19260c31b1c5de87a03a786b0ec708ec9cfbfaf88228b94bf24c12f5`  
-		Last Modified: Thu, 26 Nov 2026 02:15:17 GMT  
+	-	`sha256:1aa1a73926523c1f28b12a9524ad6c4b12f2341c57f4142be33e2273913b6555`  
+		Last Modified: Tue, 08 Dec 2026 06:57:08 GMT  
 		Size: 367.5 KB (367496 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:33de260bff60e9b7c3d3f9d641ab99ac9a963298280fea0f7f7a2297a17c8d04`  
-		Last Modified: Thu, 26 Nov 2026 02:15:17 GMT  
+	-	`sha256:e7a7a4425c665882b71384f527573d1882b5b7668dcb821dfd97be8e2fc8fd0d`  
+		Last Modified: Tue, 08 Dec 2026 06:57:08 GMT  
 		Size: 32.5 KB (32499 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -232576,7 +232576,7 @@ $ docker pull drupal@sha256:aa26f52e723ef8844eb0109c71e384dd21223b16def74a4b7bab
 ## `drupal:11.3.23-php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:110818ddd2d0e0d420584f519b88d884e934202aef19be660dc713363339b497
+$ docker pull drupal@sha256:1ca9144d76acb6accbb6bc74765bf4cc6a1269bc9e538d9ddada54191c04dec6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -233275,7 +233275,7 @@ $ docker pull drupal@sha256:71f9633bf4e518b081769628a24b8b05dc66d2d7a00d93093aea
 ### `drupal:11.3.23-php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ccd6467f5e3de48349d3b84c20a874bfe9bb645ceedc7ee1d1e2becb5f81cde1
+$ docker pull drupal@sha256:bf40b289c110a1945ac6319bb5154b63d613f3a084e1d269426fba9c89655744
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -233421,31 +233421,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:7847a666d10b45663bc97525120cfca9ec995fe3b6f31b154c9d270cdf267cbf
+$ docker pull drupal@sha256:3d57e691ad7db012ec9124ea5cc309eeb2c743221b107e8182b09fe3727585de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6637158 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:380d11ca012c95afe2f3456547e930443c115b91e85ddf92a6ee7c5d1d800502`
+-	Image ID: `sha256:8ea1c018e70cdb95940a5b1e72dacfa509ca413cb650c4ee82f2d2690ac44873`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:245b72fa2c57fc5f773ef6239ae2c0b92c8b9d4a85482136371ac51f34f4ffd2`  
-		Last Modified: Thu, 26 Nov 2026 02:15:26 GMT  
+	-	`sha256:308824327329bf8a0cbe3086d029f359e7f8d1c836fd0ea1f89d121781f82d39`  
+		Last Modified: Tue, 08 Dec 2026 06:57:04 GMT  
 		Size: 6.6 MB (6604056 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:74e6f8c57d6b4c6cdfd73c2097b021b14109a9875a8769914fc2816f51403225`  
-		Last Modified: Thu, 26 Nov 2026 02:15:26 GMT  
+	-	`sha256:b4798485541d45c181168962d4f2836b227c69b6e96311b7f50cd566e9269d1a`  
+		Last Modified: Tue, 08 Dec 2026 06:57:04 GMT  
 		Size: 33.1 KB (33102 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.3.23-php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:4444d73e54ca85fc77efecb30c41cb4f749713f860f3e34eec296278dd0e59fb
+$ docker pull drupal@sha256:3286b80ee718dff5c0680575055c9b1d426f548020cb78e5a6cafbfdff76a7b4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -234148,7 +234148,7 @@ $ docker pull drupal@sha256:b741ead43555375d4c65743770fd2ec35b9ec5dd9c08963cec81
 ### `drupal:11.3.23-php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c0e9eb44494e7b1a8f2347d8482adf38ce413bb4bfec9f09f18e68e26eaa1965
+$ docker pull drupal@sha256:921710b676241bfeb927b6982d4b7a8030e66ab8079ad58ea021bd5828b2f918
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -234294,25 +234294,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.3.23-php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c661efd3bf6b9a69c33a90c2f664902612fe7cd7fb649287ffafc21e7566263a
+$ docker pull drupal@sha256:f044ff952be7096ffab405a38ada0f50042e87854825df88234a30e5860c95c8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6968751 bytes)**  
+-	Total Size: **7.0 MB (6968750 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e250f2c19a6260530bcb97e1d0efd0f2dbe7ea8ab3d9247ce88c519f692ebb99`
+-	Image ID: `sha256:833441bf7a4ce531c0ce33b4a5110562b6bdc6444dea206c3082ab8961d80d2d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1d50c7c749426655066be87e6e93d18a52e3ac304fc40b27a3abc17e61c0d02`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
+	-	`sha256:4ceef68d7bebbfbb61fdc4391c7bfe2fdedfa9e9a573fa52545179b3d19fc336`  
+		Last Modified: Tue, 08 Dec 2026 06:56:03 GMT  
 		Size: 6.9 MB (6935017 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd06d171f0425c5f146a2909966f23ab61eaa126f72db7b027ab13026359beef`  
-		Last Modified: Thu, 26 Nov 2026 02:14:20 GMT  
-		Size: 33.7 KB (33734 bytes)  
+	-	`sha256:3a50ad47f97646d13270fd06bb53064595b43f30cb8b72d31081281edef80c54`  
+		Last Modified: Tue, 08 Dec 2026 06:56:03 GMT  
+		Size: 33.7 KB (33733 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.3.23-php8.5-fpm-trixie` - linux; riscv64
@@ -234658,7 +234658,7 @@ $ docker pull drupal@sha256:c43b715fd931c21c55ba880f39343b73c885523c12187d1863d6
 ## `drupal:11.4`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -235473,7 +235473,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -235647,25 +235647,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4` - linux; riscv64
@@ -236067,7 +236067,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4-apache`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -236882,7 +236882,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -237056,25 +237056,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-apache` - linux; riscv64
@@ -237476,7 +237476,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:a4cc19811614f2fea199fa8041f35d34a99511cce14953ad377e52be911f94f4
+$ docker pull drupal@sha256:cf6092b6af83abdb75181afdb6fbfb277d2e78ecc446c5e5c1d299fbc2d654fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -238287,7 +238287,7 @@ $ docker pull drupal@sha256:5741636fe4787c755fa3f10c4b8f5c370c6be920a2973300e707
 ### `drupal:11.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2f7eebf687d833557057b997aaf9aaca6a5a0659941cd37d58c0aa717560a8a4
+$ docker pull drupal@sha256:2f49d5f9ee0aabfd39b5404c2e58c23db7b8c2ecb56f907f4206ad8a6e52a8a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -238461,31 +238461,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9353e2d4fb1846a3e6df81e3bfdf8dc73e026a717c4b4cfd135fb69b7fe5a201
+$ docker pull drupal@sha256:ad8f01c46e2cf31347942d4c7ec6d18ddcd34258552f6598f24f740944c6023f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7183334 bytes)**  
+-	Total Size: **7.2 MB (7183332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6eee431800141814d790c1f51f438f8c77bb583e41557aa35e4e6ed36c948c61`
+-	Image ID: `sha256:84caebebd220ad797e6a9fcbc923e6d3e076893b943531c142b4269f79b1cafd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d289fa3bd0894b4afdae9d9c820864c1b085735f6da1f2698b1cb040bd90923`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
+	-	`sha256:146e09f427ac7d1a8c48e0f29f57ec932e2172485f4825fe65f7283233dcbc05`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 7.1 MB (7140233 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b5d580b16f783d5bb0c16d4cce006b1b6c80929083ab880f84b0bd5c3286282`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
-		Size: 43.1 KB (43101 bytes)  
+	-	`sha256:010408ad721da693ce5a396e0285f49e19e9783d0f1bb6490546c01b5173cbbc`  
+		Last Modified: Tue, 08 Dec 2026 06:49:56 GMT  
+		Size: 43.1 KB (43099 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -239300,7 +239300,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -239474,25 +239474,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-apache-trixie` - linux; riscv64
@@ -239894,7 +239894,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -240597,7 +240597,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -240743,24 +240743,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -241107,7 +241107,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -241988,7 +241988,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -242136,25 +242136,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-fpm-alpine` - linux; riscv64
@@ -242504,7 +242504,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:eb3468b52885ca1fce80d439f315fde1076a783934e6096f877876b531c14e12
+$ docker pull drupal@sha256:4c3a180e9381e55a59f82e4c672ee384d10cf41ce2db6082bf2b160e8cce9c52
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -243385,7 +243385,7 @@ $ docker pull drupal@sha256:f7938145b805e9051418e7936a973a0425e6bb0118f30e76932a
 ### `drupal:11.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8383908cb398f5f87eb263aa411a416b77938896d110bce6a342abd4c710ce7b
+$ docker pull drupal@sha256:297a9c0158a76c7d33ef9393468439b0a7b0fea50110f4aff405c55fc141cc85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -243533,25 +243533,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e3617a574906a6614597b9ec220a4d4ce270a46c234d562e51a14bf88fca2302
+$ docker pull drupal@sha256:78a052ae29bf4f13c01fea4460cdbb3577341252c5d28a8e3634edf2ef7de25a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **408.0 KB (408031 bytes)**  
+-	Total Size: **407.8 KB (407833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60474f82d48b62a04abb9f6a8f7e3ad78608193f26ec9710a9fca566051ff871`
+-	Image ID: `sha256:19bc17fc7aa880d2458e4522e916c3de8fe72776e86891d4507669e94d26492c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58c39332be7d06d7a0304681de4049a81582056b3d1fa1d2b26094657a5fddeb`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:1fc5bfc927f08b47987dd888504b5291645e3259ac4ab79b1bb3d048cd89cd41`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
 		Size: 374.2 KB (374224 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:90eb7279043e60165f7c1e481c59a97ff1a7a01bb2f45234d08838651f6317a6`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 33.8 KB (33807 bytes)  
+	-	`sha256:565da4993f7fd6a8e217ab6b8e517b04608d5395f26c90a7813e4a66f5422140`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
+		Size: 33.6 KB (33609 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-fpm-alpine3.23` - linux; riscv64
@@ -243901,7 +243901,7 @@ $ docker pull drupal@sha256:8e28bdf47f1b03f54c255cb5e0454d58b1f555c0dd6aa445c5aa
 ## `drupal:11.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -244782,7 +244782,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -244930,25 +244930,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-fpm-alpine3.24` - linux; riscv64
@@ -245298,7 +245298,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:f376e4b408f755c58964f1f21bb7583d0b2e31ff20d489988280243c1596499d
+$ docker pull drupal@sha256:18386dac371ede4178f4e5abd785051cd082e3aa6148f346b23709ccba5cf269
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -245997,7 +245997,7 @@ $ docker pull drupal@sha256:05621d9a8a4fd48d01b438392462973848cac1b482706ebc2fa9
 ### `drupal:11.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1e6033cb9e115e391a939fb4bad23ddd2b4194744478c39e981afc7c6f519f98
+$ docker pull drupal@sha256:575370a8ff53264a50f5a961399709a28b5c42259896f755b96de8b71a5a367c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -246143,31 +246143,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:aabbc246c3c94fc1a6bfaee6ac1e55d5231e7bed40bdeb812f88b83b8bd7f4ce
+$ docker pull drupal@sha256:8fee24913ae4a681e60a0b52ebe6a4ff96a5b5656786aa97b1979a309e4f2d04
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6646412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ca59c61adc496ac7ff5e64646f1489b518a2c3f537ef24209557e4d9ad39ad4`
+-	Image ID: `sha256:71c7770ac4906ce1dbbd9de333d57ce92fd3e01f56dbb56497185d01addd0e4c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:33322415dcd0bd1cc40a1eb0d57977b88fa2c6c45659c76ea6491c60bc205f7e`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:2a2ce2c5ee2c4879ae59cae5e886c7117672bd6f827a4c5ee1f8059429c4c9bc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:57 GMT  
 		Size: 6.6 MB (6611348 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5431837533b84da2226d99b2c86f09c60cc39d4ff416c3a059b6a16b8ce288c2`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:5a4abeb6a8638989bddc3e781a9334117929bf60a5e052c85cb626d24c47e7cc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:56 GMT  
 		Size: 35.1 KB (35064 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -246870,7 +246870,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -247016,24 +247016,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -247380,7 +247380,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11.4-php8.4`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -248219,7 +248219,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:11.4-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -248399,24 +248399,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -248831,7 +248831,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:11.4-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -249670,7 +249670,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:11.4-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -249850,24 +249850,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -250282,7 +250282,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:11.4-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:c0541460e220456a588ec93241d309ae04732d247ee31ba7cdebd799f627afd8
+$ docker pull drupal@sha256:e2bc9e391ab73d101b3c84ba995ff32a128ad22a78907f13d46b2e8c0cacf44c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -251117,7 +251117,7 @@ $ docker pull drupal@sha256:fb86574e96aa3b6af47bc6dc789838f236179c88e2a2d17a486d
 ### `drupal:11.4-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:5688926946676bd966846e295e00c8b5336744cd2d2208001dc257d2b82979ab
+$ docker pull drupal@sha256:8cdc1203a977d71fd29335cd644d319107c3ad7e7da93cab026b7c24aea17222
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -251297,31 +251297,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:051239b533e483fd954f62aa94faac5ab5c1e0fc42fdb37f979a2d9a352107b8
+$ docker pull drupal@sha256:5289fafa3e3af2746ea3acd5c2fe80ea06620fed27e0a57e7da0ae10a4793b33
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7183019 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3484f63856468c0dd8594ef6f8dfabc477e8f372f2c76f094231762020e3e7b9`
+-	Image ID: `sha256:0992c05358233fc9f3dd3dcf10a93897e6c7ce653868daaa61f681173137eb51`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6af3e40a7ae9264f13f6f558d9320ea2a77ad0bc07bfd8d7b3f07bc860b372e6`  
-		Last Modified: Thu, 26 Nov 2026 02:11:11 GMT  
+	-	`sha256:e9eb4ac4e5bff48bd38f9167ac3fe6283279a676d858c8ad1d390a349db739c5`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 7.1 MB (7140160 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e5f6224b5edd9ef390f16cc06ee8f27974967b20acd2c8bb80e2d614da6c76bd`  
-		Last Modified: Thu, 26 Nov 2026 02:11:11 GMT  
+	-	`sha256:96de03a0d2296f3fc33e7a8638073f44bd4b4287bbe191e1b5a1f2a0c41ee6a0`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 42.9 KB (42859 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -252160,7 +252160,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:11.4-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -252340,24 +252340,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -252772,7 +252772,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:11.4-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:b873e809438bb2ef5a94617e6acb7af088dfc3a6dc343c93940a153891063938
+$ docker pull drupal@sha256:c5930cf5584bc54f0bc4cb3b08c55e911fcf36123c803f4d9828b99d30e0c6de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -253499,7 +253499,7 @@ $ docker pull drupal@sha256:bd154ba58ad0d7220ae4debd5e5590e9ab6c2f1f0d11c7b0e925
 ### `drupal:11.4-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e67d8b1b0ae1ef1d8463e29fd5294e02fbb85dae6afa266b31ea7d5373567787
+$ docker pull drupal@sha256:9d0a60e1bce747aa46364bc6eeddb1d4f7e44f223f5a7fed5f8da9cfb7049f16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -253651,25 +253651,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b4068fc9d6db56ecf25970b0727aa99d24b508723de2c2687323fc334373a759
+$ docker pull drupal@sha256:0db1f8795649b23635973a7255161f6721e92929226d97a9d0639fab948c8430
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6978828 bytes)**  
+-	Total Size: **7.0 MB (6978827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:427b7f8bcdaf5bb2274f9f56eaa0b337874677db867aaf0400b89e87e990219e`
+-	Image ID: `sha256:107cc29329395d9c7c2b0364d2137ed365b50b34d93d87a0388be863f8fcc85f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f75c7f5bc261ca186a8567a043fde5366571c0f576b6d961e4427fd399732b44`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:f15e13a658fed58188f0923be78d4dbcbef03488a587e82877ac0da7ab0443c4`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 6.9 MB (6942882 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5d1df82bd4e14b1934e91153c81b8d9e5457cc9cfebe1386429161f8e83e287a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
-		Size: 35.9 KB (35946 bytes)  
+	-	`sha256:1eac169a414a524a235cc1f96b3334669620b05095ee14d70129cf54c767917e`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
+		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-php8.4-fpm` - linux; riscv64
@@ -254027,7 +254027,7 @@ $ docker pull drupal@sha256:84f6de064ecf93f4da5473a743f870dfb8b3fa4b1d7507a16239
 ## `drupal:11.4-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:a3b6142a16f9d95a18308a2b88ebd340abcec3a5d62ae8dd29f7c9d031e67185
+$ docker pull drupal@sha256:98cbb6a06827c73be28f7633b8b992f9a472e9e28b93f5f428ec028f6d14c417
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -254938,7 +254938,7 @@ $ docker pull drupal@sha256:05ca53b15265ad382959e0e338f07fb59c12b89d3a82ace94741
 ### `drupal:11.4-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0c3f88541d8cde2b72744aeb7bc3342500a161d270bfb16eb692433e1ab1ffd9
+$ docker pull drupal@sha256:986dd2c6c98e1077f2959ccbc7d0893e7f79da0c2c17f256967ec960916c48f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -255092,24 +255092,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:6dffef39390bd6a9a2f14fc2ab529165a47304eb0a2c8d392734588c11d83a83
+$ docker pull drupal@sha256:1bca45877082ee1312b3b3ce4a35b861c3a9590d091c1a5c582c8c799a07e124
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **410.2 KB (410172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d027307e2b6616a26470117af61b5d3b6776073595340c3d8e98ee79b18e709c`
+-	Image ID: `sha256:b3dbcc234dc230ea39d7db7e48811011c8f038261b590ec5e56205cf0a50b4d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6408d73f8a3cefe9c4a39674387b21a45e9d56e76cf1773ebd12d21f452e7173`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:6766e2f6743508fcafc20363f4a8938840818b3649b1950ffc107a2c9a7b6682`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 375.4 KB (375405 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c32033717065300eebdc58bbaa398b3168ae274f9eeb175e6c6b039c2bf5f59`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:c6c98a42d84e1a54d17f7274e629f97a71ab682850e16405e8ddf744c717cd67`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 34.8 KB (34767 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -255472,7 +255472,7 @@ $ docker pull drupal@sha256:d74c9ae12fa6b665bf749d4fe6ed05693d671a3e785eeeb6289a
 ## `drupal:11.4-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:58402c0c831b4852e6bd787419ef45fd8deae4c207bc98ef65a76f44101ff975
+$ docker pull drupal@sha256:da90fbcdf5a8f33aec048ddbc30e7cece7a1e23d4bdeec1bf14633c3ce616500
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -256383,7 +256383,7 @@ $ docker pull drupal@sha256:3db5ccf06ee0cf9db68d10b1371125f79572c5d82682ee2c55c7
 ### `drupal:11.4-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:bbc8b7f43ea239c9e9f34ac5d0f7cc4f6fca8bee32ee67ea86a061286dc1ae70
+$ docker pull drupal@sha256:bd670cc85ab6689153065c314cf18aa45c1194445b47c7f50bdd7f3ec0ca83b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -256537,25 +256537,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:26d5d160064494db5e58052dac93ad18ef5b32dc1e36cfe0070a4e48ed04d777
+$ docker pull drupal@sha256:abaf6fd2a5500cc1e95217305ef1d515cabc422978ea38d0bb6b1d31020c2233
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.6 KB (407595 bytes)**  
+-	Total Size: **407.4 KB (407399 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:606b6ffcb7b29e750e0ac77cf1ca5ce19def3152ab8282dd79b1b5a52653acad`
+-	Image ID: `sha256:903618980ef924b3cfa066924d42fd7f6bd5ed57d0c353ef93f6130929e38aa7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:01895ee5578eeef812f0452f91a65b945c7f8b045f4d8c7c873af55a14663310`  
-		Last Modified: Thu, 26 Nov 2026 02:13:16 GMT  
+	-	`sha256:25e9cd0226ad71c02d1d2d16f8218f5861e71d91bb1da9ab1bf2cc60d5722a41`  
+		Last Modified: Tue, 08 Dec 2026 06:55:03 GMT  
 		Size: 374.2 KB (374159 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e2e57f6000541389fbe74679da56551afc6d1b1494f0cd8fadb75f0c75342014`  
-		Last Modified: Thu, 26 Nov 2026 02:13:16 GMT  
-		Size: 33.4 KB (33436 bytes)  
+	-	`sha256:31e1bb2521c3a12168115f695b15e5b7c5d9ab5db2113e48f980bf6b8c50dc78`  
+		Last Modified: Tue, 08 Dec 2026 06:55:03 GMT  
+		Size: 33.2 KB (33240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -256917,7 +256917,7 @@ $ docker pull drupal@sha256:770c8d9d4c46c659f27fd46813829a2b17f8fd5885d1f88e5cb8
 ## `drupal:11.4-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:a3b6142a16f9d95a18308a2b88ebd340abcec3a5d62ae8dd29f7c9d031e67185
+$ docker pull drupal@sha256:98cbb6a06827c73be28f7633b8b992f9a472e9e28b93f5f428ec028f6d14c417
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -257828,7 +257828,7 @@ $ docker pull drupal@sha256:05ca53b15265ad382959e0e338f07fb59c12b89d3a82ace94741
 ### `drupal:11.4-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0c3f88541d8cde2b72744aeb7bc3342500a161d270bfb16eb692433e1ab1ffd9
+$ docker pull drupal@sha256:986dd2c6c98e1077f2959ccbc7d0893e7f79da0c2c17f256967ec960916c48f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -257982,24 +257982,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:6dffef39390bd6a9a2f14fc2ab529165a47304eb0a2c8d392734588c11d83a83
+$ docker pull drupal@sha256:1bca45877082ee1312b3b3ce4a35b861c3a9590d091c1a5c582c8c799a07e124
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **410.2 KB (410172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d027307e2b6616a26470117af61b5d3b6776073595340c3d8e98ee79b18e709c`
+-	Image ID: `sha256:b3dbcc234dc230ea39d7db7e48811011c8f038261b590ec5e56205cf0a50b4d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6408d73f8a3cefe9c4a39674387b21a45e9d56e76cf1773ebd12d21f452e7173`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:6766e2f6743508fcafc20363f4a8938840818b3649b1950ffc107a2c9a7b6682`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 375.4 KB (375405 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c32033717065300eebdc58bbaa398b3168ae274f9eeb175e6c6b039c2bf5f59`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:c6c98a42d84e1a54d17f7274e629f97a71ab682850e16405e8ddf744c717cd67`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 34.8 KB (34767 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -258362,7 +258362,7 @@ $ docker pull drupal@sha256:d74c9ae12fa6b665bf749d4fe6ed05693d671a3e785eeeb6289a
 ## `drupal:11.4-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:41a9a60819c44b940cfe5bf4f379fe654972a15d59104eb4984b8e6610e7d4a9
+$ docker pull drupal@sha256:b8edec91bb573f50a4f810bfe041e7923f1508a6706f0bc2d93e9fc8f6d1eca8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -259085,7 +259085,7 @@ $ docker pull drupal@sha256:2d59f5c35336ff8d486825f78614a38b993132653a4bba237ff1
 ### `drupal:11.4-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2223bb481656520ec13e538eca79de4c44b6df561dae6f867808994013dd327d
+$ docker pull drupal@sha256:e01ae4b1f5a2437a61f718f50d27281589bcbb2f740c5a18d1b24de33e3fc1cb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -259237,31 +259237,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:508dc1b1b4460a81d4183c480bd100f751441c6e80f6804166f62652abfbccfa
+$ docker pull drupal@sha256:44732634fb28d853b7ded64dd52af0e34c1a15ba4b335e7d73cbed78726b017b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6645990 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:242a59778efbc1e9404e0b1415a8e1eb93b49a58f76f94357b2f6c8f45158a98`
+-	Image ID: `sha256:25d1b12b13b98a99428d8669c71acd7bf040e86da4255aae12b3eed19fab29ed`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7801d877a3ec49a8d7d945a815c735fa88041ed2f5d6e86f45ffe4777a1418f2`  
-		Last Modified: Thu, 26 Nov 2026 02:11:08 GMT  
+	-	`sha256:b57185b5d5254db8695bc0512f0a8856f75fee5ddd78af0d0162fd19a8d0ef38`  
+		Last Modified: Tue, 08 Dec 2026 06:54:20 GMT  
 		Size: 6.6 MB (6611299 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8592c0c1fef87192af0f0395bac72291f62496c0768b542c01a34376371af4c2`  
-		Last Modified: Thu, 26 Nov 2026 02:11:08 GMT  
+	-	`sha256:91470b7e62d8451c031b21cd69a6649317be751ecf4d128b1faa23313883711e`  
+		Last Modified: Tue, 08 Dec 2026 06:54:20 GMT  
 		Size: 34.7 KB (34691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:b873e809438bb2ef5a94617e6acb7af088dfc3a6dc343c93940a153891063938
+$ docker pull drupal@sha256:c5930cf5584bc54f0bc4cb3b08c55e911fcf36123c803f4d9828b99d30e0c6de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -259988,7 +259988,7 @@ $ docker pull drupal@sha256:bd154ba58ad0d7220ae4debd5e5590e9ab6c2f1f0d11c7b0e925
 ### `drupal:11.4-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e67d8b1b0ae1ef1d8463e29fd5294e02fbb85dae6afa266b31ea7d5373567787
+$ docker pull drupal@sha256:9d0a60e1bce747aa46364bc6eeddb1d4f7e44f223f5a7fed5f8da9cfb7049f16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -260140,25 +260140,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b4068fc9d6db56ecf25970b0727aa99d24b508723de2c2687323fc334373a759
+$ docker pull drupal@sha256:0db1f8795649b23635973a7255161f6721e92929226d97a9d0639fab948c8430
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6978828 bytes)**  
+-	Total Size: **7.0 MB (6978827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:427b7f8bcdaf5bb2274f9f56eaa0b337874677db867aaf0400b89e87e990219e`
+-	Image ID: `sha256:107cc29329395d9c7c2b0364d2137ed365b50b34d93d87a0388be863f8fcc85f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f75c7f5bc261ca186a8567a043fde5366571c0f576b6d961e4427fd399732b44`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:f15e13a658fed58188f0923be78d4dbcbef03488a587e82877ac0da7ab0443c4`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 6.9 MB (6942882 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5d1df82bd4e14b1934e91153c81b8d9e5457cc9cfebe1386429161f8e83e287a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
-		Size: 35.9 KB (35946 bytes)  
+	-	`sha256:1eac169a414a524a235cc1f96b3334669620b05095ee14d70129cf54c767917e`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
+		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-php8.4-fpm-trixie` - linux; riscv64
@@ -260516,7 +260516,7 @@ $ docker pull drupal@sha256:84f6de064ecf93f4da5473a743f870dfb8b3fa4b1d7507a16239
 ## `drupal:11.4-php8.5`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -261331,7 +261331,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4-php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -261505,25 +261505,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-php8.5` - linux; riscv64
@@ -261925,7 +261925,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4-php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -262740,7 +262740,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4-php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -262914,25 +262914,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-php8.5-apache` - linux; riscv64
@@ -263334,7 +263334,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4-php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:a4cc19811614f2fea199fa8041f35d34a99511cce14953ad377e52be911f94f4
+$ docker pull drupal@sha256:cf6092b6af83abdb75181afdb6fbfb277d2e78ecc446c5e5c1d299fbc2d654fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -264145,7 +264145,7 @@ $ docker pull drupal@sha256:5741636fe4787c755fa3f10c4b8f5c370c6be920a2973300e707
 ### `drupal:11.4-php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2f7eebf687d833557057b997aaf9aaca6a5a0659941cd37d58c0aa717560a8a4
+$ docker pull drupal@sha256:2f49d5f9ee0aabfd39b5404c2e58c23db7b8c2ecb56f907f4206ad8a6e52a8a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -264319,31 +264319,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9353e2d4fb1846a3e6df81e3bfdf8dc73e026a717c4b4cfd135fb69b7fe5a201
+$ docker pull drupal@sha256:ad8f01c46e2cf31347942d4c7ec6d18ddcd34258552f6598f24f740944c6023f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7183334 bytes)**  
+-	Total Size: **7.2 MB (7183332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6eee431800141814d790c1f51f438f8c77bb583e41557aa35e4e6ed36c948c61`
+-	Image ID: `sha256:84caebebd220ad797e6a9fcbc923e6d3e076893b943531c142b4269f79b1cafd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d289fa3bd0894b4afdae9d9c820864c1b085735f6da1f2698b1cb040bd90923`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
+	-	`sha256:146e09f427ac7d1a8c48e0f29f57ec932e2172485f4825fe65f7283233dcbc05`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 7.1 MB (7140233 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b5d580b16f783d5bb0c16d4cce006b1b6c80929083ab880f84b0bd5c3286282`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
-		Size: 43.1 KB (43101 bytes)  
+	-	`sha256:010408ad721da693ce5a396e0285f49e19e9783d0f1bb6490546c01b5173cbbc`  
+		Last Modified: Tue, 08 Dec 2026 06:49:56 GMT  
+		Size: 43.1 KB (43099 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4-php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -265158,7 +265158,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4-php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -265332,25 +265332,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-php8.5-apache-trixie` - linux; riscv64
@@ -265752,7 +265752,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4-php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -266455,7 +266455,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11.4-php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -266601,24 +266601,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -266965,7 +266965,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11.4-php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -267846,7 +267846,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11.4-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -267994,25 +267994,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-php8.5-fpm-alpine` - linux; riscv64
@@ -268362,7 +268362,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11.4-php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:eb3468b52885ca1fce80d439f315fde1076a783934e6096f877876b531c14e12
+$ docker pull drupal@sha256:4c3a180e9381e55a59f82e4c672ee384d10cf41ce2db6082bf2b160e8cce9c52
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -269243,7 +269243,7 @@ $ docker pull drupal@sha256:f7938145b805e9051418e7936a973a0425e6bb0118f30e76932a
 ### `drupal:11.4-php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8383908cb398f5f87eb263aa411a416b77938896d110bce6a342abd4c710ce7b
+$ docker pull drupal@sha256:297a9c0158a76c7d33ef9393468439b0a7b0fea50110f4aff405c55fc141cc85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -269391,25 +269391,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e3617a574906a6614597b9ec220a4d4ce270a46c234d562e51a14bf88fca2302
+$ docker pull drupal@sha256:78a052ae29bf4f13c01fea4460cdbb3577341252c5d28a8e3634edf2ef7de25a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **408.0 KB (408031 bytes)**  
+-	Total Size: **407.8 KB (407833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60474f82d48b62a04abb9f6a8f7e3ad78608193f26ec9710a9fca566051ff871`
+-	Image ID: `sha256:19bc17fc7aa880d2458e4522e916c3de8fe72776e86891d4507669e94d26492c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58c39332be7d06d7a0304681de4049a81582056b3d1fa1d2b26094657a5fddeb`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:1fc5bfc927f08b47987dd888504b5291645e3259ac4ab79b1bb3d048cd89cd41`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
 		Size: 374.2 KB (374224 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:90eb7279043e60165f7c1e481c59a97ff1a7a01bb2f45234d08838651f6317a6`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 33.8 KB (33807 bytes)  
+	-	`sha256:565da4993f7fd6a8e217ab6b8e517b04608d5395f26c90a7813e4a66f5422140`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
+		Size: 33.6 KB (33609 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-php8.5-fpm-alpine3.23` - linux; riscv64
@@ -269759,7 +269759,7 @@ $ docker pull drupal@sha256:8e28bdf47f1b03f54c255cb5e0454d58b1f555c0dd6aa445c5aa
 ## `drupal:11.4-php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -270640,7 +270640,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11.4-php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -270788,25 +270788,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4-php8.5-fpm-alpine3.24` - linux; riscv64
@@ -271156,7 +271156,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11.4-php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:f376e4b408f755c58964f1f21bb7583d0b2e31ff20d489988280243c1596499d
+$ docker pull drupal@sha256:18386dac371ede4178f4e5abd785051cd082e3aa6148f346b23709ccba5cf269
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -271855,7 +271855,7 @@ $ docker pull drupal@sha256:05621d9a8a4fd48d01b438392462973848cac1b482706ebc2fa9
 ### `drupal:11.4-php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1e6033cb9e115e391a939fb4bad23ddd2b4194744478c39e981afc7c6f519f98
+$ docker pull drupal@sha256:575370a8ff53264a50f5a961399709a28b5c42259896f755b96de8b71a5a367c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -272001,31 +272001,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:aabbc246c3c94fc1a6bfaee6ac1e55d5231e7bed40bdeb812f88b83b8bd7f4ce
+$ docker pull drupal@sha256:8fee24913ae4a681e60a0b52ebe6a4ff96a5b5656786aa97b1979a309e4f2d04
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6646412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ca59c61adc496ac7ff5e64646f1489b518a2c3f537ef24209557e4d9ad39ad4`
+-	Image ID: `sha256:71c7770ac4906ce1dbbd9de333d57ce92fd3e01f56dbb56497185d01addd0e4c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:33322415dcd0bd1cc40a1eb0d57977b88fa2c6c45659c76ea6491c60bc205f7e`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:2a2ce2c5ee2c4879ae59cae5e886c7117672bd6f827a4c5ee1f8059429c4c9bc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:57 GMT  
 		Size: 6.6 MB (6611348 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5431837533b84da2226d99b2c86f09c60cc39d4ff416c3a059b6a16b8ce288c2`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:5a4abeb6a8638989bddc3e781a9334117929bf60a5e052c85cb626d24c47e7cc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:56 GMT  
 		Size: 35.1 KB (35064 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4-php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -272728,7 +272728,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11.4-php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -272874,24 +272874,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4-php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -273238,7 +273238,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11.4.14`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -274053,7 +274053,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4.14` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -274227,25 +274227,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14` - linux; riscv64
@@ -274647,7 +274647,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4.14-apache`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -275462,7 +275462,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4.14-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -275636,25 +275636,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-apache` - linux; riscv64
@@ -276056,7 +276056,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4.14-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:a4cc19811614f2fea199fa8041f35d34a99511cce14953ad377e52be911f94f4
+$ docker pull drupal@sha256:cf6092b6af83abdb75181afdb6fbfb277d2e78ecc446c5e5c1d299fbc2d654fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -276867,7 +276867,7 @@ $ docker pull drupal@sha256:5741636fe4787c755fa3f10c4b8f5c370c6be920a2973300e707
 ### `drupal:11.4.14-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2f7eebf687d833557057b997aaf9aaca6a5a0659941cd37d58c0aa717560a8a4
+$ docker pull drupal@sha256:2f49d5f9ee0aabfd39b5404c2e58c23db7b8c2ecb56f907f4206ad8a6e52a8a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -277041,31 +277041,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9353e2d4fb1846a3e6df81e3bfdf8dc73e026a717c4b4cfd135fb69b7fe5a201
+$ docker pull drupal@sha256:ad8f01c46e2cf31347942d4c7ec6d18ddcd34258552f6598f24f740944c6023f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7183334 bytes)**  
+-	Total Size: **7.2 MB (7183332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6eee431800141814d790c1f51f438f8c77bb583e41557aa35e4e6ed36c948c61`
+-	Image ID: `sha256:84caebebd220ad797e6a9fcbc923e6d3e076893b943531c142b4269f79b1cafd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d289fa3bd0894b4afdae9d9c820864c1b085735f6da1f2698b1cb040bd90923`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
+	-	`sha256:146e09f427ac7d1a8c48e0f29f57ec932e2172485f4825fe65f7283233dcbc05`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 7.1 MB (7140233 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b5d580b16f783d5bb0c16d4cce006b1b6c80929083ab880f84b0bd5c3286282`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
-		Size: 43.1 KB (43101 bytes)  
+	-	`sha256:010408ad721da693ce5a396e0285f49e19e9783d0f1bb6490546c01b5173cbbc`  
+		Last Modified: Tue, 08 Dec 2026 06:49:56 GMT  
+		Size: 43.1 KB (43099 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4.14-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -277880,7 +277880,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4.14-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -278054,25 +278054,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-apache-trixie` - linux; riscv64
@@ -278474,7 +278474,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4.14-fpm`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -279177,7 +279177,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11.4.14-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -279323,24 +279323,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -279687,7 +279687,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11.4.14-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:ccc886650479808628fc94952c8a84eab1ba7e3b24bf337883367b6f8faf9cad
+$ docker pull drupal@sha256:e7bf6b1884e8360cec349a06ae9a78bd8d0c70c39a49f58b8980dfe4d7b3db81
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -280398,7 +280398,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11.4.14-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -280546,25 +280546,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-fpm-alpine` - linux; riscv64
@@ -280914,7 +280914,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11.4.14-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:62530eb1970ecaa5f3017f759720a9555487d435616f1334689057312345489b
+$ docker pull drupal@sha256:b4c958654411f9de285d504a79e4826fa3d3c56b14f7eb42097e59a550d92409
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -281625,7 +281625,7 @@ $ docker pull drupal@sha256:f7938145b805e9051418e7936a973a0425e6bb0118f30e76932a
 ### `drupal:11.4.14-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8383908cb398f5f87eb263aa411a416b77938896d110bce6a342abd4c710ce7b
+$ docker pull drupal@sha256:297a9c0158a76c7d33ef9393468439b0a7b0fea50110f4aff405c55fc141cc85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -281773,25 +281773,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e3617a574906a6614597b9ec220a4d4ce270a46c234d562e51a14bf88fca2302
+$ docker pull drupal@sha256:78a052ae29bf4f13c01fea4460cdbb3577341252c5d28a8e3634edf2ef7de25a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **408.0 KB (408031 bytes)**  
+-	Total Size: **407.8 KB (407833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60474f82d48b62a04abb9f6a8f7e3ad78608193f26ec9710a9fca566051ff871`
+-	Image ID: `sha256:19bc17fc7aa880d2458e4522e916c3de8fe72776e86891d4507669e94d26492c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58c39332be7d06d7a0304681de4049a81582056b3d1fa1d2b26094657a5fddeb`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:1fc5bfc927f08b47987dd888504b5291645e3259ac4ab79b1bb3d048cd89cd41`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
 		Size: 374.2 KB (374224 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:90eb7279043e60165f7c1e481c59a97ff1a7a01bb2f45234d08838651f6317a6`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 33.8 KB (33807 bytes)  
+	-	`sha256:565da4993f7fd6a8e217ab6b8e517b04608d5395f26c90a7813e4a66f5422140`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
+		Size: 33.6 KB (33609 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-fpm-alpine3.23` - linux; riscv64
@@ -282141,7 +282141,7 @@ $ docker pull drupal@sha256:8e28bdf47f1b03f54c255cb5e0454d58b1f555c0dd6aa445c5aa
 ## `drupal:11.4.14-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:ccc886650479808628fc94952c8a84eab1ba7e3b24bf337883367b6f8faf9cad
+$ docker pull drupal@sha256:e7bf6b1884e8360cec349a06ae9a78bd8d0c70c39a49f58b8980dfe4d7b3db81
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -282852,7 +282852,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11.4.14-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -283000,25 +283000,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-fpm-alpine3.24` - linux; riscv64
@@ -283368,7 +283368,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11.4.14-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:f376e4b408f755c58964f1f21bb7583d0b2e31ff20d489988280243c1596499d
+$ docker pull drupal@sha256:18386dac371ede4178f4e5abd785051cd082e3aa6148f346b23709ccba5cf269
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -284067,7 +284067,7 @@ $ docker pull drupal@sha256:05621d9a8a4fd48d01b438392462973848cac1b482706ebc2fa9
 ### `drupal:11.4.14-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1e6033cb9e115e391a939fb4bad23ddd2b4194744478c39e981afc7c6f519f98
+$ docker pull drupal@sha256:575370a8ff53264a50f5a961399709a28b5c42259896f755b96de8b71a5a367c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -284213,31 +284213,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:aabbc246c3c94fc1a6bfaee6ac1e55d5231e7bed40bdeb812f88b83b8bd7f4ce
+$ docker pull drupal@sha256:8fee24913ae4a681e60a0b52ebe6a4ff96a5b5656786aa97b1979a309e4f2d04
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6646412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ca59c61adc496ac7ff5e64646f1489b518a2c3f537ef24209557e4d9ad39ad4`
+-	Image ID: `sha256:71c7770ac4906ce1dbbd9de333d57ce92fd3e01f56dbb56497185d01addd0e4c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:33322415dcd0bd1cc40a1eb0d57977b88fa2c6c45659c76ea6491c60bc205f7e`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:2a2ce2c5ee2c4879ae59cae5e886c7117672bd6f827a4c5ee1f8059429c4c9bc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:57 GMT  
 		Size: 6.6 MB (6611348 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5431837533b84da2226d99b2c86f09c60cc39d4ff416c3a059b6a16b8ce288c2`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:5a4abeb6a8638989bddc3e781a9334117929bf60a5e052c85cb626d24c47e7cc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:56 GMT  
 		Size: 35.1 KB (35064 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4.14-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -284940,7 +284940,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11.4.14-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -285086,24 +285086,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -285450,7 +285450,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11.4.14-php8.4`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -286289,7 +286289,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:11.4.14-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -286469,24 +286469,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -286901,7 +286901,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:11.4.14-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -287740,7 +287740,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:11.4.14-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -287920,24 +287920,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -288352,7 +288352,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:11.4.14-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:c0541460e220456a588ec93241d309ae04732d247ee31ba7cdebd799f627afd8
+$ docker pull drupal@sha256:e2bc9e391ab73d101b3c84ba995ff32a128ad22a78907f13d46b2e8c0cacf44c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -289187,7 +289187,7 @@ $ docker pull drupal@sha256:fb86574e96aa3b6af47bc6dc789838f236179c88e2a2d17a486d
 ### `drupal:11.4.14-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:5688926946676bd966846e295e00c8b5336744cd2d2208001dc257d2b82979ab
+$ docker pull drupal@sha256:8cdc1203a977d71fd29335cd644d319107c3ad7e7da93cab026b7c24aea17222
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -289367,31 +289367,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:051239b533e483fd954f62aa94faac5ab5c1e0fc42fdb37f979a2d9a352107b8
+$ docker pull drupal@sha256:5289fafa3e3af2746ea3acd5c2fe80ea06620fed27e0a57e7da0ae10a4793b33
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7183019 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3484f63856468c0dd8594ef6f8dfabc477e8f372f2c76f094231762020e3e7b9`
+-	Image ID: `sha256:0992c05358233fc9f3dd3dcf10a93897e6c7ce653868daaa61f681173137eb51`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6af3e40a7ae9264f13f6f558d9320ea2a77ad0bc07bfd8d7b3f07bc860b372e6`  
-		Last Modified: Thu, 26 Nov 2026 02:11:11 GMT  
+	-	`sha256:e9eb4ac4e5bff48bd38f9167ac3fe6283279a676d858c8ad1d390a349db739c5`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 7.1 MB (7140160 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e5f6224b5edd9ef390f16cc06ee8f27974967b20acd2c8bb80e2d614da6c76bd`  
-		Last Modified: Thu, 26 Nov 2026 02:11:11 GMT  
+	-	`sha256:96de03a0d2296f3fc33e7a8638073f44bd4b4287bbe191e1b5a1f2a0c41ee6a0`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 42.9 KB (42859 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4.14-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -290230,7 +290230,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:11.4.14-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -290410,24 +290410,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -290842,7 +290842,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:11.4.14-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:b873e809438bb2ef5a94617e6acb7af088dfc3a6dc343c93940a153891063938
+$ docker pull drupal@sha256:c5930cf5584bc54f0bc4cb3b08c55e911fcf36123c803f4d9828b99d30e0c6de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -291569,7 +291569,7 @@ $ docker pull drupal@sha256:bd154ba58ad0d7220ae4debd5e5590e9ab6c2f1f0d11c7b0e925
 ### `drupal:11.4.14-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e67d8b1b0ae1ef1d8463e29fd5294e02fbb85dae6afa266b31ea7d5373567787
+$ docker pull drupal@sha256:9d0a60e1bce747aa46364bc6eeddb1d4f7e44f223f5a7fed5f8da9cfb7049f16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -291721,25 +291721,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b4068fc9d6db56ecf25970b0727aa99d24b508723de2c2687323fc334373a759
+$ docker pull drupal@sha256:0db1f8795649b23635973a7255161f6721e92929226d97a9d0639fab948c8430
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6978828 bytes)**  
+-	Total Size: **7.0 MB (6978827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:427b7f8bcdaf5bb2274f9f56eaa0b337874677db867aaf0400b89e87e990219e`
+-	Image ID: `sha256:107cc29329395d9c7c2b0364d2137ed365b50b34d93d87a0388be863f8fcc85f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f75c7f5bc261ca186a8567a043fde5366571c0f576b6d961e4427fd399732b44`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:f15e13a658fed58188f0923be78d4dbcbef03488a587e82877ac0da7ab0443c4`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 6.9 MB (6942882 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5d1df82bd4e14b1934e91153c81b8d9e5457cc9cfebe1386429161f8e83e287a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
-		Size: 35.9 KB (35946 bytes)  
+	-	`sha256:1eac169a414a524a235cc1f96b3334669620b05095ee14d70129cf54c767917e`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
+		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-php8.4-fpm` - linux; riscv64
@@ -292097,7 +292097,7 @@ $ docker pull drupal@sha256:84f6de064ecf93f4da5473a743f870dfb8b3fa4b1d7507a16239
 ## `drupal:11.4.14-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:a3b6142a16f9d95a18308a2b88ebd340abcec3a5d62ae8dd29f7c9d031e67185
+$ docker pull drupal@sha256:98cbb6a06827c73be28f7633b8b992f9a472e9e28b93f5f428ec028f6d14c417
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -293008,7 +293008,7 @@ $ docker pull drupal@sha256:05ca53b15265ad382959e0e338f07fb59c12b89d3a82ace94741
 ### `drupal:11.4.14-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0c3f88541d8cde2b72744aeb7bc3342500a161d270bfb16eb692433e1ab1ffd9
+$ docker pull drupal@sha256:986dd2c6c98e1077f2959ccbc7d0893e7f79da0c2c17f256967ec960916c48f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -293162,24 +293162,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:6dffef39390bd6a9a2f14fc2ab529165a47304eb0a2c8d392734588c11d83a83
+$ docker pull drupal@sha256:1bca45877082ee1312b3b3ce4a35b861c3a9590d091c1a5c582c8c799a07e124
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **410.2 KB (410172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d027307e2b6616a26470117af61b5d3b6776073595340c3d8e98ee79b18e709c`
+-	Image ID: `sha256:b3dbcc234dc230ea39d7db7e48811011c8f038261b590ec5e56205cf0a50b4d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6408d73f8a3cefe9c4a39674387b21a45e9d56e76cf1773ebd12d21f452e7173`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:6766e2f6743508fcafc20363f4a8938840818b3649b1950ffc107a2c9a7b6682`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 375.4 KB (375405 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c32033717065300eebdc58bbaa398b3168ae274f9eeb175e6c6b039c2bf5f59`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:c6c98a42d84e1a54d17f7274e629f97a71ab682850e16405e8ddf744c717cd67`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 34.8 KB (34767 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -293542,7 +293542,7 @@ $ docker pull drupal@sha256:d74c9ae12fa6b665bf749d4fe6ed05693d671a3e785eeeb6289a
 ## `drupal:11.4.14-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:58402c0c831b4852e6bd787419ef45fd8deae4c207bc98ef65a76f44101ff975
+$ docker pull drupal@sha256:da90fbcdf5a8f33aec048ddbc30e7cece7a1e23d4bdeec1bf14633c3ce616500
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -294453,7 +294453,7 @@ $ docker pull drupal@sha256:3db5ccf06ee0cf9db68d10b1371125f79572c5d82682ee2c55c7
 ### `drupal:11.4.14-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:bbc8b7f43ea239c9e9f34ac5d0f7cc4f6fca8bee32ee67ea86a061286dc1ae70
+$ docker pull drupal@sha256:bd670cc85ab6689153065c314cf18aa45c1194445b47c7f50bdd7f3ec0ca83b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -294607,25 +294607,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:26d5d160064494db5e58052dac93ad18ef5b32dc1e36cfe0070a4e48ed04d777
+$ docker pull drupal@sha256:abaf6fd2a5500cc1e95217305ef1d515cabc422978ea38d0bb6b1d31020c2233
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.6 KB (407595 bytes)**  
+-	Total Size: **407.4 KB (407399 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:606b6ffcb7b29e750e0ac77cf1ca5ce19def3152ab8282dd79b1b5a52653acad`
+-	Image ID: `sha256:903618980ef924b3cfa066924d42fd7f6bd5ed57d0c353ef93f6130929e38aa7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:01895ee5578eeef812f0452f91a65b945c7f8b045f4d8c7c873af55a14663310`  
-		Last Modified: Thu, 26 Nov 2026 02:13:16 GMT  
+	-	`sha256:25e9cd0226ad71c02d1d2d16f8218f5861e71d91bb1da9ab1bf2cc60d5722a41`  
+		Last Modified: Tue, 08 Dec 2026 06:55:03 GMT  
 		Size: 374.2 KB (374159 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e2e57f6000541389fbe74679da56551afc6d1b1494f0cd8fadb75f0c75342014`  
-		Last Modified: Thu, 26 Nov 2026 02:13:16 GMT  
-		Size: 33.4 KB (33436 bytes)  
+	-	`sha256:31e1bb2521c3a12168115f695b15e5b7c5d9ab5db2113e48f980bf6b8c50dc78`  
+		Last Modified: Tue, 08 Dec 2026 06:55:03 GMT  
+		Size: 33.2 KB (33240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -294987,7 +294987,7 @@ $ docker pull drupal@sha256:770c8d9d4c46c659f27fd46813829a2b17f8fd5885d1f88e5cb8
 ## `drupal:11.4.14-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:a3b6142a16f9d95a18308a2b88ebd340abcec3a5d62ae8dd29f7c9d031e67185
+$ docker pull drupal@sha256:98cbb6a06827c73be28f7633b8b992f9a472e9e28b93f5f428ec028f6d14c417
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -295898,7 +295898,7 @@ $ docker pull drupal@sha256:05ca53b15265ad382959e0e338f07fb59c12b89d3a82ace94741
 ### `drupal:11.4.14-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0c3f88541d8cde2b72744aeb7bc3342500a161d270bfb16eb692433e1ab1ffd9
+$ docker pull drupal@sha256:986dd2c6c98e1077f2959ccbc7d0893e7f79da0c2c17f256967ec960916c48f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -296052,24 +296052,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:6dffef39390bd6a9a2f14fc2ab529165a47304eb0a2c8d392734588c11d83a83
+$ docker pull drupal@sha256:1bca45877082ee1312b3b3ce4a35b861c3a9590d091c1a5c582c8c799a07e124
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **410.2 KB (410172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d027307e2b6616a26470117af61b5d3b6776073595340c3d8e98ee79b18e709c`
+-	Image ID: `sha256:b3dbcc234dc230ea39d7db7e48811011c8f038261b590ec5e56205cf0a50b4d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6408d73f8a3cefe9c4a39674387b21a45e9d56e76cf1773ebd12d21f452e7173`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:6766e2f6743508fcafc20363f4a8938840818b3649b1950ffc107a2c9a7b6682`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 375.4 KB (375405 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c32033717065300eebdc58bbaa398b3168ae274f9eeb175e6c6b039c2bf5f59`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:c6c98a42d84e1a54d17f7274e629f97a71ab682850e16405e8ddf744c717cd67`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 34.8 KB (34767 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -296432,7 +296432,7 @@ $ docker pull drupal@sha256:d74c9ae12fa6b665bf749d4fe6ed05693d671a3e785eeeb6289a
 ## `drupal:11.4.14-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:41a9a60819c44b940cfe5bf4f379fe654972a15d59104eb4984b8e6610e7d4a9
+$ docker pull drupal@sha256:b8edec91bb573f50a4f810bfe041e7923f1508a6706f0bc2d93e9fc8f6d1eca8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -297155,7 +297155,7 @@ $ docker pull drupal@sha256:2d59f5c35336ff8d486825f78614a38b993132653a4bba237ff1
 ### `drupal:11.4.14-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2223bb481656520ec13e538eca79de4c44b6df561dae6f867808994013dd327d
+$ docker pull drupal@sha256:e01ae4b1f5a2437a61f718f50d27281589bcbb2f740c5a18d1b24de33e3fc1cb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -297307,31 +297307,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:508dc1b1b4460a81d4183c480bd100f751441c6e80f6804166f62652abfbccfa
+$ docker pull drupal@sha256:44732634fb28d853b7ded64dd52af0e34c1a15ba4b335e7d73cbed78726b017b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6645990 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:242a59778efbc1e9404e0b1415a8e1eb93b49a58f76f94357b2f6c8f45158a98`
+-	Image ID: `sha256:25d1b12b13b98a99428d8669c71acd7bf040e86da4255aae12b3eed19fab29ed`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7801d877a3ec49a8d7d945a815c735fa88041ed2f5d6e86f45ffe4777a1418f2`  
-		Last Modified: Thu, 26 Nov 2026 02:11:08 GMT  
+	-	`sha256:b57185b5d5254db8695bc0512f0a8856f75fee5ddd78af0d0162fd19a8d0ef38`  
+		Last Modified: Tue, 08 Dec 2026 06:54:20 GMT  
 		Size: 6.6 MB (6611299 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8592c0c1fef87192af0f0395bac72291f62496c0768b542c01a34376371af4c2`  
-		Last Modified: Thu, 26 Nov 2026 02:11:08 GMT  
+	-	`sha256:91470b7e62d8451c031b21cd69a6649317be751ecf4d128b1faa23313883711e`  
+		Last Modified: Tue, 08 Dec 2026 06:54:20 GMT  
 		Size: 34.7 KB (34691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4.14-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:b873e809438bb2ef5a94617e6acb7af088dfc3a6dc343c93940a153891063938
+$ docker pull drupal@sha256:c5930cf5584bc54f0bc4cb3b08c55e911fcf36123c803f4d9828b99d30e0c6de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -298058,7 +298058,7 @@ $ docker pull drupal@sha256:bd154ba58ad0d7220ae4debd5e5590e9ab6c2f1f0d11c7b0e925
 ### `drupal:11.4.14-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e67d8b1b0ae1ef1d8463e29fd5294e02fbb85dae6afa266b31ea7d5373567787
+$ docker pull drupal@sha256:9d0a60e1bce747aa46364bc6eeddb1d4f7e44f223f5a7fed5f8da9cfb7049f16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -298210,25 +298210,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b4068fc9d6db56ecf25970b0727aa99d24b508723de2c2687323fc334373a759
+$ docker pull drupal@sha256:0db1f8795649b23635973a7255161f6721e92929226d97a9d0639fab948c8430
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6978828 bytes)**  
+-	Total Size: **7.0 MB (6978827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:427b7f8bcdaf5bb2274f9f56eaa0b337874677db867aaf0400b89e87e990219e`
+-	Image ID: `sha256:107cc29329395d9c7c2b0364d2137ed365b50b34d93d87a0388be863f8fcc85f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f75c7f5bc261ca186a8567a043fde5366571c0f576b6d961e4427fd399732b44`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:f15e13a658fed58188f0923be78d4dbcbef03488a587e82877ac0da7ab0443c4`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 6.9 MB (6942882 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5d1df82bd4e14b1934e91153c81b8d9e5457cc9cfebe1386429161f8e83e287a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
-		Size: 35.9 KB (35946 bytes)  
+	-	`sha256:1eac169a414a524a235cc1f96b3334669620b05095ee14d70129cf54c767917e`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
+		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-php8.4-fpm-trixie` - linux; riscv64
@@ -298586,7 +298586,7 @@ $ docker pull drupal@sha256:84f6de064ecf93f4da5473a743f870dfb8b3fa4b1d7507a16239
 ## `drupal:11.4.14-php8.5`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -299401,7 +299401,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4.14-php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -299575,25 +299575,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-php8.5` - linux; riscv64
@@ -299995,7 +299995,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4.14-php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -300810,7 +300810,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4.14-php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -300984,25 +300984,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-php8.5-apache` - linux; riscv64
@@ -301404,7 +301404,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4.14-php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:a4cc19811614f2fea199fa8041f35d34a99511cce14953ad377e52be911f94f4
+$ docker pull drupal@sha256:cf6092b6af83abdb75181afdb6fbfb277d2e78ecc446c5e5c1d299fbc2d654fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -302215,7 +302215,7 @@ $ docker pull drupal@sha256:5741636fe4787c755fa3f10c4b8f5c370c6be920a2973300e707
 ### `drupal:11.4.14-php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2f7eebf687d833557057b997aaf9aaca6a5a0659941cd37d58c0aa717560a8a4
+$ docker pull drupal@sha256:2f49d5f9ee0aabfd39b5404c2e58c23db7b8c2ecb56f907f4206ad8a6e52a8a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -302389,31 +302389,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9353e2d4fb1846a3e6df81e3bfdf8dc73e026a717c4b4cfd135fb69b7fe5a201
+$ docker pull drupal@sha256:ad8f01c46e2cf31347942d4c7ec6d18ddcd34258552f6598f24f740944c6023f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7183334 bytes)**  
+-	Total Size: **7.2 MB (7183332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6eee431800141814d790c1f51f438f8c77bb583e41557aa35e4e6ed36c948c61`
+-	Image ID: `sha256:84caebebd220ad797e6a9fcbc923e6d3e076893b943531c142b4269f79b1cafd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d289fa3bd0894b4afdae9d9c820864c1b085735f6da1f2698b1cb040bd90923`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
+	-	`sha256:146e09f427ac7d1a8c48e0f29f57ec932e2172485f4825fe65f7283233dcbc05`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 7.1 MB (7140233 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b5d580b16f783d5bb0c16d4cce006b1b6c80929083ab880f84b0bd5c3286282`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
-		Size: 43.1 KB (43101 bytes)  
+	-	`sha256:010408ad721da693ce5a396e0285f49e19e9783d0f1bb6490546c01b5173cbbc`  
+		Last Modified: Tue, 08 Dec 2026 06:49:56 GMT  
+		Size: 43.1 KB (43099 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4.14-php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -303228,7 +303228,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:11.4.14-php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -303402,25 +303402,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-php8.5-apache-trixie` - linux; riscv64
@@ -303822,7 +303822,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:11.4.14-php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -304525,7 +304525,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11.4.14-php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -304671,24 +304671,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -305035,7 +305035,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11.4.14-php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:ccc886650479808628fc94952c8a84eab1ba7e3b24bf337883367b6f8faf9cad
+$ docker pull drupal@sha256:e7bf6b1884e8360cec349a06ae9a78bd8d0c70c39a49f58b8980dfe4d7b3db81
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -305746,7 +305746,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11.4.14-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -305894,25 +305894,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-php8.5-fpm-alpine` - linux; riscv64
@@ -306262,7 +306262,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11.4.14-php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:62530eb1970ecaa5f3017f759720a9555487d435616f1334689057312345489b
+$ docker pull drupal@sha256:b4c958654411f9de285d504a79e4826fa3d3c56b14f7eb42097e59a550d92409
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -306973,7 +306973,7 @@ $ docker pull drupal@sha256:f7938145b805e9051418e7936a973a0425e6bb0118f30e76932a
 ### `drupal:11.4.14-php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8383908cb398f5f87eb263aa411a416b77938896d110bce6a342abd4c710ce7b
+$ docker pull drupal@sha256:297a9c0158a76c7d33ef9393468439b0a7b0fea50110f4aff405c55fc141cc85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -307121,25 +307121,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e3617a574906a6614597b9ec220a4d4ce270a46c234d562e51a14bf88fca2302
+$ docker pull drupal@sha256:78a052ae29bf4f13c01fea4460cdbb3577341252c5d28a8e3634edf2ef7de25a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **408.0 KB (408031 bytes)**  
+-	Total Size: **407.8 KB (407833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60474f82d48b62a04abb9f6a8f7e3ad78608193f26ec9710a9fca566051ff871`
+-	Image ID: `sha256:19bc17fc7aa880d2458e4522e916c3de8fe72776e86891d4507669e94d26492c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58c39332be7d06d7a0304681de4049a81582056b3d1fa1d2b26094657a5fddeb`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:1fc5bfc927f08b47987dd888504b5291645e3259ac4ab79b1bb3d048cd89cd41`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
 		Size: 374.2 KB (374224 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:90eb7279043e60165f7c1e481c59a97ff1a7a01bb2f45234d08838651f6317a6`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 33.8 KB (33807 bytes)  
+	-	`sha256:565da4993f7fd6a8e217ab6b8e517b04608d5395f26c90a7813e4a66f5422140`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
+		Size: 33.6 KB (33609 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-php8.5-fpm-alpine3.23` - linux; riscv64
@@ -307489,7 +307489,7 @@ $ docker pull drupal@sha256:8e28bdf47f1b03f54c255cb5e0454d58b1f555c0dd6aa445c5aa
 ## `drupal:11.4.14-php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:ccc886650479808628fc94952c8a84eab1ba7e3b24bf337883367b6f8faf9cad
+$ docker pull drupal@sha256:e7bf6b1884e8360cec349a06ae9a78bd8d0c70c39a49f58b8980dfe4d7b3db81
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -308200,7 +308200,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:11.4.14-php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -308348,25 +308348,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.4.14-php8.5-fpm-alpine3.24` - linux; riscv64
@@ -308716,7 +308716,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:11.4.14-php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:f376e4b408f755c58964f1f21bb7583d0b2e31ff20d489988280243c1596499d
+$ docker pull drupal@sha256:18386dac371ede4178f4e5abd785051cd082e3aa6148f346b23709ccba5cf269
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -309415,7 +309415,7 @@ $ docker pull drupal@sha256:05621d9a8a4fd48d01b438392462973848cac1b482706ebc2fa9
 ### `drupal:11.4.14-php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1e6033cb9e115e391a939fb4bad23ddd2b4194744478c39e981afc7c6f519f98
+$ docker pull drupal@sha256:575370a8ff53264a50f5a961399709a28b5c42259896f755b96de8b71a5a367c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -309561,31 +309561,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:aabbc246c3c94fc1a6bfaee6ac1e55d5231e7bed40bdeb812f88b83b8bd7f4ce
+$ docker pull drupal@sha256:8fee24913ae4a681e60a0b52ebe6a4ff96a5b5656786aa97b1979a309e4f2d04
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6646412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ca59c61adc496ac7ff5e64646f1489b518a2c3f537ef24209557e4d9ad39ad4`
+-	Image ID: `sha256:71c7770ac4906ce1dbbd9de333d57ce92fd3e01f56dbb56497185d01addd0e4c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:33322415dcd0bd1cc40a1eb0d57977b88fa2c6c45659c76ea6491c60bc205f7e`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:2a2ce2c5ee2c4879ae59cae5e886c7117672bd6f827a4c5ee1f8059429c4c9bc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:57 GMT  
 		Size: 6.6 MB (6611348 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5431837533b84da2226d99b2c86f09c60cc39d4ff416c3a059b6a16b8ce288c2`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:5a4abeb6a8638989bddc3e781a9334117929bf60a5e052c85cb626d24c47e7cc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:56 GMT  
 		Size: 35.1 KB (35064 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.4.14-php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -310288,7 +310288,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:11.4.14-php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -310434,24 +310434,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.4.14-php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -310798,7 +310798,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:11.5-rc`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -311613,7 +311613,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5-rc` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -311787,25 +311787,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc` - linux; riscv64
@@ -312207,7 +312207,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5-rc-apache`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -313022,7 +313022,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5-rc-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -313196,25 +313196,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-apache` - linux; riscv64
@@ -313616,7 +313616,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5-rc-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:5c1df4e89395a4997618b5e35a4b0a5d3b7eb5e248b24f6a4a6d23caa0d018f1
+$ docker pull drupal@sha256:0fc7d73bb9ab953888e97d51df6187a8dc774e7620f6851f87127c7b799614c8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -314427,7 +314427,7 @@ $ docker pull drupal@sha256:ed8c6e556e5a768b4f1a3bb12fa98ac8e3ef3fc9366baa07f503
 ### `drupal:11.5-rc-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:83409d396e289ecedb29ac1d1ad0ba6f956ce5cb5cc84312f52ca8fbacc5147c
+$ docker pull drupal@sha256:0e3740d3030af8c3ed21383085fda5c1a19376f4b7b41d2cd779b4753e7cb086
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -314601,31 +314601,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b375f7d400a58911b53479fb03f71b93b4f721717f0c176c3f9ec4483ad5431f
+$ docker pull drupal@sha256:bc495c1fd07ee261193ae12685d7a381a861cb8b2ad710572b3f6e5ebe520be8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7179643 bytes)**  
+-	Total Size: **7.2 MB (7181841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a69da075267782cd72985a69b49c9c4eab5f7855d28538b26d606ff542a17232`
+-	Image ID: `sha256:5e1bd061c58d66aab88cb5f337101a59baf04b1639ba29fc3e4001106db1b1c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8ad0fbe0e48feafd396c1c6c9feb4a3f26a1cc4c3d32c16a18f0831167657c21`  
-		Last Modified: Sat, 05 Dec 2026 04:05:31 GMT  
+	-	`sha256:c03e6b2ab67da1b20ae819df1f0686f96f3c2445e372803dff4327fde55b6e08`  
+		Last Modified: Tue, 08 Dec 2026 06:44:10 GMT  
 		Size: 7.1 MB (7140028 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:83194b8e5a14fbbdc1026938586f3fdf2e4f104123bb27c6d458fa0d1c1f74dd`  
-		Last Modified: Sat, 05 Dec 2026 04:05:31 GMT  
-		Size: 39.6 KB (39615 bytes)  
+	-	`sha256:431912ad85ed085276fc71bab1ef0cdf5e0f200a65f21de07df2bdbcab9d8dc9`  
+		Last Modified: Tue, 08 Dec 2026 06:44:10 GMT  
+		Size: 41.8 KB (41813 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5-rc-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -315440,7 +315440,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5-rc-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -315614,25 +315614,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-apache-trixie` - linux; riscv64
@@ -316034,7 +316034,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5-rc-fpm`
 
 ```console
-$ docker pull drupal@sha256:0a2e21c0afb61b79893a1d509807000178307163428aa87bdee14ac36661b0ca
+$ docker pull drupal@sha256:af1219f2cadf1978c2db022927921f500788dcb5bc3c6622696c80a30c87e594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -316737,7 +316737,7 @@ $ docker pull drupal@sha256:80559c37fa494fb42480074fdd9fcad7fdaba82ad11e867be735
 ### `drupal:11.5-rc-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57b279e555728b7a9fad8f7474773de401fbfa553727ed6e189879ec4dc265a1
+$ docker pull drupal@sha256:8543ee5e30166daaef33a764c974f15e63940f532129a5510eb67997b60b7a54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -316883,25 +316883,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9c3ed8e6f88d458d1433919e3c445b945604b8f4d9a91b36c483b4c3bc04ffcd
+$ docker pull drupal@sha256:e96c153285e2d6b21b6ec0907a010f4d642d0167628698e685982bd47c1e5972
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975638 bytes)**  
+-	Total Size: **7.0 MB (6977837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:713c0c548442d3e9a53f060f37115445b37a6b367222517bd320cdaccbdb33e8`
+-	Image ID: `sha256:7021846be2a773934c6ed8219453af46e37f0e0978d1bf9b3b3aa46729201468`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc29a49a11f6330493348f7d3412d6ff104158340e232e502e9380ef9c0ce45`  
-		Last Modified: Sat, 05 Dec 2026 04:04:09 GMT  
+	-	`sha256:b56d442b0b95a7eee953138d9897ff82d1b1f528c8db706e74f87a3386145f10`  
+		Last Modified: Tue, 08 Dec 2026 06:43:46 GMT  
 		Size: 6.9 MB (6942766 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0a6c76953c1edb3264a19bdf4e239780821c8d9bdda307e0787ddf82bef3f86f`  
-		Last Modified: Sat, 05 Dec 2026 04:04:08 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:62b4dfa94de6cdc6fc08a56270393dba22425449d45e9372ad162d48bbb06a5b`  
+		Last Modified: Tue, 08 Dec 2026 06:43:45 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-fpm` - linux; riscv64
@@ -317247,7 +317247,7 @@ $ docker pull drupal@sha256:90568e20044b931f32753b86e455b3eeeb0a196be7c7a04a7a7c
 ## `drupal:11.5-rc-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:77a8cf4debad65b5fe9e97466424f893818a05a0ef1bacbe18217f49cb535df5
+$ docker pull drupal@sha256:29b0e9c05c49785a06cbde1d1ebc51323fe5ed982c0755fa8b7e6ceb01ca2b35
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -318128,7 +318128,7 @@ $ docker pull drupal@sha256:fb15fba011535ba08ee23002ed6f65eb6fcbfa20fc80f8a01754
 ### `drupal:11.5-rc-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0978be860899700f34d380efda8686d973f2842a75554b044da194e5a5b74be2
+$ docker pull drupal@sha256:895f8155541948849c8c041e8c6e6e91433d5dbfd905e46c35cd27f052f7c59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -318276,25 +318276,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76a44c9ba32566737594c85803371e4919abb8ef8abda5d1c3792bf48b668c5e
+$ docker pull drupal@sha256:4dcfa1108513a2bd5d94be45672acb720bed2306ce3f8e54ee533f3ce8ca936b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.0 KB (406970 bytes)**  
+-	Total Size: **409.2 KB (409168 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:baedc036aed5815f7715aa51e79a1e9f7996d37b6b9f646a6e1703132605933b`
+-	Image ID: `sha256:a9bcee26e54c0b47303ab2f41d02266d12ddf373b117a3c8e07af132d82450fb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c837c352648aa64d41e459bdd97d28c214cb425310146ce48690127e5ee8f14`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
+	-	`sha256:7586ec39ea556bfbde17f9de5d8288ad030653c63571482eaf3cecbc21e6a8c7`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
 		Size: 375.3 KB (375289 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:35095cfd5db207aac75b9fdb723d1acaaa03562045df06af62a9392ec0ab7673`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:f342af9c1975029e2a1d1f1c86940ccba203351a1be598debef8db9a6858f148`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
+		Size: 33.9 KB (33879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-fpm-alpine` - linux; riscv64
@@ -318644,7 +318644,7 @@ $ docker pull drupal@sha256:f1a51fa3e17ada325886b0f9d3d1dd9e7db1e150226cc536d926
 ## `drupal:11.5-rc-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:fb4d32ed66a124711e97b648630248a7bc06d88039204ff25f59b2262a2173dd
+$ docker pull drupal@sha256:557c517a0f4fb3c9cb8f52ef75caf68b293c3908194da73b369aa9b63791cd92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -319525,7 +319525,7 @@ $ docker pull drupal@sha256:cefeb6bc1a937a06773c5b1c90193ccae30a5bd363fef9fa4c9a
 ### `drupal:11.5-rc-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:181b8fcabb54433f61ca960caf9936ed70919ede9cb4fa69e343e4803b30e019
+$ docker pull drupal@sha256:562f6469e298c77568a35a26e02f04543de760bbe46f423170b113f87c9d8e8c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -319673,25 +319673,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:576ae60218f41ae79d21f8f56a5ee43b46e4bfa565075845d6c0c9e626768d7c
+$ docker pull drupal@sha256:812b843eaf0985fcc126bcb147aa7e1705f2d03e79faba6ea4488a20fffaa8d9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.4 KB (404355 bytes)**  
+-	Total Size: **406.4 KB (406359 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df08abd0564ec766c64fdb1a4c717c05654a51a254dd2cd2b5d2a27f15df3930`
+-	Image ID: `sha256:b079c140592661fa4f7dbfdb2d2c402734754e910e6b824ae631ce7cf04ce617`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:024ac89187dfd459200f90b3131eab04f6fa3ed2f766b0910a66facdb4d63ac3`  
-		Last Modified: Sat, 05 Dec 2026 04:08:14 GMT  
+	-	`sha256:b286994101a8e1a461fd22622085a5781f0c0a8d72edef4b581532c1d045b9b2`  
+		Last Modified: Tue, 08 Dec 2026 06:45:32 GMT  
 		Size: 374.0 KB (374027 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f915d8ae90fcea6cd004588d238cacb9d9167cb943eb042f1776ed874c569c4b`  
-		Last Modified: Sat, 05 Dec 2026 04:08:14 GMT  
-		Size: 30.3 KB (30328 bytes)  
+	-	`sha256:22f84f1421042bc78bb5fc1bfddfd52254095554cf64bc126b6c9a28e8c41e94`  
+		Last Modified: Tue, 08 Dec 2026 06:45:32 GMT  
+		Size: 32.3 KB (32332 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-fpm-alpine3.23` - linux; riscv64
@@ -320041,7 +320041,7 @@ $ docker pull drupal@sha256:67a06a618ab42ad885b5c024b0991f17c1e7d08926334d01fbda
 ## `drupal:11.5-rc-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:77a8cf4debad65b5fe9e97466424f893818a05a0ef1bacbe18217f49cb535df5
+$ docker pull drupal@sha256:29b0e9c05c49785a06cbde1d1ebc51323fe5ed982c0755fa8b7e6ceb01ca2b35
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -320922,7 +320922,7 @@ $ docker pull drupal@sha256:fb15fba011535ba08ee23002ed6f65eb6fcbfa20fc80f8a01754
 ### `drupal:11.5-rc-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0978be860899700f34d380efda8686d973f2842a75554b044da194e5a5b74be2
+$ docker pull drupal@sha256:895f8155541948849c8c041e8c6e6e91433d5dbfd905e46c35cd27f052f7c59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -321070,25 +321070,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76a44c9ba32566737594c85803371e4919abb8ef8abda5d1c3792bf48b668c5e
+$ docker pull drupal@sha256:4dcfa1108513a2bd5d94be45672acb720bed2306ce3f8e54ee533f3ce8ca936b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.0 KB (406970 bytes)**  
+-	Total Size: **409.2 KB (409168 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:baedc036aed5815f7715aa51e79a1e9f7996d37b6b9f646a6e1703132605933b`
+-	Image ID: `sha256:a9bcee26e54c0b47303ab2f41d02266d12ddf373b117a3c8e07af132d82450fb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c837c352648aa64d41e459bdd97d28c214cb425310146ce48690127e5ee8f14`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
+	-	`sha256:7586ec39ea556bfbde17f9de5d8288ad030653c63571482eaf3cecbc21e6a8c7`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
 		Size: 375.3 KB (375289 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:35095cfd5db207aac75b9fdb723d1acaaa03562045df06af62a9392ec0ab7673`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:f342af9c1975029e2a1d1f1c86940ccba203351a1be598debef8db9a6858f148`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
+		Size: 33.9 KB (33879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-fpm-alpine3.24` - linux; riscv64
@@ -321438,7 +321438,7 @@ $ docker pull drupal@sha256:f1a51fa3e17ada325886b0f9d3d1dd9e7db1e150226cc536d926
 ## `drupal:11.5-rc-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:6de21306b48dc4d0f727b99cba2514c8b8f2c5236c0051496dd9f264ab7c7762
+$ docker pull drupal@sha256:6ee5fc0ae128ba64ad858d8166713e5c48bc67fd136be696feae5d86e7667f0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -322137,7 +322137,7 @@ $ docker pull drupal@sha256:8b9586c73fd11617362f89bdf7effbec3c4f6cf7628f2b65e3f5
 ### `drupal:11.5-rc-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3ece0dd2330104538cba250810ea593fdb7c77b5256c438bbd4331fae2b90a56
+$ docker pull drupal@sha256:d3f69afe83fc928a4ecb080f3883cc638024e45456d1d00d5f93f0278c091bbc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -322283,31 +322283,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:25b54e1d7e3d7f1f7aa209f74176b803125075543c3ede2ada5a85bdd5f7cc97
+$ docker pull drupal@sha256:4fc4ee038dbf09e0699a4c1c0178d1871d4d1688a309b346e38d9abe9f9a496e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6642769 bytes)**  
+-	Total Size: **6.6 MB (6644968 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be23aa4f3148cf0a5206b31ee72c3d62c43798f2a2c5c33d728fafcedba12fa1`
+-	Image ID: `sha256:df560248febd2194bfe7b0b6fb4b1f1a2ed275dfc2947c4359e157dccc513464`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:61269fd931868842f82cc89540ef72ca6e7048e70b5a8dce454301dff811fc13`  
-		Last Modified: Sat, 05 Dec 2026 04:06:43 GMT  
+	-	`sha256:178a0a61fcfd23196b3a26eb2daea259e4c3236e08613b2c8f4d17502a95eb3b`  
+		Last Modified: Tue, 08 Dec 2026 06:44:44 GMT  
 		Size: 6.6 MB (6611167 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c7ca8bfdc4b1c241cae5d8092851a8773603873538604ddf4c8f3b5e95e7c7e`  
-		Last Modified: Sat, 05 Dec 2026 04:06:43 GMT  
-		Size: 31.6 KB (31602 bytes)  
+	-	`sha256:34d64c3e19fa1c57cf99a1dc56e9af21e767a2b53218421ff3403a5f7b335c43`  
+		Last Modified: Tue, 08 Dec 2026 06:44:44 GMT  
+		Size: 33.8 KB (33801 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5-rc-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:0a2e21c0afb61b79893a1d509807000178307163428aa87bdee14ac36661b0ca
+$ docker pull drupal@sha256:af1219f2cadf1978c2db022927921f500788dcb5bc3c6622696c80a30c87e594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -323010,7 +323010,7 @@ $ docker pull drupal@sha256:80559c37fa494fb42480074fdd9fcad7fdaba82ad11e867be735
 ### `drupal:11.5-rc-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57b279e555728b7a9fad8f7474773de401fbfa553727ed6e189879ec4dc265a1
+$ docker pull drupal@sha256:8543ee5e30166daaef33a764c974f15e63940f532129a5510eb67997b60b7a54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -323156,25 +323156,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9c3ed8e6f88d458d1433919e3c445b945604b8f4d9a91b36c483b4c3bc04ffcd
+$ docker pull drupal@sha256:e96c153285e2d6b21b6ec0907a010f4d642d0167628698e685982bd47c1e5972
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975638 bytes)**  
+-	Total Size: **7.0 MB (6977837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:713c0c548442d3e9a53f060f37115445b37a6b367222517bd320cdaccbdb33e8`
+-	Image ID: `sha256:7021846be2a773934c6ed8219453af46e37f0e0978d1bf9b3b3aa46729201468`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc29a49a11f6330493348f7d3412d6ff104158340e232e502e9380ef9c0ce45`  
-		Last Modified: Sat, 05 Dec 2026 04:04:09 GMT  
+	-	`sha256:b56d442b0b95a7eee953138d9897ff82d1b1f528c8db706e74f87a3386145f10`  
+		Last Modified: Tue, 08 Dec 2026 06:43:46 GMT  
 		Size: 6.9 MB (6942766 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0a6c76953c1edb3264a19bdf4e239780821c8d9bdda307e0787ddf82bef3f86f`  
-		Last Modified: Sat, 05 Dec 2026 04:04:08 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:62b4dfa94de6cdc6fc08a56270393dba22425449d45e9372ad162d48bbb06a5b`  
+		Last Modified: Tue, 08 Dec 2026 06:43:45 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-fpm-trixie` - linux; riscv64
@@ -323520,7 +323520,7 @@ $ docker pull drupal@sha256:90568e20044b931f32753b86e455b3eeeb0a196be7c7a04a7a7c
 ## `drupal:11.5-rc-php8.4`
 
 ```console
-$ docker pull drupal@sha256:9a6bd5b1c09a8f51e540f9aaf7e42d4c719fa7014fd092b264c04528bfff5ae5
+$ docker pull drupal@sha256:f42490917721cfd566c4a0f36f334ac44d100d21ed83113b50a0980ccdee7ac5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -324359,7 +324359,7 @@ $ docker pull drupal@sha256:176f0ef5c8629ca8668fba6e5457658eebcf46a5c62fbd489429
 ### `drupal:11.5-rc-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1f65c55712f219acad222d0f72806f6a3eb97118c5924fd232597568f1001f26
+$ docker pull drupal@sha256:65523cae67d16474f3776284682a5c4de50a8cbdbf4145119b7e4638270f805f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -324539,25 +324539,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f98d154dc1b7c284876e0e286e57381a453af6594f47066edac2a8f2e0bd0aef
+$ docker pull drupal@sha256:1bf2b2d6c25804eec981eba9a6d63512f9002d86afdb79462f4ad60ec0de412e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7514359 bytes)**  
+-	Total Size: **7.5 MB (7516558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:285ca0fd8f73c25721069060f0effd1cdf97f026f7ba4f7f3473d5423b6464a3`
+-	Image ID: `sha256:8188faeb0a1e8bd5d198b504fe64ae1305bb34cd29c53d6f8833e17250cb474d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b3654dd13f5649fd5319bee44dd74394fe1cd2b0543f641aab136b1cd166ea2`  
-		Last Modified: Sat, 05 Dec 2026 04:09:04 GMT  
+	-	`sha256:3c3c9936a61ac19a58b0d63d269ccb29895a61bb984df1586d4ff1b9e4f87bc3`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
 		Size: 7.5 MB (7473053 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ca2558d7fd791b3b21fd516168f2b511eb136d848b1c1ae3791e90134fa5f346`  
-		Last Modified: Sat, 05 Dec 2026 04:09:03 GMT  
-		Size: 41.3 KB (41306 bytes)  
+	-	`sha256:9067efd0ea71ace2a351228c3602ac5250380a46b27408894ac1e95623f59c4c`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
+		Size: 43.5 KB (43505 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.4` - linux; riscv64
@@ -324971,7 +324971,7 @@ $ docker pull drupal@sha256:7cf383554e6ed540c39d4366e146338378b79d85f72151a20ed5
 ## `drupal:11.5-rc-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:9a6bd5b1c09a8f51e540f9aaf7e42d4c719fa7014fd092b264c04528bfff5ae5
+$ docker pull drupal@sha256:f42490917721cfd566c4a0f36f334ac44d100d21ed83113b50a0980ccdee7ac5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -325810,7 +325810,7 @@ $ docker pull drupal@sha256:176f0ef5c8629ca8668fba6e5457658eebcf46a5c62fbd489429
 ### `drupal:11.5-rc-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1f65c55712f219acad222d0f72806f6a3eb97118c5924fd232597568f1001f26
+$ docker pull drupal@sha256:65523cae67d16474f3776284682a5c4de50a8cbdbf4145119b7e4638270f805f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -325990,25 +325990,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f98d154dc1b7c284876e0e286e57381a453af6594f47066edac2a8f2e0bd0aef
+$ docker pull drupal@sha256:1bf2b2d6c25804eec981eba9a6d63512f9002d86afdb79462f4ad60ec0de412e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7514359 bytes)**  
+-	Total Size: **7.5 MB (7516558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:285ca0fd8f73c25721069060f0effd1cdf97f026f7ba4f7f3473d5423b6464a3`
+-	Image ID: `sha256:8188faeb0a1e8bd5d198b504fe64ae1305bb34cd29c53d6f8833e17250cb474d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b3654dd13f5649fd5319bee44dd74394fe1cd2b0543f641aab136b1cd166ea2`  
-		Last Modified: Sat, 05 Dec 2026 04:09:04 GMT  
+	-	`sha256:3c3c9936a61ac19a58b0d63d269ccb29895a61bb984df1586d4ff1b9e4f87bc3`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
 		Size: 7.5 MB (7473053 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ca2558d7fd791b3b21fd516168f2b511eb136d848b1c1ae3791e90134fa5f346`  
-		Last Modified: Sat, 05 Dec 2026 04:09:03 GMT  
-		Size: 41.3 KB (41306 bytes)  
+	-	`sha256:9067efd0ea71ace2a351228c3602ac5250380a46b27408894ac1e95623f59c4c`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
+		Size: 43.5 KB (43505 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.4-apache` - linux; riscv64
@@ -326422,7 +326422,7 @@ $ docker pull drupal@sha256:7cf383554e6ed540c39d4366e146338378b79d85f72151a20ed5
 ## `drupal:11.5-rc-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:194e6e49d7bcc1265499be0beba948139f045cd0705a7b027d4469c0f58b78d1
+$ docker pull drupal@sha256:e95c152c984c255f604b20c427f84cb9adb983452d820e60b14878ff438a8044
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -327257,7 +327257,7 @@ $ docker pull drupal@sha256:997cab161e3fa6f119653a6e114f421a337c165aa365aa120f65
 ### `drupal:11.5-rc-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:abda91723fb2ec45f0593c7637b848192ab98c0e4dff0a5bffe845cf3452c5c2
+$ docker pull drupal@sha256:626c70e22fb35ea610f79d98f957efa3c025cbf4500428da8afc62b9519c1f2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -327437,31 +327437,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4f16f84efafad9bb08fc8aee77c3778017d9a974c75be62ee323528dcaebe3ec
+$ docker pull drupal@sha256:627b1a6657252d22932fa8d3634160a529b034ef9e34d76258283e3d9e2c7969
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7180603 bytes)**  
+-	Total Size: **7.2 MB (7182803 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e5fc1f48dfddc018cd076f08c97be4cc05ee6a671808abb38b0d8a28d7e1c10`
+-	Image ID: `sha256:8650e2cdee7315b3ab43d92086c9cb4a62e22a84d46cf15d67ab3393fddf0d20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:178e3d0516fbdb3f1440165f7e4a92ee5307632c40719631fa52eeacb3b13807`  
-		Last Modified: Sat, 05 Dec 2026 04:10:21 GMT  
+	-	`sha256:419778beb5bc5890a872bbd5611c466bd69ba703477ec153107d218c1d45cd72`  
+		Last Modified: Tue, 08 Dec 2026 06:47:03 GMT  
 		Size: 7.1 MB (7140593 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c37de1245019b1ac581478eebd5921a2a8420a8beb58b9cc00430abc760cc2a2`  
-		Last Modified: Sat, 05 Dec 2026 04:10:21 GMT  
-		Size: 40.0 KB (40010 bytes)  
+	-	`sha256:eb1ebda1fa68b060891087d13518686ed7c87886ca3919c2794936f03a3ccbe6`  
+		Last Modified: Tue, 08 Dec 2026 06:47:02 GMT  
+		Size: 42.2 KB (42210 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5-rc-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:9a6bd5b1c09a8f51e540f9aaf7e42d4c719fa7014fd092b264c04528bfff5ae5
+$ docker pull drupal@sha256:f42490917721cfd566c4a0f36f334ac44d100d21ed83113b50a0980ccdee7ac5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -328300,7 +328300,7 @@ $ docker pull drupal@sha256:176f0ef5c8629ca8668fba6e5457658eebcf46a5c62fbd489429
 ### `drupal:11.5-rc-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1f65c55712f219acad222d0f72806f6a3eb97118c5924fd232597568f1001f26
+$ docker pull drupal@sha256:65523cae67d16474f3776284682a5c4de50a8cbdbf4145119b7e4638270f805f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -328480,25 +328480,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f98d154dc1b7c284876e0e286e57381a453af6594f47066edac2a8f2e0bd0aef
+$ docker pull drupal@sha256:1bf2b2d6c25804eec981eba9a6d63512f9002d86afdb79462f4ad60ec0de412e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7514359 bytes)**  
+-	Total Size: **7.5 MB (7516558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:285ca0fd8f73c25721069060f0effd1cdf97f026f7ba4f7f3473d5423b6464a3`
+-	Image ID: `sha256:8188faeb0a1e8bd5d198b504fe64ae1305bb34cd29c53d6f8833e17250cb474d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b3654dd13f5649fd5319bee44dd74394fe1cd2b0543f641aab136b1cd166ea2`  
-		Last Modified: Sat, 05 Dec 2026 04:09:04 GMT  
+	-	`sha256:3c3c9936a61ac19a58b0d63d269ccb29895a61bb984df1586d4ff1b9e4f87bc3`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
 		Size: 7.5 MB (7473053 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ca2558d7fd791b3b21fd516168f2b511eb136d848b1c1ae3791e90134fa5f346`  
-		Last Modified: Sat, 05 Dec 2026 04:09:03 GMT  
-		Size: 41.3 KB (41306 bytes)  
+	-	`sha256:9067efd0ea71ace2a351228c3602ac5250380a46b27408894ac1e95623f59c4c`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
+		Size: 43.5 KB (43505 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.4-apache-trixie` - linux; riscv64
@@ -328912,7 +328912,7 @@ $ docker pull drupal@sha256:7cf383554e6ed540c39d4366e146338378b79d85f72151a20ed5
 ## `drupal:11.5-rc-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:bea7f7b2d063b4b26fde9268857158308d09c4d6f122a675950f62c54d5584b3
+$ docker pull drupal@sha256:ced4cf6feba8b3d6f0a478574eeb586347a61fe9c631eac14b1e08ef03a653de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -329639,7 +329639,7 @@ $ docker pull drupal@sha256:e88e394e0cf3a018509e74ed22c93cd65b922a1e5d9ed1899584
 ### `drupal:11.5-rc-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:73556e010384f3803b0ba46aa0a3ac9efe8ce409c5ae8a0dec109019a51dd594
+$ docker pull drupal@sha256:d63c2a6b24b51556473c0226d0d245164fad8b4f587fffed76f76a30a5ae7960
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -329791,25 +329791,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:8fab60a993ca177864cbd74224327944c6f86b453d11424fc49cbcdb3489ab8f
+$ docker pull drupal@sha256:0657c6cf77d689098cd06a9411c94c45d3735d2bd93c3e363278720f5ad64fb2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975217 bytes)**  
+-	Total Size: **7.0 MB (6977416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3862e5dfc022c310fd09f5f4055d427cec49dc267a37cf89d72b499c7b50b8ef`
+-	Image ID: `sha256:3e05a64f4a4b81fdbf7a6adc9960dd23d3582c0fe2843bee9a72d4f374456c66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:618755d7a04192a23b6ac65ddbb1cc50ee3a9a735f1609495cf606bfba1d7823`  
-		Last Modified: Sat, 05 Dec 2026 04:09:28 GMT  
+	-	`sha256:58c362521ab42d99937c72ed786097559e1daebd3c195500fc381121b3793cbb`  
+		Last Modified: Tue, 08 Dec 2026 06:46:45 GMT  
 		Size: 6.9 MB (6942717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7f2a1f44fb0bb7f63f05e23f44f0c99b92198589778d4813aa43bec87bac045d`  
-		Last Modified: Sat, 05 Dec 2026 04:09:27 GMT  
-		Size: 32.5 KB (32500 bytes)  
+	-	`sha256:0ada5a606492161aa9f4d8d3e81c53576fc5a0d806da39444e584d42e8ff01b5`  
+		Last Modified: Tue, 08 Dec 2026 06:46:45 GMT  
+		Size: 34.7 KB (34699 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.4-fpm` - linux; riscv64
@@ -330167,7 +330167,7 @@ $ docker pull drupal@sha256:f4417860e3ebacc58260a77b45b0106b16296ff59e5153390e4a
 ## `drupal:11.5-rc-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:c33b48b59fc6ae6abd273e56fa6f15ae42d2be2ce4f092838aa4862ae7f17339
+$ docker pull drupal@sha256:d121daf8402239be5fed5a71fa31c688cdd0851b323b6b3868176945aadccce9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -331078,7 +331078,7 @@ $ docker pull drupal@sha256:776220ceb5a04c0193bc69d9fae46033bfc12c509db6f8c24880
 ### `drupal:11.5-rc-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:5bcf2b69bf961efa9f08fdac26c784e1c72026851645f98e9b7c25f94b20bca5
+$ docker pull drupal@sha256:d7f58b76d9ec331ae8d87d88d4cfbf67e79b6869bfb7ee13d0baba173b5e5f77
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -331232,25 +331232,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:74e859e6b15559aabc517eb0947b4bda924ab6ce80f1a1b73bea085208572993
+$ docker pull drupal@sha256:50a48412c12c350e0e6f573d81f472f4f579e61efc8d01fcec8b2f3f99031aa2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **406.5 KB (406473 bytes)**  
+-	Total Size: **408.7 KB (408672 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a200a8b777221f1ce9b8df543f84673655d9aaf836642a7f726a8aa043d3c405`
+-	Image ID: `sha256:fb348b789d4393237fa0ed37514e486cc2b2d672050bcd186fba0b7e5cef9b55`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:93e386a5ac73458c60d12e089a5804476d23f0bd9b7c059a225ae8707fa21f14`  
-		Last Modified: Sat, 05 Dec 2026 04:11:30 GMT  
+	-	`sha256:fc06ffec117a2e45a490c9bb6f8f4e078c55e266ed8891dc08d567f45d3b67a2`  
+		Last Modified: Tue, 08 Dec 2026 06:47:52 GMT  
 		Size: 375.2 KB (375196 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:65edcaf921db10e38df18e396ea9a310197e356388e6c12e6efc2837d7f90e8e`  
-		Last Modified: Sat, 05 Dec 2026 04:11:30 GMT  
-		Size: 31.3 KB (31277 bytes)  
+	-	`sha256:755bc62b67c553145db424eb8f3b3a2cf98966b185453005d898c71d045a9b5e`  
+		Last Modified: Tue, 08 Dec 2026 06:47:52 GMT  
+		Size: 33.5 KB (33476 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.4-fpm-alpine` - linux; riscv64
@@ -331612,7 +331612,7 @@ $ docker pull drupal@sha256:bfc8f796a22465c86145cc9140f85304697043acafba1fd00402
 ## `drupal:11.5-rc-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:efa6efb85d6f22a80fd53084c4ed4bcb6cc6ca1f308343c3af5dac0f10624f73
+$ docker pull drupal@sha256:390ddd59ed86cf6d48a8ef70896cc6647217437ef20a77ffd4fc06a5e97e7582
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -332523,7 +332523,7 @@ $ docker pull drupal@sha256:e7a3818cca0b8a8bcdbe828e4918c1f41cebd402196932ffb770
 ### `drupal:11.5-rc-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:49bb0425f147451a2e1bab2e4552560786f1dc437a9f1f4c514419531e1665e7
+$ docker pull drupal@sha256:6575fd5e4037735e9695b7a3e9df6d25bf9eec9984591e3e5cb5c9bff026de49
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -332677,25 +332677,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9bcb57ea768578c6984d74c9af35186c5b0f9531bb604c31b63239ed3bfbc831
+$ docker pull drupal@sha256:7f0997e04eef7d54ca87004925fb234457ec6dc30027b09d0b368db5396a45f4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **405.2 KB (405188 bytes)**  
+-	Total Size: **407.2 KB (407190 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9b4a54c84c5ce9d1f05af4b0733313bcde99e8617612e79d1c25603d8be7521a`
+-	Image ID: `sha256:5b110e398e6bda8689a637b2f927d63795fb698b7167b83e80757d1440b0affb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8755708cca7496ae9baaae3c075453022b4365eae79ca19b9955f15db456cf41`  
-		Last Modified: Sat, 05 Dec 2026 04:11:50 GMT  
+	-	`sha256:ba189862b0525395459f4c4ba92a11d7bf31c8fe9a02f73e464f2ae04c4a399b`  
+		Last Modified: Tue, 08 Dec 2026 06:48:40 GMT  
 		Size: 374.6 KB (374596 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aff718fa51b7098c86e7b03ce0df720bad8ee4218673f9e2f40991aa5a95349c`  
-		Last Modified: Sat, 05 Dec 2026 04:11:50 GMT  
-		Size: 30.6 KB (30592 bytes)  
+	-	`sha256:b7b96bc73036609e4cf912de00a75c5d8d88252a2a6bceb30a07d88cbb600f30`  
+		Last Modified: Tue, 08 Dec 2026 06:48:40 GMT  
+		Size: 32.6 KB (32594 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -333057,7 +333057,7 @@ $ docker pull drupal@sha256:26303be501823f7eb96a0d6720a29f8d36b51c5303064b535600
 ## `drupal:11.5-rc-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:c33b48b59fc6ae6abd273e56fa6f15ae42d2be2ce4f092838aa4862ae7f17339
+$ docker pull drupal@sha256:d121daf8402239be5fed5a71fa31c688cdd0851b323b6b3868176945aadccce9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -333968,7 +333968,7 @@ $ docker pull drupal@sha256:776220ceb5a04c0193bc69d9fae46033bfc12c509db6f8c24880
 ### `drupal:11.5-rc-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:5bcf2b69bf961efa9f08fdac26c784e1c72026851645f98e9b7c25f94b20bca5
+$ docker pull drupal@sha256:d7f58b76d9ec331ae8d87d88d4cfbf67e79b6869bfb7ee13d0baba173b5e5f77
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -334122,25 +334122,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:74e859e6b15559aabc517eb0947b4bda924ab6ce80f1a1b73bea085208572993
+$ docker pull drupal@sha256:50a48412c12c350e0e6f573d81f472f4f579e61efc8d01fcec8b2f3f99031aa2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **406.5 KB (406473 bytes)**  
+-	Total Size: **408.7 KB (408672 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a200a8b777221f1ce9b8df543f84673655d9aaf836642a7f726a8aa043d3c405`
+-	Image ID: `sha256:fb348b789d4393237fa0ed37514e486cc2b2d672050bcd186fba0b7e5cef9b55`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:93e386a5ac73458c60d12e089a5804476d23f0bd9b7c059a225ae8707fa21f14`  
-		Last Modified: Sat, 05 Dec 2026 04:11:30 GMT  
+	-	`sha256:fc06ffec117a2e45a490c9bb6f8f4e078c55e266ed8891dc08d567f45d3b67a2`  
+		Last Modified: Tue, 08 Dec 2026 06:47:52 GMT  
 		Size: 375.2 KB (375196 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:65edcaf921db10e38df18e396ea9a310197e356388e6c12e6efc2837d7f90e8e`  
-		Last Modified: Sat, 05 Dec 2026 04:11:30 GMT  
-		Size: 31.3 KB (31277 bytes)  
+	-	`sha256:755bc62b67c553145db424eb8f3b3a2cf98966b185453005d898c71d045a9b5e`  
+		Last Modified: Tue, 08 Dec 2026 06:47:52 GMT  
+		Size: 33.5 KB (33476 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.4-fpm-alpine3.24` - linux; riscv64
@@ -334502,7 +334502,7 @@ $ docker pull drupal@sha256:bfc8f796a22465c86145cc9140f85304697043acafba1fd00402
 ## `drupal:11.5-rc-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:737edb3faeab72f66f3da491d95a038f4688b3fa7ccf22ef877e4c837d074069
+$ docker pull drupal@sha256:6b99b3ed8725d33fda82c29236ff3df7c1335299370abf6db9681f2af829623c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -335225,7 +335225,7 @@ $ docker pull drupal@sha256:52803fc44a70986cabf3d346a47f67874b8c6478ff4f30426790
 ### `drupal:11.5-rc-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b34990c0abd31096f8b92aff617f28d26ff503dfc88ca51d06b2aed2daccb351
+$ docker pull drupal@sha256:06e3d02bc99ae4695df5cb0bf064bb5432b60bdf8c160b9795581df12d8254f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -335377,31 +335377,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:ad4ad5619597081865747e4c72ba2d302720b08cceea694f1818d2ad20bdd0a5
+$ docker pull drupal@sha256:ef9cf0860178cb37ac1e83d90d61525a28259a44f56826b55abe7203b3accaae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6643599 bytes)**  
+-	Total Size: **6.6 MB (6645799 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:92665544d4b268b3067577a2eed3bbc1a44434897fff7aa26ea613c5da270632`
+-	Image ID: `sha256:972b6cf6438aef495acca6cb80ca5f4b4c2f1dc717d3b428dd95dc02660488bc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:007cd9facbb694417a8021b8aa17031dd815434410fb2e66c71d1710050a3ad1`  
-		Last Modified: Sat, 05 Dec 2026 04:10:43 GMT  
+	-	`sha256:d8b1fed0861516557f97c040f31893c35347141e134a527a3a0706e946fae1a5`  
+		Last Modified: Tue, 08 Dec 2026 06:47:48 GMT  
 		Size: 6.6 MB (6611744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:03cd1229e68d300b7c50e3006108e22177ba3bfeffdc128f35727e19793dec82`  
-		Last Modified: Sat, 05 Dec 2026 04:10:43 GMT  
-		Size: 31.9 KB (31855 bytes)  
+	-	`sha256:2c89b4553c3efc8b36cd6cba765596032f86ac9136b7cf1895c4f4d66956e1d3`  
+		Last Modified: Tue, 08 Dec 2026 06:47:48 GMT  
+		Size: 34.1 KB (34055 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5-rc-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:bea7f7b2d063b4b26fde9268857158308d09c4d6f122a675950f62c54d5584b3
+$ docker pull drupal@sha256:ced4cf6feba8b3d6f0a478574eeb586347a61fe9c631eac14b1e08ef03a653de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -336128,7 +336128,7 @@ $ docker pull drupal@sha256:e88e394e0cf3a018509e74ed22c93cd65b922a1e5d9ed1899584
 ### `drupal:11.5-rc-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:73556e010384f3803b0ba46aa0a3ac9efe8ce409c5ae8a0dec109019a51dd594
+$ docker pull drupal@sha256:d63c2a6b24b51556473c0226d0d245164fad8b4f587fffed76f76a30a5ae7960
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -336280,25 +336280,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:8fab60a993ca177864cbd74224327944c6f86b453d11424fc49cbcdb3489ab8f
+$ docker pull drupal@sha256:0657c6cf77d689098cd06a9411c94c45d3735d2bd93c3e363278720f5ad64fb2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975217 bytes)**  
+-	Total Size: **7.0 MB (6977416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3862e5dfc022c310fd09f5f4055d427cec49dc267a37cf89d72b499c7b50b8ef`
+-	Image ID: `sha256:3e05a64f4a4b81fdbf7a6adc9960dd23d3582c0fe2843bee9a72d4f374456c66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:618755d7a04192a23b6ac65ddbb1cc50ee3a9a735f1609495cf606bfba1d7823`  
-		Last Modified: Sat, 05 Dec 2026 04:09:28 GMT  
+	-	`sha256:58c362521ab42d99937c72ed786097559e1daebd3c195500fc381121b3793cbb`  
+		Last Modified: Tue, 08 Dec 2026 06:46:45 GMT  
 		Size: 6.9 MB (6942717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7f2a1f44fb0bb7f63f05e23f44f0c99b92198589778d4813aa43bec87bac045d`  
-		Last Modified: Sat, 05 Dec 2026 04:09:27 GMT  
-		Size: 32.5 KB (32500 bytes)  
+	-	`sha256:0ada5a606492161aa9f4d8d3e81c53576fc5a0d806da39444e584d42e8ff01b5`  
+		Last Modified: Tue, 08 Dec 2026 06:46:45 GMT  
+		Size: 34.7 KB (34699 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.4-fpm-trixie` - linux; riscv64
@@ -336656,7 +336656,7 @@ $ docker pull drupal@sha256:f4417860e3ebacc58260a77b45b0106b16296ff59e5153390e4a
 ## `drupal:11.5-rc-php8.5`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -337471,7 +337471,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5-rc-php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -337645,25 +337645,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.5` - linux; riscv64
@@ -338065,7 +338065,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5-rc-php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -338880,7 +338880,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5-rc-php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -339054,25 +339054,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.5-apache` - linux; riscv64
@@ -339474,7 +339474,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5-rc-php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:5c1df4e89395a4997618b5e35a4b0a5d3b7eb5e248b24f6a4a6d23caa0d018f1
+$ docker pull drupal@sha256:0fc7d73bb9ab953888e97d51df6187a8dc774e7620f6851f87127c7b799614c8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -340285,7 +340285,7 @@ $ docker pull drupal@sha256:ed8c6e556e5a768b4f1a3bb12fa98ac8e3ef3fc9366baa07f503
 ### `drupal:11.5-rc-php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:83409d396e289ecedb29ac1d1ad0ba6f956ce5cb5cc84312f52ca8fbacc5147c
+$ docker pull drupal@sha256:0e3740d3030af8c3ed21383085fda5c1a19376f4b7b41d2cd779b4753e7cb086
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -340459,31 +340459,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b375f7d400a58911b53479fb03f71b93b4f721717f0c176c3f9ec4483ad5431f
+$ docker pull drupal@sha256:bc495c1fd07ee261193ae12685d7a381a861cb8b2ad710572b3f6e5ebe520be8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7179643 bytes)**  
+-	Total Size: **7.2 MB (7181841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a69da075267782cd72985a69b49c9c4eab5f7855d28538b26d606ff542a17232`
+-	Image ID: `sha256:5e1bd061c58d66aab88cb5f337101a59baf04b1639ba29fc3e4001106db1b1c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8ad0fbe0e48feafd396c1c6c9feb4a3f26a1cc4c3d32c16a18f0831167657c21`  
-		Last Modified: Sat, 05 Dec 2026 04:05:31 GMT  
+	-	`sha256:c03e6b2ab67da1b20ae819df1f0686f96f3c2445e372803dff4327fde55b6e08`  
+		Last Modified: Tue, 08 Dec 2026 06:44:10 GMT  
 		Size: 7.1 MB (7140028 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:83194b8e5a14fbbdc1026938586f3fdf2e4f104123bb27c6d458fa0d1c1f74dd`  
-		Last Modified: Sat, 05 Dec 2026 04:05:31 GMT  
-		Size: 39.6 KB (39615 bytes)  
+	-	`sha256:431912ad85ed085276fc71bab1ef0cdf5e0f200a65f21de07df2bdbcab9d8dc9`  
+		Last Modified: Tue, 08 Dec 2026 06:44:10 GMT  
+		Size: 41.8 KB (41813 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5-rc-php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -341298,7 +341298,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5-rc-php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -341472,25 +341472,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.5-apache-trixie` - linux; riscv64
@@ -341892,7 +341892,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5-rc-php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:0a2e21c0afb61b79893a1d509807000178307163428aa87bdee14ac36661b0ca
+$ docker pull drupal@sha256:af1219f2cadf1978c2db022927921f500788dcb5bc3c6622696c80a30c87e594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -342595,7 +342595,7 @@ $ docker pull drupal@sha256:80559c37fa494fb42480074fdd9fcad7fdaba82ad11e867be735
 ### `drupal:11.5-rc-php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57b279e555728b7a9fad8f7474773de401fbfa553727ed6e189879ec4dc265a1
+$ docker pull drupal@sha256:8543ee5e30166daaef33a764c974f15e63940f532129a5510eb67997b60b7a54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -342741,25 +342741,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9c3ed8e6f88d458d1433919e3c445b945604b8f4d9a91b36c483b4c3bc04ffcd
+$ docker pull drupal@sha256:e96c153285e2d6b21b6ec0907a010f4d642d0167628698e685982bd47c1e5972
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975638 bytes)**  
+-	Total Size: **7.0 MB (6977837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:713c0c548442d3e9a53f060f37115445b37a6b367222517bd320cdaccbdb33e8`
+-	Image ID: `sha256:7021846be2a773934c6ed8219453af46e37f0e0978d1bf9b3b3aa46729201468`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc29a49a11f6330493348f7d3412d6ff104158340e232e502e9380ef9c0ce45`  
-		Last Modified: Sat, 05 Dec 2026 04:04:09 GMT  
+	-	`sha256:b56d442b0b95a7eee953138d9897ff82d1b1f528c8db706e74f87a3386145f10`  
+		Last Modified: Tue, 08 Dec 2026 06:43:46 GMT  
 		Size: 6.9 MB (6942766 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0a6c76953c1edb3264a19bdf4e239780821c8d9bdda307e0787ddf82bef3f86f`  
-		Last Modified: Sat, 05 Dec 2026 04:04:08 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:62b4dfa94de6cdc6fc08a56270393dba22425449d45e9372ad162d48bbb06a5b`  
+		Last Modified: Tue, 08 Dec 2026 06:43:45 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.5-fpm` - linux; riscv64
@@ -343105,7 +343105,7 @@ $ docker pull drupal@sha256:90568e20044b931f32753b86e455b3eeeb0a196be7c7a04a7a7c
 ## `drupal:11.5-rc-php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:77a8cf4debad65b5fe9e97466424f893818a05a0ef1bacbe18217f49cb535df5
+$ docker pull drupal@sha256:29b0e9c05c49785a06cbde1d1ebc51323fe5ed982c0755fa8b7e6ceb01ca2b35
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -343986,7 +343986,7 @@ $ docker pull drupal@sha256:fb15fba011535ba08ee23002ed6f65eb6fcbfa20fc80f8a01754
 ### `drupal:11.5-rc-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0978be860899700f34d380efda8686d973f2842a75554b044da194e5a5b74be2
+$ docker pull drupal@sha256:895f8155541948849c8c041e8c6e6e91433d5dbfd905e46c35cd27f052f7c59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -344134,25 +344134,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76a44c9ba32566737594c85803371e4919abb8ef8abda5d1c3792bf48b668c5e
+$ docker pull drupal@sha256:4dcfa1108513a2bd5d94be45672acb720bed2306ce3f8e54ee533f3ce8ca936b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.0 KB (406970 bytes)**  
+-	Total Size: **409.2 KB (409168 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:baedc036aed5815f7715aa51e79a1e9f7996d37b6b9f646a6e1703132605933b`
+-	Image ID: `sha256:a9bcee26e54c0b47303ab2f41d02266d12ddf373b117a3c8e07af132d82450fb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c837c352648aa64d41e459bdd97d28c214cb425310146ce48690127e5ee8f14`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
+	-	`sha256:7586ec39ea556bfbde17f9de5d8288ad030653c63571482eaf3cecbc21e6a8c7`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
 		Size: 375.3 KB (375289 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:35095cfd5db207aac75b9fdb723d1acaaa03562045df06af62a9392ec0ab7673`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:f342af9c1975029e2a1d1f1c86940ccba203351a1be598debef8db9a6858f148`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
+		Size: 33.9 KB (33879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.5-fpm-alpine` - linux; riscv64
@@ -344502,7 +344502,7 @@ $ docker pull drupal@sha256:f1a51fa3e17ada325886b0f9d3d1dd9e7db1e150226cc536d926
 ## `drupal:11.5-rc-php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:fb4d32ed66a124711e97b648630248a7bc06d88039204ff25f59b2262a2173dd
+$ docker pull drupal@sha256:557c517a0f4fb3c9cb8f52ef75caf68b293c3908194da73b369aa9b63791cd92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -345383,7 +345383,7 @@ $ docker pull drupal@sha256:cefeb6bc1a937a06773c5b1c90193ccae30a5bd363fef9fa4c9a
 ### `drupal:11.5-rc-php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:181b8fcabb54433f61ca960caf9936ed70919ede9cb4fa69e343e4803b30e019
+$ docker pull drupal@sha256:562f6469e298c77568a35a26e02f04543de760bbe46f423170b113f87c9d8e8c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -345531,25 +345531,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:576ae60218f41ae79d21f8f56a5ee43b46e4bfa565075845d6c0c9e626768d7c
+$ docker pull drupal@sha256:812b843eaf0985fcc126bcb147aa7e1705f2d03e79faba6ea4488a20fffaa8d9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.4 KB (404355 bytes)**  
+-	Total Size: **406.4 KB (406359 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df08abd0564ec766c64fdb1a4c717c05654a51a254dd2cd2b5d2a27f15df3930`
+-	Image ID: `sha256:b079c140592661fa4f7dbfdb2d2c402734754e910e6b824ae631ce7cf04ce617`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:024ac89187dfd459200f90b3131eab04f6fa3ed2f766b0910a66facdb4d63ac3`  
-		Last Modified: Sat, 05 Dec 2026 04:08:14 GMT  
+	-	`sha256:b286994101a8e1a461fd22622085a5781f0c0a8d72edef4b581532c1d045b9b2`  
+		Last Modified: Tue, 08 Dec 2026 06:45:32 GMT  
 		Size: 374.0 KB (374027 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f915d8ae90fcea6cd004588d238cacb9d9167cb943eb042f1776ed874c569c4b`  
-		Last Modified: Sat, 05 Dec 2026 04:08:14 GMT  
-		Size: 30.3 KB (30328 bytes)  
+	-	`sha256:22f84f1421042bc78bb5fc1bfddfd52254095554cf64bc126b6c9a28e8c41e94`  
+		Last Modified: Tue, 08 Dec 2026 06:45:32 GMT  
+		Size: 32.3 KB (32332 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.5-fpm-alpine3.23` - linux; riscv64
@@ -345899,7 +345899,7 @@ $ docker pull drupal@sha256:67a06a618ab42ad885b5c024b0991f17c1e7d08926334d01fbda
 ## `drupal:11.5-rc-php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:77a8cf4debad65b5fe9e97466424f893818a05a0ef1bacbe18217f49cb535df5
+$ docker pull drupal@sha256:29b0e9c05c49785a06cbde1d1ebc51323fe5ed982c0755fa8b7e6ceb01ca2b35
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -346780,7 +346780,7 @@ $ docker pull drupal@sha256:fb15fba011535ba08ee23002ed6f65eb6fcbfa20fc80f8a01754
 ### `drupal:11.5-rc-php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0978be860899700f34d380efda8686d973f2842a75554b044da194e5a5b74be2
+$ docker pull drupal@sha256:895f8155541948849c8c041e8c6e6e91433d5dbfd905e46c35cd27f052f7c59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -346928,25 +346928,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76a44c9ba32566737594c85803371e4919abb8ef8abda5d1c3792bf48b668c5e
+$ docker pull drupal@sha256:4dcfa1108513a2bd5d94be45672acb720bed2306ce3f8e54ee533f3ce8ca936b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.0 KB (406970 bytes)**  
+-	Total Size: **409.2 KB (409168 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:baedc036aed5815f7715aa51e79a1e9f7996d37b6b9f646a6e1703132605933b`
+-	Image ID: `sha256:a9bcee26e54c0b47303ab2f41d02266d12ddf373b117a3c8e07af132d82450fb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c837c352648aa64d41e459bdd97d28c214cb425310146ce48690127e5ee8f14`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
+	-	`sha256:7586ec39ea556bfbde17f9de5d8288ad030653c63571482eaf3cecbc21e6a8c7`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
 		Size: 375.3 KB (375289 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:35095cfd5db207aac75b9fdb723d1acaaa03562045df06af62a9392ec0ab7673`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:f342af9c1975029e2a1d1f1c86940ccba203351a1be598debef8db9a6858f148`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
+		Size: 33.9 KB (33879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.5-fpm-alpine3.24` - linux; riscv64
@@ -347296,7 +347296,7 @@ $ docker pull drupal@sha256:f1a51fa3e17ada325886b0f9d3d1dd9e7db1e150226cc536d926
 ## `drupal:11.5-rc-php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:6de21306b48dc4d0f727b99cba2514c8b8f2c5236c0051496dd9f264ab7c7762
+$ docker pull drupal@sha256:6ee5fc0ae128ba64ad858d8166713e5c48bc67fd136be696feae5d86e7667f0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -347995,7 +347995,7 @@ $ docker pull drupal@sha256:8b9586c73fd11617362f89bdf7effbec3c4f6cf7628f2b65e3f5
 ### `drupal:11.5-rc-php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3ece0dd2330104538cba250810ea593fdb7c77b5256c438bbd4331fae2b90a56
+$ docker pull drupal@sha256:d3f69afe83fc928a4ecb080f3883cc638024e45456d1d00d5f93f0278c091bbc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -348141,31 +348141,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:25b54e1d7e3d7f1f7aa209f74176b803125075543c3ede2ada5a85bdd5f7cc97
+$ docker pull drupal@sha256:4fc4ee038dbf09e0699a4c1c0178d1871d4d1688a309b346e38d9abe9f9a496e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6642769 bytes)**  
+-	Total Size: **6.6 MB (6644968 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be23aa4f3148cf0a5206b31ee72c3d62c43798f2a2c5c33d728fafcedba12fa1`
+-	Image ID: `sha256:df560248febd2194bfe7b0b6fb4b1f1a2ed275dfc2947c4359e157dccc513464`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:61269fd931868842f82cc89540ef72ca6e7048e70b5a8dce454301dff811fc13`  
-		Last Modified: Sat, 05 Dec 2026 04:06:43 GMT  
+	-	`sha256:178a0a61fcfd23196b3a26eb2daea259e4c3236e08613b2c8f4d17502a95eb3b`  
+		Last Modified: Tue, 08 Dec 2026 06:44:44 GMT  
 		Size: 6.6 MB (6611167 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c7ca8bfdc4b1c241cae5d8092851a8773603873538604ddf4c8f3b5e95e7c7e`  
-		Last Modified: Sat, 05 Dec 2026 04:06:43 GMT  
-		Size: 31.6 KB (31602 bytes)  
+	-	`sha256:34d64c3e19fa1c57cf99a1dc56e9af21e767a2b53218421ff3403a5f7b335c43`  
+		Last Modified: Tue, 08 Dec 2026 06:44:44 GMT  
+		Size: 33.8 KB (33801 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5-rc-php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:0a2e21c0afb61b79893a1d509807000178307163428aa87bdee14ac36661b0ca
+$ docker pull drupal@sha256:af1219f2cadf1978c2db022927921f500788dcb5bc3c6622696c80a30c87e594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -348868,7 +348868,7 @@ $ docker pull drupal@sha256:80559c37fa494fb42480074fdd9fcad7fdaba82ad11e867be735
 ### `drupal:11.5-rc-php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57b279e555728b7a9fad8f7474773de401fbfa553727ed6e189879ec4dc265a1
+$ docker pull drupal@sha256:8543ee5e30166daaef33a764c974f15e63940f532129a5510eb67997b60b7a54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -349014,25 +349014,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5-rc-php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9c3ed8e6f88d458d1433919e3c445b945604b8f4d9a91b36c483b4c3bc04ffcd
+$ docker pull drupal@sha256:e96c153285e2d6b21b6ec0907a010f4d642d0167628698e685982bd47c1e5972
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975638 bytes)**  
+-	Total Size: **7.0 MB (6977837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:713c0c548442d3e9a53f060f37115445b37a6b367222517bd320cdaccbdb33e8`
+-	Image ID: `sha256:7021846be2a773934c6ed8219453af46e37f0e0978d1bf9b3b3aa46729201468`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc29a49a11f6330493348f7d3412d6ff104158340e232e502e9380ef9c0ce45`  
-		Last Modified: Sat, 05 Dec 2026 04:04:09 GMT  
+	-	`sha256:b56d442b0b95a7eee953138d9897ff82d1b1f528c8db706e74f87a3386145f10`  
+		Last Modified: Tue, 08 Dec 2026 06:43:46 GMT  
 		Size: 6.9 MB (6942766 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0a6c76953c1edb3264a19bdf4e239780821c8d9bdda307e0787ddf82bef3f86f`  
-		Last Modified: Sat, 05 Dec 2026 04:04:08 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:62b4dfa94de6cdc6fc08a56270393dba22425449d45e9372ad162d48bbb06a5b`  
+		Last Modified: Tue, 08 Dec 2026 06:43:45 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5-rc-php8.5-fpm-trixie` - linux; riscv64
@@ -349378,7 +349378,7 @@ $ docker pull drupal@sha256:90568e20044b931f32753b86e455b3eeeb0a196be7c7a04a7a7c
 ## `drupal:11.5.0-rc1`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -350193,7 +350193,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5.0-rc1` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -350367,25 +350367,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1` - linux; riscv64
@@ -350787,7 +350787,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5.0-rc1-apache`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -351602,7 +351602,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5.0-rc1-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -351776,25 +351776,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-apache` - linux; riscv64
@@ -352196,7 +352196,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5.0-rc1-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:5c1df4e89395a4997618b5e35a4b0a5d3b7eb5e248b24f6a4a6d23caa0d018f1
+$ docker pull drupal@sha256:0fc7d73bb9ab953888e97d51df6187a8dc774e7620f6851f87127c7b799614c8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -353007,7 +353007,7 @@ $ docker pull drupal@sha256:ed8c6e556e5a768b4f1a3bb12fa98ac8e3ef3fc9366baa07f503
 ### `drupal:11.5.0-rc1-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:83409d396e289ecedb29ac1d1ad0ba6f956ce5cb5cc84312f52ca8fbacc5147c
+$ docker pull drupal@sha256:0e3740d3030af8c3ed21383085fda5c1a19376f4b7b41d2cd779b4753e7cb086
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -353181,31 +353181,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b375f7d400a58911b53479fb03f71b93b4f721717f0c176c3f9ec4483ad5431f
+$ docker pull drupal@sha256:bc495c1fd07ee261193ae12685d7a381a861cb8b2ad710572b3f6e5ebe520be8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7179643 bytes)**  
+-	Total Size: **7.2 MB (7181841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a69da075267782cd72985a69b49c9c4eab5f7855d28538b26d606ff542a17232`
+-	Image ID: `sha256:5e1bd061c58d66aab88cb5f337101a59baf04b1639ba29fc3e4001106db1b1c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8ad0fbe0e48feafd396c1c6c9feb4a3f26a1cc4c3d32c16a18f0831167657c21`  
-		Last Modified: Sat, 05 Dec 2026 04:05:31 GMT  
+	-	`sha256:c03e6b2ab67da1b20ae819df1f0686f96f3c2445e372803dff4327fde55b6e08`  
+		Last Modified: Tue, 08 Dec 2026 06:44:10 GMT  
 		Size: 7.1 MB (7140028 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:83194b8e5a14fbbdc1026938586f3fdf2e4f104123bb27c6d458fa0d1c1f74dd`  
-		Last Modified: Sat, 05 Dec 2026 04:05:31 GMT  
-		Size: 39.6 KB (39615 bytes)  
+	-	`sha256:431912ad85ed085276fc71bab1ef0cdf5e0f200a65f21de07df2bdbcab9d8dc9`  
+		Last Modified: Tue, 08 Dec 2026 06:44:10 GMT  
+		Size: 41.8 KB (41813 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5.0-rc1-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -354020,7 +354020,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5.0-rc1-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -354194,25 +354194,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-apache-trixie` - linux; riscv64
@@ -354614,7 +354614,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5.0-rc1-fpm`
 
 ```console
-$ docker pull drupal@sha256:0a2e21c0afb61b79893a1d509807000178307163428aa87bdee14ac36661b0ca
+$ docker pull drupal@sha256:af1219f2cadf1978c2db022927921f500788dcb5bc3c6622696c80a30c87e594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -355317,7 +355317,7 @@ $ docker pull drupal@sha256:80559c37fa494fb42480074fdd9fcad7fdaba82ad11e867be735
 ### `drupal:11.5.0-rc1-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57b279e555728b7a9fad8f7474773de401fbfa553727ed6e189879ec4dc265a1
+$ docker pull drupal@sha256:8543ee5e30166daaef33a764c974f15e63940f532129a5510eb67997b60b7a54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -355463,25 +355463,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9c3ed8e6f88d458d1433919e3c445b945604b8f4d9a91b36c483b4c3bc04ffcd
+$ docker pull drupal@sha256:e96c153285e2d6b21b6ec0907a010f4d642d0167628698e685982bd47c1e5972
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975638 bytes)**  
+-	Total Size: **7.0 MB (6977837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:713c0c548442d3e9a53f060f37115445b37a6b367222517bd320cdaccbdb33e8`
+-	Image ID: `sha256:7021846be2a773934c6ed8219453af46e37f0e0978d1bf9b3b3aa46729201468`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc29a49a11f6330493348f7d3412d6ff104158340e232e502e9380ef9c0ce45`  
-		Last Modified: Sat, 05 Dec 2026 04:04:09 GMT  
+	-	`sha256:b56d442b0b95a7eee953138d9897ff82d1b1f528c8db706e74f87a3386145f10`  
+		Last Modified: Tue, 08 Dec 2026 06:43:46 GMT  
 		Size: 6.9 MB (6942766 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0a6c76953c1edb3264a19bdf4e239780821c8d9bdda307e0787ddf82bef3f86f`  
-		Last Modified: Sat, 05 Dec 2026 04:04:08 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:62b4dfa94de6cdc6fc08a56270393dba22425449d45e9372ad162d48bbb06a5b`  
+		Last Modified: Tue, 08 Dec 2026 06:43:45 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-fpm` - linux; riscv64
@@ -355827,7 +355827,7 @@ $ docker pull drupal@sha256:90568e20044b931f32753b86e455b3eeeb0a196be7c7a04a7a7c
 ## `drupal:11.5.0-rc1-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:9035e7dd4ebae43bc6756306f7f7d1c28c3a19555b65f5adeda17c580beab366
+$ docker pull drupal@sha256:f40261923e7dced96284f05942e659dcc37ebbcd97d066f7640a33a4cfc3ad45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -356538,7 +356538,7 @@ $ docker pull drupal@sha256:fb15fba011535ba08ee23002ed6f65eb6fcbfa20fc80f8a01754
 ### `drupal:11.5.0-rc1-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0978be860899700f34d380efda8686d973f2842a75554b044da194e5a5b74be2
+$ docker pull drupal@sha256:895f8155541948849c8c041e8c6e6e91433d5dbfd905e46c35cd27f052f7c59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -356686,25 +356686,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76a44c9ba32566737594c85803371e4919abb8ef8abda5d1c3792bf48b668c5e
+$ docker pull drupal@sha256:4dcfa1108513a2bd5d94be45672acb720bed2306ce3f8e54ee533f3ce8ca936b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.0 KB (406970 bytes)**  
+-	Total Size: **409.2 KB (409168 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:baedc036aed5815f7715aa51e79a1e9f7996d37b6b9f646a6e1703132605933b`
+-	Image ID: `sha256:a9bcee26e54c0b47303ab2f41d02266d12ddf373b117a3c8e07af132d82450fb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c837c352648aa64d41e459bdd97d28c214cb425310146ce48690127e5ee8f14`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
+	-	`sha256:7586ec39ea556bfbde17f9de5d8288ad030653c63571482eaf3cecbc21e6a8c7`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
 		Size: 375.3 KB (375289 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:35095cfd5db207aac75b9fdb723d1acaaa03562045df06af62a9392ec0ab7673`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:f342af9c1975029e2a1d1f1c86940ccba203351a1be598debef8db9a6858f148`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
+		Size: 33.9 KB (33879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-fpm-alpine` - linux; riscv64
@@ -357054,7 +357054,7 @@ $ docker pull drupal@sha256:f1a51fa3e17ada325886b0f9d3d1dd9e7db1e150226cc536d926
 ## `drupal:11.5.0-rc1-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:04bc81475a524de112818fe3d4fb35329951f4cbbee222d67c6878f758c7eed5
+$ docker pull drupal@sha256:cfcfa15f90c9ed9906f02dd62446452ba231a75cdc58d1412157cb0ad63aa3ed
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -357765,7 +357765,7 @@ $ docker pull drupal@sha256:cefeb6bc1a937a06773c5b1c90193ccae30a5bd363fef9fa4c9a
 ### `drupal:11.5.0-rc1-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:181b8fcabb54433f61ca960caf9936ed70919ede9cb4fa69e343e4803b30e019
+$ docker pull drupal@sha256:562f6469e298c77568a35a26e02f04543de760bbe46f423170b113f87c9d8e8c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -357913,25 +357913,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:576ae60218f41ae79d21f8f56a5ee43b46e4bfa565075845d6c0c9e626768d7c
+$ docker pull drupal@sha256:812b843eaf0985fcc126bcb147aa7e1705f2d03e79faba6ea4488a20fffaa8d9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.4 KB (404355 bytes)**  
+-	Total Size: **406.4 KB (406359 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df08abd0564ec766c64fdb1a4c717c05654a51a254dd2cd2b5d2a27f15df3930`
+-	Image ID: `sha256:b079c140592661fa4f7dbfdb2d2c402734754e910e6b824ae631ce7cf04ce617`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:024ac89187dfd459200f90b3131eab04f6fa3ed2f766b0910a66facdb4d63ac3`  
-		Last Modified: Sat, 05 Dec 2026 04:08:14 GMT  
+	-	`sha256:b286994101a8e1a461fd22622085a5781f0c0a8d72edef4b581532c1d045b9b2`  
+		Last Modified: Tue, 08 Dec 2026 06:45:32 GMT  
 		Size: 374.0 KB (374027 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f915d8ae90fcea6cd004588d238cacb9d9167cb943eb042f1776ed874c569c4b`  
-		Last Modified: Sat, 05 Dec 2026 04:08:14 GMT  
-		Size: 30.3 KB (30328 bytes)  
+	-	`sha256:22f84f1421042bc78bb5fc1bfddfd52254095554cf64bc126b6c9a28e8c41e94`  
+		Last Modified: Tue, 08 Dec 2026 06:45:32 GMT  
+		Size: 32.3 KB (32332 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-fpm-alpine3.23` - linux; riscv64
@@ -358281,7 +358281,7 @@ $ docker pull drupal@sha256:67a06a618ab42ad885b5c024b0991f17c1e7d08926334d01fbda
 ## `drupal:11.5.0-rc1-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:9035e7dd4ebae43bc6756306f7f7d1c28c3a19555b65f5adeda17c580beab366
+$ docker pull drupal@sha256:f40261923e7dced96284f05942e659dcc37ebbcd97d066f7640a33a4cfc3ad45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -358992,7 +358992,7 @@ $ docker pull drupal@sha256:fb15fba011535ba08ee23002ed6f65eb6fcbfa20fc80f8a01754
 ### `drupal:11.5.0-rc1-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0978be860899700f34d380efda8686d973f2842a75554b044da194e5a5b74be2
+$ docker pull drupal@sha256:895f8155541948849c8c041e8c6e6e91433d5dbfd905e46c35cd27f052f7c59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -359140,25 +359140,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76a44c9ba32566737594c85803371e4919abb8ef8abda5d1c3792bf48b668c5e
+$ docker pull drupal@sha256:4dcfa1108513a2bd5d94be45672acb720bed2306ce3f8e54ee533f3ce8ca936b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.0 KB (406970 bytes)**  
+-	Total Size: **409.2 KB (409168 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:baedc036aed5815f7715aa51e79a1e9f7996d37b6b9f646a6e1703132605933b`
+-	Image ID: `sha256:a9bcee26e54c0b47303ab2f41d02266d12ddf373b117a3c8e07af132d82450fb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c837c352648aa64d41e459bdd97d28c214cb425310146ce48690127e5ee8f14`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
+	-	`sha256:7586ec39ea556bfbde17f9de5d8288ad030653c63571482eaf3cecbc21e6a8c7`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
 		Size: 375.3 KB (375289 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:35095cfd5db207aac75b9fdb723d1acaaa03562045df06af62a9392ec0ab7673`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:f342af9c1975029e2a1d1f1c86940ccba203351a1be598debef8db9a6858f148`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
+		Size: 33.9 KB (33879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-fpm-alpine3.24` - linux; riscv64
@@ -359508,7 +359508,7 @@ $ docker pull drupal@sha256:f1a51fa3e17ada325886b0f9d3d1dd9e7db1e150226cc536d926
 ## `drupal:11.5.0-rc1-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:6de21306b48dc4d0f727b99cba2514c8b8f2c5236c0051496dd9f264ab7c7762
+$ docker pull drupal@sha256:6ee5fc0ae128ba64ad858d8166713e5c48bc67fd136be696feae5d86e7667f0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -360207,7 +360207,7 @@ $ docker pull drupal@sha256:8b9586c73fd11617362f89bdf7effbec3c4f6cf7628f2b65e3f5
 ### `drupal:11.5.0-rc1-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3ece0dd2330104538cba250810ea593fdb7c77b5256c438bbd4331fae2b90a56
+$ docker pull drupal@sha256:d3f69afe83fc928a4ecb080f3883cc638024e45456d1d00d5f93f0278c091bbc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -360353,31 +360353,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:25b54e1d7e3d7f1f7aa209f74176b803125075543c3ede2ada5a85bdd5f7cc97
+$ docker pull drupal@sha256:4fc4ee038dbf09e0699a4c1c0178d1871d4d1688a309b346e38d9abe9f9a496e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6642769 bytes)**  
+-	Total Size: **6.6 MB (6644968 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be23aa4f3148cf0a5206b31ee72c3d62c43798f2a2c5c33d728fafcedba12fa1`
+-	Image ID: `sha256:df560248febd2194bfe7b0b6fb4b1f1a2ed275dfc2947c4359e157dccc513464`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:61269fd931868842f82cc89540ef72ca6e7048e70b5a8dce454301dff811fc13`  
-		Last Modified: Sat, 05 Dec 2026 04:06:43 GMT  
+	-	`sha256:178a0a61fcfd23196b3a26eb2daea259e4c3236e08613b2c8f4d17502a95eb3b`  
+		Last Modified: Tue, 08 Dec 2026 06:44:44 GMT  
 		Size: 6.6 MB (6611167 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c7ca8bfdc4b1c241cae5d8092851a8773603873538604ddf4c8f3b5e95e7c7e`  
-		Last Modified: Sat, 05 Dec 2026 04:06:43 GMT  
-		Size: 31.6 KB (31602 bytes)  
+	-	`sha256:34d64c3e19fa1c57cf99a1dc56e9af21e767a2b53218421ff3403a5f7b335c43`  
+		Last Modified: Tue, 08 Dec 2026 06:44:44 GMT  
+		Size: 33.8 KB (33801 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5.0-rc1-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:0a2e21c0afb61b79893a1d509807000178307163428aa87bdee14ac36661b0ca
+$ docker pull drupal@sha256:af1219f2cadf1978c2db022927921f500788dcb5bc3c6622696c80a30c87e594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -361080,7 +361080,7 @@ $ docker pull drupal@sha256:80559c37fa494fb42480074fdd9fcad7fdaba82ad11e867be735
 ### `drupal:11.5.0-rc1-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57b279e555728b7a9fad8f7474773de401fbfa553727ed6e189879ec4dc265a1
+$ docker pull drupal@sha256:8543ee5e30166daaef33a764c974f15e63940f532129a5510eb67997b60b7a54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -361226,25 +361226,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9c3ed8e6f88d458d1433919e3c445b945604b8f4d9a91b36c483b4c3bc04ffcd
+$ docker pull drupal@sha256:e96c153285e2d6b21b6ec0907a010f4d642d0167628698e685982bd47c1e5972
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975638 bytes)**  
+-	Total Size: **7.0 MB (6977837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:713c0c548442d3e9a53f060f37115445b37a6b367222517bd320cdaccbdb33e8`
+-	Image ID: `sha256:7021846be2a773934c6ed8219453af46e37f0e0978d1bf9b3b3aa46729201468`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc29a49a11f6330493348f7d3412d6ff104158340e232e502e9380ef9c0ce45`  
-		Last Modified: Sat, 05 Dec 2026 04:04:09 GMT  
+	-	`sha256:b56d442b0b95a7eee953138d9897ff82d1b1f528c8db706e74f87a3386145f10`  
+		Last Modified: Tue, 08 Dec 2026 06:43:46 GMT  
 		Size: 6.9 MB (6942766 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0a6c76953c1edb3264a19bdf4e239780821c8d9bdda307e0787ddf82bef3f86f`  
-		Last Modified: Sat, 05 Dec 2026 04:04:08 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:62b4dfa94de6cdc6fc08a56270393dba22425449d45e9372ad162d48bbb06a5b`  
+		Last Modified: Tue, 08 Dec 2026 06:43:45 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-fpm-trixie` - linux; riscv64
@@ -361590,7 +361590,7 @@ $ docker pull drupal@sha256:90568e20044b931f32753b86e455b3eeeb0a196be7c7a04a7a7c
 ## `drupal:11.5.0-rc1-php8.4`
 
 ```console
-$ docker pull drupal@sha256:9a6bd5b1c09a8f51e540f9aaf7e42d4c719fa7014fd092b264c04528bfff5ae5
+$ docker pull drupal@sha256:f42490917721cfd566c4a0f36f334ac44d100d21ed83113b50a0980ccdee7ac5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -362429,7 +362429,7 @@ $ docker pull drupal@sha256:176f0ef5c8629ca8668fba6e5457658eebcf46a5c62fbd489429
 ### `drupal:11.5.0-rc1-php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1f65c55712f219acad222d0f72806f6a3eb97118c5924fd232597568f1001f26
+$ docker pull drupal@sha256:65523cae67d16474f3776284682a5c4de50a8cbdbf4145119b7e4638270f805f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -362609,25 +362609,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f98d154dc1b7c284876e0e286e57381a453af6594f47066edac2a8f2e0bd0aef
+$ docker pull drupal@sha256:1bf2b2d6c25804eec981eba9a6d63512f9002d86afdb79462f4ad60ec0de412e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7514359 bytes)**  
+-	Total Size: **7.5 MB (7516558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:285ca0fd8f73c25721069060f0effd1cdf97f026f7ba4f7f3473d5423b6464a3`
+-	Image ID: `sha256:8188faeb0a1e8bd5d198b504fe64ae1305bb34cd29c53d6f8833e17250cb474d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b3654dd13f5649fd5319bee44dd74394fe1cd2b0543f641aab136b1cd166ea2`  
-		Last Modified: Sat, 05 Dec 2026 04:09:04 GMT  
+	-	`sha256:3c3c9936a61ac19a58b0d63d269ccb29895a61bb984df1586d4ff1b9e4f87bc3`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
 		Size: 7.5 MB (7473053 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ca2558d7fd791b3b21fd516168f2b511eb136d848b1c1ae3791e90134fa5f346`  
-		Last Modified: Sat, 05 Dec 2026 04:09:03 GMT  
-		Size: 41.3 KB (41306 bytes)  
+	-	`sha256:9067efd0ea71ace2a351228c3602ac5250380a46b27408894ac1e95623f59c4c`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
+		Size: 43.5 KB (43505 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.4` - linux; riscv64
@@ -363041,7 +363041,7 @@ $ docker pull drupal@sha256:7cf383554e6ed540c39d4366e146338378b79d85f72151a20ed5
 ## `drupal:11.5.0-rc1-php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:9a6bd5b1c09a8f51e540f9aaf7e42d4c719fa7014fd092b264c04528bfff5ae5
+$ docker pull drupal@sha256:f42490917721cfd566c4a0f36f334ac44d100d21ed83113b50a0980ccdee7ac5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -363880,7 +363880,7 @@ $ docker pull drupal@sha256:176f0ef5c8629ca8668fba6e5457658eebcf46a5c62fbd489429
 ### `drupal:11.5.0-rc1-php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1f65c55712f219acad222d0f72806f6a3eb97118c5924fd232597568f1001f26
+$ docker pull drupal@sha256:65523cae67d16474f3776284682a5c4de50a8cbdbf4145119b7e4638270f805f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -364060,25 +364060,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f98d154dc1b7c284876e0e286e57381a453af6594f47066edac2a8f2e0bd0aef
+$ docker pull drupal@sha256:1bf2b2d6c25804eec981eba9a6d63512f9002d86afdb79462f4ad60ec0de412e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7514359 bytes)**  
+-	Total Size: **7.5 MB (7516558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:285ca0fd8f73c25721069060f0effd1cdf97f026f7ba4f7f3473d5423b6464a3`
+-	Image ID: `sha256:8188faeb0a1e8bd5d198b504fe64ae1305bb34cd29c53d6f8833e17250cb474d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b3654dd13f5649fd5319bee44dd74394fe1cd2b0543f641aab136b1cd166ea2`  
-		Last Modified: Sat, 05 Dec 2026 04:09:04 GMT  
+	-	`sha256:3c3c9936a61ac19a58b0d63d269ccb29895a61bb984df1586d4ff1b9e4f87bc3`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
 		Size: 7.5 MB (7473053 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ca2558d7fd791b3b21fd516168f2b511eb136d848b1c1ae3791e90134fa5f346`  
-		Last Modified: Sat, 05 Dec 2026 04:09:03 GMT  
-		Size: 41.3 KB (41306 bytes)  
+	-	`sha256:9067efd0ea71ace2a351228c3602ac5250380a46b27408894ac1e95623f59c4c`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
+		Size: 43.5 KB (43505 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.4-apache` - linux; riscv64
@@ -364492,7 +364492,7 @@ $ docker pull drupal@sha256:7cf383554e6ed540c39d4366e146338378b79d85f72151a20ed5
 ## `drupal:11.5.0-rc1-php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:194e6e49d7bcc1265499be0beba948139f045cd0705a7b027d4469c0f58b78d1
+$ docker pull drupal@sha256:e95c152c984c255f604b20c427f84cb9adb983452d820e60b14878ff438a8044
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -365327,7 +365327,7 @@ $ docker pull drupal@sha256:997cab161e3fa6f119653a6e114f421a337c165aa365aa120f65
 ### `drupal:11.5.0-rc1-php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:abda91723fb2ec45f0593c7637b848192ab98c0e4dff0a5bffe845cf3452c5c2
+$ docker pull drupal@sha256:626c70e22fb35ea610f79d98f957efa3c025cbf4500428da8afc62b9519c1f2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -365507,31 +365507,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4f16f84efafad9bb08fc8aee77c3778017d9a974c75be62ee323528dcaebe3ec
+$ docker pull drupal@sha256:627b1a6657252d22932fa8d3634160a529b034ef9e34d76258283e3d9e2c7969
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7180603 bytes)**  
+-	Total Size: **7.2 MB (7182803 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e5fc1f48dfddc018cd076f08c97be4cc05ee6a671808abb38b0d8a28d7e1c10`
+-	Image ID: `sha256:8650e2cdee7315b3ab43d92086c9cb4a62e22a84d46cf15d67ab3393fddf0d20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:178e3d0516fbdb3f1440165f7e4a92ee5307632c40719631fa52eeacb3b13807`  
-		Last Modified: Sat, 05 Dec 2026 04:10:21 GMT  
+	-	`sha256:419778beb5bc5890a872bbd5611c466bd69ba703477ec153107d218c1d45cd72`  
+		Last Modified: Tue, 08 Dec 2026 06:47:03 GMT  
 		Size: 7.1 MB (7140593 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c37de1245019b1ac581478eebd5921a2a8420a8beb58b9cc00430abc760cc2a2`  
-		Last Modified: Sat, 05 Dec 2026 04:10:21 GMT  
-		Size: 40.0 KB (40010 bytes)  
+	-	`sha256:eb1ebda1fa68b060891087d13518686ed7c87886ca3919c2794936f03a3ccbe6`  
+		Last Modified: Tue, 08 Dec 2026 06:47:02 GMT  
+		Size: 42.2 KB (42210 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5.0-rc1-php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:9a6bd5b1c09a8f51e540f9aaf7e42d4c719fa7014fd092b264c04528bfff5ae5
+$ docker pull drupal@sha256:f42490917721cfd566c4a0f36f334ac44d100d21ed83113b50a0980ccdee7ac5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -366370,7 +366370,7 @@ $ docker pull drupal@sha256:176f0ef5c8629ca8668fba6e5457658eebcf46a5c62fbd489429
 ### `drupal:11.5.0-rc1-php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1f65c55712f219acad222d0f72806f6a3eb97118c5924fd232597568f1001f26
+$ docker pull drupal@sha256:65523cae67d16474f3776284682a5c4de50a8cbdbf4145119b7e4638270f805f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -366550,25 +366550,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f98d154dc1b7c284876e0e286e57381a453af6594f47066edac2a8f2e0bd0aef
+$ docker pull drupal@sha256:1bf2b2d6c25804eec981eba9a6d63512f9002d86afdb79462f4ad60ec0de412e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7514359 bytes)**  
+-	Total Size: **7.5 MB (7516558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:285ca0fd8f73c25721069060f0effd1cdf97f026f7ba4f7f3473d5423b6464a3`
+-	Image ID: `sha256:8188faeb0a1e8bd5d198b504fe64ae1305bb34cd29c53d6f8833e17250cb474d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b3654dd13f5649fd5319bee44dd74394fe1cd2b0543f641aab136b1cd166ea2`  
-		Last Modified: Sat, 05 Dec 2026 04:09:04 GMT  
+	-	`sha256:3c3c9936a61ac19a58b0d63d269ccb29895a61bb984df1586d4ff1b9e4f87bc3`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
 		Size: 7.5 MB (7473053 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ca2558d7fd791b3b21fd516168f2b511eb136d848b1c1ae3791e90134fa5f346`  
-		Last Modified: Sat, 05 Dec 2026 04:09:03 GMT  
-		Size: 41.3 KB (41306 bytes)  
+	-	`sha256:9067efd0ea71ace2a351228c3602ac5250380a46b27408894ac1e95623f59c4c`  
+		Last Modified: Tue, 08 Dec 2026 06:46:01 GMT  
+		Size: 43.5 KB (43505 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.4-apache-trixie` - linux; riscv64
@@ -366982,7 +366982,7 @@ $ docker pull drupal@sha256:7cf383554e6ed540c39d4366e146338378b79d85f72151a20ed5
 ## `drupal:11.5.0-rc1-php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:bea7f7b2d063b4b26fde9268857158308d09c4d6f122a675950f62c54d5584b3
+$ docker pull drupal@sha256:ced4cf6feba8b3d6f0a478574eeb586347a61fe9c631eac14b1e08ef03a653de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -367709,7 +367709,7 @@ $ docker pull drupal@sha256:e88e394e0cf3a018509e74ed22c93cd65b922a1e5d9ed1899584
 ### `drupal:11.5.0-rc1-php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:73556e010384f3803b0ba46aa0a3ac9efe8ce409c5ae8a0dec109019a51dd594
+$ docker pull drupal@sha256:d63c2a6b24b51556473c0226d0d245164fad8b4f587fffed76f76a30a5ae7960
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -367861,25 +367861,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:8fab60a993ca177864cbd74224327944c6f86b453d11424fc49cbcdb3489ab8f
+$ docker pull drupal@sha256:0657c6cf77d689098cd06a9411c94c45d3735d2bd93c3e363278720f5ad64fb2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975217 bytes)**  
+-	Total Size: **7.0 MB (6977416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3862e5dfc022c310fd09f5f4055d427cec49dc267a37cf89d72b499c7b50b8ef`
+-	Image ID: `sha256:3e05a64f4a4b81fdbf7a6adc9960dd23d3582c0fe2843bee9a72d4f374456c66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:618755d7a04192a23b6ac65ddbb1cc50ee3a9a735f1609495cf606bfba1d7823`  
-		Last Modified: Sat, 05 Dec 2026 04:09:28 GMT  
+	-	`sha256:58c362521ab42d99937c72ed786097559e1daebd3c195500fc381121b3793cbb`  
+		Last Modified: Tue, 08 Dec 2026 06:46:45 GMT  
 		Size: 6.9 MB (6942717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7f2a1f44fb0bb7f63f05e23f44f0c99b92198589778d4813aa43bec87bac045d`  
-		Last Modified: Sat, 05 Dec 2026 04:09:27 GMT  
-		Size: 32.5 KB (32500 bytes)  
+	-	`sha256:0ada5a606492161aa9f4d8d3e81c53576fc5a0d806da39444e584d42e8ff01b5`  
+		Last Modified: Tue, 08 Dec 2026 06:46:45 GMT  
+		Size: 34.7 KB (34699 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.4-fpm` - linux; riscv64
@@ -368237,7 +368237,7 @@ $ docker pull drupal@sha256:f4417860e3ebacc58260a77b45b0106b16296ff59e5153390e4a
 ## `drupal:11.5.0-rc1-php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:c33b48b59fc6ae6abd273e56fa6f15ae42d2be2ce4f092838aa4862ae7f17339
+$ docker pull drupal@sha256:d121daf8402239be5fed5a71fa31c688cdd0851b323b6b3868176945aadccce9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -369148,7 +369148,7 @@ $ docker pull drupal@sha256:776220ceb5a04c0193bc69d9fae46033bfc12c509db6f8c24880
 ### `drupal:11.5.0-rc1-php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:5bcf2b69bf961efa9f08fdac26c784e1c72026851645f98e9b7c25f94b20bca5
+$ docker pull drupal@sha256:d7f58b76d9ec331ae8d87d88d4cfbf67e79b6869bfb7ee13d0baba173b5e5f77
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -369302,25 +369302,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:74e859e6b15559aabc517eb0947b4bda924ab6ce80f1a1b73bea085208572993
+$ docker pull drupal@sha256:50a48412c12c350e0e6f573d81f472f4f579e61efc8d01fcec8b2f3f99031aa2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **406.5 KB (406473 bytes)**  
+-	Total Size: **408.7 KB (408672 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a200a8b777221f1ce9b8df543f84673655d9aaf836642a7f726a8aa043d3c405`
+-	Image ID: `sha256:fb348b789d4393237fa0ed37514e486cc2b2d672050bcd186fba0b7e5cef9b55`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:93e386a5ac73458c60d12e089a5804476d23f0bd9b7c059a225ae8707fa21f14`  
-		Last Modified: Sat, 05 Dec 2026 04:11:30 GMT  
+	-	`sha256:fc06ffec117a2e45a490c9bb6f8f4e078c55e266ed8891dc08d567f45d3b67a2`  
+		Last Modified: Tue, 08 Dec 2026 06:47:52 GMT  
 		Size: 375.2 KB (375196 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:65edcaf921db10e38df18e396ea9a310197e356388e6c12e6efc2837d7f90e8e`  
-		Last Modified: Sat, 05 Dec 2026 04:11:30 GMT  
-		Size: 31.3 KB (31277 bytes)  
+	-	`sha256:755bc62b67c553145db424eb8f3b3a2cf98966b185453005d898c71d045a9b5e`  
+		Last Modified: Tue, 08 Dec 2026 06:47:52 GMT  
+		Size: 33.5 KB (33476 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.4-fpm-alpine` - linux; riscv64
@@ -369682,7 +369682,7 @@ $ docker pull drupal@sha256:bfc8f796a22465c86145cc9140f85304697043acafba1fd00402
 ## `drupal:11.5.0-rc1-php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:efa6efb85d6f22a80fd53084c4ed4bcb6cc6ca1f308343c3af5dac0f10624f73
+$ docker pull drupal@sha256:390ddd59ed86cf6d48a8ef70896cc6647217437ef20a77ffd4fc06a5e97e7582
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -370593,7 +370593,7 @@ $ docker pull drupal@sha256:e7a3818cca0b8a8bcdbe828e4918c1f41cebd402196932ffb770
 ### `drupal:11.5.0-rc1-php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:49bb0425f147451a2e1bab2e4552560786f1dc437a9f1f4c514419531e1665e7
+$ docker pull drupal@sha256:6575fd5e4037735e9695b7a3e9df6d25bf9eec9984591e3e5cb5c9bff026de49
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -370747,25 +370747,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9bcb57ea768578c6984d74c9af35186c5b0f9531bb604c31b63239ed3bfbc831
+$ docker pull drupal@sha256:7f0997e04eef7d54ca87004925fb234457ec6dc30027b09d0b368db5396a45f4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **405.2 KB (405188 bytes)**  
+-	Total Size: **407.2 KB (407190 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9b4a54c84c5ce9d1f05af4b0733313bcde99e8617612e79d1c25603d8be7521a`
+-	Image ID: `sha256:5b110e398e6bda8689a637b2f927d63795fb698b7167b83e80757d1440b0affb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8755708cca7496ae9baaae3c075453022b4365eae79ca19b9955f15db456cf41`  
-		Last Modified: Sat, 05 Dec 2026 04:11:50 GMT  
+	-	`sha256:ba189862b0525395459f4c4ba92a11d7bf31c8fe9a02f73e464f2ae04c4a399b`  
+		Last Modified: Tue, 08 Dec 2026 06:48:40 GMT  
 		Size: 374.6 KB (374596 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aff718fa51b7098c86e7b03ce0df720bad8ee4218673f9e2f40991aa5a95349c`  
-		Last Modified: Sat, 05 Dec 2026 04:11:50 GMT  
-		Size: 30.6 KB (30592 bytes)  
+	-	`sha256:b7b96bc73036609e4cf912de00a75c5d8d88252a2a6bceb30a07d88cbb600f30`  
+		Last Modified: Tue, 08 Dec 2026 06:48:40 GMT  
+		Size: 32.6 KB (32594 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.4-fpm-alpine3.23` - linux; riscv64
@@ -371127,7 +371127,7 @@ $ docker pull drupal@sha256:26303be501823f7eb96a0d6720a29f8d36b51c5303064b535600
 ## `drupal:11.5.0-rc1-php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:c33b48b59fc6ae6abd273e56fa6f15ae42d2be2ce4f092838aa4862ae7f17339
+$ docker pull drupal@sha256:d121daf8402239be5fed5a71fa31c688cdd0851b323b6b3868176945aadccce9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -372038,7 +372038,7 @@ $ docker pull drupal@sha256:776220ceb5a04c0193bc69d9fae46033bfc12c509db6f8c24880
 ### `drupal:11.5.0-rc1-php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:5bcf2b69bf961efa9f08fdac26c784e1c72026851645f98e9b7c25f94b20bca5
+$ docker pull drupal@sha256:d7f58b76d9ec331ae8d87d88d4cfbf67e79b6869bfb7ee13d0baba173b5e5f77
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -372192,25 +372192,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:74e859e6b15559aabc517eb0947b4bda924ab6ce80f1a1b73bea085208572993
+$ docker pull drupal@sha256:50a48412c12c350e0e6f573d81f472f4f579e61efc8d01fcec8b2f3f99031aa2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **406.5 KB (406473 bytes)**  
+-	Total Size: **408.7 KB (408672 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a200a8b777221f1ce9b8df543f84673655d9aaf836642a7f726a8aa043d3c405`
+-	Image ID: `sha256:fb348b789d4393237fa0ed37514e486cc2b2d672050bcd186fba0b7e5cef9b55`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:93e386a5ac73458c60d12e089a5804476d23f0bd9b7c059a225ae8707fa21f14`  
-		Last Modified: Sat, 05 Dec 2026 04:11:30 GMT  
+	-	`sha256:fc06ffec117a2e45a490c9bb6f8f4e078c55e266ed8891dc08d567f45d3b67a2`  
+		Last Modified: Tue, 08 Dec 2026 06:47:52 GMT  
 		Size: 375.2 KB (375196 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:65edcaf921db10e38df18e396ea9a310197e356388e6c12e6efc2837d7f90e8e`  
-		Last Modified: Sat, 05 Dec 2026 04:11:30 GMT  
-		Size: 31.3 KB (31277 bytes)  
+	-	`sha256:755bc62b67c553145db424eb8f3b3a2cf98966b185453005d898c71d045a9b5e`  
+		Last Modified: Tue, 08 Dec 2026 06:47:52 GMT  
+		Size: 33.5 KB (33476 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.4-fpm-alpine3.24` - linux; riscv64
@@ -372572,7 +372572,7 @@ $ docker pull drupal@sha256:bfc8f796a22465c86145cc9140f85304697043acafba1fd00402
 ## `drupal:11.5.0-rc1-php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:737edb3faeab72f66f3da491d95a038f4688b3fa7ccf22ef877e4c837d074069
+$ docker pull drupal@sha256:6b99b3ed8725d33fda82c29236ff3df7c1335299370abf6db9681f2af829623c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -373295,7 +373295,7 @@ $ docker pull drupal@sha256:52803fc44a70986cabf3d346a47f67874b8c6478ff4f30426790
 ### `drupal:11.5.0-rc1-php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:b34990c0abd31096f8b92aff617f28d26ff503dfc88ca51d06b2aed2daccb351
+$ docker pull drupal@sha256:06e3d02bc99ae4695df5cb0bf064bb5432b60bdf8c160b9795581df12d8254f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -373447,31 +373447,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:ad4ad5619597081865747e4c72ba2d302720b08cceea694f1818d2ad20bdd0a5
+$ docker pull drupal@sha256:ef9cf0860178cb37ac1e83d90d61525a28259a44f56826b55abe7203b3accaae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6643599 bytes)**  
+-	Total Size: **6.6 MB (6645799 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:92665544d4b268b3067577a2eed3bbc1a44434897fff7aa26ea613c5da270632`
+-	Image ID: `sha256:972b6cf6438aef495acca6cb80ca5f4b4c2f1dc717d3b428dd95dc02660488bc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:007cd9facbb694417a8021b8aa17031dd815434410fb2e66c71d1710050a3ad1`  
-		Last Modified: Sat, 05 Dec 2026 04:10:43 GMT  
+	-	`sha256:d8b1fed0861516557f97c040f31893c35347141e134a527a3a0706e946fae1a5`  
+		Last Modified: Tue, 08 Dec 2026 06:47:48 GMT  
 		Size: 6.6 MB (6611744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:03cd1229e68d300b7c50e3006108e22177ba3bfeffdc128f35727e19793dec82`  
-		Last Modified: Sat, 05 Dec 2026 04:10:43 GMT  
-		Size: 31.9 KB (31855 bytes)  
+	-	`sha256:2c89b4553c3efc8b36cd6cba765596032f86ac9136b7cf1895c4f4d66956e1d3`  
+		Last Modified: Tue, 08 Dec 2026 06:47:48 GMT  
+		Size: 34.1 KB (34055 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5.0-rc1-php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:bea7f7b2d063b4b26fde9268857158308d09c4d6f122a675950f62c54d5584b3
+$ docker pull drupal@sha256:ced4cf6feba8b3d6f0a478574eeb586347a61fe9c631eac14b1e08ef03a653de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -374198,7 +374198,7 @@ $ docker pull drupal@sha256:e88e394e0cf3a018509e74ed22c93cd65b922a1e5d9ed1899584
 ### `drupal:11.5.0-rc1-php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:73556e010384f3803b0ba46aa0a3ac9efe8ce409c5ae8a0dec109019a51dd594
+$ docker pull drupal@sha256:d63c2a6b24b51556473c0226d0d245164fad8b4f587fffed76f76a30a5ae7960
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -374350,25 +374350,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:8fab60a993ca177864cbd74224327944c6f86b453d11424fc49cbcdb3489ab8f
+$ docker pull drupal@sha256:0657c6cf77d689098cd06a9411c94c45d3735d2bd93c3e363278720f5ad64fb2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975217 bytes)**  
+-	Total Size: **7.0 MB (6977416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3862e5dfc022c310fd09f5f4055d427cec49dc267a37cf89d72b499c7b50b8ef`
+-	Image ID: `sha256:3e05a64f4a4b81fdbf7a6adc9960dd23d3582c0fe2843bee9a72d4f374456c66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:618755d7a04192a23b6ac65ddbb1cc50ee3a9a735f1609495cf606bfba1d7823`  
-		Last Modified: Sat, 05 Dec 2026 04:09:28 GMT  
+	-	`sha256:58c362521ab42d99937c72ed786097559e1daebd3c195500fc381121b3793cbb`  
+		Last Modified: Tue, 08 Dec 2026 06:46:45 GMT  
 		Size: 6.9 MB (6942717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7f2a1f44fb0bb7f63f05e23f44f0c99b92198589778d4813aa43bec87bac045d`  
-		Last Modified: Sat, 05 Dec 2026 04:09:27 GMT  
-		Size: 32.5 KB (32500 bytes)  
+	-	`sha256:0ada5a606492161aa9f4d8d3e81c53576fc5a0d806da39444e584d42e8ff01b5`  
+		Last Modified: Tue, 08 Dec 2026 06:46:45 GMT  
+		Size: 34.7 KB (34699 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.4-fpm-trixie` - linux; riscv64
@@ -374726,7 +374726,7 @@ $ docker pull drupal@sha256:f4417860e3ebacc58260a77b45b0106b16296ff59e5153390e4a
 ## `drupal:11.5.0-rc1-php8.5`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -375541,7 +375541,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5.0-rc1-php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -375715,25 +375715,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.5` - linux; riscv64
@@ -376135,7 +376135,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5.0-rc1-php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -376950,7 +376950,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5.0-rc1-php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -377124,25 +377124,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.5-apache` - linux; riscv64
@@ -377544,7 +377544,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5.0-rc1-php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:5c1df4e89395a4997618b5e35a4b0a5d3b7eb5e248b24f6a4a6d23caa0d018f1
+$ docker pull drupal@sha256:0fc7d73bb9ab953888e97d51df6187a8dc774e7620f6851f87127c7b799614c8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -378355,7 +378355,7 @@ $ docker pull drupal@sha256:ed8c6e556e5a768b4f1a3bb12fa98ac8e3ef3fc9366baa07f503
 ### `drupal:11.5.0-rc1-php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:83409d396e289ecedb29ac1d1ad0ba6f956ce5cb5cc84312f52ca8fbacc5147c
+$ docker pull drupal@sha256:0e3740d3030af8c3ed21383085fda5c1a19376f4b7b41d2cd779b4753e7cb086
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -378529,31 +378529,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b375f7d400a58911b53479fb03f71b93b4f721717f0c176c3f9ec4483ad5431f
+$ docker pull drupal@sha256:bc495c1fd07ee261193ae12685d7a381a861cb8b2ad710572b3f6e5ebe520be8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7179643 bytes)**  
+-	Total Size: **7.2 MB (7181841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a69da075267782cd72985a69b49c9c4eab5f7855d28538b26d606ff542a17232`
+-	Image ID: `sha256:5e1bd061c58d66aab88cb5f337101a59baf04b1639ba29fc3e4001106db1b1c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8ad0fbe0e48feafd396c1c6c9feb4a3f26a1cc4c3d32c16a18f0831167657c21`  
-		Last Modified: Sat, 05 Dec 2026 04:05:31 GMT  
+	-	`sha256:c03e6b2ab67da1b20ae819df1f0686f96f3c2445e372803dff4327fde55b6e08`  
+		Last Modified: Tue, 08 Dec 2026 06:44:10 GMT  
 		Size: 7.1 MB (7140028 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:83194b8e5a14fbbdc1026938586f3fdf2e4f104123bb27c6d458fa0d1c1f74dd`  
-		Last Modified: Sat, 05 Dec 2026 04:05:31 GMT  
-		Size: 39.6 KB (39615 bytes)  
+	-	`sha256:431912ad85ed085276fc71bab1ef0cdf5e0f200a65f21de07df2bdbcab9d8dc9`  
+		Last Modified: Tue, 08 Dec 2026 06:44:10 GMT  
+		Size: 41.8 KB (41813 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5.0-rc1-php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:3aacf57ead696a68647da32c82321c5570556a12ce3d38949119b7353c943a8f
+$ docker pull drupal@sha256:3a69aa143a91691d3a15fb7e5c0e3185b222df332def7d1dfd77d63c906f9aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -379368,7 +379368,7 @@ $ docker pull drupal@sha256:12d514dd2585b5a8b5cacd9601e3c0d023cdb6268221add352eb
 ### `drupal:11.5.0-rc1-php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:d5e7225290da0ab626c24a649a1208fcf8479096b235fe13a22d576ec733cf6e
+$ docker pull drupal@sha256:ffa75ad765f1cc22ab2b7bd0b1a7b60023dbc47cdf6505d31bf57e6c96a22658
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -379542,25 +379542,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:21101ce1c9dbad13d4501796adf43502378e959b43ceb4d7971e3f0102bd8c81
+$ docker pull drupal@sha256:af3b6c2855efaff96406d60a2e61d6290e90d9c5856b775034272ddad18f5f3b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7515909 bytes)**  
+-	Total Size: **7.5 MB (7518106 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f11c39b0764faf50643e38189ad204c234d9116553675b92da0550139b6b467b`
+-	Image ID: `sha256:b70d0723f26c1a09261eca3459bf4c6a45312cf3115ca7991f25be8b29c3e764`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72f9806a00e71e60b76be5ef1742674beb844cce50efedc28ccb3158f77514a2`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
+	-	`sha256:bcbc5c8e26df0e1451f6109f0e2ca2a7b356f02e7210d3e6f405b2cb2bb6547a`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
 		Size: 7.5 MB (7473744 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:97d941a82ebd971302af14008329f8cecb9c84498316f54d515dd09586c83e5d`  
-		Last Modified: Sat, 05 Dec 2026 04:02:59 GMT  
-		Size: 42.2 KB (42165 bytes)  
+	-	`sha256:f98c7bf399617b057dd10f66d8e5ac37462269cabf76775365358c4e81ad05c1`  
+		Last Modified: Tue, 08 Dec 2026 06:43:13 GMT  
+		Size: 44.4 KB (44362 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.5-apache-trixie` - linux; riscv64
@@ -379962,7 +379962,7 @@ $ docker pull drupal@sha256:70fa567a9d17ad8e62cb00e2f8588081a3403e4a6fb0cada9149
 ## `drupal:11.5.0-rc1-php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:0a2e21c0afb61b79893a1d509807000178307163428aa87bdee14ac36661b0ca
+$ docker pull drupal@sha256:af1219f2cadf1978c2db022927921f500788dcb5bc3c6622696c80a30c87e594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -380665,7 +380665,7 @@ $ docker pull drupal@sha256:80559c37fa494fb42480074fdd9fcad7fdaba82ad11e867be735
 ### `drupal:11.5.0-rc1-php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57b279e555728b7a9fad8f7474773de401fbfa553727ed6e189879ec4dc265a1
+$ docker pull drupal@sha256:8543ee5e30166daaef33a764c974f15e63940f532129a5510eb67997b60b7a54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -380811,25 +380811,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9c3ed8e6f88d458d1433919e3c445b945604b8f4d9a91b36c483b4c3bc04ffcd
+$ docker pull drupal@sha256:e96c153285e2d6b21b6ec0907a010f4d642d0167628698e685982bd47c1e5972
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975638 bytes)**  
+-	Total Size: **7.0 MB (6977837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:713c0c548442d3e9a53f060f37115445b37a6b367222517bd320cdaccbdb33e8`
+-	Image ID: `sha256:7021846be2a773934c6ed8219453af46e37f0e0978d1bf9b3b3aa46729201468`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc29a49a11f6330493348f7d3412d6ff104158340e232e502e9380ef9c0ce45`  
-		Last Modified: Sat, 05 Dec 2026 04:04:09 GMT  
+	-	`sha256:b56d442b0b95a7eee953138d9897ff82d1b1f528c8db706e74f87a3386145f10`  
+		Last Modified: Tue, 08 Dec 2026 06:43:46 GMT  
 		Size: 6.9 MB (6942766 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0a6c76953c1edb3264a19bdf4e239780821c8d9bdda307e0787ddf82bef3f86f`  
-		Last Modified: Sat, 05 Dec 2026 04:04:08 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:62b4dfa94de6cdc6fc08a56270393dba22425449d45e9372ad162d48bbb06a5b`  
+		Last Modified: Tue, 08 Dec 2026 06:43:45 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.5-fpm` - linux; riscv64
@@ -381175,7 +381175,7 @@ $ docker pull drupal@sha256:90568e20044b931f32753b86e455b3eeeb0a196be7c7a04a7a7c
 ## `drupal:11.5.0-rc1-php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:9035e7dd4ebae43bc6756306f7f7d1c28c3a19555b65f5adeda17c580beab366
+$ docker pull drupal@sha256:f40261923e7dced96284f05942e659dcc37ebbcd97d066f7640a33a4cfc3ad45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -381886,7 +381886,7 @@ $ docker pull drupal@sha256:fb15fba011535ba08ee23002ed6f65eb6fcbfa20fc80f8a01754
 ### `drupal:11.5.0-rc1-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0978be860899700f34d380efda8686d973f2842a75554b044da194e5a5b74be2
+$ docker pull drupal@sha256:895f8155541948849c8c041e8c6e6e91433d5dbfd905e46c35cd27f052f7c59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -382034,25 +382034,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76a44c9ba32566737594c85803371e4919abb8ef8abda5d1c3792bf48b668c5e
+$ docker pull drupal@sha256:4dcfa1108513a2bd5d94be45672acb720bed2306ce3f8e54ee533f3ce8ca936b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.0 KB (406970 bytes)**  
+-	Total Size: **409.2 KB (409168 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:baedc036aed5815f7715aa51e79a1e9f7996d37b6b9f646a6e1703132605933b`
+-	Image ID: `sha256:a9bcee26e54c0b47303ab2f41d02266d12ddf373b117a3c8e07af132d82450fb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c837c352648aa64d41e459bdd97d28c214cb425310146ce48690127e5ee8f14`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
+	-	`sha256:7586ec39ea556bfbde17f9de5d8288ad030653c63571482eaf3cecbc21e6a8c7`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
 		Size: 375.3 KB (375289 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:35095cfd5db207aac75b9fdb723d1acaaa03562045df06af62a9392ec0ab7673`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:f342af9c1975029e2a1d1f1c86940ccba203351a1be598debef8db9a6858f148`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
+		Size: 33.9 KB (33879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.5-fpm-alpine` - linux; riscv64
@@ -382402,7 +382402,7 @@ $ docker pull drupal@sha256:f1a51fa3e17ada325886b0f9d3d1dd9e7db1e150226cc536d926
 ## `drupal:11.5.0-rc1-php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:04bc81475a524de112818fe3d4fb35329951f4cbbee222d67c6878f758c7eed5
+$ docker pull drupal@sha256:cfcfa15f90c9ed9906f02dd62446452ba231a75cdc58d1412157cb0ad63aa3ed
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -383113,7 +383113,7 @@ $ docker pull drupal@sha256:cefeb6bc1a937a06773c5b1c90193ccae30a5bd363fef9fa4c9a
 ### `drupal:11.5.0-rc1-php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:181b8fcabb54433f61ca960caf9936ed70919ede9cb4fa69e343e4803b30e019
+$ docker pull drupal@sha256:562f6469e298c77568a35a26e02f04543de760bbe46f423170b113f87c9d8e8c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -383261,25 +383261,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:576ae60218f41ae79d21f8f56a5ee43b46e4bfa565075845d6c0c9e626768d7c
+$ docker pull drupal@sha256:812b843eaf0985fcc126bcb147aa7e1705f2d03e79faba6ea4488a20fffaa8d9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **404.4 KB (404355 bytes)**  
+-	Total Size: **406.4 KB (406359 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df08abd0564ec766c64fdb1a4c717c05654a51a254dd2cd2b5d2a27f15df3930`
+-	Image ID: `sha256:b079c140592661fa4f7dbfdb2d2c402734754e910e6b824ae631ce7cf04ce617`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:024ac89187dfd459200f90b3131eab04f6fa3ed2f766b0910a66facdb4d63ac3`  
-		Last Modified: Sat, 05 Dec 2026 04:08:14 GMT  
+	-	`sha256:b286994101a8e1a461fd22622085a5781f0c0a8d72edef4b581532c1d045b9b2`  
+		Last Modified: Tue, 08 Dec 2026 06:45:32 GMT  
 		Size: 374.0 KB (374027 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f915d8ae90fcea6cd004588d238cacb9d9167cb943eb042f1776ed874c569c4b`  
-		Last Modified: Sat, 05 Dec 2026 04:08:14 GMT  
-		Size: 30.3 KB (30328 bytes)  
+	-	`sha256:22f84f1421042bc78bb5fc1bfddfd52254095554cf64bc126b6c9a28e8c41e94`  
+		Last Modified: Tue, 08 Dec 2026 06:45:32 GMT  
+		Size: 32.3 KB (32332 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.5-fpm-alpine3.23` - linux; riscv64
@@ -383629,7 +383629,7 @@ $ docker pull drupal@sha256:67a06a618ab42ad885b5c024b0991f17c1e7d08926334d01fbda
 ## `drupal:11.5.0-rc1-php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:9035e7dd4ebae43bc6756306f7f7d1c28c3a19555b65f5adeda17c580beab366
+$ docker pull drupal@sha256:f40261923e7dced96284f05942e659dcc37ebbcd97d066f7640a33a4cfc3ad45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -384340,7 +384340,7 @@ $ docker pull drupal@sha256:fb15fba011535ba08ee23002ed6f65eb6fcbfa20fc80f8a01754
 ### `drupal:11.5.0-rc1-php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0978be860899700f34d380efda8686d973f2842a75554b044da194e5a5b74be2
+$ docker pull drupal@sha256:895f8155541948849c8c041e8c6e6e91433d5dbfd905e46c35cd27f052f7c59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -384488,25 +384488,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76a44c9ba32566737594c85803371e4919abb8ef8abda5d1c3792bf48b668c5e
+$ docker pull drupal@sha256:4dcfa1108513a2bd5d94be45672acb720bed2306ce3f8e54ee533f3ce8ca936b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.0 KB (406970 bytes)**  
+-	Total Size: **409.2 KB (409168 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:baedc036aed5815f7715aa51e79a1e9f7996d37b6b9f646a6e1703132605933b`
+-	Image ID: `sha256:a9bcee26e54c0b47303ab2f41d02266d12ddf373b117a3c8e07af132d82450fb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c837c352648aa64d41e459bdd97d28c214cb425310146ce48690127e5ee8f14`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
+	-	`sha256:7586ec39ea556bfbde17f9de5d8288ad030653c63571482eaf3cecbc21e6a8c7`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
 		Size: 375.3 KB (375289 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:35095cfd5db207aac75b9fdb723d1acaaa03562045df06af62a9392ec0ab7673`  
-		Last Modified: Sat, 05 Dec 2026 04:07:48 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:f342af9c1975029e2a1d1f1c86940ccba203351a1be598debef8db9a6858f148`  
+		Last Modified: Tue, 08 Dec 2026 06:44:58 GMT  
+		Size: 33.9 KB (33879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.5-fpm-alpine3.24` - linux; riscv64
@@ -384856,7 +384856,7 @@ $ docker pull drupal@sha256:f1a51fa3e17ada325886b0f9d3d1dd9e7db1e150226cc536d926
 ## `drupal:11.5.0-rc1-php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:6de21306b48dc4d0f727b99cba2514c8b8f2c5236c0051496dd9f264ab7c7762
+$ docker pull drupal@sha256:6ee5fc0ae128ba64ad858d8166713e5c48bc67fd136be696feae5d86e7667f0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -385555,7 +385555,7 @@ $ docker pull drupal@sha256:8b9586c73fd11617362f89bdf7effbec3c4f6cf7628f2b65e3f5
 ### `drupal:11.5.0-rc1-php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3ece0dd2330104538cba250810ea593fdb7c77b5256c438bbd4331fae2b90a56
+$ docker pull drupal@sha256:d3f69afe83fc928a4ecb080f3883cc638024e45456d1d00d5f93f0278c091bbc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -385701,31 +385701,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:25b54e1d7e3d7f1f7aa209f74176b803125075543c3ede2ada5a85bdd5f7cc97
+$ docker pull drupal@sha256:4fc4ee038dbf09e0699a4c1c0178d1871d4d1688a309b346e38d9abe9f9a496e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6642769 bytes)**  
+-	Total Size: **6.6 MB (6644968 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be23aa4f3148cf0a5206b31ee72c3d62c43798f2a2c5c33d728fafcedba12fa1`
+-	Image ID: `sha256:df560248febd2194bfe7b0b6fb4b1f1a2ed275dfc2947c4359e157dccc513464`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:61269fd931868842f82cc89540ef72ca6e7048e70b5a8dce454301dff811fc13`  
-		Last Modified: Sat, 05 Dec 2026 04:06:43 GMT  
+	-	`sha256:178a0a61fcfd23196b3a26eb2daea259e4c3236e08613b2c8f4d17502a95eb3b`  
+		Last Modified: Tue, 08 Dec 2026 06:44:44 GMT  
 		Size: 6.6 MB (6611167 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c7ca8bfdc4b1c241cae5d8092851a8773603873538604ddf4c8f3b5e95e7c7e`  
-		Last Modified: Sat, 05 Dec 2026 04:06:43 GMT  
-		Size: 31.6 KB (31602 bytes)  
+	-	`sha256:34d64c3e19fa1c57cf99a1dc56e9af21e767a2b53218421ff3403a5f7b335c43`  
+		Last Modified: Tue, 08 Dec 2026 06:44:44 GMT  
+		Size: 33.8 KB (33801 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:11.5.0-rc1-php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:0a2e21c0afb61b79893a1d509807000178307163428aa87bdee14ac36661b0ca
+$ docker pull drupal@sha256:af1219f2cadf1978c2db022927921f500788dcb5bc3c6622696c80a30c87e594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -386428,7 +386428,7 @@ $ docker pull drupal@sha256:80559c37fa494fb42480074fdd9fcad7fdaba82ad11e867be735
 ### `drupal:11.5.0-rc1-php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57b279e555728b7a9fad8f7474773de401fbfa553727ed6e189879ec4dc265a1
+$ docker pull drupal@sha256:8543ee5e30166daaef33a764c974f15e63940f532129a5510eb67997b60b7a54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -386574,25 +386574,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11.5.0-rc1-php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9c3ed8e6f88d458d1433919e3c445b945604b8f4d9a91b36c483b4c3bc04ffcd
+$ docker pull drupal@sha256:e96c153285e2d6b21b6ec0907a010f4d642d0167628698e685982bd47c1e5972
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6975638 bytes)**  
+-	Total Size: **7.0 MB (6977837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:713c0c548442d3e9a53f060f37115445b37a6b367222517bd320cdaccbdb33e8`
+-	Image ID: `sha256:7021846be2a773934c6ed8219453af46e37f0e0978d1bf9b3b3aa46729201468`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1bc29a49a11f6330493348f7d3412d6ff104158340e232e502e9380ef9c0ce45`  
-		Last Modified: Sat, 05 Dec 2026 04:04:09 GMT  
+	-	`sha256:b56d442b0b95a7eee953138d9897ff82d1b1f528c8db706e74f87a3386145f10`  
+		Last Modified: Tue, 08 Dec 2026 06:43:46 GMT  
 		Size: 6.9 MB (6942766 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0a6c76953c1edb3264a19bdf4e239780821c8d9bdda307e0787ddf82bef3f86f`  
-		Last Modified: Sat, 05 Dec 2026 04:04:08 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:62b4dfa94de6cdc6fc08a56270393dba22425449d45e9372ad162d48bbb06a5b`  
+		Last Modified: Tue, 08 Dec 2026 06:43:45 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:11.5.0-rc1-php8.5-fpm-trixie` - linux; riscv64
@@ -386938,7 +386938,7 @@ $ docker pull drupal@sha256:90568e20044b931f32753b86e455b3eeeb0a196be7c7a04a7a7c
 ## `drupal:12.0-rc`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -387753,7 +387753,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0-rc` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -387927,25 +387927,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc` - linux; riscv64
@@ -388347,7 +388347,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0-rc-apache`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -389162,7 +389162,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0-rc-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -389336,25 +389336,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-apache` - linux; riscv64
@@ -389756,7 +389756,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0-rc-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:1688b4012d01925fa3fe13b08b50bee985d33266a7576dfe8d7adaf942fc860e
+$ docker pull drupal@sha256:cc8c6b482368e213e1cb85dff8eeba3092acdf52e31aab17bc8407a55a4f9b7b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -390567,7 +390567,7 @@ $ docker pull drupal@sha256:e7d4c859b0dc54c771076924c8fdd6adb24a15fd26654c5d5357
 ### `drupal:12.0-rc-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ead32f47a89ffd3256cef41c884f4072e075c774a3091ea5c60b44251c8d3a2c
+$ docker pull drupal@sha256:60ae8559b70a91fa5c2d240c1b642dae378c05f05f1397e4c2d49e5589d62dc4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -390741,31 +390741,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f553cbcc12739e96701baf1a168e9f64eae41e3f7f8809ea90e73ce6f5848096
+$ docker pull drupal@sha256:aa6ffce138de536f6ac8b58c84df226750e87cccae1dea25dc44547a3ef40120
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7173713 bytes)**  
+-	Total Size: **7.2 MB (7175910 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:174959e74de7602c28aa0454d81160f6b03b04f1efa3a3e1cf0a1eba6ea88852`
+-	Image ID: `sha256:92780b9fe72afabcb9e2c709cd206607255470deb79494a62a772f5dee0308e0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5bfb2ea4e1f8978e4433c4559ec03971fdc44ed9e3dcd2b7b2ae6c3dd5f2a596`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
+	-	`sha256:6c7b6667ec6adb59fc86b6ddd021d7fa433e6e29f1bd499e9d8d3c22a23c48f5`  
+		Last Modified: Tue, 08 Dec 2026 06:41:34 GMT  
 		Size: 7.1 MB (7134098 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f08df4042b23ad88e1c16eeed4300ce6e68246aac9242dc51bc35888c9ebf192`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
-		Size: 39.6 KB (39615 bytes)  
+	-	`sha256:4e461896b5e2c4015df69fc3ae92f06fd5b32da6ad664af3a364ca9902f5dcf5`  
+		Last Modified: Tue, 08 Dec 2026 06:41:34 GMT  
+		Size: 41.8 KB (41812 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:12.0-rc-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -391580,7 +391580,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0-rc-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -391754,25 +391754,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-apache-trixie` - linux; riscv64
@@ -392174,7 +392174,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0-rc-fpm`
 
 ```console
-$ docker pull drupal@sha256:0eac053ad5230a652442d2198deb6679f866100b76bf31e0458ce5d53e1ede99
+$ docker pull drupal@sha256:04aa18ee9fb0150be8c68de8a8e4ff521e5e7bb017f28f2e0d08a90906f59a0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -392877,7 +392877,7 @@ $ docker pull drupal@sha256:49c5dc582941f46706ecc28e2e935852550993e928def5c7d71d
 ### `drupal:12.0-rc-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c34162bf3fe0a1bf796464a0403719fe3ce60f0992b74473485c0bb66a8b14df
+$ docker pull drupal@sha256:0ab4afdc77bd9736fb2d63004a96f6a2990e1490efeebd812d0e652c98fe58f8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -393023,25 +393023,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76ca9ec83bf31e2039a77d44fd51b5a59d2fc67aab85746bc1bd925db3431548
+$ docker pull drupal@sha256:5c3096537dfaa36e4b2bfe999669d8bbfe4885373127c5807778731bcc561279
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6969708 bytes)**  
+-	Total Size: **7.0 MB (6971907 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:72d7218819176262bd6b64dd789c907d25f1e49fdd518de355a02676b6167931`
+-	Image ID: `sha256:ca1cdc776f1b20a1da082c513ec7d950ca45f82584f74b900bf5a48a5ea15cf5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:14b466f10e4ccd847fde1d0dc51758633c4769be9b144b7a1b15ca9db48dcf2d`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
+	-	`sha256:5722f14212671616a0d8b9d61996b5c2138d887c26d6b01a701eaed1ff5f4475`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
 		Size: 6.9 MB (6936836 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:df9f0caaa24112892b5a3e382405d85704a0eb3ca7c4b4b45ed468e8f9e7baba`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:0e1f15a7d0ae3570e928674c702712cd0b552e1ba7cc9083c74f1609ace47482`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-fpm` - linux; riscv64
@@ -393387,7 +393387,7 @@ $ docker pull drupal@sha256:9948729fc30c848833d438ccf8e29b0636ba6d963c4676ed4998
 ## `drupal:12.0-rc-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:b772f13f6d8da07f8e7bb29b163a90393b26380d6564cb2cea16dfa4b0f160c7
+$ docker pull drupal@sha256:3e978567f5cf7b806f009989b3c473b381da8bc8a64f17fecc136be34d796399
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -394268,7 +394268,7 @@ $ docker pull drupal@sha256:1961539564765e4259604dd9d3c36a1fbf99bd76571d2af0ac2a
 ### `drupal:12.0-rc-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:39796455dc2a5fac779a78ba6938026834a25d4ab988c6c9dca13c9761af86ca
+$ docker pull drupal@sha256:fd009a5fe414f86c975f63a21dbbd9de9e6401ea7e313b0e248a54c722022636
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -394416,25 +394416,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:29b5abd317e38005190c0b10c3689ba92decc95449518b54d574e587a92b21da
+$ docker pull drupal@sha256:2137daf899d41ebd43aa104e3c3d95298066222d4ba3553bd620c80fc0ac8090
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **401.0 KB (401040 bytes)**  
+-	Total Size: **403.2 KB (403239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:64e192f5353dcbfeb183b35dc44b3356fb0782f27feabb8a44221d19f2bcdd60`
+-	Image ID: `sha256:caa26a8551c4d81710f7c21faed4a2ee45a1d7172da6ea4afef9b02f26726aa0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:66466d34f935c942714a0f99615d31460445bec9475689b45d4bd064165b4b0f`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
+	-	`sha256:822946969f640ee370111e9dd3503a6b3102287bfd53d2e1d0ba82140c6d7961`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
 		Size: 369.4 KB (369359 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:56b65020f4e83482e4320c3386c8969cfce4ff2268363311c3f15f98099b6503`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:eab66ab3602bb85f96cda68143feb22eb97c237c0f14a7d836ecb644d1a287f8`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
+		Size: 33.9 KB (33880 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-fpm-alpine` - linux; riscv64
@@ -394784,7 +394784,7 @@ $ docker pull drupal@sha256:b1e62122e6e08c00dcf9fd796466081e137e587ec0a0544c9038
 ## `drupal:12.0-rc-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:174fe7d76b33acc6f872d67b019ecaefe985d18410f1309b28719309e25e2fa1
+$ docker pull drupal@sha256:daab0ce42f4b70c3bec1d3231c86472881769eff6fdd43fdbef46bb8e6307226
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -395665,7 +395665,7 @@ $ docker pull drupal@sha256:39560267cde04264b78a4b47f816ed745c48bbbc98269c989484
 ### `drupal:12.0-rc-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57474f600abcb7847d261f8b439cd2de2bb1b2512dd593b82ab07be8830d5ef6
+$ docker pull drupal@sha256:dccc9deaf7662e4cafd4d705b6db32ecdc750cb243b43893a0f28ae03d26ca7b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -395813,25 +395813,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:0f7d54caf6897fa161e9256a46b66244233d0dd088ac40dce22eb13f27653587
+$ docker pull drupal@sha256:41a1a612d034434c024daceeb1ad120f3ba776f645ff42f22469144e0a37ddba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **398.4 KB (398426 bytes)**  
+-	Total Size: **400.4 KB (400427 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ce36e9279b51a365e4f756a10e73b4b9aa1c1c67c82f49e1663578637cc559d`
+-	Image ID: `sha256:8a2bbe967d7b8477fcf10e8bb2059197cd5275941e1c7c26f04c730e440ca31c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:11d99cce1425a000de506884cdacb28c45f82994e5f869afd2d5114b3b7dcadb`  
-		Last Modified: Tue, 01 Dec 2026 00:59:02 GMT  
+	-	`sha256:9046fcad57fee5e11d5f3e763c4fbac3fb19a84b630b3c2f5a6ba61d8fd56fce`  
+		Last Modified: Tue, 08 Dec 2026 06:42:49 GMT  
 		Size: 368.1 KB (368097 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9e05712b9d0069c5bc98949a018df5419c3e8c5c6614cacf493afadd5dbbabd1`  
-		Last Modified: Tue, 01 Dec 2026 00:59:01 GMT  
-		Size: 30.3 KB (30329 bytes)  
+	-	`sha256:d3b7e81cd1327e39377326142728294985538101d251623b5a003e6d30cea78a`  
+		Last Modified: Tue, 08 Dec 2026 06:42:49 GMT  
+		Size: 32.3 KB (32330 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-fpm-alpine3.23` - linux; riscv64
@@ -396181,7 +396181,7 @@ $ docker pull drupal@sha256:8ef461523036ea98c360818655d8f5c28664e21c517163bab49c
 ## `drupal:12.0-rc-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:b772f13f6d8da07f8e7bb29b163a90393b26380d6564cb2cea16dfa4b0f160c7
+$ docker pull drupal@sha256:3e978567f5cf7b806f009989b3c473b381da8bc8a64f17fecc136be34d796399
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -397062,7 +397062,7 @@ $ docker pull drupal@sha256:1961539564765e4259604dd9d3c36a1fbf99bd76571d2af0ac2a
 ### `drupal:12.0-rc-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:39796455dc2a5fac779a78ba6938026834a25d4ab988c6c9dca13c9761af86ca
+$ docker pull drupal@sha256:fd009a5fe414f86c975f63a21dbbd9de9e6401ea7e313b0e248a54c722022636
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -397210,25 +397210,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:29b5abd317e38005190c0b10c3689ba92decc95449518b54d574e587a92b21da
+$ docker pull drupal@sha256:2137daf899d41ebd43aa104e3c3d95298066222d4ba3553bd620c80fc0ac8090
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **401.0 KB (401040 bytes)**  
+-	Total Size: **403.2 KB (403239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:64e192f5353dcbfeb183b35dc44b3356fb0782f27feabb8a44221d19f2bcdd60`
+-	Image ID: `sha256:caa26a8551c4d81710f7c21faed4a2ee45a1d7172da6ea4afef9b02f26726aa0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:66466d34f935c942714a0f99615d31460445bec9475689b45d4bd064165b4b0f`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
+	-	`sha256:822946969f640ee370111e9dd3503a6b3102287bfd53d2e1d0ba82140c6d7961`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
 		Size: 369.4 KB (369359 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:56b65020f4e83482e4320c3386c8969cfce4ff2268363311c3f15f98099b6503`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:eab66ab3602bb85f96cda68143feb22eb97c237c0f14a7d836ecb644d1a287f8`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
+		Size: 33.9 KB (33880 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-fpm-alpine3.24` - linux; riscv64
@@ -397578,7 +397578,7 @@ $ docker pull drupal@sha256:b1e62122e6e08c00dcf9fd796466081e137e587ec0a0544c9038
 ## `drupal:12.0-rc-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:fd20bb7924b54b0098ddaece89c56f0a2dc68bd4268c76e875b1ce8a31c3d430
+$ docker pull drupal@sha256:467c874c23575aa10b7c35adda965a77801c91d02f0edf9dd7e61cb9b1b1e003
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -398277,7 +398277,7 @@ $ docker pull drupal@sha256:4fc149eefc17fbc268714bb2cff0db5de2511b0e98d5528c0065
 ### `drupal:12.0-rc-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:251439afb7d45b8da6649733ec93c259def6a966f5ed552feeb37d9db0b71761
+$ docker pull drupal@sha256:377de39b7786bb2228bd075afcee20f43c5fa8ae4fb9c704918710befdc8a381
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -398423,31 +398423,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:ff17dc0015202e8e12743dcd5fd99409578b7d7bb560471cef602e7573205b07
+$ docker pull drupal@sha256:b9ca3c5b51eb7fac1dc0186da7a053a45261b9cdbacd20af537130391067efea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636838 bytes)**  
+-	Total Size: **6.6 MB (6639038 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:82f770f82cf6359195ff874be11c39766de3e7bee563896026718d97b86ace34`
+-	Image ID: `sha256:d718ee8b6b43230bed004bfec4e161413fb7439a1b7b151ef94ff12eb2234f4a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:18a02ac2c392b8bb01905bae6d9ddee5533afc4b6a07c62a1d2df8bd36612f4a`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
+	-	`sha256:1facfc228671b5542804c7cde40424065ff415b21b3d17a11f9c21e9712bffeb`  
+		Last Modified: Tue, 08 Dec 2026 06:42:12 GMT  
 		Size: 6.6 MB (6605237 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82a1ce734914243c5a21d304ce84b54406efe7e377f4786c2affbd1f2aab21f9`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
-		Size: 31.6 KB (31601 bytes)  
+	-	`sha256:5cda90f6eea93ac0719513287b6d5f0c05d63c4c9458b6d6b0a8a0daa8d67213`  
+		Last Modified: Tue, 08 Dec 2026 06:42:11 GMT  
+		Size: 33.8 KB (33801 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:12.0-rc-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:0eac053ad5230a652442d2198deb6679f866100b76bf31e0458ce5d53e1ede99
+$ docker pull drupal@sha256:04aa18ee9fb0150be8c68de8a8e4ff521e5e7bb017f28f2e0d08a90906f59a0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -399150,7 +399150,7 @@ $ docker pull drupal@sha256:49c5dc582941f46706ecc28e2e935852550993e928def5c7d71d
 ### `drupal:12.0-rc-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c34162bf3fe0a1bf796464a0403719fe3ce60f0992b74473485c0bb66a8b14df
+$ docker pull drupal@sha256:0ab4afdc77bd9736fb2d63004a96f6a2990e1490efeebd812d0e652c98fe58f8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -399296,25 +399296,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76ca9ec83bf31e2039a77d44fd51b5a59d2fc67aab85746bc1bd925db3431548
+$ docker pull drupal@sha256:5c3096537dfaa36e4b2bfe999669d8bbfe4885373127c5807778731bcc561279
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6969708 bytes)**  
+-	Total Size: **7.0 MB (6971907 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:72d7218819176262bd6b64dd789c907d25f1e49fdd518de355a02676b6167931`
+-	Image ID: `sha256:ca1cdc776f1b20a1da082c513ec7d950ca45f82584f74b900bf5a48a5ea15cf5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:14b466f10e4ccd847fde1d0dc51758633c4769be9b144b7a1b15ca9db48dcf2d`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
+	-	`sha256:5722f14212671616a0d8b9d61996b5c2138d887c26d6b01a701eaed1ff5f4475`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
 		Size: 6.9 MB (6936836 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:df9f0caaa24112892b5a3e382405d85704a0eb3ca7c4b4b45ed468e8f9e7baba`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:0e1f15a7d0ae3570e928674c702712cd0b552e1ba7cc9083c74f1609ace47482`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-fpm-trixie` - linux; riscv64
@@ -399660,7 +399660,7 @@ $ docker pull drupal@sha256:9948729fc30c848833d438ccf8e29b0636ba6d963c4676ed4998
 ## `drupal:12.0-rc-php8.5`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -400475,7 +400475,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0-rc-php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -400649,25 +400649,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-php8.5` - linux; riscv64
@@ -401069,7 +401069,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0-rc-php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -401884,7 +401884,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0-rc-php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -402058,25 +402058,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-php8.5-apache` - linux; riscv64
@@ -402478,7 +402478,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0-rc-php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:1688b4012d01925fa3fe13b08b50bee985d33266a7576dfe8d7adaf942fc860e
+$ docker pull drupal@sha256:cc8c6b482368e213e1cb85dff8eeba3092acdf52e31aab17bc8407a55a4f9b7b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -403289,7 +403289,7 @@ $ docker pull drupal@sha256:e7d4c859b0dc54c771076924c8fdd6adb24a15fd26654c5d5357
 ### `drupal:12.0-rc-php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ead32f47a89ffd3256cef41c884f4072e075c774a3091ea5c60b44251c8d3a2c
+$ docker pull drupal@sha256:60ae8559b70a91fa5c2d240c1b642dae378c05f05f1397e4c2d49e5589d62dc4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -403463,31 +403463,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f553cbcc12739e96701baf1a168e9f64eae41e3f7f8809ea90e73ce6f5848096
+$ docker pull drupal@sha256:aa6ffce138de536f6ac8b58c84df226750e87cccae1dea25dc44547a3ef40120
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7173713 bytes)**  
+-	Total Size: **7.2 MB (7175910 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:174959e74de7602c28aa0454d81160f6b03b04f1efa3a3e1cf0a1eba6ea88852`
+-	Image ID: `sha256:92780b9fe72afabcb9e2c709cd206607255470deb79494a62a772f5dee0308e0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5bfb2ea4e1f8978e4433c4559ec03971fdc44ed9e3dcd2b7b2ae6c3dd5f2a596`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
+	-	`sha256:6c7b6667ec6adb59fc86b6ddd021d7fa433e6e29f1bd499e9d8d3c22a23c48f5`  
+		Last Modified: Tue, 08 Dec 2026 06:41:34 GMT  
 		Size: 7.1 MB (7134098 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f08df4042b23ad88e1c16eeed4300ce6e68246aac9242dc51bc35888c9ebf192`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
-		Size: 39.6 KB (39615 bytes)  
+	-	`sha256:4e461896b5e2c4015df69fc3ae92f06fd5b32da6ad664af3a364ca9902f5dcf5`  
+		Last Modified: Tue, 08 Dec 2026 06:41:34 GMT  
+		Size: 41.8 KB (41812 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:12.0-rc-php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -404302,7 +404302,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0-rc-php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -404476,25 +404476,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-php8.5-apache-trixie` - linux; riscv64
@@ -404896,7 +404896,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0-rc-php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:0eac053ad5230a652442d2198deb6679f866100b76bf31e0458ce5d53e1ede99
+$ docker pull drupal@sha256:04aa18ee9fb0150be8c68de8a8e4ff521e5e7bb017f28f2e0d08a90906f59a0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -405599,7 +405599,7 @@ $ docker pull drupal@sha256:49c5dc582941f46706ecc28e2e935852550993e928def5c7d71d
 ### `drupal:12.0-rc-php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c34162bf3fe0a1bf796464a0403719fe3ce60f0992b74473485c0bb66a8b14df
+$ docker pull drupal@sha256:0ab4afdc77bd9736fb2d63004a96f6a2990e1490efeebd812d0e652c98fe58f8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -405745,25 +405745,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76ca9ec83bf31e2039a77d44fd51b5a59d2fc67aab85746bc1bd925db3431548
+$ docker pull drupal@sha256:5c3096537dfaa36e4b2bfe999669d8bbfe4885373127c5807778731bcc561279
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6969708 bytes)**  
+-	Total Size: **7.0 MB (6971907 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:72d7218819176262bd6b64dd789c907d25f1e49fdd518de355a02676b6167931`
+-	Image ID: `sha256:ca1cdc776f1b20a1da082c513ec7d950ca45f82584f74b900bf5a48a5ea15cf5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:14b466f10e4ccd847fde1d0dc51758633c4769be9b144b7a1b15ca9db48dcf2d`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
+	-	`sha256:5722f14212671616a0d8b9d61996b5c2138d887c26d6b01a701eaed1ff5f4475`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
 		Size: 6.9 MB (6936836 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:df9f0caaa24112892b5a3e382405d85704a0eb3ca7c4b4b45ed468e8f9e7baba`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:0e1f15a7d0ae3570e928674c702712cd0b552e1ba7cc9083c74f1609ace47482`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-php8.5-fpm` - linux; riscv64
@@ -406109,7 +406109,7 @@ $ docker pull drupal@sha256:9948729fc30c848833d438ccf8e29b0636ba6d963c4676ed4998
 ## `drupal:12.0-rc-php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:b772f13f6d8da07f8e7bb29b163a90393b26380d6564cb2cea16dfa4b0f160c7
+$ docker pull drupal@sha256:3e978567f5cf7b806f009989b3c473b381da8bc8a64f17fecc136be34d796399
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -406990,7 +406990,7 @@ $ docker pull drupal@sha256:1961539564765e4259604dd9d3c36a1fbf99bd76571d2af0ac2a
 ### `drupal:12.0-rc-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:39796455dc2a5fac779a78ba6938026834a25d4ab988c6c9dca13c9761af86ca
+$ docker pull drupal@sha256:fd009a5fe414f86c975f63a21dbbd9de9e6401ea7e313b0e248a54c722022636
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -407138,25 +407138,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:29b5abd317e38005190c0b10c3689ba92decc95449518b54d574e587a92b21da
+$ docker pull drupal@sha256:2137daf899d41ebd43aa104e3c3d95298066222d4ba3553bd620c80fc0ac8090
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **401.0 KB (401040 bytes)**  
+-	Total Size: **403.2 KB (403239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:64e192f5353dcbfeb183b35dc44b3356fb0782f27feabb8a44221d19f2bcdd60`
+-	Image ID: `sha256:caa26a8551c4d81710f7c21faed4a2ee45a1d7172da6ea4afef9b02f26726aa0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:66466d34f935c942714a0f99615d31460445bec9475689b45d4bd064165b4b0f`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
+	-	`sha256:822946969f640ee370111e9dd3503a6b3102287bfd53d2e1d0ba82140c6d7961`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
 		Size: 369.4 KB (369359 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:56b65020f4e83482e4320c3386c8969cfce4ff2268363311c3f15f98099b6503`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:eab66ab3602bb85f96cda68143feb22eb97c237c0f14a7d836ecb644d1a287f8`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
+		Size: 33.9 KB (33880 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-php8.5-fpm-alpine` - linux; riscv64
@@ -407506,7 +407506,7 @@ $ docker pull drupal@sha256:b1e62122e6e08c00dcf9fd796466081e137e587ec0a0544c9038
 ## `drupal:12.0-rc-php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:174fe7d76b33acc6f872d67b019ecaefe985d18410f1309b28719309e25e2fa1
+$ docker pull drupal@sha256:daab0ce42f4b70c3bec1d3231c86472881769eff6fdd43fdbef46bb8e6307226
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -408387,7 +408387,7 @@ $ docker pull drupal@sha256:39560267cde04264b78a4b47f816ed745c48bbbc98269c989484
 ### `drupal:12.0-rc-php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57474f600abcb7847d261f8b439cd2de2bb1b2512dd593b82ab07be8830d5ef6
+$ docker pull drupal@sha256:dccc9deaf7662e4cafd4d705b6db32ecdc750cb243b43893a0f28ae03d26ca7b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -408535,25 +408535,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:0f7d54caf6897fa161e9256a46b66244233d0dd088ac40dce22eb13f27653587
+$ docker pull drupal@sha256:41a1a612d034434c024daceeb1ad120f3ba776f645ff42f22469144e0a37ddba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **398.4 KB (398426 bytes)**  
+-	Total Size: **400.4 KB (400427 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ce36e9279b51a365e4f756a10e73b4b9aa1c1c67c82f49e1663578637cc559d`
+-	Image ID: `sha256:8a2bbe967d7b8477fcf10e8bb2059197cd5275941e1c7c26f04c730e440ca31c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:11d99cce1425a000de506884cdacb28c45f82994e5f869afd2d5114b3b7dcadb`  
-		Last Modified: Tue, 01 Dec 2026 00:59:02 GMT  
+	-	`sha256:9046fcad57fee5e11d5f3e763c4fbac3fb19a84b630b3c2f5a6ba61d8fd56fce`  
+		Last Modified: Tue, 08 Dec 2026 06:42:49 GMT  
 		Size: 368.1 KB (368097 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9e05712b9d0069c5bc98949a018df5419c3e8c5c6614cacf493afadd5dbbabd1`  
-		Last Modified: Tue, 01 Dec 2026 00:59:01 GMT  
-		Size: 30.3 KB (30329 bytes)  
+	-	`sha256:d3b7e81cd1327e39377326142728294985538101d251623b5a003e6d30cea78a`  
+		Last Modified: Tue, 08 Dec 2026 06:42:49 GMT  
+		Size: 32.3 KB (32330 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-php8.5-fpm-alpine3.23` - linux; riscv64
@@ -408903,7 +408903,7 @@ $ docker pull drupal@sha256:8ef461523036ea98c360818655d8f5c28664e21c517163bab49c
 ## `drupal:12.0-rc-php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:b772f13f6d8da07f8e7bb29b163a90393b26380d6564cb2cea16dfa4b0f160c7
+$ docker pull drupal@sha256:3e978567f5cf7b806f009989b3c473b381da8bc8a64f17fecc136be34d796399
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -409784,7 +409784,7 @@ $ docker pull drupal@sha256:1961539564765e4259604dd9d3c36a1fbf99bd76571d2af0ac2a
 ### `drupal:12.0-rc-php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:39796455dc2a5fac779a78ba6938026834a25d4ab988c6c9dca13c9761af86ca
+$ docker pull drupal@sha256:fd009a5fe414f86c975f63a21dbbd9de9e6401ea7e313b0e248a54c722022636
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -409932,25 +409932,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:29b5abd317e38005190c0b10c3689ba92decc95449518b54d574e587a92b21da
+$ docker pull drupal@sha256:2137daf899d41ebd43aa104e3c3d95298066222d4ba3553bd620c80fc0ac8090
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **401.0 KB (401040 bytes)**  
+-	Total Size: **403.2 KB (403239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:64e192f5353dcbfeb183b35dc44b3356fb0782f27feabb8a44221d19f2bcdd60`
+-	Image ID: `sha256:caa26a8551c4d81710f7c21faed4a2ee45a1d7172da6ea4afef9b02f26726aa0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:66466d34f935c942714a0f99615d31460445bec9475689b45d4bd064165b4b0f`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
+	-	`sha256:822946969f640ee370111e9dd3503a6b3102287bfd53d2e1d0ba82140c6d7961`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
 		Size: 369.4 KB (369359 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:56b65020f4e83482e4320c3386c8969cfce4ff2268363311c3f15f98099b6503`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:eab66ab3602bb85f96cda68143feb22eb97c237c0f14a7d836ecb644d1a287f8`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
+		Size: 33.9 KB (33880 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-php8.5-fpm-alpine3.24` - linux; riscv64
@@ -410300,7 +410300,7 @@ $ docker pull drupal@sha256:b1e62122e6e08c00dcf9fd796466081e137e587ec0a0544c9038
 ## `drupal:12.0-rc-php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:fd20bb7924b54b0098ddaece89c56f0a2dc68bd4268c76e875b1ce8a31c3d430
+$ docker pull drupal@sha256:467c874c23575aa10b7c35adda965a77801c91d02f0edf9dd7e61cb9b1b1e003
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -410999,7 +410999,7 @@ $ docker pull drupal@sha256:4fc149eefc17fbc268714bb2cff0db5de2511b0e98d5528c0065
 ### `drupal:12.0-rc-php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:251439afb7d45b8da6649733ec93c259def6a966f5ed552feeb37d9db0b71761
+$ docker pull drupal@sha256:377de39b7786bb2228bd075afcee20f43c5fa8ae4fb9c704918710befdc8a381
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -411145,31 +411145,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:ff17dc0015202e8e12743dcd5fd99409578b7d7bb560471cef602e7573205b07
+$ docker pull drupal@sha256:b9ca3c5b51eb7fac1dc0186da7a053a45261b9cdbacd20af537130391067efea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636838 bytes)**  
+-	Total Size: **6.6 MB (6639038 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:82f770f82cf6359195ff874be11c39766de3e7bee563896026718d97b86ace34`
+-	Image ID: `sha256:d718ee8b6b43230bed004bfec4e161413fb7439a1b7b151ef94ff12eb2234f4a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:18a02ac2c392b8bb01905bae6d9ddee5533afc4b6a07c62a1d2df8bd36612f4a`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
+	-	`sha256:1facfc228671b5542804c7cde40424065ff415b21b3d17a11f9c21e9712bffeb`  
+		Last Modified: Tue, 08 Dec 2026 06:42:12 GMT  
 		Size: 6.6 MB (6605237 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82a1ce734914243c5a21d304ce84b54406efe7e377f4786c2affbd1f2aab21f9`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
-		Size: 31.6 KB (31601 bytes)  
+	-	`sha256:5cda90f6eea93ac0719513287b6d5f0c05d63c4c9458b6d6b0a8a0daa8d67213`  
+		Last Modified: Tue, 08 Dec 2026 06:42:11 GMT  
+		Size: 33.8 KB (33801 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:12.0-rc-php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:0eac053ad5230a652442d2198deb6679f866100b76bf31e0458ce5d53e1ede99
+$ docker pull drupal@sha256:04aa18ee9fb0150be8c68de8a8e4ff521e5e7bb017f28f2e0d08a90906f59a0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -411872,7 +411872,7 @@ $ docker pull drupal@sha256:49c5dc582941f46706ecc28e2e935852550993e928def5c7d71d
 ### `drupal:12.0-rc-php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c34162bf3fe0a1bf796464a0403719fe3ce60f0992b74473485c0bb66a8b14df
+$ docker pull drupal@sha256:0ab4afdc77bd9736fb2d63004a96f6a2990e1490efeebd812d0e652c98fe58f8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -412018,25 +412018,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0-rc-php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76ca9ec83bf31e2039a77d44fd51b5a59d2fc67aab85746bc1bd925db3431548
+$ docker pull drupal@sha256:5c3096537dfaa36e4b2bfe999669d8bbfe4885373127c5807778731bcc561279
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6969708 bytes)**  
+-	Total Size: **7.0 MB (6971907 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:72d7218819176262bd6b64dd789c907d25f1e49fdd518de355a02676b6167931`
+-	Image ID: `sha256:ca1cdc776f1b20a1da082c513ec7d950ca45f82584f74b900bf5a48a5ea15cf5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:14b466f10e4ccd847fde1d0dc51758633c4769be9b144b7a1b15ca9db48dcf2d`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
+	-	`sha256:5722f14212671616a0d8b9d61996b5c2138d887c26d6b01a701eaed1ff5f4475`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
 		Size: 6.9 MB (6936836 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:df9f0caaa24112892b5a3e382405d85704a0eb3ca7c4b4b45ed468e8f9e7baba`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:0e1f15a7d0ae3570e928674c702712cd0b552e1ba7cc9083c74f1609ace47482`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0-rc-php8.5-fpm-trixie` - linux; riscv64
@@ -412382,7 +412382,7 @@ $ docker pull drupal@sha256:9948729fc30c848833d438ccf8e29b0636ba6d963c4676ed4998
 ## `drupal:12.0.0-rc1`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -413197,7 +413197,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0.0-rc1` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -413371,25 +413371,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1` - linux; riscv64
@@ -413791,7 +413791,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0.0-rc1-apache`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -414606,7 +414606,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0.0-rc1-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -414780,25 +414780,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-apache` - linux; riscv64
@@ -415200,7 +415200,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0.0-rc1-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:1688b4012d01925fa3fe13b08b50bee985d33266a7576dfe8d7adaf942fc860e
+$ docker pull drupal@sha256:cc8c6b482368e213e1cb85dff8eeba3092acdf52e31aab17bc8407a55a4f9b7b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -416011,7 +416011,7 @@ $ docker pull drupal@sha256:e7d4c859b0dc54c771076924c8fdd6adb24a15fd26654c5d5357
 ### `drupal:12.0.0-rc1-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ead32f47a89ffd3256cef41c884f4072e075c774a3091ea5c60b44251c8d3a2c
+$ docker pull drupal@sha256:60ae8559b70a91fa5c2d240c1b642dae378c05f05f1397e4c2d49e5589d62dc4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -416185,31 +416185,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f553cbcc12739e96701baf1a168e9f64eae41e3f7f8809ea90e73ce6f5848096
+$ docker pull drupal@sha256:aa6ffce138de536f6ac8b58c84df226750e87cccae1dea25dc44547a3ef40120
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7173713 bytes)**  
+-	Total Size: **7.2 MB (7175910 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:174959e74de7602c28aa0454d81160f6b03b04f1efa3a3e1cf0a1eba6ea88852`
+-	Image ID: `sha256:92780b9fe72afabcb9e2c709cd206607255470deb79494a62a772f5dee0308e0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5bfb2ea4e1f8978e4433c4559ec03971fdc44ed9e3dcd2b7b2ae6c3dd5f2a596`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
+	-	`sha256:6c7b6667ec6adb59fc86b6ddd021d7fa433e6e29f1bd499e9d8d3c22a23c48f5`  
+		Last Modified: Tue, 08 Dec 2026 06:41:34 GMT  
 		Size: 7.1 MB (7134098 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f08df4042b23ad88e1c16eeed4300ce6e68246aac9242dc51bc35888c9ebf192`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
-		Size: 39.6 KB (39615 bytes)  
+	-	`sha256:4e461896b5e2c4015df69fc3ae92f06fd5b32da6ad664af3a364ca9902f5dcf5`  
+		Last Modified: Tue, 08 Dec 2026 06:41:34 GMT  
+		Size: 41.8 KB (41812 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:12.0.0-rc1-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -417024,7 +417024,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0.0-rc1-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -417198,25 +417198,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-apache-trixie` - linux; riscv64
@@ -417618,7 +417618,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0.0-rc1-fpm`
 
 ```console
-$ docker pull drupal@sha256:0eac053ad5230a652442d2198deb6679f866100b76bf31e0458ce5d53e1ede99
+$ docker pull drupal@sha256:04aa18ee9fb0150be8c68de8a8e4ff521e5e7bb017f28f2e0d08a90906f59a0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -418321,7 +418321,7 @@ $ docker pull drupal@sha256:49c5dc582941f46706ecc28e2e935852550993e928def5c7d71d
 ### `drupal:12.0.0-rc1-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c34162bf3fe0a1bf796464a0403719fe3ce60f0992b74473485c0bb66a8b14df
+$ docker pull drupal@sha256:0ab4afdc77bd9736fb2d63004a96f6a2990e1490efeebd812d0e652c98fe58f8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -418467,25 +418467,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76ca9ec83bf31e2039a77d44fd51b5a59d2fc67aab85746bc1bd925db3431548
+$ docker pull drupal@sha256:5c3096537dfaa36e4b2bfe999669d8bbfe4885373127c5807778731bcc561279
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6969708 bytes)**  
+-	Total Size: **7.0 MB (6971907 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:72d7218819176262bd6b64dd789c907d25f1e49fdd518de355a02676b6167931`
+-	Image ID: `sha256:ca1cdc776f1b20a1da082c513ec7d950ca45f82584f74b900bf5a48a5ea15cf5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:14b466f10e4ccd847fde1d0dc51758633c4769be9b144b7a1b15ca9db48dcf2d`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
+	-	`sha256:5722f14212671616a0d8b9d61996b5c2138d887c26d6b01a701eaed1ff5f4475`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
 		Size: 6.9 MB (6936836 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:df9f0caaa24112892b5a3e382405d85704a0eb3ca7c4b4b45ed468e8f9e7baba`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:0e1f15a7d0ae3570e928674c702712cd0b552e1ba7cc9083c74f1609ace47482`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-fpm` - linux; riscv64
@@ -418831,7 +418831,7 @@ $ docker pull drupal@sha256:9948729fc30c848833d438ccf8e29b0636ba6d963c4676ed4998
 ## `drupal:12.0.0-rc1-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:6a218f4f3d1ea4d5723dde0fbb42cc973ff960d9f54ee047f98f64087f7468e5
+$ docker pull drupal@sha256:91a3c7bf4a533cffc814ffd64998146aa2765680653ae134d1e24920d80304fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -419542,7 +419542,7 @@ $ docker pull drupal@sha256:1961539564765e4259604dd9d3c36a1fbf99bd76571d2af0ac2a
 ### `drupal:12.0.0-rc1-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:39796455dc2a5fac779a78ba6938026834a25d4ab988c6c9dca13c9761af86ca
+$ docker pull drupal@sha256:fd009a5fe414f86c975f63a21dbbd9de9e6401ea7e313b0e248a54c722022636
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -419690,25 +419690,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:29b5abd317e38005190c0b10c3689ba92decc95449518b54d574e587a92b21da
+$ docker pull drupal@sha256:2137daf899d41ebd43aa104e3c3d95298066222d4ba3553bd620c80fc0ac8090
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **401.0 KB (401040 bytes)**  
+-	Total Size: **403.2 KB (403239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:64e192f5353dcbfeb183b35dc44b3356fb0782f27feabb8a44221d19f2bcdd60`
+-	Image ID: `sha256:caa26a8551c4d81710f7c21faed4a2ee45a1d7172da6ea4afef9b02f26726aa0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:66466d34f935c942714a0f99615d31460445bec9475689b45d4bd064165b4b0f`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
+	-	`sha256:822946969f640ee370111e9dd3503a6b3102287bfd53d2e1d0ba82140c6d7961`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
 		Size: 369.4 KB (369359 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:56b65020f4e83482e4320c3386c8969cfce4ff2268363311c3f15f98099b6503`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:eab66ab3602bb85f96cda68143feb22eb97c237c0f14a7d836ecb644d1a287f8`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
+		Size: 33.9 KB (33880 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-fpm-alpine` - linux; riscv64
@@ -420058,7 +420058,7 @@ $ docker pull drupal@sha256:b1e62122e6e08c00dcf9fd796466081e137e587ec0a0544c9038
 ## `drupal:12.0.0-rc1-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:d664058256fc9c74742f2a741f798e9229fb365b61e648619ac3ce29ae9fd827
+$ docker pull drupal@sha256:e1feea2161b66a5d4b11567d9f9d6a5ce341417589dcb605c78712caa3cd2450
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -420769,7 +420769,7 @@ $ docker pull drupal@sha256:39560267cde04264b78a4b47f816ed745c48bbbc98269c989484
 ### `drupal:12.0.0-rc1-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57474f600abcb7847d261f8b439cd2de2bb1b2512dd593b82ab07be8830d5ef6
+$ docker pull drupal@sha256:dccc9deaf7662e4cafd4d705b6db32ecdc750cb243b43893a0f28ae03d26ca7b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -420917,25 +420917,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:0f7d54caf6897fa161e9256a46b66244233d0dd088ac40dce22eb13f27653587
+$ docker pull drupal@sha256:41a1a612d034434c024daceeb1ad120f3ba776f645ff42f22469144e0a37ddba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **398.4 KB (398426 bytes)**  
+-	Total Size: **400.4 KB (400427 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ce36e9279b51a365e4f756a10e73b4b9aa1c1c67c82f49e1663578637cc559d`
+-	Image ID: `sha256:8a2bbe967d7b8477fcf10e8bb2059197cd5275941e1c7c26f04c730e440ca31c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:11d99cce1425a000de506884cdacb28c45f82994e5f869afd2d5114b3b7dcadb`  
-		Last Modified: Tue, 01 Dec 2026 00:59:02 GMT  
+	-	`sha256:9046fcad57fee5e11d5f3e763c4fbac3fb19a84b630b3c2f5a6ba61d8fd56fce`  
+		Last Modified: Tue, 08 Dec 2026 06:42:49 GMT  
 		Size: 368.1 KB (368097 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9e05712b9d0069c5bc98949a018df5419c3e8c5c6614cacf493afadd5dbbabd1`  
-		Last Modified: Tue, 01 Dec 2026 00:59:01 GMT  
-		Size: 30.3 KB (30329 bytes)  
+	-	`sha256:d3b7e81cd1327e39377326142728294985538101d251623b5a003e6d30cea78a`  
+		Last Modified: Tue, 08 Dec 2026 06:42:49 GMT  
+		Size: 32.3 KB (32330 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-fpm-alpine3.23` - linux; riscv64
@@ -421285,7 +421285,7 @@ $ docker pull drupal@sha256:8ef461523036ea98c360818655d8f5c28664e21c517163bab49c
 ## `drupal:12.0.0-rc1-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:6a218f4f3d1ea4d5723dde0fbb42cc973ff960d9f54ee047f98f64087f7468e5
+$ docker pull drupal@sha256:91a3c7bf4a533cffc814ffd64998146aa2765680653ae134d1e24920d80304fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -421996,7 +421996,7 @@ $ docker pull drupal@sha256:1961539564765e4259604dd9d3c36a1fbf99bd76571d2af0ac2a
 ### `drupal:12.0.0-rc1-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:39796455dc2a5fac779a78ba6938026834a25d4ab988c6c9dca13c9761af86ca
+$ docker pull drupal@sha256:fd009a5fe414f86c975f63a21dbbd9de9e6401ea7e313b0e248a54c722022636
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -422144,25 +422144,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:29b5abd317e38005190c0b10c3689ba92decc95449518b54d574e587a92b21da
+$ docker pull drupal@sha256:2137daf899d41ebd43aa104e3c3d95298066222d4ba3553bd620c80fc0ac8090
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **401.0 KB (401040 bytes)**  
+-	Total Size: **403.2 KB (403239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:64e192f5353dcbfeb183b35dc44b3356fb0782f27feabb8a44221d19f2bcdd60`
+-	Image ID: `sha256:caa26a8551c4d81710f7c21faed4a2ee45a1d7172da6ea4afef9b02f26726aa0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:66466d34f935c942714a0f99615d31460445bec9475689b45d4bd064165b4b0f`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
+	-	`sha256:822946969f640ee370111e9dd3503a6b3102287bfd53d2e1d0ba82140c6d7961`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
 		Size: 369.4 KB (369359 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:56b65020f4e83482e4320c3386c8969cfce4ff2268363311c3f15f98099b6503`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:eab66ab3602bb85f96cda68143feb22eb97c237c0f14a7d836ecb644d1a287f8`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
+		Size: 33.9 KB (33880 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-fpm-alpine3.24` - linux; riscv64
@@ -422512,7 +422512,7 @@ $ docker pull drupal@sha256:b1e62122e6e08c00dcf9fd796466081e137e587ec0a0544c9038
 ## `drupal:12.0.0-rc1-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:fd20bb7924b54b0098ddaece89c56f0a2dc68bd4268c76e875b1ce8a31c3d430
+$ docker pull drupal@sha256:467c874c23575aa10b7c35adda965a77801c91d02f0edf9dd7e61cb9b1b1e003
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -423211,7 +423211,7 @@ $ docker pull drupal@sha256:4fc149eefc17fbc268714bb2cff0db5de2511b0e98d5528c0065
 ### `drupal:12.0.0-rc1-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:251439afb7d45b8da6649733ec93c259def6a966f5ed552feeb37d9db0b71761
+$ docker pull drupal@sha256:377de39b7786bb2228bd075afcee20f43c5fa8ae4fb9c704918710befdc8a381
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -423357,31 +423357,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:ff17dc0015202e8e12743dcd5fd99409578b7d7bb560471cef602e7573205b07
+$ docker pull drupal@sha256:b9ca3c5b51eb7fac1dc0186da7a053a45261b9cdbacd20af537130391067efea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636838 bytes)**  
+-	Total Size: **6.6 MB (6639038 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:82f770f82cf6359195ff874be11c39766de3e7bee563896026718d97b86ace34`
+-	Image ID: `sha256:d718ee8b6b43230bed004bfec4e161413fb7439a1b7b151ef94ff12eb2234f4a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:18a02ac2c392b8bb01905bae6d9ddee5533afc4b6a07c62a1d2df8bd36612f4a`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
+	-	`sha256:1facfc228671b5542804c7cde40424065ff415b21b3d17a11f9c21e9712bffeb`  
+		Last Modified: Tue, 08 Dec 2026 06:42:12 GMT  
 		Size: 6.6 MB (6605237 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82a1ce734914243c5a21d304ce84b54406efe7e377f4786c2affbd1f2aab21f9`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
-		Size: 31.6 KB (31601 bytes)  
+	-	`sha256:5cda90f6eea93ac0719513287b6d5f0c05d63c4c9458b6d6b0a8a0daa8d67213`  
+		Last Modified: Tue, 08 Dec 2026 06:42:11 GMT  
+		Size: 33.8 KB (33801 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:12.0.0-rc1-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:0eac053ad5230a652442d2198deb6679f866100b76bf31e0458ce5d53e1ede99
+$ docker pull drupal@sha256:04aa18ee9fb0150be8c68de8a8e4ff521e5e7bb017f28f2e0d08a90906f59a0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -424084,7 +424084,7 @@ $ docker pull drupal@sha256:49c5dc582941f46706ecc28e2e935852550993e928def5c7d71d
 ### `drupal:12.0.0-rc1-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c34162bf3fe0a1bf796464a0403719fe3ce60f0992b74473485c0bb66a8b14df
+$ docker pull drupal@sha256:0ab4afdc77bd9736fb2d63004a96f6a2990e1490efeebd812d0e652c98fe58f8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -424230,25 +424230,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76ca9ec83bf31e2039a77d44fd51b5a59d2fc67aab85746bc1bd925db3431548
+$ docker pull drupal@sha256:5c3096537dfaa36e4b2bfe999669d8bbfe4885373127c5807778731bcc561279
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6969708 bytes)**  
+-	Total Size: **7.0 MB (6971907 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:72d7218819176262bd6b64dd789c907d25f1e49fdd518de355a02676b6167931`
+-	Image ID: `sha256:ca1cdc776f1b20a1da082c513ec7d950ca45f82584f74b900bf5a48a5ea15cf5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:14b466f10e4ccd847fde1d0dc51758633c4769be9b144b7a1b15ca9db48dcf2d`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
+	-	`sha256:5722f14212671616a0d8b9d61996b5c2138d887c26d6b01a701eaed1ff5f4475`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
 		Size: 6.9 MB (6936836 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:df9f0caaa24112892b5a3e382405d85704a0eb3ca7c4b4b45ed468e8f9e7baba`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:0e1f15a7d0ae3570e928674c702712cd0b552e1ba7cc9083c74f1609ace47482`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-fpm-trixie` - linux; riscv64
@@ -424594,7 +424594,7 @@ $ docker pull drupal@sha256:9948729fc30c848833d438ccf8e29b0636ba6d963c4676ed4998
 ## `drupal:12.0.0-rc1-php8.5`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -425409,7 +425409,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0.0-rc1-php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -425583,25 +425583,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-php8.5` - linux; riscv64
@@ -426003,7 +426003,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0.0-rc1-php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -426818,7 +426818,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0.0-rc1-php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -426992,25 +426992,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-php8.5-apache` - linux; riscv64
@@ -427412,7 +427412,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0.0-rc1-php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:1688b4012d01925fa3fe13b08b50bee985d33266a7576dfe8d7adaf942fc860e
+$ docker pull drupal@sha256:cc8c6b482368e213e1cb85dff8eeba3092acdf52e31aab17bc8407a55a4f9b7b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -428223,7 +428223,7 @@ $ docker pull drupal@sha256:e7d4c859b0dc54c771076924c8fdd6adb24a15fd26654c5d5357
 ### `drupal:12.0.0-rc1-php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ead32f47a89ffd3256cef41c884f4072e075c774a3091ea5c60b44251c8d3a2c
+$ docker pull drupal@sha256:60ae8559b70a91fa5c2d240c1b642dae378c05f05f1397e4c2d49e5589d62dc4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -428397,31 +428397,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f553cbcc12739e96701baf1a168e9f64eae41e3f7f8809ea90e73ce6f5848096
+$ docker pull drupal@sha256:aa6ffce138de536f6ac8b58c84df226750e87cccae1dea25dc44547a3ef40120
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7173713 bytes)**  
+-	Total Size: **7.2 MB (7175910 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:174959e74de7602c28aa0454d81160f6b03b04f1efa3a3e1cf0a1eba6ea88852`
+-	Image ID: `sha256:92780b9fe72afabcb9e2c709cd206607255470deb79494a62a772f5dee0308e0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5bfb2ea4e1f8978e4433c4559ec03971fdc44ed9e3dcd2b7b2ae6c3dd5f2a596`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
+	-	`sha256:6c7b6667ec6adb59fc86b6ddd021d7fa433e6e29f1bd499e9d8d3c22a23c48f5`  
+		Last Modified: Tue, 08 Dec 2026 06:41:34 GMT  
 		Size: 7.1 MB (7134098 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f08df4042b23ad88e1c16eeed4300ce6e68246aac9242dc51bc35888c9ebf192`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
-		Size: 39.6 KB (39615 bytes)  
+	-	`sha256:4e461896b5e2c4015df69fc3ae92f06fd5b32da6ad664af3a364ca9902f5dcf5`  
+		Last Modified: Tue, 08 Dec 2026 06:41:34 GMT  
+		Size: 41.8 KB (41812 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:12.0.0-rc1-php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:7a5ecae23a64da04f507d114f91aaa1dae12968b52aa6cdd14bbd0aaea13357f
+$ docker pull drupal@sha256:1d6c9d0cfe9006f5a346109307243efddd873e1cf00d44824e1a6c0370788ca1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -429236,7 +429236,7 @@ $ docker pull drupal@sha256:9d6851a0ff5840243df425c032f365ef3c2ba08e2ab0a7cd3bc5
 ### `drupal:12.0.0-rc1-php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:3b9561d10b94a8c19146a2bf0a53ea8b9209a405751eebd0eea62da35f12cd9d
+$ docker pull drupal@sha256:2031784520dcb69bbfe59c8fd38811fc1e63fbf7f388ff6145fa5d46ea38ae50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -429410,25 +429410,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:4e91f75f1fb6aa8994993e76899cfedce3ee29c3f6d6c21ae836860c247d329f
+$ docker pull drupal@sha256:9f219a7172399e02854ad79c505e52986647beac226d5de49a8409228add71fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7509980 bytes)**  
+-	Total Size: **7.5 MB (7512179 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f4a7161440383c8b55e30568858762aab051852a0fbfe4179cf9d3ed1cf7a98`
+-	Image ID: `sha256:979fed44422e4edfc138ad1487791b178ef15f0054a8de01a1e98b5c17af183d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3719698120f045c974a021369d7573fcdc148e68460af0e8e33dbccbd38d43fc`  
-		Last Modified: Tue, 01 Dec 2026 00:56:35 GMT  
+	-	`sha256:2aeb91766126a8288f35febc1ba406f976a899388744b6a28d0dfeacde465282`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
 		Size: 7.5 MB (7467814 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d58ef98601712c08b24297ae41527f4a6ee54c800874bd201458527b603a756`  
-		Last Modified: Tue, 01 Dec 2026 00:56:34 GMT  
-		Size: 42.2 KB (42166 bytes)  
+	-	`sha256:435ca0b11ca7c173ed84c2a40632df74c6ea6b3d7044ea85b7166732fc482b9b`  
+		Last Modified: Tue, 08 Dec 2026 06:40:45 GMT  
+		Size: 44.4 KB (44365 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-php8.5-apache-trixie` - linux; riscv64
@@ -429830,7 +429830,7 @@ $ docker pull drupal@sha256:b1ddeb883034186f1c58f0c39bdde0f294e891591968ea4b8340
 ## `drupal:12.0.0-rc1-php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:0eac053ad5230a652442d2198deb6679f866100b76bf31e0458ce5d53e1ede99
+$ docker pull drupal@sha256:04aa18ee9fb0150be8c68de8a8e4ff521e5e7bb017f28f2e0d08a90906f59a0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -430533,7 +430533,7 @@ $ docker pull drupal@sha256:49c5dc582941f46706ecc28e2e935852550993e928def5c7d71d
 ### `drupal:12.0.0-rc1-php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c34162bf3fe0a1bf796464a0403719fe3ce60f0992b74473485c0bb66a8b14df
+$ docker pull drupal@sha256:0ab4afdc77bd9736fb2d63004a96f6a2990e1490efeebd812d0e652c98fe58f8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -430679,25 +430679,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76ca9ec83bf31e2039a77d44fd51b5a59d2fc67aab85746bc1bd925db3431548
+$ docker pull drupal@sha256:5c3096537dfaa36e4b2bfe999669d8bbfe4885373127c5807778731bcc561279
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6969708 bytes)**  
+-	Total Size: **7.0 MB (6971907 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:72d7218819176262bd6b64dd789c907d25f1e49fdd518de355a02676b6167931`
+-	Image ID: `sha256:ca1cdc776f1b20a1da082c513ec7d950ca45f82584f74b900bf5a48a5ea15cf5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:14b466f10e4ccd847fde1d0dc51758633c4769be9b144b7a1b15ca9db48dcf2d`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
+	-	`sha256:5722f14212671616a0d8b9d61996b5c2138d887c26d6b01a701eaed1ff5f4475`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
 		Size: 6.9 MB (6936836 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:df9f0caaa24112892b5a3e382405d85704a0eb3ca7c4b4b45ed468e8f9e7baba`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:0e1f15a7d0ae3570e928674c702712cd0b552e1ba7cc9083c74f1609ace47482`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-php8.5-fpm` - linux; riscv64
@@ -431043,7 +431043,7 @@ $ docker pull drupal@sha256:9948729fc30c848833d438ccf8e29b0636ba6d963c4676ed4998
 ## `drupal:12.0.0-rc1-php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:6a218f4f3d1ea4d5723dde0fbb42cc973ff960d9f54ee047f98f64087f7468e5
+$ docker pull drupal@sha256:91a3c7bf4a533cffc814ffd64998146aa2765680653ae134d1e24920d80304fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -431754,7 +431754,7 @@ $ docker pull drupal@sha256:1961539564765e4259604dd9d3c36a1fbf99bd76571d2af0ac2a
 ### `drupal:12.0.0-rc1-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:39796455dc2a5fac779a78ba6938026834a25d4ab988c6c9dca13c9761af86ca
+$ docker pull drupal@sha256:fd009a5fe414f86c975f63a21dbbd9de9e6401ea7e313b0e248a54c722022636
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -431902,25 +431902,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:29b5abd317e38005190c0b10c3689ba92decc95449518b54d574e587a92b21da
+$ docker pull drupal@sha256:2137daf899d41ebd43aa104e3c3d95298066222d4ba3553bd620c80fc0ac8090
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **401.0 KB (401040 bytes)**  
+-	Total Size: **403.2 KB (403239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:64e192f5353dcbfeb183b35dc44b3356fb0782f27feabb8a44221d19f2bcdd60`
+-	Image ID: `sha256:caa26a8551c4d81710f7c21faed4a2ee45a1d7172da6ea4afef9b02f26726aa0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:66466d34f935c942714a0f99615d31460445bec9475689b45d4bd064165b4b0f`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
+	-	`sha256:822946969f640ee370111e9dd3503a6b3102287bfd53d2e1d0ba82140c6d7961`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
 		Size: 369.4 KB (369359 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:56b65020f4e83482e4320c3386c8969cfce4ff2268363311c3f15f98099b6503`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:eab66ab3602bb85f96cda68143feb22eb97c237c0f14a7d836ecb644d1a287f8`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
+		Size: 33.9 KB (33880 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-php8.5-fpm-alpine` - linux; riscv64
@@ -432270,7 +432270,7 @@ $ docker pull drupal@sha256:b1e62122e6e08c00dcf9fd796466081e137e587ec0a0544c9038
 ## `drupal:12.0.0-rc1-php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:d664058256fc9c74742f2a741f798e9229fb365b61e648619ac3ce29ae9fd827
+$ docker pull drupal@sha256:e1feea2161b66a5d4b11567d9f9d6a5ce341417589dcb605c78712caa3cd2450
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -432981,7 +432981,7 @@ $ docker pull drupal@sha256:39560267cde04264b78a4b47f816ed745c48bbbc98269c989484
 ### `drupal:12.0.0-rc1-php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:57474f600abcb7847d261f8b439cd2de2bb1b2512dd593b82ab07be8830d5ef6
+$ docker pull drupal@sha256:dccc9deaf7662e4cafd4d705b6db32ecdc750cb243b43893a0f28ae03d26ca7b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -433129,25 +433129,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:0f7d54caf6897fa161e9256a46b66244233d0dd088ac40dce22eb13f27653587
+$ docker pull drupal@sha256:41a1a612d034434c024daceeb1ad120f3ba776f645ff42f22469144e0a37ddba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **398.4 KB (398426 bytes)**  
+-	Total Size: **400.4 KB (400427 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ce36e9279b51a365e4f756a10e73b4b9aa1c1c67c82f49e1663578637cc559d`
+-	Image ID: `sha256:8a2bbe967d7b8477fcf10e8bb2059197cd5275941e1c7c26f04c730e440ca31c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:11d99cce1425a000de506884cdacb28c45f82994e5f869afd2d5114b3b7dcadb`  
-		Last Modified: Tue, 01 Dec 2026 00:59:02 GMT  
+	-	`sha256:9046fcad57fee5e11d5f3e763c4fbac3fb19a84b630b3c2f5a6ba61d8fd56fce`  
+		Last Modified: Tue, 08 Dec 2026 06:42:49 GMT  
 		Size: 368.1 KB (368097 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9e05712b9d0069c5bc98949a018df5419c3e8c5c6614cacf493afadd5dbbabd1`  
-		Last Modified: Tue, 01 Dec 2026 00:59:01 GMT  
-		Size: 30.3 KB (30329 bytes)  
+	-	`sha256:d3b7e81cd1327e39377326142728294985538101d251623b5a003e6d30cea78a`  
+		Last Modified: Tue, 08 Dec 2026 06:42:49 GMT  
+		Size: 32.3 KB (32330 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-php8.5-fpm-alpine3.23` - linux; riscv64
@@ -433497,7 +433497,7 @@ $ docker pull drupal@sha256:8ef461523036ea98c360818655d8f5c28664e21c517163bab49c
 ## `drupal:12.0.0-rc1-php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:6a218f4f3d1ea4d5723dde0fbb42cc973ff960d9f54ee047f98f64087f7468e5
+$ docker pull drupal@sha256:91a3c7bf4a533cffc814ffd64998146aa2765680653ae134d1e24920d80304fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -434208,7 +434208,7 @@ $ docker pull drupal@sha256:1961539564765e4259604dd9d3c36a1fbf99bd76571d2af0ac2a
 ### `drupal:12.0.0-rc1-php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:39796455dc2a5fac779a78ba6938026834a25d4ab988c6c9dca13c9761af86ca
+$ docker pull drupal@sha256:fd009a5fe414f86c975f63a21dbbd9de9e6401ea7e313b0e248a54c722022636
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -434356,25 +434356,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:29b5abd317e38005190c0b10c3689ba92decc95449518b54d574e587a92b21da
+$ docker pull drupal@sha256:2137daf899d41ebd43aa104e3c3d95298066222d4ba3553bd620c80fc0ac8090
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **401.0 KB (401040 bytes)**  
+-	Total Size: **403.2 KB (403239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:64e192f5353dcbfeb183b35dc44b3356fb0782f27feabb8a44221d19f2bcdd60`
+-	Image ID: `sha256:caa26a8551c4d81710f7c21faed4a2ee45a1d7172da6ea4afef9b02f26726aa0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:66466d34f935c942714a0f99615d31460445bec9475689b45d4bd064165b4b0f`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
+	-	`sha256:822946969f640ee370111e9dd3503a6b3102287bfd53d2e1d0ba82140c6d7961`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
 		Size: 369.4 KB (369359 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:56b65020f4e83482e4320c3386c8969cfce4ff2268363311c3f15f98099b6503`  
-		Last Modified: Tue, 01 Dec 2026 00:58:57 GMT  
-		Size: 31.7 KB (31681 bytes)  
+	-	`sha256:eab66ab3602bb85f96cda68143feb22eb97c237c0f14a7d836ecb644d1a287f8`  
+		Last Modified: Tue, 08 Dec 2026 06:42:13 GMT  
+		Size: 33.9 KB (33880 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-php8.5-fpm-alpine3.24` - linux; riscv64
@@ -434724,7 +434724,7 @@ $ docker pull drupal@sha256:b1e62122e6e08c00dcf9fd796466081e137e587ec0a0544c9038
 ## `drupal:12.0.0-rc1-php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:fd20bb7924b54b0098ddaece89c56f0a2dc68bd4268c76e875b1ce8a31c3d430
+$ docker pull drupal@sha256:467c874c23575aa10b7c35adda965a77801c91d02f0edf9dd7e61cb9b1b1e003
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -435423,7 +435423,7 @@ $ docker pull drupal@sha256:4fc149eefc17fbc268714bb2cff0db5de2511b0e98d5528c0065
 ### `drupal:12.0.0-rc1-php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:251439afb7d45b8da6649733ec93c259def6a966f5ed552feeb37d9db0b71761
+$ docker pull drupal@sha256:377de39b7786bb2228bd075afcee20f43c5fa8ae4fb9c704918710befdc8a381
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -435569,31 +435569,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:ff17dc0015202e8e12743dcd5fd99409578b7d7bb560471cef602e7573205b07
+$ docker pull drupal@sha256:b9ca3c5b51eb7fac1dc0186da7a053a45261b9cdbacd20af537130391067efea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636838 bytes)**  
+-	Total Size: **6.6 MB (6639038 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:82f770f82cf6359195ff874be11c39766de3e7bee563896026718d97b86ace34`
+-	Image ID: `sha256:d718ee8b6b43230bed004bfec4e161413fb7439a1b7b151ef94ff12eb2234f4a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:18a02ac2c392b8bb01905bae6d9ddee5533afc4b6a07c62a1d2df8bd36612f4a`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
+	-	`sha256:1facfc228671b5542804c7cde40424065ff415b21b3d17a11f9c21e9712bffeb`  
+		Last Modified: Tue, 08 Dec 2026 06:42:12 GMT  
 		Size: 6.6 MB (6605237 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82a1ce734914243c5a21d304ce84b54406efe7e377f4786c2affbd1f2aab21f9`  
-		Last Modified: Tue, 01 Dec 2026 00:58:04 GMT  
-		Size: 31.6 KB (31601 bytes)  
+	-	`sha256:5cda90f6eea93ac0719513287b6d5f0c05d63c4c9458b6d6b0a8a0daa8d67213`  
+		Last Modified: Tue, 08 Dec 2026 06:42:11 GMT  
+		Size: 33.8 KB (33801 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:12.0.0-rc1-php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:0eac053ad5230a652442d2198deb6679f866100b76bf31e0458ce5d53e1ede99
+$ docker pull drupal@sha256:04aa18ee9fb0150be8c68de8a8e4ff521e5e7bb017f28f2e0d08a90906f59a0b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -436296,7 +436296,7 @@ $ docker pull drupal@sha256:49c5dc582941f46706ecc28e2e935852550993e928def5c7d71d
 ### `drupal:12.0.0-rc1-php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:c34162bf3fe0a1bf796464a0403719fe3ce60f0992b74473485c0bb66a8b14df
+$ docker pull drupal@sha256:0ab4afdc77bd9736fb2d63004a96f6a2990e1490efeebd812d0e652c98fe58f8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -436442,25 +436442,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:12.0.0-rc1-php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:76ca9ec83bf31e2039a77d44fd51b5a59d2fc67aab85746bc1bd925db3431548
+$ docker pull drupal@sha256:5c3096537dfaa36e4b2bfe999669d8bbfe4885373127c5807778731bcc561279
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6969708 bytes)**  
+-	Total Size: **7.0 MB (6971907 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:72d7218819176262bd6b64dd789c907d25f1e49fdd518de355a02676b6167931`
+-	Image ID: `sha256:ca1cdc776f1b20a1da082c513ec7d950ca45f82584f74b900bf5a48a5ea15cf5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:14b466f10e4ccd847fde1d0dc51758633c4769be9b144b7a1b15ca9db48dcf2d`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
+	-	`sha256:5722f14212671616a0d8b9d61996b5c2138d887c26d6b01a701eaed1ff5f4475`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
 		Size: 6.9 MB (6936836 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:df9f0caaa24112892b5a3e382405d85704a0eb3ca7c4b4b45ed468e8f9e7baba`  
-		Last Modified: Tue, 01 Dec 2026 00:56:36 GMT  
-		Size: 32.9 KB (32872 bytes)  
+	-	`sha256:0e1f15a7d0ae3570e928674c702712cd0b552e1ba7cc9083c74f1609ace47482`  
+		Last Modified: Tue, 08 Dec 2026 06:41:23 GMT  
+		Size: 35.1 KB (35071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:12.0.0-rc1-php8.5-fpm-trixie` - linux; riscv64
@@ -436806,7 +436806,7 @@ $ docker pull drupal@sha256:9948729fc30c848833d438ccf8e29b0636ba6d963c4676ed4998
 ## `drupal:apache`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -437621,7 +437621,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -437795,25 +437795,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:apache` - linux; riscv64
@@ -438215,7 +438215,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:a4cc19811614f2fea199fa8041f35d34a99511cce14953ad377e52be911f94f4
+$ docker pull drupal@sha256:cf6092b6af83abdb75181afdb6fbfb277d2e78ecc446c5e5c1d299fbc2d654fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -439026,7 +439026,7 @@ $ docker pull drupal@sha256:5741636fe4787c755fa3f10c4b8f5c370c6be920a2973300e707
 ### `drupal:apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2f7eebf687d833557057b997aaf9aaca6a5a0659941cd37d58c0aa717560a8a4
+$ docker pull drupal@sha256:2f49d5f9ee0aabfd39b5404c2e58c23db7b8c2ecb56f907f4206ad8a6e52a8a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -439200,31 +439200,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9353e2d4fb1846a3e6df81e3bfdf8dc73e026a717c4b4cfd135fb69b7fe5a201
+$ docker pull drupal@sha256:ad8f01c46e2cf31347942d4c7ec6d18ddcd34258552f6598f24f740944c6023f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7183334 bytes)**  
+-	Total Size: **7.2 MB (7183332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6eee431800141814d790c1f51f438f8c77bb583e41557aa35e4e6ed36c948c61`
+-	Image ID: `sha256:84caebebd220ad797e6a9fcbc923e6d3e076893b943531c142b4269f79b1cafd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d289fa3bd0894b4afdae9d9c820864c1b085735f6da1f2698b1cb040bd90923`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
+	-	`sha256:146e09f427ac7d1a8c48e0f29f57ec932e2172485f4825fe65f7283233dcbc05`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 7.1 MB (7140233 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b5d580b16f783d5bb0c16d4cce006b1b6c80929083ab880f84b0bd5c3286282`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
-		Size: 43.1 KB (43101 bytes)  
+	-	`sha256:010408ad721da693ce5a396e0285f49e19e9783d0f1bb6490546c01b5173cbbc`  
+		Last Modified: Tue, 08 Dec 2026 06:49:56 GMT  
+		Size: 43.1 KB (43099 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -440039,7 +440039,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -440213,25 +440213,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:apache-trixie` - linux; riscv64
@@ -440633,7 +440633,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:fpm`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -441336,7 +441336,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -441482,24 +441482,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -441846,7 +441846,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -442727,7 +442727,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -442875,25 +442875,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:fpm-alpine` - linux; riscv64
@@ -443243,7 +443243,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:eb3468b52885ca1fce80d439f315fde1076a783934e6096f877876b531c14e12
+$ docker pull drupal@sha256:4c3a180e9381e55a59f82e4c672ee384d10cf41ce2db6082bf2b160e8cce9c52
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -444124,7 +444124,7 @@ $ docker pull drupal@sha256:f7938145b805e9051418e7936a973a0425e6bb0118f30e76932a
 ### `drupal:fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8383908cb398f5f87eb263aa411a416b77938896d110bce6a342abd4c710ce7b
+$ docker pull drupal@sha256:297a9c0158a76c7d33ef9393468439b0a7b0fea50110f4aff405c55fc141cc85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -444272,25 +444272,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e3617a574906a6614597b9ec220a4d4ce270a46c234d562e51a14bf88fca2302
+$ docker pull drupal@sha256:78a052ae29bf4f13c01fea4460cdbb3577341252c5d28a8e3634edf2ef7de25a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **408.0 KB (408031 bytes)**  
+-	Total Size: **407.8 KB (407833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60474f82d48b62a04abb9f6a8f7e3ad78608193f26ec9710a9fca566051ff871`
+-	Image ID: `sha256:19bc17fc7aa880d2458e4522e916c3de8fe72776e86891d4507669e94d26492c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58c39332be7d06d7a0304681de4049a81582056b3d1fa1d2b26094657a5fddeb`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:1fc5bfc927f08b47987dd888504b5291645e3259ac4ab79b1bb3d048cd89cd41`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
 		Size: 374.2 KB (374224 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:90eb7279043e60165f7c1e481c59a97ff1a7a01bb2f45234d08838651f6317a6`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 33.8 KB (33807 bytes)  
+	-	`sha256:565da4993f7fd6a8e217ab6b8e517b04608d5395f26c90a7813e4a66f5422140`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
+		Size: 33.6 KB (33609 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:fpm-alpine3.23` - linux; riscv64
@@ -444640,7 +444640,7 @@ $ docker pull drupal@sha256:8e28bdf47f1b03f54c255cb5e0454d58b1f555c0dd6aa445c5aa
 ## `drupal:fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -445521,7 +445521,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -445669,25 +445669,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:fpm-alpine3.24` - linux; riscv64
@@ -446037,7 +446037,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:f376e4b408f755c58964f1f21bb7583d0b2e31ff20d489988280243c1596499d
+$ docker pull drupal@sha256:18386dac371ede4178f4e5abd785051cd082e3aa6148f346b23709ccba5cf269
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -446736,7 +446736,7 @@ $ docker pull drupal@sha256:05621d9a8a4fd48d01b438392462973848cac1b482706ebc2fa9
 ### `drupal:fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1e6033cb9e115e391a939fb4bad23ddd2b4194744478c39e981afc7c6f519f98
+$ docker pull drupal@sha256:575370a8ff53264a50f5a961399709a28b5c42259896f755b96de8b71a5a367c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -446882,31 +446882,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:aabbc246c3c94fc1a6bfaee6ac1e55d5231e7bed40bdeb812f88b83b8bd7f4ce
+$ docker pull drupal@sha256:8fee24913ae4a681e60a0b52ebe6a4ff96a5b5656786aa97b1979a309e4f2d04
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6646412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ca59c61adc496ac7ff5e64646f1489b518a2c3f537ef24209557e4d9ad39ad4`
+-	Image ID: `sha256:71c7770ac4906ce1dbbd9de333d57ce92fd3e01f56dbb56497185d01addd0e4c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:33322415dcd0bd1cc40a1eb0d57977b88fa2c6c45659c76ea6491c60bc205f7e`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:2a2ce2c5ee2c4879ae59cae5e886c7117672bd6f827a4c5ee1f8059429c4c9bc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:57 GMT  
 		Size: 6.6 MB (6611348 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5431837533b84da2226d99b2c86f09c60cc39d4ff416c3a059b6a16b8ce288c2`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:5a4abeb6a8638989bddc3e781a9334117929bf60a5e052c85cb626d24c47e7cc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:56 GMT  
 		Size: 35.1 KB (35064 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -447609,7 +447609,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -447755,24 +447755,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -448119,7 +448119,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:latest`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -448934,7 +448934,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:latest` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -449108,25 +449108,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:latest` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:latest` - linux; riscv64
@@ -449528,7 +449528,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:php8.4`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -450367,7 +450367,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:php8.4` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -450547,24 +450547,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -450979,7 +450979,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:php8.4-apache`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -451818,7 +451818,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:php8.4-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -451998,24 +451998,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -452430,7 +452430,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:php8.4-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:c0541460e220456a588ec93241d309ae04732d247ee31ba7cdebd799f627afd8
+$ docker pull drupal@sha256:e2bc9e391ab73d101b3c84ba995ff32a128ad22a78907f13d46b2e8c0cacf44c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -453265,7 +453265,7 @@ $ docker pull drupal@sha256:fb86574e96aa3b6af47bc6dc789838f236179c88e2a2d17a486d
 ### `drupal:php8.4-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:5688926946676bd966846e295e00c8b5336744cd2d2208001dc257d2b82979ab
+$ docker pull drupal@sha256:8cdc1203a977d71fd29335cd644d319107c3ad7e7da93cab026b7c24aea17222
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -453445,31 +453445,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:051239b533e483fd954f62aa94faac5ab5c1e0fc42fdb37f979a2d9a352107b8
+$ docker pull drupal@sha256:5289fafa3e3af2746ea3acd5c2fe80ea06620fed27e0a57e7da0ae10a4793b33
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.2 MB (7183019 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3484f63856468c0dd8594ef6f8dfabc477e8f372f2c76f094231762020e3e7b9`
+-	Image ID: `sha256:0992c05358233fc9f3dd3dcf10a93897e6c7ce653868daaa61f681173137eb51`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6af3e40a7ae9264f13f6f558d9320ea2a77ad0bc07bfd8d7b3f07bc860b372e6`  
-		Last Modified: Thu, 26 Nov 2026 02:11:11 GMT  
+	-	`sha256:e9eb4ac4e5bff48bd38f9167ac3fe6283279a676d858c8ad1d390a349db739c5`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 7.1 MB (7140160 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e5f6224b5edd9ef390f16cc06ee8f27974967b20acd2c8bb80e2d614da6c76bd`  
-		Last Modified: Thu, 26 Nov 2026 02:11:11 GMT  
+	-	`sha256:96de03a0d2296f3fc33e7a8638073f44bd4b4287bbe191e1b5a1f2a0c41ee6a0`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 42.9 KB (42859 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:php8.4-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:ff83552b80f16e44ab9ab0d744caf979a19af423de86bf68173382aabd1c47ce
+$ docker pull drupal@sha256:cd0604cb8ee51deb3f8de5ac75fae6428a3239d2286bbcc172d99c74c6370c9f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -454308,7 +454308,7 @@ $ docker pull drupal@sha256:ed14d792cf84e718415a03347152bf536d53e5303b471d7193d7
 ### `drupal:php8.4-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:6bc1c85a0e848f2ad0c216a230286a3982d80783cbb693e8712c00910e54422f
+$ docker pull drupal@sha256:351f52467e5b81148ad01afbdeb94b2cca1626264f5c921d3f4bf2a6f0d75688
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -454488,24 +454488,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c324cc5c8a7bb56f42c35549461d0ca14d905263c148b6a4f2c4c89ea7de8097
+$ docker pull drupal@sha256:22eebcc896430a2091dfbe41951c3d78fee70941f0212be1cde2fec542db2072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7519222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc024498a384b8b5e37fe464da79d5eadd3480af73048884966f2f89feaecb14`
+-	Image ID: `sha256:76b6fe83200ddc2aacf938cd4f4f085efc696bac6d7cbb22f1b89529c51d3239`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3132f559b3f797949ce5eafb13bde0c6d0d7010f9cf1de69a05c1f6f808e6a43`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:2756d94e586849672a7c8eabb659817adcfbf8072ec94ddd8f19090d953f4e82`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 7.5 MB (7473844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:253a22b1122495b11812026e7911a6f646ad4dd2b149d7098ce6e83b17f1ad5a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:19bae1a44902e7d5e682494d4f4dd48cceb117ba90f3bfa7427317c9607b51a8`  
+		Last Modified: Tue, 08 Dec 2026 06:51:56 GMT  
 		Size: 45.4 KB (45378 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -454920,7 +454920,7 @@ $ docker pull drupal@sha256:ea5797ffc9be5d46fe2b6cd3293091c9ff1e75740568b83a53c3
 ## `drupal:php8.4-fpm`
 
 ```console
-$ docker pull drupal@sha256:b873e809438bb2ef5a94617e6acb7af088dfc3a6dc343c93940a153891063938
+$ docker pull drupal@sha256:c5930cf5584bc54f0bc4cb3b08c55e911fcf36123c803f4d9828b99d30e0c6de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -455647,7 +455647,7 @@ $ docker pull drupal@sha256:bd154ba58ad0d7220ae4debd5e5590e9ab6c2f1f0d11c7b0e925
 ### `drupal:php8.4-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e67d8b1b0ae1ef1d8463e29fd5294e02fbb85dae6afa266b31ea7d5373567787
+$ docker pull drupal@sha256:9d0a60e1bce747aa46364bc6eeddb1d4f7e44f223f5a7fed5f8da9cfb7049f16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -455799,25 +455799,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b4068fc9d6db56ecf25970b0727aa99d24b508723de2c2687323fc334373a759
+$ docker pull drupal@sha256:0db1f8795649b23635973a7255161f6721e92929226d97a9d0639fab948c8430
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6978828 bytes)**  
+-	Total Size: **7.0 MB (6978827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:427b7f8bcdaf5bb2274f9f56eaa0b337874677db867aaf0400b89e87e990219e`
+-	Image ID: `sha256:107cc29329395d9c7c2b0364d2137ed365b50b34d93d87a0388be863f8fcc85f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f75c7f5bc261ca186a8567a043fde5366571c0f576b6d961e4427fd399732b44`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:f15e13a658fed58188f0923be78d4dbcbef03488a587e82877ac0da7ab0443c4`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 6.9 MB (6942882 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5d1df82bd4e14b1934e91153c81b8d9e5457cc9cfebe1386429161f8e83e287a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
-		Size: 35.9 KB (35946 bytes)  
+	-	`sha256:1eac169a414a524a235cc1f96b3334669620b05095ee14d70129cf54c767917e`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
+		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.4-fpm` - linux; riscv64
@@ -456175,7 +456175,7 @@ $ docker pull drupal@sha256:84f6de064ecf93f4da5473a743f870dfb8b3fa4b1d7507a16239
 ## `drupal:php8.4-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:a3b6142a16f9d95a18308a2b88ebd340abcec3a5d62ae8dd29f7c9d031e67185
+$ docker pull drupal@sha256:98cbb6a06827c73be28f7633b8b992f9a472e9e28b93f5f428ec028f6d14c417
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -457086,7 +457086,7 @@ $ docker pull drupal@sha256:05ca53b15265ad382959e0e338f07fb59c12b89d3a82ace94741
 ### `drupal:php8.4-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0c3f88541d8cde2b72744aeb7bc3342500a161d270bfb16eb692433e1ab1ffd9
+$ docker pull drupal@sha256:986dd2c6c98e1077f2959ccbc7d0893e7f79da0c2c17f256967ec960916c48f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -457240,24 +457240,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:6dffef39390bd6a9a2f14fc2ab529165a47304eb0a2c8d392734588c11d83a83
+$ docker pull drupal@sha256:1bca45877082ee1312b3b3ce4a35b861c3a9590d091c1a5c582c8c799a07e124
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **410.2 KB (410172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d027307e2b6616a26470117af61b5d3b6776073595340c3d8e98ee79b18e709c`
+-	Image ID: `sha256:b3dbcc234dc230ea39d7db7e48811011c8f038261b590ec5e56205cf0a50b4d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6408d73f8a3cefe9c4a39674387b21a45e9d56e76cf1773ebd12d21f452e7173`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:6766e2f6743508fcafc20363f4a8938840818b3649b1950ffc107a2c9a7b6682`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 375.4 KB (375405 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c32033717065300eebdc58bbaa398b3168ae274f9eeb175e6c6b039c2bf5f59`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:c6c98a42d84e1a54d17f7274e629f97a71ab682850e16405e8ddf744c717cd67`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 34.8 KB (34767 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -457620,7 +457620,7 @@ $ docker pull drupal@sha256:d74c9ae12fa6b665bf749d4fe6ed05693d671a3e785eeeb6289a
 ## `drupal:php8.4-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:58402c0c831b4852e6bd787419ef45fd8deae4c207bc98ef65a76f44101ff975
+$ docker pull drupal@sha256:da90fbcdf5a8f33aec048ddbc30e7cece7a1e23d4bdeec1bf14633c3ce616500
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -458531,7 +458531,7 @@ $ docker pull drupal@sha256:3db5ccf06ee0cf9db68d10b1371125f79572c5d82682ee2c55c7
 ### `drupal:php8.4-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:bbc8b7f43ea239c9e9f34ac5d0f7cc4f6fca8bee32ee67ea86a061286dc1ae70
+$ docker pull drupal@sha256:bd670cc85ab6689153065c314cf18aa45c1194445b47c7f50bdd7f3ec0ca83b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -458685,25 +458685,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:26d5d160064494db5e58052dac93ad18ef5b32dc1e36cfe0070a4e48ed04d777
+$ docker pull drupal@sha256:abaf6fd2a5500cc1e95217305ef1d515cabc422978ea38d0bb6b1d31020c2233
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **407.6 KB (407595 bytes)**  
+-	Total Size: **407.4 KB (407399 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:606b6ffcb7b29e750e0ac77cf1ca5ce19def3152ab8282dd79b1b5a52653acad`
+-	Image ID: `sha256:903618980ef924b3cfa066924d42fd7f6bd5ed57d0c353ef93f6130929e38aa7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:01895ee5578eeef812f0452f91a65b945c7f8b045f4d8c7c873af55a14663310`  
-		Last Modified: Thu, 26 Nov 2026 02:13:16 GMT  
+	-	`sha256:25e9cd0226ad71c02d1d2d16f8218f5861e71d91bb1da9ab1bf2cc60d5722a41`  
+		Last Modified: Tue, 08 Dec 2026 06:55:03 GMT  
 		Size: 374.2 KB (374159 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e2e57f6000541389fbe74679da56551afc6d1b1494f0cd8fadb75f0c75342014`  
-		Last Modified: Thu, 26 Nov 2026 02:13:16 GMT  
-		Size: 33.4 KB (33436 bytes)  
+	-	`sha256:31e1bb2521c3a12168115f695b15e5b7c5d9ab5db2113e48f980bf6b8c50dc78`  
+		Last Modified: Tue, 08 Dec 2026 06:55:03 GMT  
+		Size: 33.2 KB (33240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.4-fpm-alpine3.23` - linux; riscv64
@@ -459065,7 +459065,7 @@ $ docker pull drupal@sha256:770c8d9d4c46c659f27fd46813829a2b17f8fd5885d1f88e5cb8
 ## `drupal:php8.4-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:a3b6142a16f9d95a18308a2b88ebd340abcec3a5d62ae8dd29f7c9d031e67185
+$ docker pull drupal@sha256:98cbb6a06827c73be28f7633b8b992f9a472e9e28b93f5f428ec028f6d14c417
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -459976,7 +459976,7 @@ $ docker pull drupal@sha256:05ca53b15265ad382959e0e338f07fb59c12b89d3a82ace94741
 ### `drupal:php8.4-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:0c3f88541d8cde2b72744aeb7bc3342500a161d270bfb16eb692433e1ab1ffd9
+$ docker pull drupal@sha256:986dd2c6c98e1077f2959ccbc7d0893e7f79da0c2c17f256967ec960916c48f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -460130,24 +460130,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:6dffef39390bd6a9a2f14fc2ab529165a47304eb0a2c8d392734588c11d83a83
+$ docker pull drupal@sha256:1bca45877082ee1312b3b3ce4a35b861c3a9590d091c1a5c582c8c799a07e124
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **410.2 KB (410172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d027307e2b6616a26470117af61b5d3b6776073595340c3d8e98ee79b18e709c`
+-	Image ID: `sha256:b3dbcc234dc230ea39d7db7e48811011c8f038261b590ec5e56205cf0a50b4d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6408d73f8a3cefe9c4a39674387b21a45e9d56e76cf1773ebd12d21f452e7173`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:6766e2f6743508fcafc20363f4a8938840818b3649b1950ffc107a2c9a7b6682`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 375.4 KB (375405 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c32033717065300eebdc58bbaa398b3168ae274f9eeb175e6c6b039c2bf5f59`  
-		Last Modified: Thu, 26 Nov 2026 02:13:14 GMT  
+	-	`sha256:c6c98a42d84e1a54d17f7274e629f97a71ab682850e16405e8ddf744c717cd67`  
+		Last Modified: Tue, 08 Dec 2026 06:54:14 GMT  
 		Size: 34.8 KB (34767 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -460510,7 +460510,7 @@ $ docker pull drupal@sha256:d74c9ae12fa6b665bf749d4fe6ed05693d671a3e785eeeb6289a
 ## `drupal:php8.4-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:41a9a60819c44b940cfe5bf4f379fe654972a15d59104eb4984b8e6610e7d4a9
+$ docker pull drupal@sha256:b8edec91bb573f50a4f810bfe041e7923f1508a6706f0bc2d93e9fc8f6d1eca8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -461233,7 +461233,7 @@ $ docker pull drupal@sha256:2d59f5c35336ff8d486825f78614a38b993132653a4bba237ff1
 ### `drupal:php8.4-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2223bb481656520ec13e538eca79de4c44b6df561dae6f867808994013dd327d
+$ docker pull drupal@sha256:e01ae4b1f5a2437a61f718f50d27281589bcbb2f740c5a18d1b24de33e3fc1cb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -461385,31 +461385,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:508dc1b1b4460a81d4183c480bd100f751441c6e80f6804166f62652abfbccfa
+$ docker pull drupal@sha256:44732634fb28d853b7ded64dd52af0e34c1a15ba4b335e7d73cbed78726b017b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6645990 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:242a59778efbc1e9404e0b1415a8e1eb93b49a58f76f94357b2f6c8f45158a98`
+-	Image ID: `sha256:25d1b12b13b98a99428d8669c71acd7bf040e86da4255aae12b3eed19fab29ed`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7801d877a3ec49a8d7d945a815c735fa88041ed2f5d6e86f45ffe4777a1418f2`  
-		Last Modified: Thu, 26 Nov 2026 02:11:08 GMT  
+	-	`sha256:b57185b5d5254db8695bc0512f0a8856f75fee5ddd78af0d0162fd19a8d0ef38`  
+		Last Modified: Tue, 08 Dec 2026 06:54:20 GMT  
 		Size: 6.6 MB (6611299 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8592c0c1fef87192af0f0395bac72291f62496c0768b542c01a34376371af4c2`  
-		Last Modified: Thu, 26 Nov 2026 02:11:08 GMT  
+	-	`sha256:91470b7e62d8451c031b21cd69a6649317be751ecf4d128b1faa23313883711e`  
+		Last Modified: Tue, 08 Dec 2026 06:54:20 GMT  
 		Size: 34.7 KB (34691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:php8.4-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:b873e809438bb2ef5a94617e6acb7af088dfc3a6dc343c93940a153891063938
+$ docker pull drupal@sha256:c5930cf5584bc54f0bc4cb3b08c55e911fcf36123c803f4d9828b99d30e0c6de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -462136,7 +462136,7 @@ $ docker pull drupal@sha256:bd154ba58ad0d7220ae4debd5e5590e9ab6c2f1f0d11c7b0e925
 ### `drupal:php8.4-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:e67d8b1b0ae1ef1d8463e29fd5294e02fbb85dae6afa266b31ea7d5373567787
+$ docker pull drupal@sha256:9d0a60e1bce747aa46364bc6eeddb1d4f7e44f223f5a7fed5f8da9cfb7049f16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -462288,25 +462288,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.4-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:b4068fc9d6db56ecf25970b0727aa99d24b508723de2c2687323fc334373a759
+$ docker pull drupal@sha256:0db1f8795649b23635973a7255161f6721e92929226d97a9d0639fab948c8430
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6978828 bytes)**  
+-	Total Size: **7.0 MB (6978827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:427b7f8bcdaf5bb2274f9f56eaa0b337874677db867aaf0400b89e87e990219e`
+-	Image ID: `sha256:107cc29329395d9c7c2b0364d2137ed365b50b34d93d87a0388be863f8fcc85f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f75c7f5bc261ca186a8567a043fde5366571c0f576b6d961e4427fd399732b44`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
+	-	`sha256:f15e13a658fed58188f0923be78d4dbcbef03488a587e82877ac0da7ab0443c4`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
 		Size: 6.9 MB (6942882 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5d1df82bd4e14b1934e91153c81b8d9e5457cc9cfebe1386429161f8e83e287a`  
-		Last Modified: Thu, 26 Nov 2026 02:09:57 GMT  
-		Size: 35.9 KB (35946 bytes)  
+	-	`sha256:1eac169a414a524a235cc1f96b3334669620b05095ee14d70129cf54c767917e`  
+		Last Modified: Tue, 08 Dec 2026 06:53:07 GMT  
+		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.4-fpm-trixie` - linux; riscv64
@@ -462664,7 +462664,7 @@ $ docker pull drupal@sha256:84f6de064ecf93f4da5473a743f870dfb8b3fa4b1d7507a16239
 ## `drupal:php8.5`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -463479,7 +463479,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:php8.5` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -463653,25 +463653,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5` - linux; riscv64
@@ -464073,7 +464073,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:php8.5-apache`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -464888,7 +464888,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:php8.5-apache` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -465062,25 +465062,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5-apache` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-apache` - linux; riscv64
@@ -465482,7 +465482,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:php8.5-apache-bookworm`
 
 ```console
-$ docker pull drupal@sha256:a4cc19811614f2fea199fa8041f35d34a99511cce14953ad377e52be911f94f4
+$ docker pull drupal@sha256:cf6092b6af83abdb75181afdb6fbfb277d2e78ecc446c5e5c1d299fbc2d654fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -466293,7 +466293,7 @@ $ docker pull drupal@sha256:5741636fe4787c755fa3f10c4b8f5c370c6be920a2973300e707
 ### `drupal:php8.5-apache-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:2f7eebf687d833557057b997aaf9aaca6a5a0659941cd37d58c0aa717560a8a4
+$ docker pull drupal@sha256:2f49d5f9ee0aabfd39b5404c2e58c23db7b8c2ecb56f907f4206ad8a6e52a8a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -466467,31 +466467,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5-apache-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:9353e2d4fb1846a3e6df81e3bfdf8dc73e026a717c4b4cfd135fb69b7fe5a201
+$ docker pull drupal@sha256:ad8f01c46e2cf31347942d4c7ec6d18ddcd34258552f6598f24f740944c6023f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7183334 bytes)**  
+-	Total Size: **7.2 MB (7183332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6eee431800141814d790c1f51f438f8c77bb583e41557aa35e4e6ed36c948c61`
+-	Image ID: `sha256:84caebebd220ad797e6a9fcbc923e6d3e076893b943531c142b4269f79b1cafd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d289fa3bd0894b4afdae9d9c820864c1b085735f6da1f2698b1cb040bd90923`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
+	-	`sha256:146e09f427ac7d1a8c48e0f29f57ec932e2172485f4825fe65f7283233dcbc05`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 7.1 MB (7140233 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b5d580b16f783d5bb0c16d4cce006b1b6c80929083ab880f84b0bd5c3286282`  
-		Last Modified: Thu, 26 Nov 2026 02:07:35 GMT  
-		Size: 43.1 KB (43101 bytes)  
+	-	`sha256:010408ad721da693ce5a396e0285f49e19e9783d0f1bb6490546c01b5173cbbc`  
+		Last Modified: Tue, 08 Dec 2026 06:49:56 GMT  
+		Size: 43.1 KB (43099 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:php8.5-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:b3a20dce41a6da5d947dff89948f2c87a5df3acdd49af58ca451ea3c85e9425d
+$ docker pull drupal@sha256:7e3565776a5b9b362eefc448367941126f6c43871c4ba6c4553ea1f36200c15c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -467306,7 +467306,7 @@ $ docker pull drupal@sha256:ab6262ab4503afecf423139d34dab11267c78995bb2995be96f6
 ### `drupal:php8.5-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:a840e365bc7d39ffc513dd37d8c63760f7ced93cbd59a00d954abdf9dc70cc80
+$ docker pull drupal@sha256:f0bef55cac27ded89ecf5b8d7af966468262f0cb3b87faeb9928ddf3c185a794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -467480,25 +467480,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:97ff322db2d93172665cf44bead07981f620d07f2392392669be7f34c9504ca2
+$ docker pull drupal@sha256:434594f51659e9522aa1d159d1884958646c5bbea137fb4007cf71c384348f38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7524413 bytes)**  
+-	Total Size: **7.5 MB (7524412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecdec492b4979bbc32d0e0ee5b4e7e244fed60f428aa7c7aaec49f0939848b50`
+-	Image ID: `sha256:04b53a4fe112673512a85ae3d869470273b7adca0cb45a3ab9a709cff9296e65`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:093317dd5afdc8b049d92841bd51bb6e17b7dbc45d95d13cfb0b95bd7d34683d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
+	-	`sha256:d4f9cbda9d32fb1a02d4064db5cdc5bc40208162218625d2906a0a10a39d92e8`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
 		Size: 7.5 MB (7476355 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01a596695aa03f8a66bf9d3abd8348fbadf87d6645405a79c95bc09ab48767f2`  
-		Last Modified: Thu, 26 Nov 2026 02:06:20 GMT  
-		Size: 48.1 KB (48058 bytes)  
+	-	`sha256:63e7e8454399b8c299fee91163d0f12b4fdd628466a9c21afe8706f5f72724f6`  
+		Last Modified: Tue, 08 Dec 2026 06:48:50 GMT  
+		Size: 48.1 KB (48057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-apache-trixie` - linux; riscv64
@@ -467900,7 +467900,7 @@ $ docker pull drupal@sha256:f3bfd42780c4327698815e5d5d9168437ab60a3cd5a546805e80
 ## `drupal:php8.5-fpm`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -468603,7 +468603,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:php8.5-fpm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -468749,24 +468749,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5-fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -469113,7 +469113,7 @@ $ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f9
 ## `drupal:php8.5-fpm-alpine`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -469994,7 +469994,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -470142,25 +470142,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-fpm-alpine` - linux; riscv64
@@ -470510,7 +470510,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:php8.5-fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:eb3468b52885ca1fce80d439f315fde1076a783934e6096f877876b531c14e12
+$ docker pull drupal@sha256:4c3a180e9381e55a59f82e4c672ee384d10cf41ce2db6082bf2b160e8cce9c52
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -471391,7 +471391,7 @@ $ docker pull drupal@sha256:f7938145b805e9051418e7936a973a0425e6bb0118f30e76932a
 ### `drupal:php8.5-fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8383908cb398f5f87eb263aa411a416b77938896d110bce6a342abd4c710ce7b
+$ docker pull drupal@sha256:297a9c0158a76c7d33ef9393468439b0a7b0fea50110f4aff405c55fc141cc85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -471539,25 +471539,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5-fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e3617a574906a6614597b9ec220a4d4ce270a46c234d562e51a14bf88fca2302
+$ docker pull drupal@sha256:78a052ae29bf4f13c01fea4460cdbb3577341252c5d28a8e3634edf2ef7de25a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **408.0 KB (408031 bytes)**  
+-	Total Size: **407.8 KB (407833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60474f82d48b62a04abb9f6a8f7e3ad78608193f26ec9710a9fca566051ff871`
+-	Image ID: `sha256:19bc17fc7aa880d2458e4522e916c3de8fe72776e86891d4507669e94d26492c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58c39332be7d06d7a0304681de4049a81582056b3d1fa1d2b26094657a5fddeb`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:1fc5bfc927f08b47987dd888504b5291645e3259ac4ab79b1bb3d048cd89cd41`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
 		Size: 374.2 KB (374224 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:90eb7279043e60165f7c1e481c59a97ff1a7a01bb2f45234d08838651f6317a6`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 33.8 KB (33807 bytes)  
+	-	`sha256:565da4993f7fd6a8e217ab6b8e517b04608d5395f26c90a7813e4a66f5422140`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
+		Size: 33.6 KB (33609 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-fpm-alpine3.23` - linux; riscv64
@@ -471907,7 +471907,7 @@ $ docker pull drupal@sha256:8e28bdf47f1b03f54c255cb5e0454d58b1f555c0dd6aa445c5aa
 ## `drupal:php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:3061b101c9a35f7f6cfd828082e7d62ecbf4992c3de8e1d33af3bcaf3b442425
+$ docker pull drupal@sha256:7aab65361e7400458561f63150160d0baf64c3668f02cf679ccd5f6616e4ee47
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -472788,7 +472788,7 @@ $ docker pull drupal@sha256:5a884d73f2d58e16fc09c9f05df09a23677b9e26f041cfb291f2
 ### `drupal:php8.5-fpm-alpine3.24` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:ecedf462083c9299285323bdcbc87b4e345fa9e0733c7c2f3d5f55c935abd139
+$ docker pull drupal@sha256:4c97908ce35c2e18e810b3839f4944e0ba91d638431d933b34621aff90f29991
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -472936,25 +472936,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:c71e2301d286c53872feb9da40387fe6124b43382df35f0014caf51b6090cfbd
+$ docker pull drupal@sha256:fa0fe37b687c0a9c940a676e10799c1b65b4d564e5fd6a6b8ceecf11875ea59a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413173 bytes)**  
+-	Total Size: **413.2 KB (413172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73a0877753284818010d89b3c798b7102c11dab1c13e5f16c5dc38b485be5493`
+-	Image ID: `sha256:405268eb35d370732db6956db790df32eb502c4efd62f0dc73206d422b5d1be7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4da5232cea52f71fc88d2553a1ea89022bcae1272e021369f5b621f4d9e0c8ae`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:d427ba022feec1e390d58795ce9e578acf58f6bf032352935c2ee0a009a88c25`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
 		Size: 376.8 KB (376750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:37a268687e90b1f6460e812656c9eec5929652b668bd95097494fd234b3e9e03`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:ed0190d6383421c2cd919a579b0c4e2e00efcc5bda1379312cb9ee3571c4d23c`  
+		Last Modified: Tue, 08 Dec 2026 06:50:48 GMT  
+		Size: 36.4 KB (36422 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-fpm-alpine3.24` - linux; riscv64
@@ -473304,7 +473304,7 @@ $ docker pull drupal@sha256:1b24b305721ae1b553578e914e15d20b20ef466e4dcefe57bfcb
 ## `drupal:php8.5-fpm-bookworm`
 
 ```console
-$ docker pull drupal@sha256:f376e4b408f755c58964f1f21bb7583d0b2e31ff20d489988280243c1596499d
+$ docker pull drupal@sha256:18386dac371ede4178f4e5abd785051cd082e3aa6148f346b23709ccba5cf269
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -474003,7 +474003,7 @@ $ docker pull drupal@sha256:05621d9a8a4fd48d01b438392462973848cac1b482706ebc2fa9
 ### `drupal:php8.5-fpm-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:1e6033cb9e115e391a939fb4bad23ddd2b4194744478c39e981afc7c6f519f98
+$ docker pull drupal@sha256:575370a8ff53264a50f5a961399709a28b5c42259896f755b96de8b71a5a367c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -474149,31 +474149,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5-fpm-bookworm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:aabbc246c3c94fc1a6bfaee6ac1e55d5231e7bed40bdeb812f88b83b8bd7f4ce
+$ docker pull drupal@sha256:8fee24913ae4a681e60a0b52ebe6a4ff96a5b5656786aa97b1979a309e4f2d04
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.6 MB (6646412 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ca59c61adc496ac7ff5e64646f1489b518a2c3f537ef24209557e4d9ad39ad4`
+-	Image ID: `sha256:71c7770ac4906ce1dbbd9de333d57ce92fd3e01f56dbb56497185d01addd0e4c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:33322415dcd0bd1cc40a1eb0d57977b88fa2c6c45659c76ea6491c60bc205f7e`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:2a2ce2c5ee2c4879ae59cae5e886c7117672bd6f827a4c5ee1f8059429c4c9bc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:57 GMT  
 		Size: 6.6 MB (6611348 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5431837533b84da2226d99b2c86f09c60cc39d4ff416c3a059b6a16b8ce288c2`  
-		Last Modified: Thu, 26 Nov 2026 02:07:34 GMT  
+	-	`sha256:5a4abeb6a8638989bddc3e781a9334117929bf60a5e052c85cb626d24c47e7cc`  
+		Last Modified: Tue, 08 Dec 2026 06:50:56 GMT  
 		Size: 35.1 KB (35064 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `drupal:php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:440de6edbf53941c2018fd4f82418b81d6fbdb35921bdef7062712c24601b723
+$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -474876,7 +474876,7 @@ $ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf0179701
 ### `drupal:php8.5-fpm-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:285c1906317016b1a81e33f9deb18d852d211d2698f1228b0e6b4d11b7e1efb6
+$ docker pull drupal@sha256:21b75547c4699c2d325fae25947cf21ffefa78d35b96309459aeec27ae6e14a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -475022,24 +475022,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:94c8424979fce2978286e45975f2dfe6e6432d49f7db24b1f81054264b76a318
+$ docker pull drupal@sha256:7dca5b776bf39184910af2d6d8e493f5d6cd1d4881a79da64a5e52bf964d6995
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.0 MB (6981665 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ace99cada1cc1c8eaf14bda3a6577f4f26d59b445c849b1d4bcb7f6a5932f3d8`
+-	Image ID: `sha256:1c6044098a202a2a3561b7661b2ba5ef6f19638f952bf9e4487f5466883bc57e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d57a871507cd27fcc97017600ad465d309d96f47856e1fe2731b9d852413035d`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:02ea54f41e233ef674264319a4a9d13a533880290131f39c0d7fd89c661bcac0`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 6.9 MB (6944139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:560e5af8f4753cc39d73852189cf6aae05ff5de21addc10a3cbc6364bddfb280`  
-		Last Modified: Thu, 26 Nov 2026 02:06:18 GMT  
+	-	`sha256:40c61b3dff7216bc0015968bb947ed8108c78eac1963ba52fbe8749616a78858`  
+		Last Modified: Tue, 08 Dec 2026 06:49:57 GMT  
 		Size: 37.5 KB (37526 bytes)  
 		MIME: application/vnd.in-toto+json
 

@@ -1,7 +1,7 @@
 ## `drupal:fpm-alpine3.23`
 
 ```console
-$ docker pull drupal@sha256:eb3468b52885ca1fce80d439f315fde1076a783934e6096f877876b531c14e12
+$ docker pull drupal@sha256:4c3a180e9381e55a59f82e4c672ee384d10cf41ce2db6082bf2b160e8cce9c52
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -882,7 +882,7 @@ $ docker pull drupal@sha256:f7938145b805e9051418e7936a973a0425e6bb0118f30e76932a
 ### `drupal:fpm-alpine3.23` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:8383908cb398f5f87eb263aa411a416b77938896d110bce6a342abd4c710ce7b
+$ docker pull drupal@sha256:297a9c0158a76c7d33ef9393468439b0a7b0fea50110f4aff405c55fc141cc85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -1030,25 +1030,25 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:fpm-alpine3.23` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e3617a574906a6614597b9ec220a4d4ce270a46c234d562e51a14bf88fca2302
+$ docker pull drupal@sha256:78a052ae29bf4f13c01fea4460cdbb3577341252c5d28a8e3634edf2ef7de25a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **408.0 KB (408031 bytes)**  
+-	Total Size: **407.8 KB (407833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60474f82d48b62a04abb9f6a8f7e3ad78608193f26ec9710a9fca566051ff871`
+-	Image ID: `sha256:19bc17fc7aa880d2458e4522e916c3de8fe72776e86891d4507669e94d26492c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58c39332be7d06d7a0304681de4049a81582056b3d1fa1d2b26094657a5fddeb`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
+	-	`sha256:1fc5bfc927f08b47987dd888504b5291645e3259ac4ab79b1bb3d048cd89cd41`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
 		Size: 374.2 KB (374224 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:90eb7279043e60165f7c1e481c59a97ff1a7a01bb2f45234d08838651f6317a6`  
-		Last Modified: Thu, 26 Nov 2026 02:08:43 GMT  
-		Size: 33.8 KB (33807 bytes)  
+	-	`sha256:565da4993f7fd6a8e217ab6b8e517b04608d5395f26c90a7813e4a66f5422140`  
+		Last Modified: Tue, 08 Dec 2026 06:51:49 GMT  
+		Size: 33.6 KB (33609 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:fpm-alpine3.23` - linux; riscv64
