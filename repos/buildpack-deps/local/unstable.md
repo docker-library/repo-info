@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:00bb94699d192bb3468f1b937db7f673f80b9bdabc17b530c044195b9464065f`
-- Created: `2026-11-24T06:15:26.11056672Z`
-- Virtual Size: ~ 975.47 Mb  
+- Image ID: `sha256:729bc93af79cce23cc0001f77d1bdc7777bfba3c5d7ce6f3b1972b1079f3baa5`
+- Created: `2026-12-04T21:34:18.70456221Z`
+- Virtual Size: ~ 1.01 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
@@ -118,19 +118,13 @@ Licenses: (parsed from: `/usr/share/doc/apt/copyright`, `/usr/share/doc/libapt-p
 - `GPL-2+`
 - `curl`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris apt=3.3.8
-'http://deb.debian.org/debian/pool/main/a/apt/apt_3.3.8.dsc' apt_3.3.8.dsc 3151 SHA256:a4d7ac39c664f8c614ecc1c90a18abf7d8daf16406f7ae1d6270e89a330d6fcc
-'http://deb.debian.org/debian/pool/main/a/apt/apt_3.3.8.tar.xz' apt_3.3.8.tar.xz 2573812 SHA256:4bd35233f8fda514d88f36cb17dffd35d4f0ffbe4b14b381c6456820ace31451
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/apt/3.3.8/
 
-- https://sources.debian.net/src/apt/3.3.8/ (for browsing the source)
-- https://sources.debian.net/src/apt/3.3.8/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/apt/3.3.8/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `architecture-properties=0.2.6`
 
@@ -389,18 +383,18 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/bash/5.3-4/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/bash/5.3-4/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `binutils=2.47.50.20261120-1`
+### `dpkg` source package: `binutils=2.47.50.20261204-2`
 
 Binary Packages:
 
-- `binutils=2.47.50.20261120-1`
-- `binutils-common:amd64=2.47.50.20261120-1`
-- `binutils-x86-64-linux-gnu=2.47.50.20261120-1`
-- `libbinutils:amd64=2.47.50.20261120-1`
-- `libctf-nobfd0:amd64=2.47.50.20261120-1`
-- `libctf0:amd64=2.47.50.20261120-1`
-- `libgprofng0:amd64=2.47.50.20261120-1`
-- `libsframe3:amd64=2.47.50.20261120-1`
+- `binutils=2.47.50.20261204-2`
+- `binutils-common:amd64=2.47.50.20261204-2`
+- `binutils-x86-64-linux-gnu=2.47.50.20261204-2`
+- `libbinutils:amd64=2.47.50.20261204-2`
+- `libctf-nobfd0:amd64=2.47.50.20261204-2`
+- `libctf0:amd64=2.47.50.20261204-2`
+- `libgprofng0:amd64=2.47.50.20261204-2`
+- `libsframe3:amd64=2.47.50.20261204-2`
 
 Licenses: (parsed from: `/usr/share/doc/binutils/copyright`, `/usr/share/doc/binutils-common/copyright`, `/usr/share/doc/binutils-x86-64-linux-gnu/copyright`, `/usr/share/doc/libbinutils/copyright`, `/usr/share/doc/libctf-nobfd0/copyright`, `/usr/share/doc/libctf0/copyright`, `/usr/share/doc/libgprofng0/copyright`, `/usr/share/doc/libsframe3/copyright`)
 
@@ -411,17 +405,17 @@ Licenses: (parsed from: `/usr/share/doc/binutils/copyright`, `/usr/share/doc/bin
 Source:
 
 ```console
-$ apt-get source -qq --print-uris binutils=2.47.50.20261120-1
-'http://deb.debian.org/debian/pool/main/b/binutils/binutils_2.47.50.20261120-1.dsc' binutils_2.47.50.20261120-1.dsc 11607 SHA256:dd3fb181e7b1953111c8deb42e420a800ae6d5439e6b5135e559fb0bb4aad21d
-'http://deb.debian.org/debian/pool/main/b/binutils/binutils_2.47.50.20261120.orig.tar.xz' binutils_2.47.50.20261120.orig.tar.xz 25159356 SHA256:71d870006f7f17ec2e66f748d861c4ba279bbcfc41f30b32cec5a8bb1589a9a8
-'http://deb.debian.org/debian/pool/main/b/binutils/binutils_2.47.50.20261120-1.debian.tar.xz' binutils_2.47.50.20261120-1.debian.tar.xz 124572 SHA256:e740e12b8dad8d28b025c69482438f8c95939ef3f3be0fae2efa80b7aac775f3
+$ apt-get source -qq --print-uris binutils=2.47.50.20261204-2
+'http://deb.debian.org/debian/pool/main/b/binutils/binutils_2.47.50.20261204-2.dsc' binutils_2.47.50.20261204-2.dsc 11619 SHA256:7ba95a748731f999f1e02ae2781be713fda5a9c3ada1c49b254c11e5214cf8cf
+'http://deb.debian.org/debian/pool/main/b/binutils/binutils_2.47.50.20261204.orig.tar.xz' binutils_2.47.50.20261204.orig.tar.xz 25195148 SHA256:109b5420f9d18fef781b8e62f60d43288d44f6798193de78d321dacfd6dc5927
+'http://deb.debian.org/debian/pool/main/b/binutils/binutils_2.47.50.20261204-2.debian.tar.xz' binutils_2.47.50.20261204-2.debian.tar.xz 124536 SHA256:6b42204fb7d9b3c4ff57120d4be4809f5baabb44e448a9ff0ccb36d6997ee928
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/binutils/2.47.50.20261120-1/ (for browsing the source)
-- https://sources.debian.net/src/binutils/2.47.50.20261120-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/binutils/2.47.50.20261120-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/binutils/2.47.50.20261204-2/ (for browsing the source)
+- https://sources.debian.net/src/binutils/2.47.50.20261204-2/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/binutils/2.47.50.20261204-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `brotli=1.2.1-1`
 
@@ -449,13 +443,13 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/brotli/1.2.1-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/brotli/1.2.1-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `bzip2=1.0.8-6`
+### `dpkg` source package: `bzip2=1.0.8-7`
 
 Binary Packages:
 
-- `bzip2=1.0.8-6+b2`
-- `libbz2-1.0:amd64=1.0.8-6+b2`
-- `libbz2-dev:amd64=1.0.8-6+b2`
+- `bzip2=1.0.8-7`
+- `libbz2-1.0:amd64=1.0.8-7`
+- `libbz2-dev:amd64=1.0.8-7`
 
 Licenses: (parsed from: `/usr/share/doc/bzip2/copyright`, `/usr/share/doc/libbz2-1.0/copyright`, `/usr/share/doc/libbz2-dev/copyright`)
 
@@ -465,17 +459,17 @@ Licenses: (parsed from: `/usr/share/doc/bzip2/copyright`, `/usr/share/doc/libbz2
 Source:
 
 ```console
-$ apt-get source -qq --print-uris bzip2=1.0.8-6
-'http://deb.debian.org/debian/pool/main/b/bzip2/bzip2_1.0.8-6.dsc' bzip2_1.0.8-6.dsc 1604 SHA256:cd3bfd77254a6b5ef1be144bdc90a0dd374bc8206afd98ba4abf828741b79820
+$ apt-get source -qq --print-uris bzip2=1.0.8-7
+'http://deb.debian.org/debian/pool/main/b/bzip2/bzip2_1.0.8-7.dsc' bzip2_1.0.8-7.dsc 2181 SHA256:30d61f317f2a0d980cde71f114658729672d9a78a33dbc5f16cc37cd49e7d839
 'http://deb.debian.org/debian/pool/main/b/bzip2/bzip2_1.0.8.orig.tar.gz' bzip2_1.0.8.orig.tar.gz 810029 SHA256:ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269
-'http://deb.debian.org/debian/pool/main/b/bzip2/bzip2_1.0.8-6.debian.tar.bz2' bzip2_1.0.8-6.debian.tar.bz2 26991 SHA256:648ed0dac9a041ba6951e0cca521628aa39947cefee78139f7b934a5dc502095
+'http://deb.debian.org/debian/pool/main/b/bzip2/bzip2_1.0.8-7.debian.tar.bz2' bzip2_1.0.8-7.debian.tar.bz2 27757 SHA256:42ec8fcdb8e70268704b31dace78b31a390eb215417893cf28708788d62f91e1
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/bzip2/1.0.8-6/ (for browsing the source)
-- https://sources.debian.net/src/bzip2/1.0.8-6/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/bzip2/1.0.8-6/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/bzip2/1.0.8-7/ (for browsing the source)
+- https://sources.debian.net/src/bzip2/1.0.8-7/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/bzip2/1.0.8-7/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `ca-certificates=20261123`
 
@@ -580,14 +574,14 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/coreutils/9.12-0.3/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/coreutils/9.12-0.3/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `curl=8.24.0~rc1-1`
+### `dpkg` source package: `curl=8.24.0~rc3-1`
 
 Binary Packages:
 
-- `curl=8.24.0~rc1-1`
-- `libcurl4-gnutls:amd64=8.24.0~rc1-1`
-- `libcurl4-openssl-dev:amd64=8.24.0~rc1-1`
-- `libcurl4t64:amd64=8.24.0~rc1-1`
+- `curl=8.24.0~rc3-1`
+- `libcurl4-gnutls:amd64=8.24.0~rc3-1`
+- `libcurl4-openssl-dev:amd64=8.24.0~rc3-1`
+- `libcurl4t64:amd64=8.24.0~rc3-1`
 
 Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl4-gnutls/copyright`, `/usr/share/doc/libcurl4-openssl-dev/copyright`, `/usr/share/doc/libcurl4t64/copyright`)
 
@@ -603,13 +597,21 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris curl=8.24.0~rc3-1
+'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc3-1.dsc' curl_8.24.0~rc3-1.dsc 3601 SHA256:a620532b7bbdf0c2924371043028bef77d2737e7570ce12d32624a4c96e15300
+'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc3.orig.tar.xz' curl_8.24.0~rc3.orig.tar.xz 3034848 SHA256:8fe35976ccb56d533ffde671838156a87c0f0e244420456bd82c730d68338972
+'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc3.orig.tar.xz.asc' curl_8.24.0~rc3.orig.tar.xz.asc 488 SHA256:f36c2b47099144fd6970f3de747d026cf915c098e33fc0059cde62154eedc5d2
+'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc3-1.debian.tar.xz' curl_8.24.0~rc3-1.debian.tar.xz 65616 SHA256:6b2a7237f1fdba87b95e91a4c581f431b54aab1a06809723743fd01f3aad91ce
+```
 
-- http://snapshot.debian.org/package/curl/8.24.0~rc1-1/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/curl/8.24.0~rc3-1/ (for browsing the source)
+- https://sources.debian.net/src/curl/8.24.0~rc3-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/curl/8.24.0~rc3-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-12`
 
@@ -674,11 +676,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/dash/0.5.12-13/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/dash/0.5.12-13/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `dav1d=1.5.4-1`
+### `dpkg` source package: `dav1d=1.5.5-1`
 
 Binary Packages:
 
-- `libdav1d7:amd64=1.5.4-1`
+- `libdav1d7:amd64=1.5.5-1`
 
 Licenses: (parsed from: `/usr/share/doc/libdav1d7/copyright`)
 
@@ -686,13 +688,21 @@ Licenses: (parsed from: `/usr/share/doc/libdav1d7/copyright`)
 - `ISC`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris dav1d=1.5.5-1
+'http://deb.debian.org/debian/pool/main/d/dav1d/dav1d_1.5.5-1.dsc' dav1d_1.5.5-1.dsc 2290 SHA256:8654b01eabef9faf7c14cb755a05d1e5cd477e73a542e400cc0b9979c970b74b
+'http://deb.debian.org/debian/pool/main/d/dav1d/dav1d_1.5.5.orig.tar.xz' dav1d_1.5.5.orig.tar.xz 1051484 SHA256:ca96b1d0ba3f01f55de7231d775892b64994ba061aaeeaaa4f662a390b3abf9e
+'http://deb.debian.org/debian/pool/main/d/dav1d/dav1d_1.5.5.orig.tar.xz.asc' dav1d_1.5.5.orig.tar.xz.asc 195 SHA256:0ffaf154b2e61808041a7fd02790e063a5fb0a5bd22c703fbaaaa0f79d7e633d
+'http://deb.debian.org/debian/pool/main/d/dav1d/dav1d_1.5.5-1.debian.tar.xz' dav1d_1.5.5-1.debian.tar.xz 8652 SHA256:5d5fc81fec0b59b0fa48f19904f5e944de2c758cb22e83086b65fa6a0abf3d89
+```
 
-- http://snapshot.debian.org/package/dav1d/1.5.4-1/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/dav1d/1.5.5-1/ (for browsing the source)
+- https://sources.debian.net/src/dav1d/1.5.5-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/dav1d/1.5.5-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `db-defaults=5.3.4`
 
@@ -873,25 +883,32 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/diffutils/1:3.12-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/diffutils/1:3.12-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `djvulibre=3.5.30.1-1`
+### `dpkg` source package: `djvulibre=3.5.30.1-2`
 
 Binary Packages:
 
-- `libdjvulibre-dev:amd64=3.5.30.1-1`
-- `libdjvulibre-text=3.5.30.1-1`
-- `libdjvulibre21:amd64=3.5.30.1-1`
+- `libdjvulibre-dev:amd64=3.5.30.1-2`
+- `libdjvulibre-text=3.5.30.1-2`
+- `libdjvulibre21:amd64=3.5.30.1-2`
 
 Licenses: (parsed from: `/usr/share/doc/libdjvulibre-dev/copyright`, `/usr/share/doc/libdjvulibre-text/copyright`, `/usr/share/doc/libdjvulibre21/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris djvulibre=3.5.30.1-2
+'http://deb.debian.org/debian/pool/main/d/djvulibre/djvulibre_3.5.30.1-2.dsc' djvulibre_3.5.30.1-2.dsc 1797 SHA256:45e31478569f7b4ac14718ad8fd69c4aea58447e028a583ad9e0101f1ae34462
+'http://deb.debian.org/debian/pool/main/d/djvulibre/djvulibre_3.5.30.1.orig.tar.xz' djvulibre_3.5.30.1.orig.tar.xz 2959780 SHA256:e38eae20427fa7b17787482f1dd00e88b173913d59f5f8bc5175ee40a02872f2
+'http://deb.debian.org/debian/pool/main/d/djvulibre/djvulibre_3.5.30.1-2.debian.tar.xz' djvulibre_3.5.30.1-2.debian.tar.xz 20132 SHA256:9eca179abc9cc3a6a004baa484b54df862a0d4274ce72590ed7e6325e50d675e
+```
 
-- http://snapshot.debian.org/package/djvulibre/3.5.30.1-1/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/djvulibre/3.5.30.1-2/ (for browsing the source)
+- https://sources.debian.net/src/djvulibre/3.5.30.1-2/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/djvulibre/3.5.30.1-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `dpkg=1.23.12`
 
@@ -963,11 +980,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/e2fsprogs/1.47.4-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/e2fsprogs/1.47.4-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `elfutils=0.196-1`
+### `dpkg` source package: `elfutils=0.197-1`
 
 Binary Packages:
 
-- `libelf1t64:amd64=0.196-1`
+- `libelf1t64:amd64=0.197-1`
 
 Licenses: (parsed from: `/usr/share/doc/libelf1t64/copyright`)
 
@@ -983,13 +1000,20 @@ Licenses: (parsed from: `/usr/share/doc/libelf1t64/copyright`)
 - `LGPL-3`
 - `LGPL-3+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris elfutils=0.197-1
+'http://deb.debian.org/debian/pool/main/e/elfutils/elfutils_0.197-1.dsc' elfutils_0.197-1.dsc 3416 SHA256:3391c4357e4fce555849604ac72ef78b61ba501bb779e15228c0f806cc0b0648
+'http://deb.debian.org/debian/pool/main/e/elfutils/elfutils_0.197.orig.tar.bz2' elfutils_0.197.orig.tar.bz2 12225442 SHA256:1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b99b904
+'http://deb.debian.org/debian/pool/main/e/elfutils/elfutils_0.197-1.debian.tar.xz' elfutils_0.197-1.debian.tar.xz 44216 SHA256:786bd49b20d89fbf3e09b4f5ed5d13d23087b52f97cbb7f626291a76a2d83b93
+```
 
-- http://snapshot.debian.org/package/elfutils/0.196-1/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/elfutils/0.197-1/ (for browsing the source)
+- https://sources.debian.net/src/elfutils/0.197-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/elfutils/0.197-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `expat=2.11.0-1`
 
@@ -1245,31 +1269,31 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/fribidi/1.0.16-5/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/fribidi/1.0.16-5/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `gcc-16=16.2.0-5`
+### `dpkg` source package: `gcc-16=16.2.0-7`
 
 Binary Packages:
 
-- `cpp-16=16.2.0-5`
-- `cpp-16-x86-64-linux-gnu=16.2.0-5`
-- `g++-16=16.2.0-5`
-- `g++-16-x86-64-linux-gnu=16.2.0-5`
-- `gcc-16=16.2.0-5`
-- `gcc-16-base:amd64=16.2.0-5`
-- `gcc-16-x86-64-linux-gnu=16.2.0-5`
-- `libasan8:amd64=16.2.0-5`
-- `libatomic1:amd64=16.2.0-5`
-- `libcc1-0:amd64=16.2.0-5`
-- `libgcc-16-dev:amd64=16.2.0-5`
-- `libgcc-s1:amd64=16.2.0-5`
-- `libgomp1:amd64=16.2.0-5`
-- `libhwasan0:amd64=16.2.0-5`
-- `libitm1:amd64=16.2.0-5`
-- `liblsan0:amd64=16.2.0-5`
-- `libquadmath0:amd64=16.2.0-5`
-- `libstdc++-16-dev:amd64=16.2.0-5`
-- `libstdc++6:amd64=16.2.0-5`
-- `libtsan2:amd64=16.2.0-5`
-- `libubsan1:amd64=16.2.0-5`
+- `cpp-16=16.2.0-7`
+- `cpp-16-x86-64-linux-gnu=16.2.0-7`
+- `g++-16=16.2.0-7`
+- `g++-16-x86-64-linux-gnu=16.2.0-7`
+- `gcc-16=16.2.0-7`
+- `gcc-16-base:amd64=16.2.0-7`
+- `gcc-16-x86-64-linux-gnu=16.2.0-7`
+- `libasan8:amd64=16.2.0-7`
+- `libatomic1:amd64=16.2.0-7`
+- `libcc1-0:amd64=16.2.0-7`
+- `libgcc-16-dev:amd64=16.2.0-7`
+- `libgcc-s1:amd64=16.2.0-7`
+- `libgomp1:amd64=16.2.0-7`
+- `libhwasan0:amd64=16.2.0-7`
+- `libitm1:amd64=16.2.0-7`
+- `liblsan0:amd64=16.2.0-7`
+- `libquadmath0:amd64=16.2.0-7`
+- `libstdc++-16-dev:amd64=16.2.0-7`
+- `libstdc++6:amd64=16.2.0-7`
+- `libtsan2:amd64=16.2.0-7`
+- `libubsan1:amd64=16.2.0-7`
 
 Licenses: (parsed from: `/usr/share/doc/cpp-16/copyright`, `/usr/share/doc/cpp-16-x86-64-linux-gnu/copyright`, `/usr/share/doc/g++-16/copyright`, `/usr/share/doc/g++-16-x86-64-linux-gnu/copyright`, `/usr/share/doc/gcc-16/copyright`, `/usr/share/doc/gcc-16-base/copyright`, `/usr/share/doc/gcc-16-x86-64-linux-gnu/copyright`, `/usr/share/doc/libasan8/copyright`, `/usr/share/doc/libatomic1/copyright`, `/usr/share/doc/libcc1-0/copyright`, `/usr/share/doc/libgcc-16-dev/copyright`, `/usr/share/doc/libgcc-s1/copyright`, `/usr/share/doc/libgomp1/copyright`, `/usr/share/doc/libhwasan0/copyright`, `/usr/share/doc/libitm1/copyright`, `/usr/share/doc/liblsan0/copyright`, `/usr/share/doc/libquadmath0/copyright`, `/usr/share/doc/libstdc++-16-dev/copyright`, `/usr/share/doc/libstdc++6/copyright`, `/usr/share/doc/libtsan2/copyright`, `/usr/share/doc/libubsan1/copyright`)
 
@@ -1280,20 +1304,13 @@ Licenses: (parsed from: `/usr/share/doc/cpp-16/copyright`, `/usr/share/doc/cpp-1
 - `GPL-3`
 - `LGPL`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris gcc-16=16.2.0-5
-'http://deb.debian.org/debian/pool/main/g/gcc-16/gcc-16_16.2.0-5.dsc' gcc-16_16.2.0-5.dsc 52568 SHA256:a4635721524de2de746141758503fc4478bb0f118298c9111b6041ca4c24d0f9
-'http://deb.debian.org/debian/pool/main/g/gcc-16/gcc-16_16.2.0.orig.tar.gz' gcc-16_16.2.0.orig.tar.gz 107365398 SHA256:1f12db4797c619339c7285ce109b35888cafad2487a388430e62f03b65e9ed64
-'http://deb.debian.org/debian/pool/main/g/gcc-16/gcc-16_16.2.0-5.debian.tar.xz' gcc-16_16.2.0-5.debian.tar.xz 3497532 SHA256:56f1acc636e2e0da1f3dc2b204eb78cd6f78f4be633fe193cad2d2d0c319ea5a
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/gcc-16/16.2.0-7/
 
-- https://sources.debian.net/src/gcc-16/16.2.0-5/ (for browsing the source)
-- https://sources.debian.net/src/gcc-16/16.2.0-5/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/gcc-16/16.2.0-5/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `gcc-defaults=1.234`
 
@@ -1397,19 +1414,19 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/git/1:2.55.0-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/git/1:2.55.0-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `glib2.0=2.90.1-2`
+### `dpkg` source package: `glib2.0=2.90.2-1`
 
 Binary Packages:
 
-- `girepository-tools:amd64=2.90.1-2`
-- `libgio-2.0-dev:amd64=2.90.1-2`
-- `libgio-2.0-dev-bin=2.90.1-2`
-- `libgirepository-2.0-0:amd64=2.90.1-2`
-- `libglib2.0-0t64:amd64=2.90.1-2`
-- `libglib2.0-bin=2.90.1-2`
-- `libglib2.0-data=2.90.1-2`
-- `libglib2.0-dev:amd64=2.90.1-2`
-- `libglib2.0-dev-bin=2.90.1-2`
+- `girepository-tools:amd64=2.90.2-1`
+- `libgio-2.0-dev:amd64=2.90.2-1`
+- `libgio-2.0-dev-bin=2.90.2-1`
+- `libgirepository-2.0-0:amd64=2.90.2-1`
+- `libglib2.0-0t64:amd64=2.90.2-1`
+- `libglib2.0-bin=2.90.2-1`
+- `libglib2.0-data=2.90.2-1`
+- `libglib2.0-dev:amd64=2.90.2-1`
+- `libglib2.0-dev-bin=2.90.2-1`
 
 Licenses: (parsed from: `/usr/share/doc/girepository-tools/copyright`, `/usr/share/doc/libgio-2.0-dev/copyright`, `/usr/share/doc/libgio-2.0-dev-bin/copyright`, `/usr/share/doc/libgirepository-2.0-0/copyright`, `/usr/share/doc/libglib2.0-0t64/copyright`, `/usr/share/doc/libglib2.0-bin/copyright`, `/usr/share/doc/libglib2.0-data/copyright`, `/usr/share/doc/libglib2.0-dev/copyright`, `/usr/share/doc/libglib2.0-dev-bin/copyright`)
 
@@ -1442,28 +1459,28 @@ Licenses: (parsed from: `/usr/share/doc/girepository-tools/copyright`, `/usr/sha
 Source:
 
 ```console
-$ apt-get source -qq --print-uris glib2.0=2.90.1-2
-'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.1-2.dsc' glib2.0_2.90.1-2.dsc 4923 SHA256:899871dc1a0b96c0689d18cf87ceb096143e87da060c7ead318010566ce8f7fb
-'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.1.orig-unicode-data.tar.xz' glib2.0_2.90.1.orig-unicode-data.tar.xz 666552 SHA256:4b55352323696c72187f855981ed1f7d1594a53f257f7803a928749cab9f9f44
-'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.1.orig.tar.xz' glib2.0_2.90.1.orig.tar.xz 5871112 SHA256:93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396
-'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.1-2.debian.tar.xz' glib2.0_2.90.1-2.debian.tar.xz 144036 SHA256:39c268b3c49abac7e1cc5c0c13b7cabf19c419532ccb17e4523012461a2c7fcd
+$ apt-get source -qq --print-uris glib2.0=2.90.2-1
+'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.2-1.dsc' glib2.0_2.90.2-1.dsc 4923 SHA256:0389f107fc80b0662d0c9f776376bbc53f63b14847c1a60aa718ce9b6c78b792
+'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.2.orig-unicode-data.tar.xz' glib2.0_2.90.2.orig-unicode-data.tar.xz 666552 SHA256:4b55352323696c72187f855981ed1f7d1594a53f257f7803a928749cab9f9f44
+'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.2.orig.tar.xz' glib2.0_2.90.2.orig.tar.xz 5880164 SHA256:edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd
+'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.2-1.debian.tar.xz' glib2.0_2.90.2-1.debian.tar.xz 146328 SHA256:fd125aedc5f35e73029084900eeabd8b410c3a6348a3e978e13c7b8f5b976521
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/glib2.0/2.90.1-2/ (for browsing the source)
-- https://sources.debian.net/src/glib2.0/2.90.1-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/glib2.0/2.90.1-2/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/glib2.0/2.90.2-1/ (for browsing the source)
+- https://sources.debian.net/src/glib2.0/2.90.2-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/glib2.0/2.90.2-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `glibc=2.43-7`
+### `dpkg` source package: `glibc=2.43-8`
 
 Binary Packages:
 
-- `libc-bin=2.43-7`
-- `libc-dev-bin=2.43-7`
-- `libc-gconv-modules-extra:amd64=2.43-7`
-- `libc6:amd64=2.43-7`
-- `libc6-dev:amd64=2.43-7`
+- `libc-bin=2.43-8`
+- `libc-dev-bin=2.43-8`
+- `libc-gconv-modules-extra:amd64=2.43-8`
+- `libc6:amd64=2.43-8`
+- `libc6-dev:amd64=2.43-8`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc-dev-bin/copyright`, `/usr/share/doc/libc-gconv-modules-extra/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/libc6-dev/copyright`)
 
@@ -1503,17 +1520,17 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 Source:
 
 ```console
-$ apt-get source -qq --print-uris glibc=2.43-7
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.43-7.dsc' glibc_2.43-7.dsc 8571 SHA256:a99e5beb8f568765d191f3d0d074cf6b60d2c89dec84f2f4bb70573e52e0a835
+$ apt-get source -qq --print-uris glibc=2.43-8
+'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.43-8.dsc' glibc_2.43-8.dsc 8571 SHA256:74a1b46d91067a4ddd88af9842b1de74be59729e012df95533d32521b0562980
 'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.43.orig.tar.xz' glibc_2.43.orig.tar.xz 21553420 SHA256:b8f0d50a7d4255658efe1f608cacdc4be82bb3c009875626df5968cc64c58880
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.43-7.debian.tar.xz' glibc_2.43-7.debian.tar.xz 498952 SHA256:9f62b90fb4c7423ed5023698c9014ad0086d26f9b6f46b2a163afcea7e581a02
+'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.43-8.debian.tar.xz' glibc_2.43-8.debian.tar.xz 530076 SHA256:740abf6034b089f8c877b7128aad2ad796e3412387e01104bda82aedbeab9374
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/glibc/2.43-7/ (for browsing the source)
-- https://sources.debian.net/src/glibc/2.43-7/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/glibc/2.43-7/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/glibc/2.43-8/ (for browsing the source)
+- https://sources.debian.net/src/glibc/2.43-8/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/glibc/2.43-8/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-5`
 
@@ -1829,23 +1846,23 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/hostname/3.25/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/hostname/3.25/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `imagemagick=8:7.1.2.36+dfsg1-1`
+### `dpkg` source package: `imagemagick=8:7.1.2.36+dfsg1-2`
 
 Binary Packages:
 
-- `imagemagick=8:7.1.2.36+dfsg1-1`
-- `imagemagick-7-common=8:7.1.2.36+dfsg1-1`
-- `imagemagick-7.q16=8:7.1.2.36+dfsg1-1`
-- `libmagickcore-7-arch-config:amd64=8:7.1.2.36+dfsg1-1`
-- `libmagickcore-7-headers=8:7.1.2.36+dfsg1-1`
-- `libmagickcore-7.q16-10:amd64=8:7.1.2.36+dfsg1-1`
-- `libmagickcore-7.q16-10-extra:amd64=8:7.1.2.36+dfsg1-1`
-- `libmagickcore-7.q16-dev:amd64=8:7.1.2.36+dfsg1-1`
-- `libmagickcore-dev=8:7.1.2.36+dfsg1-1`
-- `libmagickwand-7-headers=8:7.1.2.36+dfsg1-1`
-- `libmagickwand-7.q16-10:amd64=8:7.1.2.36+dfsg1-1`
-- `libmagickwand-7.q16-dev:amd64=8:7.1.2.36+dfsg1-1`
-- `libmagickwand-dev=8:7.1.2.36+dfsg1-1`
+- `imagemagick=8:7.1.2.36+dfsg1-2`
+- `imagemagick-7-common=8:7.1.2.36+dfsg1-2`
+- `imagemagick-7.q16=8:7.1.2.36+dfsg1-2`
+- `libmagickcore-7-arch-config:amd64=8:7.1.2.36+dfsg1-2`
+- `libmagickcore-7-headers=8:7.1.2.36+dfsg1-2`
+- `libmagickcore-7.q16-10:amd64=8:7.1.2.36+dfsg1-2`
+- `libmagickcore-7.q16-10-extra:amd64=8:7.1.2.36+dfsg1-2`
+- `libmagickcore-7.q16-dev:amd64=8:7.1.2.36+dfsg1-2`
+- `libmagickcore-dev=8:7.1.2.36+dfsg1-2`
+- `libmagickwand-7-headers=8:7.1.2.36+dfsg1-2`
+- `libmagickwand-7.q16-10:amd64=8:7.1.2.36+dfsg1-2`
+- `libmagickwand-7.q16-dev:amd64=8:7.1.2.36+dfsg1-2`
+- `libmagickwand-dev=8:7.1.2.36+dfsg1-2`
 
 Licenses: (parsed from: `/usr/share/doc/imagemagick/copyright`, `/usr/share/doc/imagemagick-7-common/copyright`, `/usr/share/doc/imagemagick-7.q16/copyright`, `/usr/share/doc/libmagickcore-7-arch-config/copyright`, `/usr/share/doc/libmagickcore-7-headers/copyright`, `/usr/share/doc/libmagickcore-7.q16-10/copyright`, `/usr/share/doc/libmagickcore-7.q16-10-extra/copyright`, `/usr/share/doc/libmagickcore-7.q16-dev/copyright`, `/usr/share/doc/libmagickcore-dev/copyright`, `/usr/share/doc/libmagickwand-7-headers/copyright`, `/usr/share/doc/libmagickwand-7.q16-10/copyright`, `/usr/share/doc/libmagickwand-7.q16-dev/copyright`, `/usr/share/doc/libmagickwand-dev/copyright`)
 
@@ -1875,32 +1892,46 @@ Licenses: (parsed from: `/usr/share/doc/imagemagick/copyright`, `/usr/share/doc/
 - `Perllikelicence`
 - `aclocal`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris imagemagick=8:7.1.2.36+dfsg1-2
+'http://deb.debian.org/debian/pool/main/i/imagemagick/imagemagick_7.1.2.36%2bdfsg1-2.dsc' imagemagick_7.1.2.36+dfsg1-2.dsc 5129 SHA256:087e8cb1ab32fe930875ee8a1a7613512c0d28e2f45da3bca0edf4f116f570ca
+'http://deb.debian.org/debian/pool/main/i/imagemagick/imagemagick_7.1.2.36%2bdfsg1.orig.tar.xz' imagemagick_7.1.2.36+dfsg1.orig.tar.xz 10304880 SHA256:5c5fef84cd3c98fe39d61ec40b6dcbc5392b9e9cca390fd82d36fe675d6eb2a2
+'http://deb.debian.org/debian/pool/main/i/imagemagick/imagemagick_7.1.2.36%2bdfsg1-2.debian.tar.xz' imagemagick_7.1.2.36+dfsg1-2.debian.tar.xz 295468 SHA256:57d2dc659e3e3b8634fd46503794c15528ac854361d55ea0ad99955e3bcf9873
+```
 
-- http://snapshot.debian.org/package/imagemagick/8:7.1.2.36+dfsg1-1/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/imagemagick/8:7.1.2.36+dfsg1-2/ (for browsing the source)
+- https://sources.debian.net/src/imagemagick/8:7.1.2.36+dfsg1-2/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/imagemagick/8:7.1.2.36+dfsg1-2/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `imath=3.2.3-5`
+### `dpkg` source package: `imath=3.2.3-5.1`
 
 Binary Packages:
 
-- `libimath-3-2-30:amd64=3.2.3-5`
-- `libimath-dev:amd64=3.2.3-5`
+- `libimath-3-2-30:amd64=3.2.3-5.1`
+- `libimath-dev:amd64=3.2.3-5.1`
 
 Licenses: (parsed from: `/usr/share/doc/libimath-3-2-30/copyright`, `/usr/share/doc/libimath-dev/copyright`)
 
 - `BSD-3-Clause`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris imath=3.2.3-5.1
+'http://deb.debian.org/debian/pool/main/i/imath/imath_3.2.3-5.1.dsc' imath_3.2.3-5.1.dsc 2406 SHA256:54b570181aaec8134f20d052040baf3ad91eeb0f1f9e6e210347c136496bb66f
+'http://deb.debian.org/debian/pool/main/i/imath/imath_3.2.3.orig.tar.gz' imath_3.2.3.orig.tar.gz 695800 SHA256:e10c12b3f21f45bf08e09d4215d9c7691368d747beebd840de0b6fefed2df9f8
+'http://deb.debian.org/debian/pool/main/i/imath/imath_3.2.3-5.1.debian.tar.xz' imath_3.2.3-5.1.debian.tar.xz 8788 SHA256:3bc8a4473b7b8abfba385182fb7ae1ea55df11415e595a74a4d2e48a64804762
+```
 
-- http://snapshot.debian.org/package/imath/3.2.3-5/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/imath/3.2.3-5.1/ (for browsing the source)
+- https://sources.debian.net/src/imath/3.2.3-5.1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/imath/3.2.3-5.1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `init-system-helpers=1.69+nmu3`
 
@@ -2350,12 +2381,12 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libde265/1.1.3-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libde265/1.1.3-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libdeflate=1.25-1`
+### `dpkg` source package: `libdeflate=1.25-1.1`
 
 Binary Packages:
 
-- `libdeflate-dev:amd64=1.25-1`
-- `libdeflate0:amd64=1.25-1`
+- `libdeflate-dev:amd64=1.25-1.1`
+- `libdeflate0:amd64=1.25-1.1`
 
 Licenses: (parsed from: `/usr/share/doc/libdeflate-dev/copyright`, `/usr/share/doc/libdeflate0/copyright`)
 
@@ -2364,17 +2395,17 @@ Licenses: (parsed from: `/usr/share/doc/libdeflate-dev/copyright`, `/usr/share/d
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libdeflate=1.25-1
-'http://deb.debian.org/debian/pool/main/libd/libdeflate/libdeflate_1.25-1.dsc' libdeflate_1.25-1.dsc 2503 SHA256:b3a5cae0a95ebd0f9c99eb977d75a9f0df29f637656567b2a73b039a65d85ba3
+$ apt-get source -qq --print-uris libdeflate=1.25-1.1
+'http://deb.debian.org/debian/pool/main/libd/libdeflate/libdeflate_1.25-1.1.dsc' libdeflate_1.25-1.1.dsc 1636 SHA256:261b71fd4ce895ee3d6eaa511f194f76bf5b5ca40fe318699d506a7d04da60b4
 'http://deb.debian.org/debian/pool/main/libd/libdeflate/libdeflate_1.25.orig.tar.xz' libdeflate_1.25.orig.tar.xz 153076 SHA256:aff01dcf6ccfd2b4615bcfcf02ef34f52a7965018c0202110fb005eb6007fc33
-'http://deb.debian.org/debian/pool/main/libd/libdeflate/libdeflate_1.25-1.debian.tar.xz' libdeflate_1.25-1.debian.tar.xz 5496 SHA256:6ccee9b873e36dfcac5b6acb81126c6c9323a1c87157ab9fc13202042732ccc6
+'http://deb.debian.org/debian/pool/main/libd/libdeflate/libdeflate_1.25-1.1.debian.tar.xz' libdeflate_1.25-1.1.debian.tar.xz 6280 SHA256:8e347a3506fda49a0f93ffdebf498f9019d86f1266a4ab9c08660197a31acf5c
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/libdeflate/1.25-1/ (for browsing the source)
-- https://sources.debian.net/src/libdeflate/1.25-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libdeflate/1.25-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/libdeflate/1.25-1.1/ (for browsing the source)
+- https://sources.debian.net/src/libdeflate/1.25-1.1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libdeflate/1.25-1.1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libedit=3.1-20260512-1`
 
@@ -2508,12 +2539,12 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libexif/0.6.26-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libexif/0.6.26-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libffi=3.8.0-2`
+### `dpkg` source package: `libffi=3.8.2-1`
 
 Binary Packages:
 
-- `libffi-dev:amd64=3.8.0-2`
-- `libffi8:amd64=3.8.0-2`
+- `libffi-dev:amd64=3.8.2-1`
+- `libffi8:amd64=3.8.2-1`
 
 Licenses: (parsed from: `/usr/share/doc/libffi-dev/copyright`, `/usr/share/doc/libffi8/copyright`)
 
@@ -2526,13 +2557,20 @@ Licenses: (parsed from: `/usr/share/doc/libffi-dev/copyright`, `/usr/share/doc/l
 - `X11`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris libffi=3.8.2-1
+'http://deb.debian.org/debian/pool/main/libf/libffi/libffi_3.8.2-1.dsc' libffi_3.8.2-1.dsc 2093 SHA256:2b85cb7ba89f78be6cb672ada7ccd558701c97e914acf275c9647c9db6ac6ff9
+'http://deb.debian.org/debian/pool/main/libf/libffi/libffi_3.8.2.orig.tar.gz' libffi_3.8.2.orig.tar.gz 707042 SHA256:613aa7d9f09d1971d67377389a67f833328d5b2d9d9eed621a328e00e1d37df3
+'http://deb.debian.org/debian/pool/main/libf/libffi/libffi_3.8.2-1.debian.tar.xz' libffi_3.8.2-1.debian.tar.xz 11132 SHA256:ab32c46b51f9bdf255a4991bc299d490256574664310b13abe07519246cbfbe1
+```
 
-- http://snapshot.debian.org/package/libffi/3.8.0-2/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/libffi/3.8.2-1/ (for browsing the source)
+- https://sources.debian.net/src/libffi/3.8.2-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libffi/3.8.2-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libfido2=1.17.0-2`
 
@@ -2624,9 +2662,9 @@ Other potentially useful URLs:
 
 Binary Packages:
 
-- `libheif-plugin-dav1d:amd64=1.23.7-2`
-- `libheif-plugin-libde265:amd64=1.23.7-2`
-- `libheif1:amd64=1.23.7-2`
+- `libheif-plugin-dav1d:amd64=1.23.7-2+b1`
+- `libheif-plugin-libde265:amd64=1.23.7-2+b1`
+- `libheif1:amd64=1.23.7-2+b1`
 
 Licenses: (parsed from: `/usr/share/doc/libheif-plugin-dav1d/copyright`, `/usr/share/doc/libheif-plugin-libde265/copyright`, `/usr/share/doc/libheif1/copyright`)
 
@@ -2936,11 +2974,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libpsl/0.23.3-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libpsl/0.23.3-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libraw=0.22.3-1`
+### `dpkg` source package: `libraw=0.22.3-2`
 
 Binary Packages:
 
-- `libraw25:amd64=0.22.3-1`
+- `libraw25:amd64=0.22.3-2`
 
 Licenses: (parsed from: `/usr/share/doc/libraw25/copyright`)
 
@@ -2952,13 +2990,20 @@ Licenses: (parsed from: `/usr/share/doc/libraw25/copyright`)
 - `GPL-3+ with Autoconf-2.0~Archive exception`
 - `LGPL-2.1`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris libraw=0.22.3-2
+'http://deb.debian.org/debian/pool/main/libr/libraw/libraw_0.22.3-2.dsc' libraw_0.22.3-2.dsc 2215 SHA256:00ba30a0eb462c5cf75400300fd25ded8c0fa26399b349ab179d86d25905a2bc
+'http://deb.debian.org/debian/pool/main/libr/libraw/libraw_0.22.3.orig.tar.gz' libraw_0.22.3.orig.tar.gz 612784 SHA256:fc6b94387df269bdfe4dff4a38740fe703fd8df0c3bae41e294f037cdb3ecd75
+'http://deb.debian.org/debian/pool/main/libr/libraw/libraw_0.22.3-2.debian.tar.xz' libraw_0.22.3-2.debian.tar.xz 26164 SHA256:2230b5724058b3d620147081a1a93e36b34356165fd9b1c70945604beab16f0d
+```
 
-- http://snapshot.debian.org/package/libraw/0.22.3-1/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/libraw/0.22.3-2/ (for browsing the source)
+- https://sources.debian.net/src/libraw/0.22.3-2/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libraw/0.22.3-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libseccomp=2.6.2-1`
 
@@ -2970,28 +3015,20 @@ Licenses: (parsed from: `/usr/share/doc/libseccomp2/copyright`)
 
 - `LGPL-2.1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libseccomp=2.6.2-1
-'http://deb.debian.org/debian/pool/main/libs/libseccomp/libseccomp_2.6.2-1.dsc' libseccomp_2.6.2-1.dsc 2721 SHA256:4778ad60e2265dfccd6860e96ce1b8a65327cdee4c075f880aa1aab63ec67d55
-'http://deb.debian.org/debian/pool/main/libs/libseccomp/libseccomp_2.6.2.orig.tar.gz' libseccomp_2.6.2.orig.tar.gz 660276 SHA256:6b845d352c6d7887d8d134c43d86850d40f5dcee11ad1675c18197ae4d869d42
-'http://deb.debian.org/debian/pool/main/libs/libseccomp/libseccomp_2.6.2.orig.tar.gz.asc' libseccomp_2.6.2.orig.tar.gz.asc 833 SHA256:178e8177ce5ac4131473d8f329098e4eb212fa4bbee0bacd50e21fedf2df3c22
-'http://deb.debian.org/debian/pool/main/libs/libseccomp/libseccomp_2.6.2-1.debian.tar.xz' libseccomp_2.6.2-1.debian.tar.xz 18744 SHA256:e571b7a8042620e805274320ccabf54828f21f84e23b35f8532f7123eead5857
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libseccomp/2.6.2-1/
 
-- https://sources.debian.net/src/libseccomp/2.6.2-1/ (for browsing the source)
-- https://sources.debian.net/src/libseccomp/2.6.2-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libseccomp/2.6.2-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libselinux=3.11-2.1`
+### `dpkg` source package: `libselinux=3.12-1`
 
 Binary Packages:
 
-- `libselinux-dev:amd64=3.11-2.1+b1`
-- `libselinux1:amd64=3.11-2.1+b1`
+- `libselinux-dev:amd64=3.12-1`
+- `libselinux1:amd64=3.12-1`
 
 Licenses: (parsed from: `/usr/share/doc/libselinux-dev/copyright`, `/usr/share/doc/libselinux1/copyright`)
 
@@ -3001,18 +3038,17 @@ Licenses: (parsed from: `/usr/share/doc/libselinux-dev/copyright`, `/usr/share/d
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libselinux=3.11-2.1
-'http://deb.debian.org/debian/pool/main/libs/libselinux/libselinux_3.11-2.1.dsc' libselinux_3.11-2.1.dsc 3163 SHA256:3b7b20e97e30be4dcdf62e3ec660ebf827d25566b46a7141859637d71fe6a5e4
-'http://deb.debian.org/debian/pool/main/libs/libselinux/libselinux_3.11.orig.tar.gz' libselinux_3.11.orig.tar.gz 208732 SHA256:73d419c6e20e874adaa4019372cbd097eecf4d276e13f27ec5e67d35c0bd203c
-'http://deb.debian.org/debian/pool/main/libs/libselinux/libselinux_3.11.orig.tar.gz.asc' libselinux_3.11.orig.tar.gz.asc 833 SHA256:bf1cd41897dff67dbb20b5448677fee250faa2cefcbe5542d91f0f1d7ee266d5
-'http://deb.debian.org/debian/pool/main/libs/libselinux/libselinux_3.11-2.1.debian.tar.xz' libselinux_3.11-2.1.debian.tar.xz 53136 SHA256:6cea82b4910e8088445932473efdbe7bf981211e7d71270498858a76ccfe3032
+$ apt-get source -qq --print-uris libselinux=3.12-1
+'http://deb.debian.org/debian/pool/main/libs/libselinux/libselinux_3.12-1.dsc' libselinux_3.12-1.dsc 2880 SHA256:3ea810592a96f4cb2cf22bccee352baf3104fe1ff0d4716eca2edb4cb1139be5
+'http://deb.debian.org/debian/pool/main/libs/libselinux/libselinux_3.12.orig.tar.gz' libselinux_3.12.orig.tar.gz 249741 SHA256:ba3734aca752ddb6cd53cd9f666e7582ee2f55ba8163a09c2c493d0377ac1b49
+'http://deb.debian.org/debian/pool/main/libs/libselinux/libselinux_3.12-1.debian.tar.xz' libselinux_3.12-1.debian.tar.xz 53080 SHA256:b9ee7a084c6ca0a56e6a1e8a61843385a8555ffffffb8ac31848efdf8e8a96fe
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/libselinux/3.11-2.1/ (for browsing the source)
-- https://sources.debian.net/src/libselinux/3.11-2.1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libselinux/3.11-2.1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/libselinux/3.12-1/ (for browsing the source)
+- https://sources.debian.net/src/libselinux/3.12-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libselinux/3.12-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libsemanage=3.11-1`
 
@@ -3042,12 +3078,12 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libsemanage/3.11-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libsemanage/3.11-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libsepol=3.11-1`
+### `dpkg` source package: `libsepol=3.12-1`
 
 Binary Packages:
 
-- `libsepol-dev:amd64=3.11-1`
-- `libsepol2:amd64=3.11-1`
+- `libsepol-dev:amd64=3.12-1`
+- `libsepol2:amd64=3.12-1`
 
 Licenses: (parsed from: `/usr/share/doc/libsepol-dev/copyright`, `/usr/share/doc/libsepol2/copyright`)
 
@@ -3060,18 +3096,17 @@ Licenses: (parsed from: `/usr/share/doc/libsepol-dev/copyright`, `/usr/share/doc
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libsepol=3.11-1
-'http://deb.debian.org/debian/pool/main/libs/libsepol/libsepol_3.11-1.dsc' libsepol_3.11-1.dsc 2233 SHA256:0ede9ae24a7c3edc91bd9181be1e86b604aac2d558ef4427afa839fb778ecada
-'http://deb.debian.org/debian/pool/main/libs/libsepol/libsepol_3.11.orig.tar.gz' libsepol_3.11.orig.tar.gz 533422 SHA256:79f3d2c88f44b7eb5cf54d9792e03232297e17f97a179163f2750099a00f164d
-'http://deb.debian.org/debian/pool/main/libs/libsepol/libsepol_3.11.orig.tar.gz.asc' libsepol_3.11.orig.tar.gz.asc 833 SHA256:ae72650075dd2e29bbf0ac35e3b07254f13c2c0acb19501cb2c6ade73c8f0319
-'http://deb.debian.org/debian/pool/main/libs/libsepol/libsepol_3.11-1.debian.tar.xz' libsepol_3.11-1.debian.tar.xz 21648 SHA256:f70c179c1cdf19a68e002888190e2f8f187ab4bcfe963f6a059f0e49177fda4e
+$ apt-get source -qq --print-uris libsepol=3.12-1
+'http://deb.debian.org/debian/pool/main/libs/libsepol/libsepol_3.12-1.dsc' libsepol_3.12-1.dsc 2139 SHA256:4f82beed0dad2e61392a55cd2c295c88548505d1509ca452e3e243a3fb807c78
+'http://deb.debian.org/debian/pool/main/libs/libsepol/libsepol_3.12.orig.tar.gz' libsepol_3.12.orig.tar.gz 543486 SHA256:f9dfe54886e4ed171568ffda2a3592312191fa6c021aa50523c626fbc9e30c77
+'http://deb.debian.org/debian/pool/main/libs/libsepol/libsepol_3.12-1.debian.tar.xz' libsepol_3.12-1.debian.tar.xz 21712 SHA256:a390ae16a1895773be9b83f574b768216c6f6ae4b78fc1a03d3fec4b5e8b0bb9
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/libsepol/3.11-1/ (for browsing the source)
-- https://sources.debian.net/src/libsepol/3.11-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libsepol/3.11-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/libsepol/3.12-1/ (for browsing the source)
+- https://sources.debian.net/src/libsepol/3.12-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libsepol/3.12-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libsm=2:1.2.6-1`
 
@@ -3477,6 +3512,7 @@ Other potentially useful URLs:
 
 Binary Packages:
 
+- `libcrypt-dev:amd64=1:4.5.2+20251210-1`
 - `libcrypt1:amd64=1:4.5.2+20251210-1`
 
 **WARNING:** unable to detect licenses! (package likely not compliant with DEP-5)  
@@ -3649,32 +3685,39 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libxt/1:1.2.1-1.3/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libxt/1:1.2.1-1.3/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libyaml=0.2.6-1`
+### `dpkg` source package: `libyaml=0.2.7-1`
 
 Binary Packages:
 
-- `libyaml-0-2:amd64=0.2.6-1`
-- `libyaml-dev:amd64=0.2.6-1`
+- `libyaml-0-2:amd64=0.2.7-1`
+- `libyaml-dev:amd64=0.2.7-1`
 
 Licenses: (parsed from: `/usr/share/doc/libyaml-0-2/copyright`, `/usr/share/doc/libyaml-dev/copyright`)
 
 - `Expat`
 - `permissive`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris libyaml=0.2.7-1
+'http://deb.debian.org/debian/pool/main/liby/libyaml/libyaml_0.2.7-1.dsc' libyaml_0.2.7-1.dsc 2040 SHA256:d14d53177e339f02261907e13c2fa448a9d26dec92c5bc76fce53946d86f7034
+'http://deb.debian.org/debian/pool/main/liby/libyaml/libyaml_0.2.7.orig.tar.gz' libyaml_0.2.7.orig.tar.gz 121850 SHA256:7f76964485c67dc4e1537fdfd4ad5c8772bcef501c5451b617e43f831034994e
+'http://deb.debian.org/debian/pool/main/liby/libyaml/libyaml_0.2.7-1.debian.tar.xz' libyaml_0.2.7-1.debian.tar.xz 5848 SHA256:2e810869a6117e5c115360af6731e1b4f43bc1005c8f7b4f022662362b76d297
+```
 
-- http://snapshot.debian.org/package/libyaml/0.2.6-1/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/libyaml/0.2.7-1/ (for browsing the source)
+- https://sources.debian.net/src/libyaml/0.2.7-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libyaml/0.2.7-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libzstd=1.5.7+dfsg-4`
+### `dpkg` source package: `libzstd=1.6.0+dfsg-0.4`
 
 Binary Packages:
 
-- `libzstd-dev:amd64=1.5.7+dfsg-4`
-- `libzstd1:amd64=1.5.7+dfsg-4`
+- `libzstd-dev:amd64=1.6.0+dfsg-0.4`
+- `libzstd1:amd64=1.6.0+dfsg-0.4`
 
 Licenses: (parsed from: `/usr/share/doc/libzstd-dev/copyright`, `/usr/share/doc/libzstd1/copyright`)
 
@@ -3686,23 +3729,23 @@ Licenses: (parsed from: `/usr/share/doc/libzstd-dev/copyright`, `/usr/share/doc/
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-4
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-4.dsc' libzstd_1.5.7+dfsg-4.dsc 2507 SHA256:d17c69fc437f76349f39644dbc8bfb9ac4b4bbfa1d2ee95d1af3ed6ee773dd51
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg.orig.tar.xz' libzstd_1.5.7+dfsg.orig.tar.xz 1834780 SHA256:0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-4.debian.tar.xz' libzstd_1.5.7+dfsg-4.debian.tar.xz 22852 SHA256:f4295890caefd317c90579e091908fe89769c1383fd12558b2aa5a03fab17302
+$ apt-get source -qq --print-uris libzstd=1.6.0+dfsg-0.4
+'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.6.0%2bdfsg-0.4.dsc' libzstd_1.6.0+dfsg-0.4.dsc 2442 SHA256:e2183a6eeee67c3b81e0c6a979ccb949890055c72ea5128a1761fc7eee0b2d5e
+'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.6.0%2bdfsg.orig.tar.xz' libzstd_1.6.0+dfsg.orig.tar.xz 1930696 SHA256:48a893bf7b1a2e216a1d6710604ffd447d1d5b7b857da50fd347f70f5d6cd204
+'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.6.0%2bdfsg-0.4.debian.tar.xz' libzstd_1.6.0+dfsg-0.4.debian.tar.xz 25224 SHA256:5ce61f764e1d4acfa6d324e8bc49c450c3e4755be73193ae593d944aa05e1cf9
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/libzstd/1.5.7+dfsg-4/ (for browsing the source)
-- https://sources.debian.net/src/libzstd/1.5.7+dfsg-4/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libzstd/1.5.7+dfsg-4/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/libzstd/1.6.0+dfsg-0.4/ (for browsing the source)
+- https://sources.debian.net/src/libzstd/1.6.0+dfsg-0.4/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libzstd/1.6.0+dfsg-0.4/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `linux=7.3.5-1`
+### `dpkg` source package: `linux=7.3.7-1`
 
 Binary Packages:
 
-- `linux-libc-dev=7.3.5-1`
+- `linux-libc-dev=7.3.7-1`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
@@ -3717,17 +3760,17 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris linux=7.3.5-1
-'http://deb.debian.org/debian/pool/main/l/linux/linux_7.3.5-1.dsc' linux_7.3.5-1.dsc 193648 SHA256:9d75251cdec901e7b1d0c1e7c44f009c29c242121b3291185c3e544ff0e36448
-'http://deb.debian.org/debian/pool/main/l/linux/linux_7.3.5.orig.tar.xz' linux_7.3.5.orig.tar.xz 165867268 SHA256:4dea99fa9a78e2183aee4f51ea6db3c52853a73eb1c1a85ce72950ad3ea8977f
-'http://deb.debian.org/debian/pool/main/l/linux/linux_7.3.5-1.debian.tar.xz' linux_7.3.5-1.debian.tar.xz 1499796 SHA256:d29afe3381e969fb56044baa7732b876a34483171e925de72b27df71b4dc2063
+$ apt-get source -qq --print-uris linux=7.3.7-1
+'http://deb.debian.org/debian/pool/main/l/linux/linux_7.3.7-1.dsc' linux_7.3.7-1.dsc 193654 SHA256:fc1dac9b5ac40ee4294898d9b22ae5778f4dcb5e29ec99d87c8c5e8fe09f4284
+'http://deb.debian.org/debian/pool/main/l/linux/linux_7.3.7.orig.tar.xz' linux_7.3.7.orig.tar.xz 165991344 SHA256:d130e5e466ea9760b802a55b992e92d8f08a729a5d776210eae408669209c34b
+'http://deb.debian.org/debian/pool/main/l/linux/linux_7.3.7-1.debian.tar.xz' linux_7.3.7-1.debian.tar.xz 1555492 SHA256:afe621cf7a8959e3c2ad6b6f70eae7491ef79ec09bace65bd9f96563ab324070
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/linux/7.3.5-1/ (for browsing the source)
-- https://sources.debian.net/src/linux/7.3.5-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/linux/7.3.5-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/linux/7.3.7-1/ (for browsing the source)
+- https://sources.debian.net/src/linux/7.3.7-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/linux/7.3.7-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `lz4=1.11.1-2`
 
@@ -3812,14 +3855,14 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/make-dfsg/4.4.1-3/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/make-dfsg/4.4.1-3/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `mariadb=1:11.8.9+ds-4`
+### `dpkg` source package: `mariadb=1:11.8.10+ds-1`
 
 Binary Packages:
 
-- `libmariadb-dev:amd64=1:11.8.9+ds-4`
-- `libmariadb-dev-compat:amd64=1:11.8.9+ds-4`
-- `libmariadb3:amd64=1:11.8.9+ds-4`
-- `mariadb-common=1:11.8.9+ds-4`
+- `libmariadb-dev:amd64=1:11.8.10+ds-1`
+- `libmariadb-dev-compat:amd64=1:11.8.10+ds-1`
+- `libmariadb3:amd64=1:11.8.10+ds-1`
+- `mariadb-common=1:11.8.10+ds-1`
 
 Licenses: (parsed from: `/usr/share/doc/libmariadb-dev/copyright`, `/usr/share/doc/libmariadb-dev-compat/copyright`, `/usr/share/doc/libmariadb3/copyright`, `/usr/share/doc/mariadb-common/copyright`)
 
@@ -3843,17 +3886,17 @@ Licenses: (parsed from: `/usr/share/doc/libmariadb-dev/copyright`, `/usr/share/d
 Source:
 
 ```console
-$ apt-get source -qq --print-uris mariadb=1:11.8.9+ds-4
-'http://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.9%2bds-4.dsc' mariadb_11.8.9+ds-4.dsc 5410 SHA256:855dc35dfc13ed8a1014ae09c00f14f05f42d824a91dc0b8ec853b8b52a2d675
-'http://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.9%2bds.orig.tar.xz' mariadb_11.8.9+ds.orig.tar.xz 42060036 SHA256:af102b8ca599d764b74788a95ce14b737b17441811fea6e49392cf2890d2dc28
-'http://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.9%2bds-4.debian.tar.xz' mariadb_11.8.9+ds-4.debian.tar.xz 306356 SHA256:4b873dbd2d4c6666e97ee7a97d6fe78b7cc9c547ac7ab640f4bbe884072457cd
+$ apt-get source -qq --print-uris mariadb=1:11.8.10+ds-1
+'http://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.10%2bds-1.dsc' mariadb_11.8.10+ds-1.dsc 5427 SHA256:92ac8f7dd70f7c1633063e6a5fc4bc0f5a42eb5ebd4b08dc77b3e0e91ab4113b
+'http://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.10%2bds.orig.tar.xz' mariadb_11.8.10+ds.orig.tar.xz 42353460 SHA256:1eea13a37198cdcbf0965355c2a1deaad99128781a3a6d0b12de4286753a686f
+'http://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.10%2bds-1.debian.tar.xz' mariadb_11.8.10+ds-1.debian.tar.xz 304032 SHA256:d363594cea930840c9ae97e9fb38727c8a1b5fc36cfb7b65708f44b44f9291d5
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/mariadb/1:11.8.9+ds-4/ (for browsing the source)
-- https://sources.debian.net/src/mariadb/1:11.8.9+ds-4/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/mariadb/1:11.8.9+ds-4/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/mariadb/1:11.8.10+ds-1/ (for browsing the source)
+- https://sources.debian.net/src/mariadb/1:11.8.10+ds-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/mariadb/1:11.8.10+ds-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `mawk=1.3.4.20260302-2`
 
@@ -4414,14 +4457,14 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/openssh/1:10.6p2-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/openssh/1:10.6p2-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `openssl=3.6.5-1`
+### `dpkg` source package: `openssl=3.6.5-2`
 
 Binary Packages:
 
-- `libssl-dev:amd64=3.6.5-1`
-- `libssl3t64:amd64=3.6.5-1`
-- `openssl=3.6.5-1`
-- `openssl-provider-legacy=3.6.5-1`
+- `libssl-dev:amd64=3.6.5-2`
+- `libssl3t64:amd64=3.6.5-2`
+- `openssl=3.6.5-2`
+- `openssl-provider-legacy=3.6.5-2`
 
 Licenses: (parsed from: `/usr/share/doc/libssl-dev/copyright`, `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/openssl/copyright`, `/usr/share/doc/openssl-provider-legacy/copyright`)
 
@@ -4433,18 +4476,18 @@ Licenses: (parsed from: `/usr/share/doc/libssl-dev/copyright`, `/usr/share/doc/l
 Source:
 
 ```console
-$ apt-get source -qq --print-uris openssl=3.6.5-1
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.6.5-1.dsc' openssl_3.6.5-1.dsc 2675 SHA256:94f49bd74c6dd95facafca0ccb36aaf738c19cb3cd13c4073838b9b26141ed97
+$ apt-get source -qq --print-uris openssl=3.6.5-2
+'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.6.5-2.dsc' openssl_3.6.5-2.dsc 2675 SHA256:4c75315319a56d14455a50f25c891675b1d0b559f8af02def00bba1fb6738ab6
 'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.6.5.orig.tar.gz' openssl_3.6.5.orig.tar.gz 55078161 SHA256:a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98
 'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.6.5.orig.tar.gz.asc' openssl_3.6.5.orig.tar.gz.asc 931 SHA256:85b3e373c1e1f94f6f043a4774377d04e752549c33c0f84b9f417a78b90c2372
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.6.5-1.debian.tar.xz' openssl_3.6.5-1.debian.tar.xz 52240 SHA256:d0c62de0e6ad123327a40af6f7f214abf409b13e291ffe5e1dcc9a83f25e4e22
+'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.6.5-2.debian.tar.xz' openssl_3.6.5-2.debian.tar.xz 68444 SHA256:33fa0da4b104fbfb953c95cf2bf6d99a535595a86b98de12202b53504eb45742
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/openssl/3.6.5-1/ (for browsing the source)
-- https://sources.debian.net/src/openssl/3.6.5-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/openssl/3.6.5-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/openssl/3.6.5-2/ (for browsing the source)
+- https://sources.debian.net/src/openssl/3.6.5-2/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/openssl/3.6.5-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `p11-kit=0.26.6-2`
 
@@ -5280,20 +5323,13 @@ Licenses: (parsed from: `/usr/share/doc/libsystemd-shared/copyright`, `/usr/shar
 - `Unlicense`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris systemd=262.2-1
-'http://deb.debian.org/debian/pool/main/s/systemd/systemd_262.2-1.dsc' systemd_262.2-1.dsc 9260 SHA256:dbdf4c8a2592662c9505b0e0fa0364ed0391c0b0c3892098fbbf6b89212942c1
-'http://deb.debian.org/debian/pool/main/s/systemd/systemd_262.2.orig.tar.gz' systemd_262.2.orig.tar.gz 19150313 SHA256:116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f
-'http://deb.debian.org/debian/pool/main/s/systemd/systemd_262.2-1.debian.tar.xz' systemd_262.2-1.debian.tar.xz 190460 SHA256:035551c3588266eb9c14100d7086d7be428fdef393b88c015f4a0c4ec6eb20dc
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/systemd/262.2-1/
 
-- https://sources.debian.net/src/systemd/262.2-1/ (for browsing the source)
-- https://sources.debian.net/src/systemd/262.2-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/systemd/262.2-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `sysvinit=3.18-2`
 
@@ -5734,13 +5770,13 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/xxhash/0.8.3-2/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/xxhash/0.8.3-2/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `xz-utils=5.8.4-1`
+### `dpkg` source package: `xz-utils=5.8.5-1`
 
 Binary Packages:
 
-- `liblzma-dev:amd64=5.8.4-1`
-- `liblzma5:amd64=5.8.4-1`
-- `xz-utils=5.8.4-1`
+- `liblzma-dev:amd64=5.8.5-1`
+- `liblzma5:amd64=5.8.5-1`
+- `xz-utils=5.8.5-1`
 
 Licenses: (parsed from: `/usr/share/doc/liblzma-dev/copyright`, `/usr/share/doc/liblzma5/copyright`, `/usr/share/doc/xz-utils/copyright`)
 
@@ -5761,17 +5797,18 @@ Licenses: (parsed from: `/usr/share/doc/liblzma-dev/copyright`, `/usr/share/doc/
 Source:
 
 ```console
-$ apt-get source -qq --print-uris xz-utils=5.8.4-1
-'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.4-1.dsc' xz-utils_5.8.4-1.dsc 2476 SHA256:5901f80e56358c0c1418513091b15cc5de0a9492a363d9e42108dfd77f38f07f
-'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.4.orig.tar.xz' xz-utils_5.8.4.orig.tar.xz 1567192 SHA256:4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b
-'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.4-1.debian.tar.xz' xz-utils_5.8.4-1.debian.tar.xz 27120 SHA256:79d5dca2beef9ede917a41fee584edae9d2ffad004f73c71d51b1548b1af9bbd
+$ apt-get source -qq --print-uris xz-utils=5.8.5-1
+'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5-1.dsc' xz-utils_5.8.5-1.dsc 2549 SHA256:906c5a23dedc8affc7ffa3a6fad827d3a7820ab18ccbfae6ed116cc5684fa8e0
+'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5.orig.tar.xz' xz-utils_5.8.5.orig.tar.xz 1677716 SHA256:753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2
+'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5.orig.tar.xz.asc' xz-utils_5.8.5.orig.tar.xz.asc 877 SHA256:f4090094e0c53111f13559044b724ea2d326aa60331518139bf1e6821caa09e4
+'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5-1.debian.tar.xz' xz-utils_5.8.5-1.debian.tar.xz 26692 SHA256:076daaf604a60b14bd7e1cd424ab326249d00eac46dae1798e0548ed50defccc
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/xz-utils/5.8.4-1/ (for browsing the source)
-- https://sources.debian.net/src/xz-utils/5.8.4-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/xz-utils/5.8.4-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/xz-utils/5.8.5-1/ (for browsing the source)
+- https://sources.debian.net/src/xz-utils/5.8.5-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/xz-utils/5.8.5-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `zlib=1:1.3.dfsg+really1.3.2-4`
 

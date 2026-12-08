@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:b91336745274e38ffba2fc3da021f139c777c11885a84d27787f37f9df93c365`
-- Created: `2026-11-20T05:14:42.312581579Z`
-- Virtual Size: ~ 829.06 Mb  
+- Image ID: `sha256:393dcad6190c0852883e1aa71e79a7244f9a24d8f95304ec6a06c40f3f69bb5b`
+- Created: `2026-12-04T21:41:20.621347575Z`
+- Virtual Size: ~ 829.53 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["/bin/bash"]`
@@ -2874,6 +2874,7 @@ $ apt-get source -qq --print-uris libxcb=1.17.0-2ubuntu1
 
 Binary Packages:
 
+- `libcrypt-dev:amd64=1:4.5.2+20251210-1`
 - `libcrypt1:amd64=1:4.5.2+20251210-1`
 
 **WARNING:** unable to detect licenses! (package likely not compliant with DEP-5)  
@@ -2951,11 +2952,11 @@ $ apt-get source -qq --print-uris libxml2=2.15.4+dfsg-1
 'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.15.4%2bdfsg-1.debian.tar.xz' libxml2_2.15.4+dfsg-1.debian.tar.xz 36420 SHA512:ad93d28bd685fcf915f04ba910cc4b6f1b60a33ca2d8070a19cfa0cfb4c44c55d93ba1fbb5b70d3f07271d4c0861a9f4e121d3e367ef4cd9c02b519ea4df42b2
 ```
 
-### `dpkg` source package: `libxrender=1:0.9.12-1build1`
+### `dpkg` source package: `libxrender=1:0.9.12-1ubuntu0.26.10.1`
 
 Binary Packages:
 
-- `libxrender1:amd64=1:0.9.12-1build1`
+- `libxrender1:amd64=1:0.9.12-1ubuntu0.26.10.1`
 
 **WARNING:** unable to detect licenses! (package likely not compliant with DEP-5)  
 If source is available (seen below), check the contents of `debian/copyright` within it.
@@ -2964,11 +2965,11 @@ If source is available (seen below), check the contents of `debian/copyright` wi
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libxrender=1:0.9.12-1build1
+$ apt-get source -qq --print-uris libxrender=1:0.9.12-1ubuntu0.26.10.1
 'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.12.orig.tar.gz' libxrender_0.9.12.orig.tar.gz 450034 SHA512:b7cbe8ead3a4eeb7c42acede8569361cf11818d98d05ede75a5f0c48c3fb6b1c0b3b62bb2ba6aea19b4804938512e63ebed127928b1a553b518e3ab974bd089d
 'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.12.orig.tar.gz.asc' libxrender_0.9.12.orig.tar.gz.asc 833 SHA512:299b2654f2bd2b51033072a225a42f75b5e16aff65f6ff171defe9f692f95f69fbcda0b121caf7f4706ee0dd5f9ecef9b2d2ff50a729d40b280fbdeb80ff17cf
-'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.12-1build1.diff.gz' libxrender_0.9.12-1build1.diff.gz 21468 SHA512:ede29895285be98ca7841741d375fe32d170cac2464b2f6909e09c7cfc04c04a870f1ca8024956dc918052b2751bdaba4145ee4f0dda9c7e21f4feea6a9610a3
-'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.12-1build1.dsc' libxrender_0.9.12-1build1.dsc 2282 SHA512:57c55abb028d6903795e7b6b5cdd3f4b00e104d658fd9837bf64f365b37568cb90672d90713fc7bf51fa5008c46426985ed154143e329f08248c9449619b0c0d
+'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.12-1ubuntu0.26.10.1.diff.gz' libxrender_0.9.12-1ubuntu0.26.10.1.diff.gz 22349 SHA512:a44946c94766622fab3ba129f51f2de04a214bf940bba0ce3bed537bd4cf685a724b6523f673f7db82076d3b73be2a244858f0df7011cca841b7f18383d78876
+'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.12-1ubuntu0.26.10.1.dsc' libxrender_0.9.12-1ubuntu0.26.10.1.dsc 2426 SHA512:292aea474786aa5ce2e291c4dafdeed6efc3bad4e43ea6e5317918226e05ef01b86bf13f00416d65937a2a29451f7dc18d801e96aeb715527f3f4222249dcb7c
 ```
 
 ### `dpkg` source package: `libxslt=1.1.45-0.1`
@@ -3070,9 +3071,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris linux=7.3.0-11.12
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.3.0.orig.tar.gz' linux_7.3.0.orig.tar.gz 264287646 SHA512:793e59c2b902729fd13dc2d38f148a89231763d5ffea7b2aa387c49fee89b9c9b4cac305a5d82e1dc5227165c351ee79656d095507854cb89f7070214bd064ae
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.3.0-11.12.diff.gz' linux_7.3.0-11.12.diff.gz 969373 SHA512:48c6e1058201c554e0841ba8a55a613f3baca1054ee33bd78a93010a95530b535dbcb9c360732098df701906672cf68fcddd60e175049b88402978e1d3ff1176
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.3.0-11.12.dsc' linux_7.3.0-11.12.dsc 7839 SHA512:5bb5506d79498f2c31b2db2bc029121739d2ab07c340691b8725ae909a086aaf5d68194cc6918a37adb722c1ee610426d4eb0c53e0c4eeeaf89369082d798164
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.3.0.orig.tar.gz' linux_7.3.0.orig.tar.gz 264287646 SHA512:793e59c2b902729fd13dc2d38f148a89231763d5ffea7b2aa387c49fee89b9c9b4cac305a5d82e1dc5227165c351ee79656d095507854cb89f7070214bd064ae
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.3.0-11.12.diff.gz' linux_7.3.0-11.12.diff.gz 969373 SHA512:48c6e1058201c554e0841ba8a55a613f3baca1054ee33bd78a93010a95530b535dbcb9c360732098df701906672cf68fcddd60e175049b88402978e1d3ff1176
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.3.0-11.12.dsc' linux_7.3.0-11.12.dsc 7839 SHA512:5bb5506d79498f2c31b2db2bc029121739d2ab07c340691b8725ae909a086aaf5d68194cc6918a37adb722c1ee610426d4eb0c53e0c4eeeaf89369082d798164
 ```
 
 ### `dpkg` source package: `lto-disabled-list=84`
@@ -3285,15 +3286,9 @@ Licenses: (parsed from: `/usr/share/doc/libmysqlclient-dev/copyright`, `/usr/sha
 - `curl`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris mysql-9.7=9.7.4-0ubuntu0.26.10.1
-'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-9.7/mysql-9.7_9.7.4.orig.tar.gz' mysql-9.7_9.7.4.orig.tar.gz 429487828 SHA512:6524df280cce73b0355b1ee8b114e237abc5270f76d1422486c19cea809d36de5027df054b6f9bd3afcab18f0a790ab65e457e9a268517fc32f0437fe62cfcee
-'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-9.7/mysql-9.7_9.7.4.orig.tar.gz.asc' mysql-9.7_9.7.4.orig.tar.gz.asc 833 SHA512:3d52c3b6614dfa032adf4e788ef78684410dcf531fbd1e515694266aa188ab07f5212dd39c64a89d7e0d26e41023cdb52aaa116840afd91489a0c3b9d2f99b0b
-'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-9.7/mysql-9.7_9.7.4-0ubuntu0.26.10.1.debian.tar.xz' mysql-9.7_9.7.4-0ubuntu0.26.10.1.debian.tar.xz 143308 SHA512:2af2827532e50bfdf7d4c2031fc3f94b377324e4af354d2498adfef4e18a5d201890f4f9894a1f30e35a4da1d83d457f09e6e483cde6ccc7cf0a1e6ff26846fe
-'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-9.7/mysql-9.7_9.7.4-0ubuntu0.26.10.1.dsc' mysql-9.7_9.7.4-0ubuntu0.26.10.1.dsc 3657 SHA512:c815fd59785d51083312e0002fa7c798d7d3c6f5b0cdbca9c2861c6ec4407263ff613c360b7bf3d127f4f0b1901270f6fb117099c82f78290ad36058a27e4417
-```
 
 ### `dpkg` source package: `mysql-defaults=1.1.1ubuntu2`
 
