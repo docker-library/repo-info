@@ -1969,20 +1969,13 @@ Licenses: (parsed from: `/usr/share/doc/libdeflate-dev/copyright`, `/usr/share/d
 
 - `Expat`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libdeflate=1.25-1
-'http://deb.debian.org/debian/pool/main/libd/libdeflate/libdeflate_1.25-1.dsc' libdeflate_1.25-1.dsc 2503 SHA256:b3a5cae0a95ebd0f9c99eb977d75a9f0df29f637656567b2a73b039a65d85ba3
-'http://deb.debian.org/debian/pool/main/libd/libdeflate/libdeflate_1.25.orig.tar.xz' libdeflate_1.25.orig.tar.xz 153076 SHA256:aff01dcf6ccfd2b4615bcfcf02ef34f52a7965018c0202110fb005eb6007fc33
-'http://deb.debian.org/debian/pool/main/libd/libdeflate/libdeflate_1.25-1.debian.tar.xz' libdeflate_1.25-1.debian.tar.xz 5496 SHA256:6ccee9b873e36dfcac5b6acb81126c6c9323a1c87157ab9fc13202042732ccc6
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libdeflate/1.25-1/
 
-- https://sources.debian.net/src/libdeflate/1.25-1/ (for browsing the source)
-- https://sources.debian.net/src/libdeflate/1.25-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libdeflate/1.25-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libffi=3.8.0-2`
 
@@ -2001,20 +1994,13 @@ Licenses: (parsed from: `/usr/share/doc/libffi8/copyright`)
 - `X11`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libffi=3.8.0-2
-'http://deb.debian.org/debian/pool/main/libf/libffi/libffi_3.8.0-2.dsc' libffi_3.8.0-2.dsc 2093 SHA256:7ceba1b0bd30f72b811ea59c8c20338efc7a7eaa708f1fba3111b7dc061bdffd
-'http://deb.debian.org/debian/pool/main/libf/libffi/libffi_3.8.0.orig.tar.gz' libffi_3.8.0.orig.tar.gz 662493 SHA256:bf40d752d8f5fd4505bcd1c7d4208ea87fd12c91f087e359651c776748352dc0
-'http://deb.debian.org/debian/pool/main/libf/libffi/libffi_3.8.0-2.debian.tar.xz' libffi_3.8.0-2.debian.tar.xz 11124 SHA256:d615dc0301d72006ccf857f6936d27fc653ec1b369da5776c25bcf6a4c7d57cf
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libffi/3.8.0-2/
 
-- https://sources.debian.net/src/libffi/3.8.0-2/ (for browsing the source)
-- https://sources.debian.net/src/libffi/3.8.0-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libffi/3.8.0-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libice=2:1.1.1-1`
 
@@ -4327,20 +4313,13 @@ Binary Packages:
 If source is available (seen below), check the contents of `debian/copyright` within it.
 
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris tk8.6=8.6.18-2
-'http://deb.debian.org/debian/pool/main/t/tk8.6/tk8.6_8.6.18-2.dsc' tk8.6_8.6.18-2.dsc 2139 SHA256:43b127bb5a7890ee756371d979c2c534f47486cd5f7a33c1aa98a349b9545fa3
-'http://deb.debian.org/debian/pool/main/t/tk8.6/tk8.6_8.6.18.orig.tar.gz' tk8.6_8.6.18.orig.tar.gz 4600288 SHA256:95cd528a80f5e4bdb557af9b14a7197d6860793a3894e25e7c9fad2ed05d4c3c
-'http://deb.debian.org/debian/pool/main/t/tk8.6/tk8.6_8.6.18-2.debian.tar.xz' tk8.6_8.6.18-2.debian.tar.xz 10948 SHA256:5af3ae2fb6041f3599453428858bb335af569b533702386ae0185b6d62d46b85
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/tk8.6/8.6.18-2/
 
-- https://sources.debian.net/src/tk8.6/8.6.18-2/ (for browsing the source)
-- https://sources.debian.net/src/tk8.6/8.6.18-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/tk8.6/8.6.18-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `tzdata=2026f-1`
 
