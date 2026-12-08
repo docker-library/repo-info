@@ -1,7 +1,7 @@
 ## `eclipse-temurin:8-jre-ubi10-minimal`
 
 ```console
-$ docker pull eclipse-temurin@sha256:17e98841777032c6a20607d39bad3fee287d6a1a32f3a809d2e601d7bb29c41c
+$ docker pull eclipse-temurin@sha256:836ba2e674d9277bcf8901b5f09515bbbe7b4f8ce70245d6ec36e074821d128f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16,344 +16,350 @@ $ docker pull eclipse-temurin@sha256:17e98841777032c6a20607d39bad3fee287d6a1a32f
 ### `eclipse-temurin:8-jre-ubi10-minimal` - linux; amd64
 
 ```console
-$ docker pull eclipse-temurin@sha256:2752753807d44db7241174c09808243af6b5ccbda9c2e8f8bf57315feb596e84
+$ docker pull eclipse-temurin@sha256:56eaca302d97e03b1209df0c637ee5d0067058581b8dd8e2a36915acb800d7ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **115.3 MB (115334355 bytes)**  
+-	Total Size: **115.4 MB (115406452 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3070b2d488968e28146175694d8d56252f2ed696e7dbf1754621fc2b04feb35e`
+-	Image ID: `sha256:c8cee66b9048167a6a1324b239006fb95c57169c3d9ce5d4ef738646067428da`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
+LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 LABEL io.openshift.tags="minimal rhel10"
-# Tue, 01 Dec 2026 21:51:20 GMT
+# Mon, 07 Dec 2026 09:23:06 GMT
 ENV container oci
-# Tue, 01 Dec 2026 21:51:21 GMT
-COPY dir:bc41c94934bdd8f07952d4625d58cb57ccdfe4bb55837975d04734f404bea215 in /      
-# Tue, 01 Dec 2026 21:51:21 GMT
+# Mon, 07 Dec 2026 09:23:07 GMT
+COPY dir:4fe15ae6dfa9660cd921bb441c4d076bb4a7aa13538804fef91302c25a55f2ad in /      
+# Mon, 07 Dec 2026 09:23:07 GMT
 COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 21:51:21 GMT
+# Mon, 07 Dec 2026 09:23:07 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 21:51:22 GMT
-COPY dir:59dd8135599a886c85206c40d41a603c1c8f9379ad96d1d72514fb6a2053d5e3 in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 21:51:22 GMT
-COPY dir:59dd8135599a886c85206c40d41a603c1c8f9379ad96d1d72514fb6a2053d5e3 in /root/buildinfo/      
-# Tue, 01 Dec 2026 21:51:22 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T21:50:59Z" "org.opencontainers.image.revision"="c458fd9f7f8471cc2c62318941d680e9dad2ee04" "build-date"="2026-12-01T21:50:59Z" "architecture"="x86_64" "vcs-ref"="c458fd9f7f8471cc2c62318941d680e9dad2ee04" "vcs-type"="git" "release"="1796161733"org.opencontainers.image.created=2026-12-01T21:50:59Z,org.opencontainers.image.revision=c458fd9f7f8471cc2c62318941d680e9dad2ee04
-# Wed, 02 Dec 2026 19:56:29 GMT
+# Mon, 07 Dec 2026 09:23:07 GMT
+COPY dir:00ff2da8f964f00e3ba4395a650591e504dbd006233de12012fb032d9602b680 in /usr/share/buildinfo/      
+# Mon, 07 Dec 2026 09:23:07 GMT
+COPY dir:00ff2da8f964f00e3ba4395a650591e504dbd006233de12012fb032d9602b680 in /root/buildinfo/      
+# Mon, 07 Dec 2026 09:23:08 GMT
+LABEL "org.opencontainers.image.created"="2026-12-07T09:22:43Z" "org.opencontainers.image.revision"="c23aef049208caae8fdcbeb287ce13dd728d7f8c" "build-date"="2026-12-07T09:22:43Z" "architecture"="x86_64" "vcs-ref"="c23aef049208caae8fdcbeb287ce13dd728d7f8c" "vcs-type"="git" "release"="1796634896"org.opencontainers.image.created=2026-12-07T09:22:43Z,org.opencontainers.image.revision=c23aef049208caae8fdcbeb287ce13dd728d7f8c
+# Tue, 08 Dec 2026 17:56:44 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 19:56:29 GMT
+# Tue, 08 Dec 2026 17:56:44 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 19:56:29 GMT
+# Tue, 08 Dec 2026 17:56:44 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 02 Dec 2026 19:56:29 GMT
+# Tue, 08 Dec 2026 17:56:44 GMT
 RUN set -eux;     microdnf install -y         gzip         tar         binutils         tzdata         wget         ca-certificates         openssl         fontconfig         glibc-langpack-en         gnupg2     ;     microdnf clean all # buildkit
-# Wed, 02 Dec 2026 19:56:29 GMT
+# Tue, 08 Dec 2026 17:56:44 GMT
 ENV JAVA_VERSION=jdk8u514-b01
-# Wed, 02 Dec 2026 19:56:32 GMT
+# Tue, 08 Dec 2026 17:56:47 GMT
 RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          ESUM='5669548cd06075421e2c1f8c9e9430f4f5c25179f1a72ed3bb25358f8070ad74';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_aarch64_linux_hotspot_8u514b01.tar.gz';          ;;        ppc64le)          ESUM='2aa08df60fe2bf70a278d6ba82256e2dfca61232e199e21d8efe6b09bc657238';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_ppc64le_linux_hotspot_8u514b01.tar.gz';          ;;        x86_64)          ESUM='b3e38dc60261a548fe83d297bf6faf7880f1b84f7d48e5741f3c6f3c3021cd4d';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_x64_linux_hotspot_8u514b01.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz; # buildkit
-# Wed, 02 Dec 2026 19:56:32 GMT
+# Tue, 08 Dec 2026 17:56:47 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -version;     echo "Complete." # buildkit
-# Wed, 02 Dec 2026 19:56:32 GMT
+# Tue, 08 Dec 2026 17:56:47 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 19:56:32 GMT
+# Tue, 08 Dec 2026 17:56:47 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 ```
 
 -	Layers:
-	-	`sha256:9c13e916709c57f1c3ce268f6b3b5c08e68568486efa51249873955d6bfbb47e`  
-		Last Modified: Tue, 01 Dec 2026 23:16:38 GMT  
-		Size: 34.9 MB (34944513 bytes)  
+	-	`sha256:5e2184c49fd11fb0f91bb1ec78f46ec00e714c3308a7bc1f9916aef807826e46`  
+		Last Modified: Mon, 07 Dec 2026 10:20:05 GMT  
+		Size: 35.0 MB (35000960 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:918d60363cda84c3bfea2cd887db5cdbcd121a67996437e583a49f34d2830283`  
-		Last Modified: Wed, 02 Dec 2026 19:56:46 GMT  
-		Size: 38.0 MB (38037269 bytes)  
+	-	`sha256:7e8a19164815d2a7068717b8c5947be09e22b63fe54aff978a420500513e515f`  
+		Last Modified: Tue, 08 Dec 2026 17:57:01 GMT  
+		Size: 38.1 MB (38052904 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9a7cab54176ea0104093c3fdc1a0448451617b272778bdae221ddf669640eea6`  
-		Last Modified: Wed, 02 Dec 2026 19:56:46 GMT  
-		Size: 42.3 MB (42349976 bytes)  
+	-	`sha256:0f81da9a2a918a7895a636e4cf3ff19ef9d8ea99208dae315f728d884ca361d6`  
+		Last Modified: Tue, 08 Dec 2026 17:57:01 GMT  
+		Size: 42.3 MB (42349991 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b2b6f271b5ace818867eae7821ab2916cde95f0cc27a083db8689d931da89f64`  
-		Last Modified: Wed, 02 Dec 2026 19:56:44 GMT  
-		Size: 127.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7ce1e0af6dc2a4eb327077c6b595159efb699d5c02ff125b8f2f3722987d719b`  
-		Last Modified: Wed, 02 Dec 2026 19:56:44 GMT  
-		Size: 2.5 KB (2470 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `eclipse-temurin:8-jre-ubi10-minimal` - unknown; unknown
-
-```console
-$ docker pull eclipse-temurin@sha256:29351c1f57f842ecccd3d9b8ee93b44c720dec32971acfd15c58080a07b368ec
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3742672 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:664ccd27f0a35eb847a6c4f9736481db9a165cbf64cd730749922944d9de59c2`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:7160f0d42c857c01e46584834a9992f558228965e53fe0d6dc3a3a47e1205159`  
-		Last Modified: Wed, 02 Dec 2026 19:56:45 GMT  
-		Size: 3.7 MB (3723161 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:66d8f6466b5b755d7a97432ca0cef299d7cd6eeec5f93520cededbd86626ed35`  
-		Last Modified: Wed, 02 Dec 2026 19:56:44 GMT  
-		Size: 19.5 KB (19511 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `eclipse-temurin:8-jre-ubi10-minimal` - linux; arm64 variant v8
-
-```console
-$ docker pull eclipse-temurin@sha256:23d13b4c480e832d5496e8cdf3fcf10b50b5ba0370c9b0236ff3139a8b8e1a8b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **112.4 MB (112432619 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f8fdaf6694af788fd2fe334a8e425cd4747b270c9c4479eb5540f01f55ba21b3`
--	Entrypoint: `["\/__cacert_entrypoint.sh"]`
-
-```dockerfile
-# Tue, 01 Dec 2026 21:54:03 GMT
-LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 21:54:04 GMT
-LABEL io.openshift.tags="minimal rhel10"
-# Tue, 01 Dec 2026 21:54:04 GMT
-ENV container oci
-# Tue, 01 Dec 2026 21:54:05 GMT
-COPY dir:5c9ebe77b96621f6c0cc6168f476be13d486b70d1dcd9eba590240ce72374d5f in /      
-# Tue, 01 Dec 2026 21:54:06 GMT
-COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 21:54:06 GMT
-CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 21:54:06 GMT
-COPY dir:668c338d7742c7bbddb2ef0bdaaf65702d0bcb3da08f8e31ca6efe3d51dd6474 in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 21:54:06 GMT
-COPY dir:668c338d7742c7bbddb2ef0bdaaf65702d0bcb3da08f8e31ca6efe3d51dd6474 in /root/buildinfo/      
-# Tue, 01 Dec 2026 21:54:07 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T21:53:36Z" "org.opencontainers.image.revision"="c458fd9f7f8471cc2c62318941d680e9dad2ee04" "build-date"="2026-12-01T21:53:36Z" "architecture"="aarch64" "vcs-ref"="c458fd9f7f8471cc2c62318941d680e9dad2ee04" "vcs-type"="git" "release"="1796161733"org.opencontainers.image.created=2026-12-01T21:53:36Z,org.opencontainers.image.revision=c458fd9f7f8471cc2c62318941d680e9dad2ee04
-# Wed, 02 Dec 2026 19:54:23 GMT
-ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 19:54:23 GMT
-ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 19:54:23 GMT
-ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 02 Dec 2026 19:54:23 GMT
-RUN set -eux;     microdnf install -y         gzip         tar         binutils         tzdata         wget         ca-certificates         openssl         fontconfig         glibc-langpack-en         gnupg2     ;     microdnf clean all # buildkit
-# Wed, 02 Dec 2026 19:54:23 GMT
-ENV JAVA_VERSION=jdk8u514-b01
-# Wed, 02 Dec 2026 19:54:26 GMT
-RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          ESUM='5669548cd06075421e2c1f8c9e9430f4f5c25179f1a72ed3bb25358f8070ad74';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_aarch64_linux_hotspot_8u514b01.tar.gz';          ;;        ppc64le)          ESUM='2aa08df60fe2bf70a278d6ba82256e2dfca61232e199e21d8efe6b09bc657238';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_ppc64le_linux_hotspot_8u514b01.tar.gz';          ;;        x86_64)          ESUM='b3e38dc60261a548fe83d297bf6faf7880f1b84f7d48e5741f3c6f3c3021cd4d';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_x64_linux_hotspot_8u514b01.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz; # buildkit
-# Wed, 02 Dec 2026 19:54:26 GMT
-RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -version;     echo "Complete." # buildkit
-# Wed, 02 Dec 2026 19:54:26 GMT
-COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 19:54:26 GMT
-ENTRYPOINT ["/__cacert_entrypoint.sh"]
-```
-
--	Layers:
-	-	`sha256:b9841cef3ad91213ed1509f63da3d56af683d1c66e48267f279d280ebb627185`  
-		Last Modified: Tue, 01 Dec 2026 23:16:44 GMT  
-		Size: 33.1 MB (33123955 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:41249733300a10873ede4b9b7a67980c1266e0e9761fff5ee401144fd44514d0`  
-		Last Modified: Wed, 02 Dec 2026 19:54:40 GMT  
-		Size: 38.0 MB (37973562 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac83b987a5839136d90428aba7efb5c5db5042dba365052525ffb0a1a3fbfe8b`  
-		Last Modified: Wed, 02 Dec 2026 19:54:40 GMT  
-		Size: 41.3 MB (41332505 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8e454f5885fe7b4065956327d5161005469aa9769fc7e155a9ad3a902d7808d`  
-		Last Modified: Wed, 02 Dec 2026 19:54:38 GMT  
+	-	`sha256:60029e89a8df65ae68d9d6fe4b78e372b3788c146ac9660e846fa8accda5ce9a`  
+		Last Modified: Tue, 08 Dec 2026 17:56:59 GMT  
 		Size: 126.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:548ee3eed4fbb9cb5ab5ed155e5131b62b97b87c058741842ef0f6431bbfaba2`  
-		Last Modified: Wed, 02 Dec 2026 19:54:38 GMT  
+	-	`sha256:87ca997e2a5048b26a660fa889b3d93fe4382b96ab246cc040c7b889c9962e69`  
+		Last Modified: Tue, 08 Dec 2026 17:56:59 GMT  
 		Size: 2.5 KB (2471 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `eclipse-temurin:8-jre-ubi10-minimal` - unknown; unknown
 
 ```console
-$ docker pull eclipse-temurin@sha256:021f45e3c5d18710c6d8cadbbc2e96a388d7a924699d6cad90b6e912c75cb536
+$ docker pull eclipse-temurin@sha256:3da84dffc61b3f5e65304fd7a60ddb0480abc95c4e839d5cd9df6a8aa6e5dfe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3742882 bytes)**  
+-	Total Size: **3.7 MB (3742687 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:acdbcca98d1738e81022088dd7635f5e23ccf9c215aa0b9c15390e46814f1639`
+-	Image ID: `sha256:4ff6e55cdc31b13a3ad24f6edb7ede56c3470ef05c655f59e34c211a3b77de59`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ced15654f3b9dcdf93ca32c86b41c60e60edb596b980344a168fe341f4118394`  
-		Last Modified: Wed, 02 Dec 2026 19:54:38 GMT  
-		Size: 3.7 MB (3723267 bytes)  
+	-	`sha256:c5e05f8a9bbe7866a2a3ebf4fe648863b9feebaa430d276aec22b6e7bcc51fb9`  
+		Last Modified: Tue, 08 Dec 2026 17:56:59 GMT  
+		Size: 3.7 MB (3723177 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5a41f6e380424113d8049ba081b75374547907959b9c4785d222b7b1dcc72aae`  
-		Last Modified: Wed, 02 Dec 2026 19:54:38 GMT  
+	-	`sha256:73225ec318c5526e2a3e6d2c61a388576ce0f08f5937412df363cbdea46dfc8c`  
+		Last Modified: Tue, 08 Dec 2026 17:56:59 GMT  
+		Size: 19.5 KB (19510 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `eclipse-temurin:8-jre-ubi10-minimal` - linux; arm64 variant v8
+
+```console
+$ docker pull eclipse-temurin@sha256:380e19b1e604e83e94960c7f324424573f184e53fe480d50fcbde3fdc448af8a
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **112.4 MB (112436586 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a8d9efb8dc05af31084a40a011f5fcccde6c2c669e906d41716d8f90e67b871b`
+-	Entrypoint: `["\/__cacert_entrypoint.sh"]`
+
+```dockerfile
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL maintainer="Red Hat, Inc."
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL vendor="Red Hat, Inc."
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL io.openshift.expose-services=""
+# Mon, 07 Dec 2026 09:24:36 GMT
+LABEL io.openshift.tags="minimal rhel10"
+# Mon, 07 Dec 2026 09:24:36 GMT
+ENV container oci
+# Mon, 07 Dec 2026 09:24:37 GMT
+COPY dir:9544337f51e3df786759a51e2b3f100385732f6687c6309bc1c3b0180d4005e7 in /      
+# Mon, 07 Dec 2026 09:24:38 GMT
+COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
+# Mon, 07 Dec 2026 09:24:38 GMT
+CMD ["/bin/bash"]
+# Mon, 07 Dec 2026 09:24:38 GMT
+COPY dir:125fdaaef7da30d92da3909e87074c531e847c2dbc47ee7aaaef32262ecd5b56 in /usr/share/buildinfo/      
+# Mon, 07 Dec 2026 09:24:39 GMT
+COPY dir:125fdaaef7da30d92da3909e87074c531e847c2dbc47ee7aaaef32262ecd5b56 in /root/buildinfo/      
+# Mon, 07 Dec 2026 09:24:39 GMT
+LABEL "org.opencontainers.image.created"="2026-12-07T09:24:06Z" "org.opencontainers.image.revision"="c23aef049208caae8fdcbeb287ce13dd728d7f8c" "build-date"="2026-12-07T09:24:06Z" "architecture"="aarch64" "vcs-ref"="c23aef049208caae8fdcbeb287ce13dd728d7f8c" "vcs-type"="git" "release"="1796634896"org.opencontainers.image.created=2026-12-07T09:24:06Z,org.opencontainers.image.revision=c23aef049208caae8fdcbeb287ce13dd728d7f8c
+# Tue, 08 Dec 2026 17:56:53 GMT
+ENV JAVA_HOME=/opt/java/openjdk
+# Tue, 08 Dec 2026 17:56:53 GMT
+ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Tue, 08 Dec 2026 17:56:53 GMT
+ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
+# Tue, 08 Dec 2026 17:56:53 GMT
+RUN set -eux;     microdnf install -y         gzip         tar         binutils         tzdata         wget         ca-certificates         openssl         fontconfig         glibc-langpack-en         gnupg2     ;     microdnf clean all # buildkit
+# Tue, 08 Dec 2026 17:56:53 GMT
+ENV JAVA_VERSION=jdk8u514-b01
+# Tue, 08 Dec 2026 17:56:56 GMT
+RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          ESUM='5669548cd06075421e2c1f8c9e9430f4f5c25179f1a72ed3bb25358f8070ad74';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_aarch64_linux_hotspot_8u514b01.tar.gz';          ;;        ppc64le)          ESUM='2aa08df60fe2bf70a278d6ba82256e2dfca61232e199e21d8efe6b09bc657238';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_ppc64le_linux_hotspot_8u514b01.tar.gz';          ;;        x86_64)          ESUM='b3e38dc60261a548fe83d297bf6faf7880f1b84f7d48e5741f3c6f3c3021cd4d';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_x64_linux_hotspot_8u514b01.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz; # buildkit
+# Tue, 08 Dec 2026 17:56:56 GMT
+RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -version;     echo "Complete." # buildkit
+# Tue, 08 Dec 2026 17:56:56 GMT
+COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
+# Tue, 08 Dec 2026 17:56:56 GMT
+ENTRYPOINT ["/__cacert_entrypoint.sh"]
+```
+
+-	Layers:
+	-	`sha256:e41fcb3fb570511550f83a65981cfbbf5114048bcda8cacd52f3a069f2677cf1`  
+		Last Modified: Mon, 07 Dec 2026 10:20:09 GMT  
+		Size: 33.1 MB (33113723 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7be052cb13da06597d5570d10454eeec2dc0c94e28159ef91af8c0b835ed6f91`  
+		Last Modified: Tue, 08 Dec 2026 17:57:11 GMT  
+		Size: 38.0 MB (37987776 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:287c1bacca312c1580ca18de8aebf9a775be1d0b86bc301188d9ca6f5b47ad1d`  
+		Last Modified: Tue, 08 Dec 2026 17:57:11 GMT  
+		Size: 41.3 MB (41332489 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1a9caaae95d5285e6ac5256017740b7c2c62388e2ef3f8c3b406dc297ca05970`  
+		Last Modified: Tue, 08 Dec 2026 17:57:09 GMT  
+		Size: 127.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3d5cd4be78c7eb6c82716fe5e041e54963b7dc89357497e2a6a1f6879c81a46c`  
+		Last Modified: Tue, 08 Dec 2026 17:57:09 GMT  
+		Size: 2.5 KB (2471 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `eclipse-temurin:8-jre-ubi10-minimal` - unknown; unknown
+
+```console
+$ docker pull eclipse-temurin@sha256:968ba4946727361ca815b69bb1e83dbd8e8215ed51f16afa8d94c287957cc6cc
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.7 MB (3742898 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2539138d879b7aa270129ad7c81c1f4b54ef4677070a2c066b71421666692053`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:c405fa76f4349a435ba83e3d143d9e3f612f253474dcc5d1bcdb10ae1909ebe1`  
+		Last Modified: Tue, 08 Dec 2026 17:57:09 GMT  
+		Size: 3.7 MB (3723283 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:50825de9c70acb4f01b36073b982b0ff89bd08ab9d07bb99e0dac875fbf69b28`  
+		Last Modified: Tue, 08 Dec 2026 17:57:09 GMT  
 		Size: 19.6 KB (19615 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `eclipse-temurin:8-jre-ubi10-minimal` - linux; ppc64le
 
 ```console
-$ docker pull eclipse-temurin@sha256:03cfc24b0032faad300470d23206a712d551415a16ad1c4e65439b9e2d18dbe7
+$ docker pull eclipse-temurin@sha256:68384a11825490c081ae08355f95a8e098c50d493511b6d96e1e0855e05ab8d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **120.7 MB (120728547 bytes)**  
+-	Total Size: **120.7 MB (120727809 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7a5cbb75ad21cdb4f8d554a5ffc080313211ef57541cd91f90f14797e8597f9c`
+-	Image ID: `sha256:e68398b8eb1c8d26d348b3b7bd2c676bc1d076c6a494998ac28caf5a5469b5e1`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 21:53:48 GMT
+# Mon, 07 Dec 2026 09:26:02 GMT
+LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
+# Mon, 07 Dec 2026 09:26:02 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:53:48 GMT
+# Mon, 07 Dec 2026 09:26:02 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:53:48 GMT
+# Mon, 07 Dec 2026 09:26:02 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 21:53:48 GMT
+# Mon, 07 Dec 2026 09:26:02 GMT
 LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
-# Tue, 01 Dec 2026 21:53:48 GMT
+# Mon, 07 Dec 2026 09:26:02 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 21:53:48 GMT
+# Mon, 07 Dec 2026 09:26:02 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
-# Tue, 01 Dec 2026 21:53:48 GMT
+# Mon, 07 Dec 2026 09:26:03 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:53:49 GMT
+# Mon, 07 Dec 2026 09:26:03 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:53:49 GMT
+# Mon, 07 Dec 2026 09:26:03 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
-# Tue, 01 Dec 2026 21:53:49 GMT
+# Mon, 07 Dec 2026 09:26:03 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 21:53:49 GMT
+# Mon, 07 Dec 2026 09:26:03 GMT
 LABEL io.openshift.tags="minimal rhel10"
-# Tue, 01 Dec 2026 21:53:49 GMT
+# Mon, 07 Dec 2026 09:26:03 GMT
 ENV container oci
-# Tue, 01 Dec 2026 21:53:49 GMT
-COPY dir:3d169610ce6051919892d1121cd4ee52e800fa36a72f41fed23eda566324771b in /      
-# Tue, 01 Dec 2026 21:53:50 GMT
+# Mon, 07 Dec 2026 09:26:04 GMT
+COPY dir:33117a6c3748d81c4aa622a5fc9e76f6eda2549d8886a38c8813cb6a225d6bda in /      
+# Mon, 07 Dec 2026 09:26:04 GMT
 COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 21:53:50 GMT
+# Mon, 07 Dec 2026 09:26:04 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 21:53:50 GMT
-COPY dir:10b39355cbba5b15ecc6a5ac37eade20e60280a20d8393da72b2f9185db3141d in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 21:53:50 GMT
-COPY dir:10b39355cbba5b15ecc6a5ac37eade20e60280a20d8393da72b2f9185db3141d in /root/buildinfo/      
-# Tue, 01 Dec 2026 21:53:51 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T21:53:20Z" "org.opencontainers.image.revision"="c458fd9f7f8471cc2c62318941d680e9dad2ee04" "build-date"="2026-12-01T21:53:20Z" "architecture"="ppc64le" "vcs-ref"="c458fd9f7f8471cc2c62318941d680e9dad2ee04" "vcs-type"="git" "release"="1796161733"org.opencontainers.image.created=2026-12-01T21:53:20Z,org.opencontainers.image.revision=c458fd9f7f8471cc2c62318941d680e9dad2ee04
-# Wed, 02 Dec 2026 19:53:01 GMT
+# Mon, 07 Dec 2026 09:26:04 GMT
+COPY dir:5ebef422e5c54081991be35b9b35b691aa93f89704c1a818976a3021dd4ec402 in /usr/share/buildinfo/      
+# Mon, 07 Dec 2026 09:26:04 GMT
+COPY dir:5ebef422e5c54081991be35b9b35b691aa93f89704c1a818976a3021dd4ec402 in /root/buildinfo/      
+# Mon, 07 Dec 2026 09:26:05 GMT
+LABEL "org.opencontainers.image.created"="2026-12-07T09:25:32Z" "org.opencontainers.image.revision"="c23aef049208caae8fdcbeb287ce13dd728d7f8c" "build-date"="2026-12-07T09:25:32Z" "architecture"="ppc64le" "vcs-ref"="c23aef049208caae8fdcbeb287ce13dd728d7f8c" "vcs-type"="git" "release"="1796634896"org.opencontainers.image.created=2026-12-07T09:25:32Z,org.opencontainers.image.revision=c23aef049208caae8fdcbeb287ce13dd728d7f8c
+# Tue, 08 Dec 2026 17:55:44 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 19:53:01 GMT
+# Tue, 08 Dec 2026 17:55:44 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 19:53:01 GMT
+# Tue, 08 Dec 2026 17:55:44 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 02 Dec 2026 19:53:01 GMT
+# Tue, 08 Dec 2026 17:55:44 GMT
 RUN set -eux;     microdnf install -y         gzip         tar         binutils         tzdata         wget         ca-certificates         openssl         fontconfig         glibc-langpack-en         gnupg2     ;     microdnf clean all # buildkit
-# Wed, 02 Dec 2026 19:53:01 GMT
+# Tue, 08 Dec 2026 17:55:44 GMT
 ENV JAVA_VERSION=jdk8u514-b01
-# Wed, 02 Dec 2026 19:54:10 GMT
+# Tue, 08 Dec 2026 17:55:50 GMT
 RUN set -eux;     ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)";     case "${ARCH}" in        aarch64)          ESUM='5669548cd06075421e2c1f8c9e9430f4f5c25179f1a72ed3bb25358f8070ad74';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_aarch64_linux_hotspot_8u514b01.tar.gz';          ;;        ppc64le)          ESUM='2aa08df60fe2bf70a278d6ba82256e2dfca61232e199e21d8efe6b09bc657238';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_ppc64le_linux_hotspot_8u514b01.tar.gz';          ;;        x86_64)          ESUM='b3e38dc60261a548fe83d297bf6faf7880f1b84f7d48e5741f3c6f3c3021cd4d';          BINARY_URL='https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_x64_linux_hotspot_8u514b01.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz; # buildkit
-# Wed, 02 Dec 2026 19:54:11 GMT
+# Tue, 08 Dec 2026 17:55:51 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -version;     echo "Complete." # buildkit
-# Wed, 02 Dec 2026 19:54:11 GMT
+# Tue, 08 Dec 2026 17:55:51 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 19:54:11 GMT
+# Tue, 08 Dec 2026 17:55:51 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 ```
 
 -	Layers:
-	-	`sha256:38e5b6a9d77e9897425be0b851cfd9a2e8e6fa5ccb52239472a1d9eefbeb8335`  
-		Last Modified: Wed, 02 Dec 2026 00:22:21 GMT  
-		Size: 39.1 MB (39132393 bytes)  
+	-	`sha256:41dde2db3bfff451f1338e7094adef3d058537442f898ba5967b77808019bae6`  
+		Last Modified: Mon, 07 Dec 2026 12:25:33 GMT  
+		Size: 39.1 MB (39131065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f8a21adb36df8e01dac2e8ad633a7b507e403742e0fe41f2062579d4efd71e10`  
-		Last Modified: Wed, 02 Dec 2026 19:53:53 GMT  
-		Size: 39.8 MB (39817318 bytes)  
+	-	`sha256:191ad86071dac303bc4d98ed3d98bde74ae99affe192ef64a8b57cb55d706c2f`  
+		Last Modified: Tue, 08 Dec 2026 17:56:23 GMT  
+		Size: 39.8 MB (39817914 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28eb3a0d3426065d20022bfb60ccb3f3308d1308190d118444df621372e0c4d4`  
-		Last Modified: Wed, 02 Dec 2026 19:54:40 GMT  
-		Size: 41.8 MB (41776239 bytes)  
+	-	`sha256:cfd0e3e745f9b5b5807e64fe89f6fbf9f628851605fa9fc838187b73dd53f74a`  
+		Last Modified: Tue, 08 Dec 2026 17:56:22 GMT  
+		Size: 41.8 MB (41776230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:84bb7f52857ae28da33d06baa97c54292b18dc1c163a7f28857204bd585a2eef`  
-		Last Modified: Wed, 02 Dec 2026 19:54:37 GMT  
-		Size: 127.0 B  
+	-	`sha256:70e741616f6b67cecafb7739b21e04346a879dd3a54105f9db2a3396d91991bb`  
+		Last Modified: Tue, 08 Dec 2026 17:56:19 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:53672b68d55dc747c23848a35ac6aec372290f4dd17f1caf571f1513d4253efe`  
-		Last Modified: Wed, 02 Dec 2026 19:54:39 GMT  
-		Size: 2.5 KB (2470 bytes)  
+	-	`sha256:7c29151746c45f2ba5f55b3001d69ba5bfdb7be45b2a8653da69483d20165416`  
+		Last Modified: Tue, 08 Dec 2026 17:56:21 GMT  
+		Size: 2.5 KB (2471 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `eclipse-temurin:8-jre-ubi10-minimal` - unknown; unknown
 
 ```console
-$ docker pull eclipse-temurin@sha256:0a1e32bbb8dd5da64832e49d4eac682dc6beb39fb4ddac1dc9b1c3b4cd8fd49c
+$ docker pull eclipse-temurin@sha256:c9558aee0dde622978255232f848b4c21d6a78241033742394bd10939a615e13
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3732139 bytes)**  
+-	Total Size: **3.7 MB (3732155 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:640feb5d9d8de87693376796e73d441d6b73820b1c32707ad3d1fd867e8d93eb`
+-	Image ID: `sha256:289139e3ae2569895ecb2de02e5e08ede3c92b7fa690b20ff87c3e7ca6b94f4f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a421f659071ce29036dc3f2b6c6e6c549bf8da44b45b9ea77b5ec1c229511abd`  
-		Last Modified: Wed, 02 Dec 2026 19:54:39 GMT  
-		Size: 3.7 MB (3712598 bytes)  
+	-	`sha256:95990ef3fa0b5b551a85f20771c5005e9b32b16d0bdf34a54c582e29d69dc53d`  
+		Last Modified: Tue, 08 Dec 2026 17:56:20 GMT  
+		Size: 3.7 MB (3712614 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7364d9c4fb9453f1c19e2d08e89370a0f6085da68162ddca6574ecee5b81863c`  
-		Last Modified: Wed, 02 Dec 2026 19:54:39 GMT  
+	-	`sha256:317ab5db0a8fe94b01ad0dac6b7b52d16f93bc7ca581faea8a79a2f9ceca845c`  
+		Last Modified: Tue, 08 Dec 2026 17:56:20 GMT  
 		Size: 19.5 KB (19541 bytes)  
 		MIME: application/vnd.in-toto+json
