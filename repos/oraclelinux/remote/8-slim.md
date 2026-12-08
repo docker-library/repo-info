@@ -1,7 +1,7 @@
 ## `oraclelinux:8-slim`
 
 ```console
-$ docker pull oraclelinux@sha256:2f9fec6b81a59f5cb0f5cd94f442cf3c61bfe454e78921ed10258363c6978fd5
+$ docker pull oraclelinux@sha256:58267448d4936a59f4e2465172da2b310f58832239140a8e3093bcdde26df541
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,97 +14,97 @@ $ docker pull oraclelinux@sha256:2f9fec6b81a59f5cb0f5cd94f442cf3c61bfe454e78921e
 ### `oraclelinux:8-slim` - linux; amd64
 
 ```console
-$ docker pull oraclelinux@sha256:85cdf7cf5312b6a48f00a8cfd923872029183f73b40e1c1e19631d4d35ff865c
+$ docker pull oraclelinux@sha256:de08b7a5dd1e5e4553a8113d30c32811263127f845dadacb921495b5ef5fc9f3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **51.5 MB (51518893 bytes)**  
+-	Total Size: **51.5 MB (51526117 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6b7d1f21b3f2092709a8fcc1b349139f0810bc3330ec5e02b5b8c0afd38bf83b`
+-	Image ID: `sha256:d7635d0bf382c811f2d05f7eb8ac36f5080d41047f23ca88b5d95b6558205af7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 02 Dec 2026 19:53:25 GMT
+# Mon, 07 Dec 2026 22:32:01 GMT
 ADD oraclelinux-8-slim-amd64-rootfs.tar.xz / # buildkit
-# Wed, 02 Dec 2026 19:53:25 GMT
+# Mon, 07 Dec 2026 22:32:01 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:36df54dd071988532168ee16d4e298c4b7345186a4db2ae9c50850043e47522b`  
-		Last Modified: Wed, 02 Dec 2026 19:53:37 GMT  
-		Size: 51.5 MB (51518893 bytes)  
+	-	`sha256:7348e8967ff1f0cfba7ae97ff39a02fd8d0f057fe36174c293039ed47b1ae826`  
+		Last Modified: Mon, 07 Dec 2026 22:32:12 GMT  
+		Size: 51.5 MB (51526117 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `oraclelinux:8-slim` - unknown; unknown
 
 ```console
-$ docker pull oraclelinux@sha256:61f4fe00f22c378e5b5242f2611a38cf9606cf5a065a4e0be4f9da82fdbd1f64
+$ docker pull oraclelinux@sha256:0ea6bae2c8a6f8bb1cce38dd30708d29ae603c9ed5419026307a57ea48033b5b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2089749 bytes)**  
+-	Total Size: **2.1 MB (2089763 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6078fa42fd9eb59aba1526a7250026f97f328e8ce7183b3cc5e2f339cb71155a`
+-	Image ID: `sha256:45ea6753d1c8d5f363f532fcee0138d48462b9924797e90e030c8580b904dab1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8afbbd85cf59a6f31176cdf99ff60c728a7ecc38f6ea982d7cc422d184f07622`  
-		Last Modified: Wed, 02 Dec 2026 19:53:35 GMT  
-		Size: 2.1 MB (2084911 bytes)  
+	-	`sha256:87d10c67dd7a41739c42e1501b6a72bf72d2157f3008bd8a49a98a7688216839`  
+		Last Modified: Mon, 07 Dec 2026 22:32:11 GMT  
+		Size: 2.1 MB (2084925 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cca0347d27f479332be126fbe6ca455dbc5961b129dedf098f340e7a35072050`  
-		Last Modified: Wed, 02 Dec 2026 19:53:35 GMT  
+	-	`sha256:b91bc65d86bead22870967691e9c4ca8c4485094d6dac0ce834051987ca42430`  
+		Last Modified: Mon, 07 Dec 2026 22:32:11 GMT  
 		Size: 4.8 KB (4838 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `oraclelinux:8-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull oraclelinux@sha256:d0a8fbefac1a71ce73ee6206ddb442fc65292718e0cf088c824430a39dcbf0a8
+$ docker pull oraclelinux@sha256:eaa580bdde89edd027945d255327e99367d91eb48960bb62caeb3870357f4619
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50199213 bytes)**  
+-	Total Size: **50.2 MB (50206049 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6d45370d71b5380fb071b111037474a1b565fc37c1a2b4d8420066e5e1c15062`
+-	Image ID: `sha256:21f94e241dc3507672bc550578876b221a86a6412fa910b6c20ed9863ce5c9f7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 02 Dec 2026 19:53:20 GMT
+# Mon, 07 Dec 2026 22:32:50 GMT
 ADD oraclelinux-8-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Wed, 02 Dec 2026 19:53:20 GMT
+# Mon, 07 Dec 2026 22:32:50 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:92be40ff9bf085f379869bb8b341fe7b0be8c1b3bf63b4da82b538e3bc5a485b`  
-		Last Modified: Wed, 02 Dec 2026 19:53:32 GMT  
-		Size: 50.2 MB (50199213 bytes)  
+	-	`sha256:bb39ea6829e9c2fd5a6687987c1fe9d62ee28e3d32af67fa8a6166dc5a03d0af`  
+		Last Modified: Mon, 07 Dec 2026 22:33:02 GMT  
+		Size: 50.2 MB (50206049 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `oraclelinux:8-slim` - unknown; unknown
 
 ```console
-$ docker pull oraclelinux@sha256:6dd25f0d1a41977aebf6046c073cc8ebb215d9c585aaa50bab63f42961e6470c
+$ docker pull oraclelinux@sha256:2dd477e8f98d0397a076588fa8f6eb0f0d6c95849ca6bd00f35bac5463fc03b8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2089180 bytes)**  
+-	Total Size: **2.1 MB (2089193 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4c93ef9fbf17913808ea622100c846d3b9635294582cc34875cf28348440646`
+-	Image ID: `sha256:be5fa032e86ac04e4058cb6af529b3597985f65957e1e8d3581e75875c8fc1c1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:54b16fb4e5eed8983244e2f510ecee8431e7905ab377936ba456da24407d547a`  
-		Last Modified: Wed, 02 Dec 2026 19:53:31 GMT  
-		Size: 2.1 MB (2084309 bytes)  
+	-	`sha256:1a9bca74eca501aefa4a71120a2aa91ec9373b10d2080079912cd22eb251139b`  
+		Last Modified: Mon, 07 Dec 2026 22:33:00 GMT  
+		Size: 2.1 MB (2084323 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:08f01a1310c6878608928f4f770746eb2ef60b4f529190d55330e88e9e2cd513`  
-		Last Modified: Wed, 02 Dec 2026 19:53:31 GMT  
-		Size: 4.9 KB (4871 bytes)  
+	-	`sha256:318dda214cd3d470373138b9bbc8e22c76a0dd892c143d55954c06dcde548f11`  
+		Last Modified: Mon, 07 Dec 2026 22:33:00 GMT  
+		Size: 4.9 KB (4870 bytes)  
 		MIME: application/vnd.in-toto+json
