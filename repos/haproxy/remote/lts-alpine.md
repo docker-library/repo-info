@@ -1,7 +1,7 @@
 ## `haproxy:lts-alpine`
 
 ```console
-$ docker pull haproxy@sha256:0c0e2db772cab459b6147d78ba796878b6697d8e997ea760208a69a73981312d
+$ docker pull haproxy@sha256:20cfe19cceb8d042d967bdfa7f77f51909beb319da5056d8594572620f0a2ceb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -492,67 +492,67 @@ $ docker pull haproxy@sha256:0f6e208be828d3c2b4d0c3dd2265bdf7ad2181a87cf0b72633c
 ### `haproxy:lts-alpine` - linux; ppc64le
 
 ```console
-$ docker pull haproxy@sha256:1056750e4ea714f700ac8ea7028bd7d046e1b99cdd388b0b904fd36e951dc438
+$ docker pull haproxy@sha256:a04e443ecf4f41177cdadffd66267963b2171da34c2a5efd6488befbb43d58a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.9 MB (23924177 bytes)**  
+-	Total Size: **21.4 MB (21430430 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7abaf8d7e55c5ef43e99da5e6eca74f4b692e8527191757173e079c5bfc19e1f`
+-	Image ID: `sha256:1643b7955351932df62e03023d85b1880fe521b6d1966d11c0c95ce00cca8020`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["haproxy","-f","\/usr\/local\/etc\/haproxy\/haproxy.cfg"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:43:48 GMT
-ADD alpine-minirootfs-3.24.4-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:43:48 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:25:40 GMT
+# Tue, 08 Dec 2026 05:00:42 GMT
 RUN set -eux; 	apk add --no-cache 		ca-certificates 		socat 	; # buildkit
-# Thu, 05 Nov 2026 21:25:42 GMT
+# Tue, 08 Dec 2026 05:00:42 GMT
 RUN set -eux; 	addgroup --gid 99 --system haproxy; 	adduser 		--disabled-password 		--home /var/lib/haproxy 		--ingroup haproxy 		--no-create-home 		--system 		--uid 99 		haproxy 	; 	mkdir /var/lib/haproxy; 	chown haproxy:haproxy /var/lib/haproxy # buildkit
-# Tue, 01 Dec 2026 00:43:59 GMT
+# Tue, 08 Dec 2026 05:02:47 GMT
 ENV HAPROXY_VERSION=3.4.9
-# Tue, 01 Dec 2026 00:43:59 GMT
+# Tue, 08 Dec 2026 05:02:47 GMT
 ENV HAPROXY_URL=https://www.haproxy.org/download/3.4/src/haproxy-3.4.9.tar.gz
-# Tue, 01 Dec 2026 00:43:59 GMT
+# Tue, 08 Dec 2026 05:02:47 GMT
 ENV HAPROXY_SHA256=896c55b6029ec2a841617e92a327a335f36a8968e7d51a47eada159673c2f320
-# Tue, 01 Dec 2026 00:43:59 GMT
+# Tue, 08 Dec 2026 05:02:47 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		gcc 		libc-dev 		linux-headers 		lua5.4-dev 		make 		openssl 		openssl-dev 		pcre2-dev 		readline-dev 		tar 	; 		wget -O haproxy.tar.gz "$HAPROXY_URL"; 	echo "$HAPROXY_SHA256 *haproxy.tar.gz" | sha256sum -c; 	mkdir -p /usr/src/haproxy; 	tar -xzf haproxy.tar.gz -C /usr/src/haproxy --strip-components=1; 	rm haproxy.tar.gz; 		makeOpts=' 		TARGET=linux-musl 		USE_GETADDRINFO=1 		USE_LUA=1 LUA_INC=/usr/include/lua5.4 LUA_LIB=/usr/lib/lua5.4 		USE_OPENSSL=1 		USE_PCRE2=1 USE_PCRE2_JIT=1 		USE_PROMEX=1 		USE_PTHREAD_EMULATION=1 		USE_QUIC=1 	'; 		nproc="$(getconf _NPROCESSORS_ONLN)"; 	eval "make -C /usr/src/haproxy -j '$nproc' all $makeOpts"; 	eval "make -C /usr/src/haproxy install-bin $makeOpts"; 		mkdir -p /usr/local/etc/haproxy; 	cp -R /usr/src/haproxy/examples/errorfiles /usr/local/etc/haproxy/errors; 	rm -rf /usr/src/haproxy; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .haproxy-rundeps $runDeps; 	apk del --no-network .build-deps; 		haproxy -v # buildkit
-# Tue, 01 Dec 2026 00:43:59 GMT
+# Tue, 08 Dec 2026 05:02:47 GMT
 STOPSIGNAL SIGUSR1
-# Tue, 01 Dec 2026 00:43:59 GMT
+# Tue, 08 Dec 2026 05:02:48 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 01 Dec 2026 00:43:59 GMT
+# Tue, 08 Dec 2026 05:02:48 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 00:43:59 GMT
+# Tue, 08 Dec 2026 05:02:48 GMT
 USER haproxy
-# Tue, 01 Dec 2026 00:44:00 GMT
+# Tue, 08 Dec 2026 05:02:48 GMT
 WORKDIR /var/lib/haproxy
-# Tue, 01 Dec 2026 00:44:00 GMT
+# Tue, 08 Dec 2026 05:02:48 GMT
 CMD ["haproxy" "-f" "/usr/local/etc/haproxy/haproxy.cfg"]
 ```
 
 -	Layers:
-	-	`sha256:63173c91ecfa1a1b450c7163702444fba0c00b8e569a0f194cae56e03a995608`  
-		Last Modified: Thu, 05 Nov 2026 20:43:59 GMT  
-		Size: 3.8 MB (3821920 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc6d5b24291d6f352f899fd532b41468114718cda599fe9ab7f99d6d27c1d259`  
-		Last Modified: Thu, 05 Nov 2026 21:27:13 GMT  
-		Size: 820.1 KB (820129 bytes)  
+	-	`sha256:36c90f72c432623a433d1fa1689213807fe9242d2ad0e56938851c6a5feced27`  
+		Last Modified: Tue, 08 Dec 2026 05:01:48 GMT  
+		Size: 823.0 KB (822995 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f6296ce30ed59a677efeca40ad5531e07540f7d680650dbf66fcd0f15a584255`  
-		Last Modified: Thu, 05 Nov 2026 21:27:13 GMT  
-		Size: 963.0 B  
+	-	`sha256:b986792a7e52856298ecbaef1ae8e3ca1621497110f70dd931737b5a32a55b62`  
+		Last Modified: Tue, 08 Dec 2026 05:01:48 GMT  
+		Size: 970.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:29e84859b4f62325d3c4d567e88b1de4d1078ba0fa3abb135f65ada0768335d5`  
-		Last Modified: Tue, 01 Dec 2026 00:44:21 GMT  
-		Size: 19.3 MB (19280685 bytes)  
+	-	`sha256:3c51782148facd10796da82019632f1e84c27d57036f54dee74da8d9d0c0fc19`  
+		Last Modified: Tue, 08 Dec 2026 05:03:00 GMT  
+		Size: 16.8 MB (16768772 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40e69283f8ad837a4d617a8a1694e57dfb37f38b7ff12c26b3c6fa26e9a33f7c`  
-		Last Modified: Tue, 01 Dec 2026 00:44:20 GMT  
-		Size: 448.0 B  
+	-	`sha256:c51a9af92a5b8a294d17d90da2fd94b30c1eb7e7b8ab1bd46b5e253a64c014c9`  
+		Last Modified: Tue, 08 Dec 2026 05:02:59 GMT  
+		Size: 444.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -562,25 +562,25 @@ CMD ["haproxy" "-f" "/usr/local/etc/haproxy/haproxy.cfg"]
 ### `haproxy:lts-alpine` - unknown; unknown
 
 ```console
-$ docker pull haproxy@sha256:0e51e1db03c59918383c2af5bbcb0c318429d54026f4f25213e180f6a6a1ab49
+$ docker pull haproxy@sha256:4b38b816a2a0fbd7f3c40c3f58c65eab32ba1ca6e334838d1ca24ccfb170002b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **229.6 KB (229637 bytes)**  
+-	Total Size: **229.2 KB (229200 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:80c230a23ad4b0c1bef5a7ad3876d96cec44417d1925e821e77ecde75cf3c330`
+-	Image ID: `sha256:d767b561aaa66575a1e7869defc32d94972afd7c2cbc35754d90bd168fd789bf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:37c3c1a27976d2623c57ea1aeab1dece013e1053fbc8c5229663b23254f17937`  
-		Last Modified: Tue, 01 Dec 2026 00:44:20 GMT  
-		Size: 207.8 KB (207772 bytes)  
+	-	`sha256:b90363977a38ddcd67d510f871760a2c8a551780f1c9cb82346716796112bd08`  
+		Last Modified: Tue, 08 Dec 2026 05:02:59 GMT  
+		Size: 208.0 KB (207955 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:353c6df3ee32a802c2c175f2c79e7c887fd6c07468f002449c23f181938e4ef4`  
-		Last Modified: Tue, 01 Dec 2026 00:44:20 GMT  
-		Size: 21.9 KB (21865 bytes)  
+	-	`sha256:10accf89a3e15d691c8a3517c01ce3048d615fdcca5a469020cd6b86f0fefb9f`  
+		Last Modified: Tue, 08 Dec 2026 05:02:59 GMT  
+		Size: 21.2 KB (21245 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haproxy:lts-alpine` - linux; riscv64
