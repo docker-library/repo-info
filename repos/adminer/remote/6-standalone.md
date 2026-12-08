@@ -1,7 +1,7 @@
 ## `adminer:6-standalone`
 
 ```console
-$ docker pull adminer@sha256:5069ec25071a66f2f0513091ef8adf47eb31cf77038c0082427b9b8e66fd564f
+$ docker pull adminer@sha256:421ce80a4ae78c3266c49c7de1b10452953024f356ed6b355f301badf09ecaef
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1250,173 +1250,173 @@ $ docker pull adminer@sha256:0bb5ea1225de43a9d47bd43b2ac2f362195052048a51a66a947
 ### `adminer:6-standalone` - linux; s390x
 
 ```console
-$ docker pull adminer@sha256:8f2102bfcd408c3849e8631625fbd874deb0124153d03e1422f3aed68c9e6792
+$ docker pull adminer@sha256:6ac17538b87624edf768da7cf4cb19112f72f1808d4ece7afe029eb9d2fa2a1a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **52.7 MB (52671134 bytes)**  
+-	Total Size: **49.9 MB (49863696 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9b979f38a9eac5d90220a8a33ce7757e1a6b4f226315c15b3c3f36cc1867688b`
+-	Image ID: `sha256:746c43d46b5161767ab3c18e71f675abf36a61d7dc34c840e2588fb562323723`
 -	Entrypoint: `["entrypoint.sh","docker-php-entrypoint"]`
 -	Default Command: `["php","-S","[::]:8080","-t","\/var\/www\/html"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 17:59:34 GMT
-ADD alpine-minirootfs-3.24.4-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:34 GMT
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 ENV PHPIZE_DEPS=autoconf 		dpkg-dev dpkg 		file 		g++ 		gcc 		libc-dev 		make 		pkgconf 		re2c
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 RUN apk add --no-cache 		ca-certificates 		curl 		openssl 		tar 		xz # buildkit
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 RUN set -eux; 	adduser -u 82 -D -S -G www-data www-data # buildkit
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 ENV PHP_INI_DIR=/usr/local/etc/php
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 RUN set -eux; 	mkdir -p "$PHP_INI_DIR/conf.d"; 	[ ! -d /var/www/html ]; 	mkdir -p /var/www/html; 	chown www-data:www-data /var/www/html; 	chmod 1777 /var/www/html # buildkit
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 ENV PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 ENV PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 ENV PHP_LDFLAGS=-Wl,-O1 -pie
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 ENV GPG_KEYS=D95C03BC702BE9515344AE3374E44BC9067701A5 016895DE9A475111D537A6E69134FF30BC5A99B5 5CFF17B64DC1C244F5D0EAC3E43535E2EB19010E
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 ENV PHP_VERSION=8.6.0
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 ENV PHP_URL=https://www.php.net/distributions/php-8.6.0.tar.xz PHP_ASC_URL=https://www.php.net/distributions/php-8.6.0.tar.xz.asc
-# Thu, 05 Nov 2026 18:18:58 GMT
+# Tue, 08 Dec 2026 01:00:08 GMT
 ENV PHP_SHA256=5f84beaa3d763aee1e4feed99bf54ec692c383b322e25626807b589238c3a087
-# Thu, 19 Nov 2026 15:08:55 GMT
+# Tue, 08 Dec 2026 01:04:56 GMT
 RUN set -eux; 		apk add --no-cache --virtual .fetch-deps gnupg; 		mkdir -p /usr/src; 	cd /usr/src; 		curl -fsSL -o php.tar.xz "$PHP_URL"; 		if [ -n "$PHP_SHA256" ]; then 		echo "$PHP_SHA256 *php.tar.xz" | sha256sum -c -; 	fi; 		curl -fsSL -o php.tar.xz.asc "$PHP_ASC_URL"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify php.tar.xz.asc php.tar.xz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		apk del --no-network .fetch-deps # buildkit
-# Thu, 19 Nov 2026 15:08:55 GMT
+# Tue, 08 Dec 2026 01:04:56 GMT
 COPY docker-php-source /usr/local/bin/ # buildkit
-# Thu, 19 Nov 2026 15:13:13 GMT
+# Tue, 08 Dec 2026 01:09:07 GMT
 RUN set -eux; 	apk add --no-cache --virtual .build-deps 		$PHPIZE_DEPS 		argon2-dev 		coreutils 		curl-dev 		gnu-libiconv-dev 		libsodium-dev 		libxml2-dev 		linux-headers 		openssl-dev 		readline-dev 		sqlite-dev 	; 		rm -vf /usr/include/iconv.h; 		export 		CFLAGS="$PHP_CFLAGS" 		CPPFLAGS="$PHP_CPPFLAGS" 		LDFLAGS="$PHP_LDFLAGS" 		PHP_BUILD_PROVIDER='https://github.com/docker-library/php' 		PHP_UNAME='Linux - Docker' 	; 	docker-php-source extract; 	cd /usr/src/php; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	case "$gnuArch" in 		'i686-linux-'*) 			export 				CFLAGS="$CFLAGS -msse2 -mfpmath=sse" 				CPPFLAGS="$CPPFLAGS -msse2 -mfpmath=sse" 			; 			;; 	esac; 	test "$PHP_INI_DIR" != "${PHP_INI_DIR%/php}"; 	./configure 		--build="$gnuArch" 		--sysconfdir="${PHP_INI_DIR%/php}" 		--with-config-file-path="$PHP_INI_DIR" 		--with-config-file-scan-dir="$PHP_INI_DIR/conf.d" 				--enable-option-checking=fatal 				--with-mhash 				--enable-mysqlnd 		--with-password-argon2 		--with-sodium=shared 		--with-pdo-sqlite=/usr 		--with-sqlite3=/usr 				--with-curl 		--with-iconv=/usr 		--with-openssl 		--with-readline 		--with-zlib 				--enable-phpdbg 		--enable-phpdbg-readline 						--enable-embed 				--enable-zts 		--disable-zend-signals 	; 	make -j "$(nproc)"; 	find -type f -name '*.a' -delete; 	make install; 	find 		/usr/local 		-type f 		-perm '/0111' 		-exec sh -euxc ' 			strip --strip-all "$@" || : 		' -- '{}' + 	; 	make clean; 		cp -v php.ini-* "$PHP_INI_DIR/"; 		cd /; 	docker-php-source delete; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-cache $runDeps; 		apk del --no-network .build-deps; 		php --version # buildkit
-# Thu, 19 Nov 2026 15:13:13 GMT
+# Tue, 08 Dec 2026 01:09:07 GMT
 COPY docker-php-ext-* docker-php-entrypoint /usr/local/bin/ # buildkit
-# Thu, 19 Nov 2026 15:13:14 GMT
+# Tue, 08 Dec 2026 01:09:08 GMT
 RUN docker-php-ext-enable sodium # buildkit
-# Thu, 19 Nov 2026 15:13:14 GMT
+# Tue, 08 Dec 2026 01:09:08 GMT
 ENTRYPOINT ["docker-php-entrypoint"]
-# Thu, 19 Nov 2026 15:13:14 GMT
+# Tue, 08 Dec 2026 01:09:08 GMT
 CMD ["php" "-a"]
-# Mon, 23 Nov 2026 18:13:40 GMT
+# Tue, 08 Dec 2026 02:21:06 GMT
 RUN echo "upload_max_filesize = 128M" >> /usr/local/etc/php/conf.d/0-upload_large_dumps.ini &&	echo "post_max_size = 128M" >> /usr/local/etc/php/conf.d/0-upload_large_dumps.ini &&	echo "memory_limit = 1G" >> /usr/local/etc/php/conf.d/0-upload_large_dumps.ini &&	echo "max_execution_time = 600" >> /usr/local/etc/php/conf.d/0-upload_large_dumps.ini &&	echo "max_input_vars = 5000" >> /usr/local/etc/php/conf.d/0-upload_large_dumps.ini # buildkit
-# Mon, 23 Nov 2026 18:13:40 GMT
+# Tue, 08 Dec 2026 02:21:09 GMT
 STOPSIGNAL SIGINT
-# Mon, 23 Nov 2026 18:13:40 GMT
+# Tue, 08 Dec 2026 02:21:09 GMT
 RUN addgroup -S adminer &&	adduser -S -G adminer adminer &&	mkdir -p /var/www/html &&	mkdir /var/www/html/plugins-enabled &&	chown -R adminer:adminer /var/www/html # buildkit
-# Mon, 23 Nov 2026 18:13:40 GMT
+# Tue, 08 Dec 2026 02:21:10 GMT
 WORKDIR /var/www/html
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:06 GMT
 RUN set -x &&	apk add --no-cache --virtual .build-deps 	postgresql-dev 	sqlite-dev 	unixodbc-dev 	freetds-dev &&	docker-php-ext-configure pdo_odbc --with-pdo-odbc=unixODBC,/usr &&	docker-php-ext-install 	mysqli 	pdo_pgsql 	pdo_sqlite 	pdo_odbc 	pdo_dblib &&	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local/lib/php/extensions 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)" &&	apk add --no-cache --virtual .phpexts-rundeps $runDeps &&	apk del --no-network .build-deps # buildkit
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:07 GMT
 COPY *.php /var/www/html/ # buildkit
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:07 GMT
 ENV ADMINER_VERSION=6.3.1
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:07 GMT
 ENV ADMINER_DOWNLOAD_SHA256=a9aed04e4e68c4e46283804a69ee70cad4fbf23203b46470b760868b2fd9bd76
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:07 GMT
 ENV ADMINER_SRC_DOWNLOAD_SHA256=898a26e9f5c0e73fe4cdfa7fa3751e521ff8f0b36322914049da39ee883f464e
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:09 GMT
 RUN set -x &&	curl -fsSL https://github.com/vrana/adminer/releases/download/v$ADMINER_VERSION/adminer-$ADMINER_VERSION.php -o adminer.php &&	echo "$ADMINER_DOWNLOAD_SHA256  adminer.php" |sha256sum -c - &&	curl -fsSL https://github.com/vrana/adminer/archive/v$ADMINER_VERSION.tar.gz -o source.tar.gz &&	echo "$ADMINER_SRC_DOWNLOAD_SHA256  source.tar.gz" |sha256sum -c - &&	tar xzf source.tar.gz --strip-components=1 "adminer-$ADMINER_VERSION/designs/" "adminer-$ADMINER_VERSION/plugins/" &&	rm source.tar.gz # buildkit
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:10 GMT
 COPY entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:10 GMT
 ENTRYPOINT ["entrypoint.sh" "docker-php-entrypoint"]
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:10 GMT
 USER adminer
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:10 GMT
 CMD ["php" "-S" "[::]:8080" "-t" "/var/www/html"]
-# Mon, 23 Nov 2026 18:14:11 GMT
+# Tue, 08 Dec 2026 02:22:10 GMT
 EXPOSE map[8080/tcp:{}]
 ```
 
 -	Layers:
-	-	`sha256:f6c87f14eed8192c7e7f03f26f84cfe5203d90e32c61d885929f4567d4731497`  
-		Last Modified: Thu, 05 Nov 2026 17:59:43 GMT  
-		Size: 3.7 MB (3720670 bytes)  
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9722c0427342697b5cdc3ada96c16379515126b96d9784dc533dd21780acaa3d`  
-		Last Modified: Thu, 05 Nov 2026 18:24:02 GMT  
-		Size: 3.7 MB (3690989 bytes)  
+	-	`sha256:b9557ce27f7cbafba5eabaa81146c7a8863c8499ddc99eee02819a79f0022047`  
+		Last Modified: Tue, 08 Dec 2026 01:04:33 GMT  
+		Size: 3.7 MB (3664015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c6cce96afb7d29f5567987a267924cefd3043f5bf382a8f086e4ca582accbaf8`  
-		Last Modified: Thu, 05 Nov 2026 18:24:02 GMT  
-		Size: 932.0 B  
+	-	`sha256:ba3174b09f4bcb822cb76654c9768ab6ee81edc3a994938801cfb2615530ccc1`  
+		Last Modified: Tue, 08 Dec 2026 01:04:33 GMT  
+		Size: 946.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8531dc7abbb6c03e22a51e331a5b8ec6512eb261a07cb4b271b34d6fdd2c2253`  
-		Last Modified: Thu, 05 Nov 2026 18:24:02 GMT  
-		Size: 218.0 B  
+	-	`sha256:c12b3c16f004a49ac31e9376878dc810b57b6be9ad263dd33bab8b1159fbac85`  
+		Last Modified: Tue, 08 Dec 2026 01:04:33 GMT  
+		Size: 215.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e8d3d578ea97e4c4dc6d3dc486140f7aa1e21ef9dbf05a3156cf95b556822367`  
-		Last Modified: Thu, 19 Nov 2026 15:13:28 GMT  
-		Size: 15.2 MB (15171247 bytes)  
+	-	`sha256:c06f443b5ab7637f8f645d02b4ec1c711567485cdf0313b7c849d9b2e84cfec6`  
+		Last Modified: Tue, 08 Dec 2026 01:09:22 GMT  
+		Size: 15.2 MB (15171228 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e64228259ec096d8050e074e0bd2cbe43066b24b05c0704696c6661e91f1faae`  
-		Last Modified: Thu, 19 Nov 2026 15:13:27 GMT  
-		Size: 493.0 B  
+	-	`sha256:e5274bb8fde7c05a5c7d8e9f3c949bd4f039c58f727ec6fe883db06171aa2c43`  
+		Last Modified: Tue, 08 Dec 2026 01:09:22 GMT  
+		Size: 489.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7a4caaa4493515ba5a7b9bda1fee6b557d9fdcd8ad83c55deb79ba79016cc38`  
-		Last Modified: Thu, 19 Nov 2026 15:13:28 GMT  
-		Size: 27.8 MB (27837000 bytes)  
+	-	`sha256:de5d7013b7d428b4b67ac4938d41261a82231cecc6d1994895f7a482b7e0eeab`  
+		Last Modified: Tue, 08 Dec 2026 01:09:22 GMT  
+		Size: 25.0 MB (25047678 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96e6783629449c104aa2548118d99a34815ba4477ebbf23e2c5526f9943849db`  
-		Last Modified: Thu, 19 Nov 2026 15:13:27 GMT  
-		Size: 2.4 KB (2448 bytes)  
+	-	`sha256:0d3c58a00b7a6f7520937806c18d385928bee2cd934e1c4b64e111dec2f96d8f`  
+		Last Modified: Tue, 08 Dec 2026 01:09:22 GMT  
+		Size: 2.4 KB (2449 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5bd11242b6d7226befa73a1455e23485c4c99c2924b04d7fc7231b55a4227fb7`  
-		Last Modified: Thu, 19 Nov 2026 15:13:28 GMT  
-		Size: 21.9 KB (21934 bytes)  
+	-	`sha256:7d5ae536c06c3d3ba22c54a8babe63e50716b6de933cf216b935da4d76c14409`  
+		Last Modified: Tue, 08 Dec 2026 01:09:23 GMT  
+		Size: 21.9 KB (21908 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7910574b80248cdf7d191d35170c39c89e5f1dd20750a715982a26e16c9b0a93`  
-		Last Modified: Mon, 23 Nov 2026 18:14:25 GMT  
-		Size: 314.0 B  
+	-	`sha256:daa249343bc99120a3728a9e9e2090da56dd72cd02e1ca64cf46cd723e994abd`  
+		Last Modified: Tue, 08 Dec 2026 02:22:36 GMT  
+		Size: 306.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:84e7cb0fd83cf40db95142abe6998f41849647790e018526f49e69300b405ee7`  
-		Last Modified: Mon, 23 Nov 2026 18:14:25 GMT  
-		Size: 1.0 KB (1043 bytes)  
+	-	`sha256:011bc3d77173194e67e37363b2645197abb0591d298c9baba15d409f0fdaf385`  
+		Last Modified: Tue, 08 Dec 2026 02:22:36 GMT  
+		Size: 1.1 KB (1053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:421c8e56ff362013b7831c57e3be2f358b986dec3c1d9b6133be98906c9e8c4e`  
-		Last Modified: Mon, 23 Nov 2026 18:14:25 GMT  
-		Size: 1.5 MB (1545843 bytes)  
+	-	`sha256:b077e82f909da143a90a7570de152c6ac037c85e9f44fec0c79c202960ad03b0`  
+		Last Modified: Tue, 08 Dec 2026 02:22:36 GMT  
+		Size: 1.5 MB (1545993 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fdcb5465ba110a981555e13f5aaa12098385f785b9460dba83ed781484bf2c2b`  
-		Last Modified: Mon, 23 Nov 2026 18:14:25 GMT  
-		Size: 1.8 KB (1769 bytes)  
+	-	`sha256:b0240d71569ea5f64ad7439075e7d7f598985284b0d0fe5adbcafb3609432e59`  
+		Last Modified: Tue, 08 Dec 2026 02:22:36 GMT  
+		Size: 1.8 KB (1768 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c27de23abdf9e7cd6f0681b7ebde47d1f737e3f83aee384e57e863a29fe8d29`  
-		Last Modified: Mon, 23 Nov 2026 18:14:26 GMT  
-		Size: 675.7 KB (675713 bytes)  
+	-	`sha256:98b22beec7e91f2420ccd9e718d2fe8e34ac1c39d4ac834f8356c03b69963bc6`  
+		Last Modified: Tue, 08 Dec 2026 02:22:37 GMT  
+		Size: 675.7 KB (675715 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab611ffc6f4f8b8de4ec6ce03187e6b7dd9e07a54a45b6b8bb804c129797f2c9`  
-		Last Modified: Mon, 23 Nov 2026 18:14:26 GMT  
-		Size: 489.0 B  
+	-	`sha256:3b889d69216260eeb34e14bf2f46208579ac12d1f76e85e0f54d0f80be89ab34`  
+		Last Modified: Tue, 08 Dec 2026 02:22:37 GMT  
+		Size: 492.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `adminer:6-standalone` - unknown; unknown
 
 ```console
-$ docker pull adminer@sha256:fabd34a4ed83e2a772c853c066433aafa811a6c066909647ae7543579f68d91d
+$ docker pull adminer@sha256:7407f13fb41e480b70da554ae8ab5ae5296940e8c0d710227fd43ca17a247ba3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **34.6 KB (34601 bytes)**  
+-	Total Size: **34.6 KB (34600 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5a3e418b25b2223b78f4766440b1ddcf80905f97d379c7151f843fe8f9666ace`
+-	Image ID: `sha256:7f9ef2e89c8acab3d4c7410a3344ada14ea6dc340494f25a7db9b66eda015388`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:26c01869c936c7cbad7b3c60c535d50bf89bb2e7f1ec866217e825d2e320beba`  
-		Last Modified: Mon, 23 Nov 2026 18:14:25 GMT  
-		Size: 34.6 KB (34601 bytes)  
+	-	`sha256:484644d37dd0a4bdeb68bf5b0186619248c8e54a15e7d54353ef07c6e374559d`  
+		Last Modified: Tue, 08 Dec 2026 02:22:36 GMT  
+		Size: 34.6 KB (34600 bytes)  
 		MIME: application/vnd.in-toto+json
