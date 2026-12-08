@@ -1619,7 +1619,12 @@ $ docker pull httpd@sha256:565bb8632184de50c5325c10dbb96fe80e902da837403ed35d9fe
 
 ## `httpd:2-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull httpd@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `httpd:2-trixie`
 
@@ -3990,7 +3995,12 @@ $ docker pull httpd@sha256:565bb8632184de50c5325c10dbb96fe80e902da837403ed35d9fe
 
 ## `httpd:2.4-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull httpd@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `httpd:2.4-trixie`
 
@@ -6361,7 +6371,12 @@ $ docker pull httpd@sha256:565bb8632184de50c5325c10dbb96fe80e902da837403ed35d9fe
 
 ## `httpd:2.4.71-alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull httpd@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `httpd:2.4.71-trixie`
 
@@ -7963,7 +7978,12 @@ $ docker pull httpd@sha256:565bb8632184de50c5325c10dbb96fe80e902da837403ed35d9fe
 
 ## `httpd:alpine3.25`
 
-**does not exist** (yet?)
+```console
+$ docker pull httpd@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 0
 
 ## `httpd:latest`
 
