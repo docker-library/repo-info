@@ -18,7 +18,7 @@
 ## `geonetwork:3`
 
 ```console
-$ docker pull geonetwork@sha256:6243f9bab86d979329f5f8e0549cb6ccac89e65f403486724023d157ea81a494
+$ docker pull geonetwork@sha256:641d9c1000b35b955067575765e7c177218b13ec64c5734e88c47ae28d185e40
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -35,13 +35,13 @@ $ docker pull geonetwork@sha256:6243f9bab86d979329f5f8e0549cb6ccac89e65f40348672
 ### `geonetwork:3` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:e35725d691311193da96647008e3bd29953ad32d92b9d9fa6d8dc0b4499561e6
+$ docker pull geonetwork@sha256:76ba7b2175122ae3309098bd7f2d0d56b47663cd6176da04f408747b2be268c1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **366.5 MB (366483105 bytes)**  
+-	Total Size: **386.8 MB (386790037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5b15e02443966e7f7adeec819a953aeaed45ccf596fa47be8cfb14693460b7d`
+-	Image ID: `sha256:474b4756fa0b3111c3477ef8b1f86e58337392be3e467ed2ce32c8be999b4038`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -90,55 +90,55 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:52:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -167,17 +167,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:18 GMT  
 		Size: 2.5 KB (2484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e5cb2e4722785014ae99c8f38b21e60569fad99efaa559f5c872d698ca3fbd4`  
-		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
+	-	`sha256:19bbac9a2a0f8cc06cb51dd706a323a7bc456d5cf62f2567e5c76b4d84e6be32`  
+		Last Modified: Tue, 08 Dec 2026 21:52:33 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6016ea268d6a0fb4a9b0a8d2354054cdce589a890dce3791533578a9ed35ecea`  
-		Last Modified: Wed, 02 Dec 2026 06:28:26 GMT  
-		Size: 14.4 MB (14399098 bytes)  
+	-	`sha256:f34cf12795745dd1067f6cb207f8565d7f5ce4b7e7fad7a08e1f4b688ff407c7`  
+		Last Modified: Tue, 08 Dec 2026 21:52:34 GMT  
+		Size: 34.7 MB (34704330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -187,12 +187,12 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc1a09a79292369a3f2ee631c10e5dc408d9d63b59b5b3add5deda65adb7a6b5`  
-		Last Modified: Wed, 02 Dec 2026 08:30:27 GMT  
-		Size: 234.6 MB (234562361 bytes)  
+	-	`sha256:1bc7567de9b62ae72cb9ce7f3045806be95ed1ca7bf979946673dd6f79573e4b`  
+		Last Modified: Tue, 08 Dec 2026 21:57:36 GMT  
+		Size: 234.6 MB (234564061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a521aef1ebe125faa386459e9773f456d7aa62025f48611c078fe3b34eb6ab00`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:de6cb5e5e7a38bb3a2d37729525d898dd7cbb1533411ed58147d7d4daf23566d`  
+		Last Modified: Tue, 08 Dec 2026 21:57:32 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -203,37 +203,37 @@ CMD ["catalina.sh" "run"]
 ### `geonetwork:3` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:c47ca0e5bd2ddcb61f80e15ec405f7c2a6bb4ec5bfffc3055aa69f9b11e92b5a
+$ docker pull geonetwork@sha256:b5376ad05359ef30f0ac4df0a3d9c18642a0fc6a8a38bb1e37f182b1e8975ea5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.2 MB (6225296 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bae6976f835393aae1e81c54d1a7f9062cdf2499c69ca4c1b0724022a9e18a51`
+-	Image ID: `sha256:151a77d08defc09d676315166710bde7c4492dd3593802464c693aa2ffee80ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:00404d0fc8365f36ca3da128998ca289881d1480d66ab06b12be790a489fb972`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:57d9fae9410928570b506be0689c95e3e53e89976b22fe770d0fb764340d7f58`  
+		Last Modified: Tue, 08 Dec 2026 21:57:32 GMT  
 		Size: 6.2 MB (6205433 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1575cdb77db0ebb826505e1b03a50532cf1629046add5fe6c4bf6a3ea219c82d`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:c27021f2954585121a1471c72c26b87bc2ed95decce8fed6e16c2559c9609dc7`  
+		Last Modified: Tue, 08 Dec 2026 21:57:31 GMT  
 		Size: 19.9 KB (19863 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:73f8c67603bbc882297259bf282c716fda8c6ac08fe02566b54e0dc359233414
+$ docker pull geonetwork@sha256:3ea8fcfe609d6f28a01f6bfc3c02eb087f3a908a93660c925d82faf5cbe1e82b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **357.8 MB (357813757 bytes)**  
+-	Total Size: **377.5 MB (377465452 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5e80d952494d81050c46f2c78c28dcb52c5d057586b4fa5df79d7872544a4862`
+-	Image ID: `sha256:5fbc405a1b225d0664163d31bb1fcb6d887f115df9661e858c23f28b33a66f6d`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -282,55 +282,55 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:04:37 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:49 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -359,17 +359,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:04:50 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d5fd491813027dd02a5d20a1cc644951423a14ccb3c6aeb1763d41cb4bf4e230`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 138.0 B  
+	-	`sha256:48a6ac9a3e98eb7c75835cc70bf7e8591e1be3f182298e8378f077c39aaf4fdd`  
+		Last Modified: Tue, 08 Dec 2026 21:55:04 GMT  
+		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:faf8bbdb6b06d8c8d6fc52d1538f44e79eb53e23f10ff20d996d1fe2a9c94267`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 14.3 MB (14306318 bytes)  
+	-	`sha256:a3c7e5fd4651eaf44390a80821e7509c5c771fb44a746f306205b25b2c2a5a69`  
+		Last Modified: Tue, 08 Dec 2026 21:55:05 GMT  
+		Size: 34.0 MB (33956191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -379,13 +379,13 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da20a6be51242b7ef5f3d55b03f883e3111973615257fa16c762be57a7156db8`  
-		Last Modified: Wed, 02 Dec 2026 13:05:42 GMT  
-		Size: 234.5 MB (234542054 bytes)  
+	-	`sha256:b11e11d73e1c3ced2de901ec51b51298087c092c20ab3ea78dcda0292bcc0ee5`  
+		Last Modified: Tue, 08 Dec 2026 22:10:46 GMT  
+		Size: 234.5 MB (234543879 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fefe8ace38c7203bc38b9c42143f62a2b2647c44966781b69c5a43600dcebe69`  
-		Last Modified: Wed, 02 Dec 2026 13:05:36 GMT  
-		Size: 251.0 B  
+	-	`sha256:773340544ab989bd619ae8afbefccad18bbf8d786d847267b12744f9d2585024`  
+		Last Modified: Tue, 08 Dec 2026 22:10:42 GMT  
+		Size: 249.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -395,37 +395,37 @@ CMD ["catalina.sh" "run"]
 ### `geonetwork:3` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:6f59381ec2bcd5e118630908dca06a575f7c2d04d6be43193c32805d0de862ea
+$ docker pull geonetwork@sha256:95fae9a462d0b3c974d0960b83fb96eb01bfcd05cfafbf2199d703db9ed412ca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6228550 bytes)**  
+-	Total Size: **6.2 MB (6228554 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:11bde6757721d109407c4fb74c674333e889949ebfc44107829f542e8628801e`
+-	Image ID: `sha256:9a76a5272f0839f10f09d632f039473af6083b8be0e1cac9d9707cd8bec4c120`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2f1ea083dc805c622ca2c1c5afedc43860225956f357a1415b31c0d93307ce16`  
-		Last Modified: Wed, 02 Dec 2026 13:05:37 GMT  
-		Size: 6.2 MB (6208615 bytes)  
+	-	`sha256:d35304299b908aeed18626a64f25fe93f643d74fe60078eec636da1f97e8ebbd`  
+		Last Modified: Tue, 08 Dec 2026 22:10:42 GMT  
+		Size: 6.2 MB (6208619 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a6fa64cd43d21bfe788d61ddc24f1ba1937415e22e9d6b89ce10a8e95f187414`  
-		Last Modified: Wed, 02 Dec 2026 13:05:36 GMT  
+	-	`sha256:d0e075fc671d0dbc1146e89e493f6ceca1ca6939063415af38b4b7b7579444e1`  
+		Last Modified: Tue, 08 Dec 2026 22:10:41 GMT  
 		Size: 19.9 KB (19935 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:80f6811b4c941baaf78a1ddf91189a0684ccdcd68cccc9dc6c3a41c181bceffe
+$ docker pull geonetwork@sha256:f841b3dc1fdbd996f92ed30254e2d619519a90e2faf3b938eebbe1b19037175b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **364.4 MB (364353136 bytes)**  
+-	Total Size: **384.8 MB (384807641 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c03e6ccb66928551cd3e49487ca1f99a7d55bc3d67d93fc7e2f10f8b0438901f`
+-	Image ID: `sha256:a3908f56cd88e18499a3ef42032fe33a009db012decfa7fb86ee95a7a019aec2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -474,55 +474,55 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:41 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -551,17 +551,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:08 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f40f6b5eb413f202421ee728191a07623e7f16c337371de2a84bc9e4be11dc1`  
-		Last Modified: Wed, 02 Dec 2026 06:28:35 GMT  
+	-	`sha256:f672b321e6236559ed6676fa974212b4f736fd166378fc1bc359669b54f7441f`  
+		Last Modified: Tue, 08 Dec 2026 21:54:56 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aea067694e4abe146b38c53fb65dc6db617adc36824753b76c0309010441f8c7`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.4 MB (14401824 bytes)  
+	-	`sha256:0233ad24392350fabace195640b0a75a86aaf2360dccb4cc60771c687d4a2223`  
+		Last Modified: Tue, 08 Dec 2026 21:54:57 GMT  
+		Size: 34.9 MB (34854457 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -571,12 +571,12 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e75779862f1b635747086a195452358ea93a30fb178b649e5b89e6a27b1e7c4`  
-		Last Modified: Wed, 02 Dec 2026 11:16:07 GMT  
-		Size: 234.6 MB (234550680 bytes)  
+	-	`sha256:90247ca55146a037fa281defe9588bbd9ca954e6df60e5fdfbb47e1f2c9c5de4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:54 GMT  
+		Size: 234.6 MB (234552552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c9a9dc605a6f0c53da5df27560036a0baeb7de57e767f26138c5f73b065be45`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
+	-	`sha256:82291a2fde93ab37183f8c33a5f17db46161a5bf4f95303d9476b23ea9cc47b4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -587,24 +587,24 @@ CMD ["catalina.sh" "run"]
 ### `geonetwork:3` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:7ce32cced3f1ef444f1543f074665849a27a21de8b7445b8ee6976b524186a45
+$ docker pull geonetwork@sha256:bcd23f4fd1a4f88584fa96d3ecee58ae7aaa13d9c73afada02e51de46377308e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6225746 bytes)**  
+-	Total Size: **6.2 MB (6225742 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:29df5166bd0b7d926b16a92562355e03fedba6236bbad05a5b23f541784c84d5`
+-	Image ID: `sha256:ccbea8a8f1027d99e25a5c70f65e6b91a86d8867c2de7cf60eff81f86823e3d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0f457a761e3db97b5b0a9710655bd252ce9df247ffb77d2b52c0ca6f8e2cecc7`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
-		Size: 6.2 MB (6205791 bytes)  
+	-	`sha256:98d9f54277e19137380d17042200221343def49c77437e42d40829ab607aaf10`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
+		Size: 6.2 MB (6205787 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:940126eee99d2b6199b425a62626a31cd413f691fcfccabc48964078e374b2df`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
+	-	`sha256:0fa5b74b187164f4a5e1b59548a57b95e2816cc41a0aedc55d543b3e48b8bf1a`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
 		Size: 20.0 KB (19955 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -803,7 +803,7 @@ $ docker pull geonetwork@sha256:8a5f1ba735a41c8f5c18a810ce54361b83faec6ed1c42684
 ## `geonetwork:3-postgres`
 
 ```console
-$ docker pull geonetwork@sha256:98d39677425e712ab1e1c2ba13ff401d6d7ee2707140bd163cdddbd0bd6a9def
+$ docker pull geonetwork@sha256:df24e4c6f648f0b3838f328a27705aaf9743a69081d4520315f3c3a24b7444ba
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -820,13 +820,13 @@ $ docker pull geonetwork@sha256:98d39677425e712ab1e1c2ba13ff401d6d7ee2707140bd16
 ### `geonetwork:3-postgres` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:848c351733e6ace03eece0550baf59b9dbbbcb8566554a02ec3ec5ea4ea4c4ee
+$ docker pull geonetwork@sha256:f93b51a89b2a188987d088b1f704e5875eabdc5495c1ed754da6d3b4b0e05cb3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **380.9 MB (380888805 bytes)**  
+-	Total Size: **401.2 MB (401209471 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c33fb0860ad8bf87713b196fcd73e3098c6896a5efa85fe552f8d71ce7f1087`
+-	Image ID: `sha256:0838fe83c4f896851b6f6bb383b0064526ccb73e803885c682f667813467a3a6`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -875,67 +875,67 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:52:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 RUN sed -i -e 's#<import resource="../config-db/${geonetwork.db.type:h2}.xml"/>#<!--<import resource="../config-db/${geonetwork.db.type:h2}.xml"/-->#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" && sed -i -e 's#<!--<import resource="../config-db/postgres.xml"/>-->#<import resource="../config-db/postgres.xml"/>#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 COPY ./jdbc.properties /usr/local/tomcat/webapps/geonetwork/WEB-INF/config-db/jdbc.properties # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -964,17 +964,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:18 GMT  
 		Size: 2.5 KB (2484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e5cb2e4722785014ae99c8f38b21e60569fad99efaa559f5c872d698ca3fbd4`  
-		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
+	-	`sha256:19bbac9a2a0f8cc06cb51dd706a323a7bc456d5cf62f2567e5c76b4d84e6be32`  
+		Last Modified: Tue, 08 Dec 2026 21:52:33 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6016ea268d6a0fb4a9b0a8d2354054cdce589a890dce3791533578a9ed35ecea`  
-		Last Modified: Wed, 02 Dec 2026 06:28:26 GMT  
-		Size: 14.4 MB (14399098 bytes)  
+	-	`sha256:f34cf12795745dd1067f6cb207f8565d7f5ce4b7e7fad7a08e1f4b688ff407c7`  
+		Last Modified: Tue, 08 Dec 2026 21:52:34 GMT  
+		Size: 34.7 MB (34704330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -984,69 +984,69 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc1a09a79292369a3f2ee631c10e5dc408d9d63b59b5b3add5deda65adb7a6b5`  
-		Last Modified: Wed, 02 Dec 2026 08:30:27 GMT  
-		Size: 234.6 MB (234562361 bytes)  
+	-	`sha256:1bc7567de9b62ae72cb9ce7f3045806be95ed1ca7bf979946673dd6f79573e4b`  
+		Last Modified: Tue, 08 Dec 2026 21:57:36 GMT  
+		Size: 234.6 MB (234564061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a521aef1ebe125faa386459e9773f456d7aa62025f48611c078fe3b34eb6ab00`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:de6cb5e5e7a38bb3a2d37729525d898dd7cbb1533411ed58147d7d4daf23566d`  
+		Last Modified: Tue, 08 Dec 2026 21:57:32 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:64893c54b0c91343a8928eb1b080d990ac2019101e05e7cff517e3f70a05b927`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
-		Size: 14.4 MB (14402291 bytes)  
+	-	`sha256:3ddc4b83d737dfb5abd91684f5584269205600c34c1585181fb66f73b9fe4fef`  
+		Last Modified: Tue, 08 Dec 2026 22:01:43 GMT  
+		Size: 14.4 MB (14416020 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d98a78ff1e11e5c502bac93cb1554f359b7f7f7631032bc05007e91191b9a5`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
-		Size: 1.3 KB (1266 bytes)  
+	-	`sha256:5a014aec04ca6dde55b60588afa869ea0d24b2b75a4b752a3b684406a93353c1`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
+		Size: 1.3 KB (1269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cff3598fdbae90dcad2265cd293c0bee3b992bf1bac2400e32eef3b21676071`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
-		Size: 1.2 KB (1170 bytes)  
+	-	`sha256:47725c35a8a7e1fa498cbbaf671164f4c64ab5d75cde871f39b14f4f9218e92a`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
+		Size: 1.2 KB (1172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b10db7bd80d5355f19bbaf857648171e6fc825fa9240a7b124bf7d4d8a8b11a5`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
+	-	`sha256:c597d26ffa3de940eb79b9c47a5fbd251064598924c39aff8006d1baa963c4e8`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
 		Size: 973.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:3-postgres` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:32b299c54ad3d0b9112049d2c3a3a99da159ef434cacba64c113f7d0c94f4df6
+$ docker pull geonetwork@sha256:b0ecd51d5ea81de9fd6dc1d37a5cdcd188f9e667d0ef1f0c7d50dfa78042a61a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.9 MB (7895219 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a1c2d5b4d6fd8676cbcaa0b00e6424ad5009b92fd2a6628c8fe1e3aaa2323cc3`
+-	Image ID: `sha256:6ac98f4a49eff8c55a4c862faab4a3a7e2c25b0c564b15e2430bb768c35a1268`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b72f4125522bc02ba19404b54a8e3b700da73ba98169d7f82c6ada8620186397`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
+	-	`sha256:feecce17e6a402c6b175533ee8362ce716f90384d37d5436e5bb0f7612703874`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
 		Size: 7.9 MB (7871630 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e45f3e445ee216510421d928d31e773b94557ef0502956bf6e6fbe474e080d65`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
+	-	`sha256:f52d71ec490e8f0f11ef346892e1db27a0013cfcc24bd6d98eea855ede1044a6`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
 		Size: 23.6 KB (23589 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3-postgres` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:85f6e70df3cefcfba253333bc73a9198fde56d6c2ec055444642b9a21136b316
+$ docker pull geonetwork@sha256:beb262155227e578162f85ede314473b60eff7724e3bb855588074786f018cd2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **371.4 MB (371384056 bytes)**  
+-	Total Size: **391.1 MB (391053249 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:600cdb978e40ff8b470d511e08a4cbf4530f3b817bb62cd2e84ae60edc5955cd`
+-	Image ID: `sha256:24958a39ed4a9e3eefdebcab19849704bc5e565f1ed39d6975ce71392620c0d4`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -1095,67 +1095,67 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:04:37 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:49 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 13:07:20 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 RUN sed -i -e 's#<import resource="../config-db/${geonetwork.db.type:h2}.xml"/>#<!--<import resource="../config-db/${geonetwork.db.type:h2}.xml"/-->#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" && sed -i -e 's#<!--<import resource="../config-db/postgres.xml"/>-->#<import resource="../config-db/postgres.xml"/>#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 COPY ./jdbc.properties /usr/local/tomcat/webapps/geonetwork/WEB-INF/config-db/jdbc.properties # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -1184,17 +1184,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:04:50 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d5fd491813027dd02a5d20a1cc644951423a14ccb3c6aeb1763d41cb4bf4e230`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 138.0 B  
+	-	`sha256:48a6ac9a3e98eb7c75835cc70bf7e8591e1be3f182298e8378f077c39aaf4fdd`  
+		Last Modified: Tue, 08 Dec 2026 21:55:04 GMT  
+		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:faf8bbdb6b06d8c8d6fc52d1538f44e79eb53e23f10ff20d996d1fe2a9c94267`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 14.3 MB (14306318 bytes)  
+	-	`sha256:a3c7e5fd4651eaf44390a80821e7509c5c771fb44a746f306205b25b2c2a5a69`  
+		Last Modified: Tue, 08 Dec 2026 21:55:05 GMT  
+		Size: 34.0 MB (33956191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -1204,69 +1204,69 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da20a6be51242b7ef5f3d55b03f883e3111973615257fa16c762be57a7156db8`  
-		Last Modified: Wed, 02 Dec 2026 13:05:42 GMT  
-		Size: 234.5 MB (234542054 bytes)  
+	-	`sha256:b11e11d73e1c3ced2de901ec51b51298087c092c20ab3ea78dcda0292bcc0ee5`  
+		Last Modified: Tue, 08 Dec 2026 22:10:46 GMT  
+		Size: 234.5 MB (234543879 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fefe8ace38c7203bc38b9c42143f62a2b2647c44966781b69c5a43600dcebe69`  
-		Last Modified: Wed, 02 Dec 2026 13:05:36 GMT  
-		Size: 251.0 B  
+	-	`sha256:773340544ab989bd619ae8afbefccad18bbf8d786d847267b12744f9d2585024`  
+		Last Modified: Tue, 08 Dec 2026 22:10:42 GMT  
+		Size: 249.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5333a66e4ec14ece127b466c72f2bf916ba1136f065f5c0aa024353d3ab343b9`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 13.6 MB (13566880 bytes)  
+	-	`sha256:79caae76d5ef4e6810a418f3b7cbaf23d310114f9fc7775f038f1179a950dd18`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 13.6 MB (13584388 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d4fbb778f6a6e08c387a0d116adbaa9b3faba2d33b2b7c35d337145f0bff4ce`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 1.3 KB (1271 bytes)  
+	-	`sha256:65629bc22ce6f0a56ce323459ad82b525b66435fa131cd905e85b88b19f40cb6`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 1.3 KB (1267 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1b2b577ba5a6f91d3d2538af9cbb609c8fcdebfd6697015ea4707a98833345a`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 1.2 KB (1174 bytes)  
+	-	`sha256:a093c47aa6f219037d04328235bc92b28b3b2a0e568d43810f376f3f6b7f8610`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 1.2 KB (1170 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43058d70714ccfb0045822147ff8a5527d8f173da45681e11a4ed6ce37f7ed99`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 974.0 B  
+	-	`sha256:9f4293f64aac21a520cb92b0bb1ffb160d6b51bb96446b586a10692690783e3f`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 972.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:3-postgres` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:78d7c9f13a70698c7c3f18d9043ef45f24a990984d9eda6f0f4cd866620e1d9e
+$ docker pull geonetwork@sha256:039e6f86d8cdd3e9000ecd5336c258402a188b7b52749f20f1bf52a3f3960b4d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.9 MB (7897227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4db4abd2b92dc60e3507ba39455ff92f11669b5e1452f10a63b5759261f0df24`
+-	Image ID: `sha256:6e93482b112dc004c4c08ae7b084bb3a7bc22edb73af556e1a63d7048e7c9b55`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:befca7eb8c4631b4ecdeaf29331b6c3d30305dbcf71340a48ab1e9cf6c6a8347`  
-		Last Modified: Wed, 02 Dec 2026 13:07:36 GMT  
+	-	`sha256:080d2b3d7918705515d80df99a44df439018202137e7d8b9ba4139a19238026f`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 7.9 MB (7873553 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e46a8791ddce594e021d54d5595f5fc65fa6a745256ea0723107c3b3b49065b8`  
-		Last Modified: Wed, 02 Dec 2026 13:07:36 GMT  
+	-	`sha256:35f65eb4a0138240c8ab3b5a15c7ef6b5b81cbd5b7f289329c08a5f85eb5ab3a`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 23.7 KB (23674 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3-postgres` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:e2fece135e38fecf2dae8da8647bb721fd4eb916f2d494da39fa36f48772487e
+$ docker pull geonetwork@sha256:182d88ea0b72e5e3dbe970b6a6bdf60015c4c4d669483ef2aa4f68b1af10db0b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **378.7 MB (378714952 bytes)**  
+-	Total Size: **399.2 MB (399176025 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:50db805c259a73c7893e4fd1c5f61b95a85f85cc1cc3b487126a4bd4112f15b3`
+-	Image ID: `sha256:4089ac75a6acf87ac645bd9612e685bd1d2d5fef32759fcfb3c9b44f086d7e7b`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -1315,67 +1315,67 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:41 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 RUN sed -i -e 's#<import resource="../config-db/${geonetwork.db.type:h2}.xml"/>#<!--<import resource="../config-db/${geonetwork.db.type:h2}.xml"/-->#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" && sed -i -e 's#<!--<import resource="../config-db/postgres.xml"/>-->#<import resource="../config-db/postgres.xml"/>#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 COPY ./jdbc.properties /usr/local/tomcat/webapps/geonetwork/WEB-INF/config-db/jdbc.properties # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -1404,17 +1404,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:08 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f40f6b5eb413f202421ee728191a07623e7f16c337371de2a84bc9e4be11dc1`  
-		Last Modified: Wed, 02 Dec 2026 06:28:35 GMT  
+	-	`sha256:f672b321e6236559ed6676fa974212b4f736fd166378fc1bc359669b54f7441f`  
+		Last Modified: Tue, 08 Dec 2026 21:54:56 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aea067694e4abe146b38c53fb65dc6db617adc36824753b76c0309010441f8c7`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.4 MB (14401824 bytes)  
+	-	`sha256:0233ad24392350fabace195640b0a75a86aaf2360dccb4cc60771c687d4a2223`  
+		Last Modified: Tue, 08 Dec 2026 21:54:57 GMT  
+		Size: 34.9 MB (34854457 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -1424,56 +1424,56 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e75779862f1b635747086a195452358ea93a30fb178b649e5b89e6a27b1e7c4`  
-		Last Modified: Wed, 02 Dec 2026 11:16:07 GMT  
-		Size: 234.6 MB (234550680 bytes)  
+	-	`sha256:90247ca55146a037fa281defe9588bbd9ca954e6df60e5fdfbb47e1f2c9c5de4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:54 GMT  
+		Size: 234.6 MB (234552552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c9a9dc605a6f0c53da5df27560036a0baeb7de57e767f26138c5f73b065be45`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
+	-	`sha256:82291a2fde93ab37183f8c33a5f17db46161a5bf4f95303d9476b23ea9cc47b4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aff15555f95e4753f563e8564531bf3f5462f3fc6c6e4beaa28278cecf06e1a1`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 14.4 MB (14358399 bytes)  
+	-	`sha256:da2b279203649fc8c92a0c7e231209bb3dda57f2337dfa2b6138f5b3bc4d016a`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 14.4 MB (14364971 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c3919782dc431cc04ac559de779819234c3278cca2b1bedc9dd8ecc8684cde22`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 1.3 KB (1272 bytes)  
+	-	`sha256:e98ef89d43bbbc1ad41a8d51f2f4499df5d5f97783278fb185ca75090c55325f`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 1.3 KB (1270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:87a23d25536897851357c6bcdd9d766bf74b40b7682ed0f7db8c27a1b23a3a77`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 1.2 KB (1173 bytes)  
+	-	`sha256:0dabff9f57d55f987b20f8d0a643370395afc62806fbbedfded803445feb195e`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 1.2 KB (1172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0391ef6cdf8d8c4ddad95965afce9ea6c4d04c10336b95d9902d09f733567990`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 972.0 B  
+	-	`sha256:6904aaebb3687c3356379f84ba292f3768488315c93854f5f233ca228a26b7db`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 971.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:3-postgres` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:feaf1063d7a2934ff6f87b6f82052e564f70902bcf0c9880e0c9e6fab51763a4
+$ docker pull geonetwork@sha256:66c650ff7fa0692e32cfd0b89c8bc518145f13d5562220e9296e0ebcbf9f9675
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.9 MB (7901726 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cd9b6b4ff1deaca18a03dce0ca7c47f6142ae97a9ac84e5ecb75b74a7de33139`
+-	Image ID: `sha256:07f60d1738012a5f97b03f2426e83b330846d59de55a31b8f55c0111e35f9cae`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf7bcdfe8cb1601b93af483a257e72746f929d319a9292daf48d8abd66a521a7`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
+	-	`sha256:293f37b89f987ff31f0315779ee3574c20f06fdb1114d2b800599b81b53467c9`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
 		Size: 7.9 MB (7878030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e8525759d1b54a6b7df5ca2d5b1dbdce9e68b2c29776e049353c3a5099e7bbcc`  
-		Last Modified: Wed, 02 Dec 2026 12:09:14 GMT  
+	-	`sha256:44d024bb21599a9f059ee5585c79d8c0531d704648e3512344082aacafd83020`  
+		Last Modified: Tue, 08 Dec 2026 22:18:21 GMT  
 		Size: 23.7 KB (23696 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1700,7 +1700,7 @@ $ docker pull geonetwork@sha256:2ee9e01544ba10ea606f49fcfb82193bd213843aa0bd634b
 ## `geonetwork:3.12`
 
 ```console
-$ docker pull geonetwork@sha256:6243f9bab86d979329f5f8e0549cb6ccac89e65f403486724023d157ea81a494
+$ docker pull geonetwork@sha256:641d9c1000b35b955067575765e7c177218b13ec64c5734e88c47ae28d185e40
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1717,13 +1717,13 @@ $ docker pull geonetwork@sha256:6243f9bab86d979329f5f8e0549cb6ccac89e65f40348672
 ### `geonetwork:3.12` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:e35725d691311193da96647008e3bd29953ad32d92b9d9fa6d8dc0b4499561e6
+$ docker pull geonetwork@sha256:76ba7b2175122ae3309098bd7f2d0d56b47663cd6176da04f408747b2be268c1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **366.5 MB (366483105 bytes)**  
+-	Total Size: **386.8 MB (386790037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5b15e02443966e7f7adeec819a953aeaed45ccf596fa47be8cfb14693460b7d`
+-	Image ID: `sha256:474b4756fa0b3111c3477ef8b1f86e58337392be3e467ed2ce32c8be999b4038`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -1772,55 +1772,55 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:52:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -1849,17 +1849,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:18 GMT  
 		Size: 2.5 KB (2484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e5cb2e4722785014ae99c8f38b21e60569fad99efaa559f5c872d698ca3fbd4`  
-		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
+	-	`sha256:19bbac9a2a0f8cc06cb51dd706a323a7bc456d5cf62f2567e5c76b4d84e6be32`  
+		Last Modified: Tue, 08 Dec 2026 21:52:33 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6016ea268d6a0fb4a9b0a8d2354054cdce589a890dce3791533578a9ed35ecea`  
-		Last Modified: Wed, 02 Dec 2026 06:28:26 GMT  
-		Size: 14.4 MB (14399098 bytes)  
+	-	`sha256:f34cf12795745dd1067f6cb207f8565d7f5ce4b7e7fad7a08e1f4b688ff407c7`  
+		Last Modified: Tue, 08 Dec 2026 21:52:34 GMT  
+		Size: 34.7 MB (34704330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -1869,12 +1869,12 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc1a09a79292369a3f2ee631c10e5dc408d9d63b59b5b3add5deda65adb7a6b5`  
-		Last Modified: Wed, 02 Dec 2026 08:30:27 GMT  
-		Size: 234.6 MB (234562361 bytes)  
+	-	`sha256:1bc7567de9b62ae72cb9ce7f3045806be95ed1ca7bf979946673dd6f79573e4b`  
+		Last Modified: Tue, 08 Dec 2026 21:57:36 GMT  
+		Size: 234.6 MB (234564061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a521aef1ebe125faa386459e9773f456d7aa62025f48611c078fe3b34eb6ab00`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:de6cb5e5e7a38bb3a2d37729525d898dd7cbb1533411ed58147d7d4daf23566d`  
+		Last Modified: Tue, 08 Dec 2026 21:57:32 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -1885,37 +1885,37 @@ CMD ["catalina.sh" "run"]
 ### `geonetwork:3.12` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:c47ca0e5bd2ddcb61f80e15ec405f7c2a6bb4ec5bfffc3055aa69f9b11e92b5a
+$ docker pull geonetwork@sha256:b5376ad05359ef30f0ac4df0a3d9c18642a0fc6a8a38bb1e37f182b1e8975ea5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.2 MB (6225296 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bae6976f835393aae1e81c54d1a7f9062cdf2499c69ca4c1b0724022a9e18a51`
+-	Image ID: `sha256:151a77d08defc09d676315166710bde7c4492dd3593802464c693aa2ffee80ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:00404d0fc8365f36ca3da128998ca289881d1480d66ab06b12be790a489fb972`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:57d9fae9410928570b506be0689c95e3e53e89976b22fe770d0fb764340d7f58`  
+		Last Modified: Tue, 08 Dec 2026 21:57:32 GMT  
 		Size: 6.2 MB (6205433 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1575cdb77db0ebb826505e1b03a50532cf1629046add5fe6c4bf6a3ea219c82d`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:c27021f2954585121a1471c72c26b87bc2ed95decce8fed6e16c2559c9609dc7`  
+		Last Modified: Tue, 08 Dec 2026 21:57:31 GMT  
 		Size: 19.9 KB (19863 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3.12` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:73f8c67603bbc882297259bf282c716fda8c6ac08fe02566b54e0dc359233414
+$ docker pull geonetwork@sha256:3ea8fcfe609d6f28a01f6bfc3c02eb087f3a908a93660c925d82faf5cbe1e82b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **357.8 MB (357813757 bytes)**  
+-	Total Size: **377.5 MB (377465452 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5e80d952494d81050c46f2c78c28dcb52c5d057586b4fa5df79d7872544a4862`
+-	Image ID: `sha256:5fbc405a1b225d0664163d31bb1fcb6d887f115df9661e858c23f28b33a66f6d`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -1964,55 +1964,55 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:04:37 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:49 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -2041,17 +2041,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:04:50 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d5fd491813027dd02a5d20a1cc644951423a14ccb3c6aeb1763d41cb4bf4e230`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 138.0 B  
+	-	`sha256:48a6ac9a3e98eb7c75835cc70bf7e8591e1be3f182298e8378f077c39aaf4fdd`  
+		Last Modified: Tue, 08 Dec 2026 21:55:04 GMT  
+		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:faf8bbdb6b06d8c8d6fc52d1538f44e79eb53e23f10ff20d996d1fe2a9c94267`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 14.3 MB (14306318 bytes)  
+	-	`sha256:a3c7e5fd4651eaf44390a80821e7509c5c771fb44a746f306205b25b2c2a5a69`  
+		Last Modified: Tue, 08 Dec 2026 21:55:05 GMT  
+		Size: 34.0 MB (33956191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -2061,13 +2061,13 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da20a6be51242b7ef5f3d55b03f883e3111973615257fa16c762be57a7156db8`  
-		Last Modified: Wed, 02 Dec 2026 13:05:42 GMT  
-		Size: 234.5 MB (234542054 bytes)  
+	-	`sha256:b11e11d73e1c3ced2de901ec51b51298087c092c20ab3ea78dcda0292bcc0ee5`  
+		Last Modified: Tue, 08 Dec 2026 22:10:46 GMT  
+		Size: 234.5 MB (234543879 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fefe8ace38c7203bc38b9c42143f62a2b2647c44966781b69c5a43600dcebe69`  
-		Last Modified: Wed, 02 Dec 2026 13:05:36 GMT  
-		Size: 251.0 B  
+	-	`sha256:773340544ab989bd619ae8afbefccad18bbf8d786d847267b12744f9d2585024`  
+		Last Modified: Tue, 08 Dec 2026 22:10:42 GMT  
+		Size: 249.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -2077,37 +2077,37 @@ CMD ["catalina.sh" "run"]
 ### `geonetwork:3.12` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:6f59381ec2bcd5e118630908dca06a575f7c2d04d6be43193c32805d0de862ea
+$ docker pull geonetwork@sha256:95fae9a462d0b3c974d0960b83fb96eb01bfcd05cfafbf2199d703db9ed412ca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6228550 bytes)**  
+-	Total Size: **6.2 MB (6228554 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:11bde6757721d109407c4fb74c674333e889949ebfc44107829f542e8628801e`
+-	Image ID: `sha256:9a76a5272f0839f10f09d632f039473af6083b8be0e1cac9d9707cd8bec4c120`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2f1ea083dc805c622ca2c1c5afedc43860225956f357a1415b31c0d93307ce16`  
-		Last Modified: Wed, 02 Dec 2026 13:05:37 GMT  
-		Size: 6.2 MB (6208615 bytes)  
+	-	`sha256:d35304299b908aeed18626a64f25fe93f643d74fe60078eec636da1f97e8ebbd`  
+		Last Modified: Tue, 08 Dec 2026 22:10:42 GMT  
+		Size: 6.2 MB (6208619 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a6fa64cd43d21bfe788d61ddc24f1ba1937415e22e9d6b89ce10a8e95f187414`  
-		Last Modified: Wed, 02 Dec 2026 13:05:36 GMT  
+	-	`sha256:d0e075fc671d0dbc1146e89e493f6ceca1ca6939063415af38b4b7b7579444e1`  
+		Last Modified: Tue, 08 Dec 2026 22:10:41 GMT  
 		Size: 19.9 KB (19935 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3.12` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:80f6811b4c941baaf78a1ddf91189a0684ccdcd68cccc9dc6c3a41c181bceffe
+$ docker pull geonetwork@sha256:f841b3dc1fdbd996f92ed30254e2d619519a90e2faf3b938eebbe1b19037175b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **364.4 MB (364353136 bytes)**  
+-	Total Size: **384.8 MB (384807641 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c03e6ccb66928551cd3e49487ca1f99a7d55bc3d67d93fc7e2f10f8b0438901f`
+-	Image ID: `sha256:a3908f56cd88e18499a3ef42032fe33a009db012decfa7fb86ee95a7a019aec2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -2156,55 +2156,55 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:41 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -2233,17 +2233,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:08 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f40f6b5eb413f202421ee728191a07623e7f16c337371de2a84bc9e4be11dc1`  
-		Last Modified: Wed, 02 Dec 2026 06:28:35 GMT  
+	-	`sha256:f672b321e6236559ed6676fa974212b4f736fd166378fc1bc359669b54f7441f`  
+		Last Modified: Tue, 08 Dec 2026 21:54:56 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aea067694e4abe146b38c53fb65dc6db617adc36824753b76c0309010441f8c7`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.4 MB (14401824 bytes)  
+	-	`sha256:0233ad24392350fabace195640b0a75a86aaf2360dccb4cc60771c687d4a2223`  
+		Last Modified: Tue, 08 Dec 2026 21:54:57 GMT  
+		Size: 34.9 MB (34854457 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -2253,12 +2253,12 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e75779862f1b635747086a195452358ea93a30fb178b649e5b89e6a27b1e7c4`  
-		Last Modified: Wed, 02 Dec 2026 11:16:07 GMT  
-		Size: 234.6 MB (234550680 bytes)  
+	-	`sha256:90247ca55146a037fa281defe9588bbd9ca954e6df60e5fdfbb47e1f2c9c5de4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:54 GMT  
+		Size: 234.6 MB (234552552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c9a9dc605a6f0c53da5df27560036a0baeb7de57e767f26138c5f73b065be45`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
+	-	`sha256:82291a2fde93ab37183f8c33a5f17db46161a5bf4f95303d9476b23ea9cc47b4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -2269,24 +2269,24 @@ CMD ["catalina.sh" "run"]
 ### `geonetwork:3.12` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:7ce32cced3f1ef444f1543f074665849a27a21de8b7445b8ee6976b524186a45
+$ docker pull geonetwork@sha256:bcd23f4fd1a4f88584fa96d3ecee58ae7aaa13d9c73afada02e51de46377308e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6225746 bytes)**  
+-	Total Size: **6.2 MB (6225742 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:29df5166bd0b7d926b16a92562355e03fedba6236bbad05a5b23f541784c84d5`
+-	Image ID: `sha256:ccbea8a8f1027d99e25a5c70f65e6b91a86d8867c2de7cf60eff81f86823e3d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0f457a761e3db97b5b0a9710655bd252ce9df247ffb77d2b52c0ca6f8e2cecc7`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
-		Size: 6.2 MB (6205791 bytes)  
+	-	`sha256:98d9f54277e19137380d17042200221343def49c77437e42d40829ab607aaf10`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
+		Size: 6.2 MB (6205787 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:940126eee99d2b6199b425a62626a31cd413f691fcfccabc48964078e374b2df`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
+	-	`sha256:0fa5b74b187164f4a5e1b59548a57b95e2816cc41a0aedc55d543b3e48b8bf1a`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
 		Size: 20.0 KB (19955 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2485,7 +2485,7 @@ $ docker pull geonetwork@sha256:8a5f1ba735a41c8f5c18a810ce54361b83faec6ed1c42684
 ## `geonetwork:3.12-postgres`
 
 ```console
-$ docker pull geonetwork@sha256:98d39677425e712ab1e1c2ba13ff401d6d7ee2707140bd163cdddbd0bd6a9def
+$ docker pull geonetwork@sha256:df24e4c6f648f0b3838f328a27705aaf9743a69081d4520315f3c3a24b7444ba
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2502,13 +2502,13 @@ $ docker pull geonetwork@sha256:98d39677425e712ab1e1c2ba13ff401d6d7ee2707140bd16
 ### `geonetwork:3.12-postgres` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:848c351733e6ace03eece0550baf59b9dbbbcb8566554a02ec3ec5ea4ea4c4ee
+$ docker pull geonetwork@sha256:f93b51a89b2a188987d088b1f704e5875eabdc5495c1ed754da6d3b4b0e05cb3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **380.9 MB (380888805 bytes)**  
+-	Total Size: **401.2 MB (401209471 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c33fb0860ad8bf87713b196fcd73e3098c6896a5efa85fe552f8d71ce7f1087`
+-	Image ID: `sha256:0838fe83c4f896851b6f6bb383b0064526ccb73e803885c682f667813467a3a6`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -2557,67 +2557,67 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:52:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 RUN sed -i -e 's#<import resource="../config-db/${geonetwork.db.type:h2}.xml"/>#<!--<import resource="../config-db/${geonetwork.db.type:h2}.xml"/-->#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" && sed -i -e 's#<!--<import resource="../config-db/postgres.xml"/>-->#<import resource="../config-db/postgres.xml"/>#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 COPY ./jdbc.properties /usr/local/tomcat/webapps/geonetwork/WEB-INF/config-db/jdbc.properties # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -2646,17 +2646,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:18 GMT  
 		Size: 2.5 KB (2484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e5cb2e4722785014ae99c8f38b21e60569fad99efaa559f5c872d698ca3fbd4`  
-		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
+	-	`sha256:19bbac9a2a0f8cc06cb51dd706a323a7bc456d5cf62f2567e5c76b4d84e6be32`  
+		Last Modified: Tue, 08 Dec 2026 21:52:33 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6016ea268d6a0fb4a9b0a8d2354054cdce589a890dce3791533578a9ed35ecea`  
-		Last Modified: Wed, 02 Dec 2026 06:28:26 GMT  
-		Size: 14.4 MB (14399098 bytes)  
+	-	`sha256:f34cf12795745dd1067f6cb207f8565d7f5ce4b7e7fad7a08e1f4b688ff407c7`  
+		Last Modified: Tue, 08 Dec 2026 21:52:34 GMT  
+		Size: 34.7 MB (34704330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -2666,69 +2666,69 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc1a09a79292369a3f2ee631c10e5dc408d9d63b59b5b3add5deda65adb7a6b5`  
-		Last Modified: Wed, 02 Dec 2026 08:30:27 GMT  
-		Size: 234.6 MB (234562361 bytes)  
+	-	`sha256:1bc7567de9b62ae72cb9ce7f3045806be95ed1ca7bf979946673dd6f79573e4b`  
+		Last Modified: Tue, 08 Dec 2026 21:57:36 GMT  
+		Size: 234.6 MB (234564061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a521aef1ebe125faa386459e9773f456d7aa62025f48611c078fe3b34eb6ab00`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:de6cb5e5e7a38bb3a2d37729525d898dd7cbb1533411ed58147d7d4daf23566d`  
+		Last Modified: Tue, 08 Dec 2026 21:57:32 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:64893c54b0c91343a8928eb1b080d990ac2019101e05e7cff517e3f70a05b927`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
-		Size: 14.4 MB (14402291 bytes)  
+	-	`sha256:3ddc4b83d737dfb5abd91684f5584269205600c34c1585181fb66f73b9fe4fef`  
+		Last Modified: Tue, 08 Dec 2026 22:01:43 GMT  
+		Size: 14.4 MB (14416020 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d98a78ff1e11e5c502bac93cb1554f359b7f7f7631032bc05007e91191b9a5`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
-		Size: 1.3 KB (1266 bytes)  
+	-	`sha256:5a014aec04ca6dde55b60588afa869ea0d24b2b75a4b752a3b684406a93353c1`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
+		Size: 1.3 KB (1269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cff3598fdbae90dcad2265cd293c0bee3b992bf1bac2400e32eef3b21676071`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
-		Size: 1.2 KB (1170 bytes)  
+	-	`sha256:47725c35a8a7e1fa498cbbaf671164f4c64ab5d75cde871f39b14f4f9218e92a`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
+		Size: 1.2 KB (1172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b10db7bd80d5355f19bbaf857648171e6fc825fa9240a7b124bf7d4d8a8b11a5`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
+	-	`sha256:c597d26ffa3de940eb79b9c47a5fbd251064598924c39aff8006d1baa963c4e8`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
 		Size: 973.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:3.12-postgres` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:32b299c54ad3d0b9112049d2c3a3a99da159ef434cacba64c113f7d0c94f4df6
+$ docker pull geonetwork@sha256:b0ecd51d5ea81de9fd6dc1d37a5cdcd188f9e667d0ef1f0c7d50dfa78042a61a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.9 MB (7895219 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a1c2d5b4d6fd8676cbcaa0b00e6424ad5009b92fd2a6628c8fe1e3aaa2323cc3`
+-	Image ID: `sha256:6ac98f4a49eff8c55a4c862faab4a3a7e2c25b0c564b15e2430bb768c35a1268`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b72f4125522bc02ba19404b54a8e3b700da73ba98169d7f82c6ada8620186397`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
+	-	`sha256:feecce17e6a402c6b175533ee8362ce716f90384d37d5436e5bb0f7612703874`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
 		Size: 7.9 MB (7871630 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e45f3e445ee216510421d928d31e773b94557ef0502956bf6e6fbe474e080d65`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
+	-	`sha256:f52d71ec490e8f0f11ef346892e1db27a0013cfcc24bd6d98eea855ede1044a6`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
 		Size: 23.6 KB (23589 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3.12-postgres` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:85f6e70df3cefcfba253333bc73a9198fde56d6c2ec055444642b9a21136b316
+$ docker pull geonetwork@sha256:beb262155227e578162f85ede314473b60eff7724e3bb855588074786f018cd2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **371.4 MB (371384056 bytes)**  
+-	Total Size: **391.1 MB (391053249 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:600cdb978e40ff8b470d511e08a4cbf4530f3b817bb62cd2e84ae60edc5955cd`
+-	Image ID: `sha256:24958a39ed4a9e3eefdebcab19849704bc5e565f1ed39d6975ce71392620c0d4`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -2777,67 +2777,67 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:04:37 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:49 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 13:07:20 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 RUN sed -i -e 's#<import resource="../config-db/${geonetwork.db.type:h2}.xml"/>#<!--<import resource="../config-db/${geonetwork.db.type:h2}.xml"/-->#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" && sed -i -e 's#<!--<import resource="../config-db/postgres.xml"/>-->#<import resource="../config-db/postgres.xml"/>#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 COPY ./jdbc.properties /usr/local/tomcat/webapps/geonetwork/WEB-INF/config-db/jdbc.properties # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -2866,17 +2866,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:04:50 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d5fd491813027dd02a5d20a1cc644951423a14ccb3c6aeb1763d41cb4bf4e230`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 138.0 B  
+	-	`sha256:48a6ac9a3e98eb7c75835cc70bf7e8591e1be3f182298e8378f077c39aaf4fdd`  
+		Last Modified: Tue, 08 Dec 2026 21:55:04 GMT  
+		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:faf8bbdb6b06d8c8d6fc52d1538f44e79eb53e23f10ff20d996d1fe2a9c94267`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 14.3 MB (14306318 bytes)  
+	-	`sha256:a3c7e5fd4651eaf44390a80821e7509c5c771fb44a746f306205b25b2c2a5a69`  
+		Last Modified: Tue, 08 Dec 2026 21:55:05 GMT  
+		Size: 34.0 MB (33956191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -2886,69 +2886,69 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da20a6be51242b7ef5f3d55b03f883e3111973615257fa16c762be57a7156db8`  
-		Last Modified: Wed, 02 Dec 2026 13:05:42 GMT  
-		Size: 234.5 MB (234542054 bytes)  
+	-	`sha256:b11e11d73e1c3ced2de901ec51b51298087c092c20ab3ea78dcda0292bcc0ee5`  
+		Last Modified: Tue, 08 Dec 2026 22:10:46 GMT  
+		Size: 234.5 MB (234543879 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fefe8ace38c7203bc38b9c42143f62a2b2647c44966781b69c5a43600dcebe69`  
-		Last Modified: Wed, 02 Dec 2026 13:05:36 GMT  
-		Size: 251.0 B  
+	-	`sha256:773340544ab989bd619ae8afbefccad18bbf8d786d847267b12744f9d2585024`  
+		Last Modified: Tue, 08 Dec 2026 22:10:42 GMT  
+		Size: 249.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5333a66e4ec14ece127b466c72f2bf916ba1136f065f5c0aa024353d3ab343b9`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 13.6 MB (13566880 bytes)  
+	-	`sha256:79caae76d5ef4e6810a418f3b7cbaf23d310114f9fc7775f038f1179a950dd18`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 13.6 MB (13584388 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d4fbb778f6a6e08c387a0d116adbaa9b3faba2d33b2b7c35d337145f0bff4ce`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 1.3 KB (1271 bytes)  
+	-	`sha256:65629bc22ce6f0a56ce323459ad82b525b66435fa131cd905e85b88b19f40cb6`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 1.3 KB (1267 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1b2b577ba5a6f91d3d2538af9cbb609c8fcdebfd6697015ea4707a98833345a`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 1.2 KB (1174 bytes)  
+	-	`sha256:a093c47aa6f219037d04328235bc92b28b3b2a0e568d43810f376f3f6b7f8610`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 1.2 KB (1170 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43058d70714ccfb0045822147ff8a5527d8f173da45681e11a4ed6ce37f7ed99`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 974.0 B  
+	-	`sha256:9f4293f64aac21a520cb92b0bb1ffb160d6b51bb96446b586a10692690783e3f`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 972.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:3.12-postgres` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:78d7c9f13a70698c7c3f18d9043ef45f24a990984d9eda6f0f4cd866620e1d9e
+$ docker pull geonetwork@sha256:039e6f86d8cdd3e9000ecd5336c258402a188b7b52749f20f1bf52a3f3960b4d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.9 MB (7897227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4db4abd2b92dc60e3507ba39455ff92f11669b5e1452f10a63b5759261f0df24`
+-	Image ID: `sha256:6e93482b112dc004c4c08ae7b084bb3a7bc22edb73af556e1a63d7048e7c9b55`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:befca7eb8c4631b4ecdeaf29331b6c3d30305dbcf71340a48ab1e9cf6c6a8347`  
-		Last Modified: Wed, 02 Dec 2026 13:07:36 GMT  
+	-	`sha256:080d2b3d7918705515d80df99a44df439018202137e7d8b9ba4139a19238026f`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 7.9 MB (7873553 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e46a8791ddce594e021d54d5595f5fc65fa6a745256ea0723107c3b3b49065b8`  
-		Last Modified: Wed, 02 Dec 2026 13:07:36 GMT  
+	-	`sha256:35f65eb4a0138240c8ab3b5a15c7ef6b5b81cbd5b7f289329c08a5f85eb5ab3a`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 23.7 KB (23674 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3.12-postgres` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:e2fece135e38fecf2dae8da8647bb721fd4eb916f2d494da39fa36f48772487e
+$ docker pull geonetwork@sha256:182d88ea0b72e5e3dbe970b6a6bdf60015c4c4d669483ef2aa4f68b1af10db0b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **378.7 MB (378714952 bytes)**  
+-	Total Size: **399.2 MB (399176025 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:50db805c259a73c7893e4fd1c5f61b95a85f85cc1cc3b487126a4bd4112f15b3`
+-	Image ID: `sha256:4089ac75a6acf87ac645bd9612e685bd1d2d5fef32759fcfb3c9b44f086d7e7b`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -2997,67 +2997,67 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:41 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 RUN sed -i -e 's#<import resource="../config-db/${geonetwork.db.type:h2}.xml"/>#<!--<import resource="../config-db/${geonetwork.db.type:h2}.xml"/-->#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" && sed -i -e 's#<!--<import resource="../config-db/postgres.xml"/>-->#<import resource="../config-db/postgres.xml"/>#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 COPY ./jdbc.properties /usr/local/tomcat/webapps/geonetwork/WEB-INF/config-db/jdbc.properties # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -3086,17 +3086,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:08 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f40f6b5eb413f202421ee728191a07623e7f16c337371de2a84bc9e4be11dc1`  
-		Last Modified: Wed, 02 Dec 2026 06:28:35 GMT  
+	-	`sha256:f672b321e6236559ed6676fa974212b4f736fd166378fc1bc359669b54f7441f`  
+		Last Modified: Tue, 08 Dec 2026 21:54:56 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aea067694e4abe146b38c53fb65dc6db617adc36824753b76c0309010441f8c7`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.4 MB (14401824 bytes)  
+	-	`sha256:0233ad24392350fabace195640b0a75a86aaf2360dccb4cc60771c687d4a2223`  
+		Last Modified: Tue, 08 Dec 2026 21:54:57 GMT  
+		Size: 34.9 MB (34854457 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -3106,56 +3106,56 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e75779862f1b635747086a195452358ea93a30fb178b649e5b89e6a27b1e7c4`  
-		Last Modified: Wed, 02 Dec 2026 11:16:07 GMT  
-		Size: 234.6 MB (234550680 bytes)  
+	-	`sha256:90247ca55146a037fa281defe9588bbd9ca954e6df60e5fdfbb47e1f2c9c5de4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:54 GMT  
+		Size: 234.6 MB (234552552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c9a9dc605a6f0c53da5df27560036a0baeb7de57e767f26138c5f73b065be45`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
+	-	`sha256:82291a2fde93ab37183f8c33a5f17db46161a5bf4f95303d9476b23ea9cc47b4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aff15555f95e4753f563e8564531bf3f5462f3fc6c6e4beaa28278cecf06e1a1`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 14.4 MB (14358399 bytes)  
+	-	`sha256:da2b279203649fc8c92a0c7e231209bb3dda57f2337dfa2b6138f5b3bc4d016a`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 14.4 MB (14364971 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c3919782dc431cc04ac559de779819234c3278cca2b1bedc9dd8ecc8684cde22`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 1.3 KB (1272 bytes)  
+	-	`sha256:e98ef89d43bbbc1ad41a8d51f2f4499df5d5f97783278fb185ca75090c55325f`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 1.3 KB (1270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:87a23d25536897851357c6bcdd9d766bf74b40b7682ed0f7db8c27a1b23a3a77`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 1.2 KB (1173 bytes)  
+	-	`sha256:0dabff9f57d55f987b20f8d0a643370395afc62806fbbedfded803445feb195e`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 1.2 KB (1172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0391ef6cdf8d8c4ddad95965afce9ea6c4d04c10336b95d9902d09f733567990`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 972.0 B  
+	-	`sha256:6904aaebb3687c3356379f84ba292f3768488315c93854f5f233ca228a26b7db`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 971.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:3.12-postgres` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:feaf1063d7a2934ff6f87b6f82052e564f70902bcf0c9880e0c9e6fab51763a4
+$ docker pull geonetwork@sha256:66c650ff7fa0692e32cfd0b89c8bc518145f13d5562220e9296e0ebcbf9f9675
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.9 MB (7901726 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cd9b6b4ff1deaca18a03dce0ca7c47f6142ae97a9ac84e5ecb75b74a7de33139`
+-	Image ID: `sha256:07f60d1738012a5f97b03f2426e83b330846d59de55a31b8f55c0111e35f9cae`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf7bcdfe8cb1601b93af483a257e72746f929d319a9292daf48d8abd66a521a7`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
+	-	`sha256:293f37b89f987ff31f0315779ee3574c20f06fdb1114d2b800599b81b53467c9`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
 		Size: 7.9 MB (7878030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e8525759d1b54a6b7df5ca2d5b1dbdce9e68b2c29776e049353c3a5099e7bbcc`  
-		Last Modified: Wed, 02 Dec 2026 12:09:14 GMT  
+	-	`sha256:44d024bb21599a9f059ee5585c79d8c0531d704648e3512344082aacafd83020`  
+		Last Modified: Tue, 08 Dec 2026 22:18:21 GMT  
 		Size: 23.7 KB (23696 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3382,7 +3382,7 @@ $ docker pull geonetwork@sha256:2ee9e01544ba10ea606f49fcfb82193bd213843aa0bd634b
 ## `geonetwork:3.12.12`
 
 ```console
-$ docker pull geonetwork@sha256:6243f9bab86d979329f5f8e0549cb6ccac89e65f403486724023d157ea81a494
+$ docker pull geonetwork@sha256:641d9c1000b35b955067575765e7c177218b13ec64c5734e88c47ae28d185e40
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3399,13 +3399,13 @@ $ docker pull geonetwork@sha256:6243f9bab86d979329f5f8e0549cb6ccac89e65f40348672
 ### `geonetwork:3.12.12` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:e35725d691311193da96647008e3bd29953ad32d92b9d9fa6d8dc0b4499561e6
+$ docker pull geonetwork@sha256:76ba7b2175122ae3309098bd7f2d0d56b47663cd6176da04f408747b2be268c1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **366.5 MB (366483105 bytes)**  
+-	Total Size: **386.8 MB (386790037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5b15e02443966e7f7adeec819a953aeaed45ccf596fa47be8cfb14693460b7d`
+-	Image ID: `sha256:474b4756fa0b3111c3477ef8b1f86e58337392be3e467ed2ce32c8be999b4038`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -3454,55 +3454,55 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:52:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -3531,17 +3531,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:18 GMT  
 		Size: 2.5 KB (2484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e5cb2e4722785014ae99c8f38b21e60569fad99efaa559f5c872d698ca3fbd4`  
-		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
+	-	`sha256:19bbac9a2a0f8cc06cb51dd706a323a7bc456d5cf62f2567e5c76b4d84e6be32`  
+		Last Modified: Tue, 08 Dec 2026 21:52:33 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6016ea268d6a0fb4a9b0a8d2354054cdce589a890dce3791533578a9ed35ecea`  
-		Last Modified: Wed, 02 Dec 2026 06:28:26 GMT  
-		Size: 14.4 MB (14399098 bytes)  
+	-	`sha256:f34cf12795745dd1067f6cb207f8565d7f5ce4b7e7fad7a08e1f4b688ff407c7`  
+		Last Modified: Tue, 08 Dec 2026 21:52:34 GMT  
+		Size: 34.7 MB (34704330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -3551,12 +3551,12 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc1a09a79292369a3f2ee631c10e5dc408d9d63b59b5b3add5deda65adb7a6b5`  
-		Last Modified: Wed, 02 Dec 2026 08:30:27 GMT  
-		Size: 234.6 MB (234562361 bytes)  
+	-	`sha256:1bc7567de9b62ae72cb9ce7f3045806be95ed1ca7bf979946673dd6f79573e4b`  
+		Last Modified: Tue, 08 Dec 2026 21:57:36 GMT  
+		Size: 234.6 MB (234564061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a521aef1ebe125faa386459e9773f456d7aa62025f48611c078fe3b34eb6ab00`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:de6cb5e5e7a38bb3a2d37729525d898dd7cbb1533411ed58147d7d4daf23566d`  
+		Last Modified: Tue, 08 Dec 2026 21:57:32 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -3567,37 +3567,37 @@ CMD ["catalina.sh" "run"]
 ### `geonetwork:3.12.12` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:c47ca0e5bd2ddcb61f80e15ec405f7c2a6bb4ec5bfffc3055aa69f9b11e92b5a
+$ docker pull geonetwork@sha256:b5376ad05359ef30f0ac4df0a3d9c18642a0fc6a8a38bb1e37f182b1e8975ea5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.2 MB (6225296 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bae6976f835393aae1e81c54d1a7f9062cdf2499c69ca4c1b0724022a9e18a51`
+-	Image ID: `sha256:151a77d08defc09d676315166710bde7c4492dd3593802464c693aa2ffee80ec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:00404d0fc8365f36ca3da128998ca289881d1480d66ab06b12be790a489fb972`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:57d9fae9410928570b506be0689c95e3e53e89976b22fe770d0fb764340d7f58`  
+		Last Modified: Tue, 08 Dec 2026 21:57:32 GMT  
 		Size: 6.2 MB (6205433 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1575cdb77db0ebb826505e1b03a50532cf1629046add5fe6c4bf6a3ea219c82d`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:c27021f2954585121a1471c72c26b87bc2ed95decce8fed6e16c2559c9609dc7`  
+		Last Modified: Tue, 08 Dec 2026 21:57:31 GMT  
 		Size: 19.9 KB (19863 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3.12.12` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:73f8c67603bbc882297259bf282c716fda8c6ac08fe02566b54e0dc359233414
+$ docker pull geonetwork@sha256:3ea8fcfe609d6f28a01f6bfc3c02eb087f3a908a93660c925d82faf5cbe1e82b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **357.8 MB (357813757 bytes)**  
+-	Total Size: **377.5 MB (377465452 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5e80d952494d81050c46f2c78c28dcb52c5d057586b4fa5df79d7872544a4862`
+-	Image ID: `sha256:5fbc405a1b225d0664163d31bb1fcb6d887f115df9661e858c23f28b33a66f6d`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -3646,55 +3646,55 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:04:37 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:49 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -3723,17 +3723,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:04:50 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d5fd491813027dd02a5d20a1cc644951423a14ccb3c6aeb1763d41cb4bf4e230`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 138.0 B  
+	-	`sha256:48a6ac9a3e98eb7c75835cc70bf7e8591e1be3f182298e8378f077c39aaf4fdd`  
+		Last Modified: Tue, 08 Dec 2026 21:55:04 GMT  
+		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:faf8bbdb6b06d8c8d6fc52d1538f44e79eb53e23f10ff20d996d1fe2a9c94267`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 14.3 MB (14306318 bytes)  
+	-	`sha256:a3c7e5fd4651eaf44390a80821e7509c5c771fb44a746f306205b25b2c2a5a69`  
+		Last Modified: Tue, 08 Dec 2026 21:55:05 GMT  
+		Size: 34.0 MB (33956191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -3743,13 +3743,13 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da20a6be51242b7ef5f3d55b03f883e3111973615257fa16c762be57a7156db8`  
-		Last Modified: Wed, 02 Dec 2026 13:05:42 GMT  
-		Size: 234.5 MB (234542054 bytes)  
+	-	`sha256:b11e11d73e1c3ced2de901ec51b51298087c092c20ab3ea78dcda0292bcc0ee5`  
+		Last Modified: Tue, 08 Dec 2026 22:10:46 GMT  
+		Size: 234.5 MB (234543879 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fefe8ace38c7203bc38b9c42143f62a2b2647c44966781b69c5a43600dcebe69`  
-		Last Modified: Wed, 02 Dec 2026 13:05:36 GMT  
-		Size: 251.0 B  
+	-	`sha256:773340544ab989bd619ae8afbefccad18bbf8d786d847267b12744f9d2585024`  
+		Last Modified: Tue, 08 Dec 2026 22:10:42 GMT  
+		Size: 249.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -3759,37 +3759,37 @@ CMD ["catalina.sh" "run"]
 ### `geonetwork:3.12.12` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:6f59381ec2bcd5e118630908dca06a575f7c2d04d6be43193c32805d0de862ea
+$ docker pull geonetwork@sha256:95fae9a462d0b3c974d0960b83fb96eb01bfcd05cfafbf2199d703db9ed412ca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6228550 bytes)**  
+-	Total Size: **6.2 MB (6228554 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:11bde6757721d109407c4fb74c674333e889949ebfc44107829f542e8628801e`
+-	Image ID: `sha256:9a76a5272f0839f10f09d632f039473af6083b8be0e1cac9d9707cd8bec4c120`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2f1ea083dc805c622ca2c1c5afedc43860225956f357a1415b31c0d93307ce16`  
-		Last Modified: Wed, 02 Dec 2026 13:05:37 GMT  
-		Size: 6.2 MB (6208615 bytes)  
+	-	`sha256:d35304299b908aeed18626a64f25fe93f643d74fe60078eec636da1f97e8ebbd`  
+		Last Modified: Tue, 08 Dec 2026 22:10:42 GMT  
+		Size: 6.2 MB (6208619 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a6fa64cd43d21bfe788d61ddc24f1ba1937415e22e9d6b89ce10a8e95f187414`  
-		Last Modified: Wed, 02 Dec 2026 13:05:36 GMT  
+	-	`sha256:d0e075fc671d0dbc1146e89e493f6ceca1ca6939063415af38b4b7b7579444e1`  
+		Last Modified: Tue, 08 Dec 2026 22:10:41 GMT  
 		Size: 19.9 KB (19935 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3.12.12` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:80f6811b4c941baaf78a1ddf91189a0684ccdcd68cccc9dc6c3a41c181bceffe
+$ docker pull geonetwork@sha256:f841b3dc1fdbd996f92ed30254e2d619519a90e2faf3b938eebbe1b19037175b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **364.4 MB (364353136 bytes)**  
+-	Total Size: **384.8 MB (384807641 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c03e6ccb66928551cd3e49487ca1f99a7d55bc3d67d93fc7e2f10f8b0438901f`
+-	Image ID: `sha256:a3908f56cd88e18499a3ef42032fe33a009db012decfa7fb86ee95a7a019aec2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -3838,55 +3838,55 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:41 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -3915,17 +3915,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:08 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f40f6b5eb413f202421ee728191a07623e7f16c337371de2a84bc9e4be11dc1`  
-		Last Modified: Wed, 02 Dec 2026 06:28:35 GMT  
+	-	`sha256:f672b321e6236559ed6676fa974212b4f736fd166378fc1bc359669b54f7441f`  
+		Last Modified: Tue, 08 Dec 2026 21:54:56 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aea067694e4abe146b38c53fb65dc6db617adc36824753b76c0309010441f8c7`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.4 MB (14401824 bytes)  
+	-	`sha256:0233ad24392350fabace195640b0a75a86aaf2360dccb4cc60771c687d4a2223`  
+		Last Modified: Tue, 08 Dec 2026 21:54:57 GMT  
+		Size: 34.9 MB (34854457 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -3935,12 +3935,12 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e75779862f1b635747086a195452358ea93a30fb178b649e5b89e6a27b1e7c4`  
-		Last Modified: Wed, 02 Dec 2026 11:16:07 GMT  
-		Size: 234.6 MB (234550680 bytes)  
+	-	`sha256:90247ca55146a037fa281defe9588bbd9ca954e6df60e5fdfbb47e1f2c9c5de4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:54 GMT  
+		Size: 234.6 MB (234552552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c9a9dc605a6f0c53da5df27560036a0baeb7de57e767f26138c5f73b065be45`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
+	-	`sha256:82291a2fde93ab37183f8c33a5f17db46161a5bf4f95303d9476b23ea9cc47b4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -3951,24 +3951,24 @@ CMD ["catalina.sh" "run"]
 ### `geonetwork:3.12.12` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:7ce32cced3f1ef444f1543f074665849a27a21de8b7445b8ee6976b524186a45
+$ docker pull geonetwork@sha256:bcd23f4fd1a4f88584fa96d3ecee58ae7aaa13d9c73afada02e51de46377308e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6225746 bytes)**  
+-	Total Size: **6.2 MB (6225742 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:29df5166bd0b7d926b16a92562355e03fedba6236bbad05a5b23f541784c84d5`
+-	Image ID: `sha256:ccbea8a8f1027d99e25a5c70f65e6b91a86d8867c2de7cf60eff81f86823e3d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0f457a761e3db97b5b0a9710655bd252ce9df247ffb77d2b52c0ca6f8e2cecc7`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
-		Size: 6.2 MB (6205791 bytes)  
+	-	`sha256:98d9f54277e19137380d17042200221343def49c77437e42d40829ab607aaf10`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
+		Size: 6.2 MB (6205787 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:940126eee99d2b6199b425a62626a31cd413f691fcfccabc48964078e374b2df`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
+	-	`sha256:0fa5b74b187164f4a5e1b59548a57b95e2816cc41a0aedc55d543b3e48b8bf1a`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
 		Size: 20.0 KB (19955 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4167,7 +4167,7 @@ $ docker pull geonetwork@sha256:8a5f1ba735a41c8f5c18a810ce54361b83faec6ed1c42684
 ## `geonetwork:3.12.12-postgres`
 
 ```console
-$ docker pull geonetwork@sha256:98d39677425e712ab1e1c2ba13ff401d6d7ee2707140bd163cdddbd0bd6a9def
+$ docker pull geonetwork@sha256:df24e4c6f648f0b3838f328a27705aaf9743a69081d4520315f3c3a24b7444ba
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4184,13 +4184,13 @@ $ docker pull geonetwork@sha256:98d39677425e712ab1e1c2ba13ff401d6d7ee2707140bd16
 ### `geonetwork:3.12.12-postgres` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:848c351733e6ace03eece0550baf59b9dbbbcb8566554a02ec3ec5ea4ea4c4ee
+$ docker pull geonetwork@sha256:f93b51a89b2a188987d088b1f704e5875eabdc5495c1ed754da6d3b4b0e05cb3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **380.9 MB (380888805 bytes)**  
+-	Total Size: **401.2 MB (401209471 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c33fb0860ad8bf87713b196fcd73e3098c6896a5efa85fe552f8d71ce7f1087`
+-	Image ID: `sha256:0838fe83c4f896851b6f6bb383b0064526ccb73e803885c682f667813467a3a6`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -4239,67 +4239,67 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:49 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:49 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:51:47 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:52:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:14 GMT
+# Tue, 08 Dec 2026 21:52:20 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 07:33:38 GMT
+# Tue, 08 Dec 2026 21:56:38 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 08:30:00 GMT
+# Tue, 08 Dec 2026 21:57:09 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 RUN sed -i -e 's#<import resource="../config-db/${geonetwork.db.type:h2}.xml"/>#<!--<import resource="../config-db/${geonetwork.db.type:h2}.xml"/-->#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" && sed -i -e 's#<!--<import resource="../config-db/postgres.xml"/>-->#<import resource="../config-db/postgres.xml"/>#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 COPY ./jdbc.properties /usr/local/tomcat/webapps/geonetwork/WEB-INF/config-db/jdbc.properties # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 09:22:18 GMT
+# Tue, 08 Dec 2026 22:01:23 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -4328,17 +4328,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:18 GMT  
 		Size: 2.5 KB (2484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e5cb2e4722785014ae99c8f38b21e60569fad99efaa559f5c872d698ca3fbd4`  
-		Last Modified: Wed, 02 Dec 2026 06:28:25 GMT  
+	-	`sha256:19bbac9a2a0f8cc06cb51dd706a323a7bc456d5cf62f2567e5c76b4d84e6be32`  
+		Last Modified: Tue, 08 Dec 2026 21:52:33 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6016ea268d6a0fb4a9b0a8d2354054cdce589a890dce3791533578a9ed35ecea`  
-		Last Modified: Wed, 02 Dec 2026 06:28:26 GMT  
-		Size: 14.4 MB (14399098 bytes)  
+	-	`sha256:f34cf12795745dd1067f6cb207f8565d7f5ce4b7e7fad7a08e1f4b688ff407c7`  
+		Last Modified: Tue, 08 Dec 2026 21:52:34 GMT  
+		Size: 34.7 MB (34704330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -4348,69 +4348,69 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc1a09a79292369a3f2ee631c10e5dc408d9d63b59b5b3add5deda65adb7a6b5`  
-		Last Modified: Wed, 02 Dec 2026 08:30:27 GMT  
-		Size: 234.6 MB (234562361 bytes)  
+	-	`sha256:1bc7567de9b62ae72cb9ce7f3045806be95ed1ca7bf979946673dd6f79573e4b`  
+		Last Modified: Tue, 08 Dec 2026 21:57:36 GMT  
+		Size: 234.6 MB (234564061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a521aef1ebe125faa386459e9773f456d7aa62025f48611c078fe3b34eb6ab00`  
-		Last Modified: Wed, 02 Dec 2026 08:30:23 GMT  
+	-	`sha256:de6cb5e5e7a38bb3a2d37729525d898dd7cbb1533411ed58147d7d4daf23566d`  
+		Last Modified: Tue, 08 Dec 2026 21:57:32 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:64893c54b0c91343a8928eb1b080d990ac2019101e05e7cff517e3f70a05b927`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
-		Size: 14.4 MB (14402291 bytes)  
+	-	`sha256:3ddc4b83d737dfb5abd91684f5584269205600c34c1585181fb66f73b9fe4fef`  
+		Last Modified: Tue, 08 Dec 2026 22:01:43 GMT  
+		Size: 14.4 MB (14416020 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d98a78ff1e11e5c502bac93cb1554f359b7f7f7631032bc05007e91191b9a5`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
-		Size: 1.3 KB (1266 bytes)  
+	-	`sha256:5a014aec04ca6dde55b60588afa869ea0d24b2b75a4b752a3b684406a93353c1`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
+		Size: 1.3 KB (1269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cff3598fdbae90dcad2265cd293c0bee3b992bf1bac2400e32eef3b21676071`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
-		Size: 1.2 KB (1170 bytes)  
+	-	`sha256:47725c35a8a7e1fa498cbbaf671164f4c64ab5d75cde871f39b14f4f9218e92a`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
+		Size: 1.2 KB (1172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b10db7bd80d5355f19bbaf857648171e6fc825fa9240a7b124bf7d4d8a8b11a5`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
+	-	`sha256:c597d26ffa3de940eb79b9c47a5fbd251064598924c39aff8006d1baa963c4e8`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
 		Size: 973.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:3.12.12-postgres` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:32b299c54ad3d0b9112049d2c3a3a99da159ef434cacba64c113f7d0c94f4df6
+$ docker pull geonetwork@sha256:b0ecd51d5ea81de9fd6dc1d37a5cdcd188f9e667d0ef1f0c7d50dfa78042a61a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.9 MB (7895219 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a1c2d5b4d6fd8676cbcaa0b00e6424ad5009b92fd2a6628c8fe1e3aaa2323cc3`
+-	Image ID: `sha256:6ac98f4a49eff8c55a4c862faab4a3a7e2c25b0c564b15e2430bb768c35a1268`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b72f4125522bc02ba19404b54a8e3b700da73ba98169d7f82c6ada8620186397`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
+	-	`sha256:feecce17e6a402c6b175533ee8362ce716f90384d37d5436e5bb0f7612703874`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
 		Size: 7.9 MB (7871630 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e45f3e445ee216510421d928d31e773b94557ef0502956bf6e6fbe474e080d65`  
-		Last Modified: Wed, 02 Dec 2026 09:22:37 GMT  
+	-	`sha256:f52d71ec490e8f0f11ef346892e1db27a0013cfcc24bd6d98eea855ede1044a6`  
+		Last Modified: Tue, 08 Dec 2026 22:01:42 GMT  
 		Size: 23.6 KB (23589 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3.12.12-postgres` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:85f6e70df3cefcfba253333bc73a9198fde56d6c2ec055444642b9a21136b316
+$ docker pull geonetwork@sha256:beb262155227e578162f85ede314473b60eff7724e3bb855588074786f018cd2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **371.4 MB (371384056 bytes)**  
+-	Total Size: **391.1 MB (391053249 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:600cdb978e40ff8b470d511e08a4cbf4530f3b817bb62cd2e84ae60edc5955cd`
+-	Image ID: `sha256:24958a39ed4a9e3eefdebcab19849704bc5e565f1ed39d6975ce71392620c0d4`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -4459,67 +4459,67 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:04:37 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 05:13:01 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 05:13:01 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:53:21 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:49 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Tue, 08 Dec 2026 21:54:51 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 11:58:47 GMT
+# Tue, 08 Dec 2026 22:09:44 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 13:05:11 GMT
+# Tue, 08 Dec 2026 22:10:17 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 13:07:20 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 RUN sed -i -e 's#<import resource="../config-db/${geonetwork.db.type:h2}.xml"/>#<!--<import resource="../config-db/${geonetwork.db.type:h2}.xml"/-->#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" && sed -i -e 's#<!--<import resource="../config-db/postgres.xml"/>-->#<import resource="../config-db/postgres.xml"/>#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 COPY ./jdbc.properties /usr/local/tomcat/webapps/geonetwork/WEB-INF/config-db/jdbc.properties # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 13:07:21 GMT
+# Tue, 08 Dec 2026 22:46:06 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -4548,17 +4548,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:04:50 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d5fd491813027dd02a5d20a1cc644951423a14ccb3c6aeb1763d41cb4bf4e230`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 138.0 B  
+	-	`sha256:48a6ac9a3e98eb7c75835cc70bf7e8591e1be3f182298e8378f077c39aaf4fdd`  
+		Last Modified: Tue, 08 Dec 2026 21:55:04 GMT  
+		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:faf8bbdb6b06d8c8d6fc52d1538f44e79eb53e23f10ff20d996d1fe2a9c94267`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
-		Size: 14.3 MB (14306318 bytes)  
+	-	`sha256:a3c7e5fd4651eaf44390a80821e7509c5c771fb44a746f306205b25b2c2a5a69`  
+		Last Modified: Tue, 08 Dec 2026 21:55:05 GMT  
+		Size: 34.0 MB (33956191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -4568,69 +4568,69 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da20a6be51242b7ef5f3d55b03f883e3111973615257fa16c762be57a7156db8`  
-		Last Modified: Wed, 02 Dec 2026 13:05:42 GMT  
-		Size: 234.5 MB (234542054 bytes)  
+	-	`sha256:b11e11d73e1c3ced2de901ec51b51298087c092c20ab3ea78dcda0292bcc0ee5`  
+		Last Modified: Tue, 08 Dec 2026 22:10:46 GMT  
+		Size: 234.5 MB (234543879 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fefe8ace38c7203bc38b9c42143f62a2b2647c44966781b69c5a43600dcebe69`  
-		Last Modified: Wed, 02 Dec 2026 13:05:36 GMT  
-		Size: 251.0 B  
+	-	`sha256:773340544ab989bd619ae8afbefccad18bbf8d786d847267b12744f9d2585024`  
+		Last Modified: Tue, 08 Dec 2026 22:10:42 GMT  
+		Size: 249.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5333a66e4ec14ece127b466c72f2bf916ba1136f065f5c0aa024353d3ab343b9`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 13.6 MB (13566880 bytes)  
+	-	`sha256:79caae76d5ef4e6810a418f3b7cbaf23d310114f9fc7775f038f1179a950dd18`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 13.6 MB (13584388 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d4fbb778f6a6e08c387a0d116adbaa9b3faba2d33b2b7c35d337145f0bff4ce`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 1.3 KB (1271 bytes)  
+	-	`sha256:65629bc22ce6f0a56ce323459ad82b525b66435fa131cd905e85b88b19f40cb6`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 1.3 KB (1267 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1b2b577ba5a6f91d3d2538af9cbb609c8fcdebfd6697015ea4707a98833345a`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 1.2 KB (1174 bytes)  
+	-	`sha256:a093c47aa6f219037d04328235bc92b28b3b2a0e568d43810f376f3f6b7f8610`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 1.2 KB (1170 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43058d70714ccfb0045822147ff8a5527d8f173da45681e11a4ed6ce37f7ed99`  
-		Last Modified: Wed, 02 Dec 2026 13:07:37 GMT  
-		Size: 974.0 B  
+	-	`sha256:9f4293f64aac21a520cb92b0bb1ffb160d6b51bb96446b586a10692690783e3f`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 972.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:3.12.12-postgres` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:78d7c9f13a70698c7c3f18d9043ef45f24a990984d9eda6f0f4cd866620e1d9e
+$ docker pull geonetwork@sha256:039e6f86d8cdd3e9000ecd5336c258402a188b7b52749f20f1bf52a3f3960b4d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.9 MB (7897227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4db4abd2b92dc60e3507ba39455ff92f11669b5e1452f10a63b5759261f0df24`
+-	Image ID: `sha256:6e93482b112dc004c4c08ae7b084bb3a7bc22edb73af556e1a63d7048e7c9b55`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:befca7eb8c4631b4ecdeaf29331b6c3d30305dbcf71340a48ab1e9cf6c6a8347`  
-		Last Modified: Wed, 02 Dec 2026 13:07:36 GMT  
+	-	`sha256:080d2b3d7918705515d80df99a44df439018202137e7d8b9ba4139a19238026f`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 7.9 MB (7873553 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e46a8791ddce594e021d54d5595f5fc65fa6a745256ea0723107c3b3b49065b8`  
-		Last Modified: Wed, 02 Dec 2026 13:07:36 GMT  
+	-	`sha256:35f65eb4a0138240c8ab3b5a15c7ef6b5b81cbd5b7f289329c08a5f85eb5ab3a`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 23.7 KB (23674 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:3.12.12-postgres` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:e2fece135e38fecf2dae8da8647bb721fd4eb916f2d494da39fa36f48772487e
+$ docker pull geonetwork@sha256:182d88ea0b72e5e3dbe970b6a6bdf60015c4c4d669483ef2aa4f68b1af10db0b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **378.7 MB (378714952 bytes)**  
+-	Total Size: **399.2 MB (399176025 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:50db805c259a73c7893e4fd1c5f61b95a85f85cc1cc3b487126a4bd4112f15b3`
+-	Image ID: `sha256:4089ac75a6acf87ac645bd9612e685bd1d2d5fef32759fcfb3c9b44f086d7e7b`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -4679,67 +4679,67 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:56 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:56 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:54:06 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:54:41 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 21:54:42 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV DATA_DIR=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -Xms512m -Xmx2024m -XX:NewSize=512m -XX:MaxNewSize=1024m -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_VERSION=3.12.12
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 ENV GN_DOWNLOAD_MD5=c9d2a15f5cecbd31fa6697c3f52f0180
-# Wed, 02 Dec 2026 10:07:23 GMT
+# Tue, 08 Dec 2026 22:04:43 GMT
 WORKDIR /usr/local/tomcat/webapps
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 RUN apt-get update &&      apt-get install -y --no-install-recommends           unzip           curl &&     rm -rf /var/lib/apt/lists/* &&      curl -fSL -o $GN_FILE      https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download &&      echo "${GN_DOWNLOAD_MD5} *${GN_FILE}" | md5sum -c &&      mkdir -p geonetwork &&      unzip -e $GN_FILE -d geonetwork &&      rm $GN_FILE # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 11:15:38 GMT
+# Tue, 08 Dec 2026 22:05:24 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 RUN sed -i -e 's#<import resource="../config-db/${geonetwork.db.type:h2}.xml"/>#<!--<import resource="../config-db/${geonetwork.db.type:h2}.xml"/-->#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" && sed -i -e 's#<!--<import resource="../config-db/postgres.xml"/>-->#<import resource="../config-db/postgres.xml"/>#g' "${CATALINA_HOME}/webapps/geonetwork/WEB-INF/config-node/srv.xml" # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 COPY ./jdbc.properties /usr/local/tomcat/webapps/geonetwork/WEB-INF/config-db/jdbc.properties # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 COPY ./docker-entrypoint.sh /entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 12:08:56 GMT
+# Tue, 08 Dec 2026 22:18:03 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -4768,17 +4768,17 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Wed, 02 Dec 2026 05:09:08 GMT  
 		Size: 2.5 KB (2485 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f40f6b5eb413f202421ee728191a07623e7f16c337371de2a84bc9e4be11dc1`  
-		Last Modified: Wed, 02 Dec 2026 06:28:35 GMT  
+	-	`sha256:f672b321e6236559ed6676fa974212b4f736fd166378fc1bc359669b54f7441f`  
+		Last Modified: Tue, 08 Dec 2026 21:54:56 GMT  
 		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aea067694e4abe146b38c53fb65dc6db617adc36824753b76c0309010441f8c7`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.4 MB (14401824 bytes)  
+	-	`sha256:0233ad24392350fabace195640b0a75a86aaf2360dccb4cc60771c687d4a2223`  
+		Last Modified: Tue, 08 Dec 2026 21:54:57 GMT  
+		Size: 34.9 MB (34854457 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -4788,56 +4788,56 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e75779862f1b635747086a195452358ea93a30fb178b649e5b89e6a27b1e7c4`  
-		Last Modified: Wed, 02 Dec 2026 11:16:07 GMT  
-		Size: 234.6 MB (234550680 bytes)  
+	-	`sha256:90247ca55146a037fa281defe9588bbd9ca954e6df60e5fdfbb47e1f2c9c5de4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:54 GMT  
+		Size: 234.6 MB (234552552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c9a9dc605a6f0c53da5df27560036a0baeb7de57e767f26138c5f73b065be45`  
-		Last Modified: Wed, 02 Dec 2026 11:16:02 GMT  
+	-	`sha256:82291a2fde93ab37183f8c33a5f17db46161a5bf4f95303d9476b23ea9cc47b4`  
+		Last Modified: Tue, 08 Dec 2026 22:05:49 GMT  
 		Size: 250.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aff15555f95e4753f563e8564531bf3f5462f3fc6c6e4beaa28278cecf06e1a1`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 14.4 MB (14358399 bytes)  
+	-	`sha256:da2b279203649fc8c92a0c7e231209bb3dda57f2337dfa2b6138f5b3bc4d016a`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 14.4 MB (14364971 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c3919782dc431cc04ac559de779819234c3278cca2b1bedc9dd8ecc8684cde22`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 1.3 KB (1272 bytes)  
+	-	`sha256:e98ef89d43bbbc1ad41a8d51f2f4499df5d5f97783278fb185ca75090c55325f`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 1.3 KB (1270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:87a23d25536897851357c6bcdd9d766bf74b40b7682ed0f7db8c27a1b23a3a77`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 1.2 KB (1173 bytes)  
+	-	`sha256:0dabff9f57d55f987b20f8d0a643370395afc62806fbbedfded803445feb195e`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 1.2 KB (1172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0391ef6cdf8d8c4ddad95965afce9ea6c4d04c10336b95d9902d09f733567990`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
-		Size: 972.0 B  
+	-	`sha256:6904aaebb3687c3356379f84ba292f3768488315c93854f5f233ca228a26b7db`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
+		Size: 971.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:3.12.12-postgres` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:feaf1063d7a2934ff6f87b6f82052e564f70902bcf0c9880e0c9e6fab51763a4
+$ docker pull geonetwork@sha256:66c650ff7fa0692e32cfd0b89c8bc518145f13d5562220e9296e0ebcbf9f9675
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.9 MB (7901726 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cd9b6b4ff1deaca18a03dce0ca7c47f6142ae97a9ac84e5ecb75b74a7de33139`
+-	Image ID: `sha256:07f60d1738012a5f97b03f2426e83b330846d59de55a31b8f55c0111e35f9cae`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf7bcdfe8cb1601b93af483a257e72746f929d319a9292daf48d8abd66a521a7`  
-		Last Modified: Wed, 02 Dec 2026 12:09:15 GMT  
+	-	`sha256:293f37b89f987ff31f0315779ee3574c20f06fdb1114d2b800599b81b53467c9`  
+		Last Modified: Tue, 08 Dec 2026 22:18:22 GMT  
 		Size: 7.9 MB (7878030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e8525759d1b54a6b7df5ca2d5b1dbdce9e68b2c29776e049353c3a5099e7bbcc`  
-		Last Modified: Wed, 02 Dec 2026 12:09:14 GMT  
+	-	`sha256:44d024bb21599a9f059ee5585c79d8c0531d704648e3512344082aacafd83020`  
+		Last Modified: Tue, 08 Dec 2026 22:18:21 GMT  
 		Size: 23.7 KB (23696 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5064,7 +5064,7 @@ $ docker pull geonetwork@sha256:2ee9e01544ba10ea606f49fcfb82193bd213843aa0bd634b
 ## `geonetwork:4`
 
 ```console
-$ docker pull geonetwork@sha256:9563a68dbb55507867b6f8d85c1604518e4a7de3503bb4f042b01b470597718a
+$ docker pull geonetwork@sha256:3cdaaf077979795a863e673ec2cc097f0e420fc3eb9f832e79df38706abee0dc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5083,13 +5083,13 @@ $ docker pull geonetwork@sha256:9563a68dbb55507867b6f8d85c1604518e4a7de3503bb4f0
 ### `geonetwork:4` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:1d3cd3289b505e0585e76dc16a77db6234056d0292a6e269f7647114987a571e
+$ docker pull geonetwork@sha256:091b8bbeabe6942e9ef22dc6e1aaec8dbfc7ca33b2c2c8b0f48cbffe601b8afc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **382.4 MB (382400580 bytes)**  
+-	Total Size: **399.4 MB (399428002 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a60e18cc6ecbe25e5d8bcbcf1eebeaff3e963c020ca0d27a7266614022cff193`
+-	Image ID: `sha256:72074e7be17ec400cb520af88141ffd17583640d21d3734a1b56424bdf351084`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -5122,65 +5122,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:39 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:15 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:15 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:56:20 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:56:20 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -5205,81 +5205,81 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:50 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a97a01b19020e9002fc15c11ec766b0e0477ab6523d46d7540f0f1707c4f599`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
+	-	`sha256:e901eb509888debfb18888e4c2fa3277d0ab7cc9ba51dc70496609ed1001e4b1`  
+		Last Modified: Tue, 08 Dec 2026 21:56:41 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbe761a77180b01a43e3fa03ac097d1d1caaeb795d071ababa4b96155898570c`  
-		Last Modified: Wed, 02 Dec 2026 07:15:28 GMT  
-		Size: 14.2 MB (14157811 bytes)  
+	-	`sha256:3678feb873d3e7cbcf0e4f3f96fed8a785320a5e5d38dce69591d6e5e7153537`  
+		Last Modified: Tue, 08 Dec 2026 21:56:42 GMT  
+		Size: 14.2 MB (14241197 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ab034b8861dfda51c40c7a5d4871ce531e314317ae228214fb977baf0eb3b21`  
-		Last Modified: Wed, 02 Dec 2026 07:15:28 GMT  
-		Size: 225.3 KB (225314 bytes)  
+	-	`sha256:60531aeff0c097a3e728c2722860ca5c3ec19434255a0595f2d72d8fe48657d8`  
+		Last Modified: Tue, 08 Dec 2026 21:56:42 GMT  
+		Size: 17.2 MB (17168093 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:90939bc2a862856f80c9591883c6d6587b7268cef13e535ce26c547c63480080`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 239.7 KB (239719 bytes)  
+	-	`sha256:23cb59b6d2f3ab2bc32d85dc246dbeb494f1c4abf7e18cdf65293e600a8f358b`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 241.0 KB (240971 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8cf8f085e4a0c84a70f21e71d2750f873b6ccff03418bacf1b02e59e70fb059`  
-		Last Modified: Wed, 02 Dec 2026 08:36:00 GMT  
-		Size: 271.3 MB (271250142 bytes)  
+	-	`sha256:4a2f38bcaf8b2981d8958cca2e4277589d71ac2788438873dde9a593ba41a523`  
+		Last Modified: Tue, 08 Dec 2026 22:03:39 GMT  
+		Size: 271.3 MB (271250152 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94c0f0c70a5c2d8757961dddeeea1730aabc1f301b205f79edddec10d880406`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 318.0 B  
+	-	`sha256:0be116fad86c1f468c88e6a8aa0d70960f1b520844a13d197360f85b6ffaabe0`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 319.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d16e99bd1de855d1d60d6e9a87a66a3734c4bc97905ec5abeafeb77800597f04`  
-		Last Modified: Wed, 02 Dec 2026 08:35:55 GMT  
-		Size: 3.0 KB (3011 bytes)  
+	-	`sha256:89848f7bf86fb0c73522c49b8cdc21d4651d0ccfa0917a47801d4cac76076655`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 3.0 KB (3006 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d043105f62edda57dbe0f5c6354696c13dc2942bb75d4859368e4ae1dba7816`  
-		Last Modified: Wed, 02 Dec 2026 08:35:56 GMT  
-		Size: 698.0 B  
+	-	`sha256:cdb28441b6ba4c00c225a35f9961017348778d36147028dff4480dfdf2b306ed`  
+		Last Modified: Tue, 08 Dec 2026 22:03:35 GMT  
+		Size: 697.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:74857f8c2632c9f8e83cb17258354265c77500661a482e54eafffc644710de1d
+$ docker pull geonetwork@sha256:df06c4820b100e637f4e0db0ec1d37b90dd0e14740c86061a77373c05740de99
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4106038 bytes)**  
+-	Total Size: **4.1 MB (4106050 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a339aa3552135f3a1aed84b2279d6ed5a35836f4afb569766afc5dc588091ce8`
+-	Image ID: `sha256:58b87f6641e1bb03dd864dfea66865d8fd357d18bb5309dfe1dd9bdabdb16811`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8fcdf428812a0d09ddfb8b6986328ce381e01ee89f02c736f8745d57cff22d61`  
-		Last Modified: Wed, 02 Dec 2026 08:35:55 GMT  
+	-	`sha256:1050be782e89539946a3cf4a424c5073fc0bbcb0ec600c232fe1cfd319e7ca17`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
 		Size: 4.1 MB (4080480 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebc99d175c4f44be0f102653ec461ec2a6f131741b742c5e814254dc65334149`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 25.6 KB (25558 bytes)  
+	-	`sha256:51c42ef67f0e2aea42d1fd8d0ad8896f98dd4bb3b2b6ca7e0b87b8be08ae2590`  
+		Last Modified: Tue, 08 Dec 2026 22:03:33 GMT  
+		Size: 25.6 KB (25570 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:132c12160e64c576cca90b7e1a2da790dd5fda4a88789735de7929a80c3341ae
+$ docker pull geonetwork@sha256:791f36c07539f80377b12c7337e53cfb399968a78db256b2f7c0d00b0cdfb4d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **376.2 MB (376241897 bytes)**  
+-	Total Size: **392.2 MB (392178284 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55b60c664e79a10567b77d5cb5686e5a7ad9ac3fc408f9228b3c732edd54ef18`
+-	Image ID: `sha256:26f64517f0df618401b32f4e88229752ca9ea116928c97ac85f3250300edced6`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -5312,65 +5312,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:07:49 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 08:10:43 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 08:10:43 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:08:58 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:08:59 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 08:10:47 GMT
+# Tue, 08 Dec 2026 22:09:16 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:45:59 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -5395,81 +5395,81 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:08:00 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be254644e3fa04c274cada99f9152a82d71eec6e87040cda52351b03010f441b`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 137.0 B  
+	-	`sha256:2afc478c2d47f7188c646ec3cbbafb4861cd15bf41b0a2bb175750ee1400a5dc`  
+		Last Modified: Tue, 08 Dec 2026 22:09:26 GMT  
+		Size: 136.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27d4c15e20122cbc9487b997311957279412435e0eb55f56bd3f34bcbb9174bf`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 14.1 MB (14093085 bytes)  
+	-	`sha256:22616030094f4e810ec1e7af26cc1a05ab90239c31197c236d89a2578b8f7d8c`  
+		Last Modified: Tue, 08 Dec 2026 22:09:27 GMT  
+		Size: 14.2 MB (14172882 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6d1b2eb43b9a9fdcc229a0c82b0e9ccdd27b6e914d48d2f9f7b5cb987d7ae5b`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 196.9 KB (196938 bytes)  
+	-	`sha256:ddc62b3f4508f2d02708885aad277deaa80e073616230830541d3e84d882f719`  
+		Last Modified: Tue, 08 Dec 2026 22:09:27 GMT  
+		Size: 16.1 MB (16052258 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9486215b1b844c448b13f12b545580c661a8933003f4b233148d268fc971aa76`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 226.9 KB (226907 bytes)  
+	-	`sha256:be29631efc26dfe657954fa68d227dc2849964ae477c335655abfe7cf1214c4c`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 228.2 KB (228168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f8e2b2d8c6d1af3dd8a1f3b5b76324e41cd381b9dd7f4cbd853a25f792f20c5b`  
-		Last Modified: Wed, 02 Dec 2026 09:46:32 GMT  
-		Size: 271.3 MB (271250142 bytes)  
+	-	`sha256:639e33c5317fed2ffb0d3573b4473977ea55e4a65c1da2d9292f55b3b6f04b8c`  
+		Last Modified: Tue, 08 Dec 2026 22:46:31 GMT  
+		Size: 271.3 MB (271250152 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:541e65c65ead24f5a742fcc2aef46fbbee3afe6300cad5cb84c907c0aa9350d4`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 317.0 B  
+	-	`sha256:33a98e66b0483e19ae4fa4edd6db6383a1b7af6083da027ee1c5e93368338b6e`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 319.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bda78e064d638585f8a3ec7b1c5e968c629fa7deca9fca5d3eb3d8cc4a09e54c`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 3.0 KB (3012 bytes)  
+	-	`sha256:6850fd027e5a016b37994817b9c091b9112137a0e78154cfd95ccf8acdae8fc4`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 3.0 KB (3010 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f941d4aa30a50d0f8bd251b2004842bf2128414e921d342eebaf7eef2528fd42`  
-		Last Modified: Wed, 02 Dec 2026 09:46:28 GMT  
+	-	`sha256:c6b8aa31fab3f9a3df518b9fe27e9bdc4fc6c358d5c538f0899061b41ac91305`  
+		Last Modified: Tue, 08 Dec 2026 22:46:25 GMT  
 		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:881818231b46c34c6b15114d8a49eb8362ef83d6850cc5a6defd05d8c706da82
+$ docker pull geonetwork@sha256:e781816546ff29041621d2ced06d86a29c67d367c4bc780233554fe9504e0d84
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4109734 bytes)**  
+-	Total Size: **4.1 MB (4109746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffb95f7ec900a453d19074b296695f5cc4cb163dd0c60308c5bbd911f8967918`
+-	Image ID: `sha256:68b82513bc44d6a31dc1fc3414cc2332a9c5a7e40b4564fcae403d3d800d29cb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e4b8e5433e4c6fdcd77082b35f2dfa2c50831a85ba68c9155061a198af296ee4`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
+	-	`sha256:781c3023da8d543c5e652af6fe97ec9bcb6fd950644ba740b1e188bfbbec27cd`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 4.1 MB (4084083 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:245515c618b94f56ddec60e44cc933d84964446d623ead187d90d12efff0b283`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 25.7 KB (25651 bytes)  
+	-	`sha256:d5d7cbcbc352611ee23aa2ebd40c8dfbf667e3cb35dd25d7b8bf1743edfb10ae`  
+		Last Modified: Tue, 08 Dec 2026 22:46:23 GMT  
+		Size: 25.7 KB (25663 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:155bc776e2ba789439c859e4b6c70c06faaf1f51b2edff964f635b7a71723299
+$ docker pull geonetwork@sha256:8826caf81a7ddf902ea87297c8b31ecb808e1db2bdadffea65be711248bc24c5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **379.8 MB (379775377 bytes)**  
+-	Total Size: **396.5 MB (396474593 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fa5fff8fd21dabb50295bb26f534fa61ed1184d48cbb75e1b1e74b5a1d12851c`
+-	Image ID: `sha256:4d842aa8da25c01cbd382605530b5b06e1aad1251ceb73558807bb7268cd0829`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -5502,65 +5502,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:39 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:13 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:13 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:14 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:03:42 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:03:42 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:54 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -5585,69 +5585,69 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:50 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78abe9197dd7c088afb626f3981184fe5861f32c3ca5bfb8f0dfa9641a4b2c0a`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
+	-	`sha256:530ff1442e4cbe69d9a6228d257e5990ba8d16d1eda949597f6cff14427fa3a8`  
+		Last Modified: Tue, 08 Dec 2026 22:04:04 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ef5b56efd8734700f723b480d9f3aed3dcc71f301d8b311605f9f5467fb3ef7`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
-		Size: 14.2 MB (14167554 bytes)  
+	-	`sha256:14c79bd3451e3d92dc453a1c051d16660b80e8686e32e0e812dc37bed0a4ae1c`  
+		Last Modified: Tue, 08 Dec 2026 22:04:05 GMT  
+		Size: 14.2 MB (14248095 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cb5722ba9f4223353bab1d80a2fe638506483bdd71c471fc0911c432f0ca556`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
-		Size: 225.9 KB (225944 bytes)  
+	-	`sha256:b035a02a8ef566b6aca8daac783b7d78c999729ce816b123d19b9d1432a91d2e`  
+		Last Modified: Tue, 08 Dec 2026 22:04:05 GMT  
+		Size: 16.8 MB (16843260 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56f4d22daf1e20dfe0118c257563e50e6442bb8b608fa5263b7097233f870ce8`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 239.0 KB (238984 bytes)  
+	-	`sha256:32ab017beb62bf1a7f6750c6cdd5e16c5c8fe7692645a297c07eec8468bb4ace`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
+		Size: 240.4 KB (240405 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d96b8a58dbd0f449715ecd5888295d622fa41446b17d50995799a50c83643960`  
-		Last Modified: Wed, 02 Dec 2026 08:41:28 GMT  
-		Size: 271.3 MB (271250152 bytes)  
+	-	`sha256:47a284a7a5692b39ba1ad1bdd0c1d4a42c1f9d1880de3104486207af2af7536f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:21 GMT  
+		Size: 271.3 MB (271250092 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:142870a9f6bedcf45d1e348c55d1fd7aae8913dd34a5fff92d330fdb702a1252`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
+	-	`sha256:d145ca1f5e28012578eea87661432eb750058b7a6de30b945c0cb2db6460abce`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
 		Size: 318.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c755f97dc9a43fa250cff14e62e54f5ab6278790f7e66263568a154df487dee6`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 3.0 KB (3008 bytes)  
+	-	`sha256:fed57c48f7bebc4d827ed6ad4a6dc7f3146e8d9260e869f83fe59b35184bea2c`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
+		Size: 3.0 KB (3007 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:99c6a8bddeefa8741c0feb5c8e85313272226884fed460932a988c8564aba780`  
-		Last Modified: Wed, 02 Dec 2026 08:41:24 GMT  
-		Size: 700.0 B  
+	-	`sha256:b6abf9dbf6f01f8d2b52b5edc1af7d27b842f83632c790ea0e125a3dc7524f90`  
+		Last Modified: Tue, 08 Dec 2026 22:19:17 GMT  
+		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:8cbb8b215f87e83f93eda3fd85a4dbb31287555060c4f1a798013d8d7b41399b
+$ docker pull geonetwork@sha256:b46d1c39b905c585030c1870e77ddbb094d01e1afa2141c1754c68e42698a7aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4107247 bytes)**  
+-	Total Size: **4.1 MB (4107259 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f9251edd2af3e8b9e5f868833ea338c1421f8a2393aa3e17f80d55af85b7107f`
+-	Image ID: `sha256:823c6c3ff11e02d3b4588140603677c91935f616dccbbe2302a1acb6941acd0b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8b90e30de5be95937a2b46b3f28e556348e6e83e0f7c16447fae0960ff4c8e63`  
-		Last Modified: Wed, 02 Dec 2026 08:41:23 GMT  
+	-	`sha256:1b5e8692590c64c409781b89a11e89fa5cc95151665b651b759b058a7c4c5537`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
 		Size: 4.1 MB (4081570 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b14b428b5982e58ae209ad439f67ac1532ad0edb365b3041050d912137f5a422`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 25.7 KB (25677 bytes)  
+	-	`sha256:31864c611142820bb312a272a7de34d2d9df8b8988d720dda44f0bfb30055188`  
+		Last Modified: Tue, 08 Dec 2026 22:19:15 GMT  
+		Size: 25.7 KB (25689 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4` - linux; ppc64le
@@ -5843,13 +5843,13 @@ $ docker pull geonetwork@sha256:039446090140d7c043ddd85dcc066198be755fb506d1cc4e
 ### `geonetwork:4` - linux; s390x
 
 ```console
-$ docker pull geonetwork@sha256:5a98437a648b72e3b4bce3b2c7c46b58c62ceb30a2a1cfb6215ff7d8d3b00ad4
+$ docker pull geonetwork@sha256:8c9596c37986df561c5ead122bca98373256d518d2e9739b4e7c6ea51db905f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **376.6 MB (376574811 bytes)**  
+-	Total Size: **392.5 MB (392509916 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:37f2949e9910024b4b3e95df376823b89b9a10ca355433bad69b97efeb22c956`
+-	Image ID: `sha256:ef88a9d455ca6b380fdb12a5b31860839d78c95ce632114a88bfe48b8b8166c1`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -5897,50 +5897,50 @@ ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
 # Wed, 02 Dec 2026 06:28:20 GMT
 ENV TOMCAT_MAJOR=9
 # Wed, 02 Dec 2026 06:28:20 GMT
-ENV TOMCAT_VERSION=9.0.124
+ENV TOMCAT_VERSION=9.0.125
 # Wed, 02 Dec 2026 06:28:20 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:20 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:06:36 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 06:28:23 GMT
+# Tue, 08 Dec 2026 22:06:48 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:36:59 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -5973,67 +5973,67 @@ VOLUME [/catalogue-data]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4da3557b1f35e8356a725f999c1e7468bfc557cc6983ee36dfb61e5438fc9b4c`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.2 MB (14166844 bytes)  
+	-	`sha256:d2ca5957d4280715d3aa112085ccdaa57757afa9d51377a1f365d3f7a1c474f4`  
+		Last Modified: Tue, 08 Dec 2026 22:07:07 GMT  
+		Size: 14.2 MB (14246795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7579d347fda3a210b11b753db6383afd1b98a88f3aca91f6e106d1f28063060`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 233.4 KB (233358 bytes)  
+	-	`sha256:2875ec965be2f4a190cf104c111cd44641414154c807bbe10324cc8b320b2729`  
+		Last Modified: Tue, 08 Dec 2026 22:07:07 GMT  
+		Size: 16.1 MB (16087202 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6296c6aa6830071803076877dc09b79318ea0b1ff8eb6fc2cbb3f1005607a420`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 250.9 KB (250862 bytes)  
+	-	`sha256:15c90b6d7d05c1f086443ecf6ec0c466e57ccbd459f9d323fdf0829710601b6e`  
+		Last Modified: Tue, 08 Dec 2026 22:37:51 GMT  
+		Size: 252.2 KB (252163 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b0c9056a5f3b00abb24ada0a4fbb15825bbe44c5d882389a012a90091809635f`  
-		Last Modified: Wed, 02 Dec 2026 07:44:53 GMT  
-		Size: 271.3 MB (271250130 bytes)  
+	-	`sha256:3e7ff004c8b9b819c1196f49958fc917435b342fd209240ffa7bc754e1081ab8`  
+		Last Modified: Tue, 08 Dec 2026 22:37:54 GMT  
+		Size: 271.3 MB (271250134 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b8a91c0c73a718957752d7b2663c27763720533156f22f1fd4237071e7c1b90`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 318.0 B  
+	-	`sha256:b9faba2a78cba720278516de8b27a3e304aaea6db22cf8e0f74f3aeee795bcec`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 321.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7580adf8e347f86db7dcba8580bf891702e1f2085c81ccadc7b69ea3288b2e14`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 3.0 KB (3012 bytes)  
+	-	`sha256:f7beca5eaf4ff89905f3f1ac725e698a05047a854a1c57f4919d9be0b938fbbc`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 3.0 KB (3014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9862fe509035362a9fa3f43e093561ede34c0955314fbed99c8dd5a7dd3def76`  
-		Last Modified: Wed, 02 Dec 2026 07:44:49 GMT  
+	-	`sha256:a84cefd024b4d60ad67e7355067d06916636f2a21286a73810652a29dcee1527`  
+		Last Modified: Tue, 08 Dec 2026 22:37:51 GMT  
 		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:333ff384a92d36db75d2acab14c85cbd5083676cc575ced1476d315dffaab7de
+$ docker pull geonetwork@sha256:365d86c4dc05f28f46d84f90fb4340a48f3a794d1c22b9b092f622bea0d6bf0d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4106997 bytes)**  
+-	Total Size: **4.1 MB (4107005 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3363462b52fa521360c02c668ceef66a695485b4e397d4c50f2717e9eb64e9f7`
+-	Image ID: `sha256:271ec2ddab8bcd5e2071b57ec3dd516a2d77b2d950752a0a767498a11f6fb3c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1c388d4bfe4fba12c385bd627311c784a535ca4524d9b0684e96d5e9a452f9ce`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 4.1 MB (4081439 bytes)  
+	-	`sha256:2458f59d589c7cdcb7395acb434d6267ce5a8b42536f127345dcfcf820cc9e24`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 4.1 MB (4081435 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:25f276a847374e5964f8f037a371e603ff3e6b553c1e3a2611fb989273dd5304`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 25.6 KB (25558 bytes)  
+	-	`sha256:37e9c96d2a3e71fe50c819b59eece3b4ad1669ce6a1ef335b647d22882bf5e8d`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 25.6 KB (25570 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `geonetwork:4.2`
 
 ```console
-$ docker pull geonetwork@sha256:27fb4669ca71965765b5b03b99901414e53e51984fdbf031beddfcf37b71959c
+$ docker pull geonetwork@sha256:0730dee9405afd2a6d67796cb69198805fd7e0becf075c734d7c45d6ad2e171e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6050,13 +6050,13 @@ $ docker pull geonetwork@sha256:27fb4669ca71965765b5b03b99901414e53e51984fdbf031
 ### `geonetwork:4.2` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:c6182296bb712bc2bdd98800f2fcdccab7234738f63976485f7b8d9051d66963
+$ docker pull geonetwork@sha256:5d4b7e99ce5a3cd4b94e99cffce3e6d107c4d77906c41d099d7fa6759acf7d24
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **379.3 MB (379324838 bytes)**  
+-	Total Size: **396.4 MB (396353394 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2417f0833d3eef6b1ee193e5f07ba355f5c6a54b12b3e8153bd15cabfbb6eb26`
+-	Image ID: `sha256:a8faef776ce1390cd0caff17b9a9601bb2a208abd60d432acffe42251cb6261b`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -6089,59 +6089,59 @@ RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:22 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:17 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:17 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:56:28 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:56:29 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:40 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:41 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:41 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:41 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:41 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom         -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC         -Dgeonetwork.resources.dir=/catalogue-data/resources         -Dgeonetwork.data.dir=/catalogue-data         -Dgeonetwork.codeList.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/codelist         -Dgeonetwork.schema.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/schema_plugins
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /usr/local/tomcat/webapps/geonetwork # buildkit
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV GN_VERSION=4.2.18
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV GN_DOWNLOAD_SHA256=4c846214fafcc681603a3c65b2248cce60f3283a74bd6a0e0aa2a216dacd87d3
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 RUN set -eux;     cd /usr/local/tomcat/webapps/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";     echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -6166,77 +6166,77 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:33 GMT  
 		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c9f1d6b565c874bc279e1df1fbe18d4aa1c6af58b19cb60052acccc425fc595c`  
-		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
+	-	`sha256:08a54c0f2d1d0b1de339cb0ef246a5311654890a02396344d73f59461f0c7785`  
+		Last Modified: Tue, 08 Dec 2026 21:56:50 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe49fbaa7365fccbf56936d3f7df2a375ad8313a422ae3c1f8d7cf669ae33258`  
-		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
-		Size: 14.2 MB (14156933 bytes)  
+	-	`sha256:ff211c4254e6752a6c4298069259f1ea27ef7051420c87a94a9937f819cff943`  
+		Last Modified: Tue, 08 Dec 2026 21:56:51 GMT  
+		Size: 14.2 MB (14241471 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fac59e77d334289a424df50515a71e69a336a42ba90c92372722325f6b1d1eb6`  
-		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
-		Size: 225.4 KB (225441 bytes)  
+	-	`sha256:91e5b0f0185ed10676a83ef2113aa86cefa5fca50a1d8c5c17de183a15ac88ad`  
+		Last Modified: Tue, 08 Dec 2026 21:56:51 GMT  
+		Size: 17.2 MB (17168204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6aa42094be213b5d3906884204f2a8ae959afb281c4335c7ec132979ad700372`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 239.7 KB (239657 bytes)  
+	-	`sha256:e34a8207ae731fe79fcda34088a9dac5232dd2468f6b764280227219632193ee`  
+		Last Modified: Tue, 08 Dec 2026 22:02:42 GMT  
+		Size: 240.9 KB (240921 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20f16af69b9104f607702cb56e9495e5da327811f7779783ecff4195d279a4f2`  
-		Last Modified: Wed, 02 Dec 2026 13:10:23 GMT  
-		Size: 273.2 MB (273181276 bytes)  
+	-	`sha256:502a17ab27149dbb5aebb03511c9a111b1368c0cf7133435420ecf5576b5bf79`  
+		Last Modified: Tue, 08 Dec 2026 22:02:48 GMT  
+		Size: 273.2 MB (273181275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db91e569b9c444953f012e0f8049efba3630b0424fcb21b26f7b533b8a8a4745`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 1.5 KB (1504 bytes)  
+	-	`sha256:4628731450591c3ef5fd1400fd7783a66890982667a80715deda53cc410a71e8`  
+		Last Modified: Tue, 08 Dec 2026 22:02:42 GMT  
+		Size: 1.5 KB (1495 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6246aa59caefc3faa456c0cb48868e781f32f1f3a7ec0a0323e6a05fb8d50bfa`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 998.0 B  
+	-	`sha256:68fd9b482869933cbb781b643e235bee5b9d5160fb5355438a8a47a379f3507d`  
+		Last Modified: Tue, 08 Dec 2026 22:02:43 GMT  
+		Size: 999.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.2` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:e4b9947d0d84e749cf08c91e84655930bb98870dbf0dafaae6dd0fbd0655262b
+$ docker pull geonetwork@sha256:a7aba01f0f1d2915ae5087647214fee45eda4997c8f11b77536920600297c62c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4189016 bytes)**  
+-	Total Size: **4.2 MB (4189022 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ce692dee4365fff8d1354b3256e1dd65c47fb8e8ec7020ec71364798f1f42420`
+-	Image ID: `sha256:25ec81daa39f6b3eaf20c9ef5820f6dc912394e78065a3aee0c61950e5d72b5a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2d8050edb63eb8fbd3a7ee940073b48e1cc707134f75feb3ce10ea458263b7da`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 4.2 MB (4167211 bytes)  
+	-	`sha256:663aaa5ea7e3d8e07bedff25a8ffebf2f82091027be27d80978378637ae05648`  
+		Last Modified: Tue, 08 Dec 2026 22:02:42 GMT  
+		Size: 4.2 MB (4167207 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7739ab1d807f6bbb4394a7cf91bf9262fb8eaf3cd0d8c160f0b3ee38e19cbab2`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 21.8 KB (21805 bytes)  
+	-	`sha256:32b63c154f81dc37a620806394a6e37afb44a2230f396ee1c75ac3a49a16e5e0`  
+		Last Modified: Tue, 08 Dec 2026 22:02:42 GMT  
+		Size: 21.8 KB (21815 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.2` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:b201d855e274206e7cb8f85bef4b59cb61bde8f8da623abcec5d89a17177a6af
+$ docker pull geonetwork@sha256:0e29a05d011e2ad38360902f6a5cecdc90d8211f17613f701c3ab124b7a99592
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **372.4 MB (372403990 bytes)**  
+-	Total Size: **388.3 MB (388341289 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:491a539ef0dde2faf0b65bb65c80d2e5f17adc0154fd789ab5c8c4243dd3ebec`
+-	Image ID: `sha256:2c0ae73688aabd5a35d0fc07fb79782e897846f262f5cf74177d363abe8cf4bd`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -6269,59 +6269,59 @@ RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:05:59 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:14:21 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:14:21 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:09:35 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:09:35 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:47 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:49 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:49 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:49 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:49 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom         -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC         -Dgeonetwork.resources.dir=/catalogue-data/resources         -Dgeonetwork.data.dir=/catalogue-data         -Dgeonetwork.codeList.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/codelist         -Dgeonetwork.schema.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/schema_plugins
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /usr/local/tomcat/webapps/geonetwork # buildkit
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_VERSION=4.2.18
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_DOWNLOAD_SHA256=4c846214fafcc681603a3c65b2248cce60f3283a74bd6a0e0aa2a216dacd87d3
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 RUN set -eux;     cd /usr/local/tomcat/webapps/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";     echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -6346,77 +6346,77 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:06:09 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4448e8b7f0197ec501d6d0fc790d76d6829d120f6db61dec752629478df2d715`  
-		Last Modified: Wed, 02 Dec 2026 06:14:34 GMT  
-		Size: 138.0 B  
+	-	`sha256:1c56c58081c9348eef20d5c567690bdf1e1faf18bad7b84c957f34179f89b10a`  
+		Last Modified: Tue, 08 Dec 2026 22:09:58 GMT  
+		Size: 136.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fd57fb7da198a5074c14939fd0db0f2678b8162ed361bde49c8e4ee4ee88d57c`  
-		Last Modified: Wed, 02 Dec 2026 06:14:34 GMT  
-		Size: 14.1 MB (14091897 bytes)  
+	-	`sha256:73368d69737ccd0f46064905f30fc4003f7dfcb0f8c51d723371b92d58558ab0`  
+		Last Modified: Tue, 08 Dec 2026 22:09:59 GMT  
+		Size: 14.2 MB (14172749 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c6af2e875642808bbf0ded44d60cc39546615f5a0b5bc04a19226336112b41b`  
-		Last Modified: Wed, 02 Dec 2026 06:14:34 GMT  
-		Size: 197.1 KB (197121 bytes)  
+	-	`sha256:ccacbe0cd2e1d577a2e9056710435444fb84864b68e5794eb909232820b34fac`  
+		Last Modified: Tue, 08 Dec 2026 22:09:59 GMT  
+		Size: 16.1 MB (16052379 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b93ee6e94c330adb3ec83373a34ca884c172d8e80a3d03161604cd628d31d288`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
-		Size: 227.1 KB (227085 bytes)  
+	-	`sha256:c50245aefc6ef07b31835ea3e857267c509ec8e63bd1db2ab75be9d02f55f97e`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
+		Size: 228.3 KB (228314 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:555eb418877c8b1a1562f65aec281ae0ea2b01276189f369b5e0e63a0e1ec6ea`  
-		Last Modified: Wed, 02 Dec 2026 09:45:24 GMT  
-		Size: 273.2 MB (273181318 bytes)  
+	-	`sha256:caf43c85fd20811386e28be425da1f789d24e1086e5320a3f86efa7836f87a9a`  
+		Last Modified: Tue, 08 Dec 2026 22:47:15 GMT  
+		Size: 273.2 MB (273181279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c3b68f6fb6902c4b789833e90e9daef62ace436777679caaddc13bdf2d44a308`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
-		Size: 1.5 KB (1501 bytes)  
+	-	`sha256:498a5f88df04af6b87e6012263aa7010e0af5a36b572a39919da27b12ddc521c`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
+		Size: 1.5 KB (1502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d51c6ec7df29f84c483d37dbfee066f8ddbb3c3959cc519c8fa5d3dec5cd7df6`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
+	-	`sha256:a72e1d11a1c15dfebfe4054c64c5b93e3348b1eb77725911ecb7718ad0f411b0`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
 		Size: 998.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.2` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:2e42b18c75c3e05e73266ce26b19d5fdc0db04d27d069d443d6dd4f324aa1fc3
+$ docker pull geonetwork@sha256:7c4c10fc756497a6692753c34cae01bcf14f7a3d50d5692d63f2477d01d35cb1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4195084 bytes)**  
+-	Total Size: **4.2 MB (4195094 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e1996ec29118537617d5735a7ede593976bfefbf37af1b9e4538df6042725fd`
+-	Image ID: `sha256:d932119bf88e3be26dd1e76e1a3e0cda1e66adb6865abc31b85384ea81bcddb5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aa3f337ece390dbfdf9617b55dacfedf16f79461fef088070fc00be9c61cc3d2`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
+	-	`sha256:5c0e5ef0cafd3f60b87abacc591d1cf81edaf2cd16f6641b2e8df01fdf218062`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
 		Size: 4.2 MB (4173202 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6264764a5a50577d2a5110f90f677f89d99410ae9f37c41505f6b8c7cd6f753a`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
-		Size: 21.9 KB (21882 bytes)  
+	-	`sha256:40544bfd71bd0b99b4b7fe2b234585fb9978505516eb20700c9c77770ea833db`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
+		Size: 21.9 KB (21892 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.2` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:33fe6913d5dffd808dbce2e9a6f7b80cdf4bbeb538b52285bdfcf3fac92e3a2c
+$ docker pull geonetwork@sha256:56f94668c40cd49a250126c013ac7de80b43a6c11aa2e1d48f018c53f1d8f5a1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **377.4 MB (377368613 bytes)**  
+-	Total Size: **394.1 MB (394069096 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:183193aa11db53c7b9d7a8fcb0bdfbf09be0a0621b4f8c91550954f1ac0259a1`
+-	Image ID: `sha256:47d3158357d865e34278796b58a427498ce1fa00018532f6a7c2ded7d51d608e`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -6449,59 +6449,59 @@ RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:05 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:21 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:21 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:04:17 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:04:18 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:25 GMT
+# Tue, 08 Dec 2026 22:04:29 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:26 GMT
+# Tue, 08 Dec 2026 22:04:30 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:26 GMT
+# Tue, 08 Dec 2026 22:04:30 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:26 GMT
+# Tue, 08 Dec 2026 22:04:30 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:26 GMT
+# Tue, 08 Dec 2026 22:04:30 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom         -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC         -Dgeonetwork.resources.dir=/catalogue-data/resources         -Dgeonetwork.data.dir=/catalogue-data         -Dgeonetwork.codeList.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/codelist         -Dgeonetwork.schema.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/schema_plugins
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /usr/local/tomcat/webapps/geonetwork # buildkit
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_VERSION=4.2.18
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_DOWNLOAD_SHA256=4c846214fafcc681603a3c65b2248cce60f3283a74bd6a0e0aa2a216dacd87d3
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 RUN set -eux;     cd /usr/local/tomcat/webapps/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";     echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -6526,65 +6526,65 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:16 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c173959eda55af9dee2c6641df32a62a35a3d209eeb905d9e6f4324f22089067`  
-		Last Modified: Wed, 02 Dec 2026 07:15:34 GMT  
-		Size: 138.0 B  
+	-	`sha256:2417dad9416170a084db31c8ebbca3511c99fd7336a98e1019c6420cf52ae8de`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
+		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ecbd732366f3c6c84167e294436e3f950c15765e2d0393e211a7059764702534`  
-		Last Modified: Wed, 02 Dec 2026 07:15:35 GMT  
-		Size: 14.2 MB (14166165 bytes)  
+	-	`sha256:f3a9abaffaa0cdb6e3a7481345bb8fd958dc43b1ea512a1b62becc4ba1ea8179`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
+		Size: 14.2 MB (14247717 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f21f8649427488c861d8d9f6f42ca644790a6eda7186fd6fb5fd69539ae6ebe4`  
-		Last Modified: Wed, 02 Dec 2026 07:15:34 GMT  
-		Size: 225.6 KB (225593 bytes)  
+	-	`sha256:df25d5e28db83e04168df57aff4bd02fbcbdd429a872483eab784811fe0225c4`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
+		Size: 16.8 MB (16843175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cabc4146bf00a72a4865af5e7cfa9388aab0832db88ae356e9cea824acdedd8d`  
-		Last Modified: Wed, 02 Dec 2026 10:06:46 GMT  
-		Size: 238.9 KB (238925 bytes)  
+	-	`sha256:ff0488c4c600c8ba6560bb65b77ee85e562e8a32921187c73c7487a9d165c3f9`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 240.3 KB (240289 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07fa8687d36227acd560950d5c81917c20f82e00a8a05d8ea1693522084823a5`  
-		Last Modified: Wed, 02 Dec 2026 10:06:51 GMT  
-		Size: 273.2 MB (273181284 bytes)  
+	-	`sha256:9bf15b642688be68207d6ef352c3b6fce285df6aff24d2ab8c2fae5110f9124b`  
+		Last Modified: Tue, 08 Dec 2026 22:19:40 GMT  
+		Size: 273.2 MB (273181276 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:406ab80f8bb7209785cf599f955a898d8f6763ee8ee0f44587a25e602a1fd9e3`  
-		Last Modified: Wed, 02 Dec 2026 10:06:46 GMT  
-		Size: 1.5 KB (1502 bytes)  
+	-	`sha256:1e2eb9c1b51550618ae2c2a791ded65c6b82e6858ac724277a0ff0e3a8e1c78a`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 1.5 KB (1498 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:889370f3cf48b6ef68521c1eac2087591648a626a42a865ea68510b52ccb6e15`  
-		Last Modified: Wed, 02 Dec 2026 10:06:47 GMT  
-		Size: 998.0 B  
+	-	`sha256:23a0fabb9e178c7af89e5d8b54400882b26c2ed86d142dee505cc798c77e99c6`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 996.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.2` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:d20e9e75e9169d60c65bb5137b89d9293fb8086a9d9f742d952be4fea074f37c
+$ docker pull geonetwork@sha256:c12b3d170af0c850a8c3fe0cafe9657a180694db61d968f9f48158dd7a6a65d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4190251 bytes)**  
+-	Total Size: **4.2 MB (4190257 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a453027885ff2f03692223c8e0fc43b0318066ae0c213d81341e64b6ae0537f9`
+-	Image ID: `sha256:13ce913e1b9010ea03c9186b30378d0991fca2fc839c260a80e0a4d5b02220bf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e414083f3b8571570be382320e4c4bed7fec691e29139caaffe6612722ec8866`  
-		Last Modified: Wed, 02 Dec 2026 10:06:46 GMT  
-		Size: 4.2 MB (4168351 bytes)  
+	-	`sha256:7a517943bb06ade3216c80d1852141b2400f3bd7b9722bc9fd92656cb4900459`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 4.2 MB (4168347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:eb72f058c81d7436238b9cbae159b4e8e635beef736a0809fc61f17f13d9f731`  
-		Last Modified: Wed, 02 Dec 2026 10:06:46 GMT  
-		Size: 21.9 KB (21900 bytes)  
+	-	`sha256:a664a877e5bd38da997bb15f14e2687136623fc1ab3f88029a92c721044f5084`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 21.9 KB (21910 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.2` - linux; ppc64le
@@ -6770,7 +6770,7 @@ $ docker pull geonetwork@sha256:f08fbf0fa19f7d2425d12c63c62f773aa0a676f667c61188
 ## `geonetwork:4.2.18`
 
 ```console
-$ docker pull geonetwork@sha256:27fb4669ca71965765b5b03b99901414e53e51984fdbf031beddfcf37b71959c
+$ docker pull geonetwork@sha256:0730dee9405afd2a6d67796cb69198805fd7e0becf075c734d7c45d6ad2e171e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6787,13 +6787,13 @@ $ docker pull geonetwork@sha256:27fb4669ca71965765b5b03b99901414e53e51984fdbf031
 ### `geonetwork:4.2.18` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:c6182296bb712bc2bdd98800f2fcdccab7234738f63976485f7b8d9051d66963
+$ docker pull geonetwork@sha256:5d4b7e99ce5a3cd4b94e99cffce3e6d107c4d77906c41d099d7fa6759acf7d24
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **379.3 MB (379324838 bytes)**  
+-	Total Size: **396.4 MB (396353394 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2417f0833d3eef6b1ee193e5f07ba355f5c6a54b12b3e8153bd15cabfbb6eb26`
+-	Image ID: `sha256:a8faef776ce1390cd0caff17b9a9601bb2a208abd60d432acffe42251cb6261b`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -6826,59 +6826,59 @@ RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:22 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:17 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:17 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:17 GMT
+# Tue, 08 Dec 2026 21:56:28 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:56:28 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:56:29 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:40 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:41 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:41 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:41 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 21:56:41 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom         -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC         -Dgeonetwork.resources.dir=/catalogue-data/resources         -Dgeonetwork.data.dir=/catalogue-data         -Dgeonetwork.codeList.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/codelist         -Dgeonetwork.schema.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/schema_plugins
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /usr/local/tomcat/webapps/geonetwork # buildkit
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV GN_VERSION=4.2.18
-# Wed, 02 Dec 2026 13:08:53 GMT
+# Tue, 08 Dec 2026 22:01:57 GMT
 ENV GN_DOWNLOAD_SHA256=4c846214fafcc681603a3c65b2248cce60f3283a74bd6a0e0aa2a216dacd87d3
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 RUN set -eux;     cd /usr/local/tomcat/webapps/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";     echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 13:09:57 GMT
+# Tue, 08 Dec 2026 22:02:20 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -6903,77 +6903,77 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:33 GMT  
 		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c9f1d6b565c874bc279e1df1fbe18d4aa1c6af58b19cb60052acccc425fc595c`  
-		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
+	-	`sha256:08a54c0f2d1d0b1de339cb0ef246a5311654890a02396344d73f59461f0c7785`  
+		Last Modified: Tue, 08 Dec 2026 21:56:50 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe49fbaa7365fccbf56936d3f7df2a375ad8313a422ae3c1f8d7cf669ae33258`  
-		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
-		Size: 14.2 MB (14156933 bytes)  
+	-	`sha256:ff211c4254e6752a6c4298069259f1ea27ef7051420c87a94a9937f819cff943`  
+		Last Modified: Tue, 08 Dec 2026 21:56:51 GMT  
+		Size: 14.2 MB (14241471 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fac59e77d334289a424df50515a71e69a336a42ba90c92372722325f6b1d1eb6`  
-		Last Modified: Wed, 02 Dec 2026 07:15:30 GMT  
-		Size: 225.4 KB (225441 bytes)  
+	-	`sha256:91e5b0f0185ed10676a83ef2113aa86cefa5fca50a1d8c5c17de183a15ac88ad`  
+		Last Modified: Tue, 08 Dec 2026 21:56:51 GMT  
+		Size: 17.2 MB (17168204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6aa42094be213b5d3906884204f2a8ae959afb281c4335c7ec132979ad700372`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 239.7 KB (239657 bytes)  
+	-	`sha256:e34a8207ae731fe79fcda34088a9dac5232dd2468f6b764280227219632193ee`  
+		Last Modified: Tue, 08 Dec 2026 22:02:42 GMT  
+		Size: 240.9 KB (240921 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20f16af69b9104f607702cb56e9495e5da327811f7779783ecff4195d279a4f2`  
-		Last Modified: Wed, 02 Dec 2026 13:10:23 GMT  
-		Size: 273.2 MB (273181276 bytes)  
+	-	`sha256:502a17ab27149dbb5aebb03511c9a111b1368c0cf7133435420ecf5576b5bf79`  
+		Last Modified: Tue, 08 Dec 2026 22:02:48 GMT  
+		Size: 273.2 MB (273181275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db91e569b9c444953f012e0f8049efba3630b0424fcb21b26f7b533b8a8a4745`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 1.5 KB (1504 bytes)  
+	-	`sha256:4628731450591c3ef5fd1400fd7783a66890982667a80715deda53cc410a71e8`  
+		Last Modified: Tue, 08 Dec 2026 22:02:42 GMT  
+		Size: 1.5 KB (1495 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6246aa59caefc3faa456c0cb48868e781f32f1f3a7ec0a0323e6a05fb8d50bfa`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 998.0 B  
+	-	`sha256:68fd9b482869933cbb781b643e235bee5b9d5160fb5355438a8a47a379f3507d`  
+		Last Modified: Tue, 08 Dec 2026 22:02:43 GMT  
+		Size: 999.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.2.18` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:e4b9947d0d84e749cf08c91e84655930bb98870dbf0dafaae6dd0fbd0655262b
+$ docker pull geonetwork@sha256:a7aba01f0f1d2915ae5087647214fee45eda4997c8f11b77536920600297c62c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4189016 bytes)**  
+-	Total Size: **4.2 MB (4189022 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ce692dee4365fff8d1354b3256e1dd65c47fb8e8ec7020ec71364798f1f42420`
+-	Image ID: `sha256:25ec81daa39f6b3eaf20c9ef5820f6dc912394e78065a3aee0c61950e5d72b5a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2d8050edb63eb8fbd3a7ee940073b48e1cc707134f75feb3ce10ea458263b7da`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 4.2 MB (4167211 bytes)  
+	-	`sha256:663aaa5ea7e3d8e07bedff25a8ffebf2f82091027be27d80978378637ae05648`  
+		Last Modified: Tue, 08 Dec 2026 22:02:42 GMT  
+		Size: 4.2 MB (4167207 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7739ab1d807f6bbb4394a7cf91bf9262fb8eaf3cd0d8c160f0b3ee38e19cbab2`  
-		Last Modified: Wed, 02 Dec 2026 13:10:18 GMT  
-		Size: 21.8 KB (21805 bytes)  
+	-	`sha256:32b63c154f81dc37a620806394a6e37afb44a2230f396ee1c75ac3a49a16e5e0`  
+		Last Modified: Tue, 08 Dec 2026 22:02:42 GMT  
+		Size: 21.8 KB (21815 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.2.18` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:b201d855e274206e7cb8f85bef4b59cb61bde8f8da623abcec5d89a17177a6af
+$ docker pull geonetwork@sha256:0e29a05d011e2ad38360902f6a5cecdc90d8211f17613f701c3ab124b7a99592
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **372.4 MB (372403990 bytes)**  
+-	Total Size: **388.3 MB (388341289 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:491a539ef0dde2faf0b65bb65c80d2e5f17adc0154fd789ab5c8c4243dd3ebec`
+-	Image ID: `sha256:2c0ae73688aabd5a35d0fc07fb79782e897846f262f5cf74177d363abe8cf4bd`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -7006,59 +7006,59 @@ RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:05:59 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:14:21 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:14:21 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:14:21 GMT
+# Tue, 08 Dec 2026 22:09:35 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:09:35 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:09:35 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:47 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:49 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:49 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:49 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:14:25 GMT
+# Tue, 08 Dec 2026 22:09:49 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom         -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC         -Dgeonetwork.resources.dir=/catalogue-data/resources         -Dgeonetwork.data.dir=/catalogue-data         -Dgeonetwork.codeList.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/codelist         -Dgeonetwork.schema.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/schema_plugins
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /usr/local/tomcat/webapps/geonetwork # buildkit
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_VERSION=4.2.18
-# Wed, 02 Dec 2026 08:10:44 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_DOWNLOAD_SHA256=4c846214fafcc681603a3c65b2248cce60f3283a74bd6a0e0aa2a216dacd87d3
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 RUN set -eux;     cd /usr/local/tomcat/webapps/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";     echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:44:56 GMT
+# Tue, 08 Dec 2026 22:46:47 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -7083,77 +7083,77 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:06:09 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4448e8b7f0197ec501d6d0fc790d76d6829d120f6db61dec752629478df2d715`  
-		Last Modified: Wed, 02 Dec 2026 06:14:34 GMT  
-		Size: 138.0 B  
+	-	`sha256:1c56c58081c9348eef20d5c567690bdf1e1faf18bad7b84c957f34179f89b10a`  
+		Last Modified: Tue, 08 Dec 2026 22:09:58 GMT  
+		Size: 136.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fd57fb7da198a5074c14939fd0db0f2678b8162ed361bde49c8e4ee4ee88d57c`  
-		Last Modified: Wed, 02 Dec 2026 06:14:34 GMT  
-		Size: 14.1 MB (14091897 bytes)  
+	-	`sha256:73368d69737ccd0f46064905f30fc4003f7dfcb0f8c51d723371b92d58558ab0`  
+		Last Modified: Tue, 08 Dec 2026 22:09:59 GMT  
+		Size: 14.2 MB (14172749 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c6af2e875642808bbf0ded44d60cc39546615f5a0b5bc04a19226336112b41b`  
-		Last Modified: Wed, 02 Dec 2026 06:14:34 GMT  
-		Size: 197.1 KB (197121 bytes)  
+	-	`sha256:ccacbe0cd2e1d577a2e9056710435444fb84864b68e5794eb909232820b34fac`  
+		Last Modified: Tue, 08 Dec 2026 22:09:59 GMT  
+		Size: 16.1 MB (16052379 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b93ee6e94c330adb3ec83373a34ca884c172d8e80a3d03161604cd628d31d288`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
-		Size: 227.1 KB (227085 bytes)  
+	-	`sha256:c50245aefc6ef07b31835ea3e857267c509ec8e63bd1db2ab75be9d02f55f97e`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
+		Size: 228.3 KB (228314 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:555eb418877c8b1a1562f65aec281ae0ea2b01276189f369b5e0e63a0e1ec6ea`  
-		Last Modified: Wed, 02 Dec 2026 09:45:24 GMT  
-		Size: 273.2 MB (273181318 bytes)  
+	-	`sha256:caf43c85fd20811386e28be425da1f789d24e1086e5320a3f86efa7836f87a9a`  
+		Last Modified: Tue, 08 Dec 2026 22:47:15 GMT  
+		Size: 273.2 MB (273181279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c3b68f6fb6902c4b789833e90e9daef62ace436777679caaddc13bdf2d44a308`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
-		Size: 1.5 KB (1501 bytes)  
+	-	`sha256:498a5f88df04af6b87e6012263aa7010e0af5a36b572a39919da27b12ddc521c`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
+		Size: 1.5 KB (1502 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d51c6ec7df29f84c483d37dbfee066f8ddbb3c3959cc519c8fa5d3dec5cd7df6`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
+	-	`sha256:a72e1d11a1c15dfebfe4054c64c5b93e3348b1eb77725911ecb7718ad0f411b0`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
 		Size: 998.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.2.18` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:2e42b18c75c3e05e73266ce26b19d5fdc0db04d27d069d443d6dd4f324aa1fc3
+$ docker pull geonetwork@sha256:7c4c10fc756497a6692753c34cae01bcf14f7a3d50d5692d63f2477d01d35cb1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4195084 bytes)**  
+-	Total Size: **4.2 MB (4195094 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e1996ec29118537617d5735a7ede593976bfefbf37af1b9e4538df6042725fd`
+-	Image ID: `sha256:d932119bf88e3be26dd1e76e1a3e0cda1e66adb6865abc31b85384ea81bcddb5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aa3f337ece390dbfdf9617b55dacfedf16f79461fef088070fc00be9c61cc3d2`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
+	-	`sha256:5c0e5ef0cafd3f60b87abacc591d1cf81edaf2cd16f6641b2e8df01fdf218062`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
 		Size: 4.2 MB (4173202 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6264764a5a50577d2a5110f90f677f89d99410ae9f37c41505f6b8c7cd6f753a`  
-		Last Modified: Wed, 02 Dec 2026 09:45:19 GMT  
-		Size: 21.9 KB (21882 bytes)  
+	-	`sha256:40544bfd71bd0b99b4b7fe2b234585fb9978505516eb20700c9c77770ea833db`  
+		Last Modified: Tue, 08 Dec 2026 22:47:10 GMT  
+		Size: 21.9 KB (21892 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.2.18` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:33fe6913d5dffd808dbce2e9a6f7b80cdf4bbeb538b52285bdfcf3fac92e3a2c
+$ docker pull geonetwork@sha256:56f94668c40cd49a250126c013ac7de80b43a6c11aa2e1d48f018c53f1d8f5a1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **377.4 MB (377368613 bytes)**  
+-	Total Size: **394.1 MB (394069096 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:183193aa11db53c7b9d7a8fcb0bdfbf09be0a0621b4f8c91550954f1ac0259a1`
+-	Image ID: `sha256:47d3158357d865e34278796b58a427498ce1fa00018532f6a7c2ded7d51d608e`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -7186,59 +7186,59 @@ RUN set -eux;     echo "Verifying install ...";     echo "java -version"; java -
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:05 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:21 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:21 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:21 GMT
+# Tue, 08 Dec 2026 22:04:17 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:04:17 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:04:18 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:25 GMT
+# Tue, 08 Dec 2026 22:04:29 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:26 GMT
+# Tue, 08 Dec 2026 22:04:30 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:26 GMT
+# Tue, 08 Dec 2026 22:04:30 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:26 GMT
+# Tue, 08 Dec 2026 22:04:30 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:26 GMT
+# Tue, 08 Dec 2026 22:04:30 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom         -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC         -Dgeonetwork.resources.dir=/catalogue-data/resources         -Dgeonetwork.data.dir=/catalogue-data         -Dgeonetwork.codeList.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/codelist         -Dgeonetwork.schema.dir=/usr/local/tomcat/webapps/geonetwork/WEB-INF/data/config/schema_plugins
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /usr/local/tomcat/webapps/geonetwork # buildkit
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_VERSION=4.2.18
-# Wed, 02 Dec 2026 08:40:45 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_DOWNLOAD_SHA256=4c846214fafcc681603a3c65b2248cce60f3283a74bd6a0e0aa2a216dacd87d3
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 RUN set -eux;     cd /usr/local/tomcat/webapps/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";     echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 10:06:23 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -7263,65 +7263,65 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:16 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c173959eda55af9dee2c6641df32a62a35a3d209eeb905d9e6f4324f22089067`  
-		Last Modified: Wed, 02 Dec 2026 07:15:34 GMT  
-		Size: 138.0 B  
+	-	`sha256:2417dad9416170a084db31c8ebbca3511c99fd7336a98e1019c6420cf52ae8de`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
+		Size: 137.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ecbd732366f3c6c84167e294436e3f950c15765e2d0393e211a7059764702534`  
-		Last Modified: Wed, 02 Dec 2026 07:15:35 GMT  
-		Size: 14.2 MB (14166165 bytes)  
+	-	`sha256:f3a9abaffaa0cdb6e3a7481345bb8fd958dc43b1ea512a1b62becc4ba1ea8179`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
+		Size: 14.2 MB (14247717 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f21f8649427488c861d8d9f6f42ca644790a6eda7186fd6fb5fd69539ae6ebe4`  
-		Last Modified: Wed, 02 Dec 2026 07:15:34 GMT  
-		Size: 225.6 KB (225593 bytes)  
+	-	`sha256:df25d5e28db83e04168df57aff4bd02fbcbdd429a872483eab784811fe0225c4`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
+		Size: 16.8 MB (16843175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cabc4146bf00a72a4865af5e7cfa9388aab0832db88ae356e9cea824acdedd8d`  
-		Last Modified: Wed, 02 Dec 2026 10:06:46 GMT  
-		Size: 238.9 KB (238925 bytes)  
+	-	`sha256:ff0488c4c600c8ba6560bb65b77ee85e562e8a32921187c73c7487a9d165c3f9`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 240.3 KB (240289 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07fa8687d36227acd560950d5c81917c20f82e00a8a05d8ea1693522084823a5`  
-		Last Modified: Wed, 02 Dec 2026 10:06:51 GMT  
-		Size: 273.2 MB (273181284 bytes)  
+	-	`sha256:9bf15b642688be68207d6ef352c3b6fce285df6aff24d2ab8c2fae5110f9124b`  
+		Last Modified: Tue, 08 Dec 2026 22:19:40 GMT  
+		Size: 273.2 MB (273181276 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:406ab80f8bb7209785cf599f955a898d8f6763ee8ee0f44587a25e602a1fd9e3`  
-		Last Modified: Wed, 02 Dec 2026 10:06:46 GMT  
-		Size: 1.5 KB (1502 bytes)  
+	-	`sha256:1e2eb9c1b51550618ae2c2a791ded65c6b82e6858ac724277a0ff0e3a8e1c78a`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 1.5 KB (1498 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:889370f3cf48b6ef68521c1eac2087591648a626a42a865ea68510b52ccb6e15`  
-		Last Modified: Wed, 02 Dec 2026 10:06:47 GMT  
-		Size: 998.0 B  
+	-	`sha256:23a0fabb9e178c7af89e5d8b54400882b26c2ed86d142dee505cc798c77e99c6`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 996.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.2.18` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:d20e9e75e9169d60c65bb5137b89d9293fb8086a9d9f742d952be4fea074f37c
+$ docker pull geonetwork@sha256:c12b3d170af0c850a8c3fe0cafe9657a180694db61d968f9f48158dd7a6a65d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4190251 bytes)**  
+-	Total Size: **4.2 MB (4190257 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a453027885ff2f03692223c8e0fc43b0318066ae0c213d81341e64b6ae0537f9`
+-	Image ID: `sha256:13ce913e1b9010ea03c9186b30378d0991fca2fc839c260a80e0a4d5b02220bf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e414083f3b8571570be382320e4c4bed7fec691e29139caaffe6612722ec8866`  
-		Last Modified: Wed, 02 Dec 2026 10:06:46 GMT  
-		Size: 4.2 MB (4168351 bytes)  
+	-	`sha256:7a517943bb06ade3216c80d1852141b2400f3bd7b9722bc9fd92656cb4900459`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 4.2 MB (4168347 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:eb72f058c81d7436238b9cbae159b4e8e635beef736a0809fc61f17f13d9f731`  
-		Last Modified: Wed, 02 Dec 2026 10:06:46 GMT  
-		Size: 21.9 KB (21900 bytes)  
+	-	`sha256:a664a877e5bd38da997bb15f14e2687136623fc1ab3f88029a92c721044f5084`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 21.9 KB (21910 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.2.18` - linux; ppc64le
@@ -7507,7 +7507,7 @@ $ docker pull geonetwork@sha256:f08fbf0fa19f7d2425d12c63c62f773aa0a676f667c61188
 ## `geonetwork:4.4`
 
 ```console
-$ docker pull geonetwork@sha256:9563a68dbb55507867b6f8d85c1604518e4a7de3503bb4f042b01b470597718a
+$ docker pull geonetwork@sha256:3cdaaf077979795a863e673ec2cc097f0e420fc3eb9f832e79df38706abee0dc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7526,13 +7526,13 @@ $ docker pull geonetwork@sha256:9563a68dbb55507867b6f8d85c1604518e4a7de3503bb4f0
 ### `geonetwork:4.4` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:1d3cd3289b505e0585e76dc16a77db6234056d0292a6e269f7647114987a571e
+$ docker pull geonetwork@sha256:091b8bbeabe6942e9ef22dc6e1aaec8dbfc7ca33b2c2c8b0f48cbffe601b8afc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **382.4 MB (382400580 bytes)**  
+-	Total Size: **399.4 MB (399428002 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a60e18cc6ecbe25e5d8bcbcf1eebeaff3e963c020ca0d27a7266614022cff193`
+-	Image ID: `sha256:72074e7be17ec400cb520af88141ffd17583640d21d3734a1b56424bdf351084`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -7565,65 +7565,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:39 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:15 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:15 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:56:20 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:56:20 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -7648,81 +7648,81 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:50 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a97a01b19020e9002fc15c11ec766b0e0477ab6523d46d7540f0f1707c4f599`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
+	-	`sha256:e901eb509888debfb18888e4c2fa3277d0ab7cc9ba51dc70496609ed1001e4b1`  
+		Last Modified: Tue, 08 Dec 2026 21:56:41 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbe761a77180b01a43e3fa03ac097d1d1caaeb795d071ababa4b96155898570c`  
-		Last Modified: Wed, 02 Dec 2026 07:15:28 GMT  
-		Size: 14.2 MB (14157811 bytes)  
+	-	`sha256:3678feb873d3e7cbcf0e4f3f96fed8a785320a5e5d38dce69591d6e5e7153537`  
+		Last Modified: Tue, 08 Dec 2026 21:56:42 GMT  
+		Size: 14.2 MB (14241197 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ab034b8861dfda51c40c7a5d4871ce531e314317ae228214fb977baf0eb3b21`  
-		Last Modified: Wed, 02 Dec 2026 07:15:28 GMT  
-		Size: 225.3 KB (225314 bytes)  
+	-	`sha256:60531aeff0c097a3e728c2722860ca5c3ec19434255a0595f2d72d8fe48657d8`  
+		Last Modified: Tue, 08 Dec 2026 21:56:42 GMT  
+		Size: 17.2 MB (17168093 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:90939bc2a862856f80c9591883c6d6587b7268cef13e535ce26c547c63480080`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 239.7 KB (239719 bytes)  
+	-	`sha256:23cb59b6d2f3ab2bc32d85dc246dbeb494f1c4abf7e18cdf65293e600a8f358b`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 241.0 KB (240971 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8cf8f085e4a0c84a70f21e71d2750f873b6ccff03418bacf1b02e59e70fb059`  
-		Last Modified: Wed, 02 Dec 2026 08:36:00 GMT  
-		Size: 271.3 MB (271250142 bytes)  
+	-	`sha256:4a2f38bcaf8b2981d8958cca2e4277589d71ac2788438873dde9a593ba41a523`  
+		Last Modified: Tue, 08 Dec 2026 22:03:39 GMT  
+		Size: 271.3 MB (271250152 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94c0f0c70a5c2d8757961dddeeea1730aabc1f301b205f79edddec10d880406`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 318.0 B  
+	-	`sha256:0be116fad86c1f468c88e6a8aa0d70960f1b520844a13d197360f85b6ffaabe0`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 319.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d16e99bd1de855d1d60d6e9a87a66a3734c4bc97905ec5abeafeb77800597f04`  
-		Last Modified: Wed, 02 Dec 2026 08:35:55 GMT  
-		Size: 3.0 KB (3011 bytes)  
+	-	`sha256:89848f7bf86fb0c73522c49b8cdc21d4651d0ccfa0917a47801d4cac76076655`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 3.0 KB (3006 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d043105f62edda57dbe0f5c6354696c13dc2942bb75d4859368e4ae1dba7816`  
-		Last Modified: Wed, 02 Dec 2026 08:35:56 GMT  
-		Size: 698.0 B  
+	-	`sha256:cdb28441b6ba4c00c225a35f9961017348778d36147028dff4480dfdf2b306ed`  
+		Last Modified: Tue, 08 Dec 2026 22:03:35 GMT  
+		Size: 697.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.4` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:74857f8c2632c9f8e83cb17258354265c77500661a482e54eafffc644710de1d
+$ docker pull geonetwork@sha256:df06c4820b100e637f4e0db0ec1d37b90dd0e14740c86061a77373c05740de99
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4106038 bytes)**  
+-	Total Size: **4.1 MB (4106050 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a339aa3552135f3a1aed84b2279d6ed5a35836f4afb569766afc5dc588091ce8`
+-	Image ID: `sha256:58b87f6641e1bb03dd864dfea66865d8fd357d18bb5309dfe1dd9bdabdb16811`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8fcdf428812a0d09ddfb8b6986328ce381e01ee89f02c736f8745d57cff22d61`  
-		Last Modified: Wed, 02 Dec 2026 08:35:55 GMT  
+	-	`sha256:1050be782e89539946a3cf4a424c5073fc0bbcb0ec600c232fe1cfd319e7ca17`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
 		Size: 4.1 MB (4080480 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebc99d175c4f44be0f102653ec461ec2a6f131741b742c5e814254dc65334149`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 25.6 KB (25558 bytes)  
+	-	`sha256:51c42ef67f0e2aea42d1fd8d0ad8896f98dd4bb3b2b6ca7e0b87b8be08ae2590`  
+		Last Modified: Tue, 08 Dec 2026 22:03:33 GMT  
+		Size: 25.6 KB (25570 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.4` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:132c12160e64c576cca90b7e1a2da790dd5fda4a88789735de7929a80c3341ae
+$ docker pull geonetwork@sha256:791f36c07539f80377b12c7337e53cfb399968a78db256b2f7c0d00b0cdfb4d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **376.2 MB (376241897 bytes)**  
+-	Total Size: **392.2 MB (392178284 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55b60c664e79a10567b77d5cb5686e5a7ad9ac3fc408f9228b3c732edd54ef18`
+-	Image ID: `sha256:26f64517f0df618401b32f4e88229752ca9ea116928c97ac85f3250300edced6`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -7755,65 +7755,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:07:49 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 08:10:43 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 08:10:43 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:08:58 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:08:59 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 08:10:47 GMT
+# Tue, 08 Dec 2026 22:09:16 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:45:59 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -7838,81 +7838,81 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:08:00 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be254644e3fa04c274cada99f9152a82d71eec6e87040cda52351b03010f441b`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 137.0 B  
+	-	`sha256:2afc478c2d47f7188c646ec3cbbafb4861cd15bf41b0a2bb175750ee1400a5dc`  
+		Last Modified: Tue, 08 Dec 2026 22:09:26 GMT  
+		Size: 136.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27d4c15e20122cbc9487b997311957279412435e0eb55f56bd3f34bcbb9174bf`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 14.1 MB (14093085 bytes)  
+	-	`sha256:22616030094f4e810ec1e7af26cc1a05ab90239c31197c236d89a2578b8f7d8c`  
+		Last Modified: Tue, 08 Dec 2026 22:09:27 GMT  
+		Size: 14.2 MB (14172882 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6d1b2eb43b9a9fdcc229a0c82b0e9ccdd27b6e914d48d2f9f7b5cb987d7ae5b`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 196.9 KB (196938 bytes)  
+	-	`sha256:ddc62b3f4508f2d02708885aad277deaa80e073616230830541d3e84d882f719`  
+		Last Modified: Tue, 08 Dec 2026 22:09:27 GMT  
+		Size: 16.1 MB (16052258 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9486215b1b844c448b13f12b545580c661a8933003f4b233148d268fc971aa76`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 226.9 KB (226907 bytes)  
+	-	`sha256:be29631efc26dfe657954fa68d227dc2849964ae477c335655abfe7cf1214c4c`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 228.2 KB (228168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f8e2b2d8c6d1af3dd8a1f3b5b76324e41cd381b9dd7f4cbd853a25f792f20c5b`  
-		Last Modified: Wed, 02 Dec 2026 09:46:32 GMT  
-		Size: 271.3 MB (271250142 bytes)  
+	-	`sha256:639e33c5317fed2ffb0d3573b4473977ea55e4a65c1da2d9292f55b3b6f04b8c`  
+		Last Modified: Tue, 08 Dec 2026 22:46:31 GMT  
+		Size: 271.3 MB (271250152 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:541e65c65ead24f5a742fcc2aef46fbbee3afe6300cad5cb84c907c0aa9350d4`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 317.0 B  
+	-	`sha256:33a98e66b0483e19ae4fa4edd6db6383a1b7af6083da027ee1c5e93368338b6e`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 319.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bda78e064d638585f8a3ec7b1c5e968c629fa7deca9fca5d3eb3d8cc4a09e54c`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 3.0 KB (3012 bytes)  
+	-	`sha256:6850fd027e5a016b37994817b9c091b9112137a0e78154cfd95ccf8acdae8fc4`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 3.0 KB (3010 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f941d4aa30a50d0f8bd251b2004842bf2128414e921d342eebaf7eef2528fd42`  
-		Last Modified: Wed, 02 Dec 2026 09:46:28 GMT  
+	-	`sha256:c6b8aa31fab3f9a3df518b9fe27e9bdc4fc6c358d5c538f0899061b41ac91305`  
+		Last Modified: Tue, 08 Dec 2026 22:46:25 GMT  
 		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.4` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:881818231b46c34c6b15114d8a49eb8362ef83d6850cc5a6defd05d8c706da82
+$ docker pull geonetwork@sha256:e781816546ff29041621d2ced06d86a29c67d367c4bc780233554fe9504e0d84
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4109734 bytes)**  
+-	Total Size: **4.1 MB (4109746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffb95f7ec900a453d19074b296695f5cc4cb163dd0c60308c5bbd911f8967918`
+-	Image ID: `sha256:68b82513bc44d6a31dc1fc3414cc2332a9c5a7e40b4564fcae403d3d800d29cb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e4b8e5433e4c6fdcd77082b35f2dfa2c50831a85ba68c9155061a198af296ee4`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
+	-	`sha256:781c3023da8d543c5e652af6fe97ec9bcb6fd950644ba740b1e188bfbbec27cd`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 4.1 MB (4084083 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:245515c618b94f56ddec60e44cc933d84964446d623ead187d90d12efff0b283`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 25.7 KB (25651 bytes)  
+	-	`sha256:d5d7cbcbc352611ee23aa2ebd40c8dfbf667e3cb35dd25d7b8bf1743edfb10ae`  
+		Last Modified: Tue, 08 Dec 2026 22:46:23 GMT  
+		Size: 25.7 KB (25663 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.4` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:155bc776e2ba789439c859e4b6c70c06faaf1f51b2edff964f635b7a71723299
+$ docker pull geonetwork@sha256:8826caf81a7ddf902ea87297c8b31ecb808e1db2bdadffea65be711248bc24c5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **379.8 MB (379775377 bytes)**  
+-	Total Size: **396.5 MB (396474593 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fa5fff8fd21dabb50295bb26f534fa61ed1184d48cbb75e1b1e74b5a1d12851c`
+-	Image ID: `sha256:4d842aa8da25c01cbd382605530b5b06e1aad1251ceb73558807bb7268cd0829`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -7945,65 +7945,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:39 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:13 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:13 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:14 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:03:42 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:03:42 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:54 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -8028,69 +8028,69 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:50 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78abe9197dd7c088afb626f3981184fe5861f32c3ca5bfb8f0dfa9641a4b2c0a`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
+	-	`sha256:530ff1442e4cbe69d9a6228d257e5990ba8d16d1eda949597f6cff14427fa3a8`  
+		Last Modified: Tue, 08 Dec 2026 22:04:04 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ef5b56efd8734700f723b480d9f3aed3dcc71f301d8b311605f9f5467fb3ef7`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
-		Size: 14.2 MB (14167554 bytes)  
+	-	`sha256:14c79bd3451e3d92dc453a1c051d16660b80e8686e32e0e812dc37bed0a4ae1c`  
+		Last Modified: Tue, 08 Dec 2026 22:04:05 GMT  
+		Size: 14.2 MB (14248095 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cb5722ba9f4223353bab1d80a2fe638506483bdd71c471fc0911c432f0ca556`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
-		Size: 225.9 KB (225944 bytes)  
+	-	`sha256:b035a02a8ef566b6aca8daac783b7d78c999729ce816b123d19b9d1432a91d2e`  
+		Last Modified: Tue, 08 Dec 2026 22:04:05 GMT  
+		Size: 16.8 MB (16843260 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56f4d22daf1e20dfe0118c257563e50e6442bb8b608fa5263b7097233f870ce8`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 239.0 KB (238984 bytes)  
+	-	`sha256:32ab017beb62bf1a7f6750c6cdd5e16c5c8fe7692645a297c07eec8468bb4ace`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
+		Size: 240.4 KB (240405 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d96b8a58dbd0f449715ecd5888295d622fa41446b17d50995799a50c83643960`  
-		Last Modified: Wed, 02 Dec 2026 08:41:28 GMT  
-		Size: 271.3 MB (271250152 bytes)  
+	-	`sha256:47a284a7a5692b39ba1ad1bdd0c1d4a42c1f9d1880de3104486207af2af7536f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:21 GMT  
+		Size: 271.3 MB (271250092 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:142870a9f6bedcf45d1e348c55d1fd7aae8913dd34a5fff92d330fdb702a1252`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
+	-	`sha256:d145ca1f5e28012578eea87661432eb750058b7a6de30b945c0cb2db6460abce`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
 		Size: 318.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c755f97dc9a43fa250cff14e62e54f5ab6278790f7e66263568a154df487dee6`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 3.0 KB (3008 bytes)  
+	-	`sha256:fed57c48f7bebc4d827ed6ad4a6dc7f3146e8d9260e869f83fe59b35184bea2c`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
+		Size: 3.0 KB (3007 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:99c6a8bddeefa8741c0feb5c8e85313272226884fed460932a988c8564aba780`  
-		Last Modified: Wed, 02 Dec 2026 08:41:24 GMT  
-		Size: 700.0 B  
+	-	`sha256:b6abf9dbf6f01f8d2b52b5edc1af7d27b842f83632c790ea0e125a3dc7524f90`  
+		Last Modified: Tue, 08 Dec 2026 22:19:17 GMT  
+		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.4` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:8cbb8b215f87e83f93eda3fd85a4dbb31287555060c4f1a798013d8d7b41399b
+$ docker pull geonetwork@sha256:b46d1c39b905c585030c1870e77ddbb094d01e1afa2141c1754c68e42698a7aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4107247 bytes)**  
+-	Total Size: **4.1 MB (4107259 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f9251edd2af3e8b9e5f868833ea338c1421f8a2393aa3e17f80d55af85b7107f`
+-	Image ID: `sha256:823c6c3ff11e02d3b4588140603677c91935f616dccbbe2302a1acb6941acd0b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8b90e30de5be95937a2b46b3f28e556348e6e83e0f7c16447fae0960ff4c8e63`  
-		Last Modified: Wed, 02 Dec 2026 08:41:23 GMT  
+	-	`sha256:1b5e8692590c64c409781b89a11e89fa5cc95151665b651b759b058a7c4c5537`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
 		Size: 4.1 MB (4081570 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b14b428b5982e58ae209ad439f67ac1532ad0edb365b3041050d912137f5a422`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 25.7 KB (25677 bytes)  
+	-	`sha256:31864c611142820bb312a272a7de34d2d9df8b8988d720dda44f0bfb30055188`  
+		Last Modified: Tue, 08 Dec 2026 22:19:15 GMT  
+		Size: 25.7 KB (25689 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.4` - linux; ppc64le
@@ -8286,13 +8286,13 @@ $ docker pull geonetwork@sha256:039446090140d7c043ddd85dcc066198be755fb506d1cc4e
 ### `geonetwork:4.4` - linux; s390x
 
 ```console
-$ docker pull geonetwork@sha256:5a98437a648b72e3b4bce3b2c7c46b58c62ceb30a2a1cfb6215ff7d8d3b00ad4
+$ docker pull geonetwork@sha256:8c9596c37986df561c5ead122bca98373256d518d2e9739b4e7c6ea51db905f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **376.6 MB (376574811 bytes)**  
+-	Total Size: **392.5 MB (392509916 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:37f2949e9910024b4b3e95df376823b89b9a10ca355433bad69b97efeb22c956`
+-	Image ID: `sha256:ef88a9d455ca6b380fdb12a5b31860839d78c95ce632114a88bfe48b8b8166c1`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -8340,50 +8340,50 @@ ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
 # Wed, 02 Dec 2026 06:28:20 GMT
 ENV TOMCAT_MAJOR=9
 # Wed, 02 Dec 2026 06:28:20 GMT
-ENV TOMCAT_VERSION=9.0.124
+ENV TOMCAT_VERSION=9.0.125
 # Wed, 02 Dec 2026 06:28:20 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:20 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:06:36 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 06:28:23 GMT
+# Tue, 08 Dec 2026 22:06:48 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:36:59 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -8416,67 +8416,67 @@ VOLUME [/catalogue-data]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4da3557b1f35e8356a725f999c1e7468bfc557cc6983ee36dfb61e5438fc9b4c`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.2 MB (14166844 bytes)  
+	-	`sha256:d2ca5957d4280715d3aa112085ccdaa57757afa9d51377a1f365d3f7a1c474f4`  
+		Last Modified: Tue, 08 Dec 2026 22:07:07 GMT  
+		Size: 14.2 MB (14246795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7579d347fda3a210b11b753db6383afd1b98a88f3aca91f6e106d1f28063060`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 233.4 KB (233358 bytes)  
+	-	`sha256:2875ec965be2f4a190cf104c111cd44641414154c807bbe10324cc8b320b2729`  
+		Last Modified: Tue, 08 Dec 2026 22:07:07 GMT  
+		Size: 16.1 MB (16087202 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6296c6aa6830071803076877dc09b79318ea0b1ff8eb6fc2cbb3f1005607a420`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 250.9 KB (250862 bytes)  
+	-	`sha256:15c90b6d7d05c1f086443ecf6ec0c466e57ccbd459f9d323fdf0829710601b6e`  
+		Last Modified: Tue, 08 Dec 2026 22:37:51 GMT  
+		Size: 252.2 KB (252163 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b0c9056a5f3b00abb24ada0a4fbb15825bbe44c5d882389a012a90091809635f`  
-		Last Modified: Wed, 02 Dec 2026 07:44:53 GMT  
-		Size: 271.3 MB (271250130 bytes)  
+	-	`sha256:3e7ff004c8b9b819c1196f49958fc917435b342fd209240ffa7bc754e1081ab8`  
+		Last Modified: Tue, 08 Dec 2026 22:37:54 GMT  
+		Size: 271.3 MB (271250134 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b8a91c0c73a718957752d7b2663c27763720533156f22f1fd4237071e7c1b90`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 318.0 B  
+	-	`sha256:b9faba2a78cba720278516de8b27a3e304aaea6db22cf8e0f74f3aeee795bcec`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 321.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7580adf8e347f86db7dcba8580bf891702e1f2085c81ccadc7b69ea3288b2e14`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 3.0 KB (3012 bytes)  
+	-	`sha256:f7beca5eaf4ff89905f3f1ac725e698a05047a854a1c57f4919d9be0b938fbbc`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 3.0 KB (3014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9862fe509035362a9fa3f43e093561ede34c0955314fbed99c8dd5a7dd3def76`  
-		Last Modified: Wed, 02 Dec 2026 07:44:49 GMT  
+	-	`sha256:a84cefd024b4d60ad67e7355067d06916636f2a21286a73810652a29dcee1527`  
+		Last Modified: Tue, 08 Dec 2026 22:37:51 GMT  
 		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.4` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:333ff384a92d36db75d2acab14c85cbd5083676cc575ced1476d315dffaab7de
+$ docker pull geonetwork@sha256:365d86c4dc05f28f46d84f90fb4340a48f3a794d1c22b9b092f622bea0d6bf0d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4106997 bytes)**  
+-	Total Size: **4.1 MB (4107005 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3363462b52fa521360c02c668ceef66a695485b4e397d4c50f2717e9eb64e9f7`
+-	Image ID: `sha256:271ec2ddab8bcd5e2071b57ec3dd516a2d77b2d950752a0a767498a11f6fb3c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1c388d4bfe4fba12c385bd627311c784a535ca4524d9b0684e96d5e9a452f9ce`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 4.1 MB (4081439 bytes)  
+	-	`sha256:2458f59d589c7cdcb7395acb434d6267ce5a8b42536f127345dcfcf820cc9e24`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 4.1 MB (4081435 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:25f276a847374e5964f8f037a371e603ff3e6b553c1e3a2611fb989273dd5304`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 25.6 KB (25558 bytes)  
+	-	`sha256:37e9c96d2a3e71fe50c819b59eece3b4ad1669ce6a1ef335b647d22882bf5e8d`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 25.6 KB (25570 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `geonetwork:4.4.13`
 
 ```console
-$ docker pull geonetwork@sha256:9563a68dbb55507867b6f8d85c1604518e4a7de3503bb4f042b01b470597718a
+$ docker pull geonetwork@sha256:3cdaaf077979795a863e673ec2cc097f0e420fc3eb9f832e79df38706abee0dc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8495,13 +8495,13 @@ $ docker pull geonetwork@sha256:9563a68dbb55507867b6f8d85c1604518e4a7de3503bb4f0
 ### `geonetwork:4.4.13` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:1d3cd3289b505e0585e76dc16a77db6234056d0292a6e269f7647114987a571e
+$ docker pull geonetwork@sha256:091b8bbeabe6942e9ef22dc6e1aaec8dbfc7ca33b2c2c8b0f48cbffe601b8afc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **382.4 MB (382400580 bytes)**  
+-	Total Size: **399.4 MB (399428002 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a60e18cc6ecbe25e5d8bcbcf1eebeaff3e963c020ca0d27a7266614022cff193`
+-	Image ID: `sha256:72074e7be17ec400cb520af88141ffd17583640d21d3734a1b56424bdf351084`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -8534,65 +8534,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:39 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:15 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:15 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:56:20 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:56:20 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -8617,81 +8617,81 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:50 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a97a01b19020e9002fc15c11ec766b0e0477ab6523d46d7540f0f1707c4f599`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
+	-	`sha256:e901eb509888debfb18888e4c2fa3277d0ab7cc9ba51dc70496609ed1001e4b1`  
+		Last Modified: Tue, 08 Dec 2026 21:56:41 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbe761a77180b01a43e3fa03ac097d1d1caaeb795d071ababa4b96155898570c`  
-		Last Modified: Wed, 02 Dec 2026 07:15:28 GMT  
-		Size: 14.2 MB (14157811 bytes)  
+	-	`sha256:3678feb873d3e7cbcf0e4f3f96fed8a785320a5e5d38dce69591d6e5e7153537`  
+		Last Modified: Tue, 08 Dec 2026 21:56:42 GMT  
+		Size: 14.2 MB (14241197 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ab034b8861dfda51c40c7a5d4871ce531e314317ae228214fb977baf0eb3b21`  
-		Last Modified: Wed, 02 Dec 2026 07:15:28 GMT  
-		Size: 225.3 KB (225314 bytes)  
+	-	`sha256:60531aeff0c097a3e728c2722860ca5c3ec19434255a0595f2d72d8fe48657d8`  
+		Last Modified: Tue, 08 Dec 2026 21:56:42 GMT  
+		Size: 17.2 MB (17168093 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:90939bc2a862856f80c9591883c6d6587b7268cef13e535ce26c547c63480080`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 239.7 KB (239719 bytes)  
+	-	`sha256:23cb59b6d2f3ab2bc32d85dc246dbeb494f1c4abf7e18cdf65293e600a8f358b`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 241.0 KB (240971 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8cf8f085e4a0c84a70f21e71d2750f873b6ccff03418bacf1b02e59e70fb059`  
-		Last Modified: Wed, 02 Dec 2026 08:36:00 GMT  
-		Size: 271.3 MB (271250142 bytes)  
+	-	`sha256:4a2f38bcaf8b2981d8958cca2e4277589d71ac2788438873dde9a593ba41a523`  
+		Last Modified: Tue, 08 Dec 2026 22:03:39 GMT  
+		Size: 271.3 MB (271250152 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94c0f0c70a5c2d8757961dddeeea1730aabc1f301b205f79edddec10d880406`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 318.0 B  
+	-	`sha256:0be116fad86c1f468c88e6a8aa0d70960f1b520844a13d197360f85b6ffaabe0`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 319.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d16e99bd1de855d1d60d6e9a87a66a3734c4bc97905ec5abeafeb77800597f04`  
-		Last Modified: Wed, 02 Dec 2026 08:35:55 GMT  
-		Size: 3.0 KB (3011 bytes)  
+	-	`sha256:89848f7bf86fb0c73522c49b8cdc21d4651d0ccfa0917a47801d4cac76076655`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 3.0 KB (3006 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d043105f62edda57dbe0f5c6354696c13dc2942bb75d4859368e4ae1dba7816`  
-		Last Modified: Wed, 02 Dec 2026 08:35:56 GMT  
-		Size: 698.0 B  
+	-	`sha256:cdb28441b6ba4c00c225a35f9961017348778d36147028dff4480dfdf2b306ed`  
+		Last Modified: Tue, 08 Dec 2026 22:03:35 GMT  
+		Size: 697.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.4.13` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:74857f8c2632c9f8e83cb17258354265c77500661a482e54eafffc644710de1d
+$ docker pull geonetwork@sha256:df06c4820b100e637f4e0db0ec1d37b90dd0e14740c86061a77373c05740de99
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4106038 bytes)**  
+-	Total Size: **4.1 MB (4106050 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a339aa3552135f3a1aed84b2279d6ed5a35836f4afb569766afc5dc588091ce8`
+-	Image ID: `sha256:58b87f6641e1bb03dd864dfea66865d8fd357d18bb5309dfe1dd9bdabdb16811`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8fcdf428812a0d09ddfb8b6986328ce381e01ee89f02c736f8745d57cff22d61`  
-		Last Modified: Wed, 02 Dec 2026 08:35:55 GMT  
+	-	`sha256:1050be782e89539946a3cf4a424c5073fc0bbcb0ec600c232fe1cfd319e7ca17`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
 		Size: 4.1 MB (4080480 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebc99d175c4f44be0f102653ec461ec2a6f131741b742c5e814254dc65334149`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 25.6 KB (25558 bytes)  
+	-	`sha256:51c42ef67f0e2aea42d1fd8d0ad8896f98dd4bb3b2b6ca7e0b87b8be08ae2590`  
+		Last Modified: Tue, 08 Dec 2026 22:03:33 GMT  
+		Size: 25.6 KB (25570 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.4.13` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:132c12160e64c576cca90b7e1a2da790dd5fda4a88789735de7929a80c3341ae
+$ docker pull geonetwork@sha256:791f36c07539f80377b12c7337e53cfb399968a78db256b2f7c0d00b0cdfb4d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **376.2 MB (376241897 bytes)**  
+-	Total Size: **392.2 MB (392178284 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55b60c664e79a10567b77d5cb5686e5a7ad9ac3fc408f9228b3c732edd54ef18`
+-	Image ID: `sha256:26f64517f0df618401b32f4e88229752ca9ea116928c97ac85f3250300edced6`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -8724,65 +8724,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:07:49 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 08:10:43 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 08:10:43 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:08:58 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:08:59 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 08:10:47 GMT
+# Tue, 08 Dec 2026 22:09:16 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:45:59 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -8807,81 +8807,81 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:08:00 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be254644e3fa04c274cada99f9152a82d71eec6e87040cda52351b03010f441b`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 137.0 B  
+	-	`sha256:2afc478c2d47f7188c646ec3cbbafb4861cd15bf41b0a2bb175750ee1400a5dc`  
+		Last Modified: Tue, 08 Dec 2026 22:09:26 GMT  
+		Size: 136.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27d4c15e20122cbc9487b997311957279412435e0eb55f56bd3f34bcbb9174bf`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 14.1 MB (14093085 bytes)  
+	-	`sha256:22616030094f4e810ec1e7af26cc1a05ab90239c31197c236d89a2578b8f7d8c`  
+		Last Modified: Tue, 08 Dec 2026 22:09:27 GMT  
+		Size: 14.2 MB (14172882 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6d1b2eb43b9a9fdcc229a0c82b0e9ccdd27b6e914d48d2f9f7b5cb987d7ae5b`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 196.9 KB (196938 bytes)  
+	-	`sha256:ddc62b3f4508f2d02708885aad277deaa80e073616230830541d3e84d882f719`  
+		Last Modified: Tue, 08 Dec 2026 22:09:27 GMT  
+		Size: 16.1 MB (16052258 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9486215b1b844c448b13f12b545580c661a8933003f4b233148d268fc971aa76`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 226.9 KB (226907 bytes)  
+	-	`sha256:be29631efc26dfe657954fa68d227dc2849964ae477c335655abfe7cf1214c4c`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 228.2 KB (228168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f8e2b2d8c6d1af3dd8a1f3b5b76324e41cd381b9dd7f4cbd853a25f792f20c5b`  
-		Last Modified: Wed, 02 Dec 2026 09:46:32 GMT  
-		Size: 271.3 MB (271250142 bytes)  
+	-	`sha256:639e33c5317fed2ffb0d3573b4473977ea55e4a65c1da2d9292f55b3b6f04b8c`  
+		Last Modified: Tue, 08 Dec 2026 22:46:31 GMT  
+		Size: 271.3 MB (271250152 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:541e65c65ead24f5a742fcc2aef46fbbee3afe6300cad5cb84c907c0aa9350d4`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 317.0 B  
+	-	`sha256:33a98e66b0483e19ae4fa4edd6db6383a1b7af6083da027ee1c5e93368338b6e`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 319.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bda78e064d638585f8a3ec7b1c5e968c629fa7deca9fca5d3eb3d8cc4a09e54c`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 3.0 KB (3012 bytes)  
+	-	`sha256:6850fd027e5a016b37994817b9c091b9112137a0e78154cfd95ccf8acdae8fc4`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 3.0 KB (3010 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f941d4aa30a50d0f8bd251b2004842bf2128414e921d342eebaf7eef2528fd42`  
-		Last Modified: Wed, 02 Dec 2026 09:46:28 GMT  
+	-	`sha256:c6b8aa31fab3f9a3df518b9fe27e9bdc4fc6c358d5c538f0899061b41ac91305`  
+		Last Modified: Tue, 08 Dec 2026 22:46:25 GMT  
 		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.4.13` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:881818231b46c34c6b15114d8a49eb8362ef83d6850cc5a6defd05d8c706da82
+$ docker pull geonetwork@sha256:e781816546ff29041621d2ced06d86a29c67d367c4bc780233554fe9504e0d84
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4109734 bytes)**  
+-	Total Size: **4.1 MB (4109746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffb95f7ec900a453d19074b296695f5cc4cb163dd0c60308c5bbd911f8967918`
+-	Image ID: `sha256:68b82513bc44d6a31dc1fc3414cc2332a9c5a7e40b4564fcae403d3d800d29cb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e4b8e5433e4c6fdcd77082b35f2dfa2c50831a85ba68c9155061a198af296ee4`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
+	-	`sha256:781c3023da8d543c5e652af6fe97ec9bcb6fd950644ba740b1e188bfbbec27cd`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 4.1 MB (4084083 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:245515c618b94f56ddec60e44cc933d84964446d623ead187d90d12efff0b283`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 25.7 KB (25651 bytes)  
+	-	`sha256:d5d7cbcbc352611ee23aa2ebd40c8dfbf667e3cb35dd25d7b8bf1743edfb10ae`  
+		Last Modified: Tue, 08 Dec 2026 22:46:23 GMT  
+		Size: 25.7 KB (25663 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.4.13` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:155bc776e2ba789439c859e4b6c70c06faaf1f51b2edff964f635b7a71723299
+$ docker pull geonetwork@sha256:8826caf81a7ddf902ea87297c8b31ecb808e1db2bdadffea65be711248bc24c5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **379.8 MB (379775377 bytes)**  
+-	Total Size: **396.5 MB (396474593 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fa5fff8fd21dabb50295bb26f534fa61ed1184d48cbb75e1b1e74b5a1d12851c`
+-	Image ID: `sha256:4d842aa8da25c01cbd382605530b5b06e1aad1251ceb73558807bb7268cd0829`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -8914,65 +8914,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:39 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:13 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:13 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:14 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:03:42 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:03:42 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:54 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -8997,69 +8997,69 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:50 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78abe9197dd7c088afb626f3981184fe5861f32c3ca5bfb8f0dfa9641a4b2c0a`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
+	-	`sha256:530ff1442e4cbe69d9a6228d257e5990ba8d16d1eda949597f6cff14427fa3a8`  
+		Last Modified: Tue, 08 Dec 2026 22:04:04 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ef5b56efd8734700f723b480d9f3aed3dcc71f301d8b311605f9f5467fb3ef7`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
-		Size: 14.2 MB (14167554 bytes)  
+	-	`sha256:14c79bd3451e3d92dc453a1c051d16660b80e8686e32e0e812dc37bed0a4ae1c`  
+		Last Modified: Tue, 08 Dec 2026 22:04:05 GMT  
+		Size: 14.2 MB (14248095 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cb5722ba9f4223353bab1d80a2fe638506483bdd71c471fc0911c432f0ca556`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
-		Size: 225.9 KB (225944 bytes)  
+	-	`sha256:b035a02a8ef566b6aca8daac783b7d78c999729ce816b123d19b9d1432a91d2e`  
+		Last Modified: Tue, 08 Dec 2026 22:04:05 GMT  
+		Size: 16.8 MB (16843260 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56f4d22daf1e20dfe0118c257563e50e6442bb8b608fa5263b7097233f870ce8`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 239.0 KB (238984 bytes)  
+	-	`sha256:32ab017beb62bf1a7f6750c6cdd5e16c5c8fe7692645a297c07eec8468bb4ace`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
+		Size: 240.4 KB (240405 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d96b8a58dbd0f449715ecd5888295d622fa41446b17d50995799a50c83643960`  
-		Last Modified: Wed, 02 Dec 2026 08:41:28 GMT  
-		Size: 271.3 MB (271250152 bytes)  
+	-	`sha256:47a284a7a5692b39ba1ad1bdd0c1d4a42c1f9d1880de3104486207af2af7536f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:21 GMT  
+		Size: 271.3 MB (271250092 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:142870a9f6bedcf45d1e348c55d1fd7aae8913dd34a5fff92d330fdb702a1252`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
+	-	`sha256:d145ca1f5e28012578eea87661432eb750058b7a6de30b945c0cb2db6460abce`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
 		Size: 318.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c755f97dc9a43fa250cff14e62e54f5ab6278790f7e66263568a154df487dee6`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 3.0 KB (3008 bytes)  
+	-	`sha256:fed57c48f7bebc4d827ed6ad4a6dc7f3146e8d9260e869f83fe59b35184bea2c`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
+		Size: 3.0 KB (3007 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:99c6a8bddeefa8741c0feb5c8e85313272226884fed460932a988c8564aba780`  
-		Last Modified: Wed, 02 Dec 2026 08:41:24 GMT  
-		Size: 700.0 B  
+	-	`sha256:b6abf9dbf6f01f8d2b52b5edc1af7d27b842f83632c790ea0e125a3dc7524f90`  
+		Last Modified: Tue, 08 Dec 2026 22:19:17 GMT  
+		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.4.13` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:8cbb8b215f87e83f93eda3fd85a4dbb31287555060c4f1a798013d8d7b41399b
+$ docker pull geonetwork@sha256:b46d1c39b905c585030c1870e77ddbb094d01e1afa2141c1754c68e42698a7aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4107247 bytes)**  
+-	Total Size: **4.1 MB (4107259 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f9251edd2af3e8b9e5f868833ea338c1421f8a2393aa3e17f80d55af85b7107f`
+-	Image ID: `sha256:823c6c3ff11e02d3b4588140603677c91935f616dccbbe2302a1acb6941acd0b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8b90e30de5be95937a2b46b3f28e556348e6e83e0f7c16447fae0960ff4c8e63`  
-		Last Modified: Wed, 02 Dec 2026 08:41:23 GMT  
+	-	`sha256:1b5e8692590c64c409781b89a11e89fa5cc95151665b651b759b058a7c4c5537`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
 		Size: 4.1 MB (4081570 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b14b428b5982e58ae209ad439f67ac1532ad0edb365b3041050d912137f5a422`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 25.7 KB (25677 bytes)  
+	-	`sha256:31864c611142820bb312a272a7de34d2d9df8b8988d720dda44f0bfb30055188`  
+		Last Modified: Tue, 08 Dec 2026 22:19:15 GMT  
+		Size: 25.7 KB (25689 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:4.4.13` - linux; ppc64le
@@ -9255,13 +9255,13 @@ $ docker pull geonetwork@sha256:039446090140d7c043ddd85dcc066198be755fb506d1cc4e
 ### `geonetwork:4.4.13` - linux; s390x
 
 ```console
-$ docker pull geonetwork@sha256:5a98437a648b72e3b4bce3b2c7c46b58c62ceb30a2a1cfb6215ff7d8d3b00ad4
+$ docker pull geonetwork@sha256:8c9596c37986df561c5ead122bca98373256d518d2e9739b4e7c6ea51db905f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **376.6 MB (376574811 bytes)**  
+-	Total Size: **392.5 MB (392509916 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:37f2949e9910024b4b3e95df376823b89b9a10ca355433bad69b97efeb22c956`
+-	Image ID: `sha256:ef88a9d455ca6b380fdb12a5b31860839d78c95ce632114a88bfe48b8b8166c1`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -9309,50 +9309,50 @@ ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
 # Wed, 02 Dec 2026 06:28:20 GMT
 ENV TOMCAT_MAJOR=9
 # Wed, 02 Dec 2026 06:28:20 GMT
-ENV TOMCAT_VERSION=9.0.124
+ENV TOMCAT_VERSION=9.0.125
 # Wed, 02 Dec 2026 06:28:20 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:20 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:06:36 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 06:28:23 GMT
+# Tue, 08 Dec 2026 22:06:48 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:36:59 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -9385,67 +9385,67 @@ VOLUME [/catalogue-data]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4da3557b1f35e8356a725f999c1e7468bfc557cc6983ee36dfb61e5438fc9b4c`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.2 MB (14166844 bytes)  
+	-	`sha256:d2ca5957d4280715d3aa112085ccdaa57757afa9d51377a1f365d3f7a1c474f4`  
+		Last Modified: Tue, 08 Dec 2026 22:07:07 GMT  
+		Size: 14.2 MB (14246795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7579d347fda3a210b11b753db6383afd1b98a88f3aca91f6e106d1f28063060`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 233.4 KB (233358 bytes)  
+	-	`sha256:2875ec965be2f4a190cf104c111cd44641414154c807bbe10324cc8b320b2729`  
+		Last Modified: Tue, 08 Dec 2026 22:07:07 GMT  
+		Size: 16.1 MB (16087202 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6296c6aa6830071803076877dc09b79318ea0b1ff8eb6fc2cbb3f1005607a420`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 250.9 KB (250862 bytes)  
+	-	`sha256:15c90b6d7d05c1f086443ecf6ec0c466e57ccbd459f9d323fdf0829710601b6e`  
+		Last Modified: Tue, 08 Dec 2026 22:37:51 GMT  
+		Size: 252.2 KB (252163 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b0c9056a5f3b00abb24ada0a4fbb15825bbe44c5d882389a012a90091809635f`  
-		Last Modified: Wed, 02 Dec 2026 07:44:53 GMT  
-		Size: 271.3 MB (271250130 bytes)  
+	-	`sha256:3e7ff004c8b9b819c1196f49958fc917435b342fd209240ffa7bc754e1081ab8`  
+		Last Modified: Tue, 08 Dec 2026 22:37:54 GMT  
+		Size: 271.3 MB (271250134 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b8a91c0c73a718957752d7b2663c27763720533156f22f1fd4237071e7c1b90`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 318.0 B  
+	-	`sha256:b9faba2a78cba720278516de8b27a3e304aaea6db22cf8e0f74f3aeee795bcec`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 321.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7580adf8e347f86db7dcba8580bf891702e1f2085c81ccadc7b69ea3288b2e14`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 3.0 KB (3012 bytes)  
+	-	`sha256:f7beca5eaf4ff89905f3f1ac725e698a05047a854a1c57f4919d9be0b938fbbc`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 3.0 KB (3014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9862fe509035362a9fa3f43e093561ede34c0955314fbed99c8dd5a7dd3def76`  
-		Last Modified: Wed, 02 Dec 2026 07:44:49 GMT  
+	-	`sha256:a84cefd024b4d60ad67e7355067d06916636f2a21286a73810652a29dcee1527`  
+		Last Modified: Tue, 08 Dec 2026 22:37:51 GMT  
 		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:4.4.13` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:333ff384a92d36db75d2acab14c85cbd5083676cc575ced1476d315dffaab7de
+$ docker pull geonetwork@sha256:365d86c4dc05f28f46d84f90fb4340a48f3a794d1c22b9b092f622bea0d6bf0d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4106997 bytes)**  
+-	Total Size: **4.1 MB (4107005 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3363462b52fa521360c02c668ceef66a695485b4e397d4c50f2717e9eb64e9f7`
+-	Image ID: `sha256:271ec2ddab8bcd5e2071b57ec3dd516a2d77b2d950752a0a767498a11f6fb3c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1c388d4bfe4fba12c385bd627311c784a535ca4524d9b0684e96d5e9a452f9ce`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 4.1 MB (4081439 bytes)  
+	-	`sha256:2458f59d589c7cdcb7395acb434d6267ce5a8b42536f127345dcfcf820cc9e24`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 4.1 MB (4081435 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:25f276a847374e5964f8f037a371e603ff3e6b553c1e3a2611fb989273dd5304`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 25.6 KB (25558 bytes)  
+	-	`sha256:37e9c96d2a3e71fe50c819b59eece3b4ad1669ce6a1ef335b647d22882bf5e8d`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 25.6 KB (25570 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `geonetwork:latest`
 
 ```console
-$ docker pull geonetwork@sha256:9563a68dbb55507867b6f8d85c1604518e4a7de3503bb4f042b01b470597718a
+$ docker pull geonetwork@sha256:3cdaaf077979795a863e673ec2cc097f0e420fc3eb9f832e79df38706abee0dc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9464,13 +9464,13 @@ $ docker pull geonetwork@sha256:9563a68dbb55507867b6f8d85c1604518e4a7de3503bb4f0
 ### `geonetwork:latest` - linux; amd64
 
 ```console
-$ docker pull geonetwork@sha256:1d3cd3289b505e0585e76dc16a77db6234056d0292a6e269f7647114987a571e
+$ docker pull geonetwork@sha256:091b8bbeabe6942e9ef22dc6e1aaec8dbfc7ca33b2c2c8b0f48cbffe601b8afc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **382.4 MB (382400580 bytes)**  
+-	Total Size: **399.4 MB (399428002 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a60e18cc6ecbe25e5d8bcbcf1eebeaff3e963c020ca0d27a7266614022cff193`
+-	Image ID: `sha256:72074e7be17ec400cb520af88141ffd17583640d21d3734a1b56424bdf351084`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -9503,65 +9503,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:39 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:15 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:15 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:15 GMT
+# Tue, 08 Dec 2026 21:56:20 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:56:20 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:56:20 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Tue, 08 Dec 2026 21:56:32 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 08:35:25 GMT
+# Tue, 08 Dec 2026 22:03:02 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:35:33 GMT
+# Tue, 08 Dec 2026 22:03:11 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -9586,81 +9586,81 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:50 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a97a01b19020e9002fc15c11ec766b0e0477ab6523d46d7540f0f1707c4f599`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
+	-	`sha256:e901eb509888debfb18888e4c2fa3277d0ab7cc9ba51dc70496609ed1001e4b1`  
+		Last Modified: Tue, 08 Dec 2026 21:56:41 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbe761a77180b01a43e3fa03ac097d1d1caaeb795d071ababa4b96155898570c`  
-		Last Modified: Wed, 02 Dec 2026 07:15:28 GMT  
-		Size: 14.2 MB (14157811 bytes)  
+	-	`sha256:3678feb873d3e7cbcf0e4f3f96fed8a785320a5e5d38dce69591d6e5e7153537`  
+		Last Modified: Tue, 08 Dec 2026 21:56:42 GMT  
+		Size: 14.2 MB (14241197 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ab034b8861dfda51c40c7a5d4871ce531e314317ae228214fb977baf0eb3b21`  
-		Last Modified: Wed, 02 Dec 2026 07:15:28 GMT  
-		Size: 225.3 KB (225314 bytes)  
+	-	`sha256:60531aeff0c097a3e728c2722860ca5c3ec19434255a0595f2d72d8fe48657d8`  
+		Last Modified: Tue, 08 Dec 2026 21:56:42 GMT  
+		Size: 17.2 MB (17168093 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:90939bc2a862856f80c9591883c6d6587b7268cef13e535ce26c547c63480080`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 239.7 KB (239719 bytes)  
+	-	`sha256:23cb59b6d2f3ab2bc32d85dc246dbeb494f1c4abf7e18cdf65293e600a8f358b`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 241.0 KB (240971 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8cf8f085e4a0c84a70f21e71d2750f873b6ccff03418bacf1b02e59e70fb059`  
-		Last Modified: Wed, 02 Dec 2026 08:36:00 GMT  
-		Size: 271.3 MB (271250142 bytes)  
+	-	`sha256:4a2f38bcaf8b2981d8958cca2e4277589d71ac2788438873dde9a593ba41a523`  
+		Last Modified: Tue, 08 Dec 2026 22:03:39 GMT  
+		Size: 271.3 MB (271250152 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94c0f0c70a5c2d8757961dddeeea1730aabc1f301b205f79edddec10d880406`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 318.0 B  
+	-	`sha256:0be116fad86c1f468c88e6a8aa0d70960f1b520844a13d197360f85b6ffaabe0`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 319.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d16e99bd1de855d1d60d6e9a87a66a3734c4bc97905ec5abeafeb77800597f04`  
-		Last Modified: Wed, 02 Dec 2026 08:35:55 GMT  
-		Size: 3.0 KB (3011 bytes)  
+	-	`sha256:89848f7bf86fb0c73522c49b8cdc21d4651d0ccfa0917a47801d4cac76076655`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
+		Size: 3.0 KB (3006 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d043105f62edda57dbe0f5c6354696c13dc2942bb75d4859368e4ae1dba7816`  
-		Last Modified: Wed, 02 Dec 2026 08:35:56 GMT  
-		Size: 698.0 B  
+	-	`sha256:cdb28441b6ba4c00c225a35f9961017348778d36147028dff4480dfdf2b306ed`  
+		Last Modified: Tue, 08 Dec 2026 22:03:35 GMT  
+		Size: 697.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:latest` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:74857f8c2632c9f8e83cb17258354265c77500661a482e54eafffc644710de1d
+$ docker pull geonetwork@sha256:df06c4820b100e637f4e0db0ec1d37b90dd0e14740c86061a77373c05740de99
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4106038 bytes)**  
+-	Total Size: **4.1 MB (4106050 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a339aa3552135f3a1aed84b2279d6ed5a35836f4afb569766afc5dc588091ce8`
+-	Image ID: `sha256:58b87f6641e1bb03dd864dfea66865d8fd357d18bb5309dfe1dd9bdabdb16811`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8fcdf428812a0d09ddfb8b6986328ce381e01ee89f02c736f8745d57cff22d61`  
-		Last Modified: Wed, 02 Dec 2026 08:35:55 GMT  
+	-	`sha256:1050be782e89539946a3cf4a424c5073fc0bbcb0ec600c232fe1cfd319e7ca17`  
+		Last Modified: Tue, 08 Dec 2026 22:03:34 GMT  
 		Size: 4.1 MB (4080480 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebc99d175c4f44be0f102653ec461ec2a6f131741b742c5e814254dc65334149`  
-		Last Modified: Wed, 02 Dec 2026 08:35:54 GMT  
-		Size: 25.6 KB (25558 bytes)  
+	-	`sha256:51c42ef67f0e2aea42d1fd8d0ad8896f98dd4bb3b2b6ca7e0b87b8be08ae2590`  
+		Last Modified: Tue, 08 Dec 2026 22:03:33 GMT  
+		Size: 25.6 KB (25570 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:latest` - linux; arm variant v7
 
 ```console
-$ docker pull geonetwork@sha256:132c12160e64c576cca90b7e1a2da790dd5fda4a88789735de7929a80c3341ae
+$ docker pull geonetwork@sha256:791f36c07539f80377b12c7337e53cfb399968a78db256b2f7c0d00b0cdfb4d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **376.2 MB (376241897 bytes)**  
+-	Total Size: **392.2 MB (392178284 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55b60c664e79a10567b77d5cb5686e5a7ad9ac3fc408f9228b3c732edd54ef18`
+-	Image ID: `sha256:26f64517f0df618401b32f4e88229752ca9ea116928c97ac85f3250300edced6`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -9693,65 +9693,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:07:49 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 08:10:43 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 08:10:43 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 08:10:43 GMT
+# Tue, 08 Dec 2026 22:08:58 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:08:58 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:08:59 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 08:10:47 GMT
+# Tue, 08 Dec 2026 22:09:16 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 08:10:48 GMT
+# Tue, 08 Dec 2026 22:09:17 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 09:45:55 GMT
+# Tue, 08 Dec 2026 22:45:50 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:45:59 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 09:46:03 GMT
+# Tue, 08 Dec 2026 22:46:00 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -9776,81 +9776,81 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:08:00 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be254644e3fa04c274cada99f9152a82d71eec6e87040cda52351b03010f441b`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 137.0 B  
+	-	`sha256:2afc478c2d47f7188c646ec3cbbafb4861cd15bf41b0a2bb175750ee1400a5dc`  
+		Last Modified: Tue, 08 Dec 2026 22:09:26 GMT  
+		Size: 136.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27d4c15e20122cbc9487b997311957279412435e0eb55f56bd3f34bcbb9174bf`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 14.1 MB (14093085 bytes)  
+	-	`sha256:22616030094f4e810ec1e7af26cc1a05ab90239c31197c236d89a2578b8f7d8c`  
+		Last Modified: Tue, 08 Dec 2026 22:09:27 GMT  
+		Size: 14.2 MB (14172882 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6d1b2eb43b9a9fdcc229a0c82b0e9ccdd27b6e914d48d2f9f7b5cb987d7ae5b`  
-		Last Modified: Wed, 02 Dec 2026 08:10:56 GMT  
-		Size: 196.9 KB (196938 bytes)  
+	-	`sha256:ddc62b3f4508f2d02708885aad277deaa80e073616230830541d3e84d882f719`  
+		Last Modified: Tue, 08 Dec 2026 22:09:27 GMT  
+		Size: 16.1 MB (16052258 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9486215b1b844c448b13f12b545580c661a8933003f4b233148d268fc971aa76`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 226.9 KB (226907 bytes)  
+	-	`sha256:be29631efc26dfe657954fa68d227dc2849964ae477c335655abfe7cf1214c4c`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 228.2 KB (228168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f8e2b2d8c6d1af3dd8a1f3b5b76324e41cd381b9dd7f4cbd853a25f792f20c5b`  
-		Last Modified: Wed, 02 Dec 2026 09:46:32 GMT  
-		Size: 271.3 MB (271250142 bytes)  
+	-	`sha256:639e33c5317fed2ffb0d3573b4473977ea55e4a65c1da2d9292f55b3b6f04b8c`  
+		Last Modified: Tue, 08 Dec 2026 22:46:31 GMT  
+		Size: 271.3 MB (271250152 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:541e65c65ead24f5a742fcc2aef46fbbee3afe6300cad5cb84c907c0aa9350d4`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 317.0 B  
+	-	`sha256:33a98e66b0483e19ae4fa4edd6db6383a1b7af6083da027ee1c5e93368338b6e`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 319.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bda78e064d638585f8a3ec7b1c5e968c629fa7deca9fca5d3eb3d8cc4a09e54c`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 3.0 KB (3012 bytes)  
+	-	`sha256:6850fd027e5a016b37994817b9c091b9112137a0e78154cfd95ccf8acdae8fc4`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
+		Size: 3.0 KB (3010 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f941d4aa30a50d0f8bd251b2004842bf2128414e921d342eebaf7eef2528fd42`  
-		Last Modified: Wed, 02 Dec 2026 09:46:28 GMT  
+	-	`sha256:c6b8aa31fab3f9a3df518b9fe27e9bdc4fc6c358d5c538f0899061b41ac91305`  
+		Last Modified: Tue, 08 Dec 2026 22:46:25 GMT  
 		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:latest` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:881818231b46c34c6b15114d8a49eb8362ef83d6850cc5a6defd05d8c706da82
+$ docker pull geonetwork@sha256:e781816546ff29041621d2ced06d86a29c67d367c4bc780233554fe9504e0d84
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4109734 bytes)**  
+-	Total Size: **4.1 MB (4109746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffb95f7ec900a453d19074b296695f5cc4cb163dd0c60308c5bbd911f8967918`
+-	Image ID: `sha256:68b82513bc44d6a31dc1fc3414cc2332a9c5a7e40b4564fcae403d3d800d29cb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e4b8e5433e4c6fdcd77082b35f2dfa2c50831a85ba68c9155061a198af296ee4`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
+	-	`sha256:781c3023da8d543c5e652af6fe97ec9bcb6fd950644ba740b1e188bfbbec27cd`  
+		Last Modified: Tue, 08 Dec 2026 22:46:24 GMT  
 		Size: 4.1 MB (4084083 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:245515c618b94f56ddec60e44cc933d84964446d623ead187d90d12efff0b283`  
-		Last Modified: Wed, 02 Dec 2026 09:46:27 GMT  
-		Size: 25.7 KB (25651 bytes)  
+	-	`sha256:d5d7cbcbc352611ee23aa2ebd40c8dfbf667e3cb35dd25d7b8bf1743edfb10ae`  
+		Last Modified: Tue, 08 Dec 2026 22:46:23 GMT  
+		Size: 25.7 KB (25663 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull geonetwork@sha256:155bc776e2ba789439c859e4b6c70c06faaf1f51b2edff964f635b7a71723299
+$ docker pull geonetwork@sha256:8826caf81a7ddf902ea87297c8b31ecb808e1db2bdadffea65be711248bc24c5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **379.8 MB (379775377 bytes)**  
+-	Total Size: **396.5 MB (396474593 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fa5fff8fd21dabb50295bb26f534fa61ed1184d48cbb75e1b1e74b5a1d12851c`
+-	Image ID: `sha256:4d842aa8da25c01cbd382605530b5b06e1aad1251ceb73558807bb7268cd0829`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -9883,65 +9883,65 @@ RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java 
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:39 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 07:15:13 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 07:15:13 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 07:15:13 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 07:15:14 GMT
+# Tue, 08 Dec 2026 22:03:42 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 22:03:42 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:03:42 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:54 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 07:15:18 GMT
+# Tue, 08 Dec 2026 22:03:55 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 08:40:52 GMT
+# Tue, 08 Dec 2026 22:18:44 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 08:41:00 GMT
+# Tue, 08 Dec 2026 22:18:53 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -9966,69 +9966,69 @@ VOLUME [/catalogue-data]
 		Last Modified: Wed, 02 Dec 2026 05:09:50 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78abe9197dd7c088afb626f3981184fe5861f32c3ca5bfb8f0dfa9641a4b2c0a`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
+	-	`sha256:530ff1442e4cbe69d9a6228d257e5990ba8d16d1eda949597f6cff14427fa3a8`  
+		Last Modified: Tue, 08 Dec 2026 22:04:04 GMT  
 		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ef5b56efd8734700f723b480d9f3aed3dcc71f301d8b311605f9f5467fb3ef7`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
-		Size: 14.2 MB (14167554 bytes)  
+	-	`sha256:14c79bd3451e3d92dc453a1c051d16660b80e8686e32e0e812dc37bed0a4ae1c`  
+		Last Modified: Tue, 08 Dec 2026 22:04:05 GMT  
+		Size: 14.2 MB (14248095 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cb5722ba9f4223353bab1d80a2fe638506483bdd71c471fc0911c432f0ca556`  
-		Last Modified: Wed, 02 Dec 2026 07:15:27 GMT  
-		Size: 225.9 KB (225944 bytes)  
+	-	`sha256:b035a02a8ef566b6aca8daac783b7d78c999729ce816b123d19b9d1432a91d2e`  
+		Last Modified: Tue, 08 Dec 2026 22:04:05 GMT  
+		Size: 16.8 MB (16843260 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56f4d22daf1e20dfe0118c257563e50e6442bb8b608fa5263b7097233f870ce8`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 239.0 KB (238984 bytes)  
+	-	`sha256:32ab017beb62bf1a7f6750c6cdd5e16c5c8fe7692645a297c07eec8468bb4ace`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
+		Size: 240.4 KB (240405 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d96b8a58dbd0f449715ecd5888295d622fa41446b17d50995799a50c83643960`  
-		Last Modified: Wed, 02 Dec 2026 08:41:28 GMT  
-		Size: 271.3 MB (271250152 bytes)  
+	-	`sha256:47a284a7a5692b39ba1ad1bdd0c1d4a42c1f9d1880de3104486207af2af7536f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:21 GMT  
+		Size: 271.3 MB (271250092 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:142870a9f6bedcf45d1e348c55d1fd7aae8913dd34a5fff92d330fdb702a1252`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
+	-	`sha256:d145ca1f5e28012578eea87661432eb750058b7a6de30b945c0cb2db6460abce`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
 		Size: 318.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c755f97dc9a43fa250cff14e62e54f5ab6278790f7e66263568a154df487dee6`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 3.0 KB (3008 bytes)  
+	-	`sha256:fed57c48f7bebc4d827ed6ad4a6dc7f3146e8d9260e869f83fe59b35184bea2c`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
+		Size: 3.0 KB (3007 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:99c6a8bddeefa8741c0feb5c8e85313272226884fed460932a988c8564aba780`  
-		Last Modified: Wed, 02 Dec 2026 08:41:24 GMT  
-		Size: 700.0 B  
+	-	`sha256:b6abf9dbf6f01f8d2b52b5edc1af7d27b842f83632c790ea0e125a3dc7524f90`  
+		Last Modified: Tue, 08 Dec 2026 22:19:17 GMT  
+		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:latest` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:8cbb8b215f87e83f93eda3fd85a4dbb31287555060c4f1a798013d8d7b41399b
+$ docker pull geonetwork@sha256:b46d1c39b905c585030c1870e77ddbb094d01e1afa2141c1754c68e42698a7aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4107247 bytes)**  
+-	Total Size: **4.1 MB (4107259 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f9251edd2af3e8b9e5f868833ea338c1421f8a2393aa3e17f80d55af85b7107f`
+-	Image ID: `sha256:823c6c3ff11e02d3b4588140603677c91935f616dccbbe2302a1acb6941acd0b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8b90e30de5be95937a2b46b3f28e556348e6e83e0f7c16447fae0960ff4c8e63`  
-		Last Modified: Wed, 02 Dec 2026 08:41:23 GMT  
+	-	`sha256:1b5e8692590c64c409781b89a11e89fa5cc95151665b651b759b058a7c4c5537`  
+		Last Modified: Tue, 08 Dec 2026 22:19:16 GMT  
 		Size: 4.1 MB (4081570 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b14b428b5982e58ae209ad439f67ac1532ad0edb365b3041050d912137f5a422`  
-		Last Modified: Wed, 02 Dec 2026 08:41:22 GMT  
-		Size: 25.7 KB (25677 bytes)  
+	-	`sha256:31864c611142820bb312a272a7de34d2d9df8b8988d720dda44f0bfb30055188`  
+		Last Modified: Tue, 08 Dec 2026 22:19:15 GMT  
+		Size: 25.7 KB (25689 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `geonetwork:latest` - linux; ppc64le
@@ -10224,13 +10224,13 @@ $ docker pull geonetwork@sha256:039446090140d7c043ddd85dcc066198be755fb506d1cc4e
 ### `geonetwork:latest` - linux; s390x
 
 ```console
-$ docker pull geonetwork@sha256:5a98437a648b72e3b4bce3b2c7c46b58c62ceb30a2a1cfb6215ff7d8d3b00ad4
+$ docker pull geonetwork@sha256:8c9596c37986df561c5ead122bca98373256d518d2e9739b4e7c6ea51db905f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **376.6 MB (376574811 bytes)**  
+-	Total Size: **392.5 MB (392509916 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:37f2949e9910024b4b3e95df376823b89b9a10ca355433bad69b97efeb22c956`
+-	Image ID: `sha256:ef88a9d455ca6b380fdb12a5b31860839d78c95ce632114a88bfe48b8b8166c1`
 -	Entrypoint: `["\/geonetwork-entrypoint.sh"]`
 -	Default Command: `["catalina.sh","run"]`
 
@@ -10278,50 +10278,50 @@ ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
 # Wed, 02 Dec 2026 06:28:20 GMT
 ENV TOMCAT_MAJOR=9
 # Wed, 02 Dec 2026 06:28:20 GMT
-ENV TOMCAT_VERSION=9.0.124
+ENV TOMCAT_VERSION=9.0.125
 # Wed, 02 Dec 2026 06:28:20 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:28:20 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 22:06:36 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Wed, 02 Dec 2026 06:28:23 GMT
+# Tue, 08 Dec 2026 22:06:48 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:28:24 GMT
+# Tue, 08 Dec 2026 22:06:50 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV DATA_DIR=/catalogue-data
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV WEBAPP_CONTEXT_PATH=/geonetwork
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_CONFIG_PROPERTIES=-Dgeonetwork.dir=/catalogue-data         -Dgeonetwork.formatter.dir=/catalogue-data/data/formatter         -Dgeonetwork.schema.dir=/opt/geonetwork/WEB-INF/data/config/schema_plugins         -Dgeonetwork.indexConfig.dir=/opt/geonetwork/WEB-INF/data/config/index
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV JAVA_OPTS=-Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true         -Xms512M -Xss512M -Xmx2G -XX:+UseConcMarkSweepGC
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         curl         unzip     ;     rm -rf /var/lib/apt/lists/*;     mkdir -p "${DATA_DIR}";     mkdir -p /opt/geonetwork;     mkdir -p /usr/local/tomcat/conf/Catalina/localhost # buildkit
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_FILE=geonetwork.war
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_VERSION=4.4.13
-# Wed, 02 Dec 2026 07:44:06 GMT
+# Tue, 08 Dec 2026 22:36:44 GMT
 ENV GN_DOWNLOAD_SHA256=2320f21e936dbe57b8160a554e8196734c1eaba787ed51eb421c47dc60c261ba
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:36:59 GMT
 RUN set -eux;     cd /opt/geonetwork/;     curl -fSL -o geonetwork.war         "https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v${GN_VERSION}/${GN_FILE}/download";    echo "${GN_DOWNLOAD_SHA256} *geonetwork.war" | sha256sum -c;     unzip -q geonetwork.war;     rm geonetwork.war # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY tomcat/geonetwork_context_template.xml /usr/local/share/geonetwork/geonetwork_context_template.xml # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY tomcat/server.xml /usr/local/tomcat/conf/server.xml # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 COPY ./docker-entrypoint.sh /geonetwork-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 ENTRYPOINT ["/geonetwork-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 02 Dec 2026 07:44:19 GMT
+# Tue, 08 Dec 2026 22:37:00 GMT
 VOLUME [/catalogue-data]
 ```
 
@@ -10354,59 +10354,59 @@ VOLUME [/catalogue-data]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4da3557b1f35e8356a725f999c1e7468bfc557cc6983ee36dfb61e5438fc9b4c`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 14.2 MB (14166844 bytes)  
+	-	`sha256:d2ca5957d4280715d3aa112085ccdaa57757afa9d51377a1f365d3f7a1c474f4`  
+		Last Modified: Tue, 08 Dec 2026 22:07:07 GMT  
+		Size: 14.2 MB (14246795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7579d347fda3a210b11b753db6383afd1b98a88f3aca91f6e106d1f28063060`  
-		Last Modified: Wed, 02 Dec 2026 06:28:36 GMT  
-		Size: 233.4 KB (233358 bytes)  
+	-	`sha256:2875ec965be2f4a190cf104c111cd44641414154c807bbe10324cc8b320b2729`  
+		Last Modified: Tue, 08 Dec 2026 22:07:07 GMT  
+		Size: 16.1 MB (16087202 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6296c6aa6830071803076877dc09b79318ea0b1ff8eb6fc2cbb3f1005607a420`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 250.9 KB (250862 bytes)  
+	-	`sha256:15c90b6d7d05c1f086443ecf6ec0c466e57ccbd459f9d323fdf0829710601b6e`  
+		Last Modified: Tue, 08 Dec 2026 22:37:51 GMT  
+		Size: 252.2 KB (252163 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b0c9056a5f3b00abb24ada0a4fbb15825bbe44c5d882389a012a90091809635f`  
-		Last Modified: Wed, 02 Dec 2026 07:44:53 GMT  
-		Size: 271.3 MB (271250130 bytes)  
+	-	`sha256:3e7ff004c8b9b819c1196f49958fc917435b342fd209240ffa7bc754e1081ab8`  
+		Last Modified: Tue, 08 Dec 2026 22:37:54 GMT  
+		Size: 271.3 MB (271250134 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b8a91c0c73a718957752d7b2663c27763720533156f22f1fd4237071e7c1b90`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 318.0 B  
+	-	`sha256:b9faba2a78cba720278516de8b27a3e304aaea6db22cf8e0f74f3aeee795bcec`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 321.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7580adf8e347f86db7dcba8580bf891702e1f2085c81ccadc7b69ea3288b2e14`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 3.0 KB (3012 bytes)  
+	-	`sha256:f7beca5eaf4ff89905f3f1ac725e698a05047a854a1c57f4919d9be0b938fbbc`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 3.0 KB (3014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9862fe509035362a9fa3f43e093561ede34c0955314fbed99c8dd5a7dd3def76`  
-		Last Modified: Wed, 02 Dec 2026 07:44:49 GMT  
+	-	`sha256:a84cefd024b4d60ad67e7355067d06916636f2a21286a73810652a29dcee1527`  
+		Last Modified: Tue, 08 Dec 2026 22:37:51 GMT  
 		Size: 699.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `geonetwork:latest` - unknown; unknown
 
 ```console
-$ docker pull geonetwork@sha256:333ff384a92d36db75d2acab14c85cbd5083676cc575ced1476d315dffaab7de
+$ docker pull geonetwork@sha256:365d86c4dc05f28f46d84f90fb4340a48f3a794d1c22b9b092f622bea0d6bf0d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4106997 bytes)**  
+-	Total Size: **4.1 MB (4107005 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3363462b52fa521360c02c668ceef66a695485b4e397d4c50f2717e9eb64e9f7`
+-	Image ID: `sha256:271ec2ddab8bcd5e2071b57ec3dd516a2d77b2d950752a0a767498a11f6fb3c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1c388d4bfe4fba12c385bd627311c784a535ca4524d9b0684e96d5e9a452f9ce`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 4.1 MB (4081439 bytes)  
+	-	`sha256:2458f59d589c7cdcb7395acb434d6267ce5a8b42536f127345dcfcf820cc9e24`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 4.1 MB (4081435 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:25f276a847374e5964f8f037a371e603ff3e6b553c1e3a2611fb989273dd5304`  
-		Last Modified: Wed, 02 Dec 2026 07:44:48 GMT  
-		Size: 25.6 KB (25558 bytes)  
+	-	`sha256:37e9c96d2a3e71fe50c819b59eece3b4ad1669ce6a1ef335b647d22882bf5e8d`  
+		Last Modified: Tue, 08 Dec 2026 22:37:50 GMT  
+		Size: 25.6 KB (25570 bytes)  
 		MIME: application/vnd.in-toto+json
