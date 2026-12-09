@@ -1866,7 +1866,7 @@ $ docker pull caddy@sha256:dea9f745c1354f8ad1c7593c72de63700980e2b1acf07e5130f93
 ## `caddy:2-builder`
 
 ```console
-$ docker pull caddy@sha256:0d050ef6a4631dce247bf0a33cc9c131ad3cf88b81f67f745d22c916a00202af
+$ docker pull caddy@sha256:debf8261e1329521375b2b780e854f0fd0f34d47d866df1cd31647f21b139257
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1885,8 +1885,8 @@ $ docker pull caddy@sha256:0d050ef6a4631dce247bf0a33cc9c131ad3cf88b81f67f745d22c
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.20348.6016; amd64
 
 ### `caddy:2-builder` - linux; amd64
 
@@ -2675,58 +2675,58 @@ $ docker pull caddy@sha256:ee264d90965a11f650986ed6c3288248f75fff3c187f35ecbb4d2
 		Size: 20.1 KB (20128 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `caddy:2-builder` - windows version 10.0.26100.33828; amd64
+### `caddy:2-builder` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:84ad0bdfd38a9ad11fb30f34b3f2218e82eda285d7b3ff1d4dace6b467696c37
+$ docker pull caddy@sha256:978c9bf6f13e1e19c2ed9ad1342698fd67606602cf2578a288aa28fe721d654f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2527220760 bytes)**  
+-	Total Size: **2.5 GB (2537680865 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd56d9cb90040dccc24728e102868591186acbbeb3e467ad127e25d5ede12626`
+-	Image ID: `sha256:e91f23dae87f651f386936fdd1bd20fbd300b28b18c5efda016700a06c9e4049`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Tue, 08 Dec 2026 18:14:34 GMT
+# Sat, 05 Dec 2026 21:01:55 GMT
+RUN Install update 10.0.26100.34029
+# Tue, 08 Dec 2026 22:11:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:14:37 GMT
+# Tue, 08 Dec 2026 22:18:58 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:14:39 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:14:42 GMT
+# Tue, 08 Dec 2026 22:19:00 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:16:29 GMT
+# Tue, 08 Dec 2026 22:19:11 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:16:30 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:16:44 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:16:45 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:18:19 GMT
+# Tue, 08 Dec 2026 22:20:42 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:18:20 GMT
+# Tue, 08 Dec 2026 22:20:43 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:43:02 GMT
+# Tue, 08 Dec 2026 23:16:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:43:04 GMT
+# Tue, 08 Dec 2026 23:16:31 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:43:10 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:43:11 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 WORKDIR C:\
 ```
 
@@ -2735,131 +2735,131 @@ WORKDIR C:\
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
+	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
+		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
+		Size: 894.5 MB (894497090 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9c0c5f8dd10da05b3b750f3ea62426d0d3c3fa8aec4ddca9f96b7672d828bc0`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:187862e1f6d9ccd44305d9cd2145ba519ca971429f98c65388c6805e0509525a`  
+		Last Modified: Tue, 08 Dec 2026 22:13:15 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:657025aec28692ab87dba256dc544f7da330d5518820d2b26f9a7e6699bf1a80`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d25afc707feadc787c111b828cd1f18458013b6b4ca5a8ba4b9b2eb5649860cd`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
+	-	`sha256:24159ab8ffac755b968d7c214afd7998f329a9f0a7a94bf28f766e5a489101d8`  
+		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:762de67a83a5c0ef048637052ecd5b4b2012f6afeb2078a32375edc2cbaf8688`  
-		Last Modified: Tue, 08 Dec 2026 18:18:30 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:c3f2e26ab10a7f311030731620f992886be5548f042da42822588a2b57b6fd58`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7a32ab6955c4d827b65d06faf79496cc0f5b5fb052a0dbbb4319992dd626d47`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
-		Size: 1.3 KB (1314 bytes)  
+	-	`sha256:0eed519b6df75c9b1bdf70f5d4251645b3822ef8479016a7f6f4bcb724d91679`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:936529e0c964fa44e53d1c859cac21de0d2c79a22df0b48daacb2978312a00b5`  
-		Last Modified: Tue, 08 Dec 2026 18:18:35 GMT  
-		Size: 43.4 MB (43370164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c13d39b65327939375c0f2be3c65feac6a921c679b4cccc044b0ffa788d106`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3aaf9377a07c129fcf7ae3fe5093b2316a6eca2f9b938db19a6e25dbd99e8b5a`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 355.6 KB (355627 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:972a8c7b7e1d2f848bd86c85c2f544da9e94900b309b4fbbeb0d540c2e3f9021`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5c9d4e496953942c1ea7110834ef0ee255264d8e1cd8ff5fe6398b9b34d8c21`  
-		Last Modified: Tue, 08 Dec 2026 18:18:40 GMT  
-		Size: 73.9 MB (73938240 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628b28563dd4154ad7a92a5592c060a6f088a254067d9bbe2cec24e48d2de392`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.4 KB (1434 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1692129edb29e35d3b653c65befed91e64c7f4fc84a6fb87dc46ed64fa3ff87e`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
+	-	`sha256:f927be50120ff5f6cb11e03a4261c6816603718387c4bcbb7af41b0aa169cd76`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c8047d605a586b2159eab7628be1f15a474dbfdebe9ee2ca3c3b1e5224e783a`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:3c4f65887e115e81a330dc23ff7fa51b0934c816e8903810d48a324cddcb1f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+		Size: 43.3 MB (43347155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d1965992bf0a4c45c63bf10eb90e6beb46d3ad023ed4d45981a6198e0a802b0`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:b3320f0a50ab436c1aa62905c70864d82dd29f48adb77de96148d5120c60638b`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4456a85322b8404c29241e2f3f9da0afc1df18ad422edc40bab8cbb4e32cdc0f`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c8b9c241bc1e886a4bb39df37ba10b9533a99d0a9c686af3f9207e85b0ab4189`  
+		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+		Size: 344.1 KB (344057 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebaffda3d03929860a170868dd76485e733b46d41bae1897fcde721056495de3`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
-		Size: 2.5 MB (2472140 bytes)  
+	-	`sha256:30243414fe3dcdbdd5358974c3c7db73ffd3ca9560f6acef3c1b3ff999923b7f`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7df8ea61ffcf585aa7f2288545a49ceaa815d840f403b57e7bad6909abbeeda9`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:e171e87c4dc400319783647019a11689f7d71ba7a3a69baf3020434a840e2e70`  
+		Last Modified: Tue, 08 Dec 2026 22:21:05 GMT  
+		Size: 74.0 MB (73961970 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6299d6d0b5549ef41dbe7042c15172522db75dbdc429a662161cd3e3cf115803`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.4 KB (1413 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9299bcd248c0d24e8960ff5faad37a2b5e9032782578b817c3bfd9bb68837005`  
+		Last Modified: Tue, 08 Dec 2026 23:16:47 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ddf09e42805cde563f455edccad29277a610e9e902ca7afb88bc79760fda7f3f`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1316 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f25f03efd8221cc719d66856b764d97515f20477c60f5592bb3bdc0b289164c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1304 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc9f4a2e3e8cdb52bddc7b7a3f92e35eed04b3acaa2411f2d446b8ba6e60e80e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b29cca5d44f93e7eb4f1267994e88f6fc157d4b5e3a06520f3751233ef66a0a3`  
+		Last Modified: Tue, 08 Dec 2026 23:16:46 GMT  
+		Size: 2.5 MB (2454330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:433aca2c71a21f4e27762903c71752a889f53ed0f2e74a5e98c5c6e813125860`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `caddy:2-builder` - windows version 10.0.20348.5873; amd64
+### `caddy:2-builder` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:7e0bb17289e53db63151fb4b887f0d9f8e9d201a68c06c64d865ed7abb52cf2e
+$ docker pull caddy@sha256:ab456c8ae7d4b9239a6caf77db495b7daca81397fe4ebb5828c6ac691ca9c41e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2366129376 bytes)**  
+-	Total Size: **2.4 GB (2381383124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ac36a3f5113a744c6be4f2b51f3232c52e69b6efc6c8b08a8a55b71d03a1ec2`
+-	Image ID: `sha256:992a4742b905c6f6fe5e877a9f64fbe7d175a0cd5f70a6d0c59149a6c91286e9`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Tue, 08 Dec 2026 18:15:21 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:03:41 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:15:25 GMT
+# Tue, 08 Dec 2026 22:20:02 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:15:28 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:15:30 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:15:33 GMT
+# Tue, 08 Dec 2026 22:20:04 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:17:51 GMT
+# Tue, 08 Dec 2026 22:20:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:17:53 GMT
+# Tue, 08 Dec 2026 22:20:18 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:20:43 GMT
+# Tue, 08 Dec 2026 22:21:52 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:20:44 GMT
+# Tue, 08 Dec 2026 22:21:54 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:43 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:44 GMT
 WORKDIR C:\
 ```
 
@@ -2868,77 +2868,77 @@ WORKDIR C:\
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d5f97b2d37d161536740dbf00523bbd4b35715e8f0ae1085c725160d5fbaadb`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5ef6afda24bb4b94fc2e557391e1473c0388d8251a9da2071db65704f8d4df1`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1297 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ffee85a58cd0275498d785a20829c047bd03cd6ca2886f20e20ab8ad27a8aa6`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
+	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be491af2f2ff41840282c4c8a36f69f68c1a366b81cc28dae0c8fd5f743b1a56`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e7c7a67249e2e7a531fbca330108ac67ede03347e232aa47b615b5c546b9f295`  
+		Last Modified: Tue, 08 Dec 2026 22:22:11 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:157d251ac8a7dadb97d4ed0b2b447682ee8d41a55d47119dc20d7db6f99ea604`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:4e58483e9fba97f29ac068f656b537d2fec5c243ed54057ae75722deb8422aef`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7db2163bebadfaa9a026b3d7e9d84aeedf8958a29a01a0a768fd629e932a058c`  
-		Last Modified: Tue, 08 Dec 2026 18:20:56 GMT  
-		Size: 43.4 MB (43353776 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6afd0c7261ff7155619557cb5b88fef7ebba40162617311f38e5f60e4e884c1b`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08451e72f7cdf39ab92ae5e5d802baf1003239b5ca0e84934bb51377ab01973f`  
-		Last Modified: Tue, 08 Dec 2026 18:20:50 GMT  
-		Size: 292.0 KB (292011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e737b703eb9e59e0aa449bd936925f5f857cdeb5f96caa83e6951db068a9d5e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5203d8af4d8c8b00df6a29b8c076ea15e3352f2da8208d7bc0b7856a3edde830`  
-		Last Modified: Tue, 08 Dec 2026 18:20:59 GMT  
-		Size: 73.9 MB (73920333 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:60563d38e1646134a9c1bf9beacce9553ca7e587cb11317df40739ebab06fc1e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.4 KB (1445 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c049ef2e3486b9096985c8f00286a8ec8747e363d1dbf83ab5cc98b11514a53e`  
-		Last Modified: Tue, 08 Dec 2026 18:45:27 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:36245c3beea71c547c2a3fb3de788a159db167afb802092ad843484019412ddd`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5953fa263dc64e69ca40a241915232077b025d75514d3940d3ef25b7ae09a97`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:a931279459dc8c44c109341da2ecdd6dc2912d07e954ad5fbc0186a40a5fa06d`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:abfc4ffb4e57ed0f15ddb9f17b81b4505dce5ca8cb07333ee9fcae80cf72ccba`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:f4198c8a0ebb1bf09bb6a2594b5db50ac75c85610c0f1f962937f773ff6360a4`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:137f5fd82b21a170e65f154802b5da64d17d65b03ae378b6cdc3fe2a344f905c`  
+		Last Modified: Tue, 08 Dec 2026 22:22:13 GMT  
+		Size: 43.3 MB (43338303 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:549fac07000f385b29b6a00c700b543becf1151ffdf900a8335b2ec80df37e1b`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:405cdaef9d79819b44fcc5ae6f1e8f1405578b70f38869d43e7e7296f9e10b72`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 328.6 KB (328650 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:284c07de3b7bd523a581caf11cbd8cc6da3e9efead4467fe027dc85ce36300ca`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c42bddc77cef3e83300248813b0924c1326bfb636de6df4d964aed47c22ba909`  
+		Last Modified: Tue, 08 Dec 2026 22:22:17 GMT  
+		Size: 73.9 MB (73941080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:def81a7c6c6a873e84d62573326e74410451c6d85cb010cb47f113462f97c2c8`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.5 KB (1472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:711164783233cdfbd3ed1c7d72cfbb054e2a4fd40b4e32006bfc0098ea2a5fd1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:52 GMT  
+		Size: 1.3 KB (1327 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5c40eccce2442a62926fd90191e2ae1c4e70845e8156cda6b8f8d7ccff5e8e76`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1324 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4001099ed84ad517ca6efed6c1ecc1fe774f51bc09506d41eb0325a6705c411a`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1a258c32148094b133cbd151b0d73d4743586cf46b27b9279bd0ae5044422c28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d5b81deb054c6f58ecbe885c1365261abb3272d1d4670bcf34a0968e75f46fb5`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 2.5 MB (2479876 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dfc062883a81d4f1dfaa31e063ad9682407e196a887d3f550b4de6487502ca6c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3d99006d5ce9bdd38d7596082dafe7543b6a8e88e5b551372f48fba49aa7a1ad`  
-		Last Modified: Tue, 08 Dec 2026 18:45:28 GMT  
-		Size: 2.5 MB (2455543 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d4bb03d8b534de5b7359724ca143062b55144f2f71900f367542bad42dffa39`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2-builder-alpine`
@@ -3754,65 +3754,65 @@ $ docker pull caddy@sha256:ee264d90965a11f650986ed6c3288248f75fff3c187f35ecbb4d2
 ## `caddy:2-builder-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull caddy@sha256:7e14c79f889594aaf5269462e0f7869b77c411ce2d7b365fc708f5f09a11f315
+$ docker pull caddy@sha256:50a7a2c438308f313208235c46e3438a65bec20a6d3cee0026670417a288ded7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:2-builder-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `caddy:2-builder-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:7e0bb17289e53db63151fb4b887f0d9f8e9d201a68c06c64d865ed7abb52cf2e
+$ docker pull caddy@sha256:ab456c8ae7d4b9239a6caf77db495b7daca81397fe4ebb5828c6ac691ca9c41e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2366129376 bytes)**  
+-	Total Size: **2.4 GB (2381383124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ac36a3f5113a744c6be4f2b51f3232c52e69b6efc6c8b08a8a55b71d03a1ec2`
+-	Image ID: `sha256:992a4742b905c6f6fe5e877a9f64fbe7d175a0cd5f70a6d0c59149a6c91286e9`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Tue, 08 Dec 2026 18:15:21 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:03:41 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:15:25 GMT
+# Tue, 08 Dec 2026 22:20:02 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:15:28 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:15:30 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:15:33 GMT
+# Tue, 08 Dec 2026 22:20:04 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:17:51 GMT
+# Tue, 08 Dec 2026 22:20:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:17:53 GMT
+# Tue, 08 Dec 2026 22:20:18 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:20:43 GMT
+# Tue, 08 Dec 2026 22:21:52 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:20:44 GMT
+# Tue, 08 Dec 2026 22:21:54 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:43 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:44 GMT
 WORKDIR C:\
 ```
 
@@ -3821,141 +3821,141 @@ WORKDIR C:\
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d5f97b2d37d161536740dbf00523bbd4b35715e8f0ae1085c725160d5fbaadb`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5ef6afda24bb4b94fc2e557391e1473c0388d8251a9da2071db65704f8d4df1`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1297 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ffee85a58cd0275498d785a20829c047bd03cd6ca2886f20e20ab8ad27a8aa6`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
+	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be491af2f2ff41840282c4c8a36f69f68c1a366b81cc28dae0c8fd5f743b1a56`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e7c7a67249e2e7a531fbca330108ac67ede03347e232aa47b615b5c546b9f295`  
+		Last Modified: Tue, 08 Dec 2026 22:22:11 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:157d251ac8a7dadb97d4ed0b2b447682ee8d41a55d47119dc20d7db6f99ea604`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:4e58483e9fba97f29ac068f656b537d2fec5c243ed54057ae75722deb8422aef`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7db2163bebadfaa9a026b3d7e9d84aeedf8958a29a01a0a768fd629e932a058c`  
-		Last Modified: Tue, 08 Dec 2026 18:20:56 GMT  
-		Size: 43.4 MB (43353776 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6afd0c7261ff7155619557cb5b88fef7ebba40162617311f38e5f60e4e884c1b`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08451e72f7cdf39ab92ae5e5d802baf1003239b5ca0e84934bb51377ab01973f`  
-		Last Modified: Tue, 08 Dec 2026 18:20:50 GMT  
-		Size: 292.0 KB (292011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e737b703eb9e59e0aa449bd936925f5f857cdeb5f96caa83e6951db068a9d5e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5203d8af4d8c8b00df6a29b8c076ea15e3352f2da8208d7bc0b7856a3edde830`  
-		Last Modified: Tue, 08 Dec 2026 18:20:59 GMT  
-		Size: 73.9 MB (73920333 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:60563d38e1646134a9c1bf9beacce9553ca7e587cb11317df40739ebab06fc1e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.4 KB (1445 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c049ef2e3486b9096985c8f00286a8ec8747e363d1dbf83ab5cc98b11514a53e`  
-		Last Modified: Tue, 08 Dec 2026 18:45:27 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:36245c3beea71c547c2a3fb3de788a159db167afb802092ad843484019412ddd`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5953fa263dc64e69ca40a241915232077b025d75514d3940d3ef25b7ae09a97`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:a931279459dc8c44c109341da2ecdd6dc2912d07e954ad5fbc0186a40a5fa06d`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:abfc4ffb4e57ed0f15ddb9f17b81b4505dce5ca8cb07333ee9fcae80cf72ccba`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:f4198c8a0ebb1bf09bb6a2594b5db50ac75c85610c0f1f962937f773ff6360a4`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:137f5fd82b21a170e65f154802b5da64d17d65b03ae378b6cdc3fe2a344f905c`  
+		Last Modified: Tue, 08 Dec 2026 22:22:13 GMT  
+		Size: 43.3 MB (43338303 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:549fac07000f385b29b6a00c700b543becf1151ffdf900a8335b2ec80df37e1b`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:405cdaef9d79819b44fcc5ae6f1e8f1405578b70f38869d43e7e7296f9e10b72`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 328.6 KB (328650 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:284c07de3b7bd523a581caf11cbd8cc6da3e9efead4467fe027dc85ce36300ca`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c42bddc77cef3e83300248813b0924c1326bfb636de6df4d964aed47c22ba909`  
+		Last Modified: Tue, 08 Dec 2026 22:22:17 GMT  
+		Size: 73.9 MB (73941080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:def81a7c6c6a873e84d62573326e74410451c6d85cb010cb47f113462f97c2c8`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.5 KB (1472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:711164783233cdfbd3ed1c7d72cfbb054e2a4fd40b4e32006bfc0098ea2a5fd1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:52 GMT  
+		Size: 1.3 KB (1327 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5c40eccce2442a62926fd90191e2ae1c4e70845e8156cda6b8f8d7ccff5e8e76`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1324 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4001099ed84ad517ca6efed6c1ecc1fe774f51bc09506d41eb0325a6705c411a`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1a258c32148094b133cbd151b0d73d4743586cf46b27b9279bd0ae5044422c28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d5b81deb054c6f58ecbe885c1365261abb3272d1d4670bcf34a0968e75f46fb5`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 2.5 MB (2479876 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dfc062883a81d4f1dfaa31e063ad9682407e196a887d3f550b4de6487502ca6c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3d99006d5ce9bdd38d7596082dafe7543b6a8e88e5b551372f48fba49aa7a1ad`  
-		Last Modified: Tue, 08 Dec 2026 18:45:28 GMT  
-		Size: 2.5 MB (2455543 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d4bb03d8b534de5b7359724ca143062b55144f2f71900f367542bad42dffa39`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2-builder-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull caddy@sha256:a8b1e030d738d9717b072d5b59ccd9d34052d25e478d0cb5a6755fb24af7d901
+$ docker pull caddy@sha256:1ff55b46aef517859662563dcf479ad15cb49c56cfa5ec811f1d4255e9f26fca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.33828; amd64
+	-	windows version 10.0.26100.34029; amd64
 
-### `caddy:2-builder-windowsservercore-ltsc2025` - windows version 10.0.26100.33828; amd64
+### `caddy:2-builder-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:84ad0bdfd38a9ad11fb30f34b3f2218e82eda285d7b3ff1d4dace6b467696c37
+$ docker pull caddy@sha256:978c9bf6f13e1e19c2ed9ad1342698fd67606602cf2578a288aa28fe721d654f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2527220760 bytes)**  
+-	Total Size: **2.5 GB (2537680865 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd56d9cb90040dccc24728e102868591186acbbeb3e467ad127e25d5ede12626`
+-	Image ID: `sha256:e91f23dae87f651f386936fdd1bd20fbd300b28b18c5efda016700a06c9e4049`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Tue, 08 Dec 2026 18:14:34 GMT
+# Sat, 05 Dec 2026 21:01:55 GMT
+RUN Install update 10.0.26100.34029
+# Tue, 08 Dec 2026 22:11:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:14:37 GMT
+# Tue, 08 Dec 2026 22:18:58 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:14:39 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:14:42 GMT
+# Tue, 08 Dec 2026 22:19:00 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:16:29 GMT
+# Tue, 08 Dec 2026 22:19:11 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:16:30 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:16:44 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:16:45 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:18:19 GMT
+# Tue, 08 Dec 2026 22:20:42 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:18:20 GMT
+# Tue, 08 Dec 2026 22:20:43 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:43:02 GMT
+# Tue, 08 Dec 2026 23:16:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:43:04 GMT
+# Tue, 08 Dec 2026 23:16:31 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:43:10 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:43:11 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 WORKDIR C:\
 ```
 
@@ -3964,684 +3964,684 @@ WORKDIR C:\
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
+	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
+		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
+		Size: 894.5 MB (894497090 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9c0c5f8dd10da05b3b750f3ea62426d0d3c3fa8aec4ddca9f96b7672d828bc0`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:187862e1f6d9ccd44305d9cd2145ba519ca971429f98c65388c6805e0509525a`  
+		Last Modified: Tue, 08 Dec 2026 22:13:15 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:657025aec28692ab87dba256dc544f7da330d5518820d2b26f9a7e6699bf1a80`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d25afc707feadc787c111b828cd1f18458013b6b4ca5a8ba4b9b2eb5649860cd`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
+	-	`sha256:24159ab8ffac755b968d7c214afd7998f329a9f0a7a94bf28f766e5a489101d8`  
+		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:762de67a83a5c0ef048637052ecd5b4b2012f6afeb2078a32375edc2cbaf8688`  
-		Last Modified: Tue, 08 Dec 2026 18:18:30 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:c3f2e26ab10a7f311030731620f992886be5548f042da42822588a2b57b6fd58`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7a32ab6955c4d827b65d06faf79496cc0f5b5fb052a0dbbb4319992dd626d47`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
-		Size: 1.3 KB (1314 bytes)  
+	-	`sha256:0eed519b6df75c9b1bdf70f5d4251645b3822ef8479016a7f6f4bcb724d91679`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:936529e0c964fa44e53d1c859cac21de0d2c79a22df0b48daacb2978312a00b5`  
-		Last Modified: Tue, 08 Dec 2026 18:18:35 GMT  
-		Size: 43.4 MB (43370164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c13d39b65327939375c0f2be3c65feac6a921c679b4cccc044b0ffa788d106`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3aaf9377a07c129fcf7ae3fe5093b2316a6eca2f9b938db19a6e25dbd99e8b5a`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 355.6 KB (355627 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:972a8c7b7e1d2f848bd86c85c2f544da9e94900b309b4fbbeb0d540c2e3f9021`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5c9d4e496953942c1ea7110834ef0ee255264d8e1cd8ff5fe6398b9b34d8c21`  
-		Last Modified: Tue, 08 Dec 2026 18:18:40 GMT  
-		Size: 73.9 MB (73938240 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628b28563dd4154ad7a92a5592c060a6f088a254067d9bbe2cec24e48d2de392`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.4 KB (1434 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1692129edb29e35d3b653c65befed91e64c7f4fc84a6fb87dc46ed64fa3ff87e`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
+	-	`sha256:f927be50120ff5f6cb11e03a4261c6816603718387c4bcbb7af41b0aa169cd76`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c8047d605a586b2159eab7628be1f15a474dbfdebe9ee2ca3c3b1e5224e783a`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:3c4f65887e115e81a330dc23ff7fa51b0934c816e8903810d48a324cddcb1f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+		Size: 43.3 MB (43347155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d1965992bf0a4c45c63bf10eb90e6beb46d3ad023ed4d45981a6198e0a802b0`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:b3320f0a50ab436c1aa62905c70864d82dd29f48adb77de96148d5120c60638b`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4456a85322b8404c29241e2f3f9da0afc1df18ad422edc40bab8cbb4e32cdc0f`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c8b9c241bc1e886a4bb39df37ba10b9533a99d0a9c686af3f9207e85b0ab4189`  
+		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+		Size: 344.1 KB (344057 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebaffda3d03929860a170868dd76485e733b46d41bae1897fcde721056495de3`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
-		Size: 2.5 MB (2472140 bytes)  
+	-	`sha256:30243414fe3dcdbdd5358974c3c7db73ffd3ca9560f6acef3c1b3ff999923b7f`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7df8ea61ffcf585aa7f2288545a49ceaa815d840f403b57e7bad6909abbeeda9`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:e171e87c4dc400319783647019a11689f7d71ba7a3a69baf3020434a840e2e70`  
+		Last Modified: Tue, 08 Dec 2026 22:21:05 GMT  
+		Size: 74.0 MB (73961970 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6299d6d0b5549ef41dbe7042c15172522db75dbdc429a662161cd3e3cf115803`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.4 KB (1413 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9299bcd248c0d24e8960ff5faad37a2b5e9032782578b817c3bfd9bb68837005`  
+		Last Modified: Tue, 08 Dec 2026 23:16:47 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ddf09e42805cde563f455edccad29277a610e9e902ca7afb88bc79760fda7f3f`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1316 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f25f03efd8221cc719d66856b764d97515f20477c60f5592bb3bdc0b289164c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1304 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc9f4a2e3e8cdb52bddc7b7a3f92e35eed04b3acaa2411f2d446b8ba6e60e80e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b29cca5d44f93e7eb4f1267994e88f6fc157d4b5e3a06520f3751233ef66a0a3`  
+		Last Modified: Tue, 08 Dec 2026 23:16:46 GMT  
+		Size: 2.5 MB (2454330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:433aca2c71a21f4e27762903c71752a889f53ed0f2e74a5e98c5c6e813125860`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2-nanoserver`
 
 ```console
-$ docker pull caddy@sha256:0881cfc4d0ac25fb15920306d9cfbc0738c3eedcd4d3ebfcac306edd697d6247
+$ docker pull caddy@sha256:cbb3539be742fb040e9b6f5d5dd8c8d5d1bc990557be5cd725ade5405799f797
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:2-nanoserver` - windows version 10.0.26100.33828; amd64
+### `caddy:2-nanoserver` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:f55f3a21bb9f3efa8c13a86aea6f8e4bb96ebbb6ed674727d5fbb787a6e737cc
+$ docker pull caddy@sha256:8ba0f32825fb98ecffb6e583f62424f4b31569193136a79b63592b6a96b2b9cd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.3 MB (219339083 bytes)**  
+-	Total Size: **219.6 MB (219606408 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27f8b23be7e80db2781d4f7a456db003181a0e6705c54f6cc6f78882d99e5e55`
+-	Image ID: `sha256:9286d461ddc201a756f2bde836ca006833d21bf2c459a7550494b07d20df4747`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Wed, 11 Nov 2026 22:43:48 GMT
-RUN Apply image 10.0.26100.33828
-# Mon, 16 Nov 2026 20:45:51 GMT
+# Sat, 05 Dec 2026 20:30:00 GMT
+RUN Apply image 10.0.26100.34029
+# Tue, 08 Dec 2026 23:16:02 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 20:45:52 GMT
+# Tue, 08 Dec 2026 23:16:04 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 20:45:56 GMT
+# Tue, 08 Dec 2026 23:16:06 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 20:46:00 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:12 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 20:46:02 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 20:46:03 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:15 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 20:46:07 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 20:46:09 GMT
+# Tue, 08 Dec 2026 23:16:20 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 20:46:10 GMT
+# Tue, 08 Dec 2026 23:16:21 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:6ba6a8d6630dc641648821a651879fd111e21b736d72f09f1eabafe7a0e18a9a`  
-		Last Modified: Fri, 13 Nov 2026 21:31:52 GMT  
-		Size: 200.2 MB (200239817 bytes)  
+	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
+		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
+		Size: 200.5 MB (200480225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3f7c749b8a8f0063b8f4adb5ef2005694dfd8abc44ec2d8b8fba38a5bf9380f1`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 71.5 KB (71483 bytes)  
+	-	`sha256:a9d38a4e9b6b8a89271ef6a97285a7254c7536e1b55e2a534b84300a6e8e59a0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 72.2 KB (72200 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6e0ea7103a105e5aa7a393bf1c32aefc485454c68dca715f43cb70116a543c28`  
-		Last Modified: Mon, 16 Nov 2026 20:46:21 GMT  
-		Size: 18.5 MB (18498161 bytes)  
+	-	`sha256:149b9d79b0044548b3eee7f1b3af6c87872c470bd9c1629fd6e23d93665aed9e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:32 GMT  
+		Size: 18.5 MB (18498180 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1bd1d276adda171a3094c6d232def062beb85435ee72af980460a9c0eb3914a`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 291.3 KB (291286 bytes)  
+	-	`sha256:bc1353fc9441f349cb62bee08505b5f83e962ead70414d5312968efd791c78b5`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 319.1 KB (319066 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb57681ec182e6c980a843ac724ef84bfa2c29f4c26c020dfb98b1fdfcd6b8cd`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 111.3 KB (111268 bytes)  
+	-	`sha256:084893b451c3bedab867f3281838d5502583fcfb6c8b7ef47024249a914fc460`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 111.1 KB (111092 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8466a8db84c2705bc8aa28bdb526104ad01874c9e3730de98617e5d4c059c416`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e72f705799793b1f8d032b229087082e4db5b6fe27f42745f4e570ac02704c71`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bf674763ce7317b2788700764b3049937d8b4eee47bdb3d6f811eca7d3d1ab13`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:99d0f6f936b43880cd026cf0491a9898b9d4ceadc3d82943f7a817c18831cca6`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1013 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:067b6b255ceccae4f47492405c7b2ec8802caa1862fff03e6e26270a5609d544`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1037 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fddb42406532974b2ef349ee937160a897acd702951126c368f6bc34e5f95581`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:117a155b4fa0feb4395c18557ce80a90b1e69bb2206499b4430dd46c226aa32e`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
+	-	`sha256:438da107fe93c6405884933410b1ab89c992b2bb4c83284f11ec7a43441a56d4`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0123d73e9cb9609ad7129904bca2ec8a1f4c076f4ce3c565487af81c90857227`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1008 bytes)  
+	-	`sha256:41e3a384e0aac7f9d7ecd900b67e76664f7ab90b3e4ac7968c80a1000967b136`  
+		Last Modified: Tue, 08 Dec 2026 23:16:29 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991517821b7e52311a0d3932d916d5660393b535be8dd3ca0337d0a1a1e41afe`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6230cd607cbc2fcde0817f8547baf4f4707099c07a02e33c8a830fdecd14db8`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
+	-	`sha256:086bcbff8502094962972eec1ba73f167dfc1a9ee0bb0835e114cf9db447d5e7`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
 		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6205adf93ff72b4bc4111742aaf777836aaff9c2aacda1595b44dcd9f5f09559`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
-		Size: 1.0 KB (1042 bytes)  
+	-	`sha256:39417b8b16b59872d7fbd81336ebb15a96bab642df8264a2775f3d4876022e4e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.1 KB (1052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df4096665c6f579db5778168eee3616ef9a1cfcdca0d3583d867cb93ac8918c0`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:e87c22d95bcf2a8d877af86fc6ba677344376b289b63f2581b411d7255edee12`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f07e99ebad67cf4f53d9c0ce2a6346a7aa4d92db2cc087ced1126d33b7d492`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4662b96946f7ebbb5111d85c868e599ce3bcdea871eb2e06be90dc3eda3420da`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:859a988d8a1abee19e6afd596d69fc4d21e994642ce9d339df4cb7578a9b4a46`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1051 bytes)  
+	-	`sha256:138f2c2de5debf398f1e38c9d5f7de635855d5aa79f697d1ff12c4c1060c2df2`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.1 KB (1095 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06c5780113e81b2679c8ace6fd82d1f01b87980785ee1c8f21adeadfbcf1daec`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 111.5 KB (111510 bytes)  
+	-	`sha256:f1f52df0d13a69581bcaf900ea42b014460f1f2328f2d3fb331a803be6e18b71`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1007 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:560b0cc3e3d153c26cd772d61bf3a5142f7c0e34ff217f287e1440b0401d4758`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1053 bytes)  
+	-	`sha256:29472a5fb72a75ca814fc8c111a66d0b62ae37fbaeb7d52e67e3e8084cbeb15d`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1012 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e34dbc887cc0f68c319a994d8d909ef9464cab8c62a60cec7335e794971b38b0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:997ed7dcfcbf831fea4f5b308e3d5975b9b57a5a673c358f3c0c75cf98b104f0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f6370b62653ccc6d26014eaf95f5e1696e9c94883db8bf5e9c6953ce6762513`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f1ec3166da00f87567f98f9b4b85305f11a81cba36b811a406ef05468c23314c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1049 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d03d6a15d8e88a3591c92a9d40e471d311d483bcf3a2c858a4571b10443132eb`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1d1fdf388c19ce64b1da7cf975cb801564e28aa1a01e5b6e6b6e2f5520ee086`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 110.2 KB (110172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc255770d1091fa7ea7d621a19fb8d0eef9f8c23ec25e981a9b68063d0e53f67`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `caddy:2-nanoserver` - windows version 10.0.20348.5873; amd64
+### `caddy:2-nanoserver` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:0cdcd73cb46b20261b273c62ce40a5470a9f95dde7e4b27af1550314bea6b140
+$ docker pull caddy@sha256:07f540c11934ad0eb4371248ce4727acd7cc2177cdfab98c8d1e2b320b3f116f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145403613 bytes)**  
+-	Total Size: **145.8 MB (145815440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89b10d0acfae658c1c22548f1b604aa5de7c55a8ff65ea3c775b9b74ee572fa7`
+-	Image ID: `sha256:fc63d625957323391bbbe5d698a971f7a564989ab70ba779f2adf5df186b6f5f`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Thu, 12 Nov 2026 02:20:28 GMT
-RUN Apply image 10.0.20348.5873
-# Mon, 16 Nov 2026 21:08:28 GMT
+# Mon, 07 Dec 2026 01:29:53 GMT
+RUN Apply image 10.0.20348.6016
+# Tue, 08 Dec 2026 23:20:27 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 21:08:29 GMT
+# Tue, 08 Dec 2026 23:20:29 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 21:08:32 GMT
+# Tue, 08 Dec 2026 23:20:33 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 21:08:35 GMT
+# Tue, 08 Dec 2026 23:20:35 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 21:08:45 GMT
+# Tue, 08 Dec 2026 23:20:45 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 21:08:46 GMT
+# Tue, 08 Dec 2026 23:20:46 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:533f90db12914056d2c2d338afdeb6ce815e38f2a5fdf28be8b9614e39964ffc`  
-		Last Modified: Fri, 13 Nov 2026 18:24:32 GMT  
-		Size: 126.3 MB (126273899 bytes)  
+	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
+		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
+		Size: 126.7 MB (126656363 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d019b0a53048cf2f5a5bedf3c22c1f75237da117a6fd8991a80a99b9a1a6fcb3`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 77.3 KB (77295 bytes)  
+	-	`sha256:2c7cb8d7788f6a0c7889360d5550b5eb171372b10d963714d19fe8b10a0e9faf`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 76.8 KB (76775 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f439b6ea5314db10cfb02c3f77217886df307bee61b8b6a732975f2722eb963`  
-		Last Modified: Mon, 16 Nov 2026 21:08:58 GMT  
-		Size: 18.5 MB (18498195 bytes)  
+	-	`sha256:95b96ca6ea108f94bc86157f230e1af78ba9271a3e8eade2c4b445d4baca1d03`  
+		Last Modified: Tue, 08 Dec 2026 23:20:57 GMT  
+		Size: 18.5 MB (18498199 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bcfe23815dbea45b69b44e4ab85b03ad512117f46e8b831cd695702b2ef3fb9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 299.0 KB (299001 bytes)  
+	-	`sha256:839a4f8bc5586c2162a2b188629167bf654226ab92efe966dc0d4503f1a4bb58`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 328.6 KB (328564 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fe0f46033680df889653f8fdaa6650e16501874ebab8cc2cf7230ecc8eb92bc`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 119.2 KB (119162 bytes)  
+	-	`sha256:67223ce9352ec1c5810a3507d4d731f2fbdc3b5ccca4a1e998357463f891dd13`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 119.5 KB (119516 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:54939255802e2b08d6164b8275d3f568ce5d7c299e737654a80d69201b53f94f`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e9f38ed6a6449375dd56f0578640d656341c458cef04d47f12843a323d0d8c9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.0 KB (1040 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa3888049ff07ac8157474ed85e60c758b3d28f39ba825e110f125dd5ff1e07d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.1 KB (1082 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d28a55916a163ca371c7ad0f4c6d72f160bea8f308cb705cdfdd65ade47c0d1`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6ad6780f6ca7080db381989c2a33b3a91b623760351a11ab8ebe9ed7619f2db8`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1039 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:073ff8748382f823161bc3075540b065b6ab4c56050391259754df65af8aaf0b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1048 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee71d731bbf9d1832de174d40d59f69df381839cb575c1175a6b4921608af21a`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ae020319f93f392dc4ba106803ffd70ec037f3596e1e379f6974c05bc858796b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1066 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8dbba5ce00682775cf871d5fd8ee7ecc3dd45d0af14d1591a88975ffb108475b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
+	-	`sha256:92bafeabcbccdc4268ee7cdb27cddd309270c5bbf1e782ecbc9c697a8f177e28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
 		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1bb0613d6eec327e9fe5af13f722c6eff353ff88c4f41f51feff42844472e8e0`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1068 bytes)  
+	-	`sha256:7b54972203af518995d8cb40ff63dc4e7eb2ec6ddb7ee79072d2964cf10b51f1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e475cd10675a430c7a4fb5115610d46c8735fc528f2dc2f427e9438086a2028b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1078 bytes)  
+	-	`sha256:cb6df91d53fdd4dd5134996f2a854bb508d0414fe912362e03d4b8ad43b12aba`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1070 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b83b6758b3e54cac95b92065f03ccb980f9122a917c59e04d4a482c6a1e7c623`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4a6e1f3f68bc8df31da059cde06f06eb1e19fac7065bcc075cc28e03e58e1d44`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d94b1e277ca0c8c152771ad1bf26335cff4f4be88bef88e612ad3cab76b3017d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
+	-	`sha256:11fa52180fa6cd96aeca780f765ff806b2ef7b103b008284e65cce8f2b6d6759`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
 		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0c95d6735b5c66bdbfc7fac07121a9c2bca68d29db7d3241686466b1a9ef571e`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 120.2 KB (120185 bytes)  
+	-	`sha256:d31b2b5099965b9c77bdbaaed35aec2b2694b9dfc84d2e6a19c0edf071afe4de`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ac66ac4c008143f4b9aae51028e0bbc79b762a56776bb1f41b25b5584bce9afd`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1046 bytes)  
+	-	`sha256:715046944d3a94fe37f28d333ef9de9367f64d7beb31e0f1b7fe910c4ae56103`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b6a85343db93b3dd5a55aef1cdc1c14ab88b7f5cb2b954aa3c725d52652c0b5c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1082 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f4e3c97910691fb753714995879943d3d689936f622593768b3660ce8d11a591`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffde4cfb0b5ba40ef429fa3774d7671af6b8cf0629d2895b525f32e51dbad08c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1073 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f49301ec99503342e9780c5190c998fbc59e5c644b3dc2a38cda5e15bae9ce06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1039 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:912e97d03d9f63cef28a21f64486a454425ab86a7a0ece896adb5b1d5a7ee911`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:adb02902786f7951df4ef19897e5d1f74f4bc3cfbaa4a6385a38387375950744`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d39068636706d170c67f8ae1924284db0a7943df5feeb94a758ee43a80aea14f`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1043 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8bc8e6c3fbfc1e427e7ddaf9619b750081309123de059f85bbe82aaf9dcab236`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1042 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c7aa4d4ca24ccbbd3567efc1d03c9ffce448e673c4e2a3f55a5764248ed7a198`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 120.2 KB (120154 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e71a1d8e7d1aca7a6e170917039a7cda092ad64c2946c74a6fbd098ab389cc06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2-nanoserver-ltsc2022`
 
 ```console
-$ docker pull caddy@sha256:b499f807dd04740c7ddbb09c83466d0d8b262a96f586ac9d2fc0e4ef910714c7
+$ docker pull caddy@sha256:cc3792f42c44e9132752127ef438d6a08666328b3de2b1472724e94bf44b57e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:2-nanoserver-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `caddy:2-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:0cdcd73cb46b20261b273c62ce40a5470a9f95dde7e4b27af1550314bea6b140
+$ docker pull caddy@sha256:07f540c11934ad0eb4371248ce4727acd7cc2177cdfab98c8d1e2b320b3f116f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145403613 bytes)**  
+-	Total Size: **145.8 MB (145815440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89b10d0acfae658c1c22548f1b604aa5de7c55a8ff65ea3c775b9b74ee572fa7`
+-	Image ID: `sha256:fc63d625957323391bbbe5d698a971f7a564989ab70ba779f2adf5df186b6f5f`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Thu, 12 Nov 2026 02:20:28 GMT
-RUN Apply image 10.0.20348.5873
-# Mon, 16 Nov 2026 21:08:28 GMT
+# Mon, 07 Dec 2026 01:29:53 GMT
+RUN Apply image 10.0.20348.6016
+# Tue, 08 Dec 2026 23:20:27 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 21:08:29 GMT
+# Tue, 08 Dec 2026 23:20:29 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 21:08:32 GMT
+# Tue, 08 Dec 2026 23:20:33 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 21:08:35 GMT
+# Tue, 08 Dec 2026 23:20:35 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 21:08:45 GMT
+# Tue, 08 Dec 2026 23:20:45 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 21:08:46 GMT
+# Tue, 08 Dec 2026 23:20:46 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:533f90db12914056d2c2d338afdeb6ce815e38f2a5fdf28be8b9614e39964ffc`  
-		Last Modified: Fri, 13 Nov 2026 18:24:32 GMT  
-		Size: 126.3 MB (126273899 bytes)  
+	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
+		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
+		Size: 126.7 MB (126656363 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d019b0a53048cf2f5a5bedf3c22c1f75237da117a6fd8991a80a99b9a1a6fcb3`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 77.3 KB (77295 bytes)  
+	-	`sha256:2c7cb8d7788f6a0c7889360d5550b5eb171372b10d963714d19fe8b10a0e9faf`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 76.8 KB (76775 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f439b6ea5314db10cfb02c3f77217886df307bee61b8b6a732975f2722eb963`  
-		Last Modified: Mon, 16 Nov 2026 21:08:58 GMT  
-		Size: 18.5 MB (18498195 bytes)  
+	-	`sha256:95b96ca6ea108f94bc86157f230e1af78ba9271a3e8eade2c4b445d4baca1d03`  
+		Last Modified: Tue, 08 Dec 2026 23:20:57 GMT  
+		Size: 18.5 MB (18498199 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bcfe23815dbea45b69b44e4ab85b03ad512117f46e8b831cd695702b2ef3fb9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 299.0 KB (299001 bytes)  
+	-	`sha256:839a4f8bc5586c2162a2b188629167bf654226ab92efe966dc0d4503f1a4bb58`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 328.6 KB (328564 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fe0f46033680df889653f8fdaa6650e16501874ebab8cc2cf7230ecc8eb92bc`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 119.2 KB (119162 bytes)  
+	-	`sha256:67223ce9352ec1c5810a3507d4d731f2fbdc3b5ccca4a1e998357463f891dd13`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 119.5 KB (119516 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:54939255802e2b08d6164b8275d3f568ce5d7c299e737654a80d69201b53f94f`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e9f38ed6a6449375dd56f0578640d656341c458cef04d47f12843a323d0d8c9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.0 KB (1040 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa3888049ff07ac8157474ed85e60c758b3d28f39ba825e110f125dd5ff1e07d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.1 KB (1082 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d28a55916a163ca371c7ad0f4c6d72f160bea8f308cb705cdfdd65ade47c0d1`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6ad6780f6ca7080db381989c2a33b3a91b623760351a11ab8ebe9ed7619f2db8`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1039 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:073ff8748382f823161bc3075540b065b6ab4c56050391259754df65af8aaf0b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1048 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee71d731bbf9d1832de174d40d59f69df381839cb575c1175a6b4921608af21a`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ae020319f93f392dc4ba106803ffd70ec037f3596e1e379f6974c05bc858796b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1066 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8dbba5ce00682775cf871d5fd8ee7ecc3dd45d0af14d1591a88975ffb108475b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
+	-	`sha256:92bafeabcbccdc4268ee7cdb27cddd309270c5bbf1e782ecbc9c697a8f177e28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
 		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1bb0613d6eec327e9fe5af13f722c6eff353ff88c4f41f51feff42844472e8e0`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1068 bytes)  
+	-	`sha256:7b54972203af518995d8cb40ff63dc4e7eb2ec6ddb7ee79072d2964cf10b51f1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e475cd10675a430c7a4fb5115610d46c8735fc528f2dc2f427e9438086a2028b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1078 bytes)  
+	-	`sha256:cb6df91d53fdd4dd5134996f2a854bb508d0414fe912362e03d4b8ad43b12aba`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1070 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b83b6758b3e54cac95b92065f03ccb980f9122a917c59e04d4a482c6a1e7c623`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4a6e1f3f68bc8df31da059cde06f06eb1e19fac7065bcc075cc28e03e58e1d44`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d94b1e277ca0c8c152771ad1bf26335cff4f4be88bef88e612ad3cab76b3017d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
+	-	`sha256:11fa52180fa6cd96aeca780f765ff806b2ef7b103b008284e65cce8f2b6d6759`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
 		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0c95d6735b5c66bdbfc7fac07121a9c2bca68d29db7d3241686466b1a9ef571e`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 120.2 KB (120185 bytes)  
+	-	`sha256:d31b2b5099965b9c77bdbaaed35aec2b2694b9dfc84d2e6a19c0edf071afe4de`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ac66ac4c008143f4b9aae51028e0bbc79b762a56776bb1f41b25b5584bce9afd`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1046 bytes)  
+	-	`sha256:715046944d3a94fe37f28d333ef9de9367f64d7beb31e0f1b7fe910c4ae56103`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b6a85343db93b3dd5a55aef1cdc1c14ab88b7f5cb2b954aa3c725d52652c0b5c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1082 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f4e3c97910691fb753714995879943d3d689936f622593768b3660ce8d11a591`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffde4cfb0b5ba40ef429fa3774d7671af6b8cf0629d2895b525f32e51dbad08c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1073 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f49301ec99503342e9780c5190c998fbc59e5c644b3dc2a38cda5e15bae9ce06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1039 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:912e97d03d9f63cef28a21f64486a454425ab86a7a0ece896adb5b1d5a7ee911`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:adb02902786f7951df4ef19897e5d1f74f4bc3cfbaa4a6385a38387375950744`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d39068636706d170c67f8ae1924284db0a7943df5feeb94a758ee43a80aea14f`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1043 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8bc8e6c3fbfc1e427e7ddaf9619b750081309123de059f85bbe82aaf9dcab236`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1042 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c7aa4d4ca24ccbbd3567efc1d03c9ffce448e673c4e2a3f55a5764248ed7a198`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 120.2 KB (120154 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e71a1d8e7d1aca7a6e170917039a7cda092ad64c2946c74a6fbd098ab389cc06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2-nanoserver-ltsc2025`
 
 ```console
-$ docker pull caddy@sha256:1280153d255f8a67bd8feadf942e575df6f415b49ed3554be5e11ca8b0cbb21c
+$ docker pull caddy@sha256:e4c384048ffc4ede1f29027cf131ea7a8e1bebd770d3f1b4e7213bf2ef8c8bc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.33828; amd64
+	-	windows version 10.0.26100.34029; amd64
 
-### `caddy:2-nanoserver-ltsc2025` - windows version 10.0.26100.33828; amd64
+### `caddy:2-nanoserver-ltsc2025` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:f55f3a21bb9f3efa8c13a86aea6f8e4bb96ebbb6ed674727d5fbb787a6e737cc
+$ docker pull caddy@sha256:8ba0f32825fb98ecffb6e583f62424f4b31569193136a79b63592b6a96b2b9cd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.3 MB (219339083 bytes)**  
+-	Total Size: **219.6 MB (219606408 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27f8b23be7e80db2781d4f7a456db003181a0e6705c54f6cc6f78882d99e5e55`
+-	Image ID: `sha256:9286d461ddc201a756f2bde836ca006833d21bf2c459a7550494b07d20df4747`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Wed, 11 Nov 2026 22:43:48 GMT
-RUN Apply image 10.0.26100.33828
-# Mon, 16 Nov 2026 20:45:51 GMT
+# Sat, 05 Dec 2026 20:30:00 GMT
+RUN Apply image 10.0.26100.34029
+# Tue, 08 Dec 2026 23:16:02 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 20:45:52 GMT
+# Tue, 08 Dec 2026 23:16:04 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 20:45:56 GMT
+# Tue, 08 Dec 2026 23:16:06 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 20:46:00 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:12 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 20:46:02 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 20:46:03 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:15 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 20:46:07 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 20:46:09 GMT
+# Tue, 08 Dec 2026 23:16:20 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 20:46:10 GMT
+# Tue, 08 Dec 2026 23:16:21 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:6ba6a8d6630dc641648821a651879fd111e21b736d72f09f1eabafe7a0e18a9a`  
-		Last Modified: Fri, 13 Nov 2026 21:31:52 GMT  
-		Size: 200.2 MB (200239817 bytes)  
+	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
+		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
+		Size: 200.5 MB (200480225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3f7c749b8a8f0063b8f4adb5ef2005694dfd8abc44ec2d8b8fba38a5bf9380f1`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 71.5 KB (71483 bytes)  
+	-	`sha256:a9d38a4e9b6b8a89271ef6a97285a7254c7536e1b55e2a534b84300a6e8e59a0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 72.2 KB (72200 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6e0ea7103a105e5aa7a393bf1c32aefc485454c68dca715f43cb70116a543c28`  
-		Last Modified: Mon, 16 Nov 2026 20:46:21 GMT  
-		Size: 18.5 MB (18498161 bytes)  
+	-	`sha256:149b9d79b0044548b3eee7f1b3af6c87872c470bd9c1629fd6e23d93665aed9e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:32 GMT  
+		Size: 18.5 MB (18498180 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1bd1d276adda171a3094c6d232def062beb85435ee72af980460a9c0eb3914a`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 291.3 KB (291286 bytes)  
+	-	`sha256:bc1353fc9441f349cb62bee08505b5f83e962ead70414d5312968efd791c78b5`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 319.1 KB (319066 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb57681ec182e6c980a843ac724ef84bfa2c29f4c26c020dfb98b1fdfcd6b8cd`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 111.3 KB (111268 bytes)  
+	-	`sha256:084893b451c3bedab867f3281838d5502583fcfb6c8b7ef47024249a914fc460`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 111.1 KB (111092 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8466a8db84c2705bc8aa28bdb526104ad01874c9e3730de98617e5d4c059c416`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e72f705799793b1f8d032b229087082e4db5b6fe27f42745f4e570ac02704c71`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bf674763ce7317b2788700764b3049937d8b4eee47bdb3d6f811eca7d3d1ab13`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:99d0f6f936b43880cd026cf0491a9898b9d4ceadc3d82943f7a817c18831cca6`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1013 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:067b6b255ceccae4f47492405c7b2ec8802caa1862fff03e6e26270a5609d544`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1037 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fddb42406532974b2ef349ee937160a897acd702951126c368f6bc34e5f95581`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:117a155b4fa0feb4395c18557ce80a90b1e69bb2206499b4430dd46c226aa32e`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
+	-	`sha256:438da107fe93c6405884933410b1ab89c992b2bb4c83284f11ec7a43441a56d4`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0123d73e9cb9609ad7129904bca2ec8a1f4c076f4ce3c565487af81c90857227`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1008 bytes)  
+	-	`sha256:41e3a384e0aac7f9d7ecd900b67e76664f7ab90b3e4ac7968c80a1000967b136`  
+		Last Modified: Tue, 08 Dec 2026 23:16:29 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991517821b7e52311a0d3932d916d5660393b535be8dd3ca0337d0a1a1e41afe`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6230cd607cbc2fcde0817f8547baf4f4707099c07a02e33c8a830fdecd14db8`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
+	-	`sha256:086bcbff8502094962972eec1ba73f167dfc1a9ee0bb0835e114cf9db447d5e7`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
 		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6205adf93ff72b4bc4111742aaf777836aaff9c2aacda1595b44dcd9f5f09559`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
-		Size: 1.0 KB (1042 bytes)  
+	-	`sha256:39417b8b16b59872d7fbd81336ebb15a96bab642df8264a2775f3d4876022e4e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.1 KB (1052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df4096665c6f579db5778168eee3616ef9a1cfcdca0d3583d867cb93ac8918c0`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:e87c22d95bcf2a8d877af86fc6ba677344376b289b63f2581b411d7255edee12`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f07e99ebad67cf4f53d9c0ce2a6346a7aa4d92db2cc087ced1126d33b7d492`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4662b96946f7ebbb5111d85c868e599ce3bcdea871eb2e06be90dc3eda3420da`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:859a988d8a1abee19e6afd596d69fc4d21e994642ce9d339df4cb7578a9b4a46`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1051 bytes)  
+	-	`sha256:138f2c2de5debf398f1e38c9d5f7de635855d5aa79f697d1ff12c4c1060c2df2`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.1 KB (1095 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06c5780113e81b2679c8ace6fd82d1f01b87980785ee1c8f21adeadfbcf1daec`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 111.5 KB (111510 bytes)  
+	-	`sha256:f1f52df0d13a69581bcaf900ea42b014460f1f2328f2d3fb331a803be6e18b71`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1007 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:560b0cc3e3d153c26cd772d61bf3a5142f7c0e34ff217f287e1440b0401d4758`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1053 bytes)  
+	-	`sha256:29472a5fb72a75ca814fc8c111a66d0b62ae37fbaeb7d52e67e3e8084cbeb15d`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1012 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e34dbc887cc0f68c319a994d8d909ef9464cab8c62a60cec7335e794971b38b0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:997ed7dcfcbf831fea4f5b308e3d5975b9b57a5a673c358f3c0c75cf98b104f0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f6370b62653ccc6d26014eaf95f5e1696e9c94883db8bf5e9c6953ce6762513`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f1ec3166da00f87567f98f9b4b85305f11a81cba36b811a406ef05468c23314c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1049 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d03d6a15d8e88a3591c92a9d40e471d311d483bcf3a2c858a4571b10443132eb`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1d1fdf388c19ce64b1da7cf975cb801564e28aa1a01e5b6e6b6e2f5520ee086`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 110.2 KB (110172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc255770d1091fa7ea7d621a19fb8d0eef9f8c23ec25e981a9b68063d0e53f67`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2-windowsservercore`
@@ -7094,7 +7094,7 @@ $ docker pull caddy@sha256:dea9f745c1354f8ad1c7593c72de63700980e2b1acf07e5130f93
 ## `caddy:2.11-builder`
 
 ```console
-$ docker pull caddy@sha256:0d050ef6a4631dce247bf0a33cc9c131ad3cf88b81f67f745d22c916a00202af
+$ docker pull caddy@sha256:debf8261e1329521375b2b780e854f0fd0f34d47d866df1cd31647f21b139257
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7113,8 +7113,8 @@ $ docker pull caddy@sha256:0d050ef6a4631dce247bf0a33cc9c131ad3cf88b81f67f745d22c
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.20348.6016; amd64
 
 ### `caddy:2.11-builder` - linux; amd64
 
@@ -7903,58 +7903,58 @@ $ docker pull caddy@sha256:ee264d90965a11f650986ed6c3288248f75fff3c187f35ecbb4d2
 		Size: 20.1 KB (20128 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `caddy:2.11-builder` - windows version 10.0.26100.33828; amd64
+### `caddy:2.11-builder` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:84ad0bdfd38a9ad11fb30f34b3f2218e82eda285d7b3ff1d4dace6b467696c37
+$ docker pull caddy@sha256:978c9bf6f13e1e19c2ed9ad1342698fd67606602cf2578a288aa28fe721d654f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2527220760 bytes)**  
+-	Total Size: **2.5 GB (2537680865 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd56d9cb90040dccc24728e102868591186acbbeb3e467ad127e25d5ede12626`
+-	Image ID: `sha256:e91f23dae87f651f386936fdd1bd20fbd300b28b18c5efda016700a06c9e4049`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Tue, 08 Dec 2026 18:14:34 GMT
+# Sat, 05 Dec 2026 21:01:55 GMT
+RUN Install update 10.0.26100.34029
+# Tue, 08 Dec 2026 22:11:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:14:37 GMT
+# Tue, 08 Dec 2026 22:18:58 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:14:39 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:14:42 GMT
+# Tue, 08 Dec 2026 22:19:00 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:16:29 GMT
+# Tue, 08 Dec 2026 22:19:11 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:16:30 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:16:44 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:16:45 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:18:19 GMT
+# Tue, 08 Dec 2026 22:20:42 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:18:20 GMT
+# Tue, 08 Dec 2026 22:20:43 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:43:02 GMT
+# Tue, 08 Dec 2026 23:16:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:43:04 GMT
+# Tue, 08 Dec 2026 23:16:31 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:43:10 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:43:11 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 WORKDIR C:\
 ```
 
@@ -7963,131 +7963,131 @@ WORKDIR C:\
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
+	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
+		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
+		Size: 894.5 MB (894497090 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9c0c5f8dd10da05b3b750f3ea62426d0d3c3fa8aec4ddca9f96b7672d828bc0`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:187862e1f6d9ccd44305d9cd2145ba519ca971429f98c65388c6805e0509525a`  
+		Last Modified: Tue, 08 Dec 2026 22:13:15 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:657025aec28692ab87dba256dc544f7da330d5518820d2b26f9a7e6699bf1a80`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d25afc707feadc787c111b828cd1f18458013b6b4ca5a8ba4b9b2eb5649860cd`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
+	-	`sha256:24159ab8ffac755b968d7c214afd7998f329a9f0a7a94bf28f766e5a489101d8`  
+		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:762de67a83a5c0ef048637052ecd5b4b2012f6afeb2078a32375edc2cbaf8688`  
-		Last Modified: Tue, 08 Dec 2026 18:18:30 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:c3f2e26ab10a7f311030731620f992886be5548f042da42822588a2b57b6fd58`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7a32ab6955c4d827b65d06faf79496cc0f5b5fb052a0dbbb4319992dd626d47`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
-		Size: 1.3 KB (1314 bytes)  
+	-	`sha256:0eed519b6df75c9b1bdf70f5d4251645b3822ef8479016a7f6f4bcb724d91679`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:936529e0c964fa44e53d1c859cac21de0d2c79a22df0b48daacb2978312a00b5`  
-		Last Modified: Tue, 08 Dec 2026 18:18:35 GMT  
-		Size: 43.4 MB (43370164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c13d39b65327939375c0f2be3c65feac6a921c679b4cccc044b0ffa788d106`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3aaf9377a07c129fcf7ae3fe5093b2316a6eca2f9b938db19a6e25dbd99e8b5a`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 355.6 KB (355627 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:972a8c7b7e1d2f848bd86c85c2f544da9e94900b309b4fbbeb0d540c2e3f9021`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5c9d4e496953942c1ea7110834ef0ee255264d8e1cd8ff5fe6398b9b34d8c21`  
-		Last Modified: Tue, 08 Dec 2026 18:18:40 GMT  
-		Size: 73.9 MB (73938240 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628b28563dd4154ad7a92a5592c060a6f088a254067d9bbe2cec24e48d2de392`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.4 KB (1434 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1692129edb29e35d3b653c65befed91e64c7f4fc84a6fb87dc46ed64fa3ff87e`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
+	-	`sha256:f927be50120ff5f6cb11e03a4261c6816603718387c4bcbb7af41b0aa169cd76`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c8047d605a586b2159eab7628be1f15a474dbfdebe9ee2ca3c3b1e5224e783a`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:3c4f65887e115e81a330dc23ff7fa51b0934c816e8903810d48a324cddcb1f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+		Size: 43.3 MB (43347155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d1965992bf0a4c45c63bf10eb90e6beb46d3ad023ed4d45981a6198e0a802b0`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:b3320f0a50ab436c1aa62905c70864d82dd29f48adb77de96148d5120c60638b`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4456a85322b8404c29241e2f3f9da0afc1df18ad422edc40bab8cbb4e32cdc0f`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c8b9c241bc1e886a4bb39df37ba10b9533a99d0a9c686af3f9207e85b0ab4189`  
+		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+		Size: 344.1 KB (344057 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebaffda3d03929860a170868dd76485e733b46d41bae1897fcde721056495de3`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
-		Size: 2.5 MB (2472140 bytes)  
+	-	`sha256:30243414fe3dcdbdd5358974c3c7db73ffd3ca9560f6acef3c1b3ff999923b7f`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7df8ea61ffcf585aa7f2288545a49ceaa815d840f403b57e7bad6909abbeeda9`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:e171e87c4dc400319783647019a11689f7d71ba7a3a69baf3020434a840e2e70`  
+		Last Modified: Tue, 08 Dec 2026 22:21:05 GMT  
+		Size: 74.0 MB (73961970 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6299d6d0b5549ef41dbe7042c15172522db75dbdc429a662161cd3e3cf115803`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.4 KB (1413 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9299bcd248c0d24e8960ff5faad37a2b5e9032782578b817c3bfd9bb68837005`  
+		Last Modified: Tue, 08 Dec 2026 23:16:47 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ddf09e42805cde563f455edccad29277a610e9e902ca7afb88bc79760fda7f3f`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1316 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f25f03efd8221cc719d66856b764d97515f20477c60f5592bb3bdc0b289164c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1304 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc9f4a2e3e8cdb52bddc7b7a3f92e35eed04b3acaa2411f2d446b8ba6e60e80e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b29cca5d44f93e7eb4f1267994e88f6fc157d4b5e3a06520f3751233ef66a0a3`  
+		Last Modified: Tue, 08 Dec 2026 23:16:46 GMT  
+		Size: 2.5 MB (2454330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:433aca2c71a21f4e27762903c71752a889f53ed0f2e74a5e98c5c6e813125860`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `caddy:2.11-builder` - windows version 10.0.20348.5873; amd64
+### `caddy:2.11-builder` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:7e0bb17289e53db63151fb4b887f0d9f8e9d201a68c06c64d865ed7abb52cf2e
+$ docker pull caddy@sha256:ab456c8ae7d4b9239a6caf77db495b7daca81397fe4ebb5828c6ac691ca9c41e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2366129376 bytes)**  
+-	Total Size: **2.4 GB (2381383124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ac36a3f5113a744c6be4f2b51f3232c52e69b6efc6c8b08a8a55b71d03a1ec2`
+-	Image ID: `sha256:992a4742b905c6f6fe5e877a9f64fbe7d175a0cd5f70a6d0c59149a6c91286e9`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Tue, 08 Dec 2026 18:15:21 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:03:41 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:15:25 GMT
+# Tue, 08 Dec 2026 22:20:02 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:15:28 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:15:30 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:15:33 GMT
+# Tue, 08 Dec 2026 22:20:04 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:17:51 GMT
+# Tue, 08 Dec 2026 22:20:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:17:53 GMT
+# Tue, 08 Dec 2026 22:20:18 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:20:43 GMT
+# Tue, 08 Dec 2026 22:21:52 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:20:44 GMT
+# Tue, 08 Dec 2026 22:21:54 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:43 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:44 GMT
 WORKDIR C:\
 ```
 
@@ -8096,77 +8096,77 @@ WORKDIR C:\
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d5f97b2d37d161536740dbf00523bbd4b35715e8f0ae1085c725160d5fbaadb`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5ef6afda24bb4b94fc2e557391e1473c0388d8251a9da2071db65704f8d4df1`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1297 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ffee85a58cd0275498d785a20829c047bd03cd6ca2886f20e20ab8ad27a8aa6`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
+	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be491af2f2ff41840282c4c8a36f69f68c1a366b81cc28dae0c8fd5f743b1a56`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e7c7a67249e2e7a531fbca330108ac67ede03347e232aa47b615b5c546b9f295`  
+		Last Modified: Tue, 08 Dec 2026 22:22:11 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:157d251ac8a7dadb97d4ed0b2b447682ee8d41a55d47119dc20d7db6f99ea604`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:4e58483e9fba97f29ac068f656b537d2fec5c243ed54057ae75722deb8422aef`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7db2163bebadfaa9a026b3d7e9d84aeedf8958a29a01a0a768fd629e932a058c`  
-		Last Modified: Tue, 08 Dec 2026 18:20:56 GMT  
-		Size: 43.4 MB (43353776 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6afd0c7261ff7155619557cb5b88fef7ebba40162617311f38e5f60e4e884c1b`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08451e72f7cdf39ab92ae5e5d802baf1003239b5ca0e84934bb51377ab01973f`  
-		Last Modified: Tue, 08 Dec 2026 18:20:50 GMT  
-		Size: 292.0 KB (292011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e737b703eb9e59e0aa449bd936925f5f857cdeb5f96caa83e6951db068a9d5e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5203d8af4d8c8b00df6a29b8c076ea15e3352f2da8208d7bc0b7856a3edde830`  
-		Last Modified: Tue, 08 Dec 2026 18:20:59 GMT  
-		Size: 73.9 MB (73920333 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:60563d38e1646134a9c1bf9beacce9553ca7e587cb11317df40739ebab06fc1e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.4 KB (1445 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c049ef2e3486b9096985c8f00286a8ec8747e363d1dbf83ab5cc98b11514a53e`  
-		Last Modified: Tue, 08 Dec 2026 18:45:27 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:36245c3beea71c547c2a3fb3de788a159db167afb802092ad843484019412ddd`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5953fa263dc64e69ca40a241915232077b025d75514d3940d3ef25b7ae09a97`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:a931279459dc8c44c109341da2ecdd6dc2912d07e954ad5fbc0186a40a5fa06d`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:abfc4ffb4e57ed0f15ddb9f17b81b4505dce5ca8cb07333ee9fcae80cf72ccba`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:f4198c8a0ebb1bf09bb6a2594b5db50ac75c85610c0f1f962937f773ff6360a4`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:137f5fd82b21a170e65f154802b5da64d17d65b03ae378b6cdc3fe2a344f905c`  
+		Last Modified: Tue, 08 Dec 2026 22:22:13 GMT  
+		Size: 43.3 MB (43338303 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:549fac07000f385b29b6a00c700b543becf1151ffdf900a8335b2ec80df37e1b`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:405cdaef9d79819b44fcc5ae6f1e8f1405578b70f38869d43e7e7296f9e10b72`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 328.6 KB (328650 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:284c07de3b7bd523a581caf11cbd8cc6da3e9efead4467fe027dc85ce36300ca`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c42bddc77cef3e83300248813b0924c1326bfb636de6df4d964aed47c22ba909`  
+		Last Modified: Tue, 08 Dec 2026 22:22:17 GMT  
+		Size: 73.9 MB (73941080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:def81a7c6c6a873e84d62573326e74410451c6d85cb010cb47f113462f97c2c8`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.5 KB (1472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:711164783233cdfbd3ed1c7d72cfbb054e2a4fd40b4e32006bfc0098ea2a5fd1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:52 GMT  
+		Size: 1.3 KB (1327 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5c40eccce2442a62926fd90191e2ae1c4e70845e8156cda6b8f8d7ccff5e8e76`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1324 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4001099ed84ad517ca6efed6c1ecc1fe774f51bc09506d41eb0325a6705c411a`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1a258c32148094b133cbd151b0d73d4743586cf46b27b9279bd0ae5044422c28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d5b81deb054c6f58ecbe885c1365261abb3272d1d4670bcf34a0968e75f46fb5`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 2.5 MB (2479876 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dfc062883a81d4f1dfaa31e063ad9682407e196a887d3f550b4de6487502ca6c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3d99006d5ce9bdd38d7596082dafe7543b6a8e88e5b551372f48fba49aa7a1ad`  
-		Last Modified: Tue, 08 Dec 2026 18:45:28 GMT  
-		Size: 2.5 MB (2455543 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d4bb03d8b534de5b7359724ca143062b55144f2f71900f367542bad42dffa39`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11-builder-alpine`
@@ -8982,65 +8982,65 @@ $ docker pull caddy@sha256:ee264d90965a11f650986ed6c3288248f75fff3c187f35ecbb4d2
 ## `caddy:2.11-builder-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull caddy@sha256:7e14c79f889594aaf5269462e0f7869b77c411ce2d7b365fc708f5f09a11f315
+$ docker pull caddy@sha256:50a7a2c438308f313208235c46e3438a65bec20a6d3cee0026670417a288ded7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:2.11-builder-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `caddy:2.11-builder-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:7e0bb17289e53db63151fb4b887f0d9f8e9d201a68c06c64d865ed7abb52cf2e
+$ docker pull caddy@sha256:ab456c8ae7d4b9239a6caf77db495b7daca81397fe4ebb5828c6ac691ca9c41e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2366129376 bytes)**  
+-	Total Size: **2.4 GB (2381383124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ac36a3f5113a744c6be4f2b51f3232c52e69b6efc6c8b08a8a55b71d03a1ec2`
+-	Image ID: `sha256:992a4742b905c6f6fe5e877a9f64fbe7d175a0cd5f70a6d0c59149a6c91286e9`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Tue, 08 Dec 2026 18:15:21 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:03:41 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:15:25 GMT
+# Tue, 08 Dec 2026 22:20:02 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:15:28 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:15:30 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:15:33 GMT
+# Tue, 08 Dec 2026 22:20:04 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:17:51 GMT
+# Tue, 08 Dec 2026 22:20:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:17:53 GMT
+# Tue, 08 Dec 2026 22:20:18 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:20:43 GMT
+# Tue, 08 Dec 2026 22:21:52 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:20:44 GMT
+# Tue, 08 Dec 2026 22:21:54 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:43 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:44 GMT
 WORKDIR C:\
 ```
 
@@ -9049,141 +9049,141 @@ WORKDIR C:\
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d5f97b2d37d161536740dbf00523bbd4b35715e8f0ae1085c725160d5fbaadb`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5ef6afda24bb4b94fc2e557391e1473c0388d8251a9da2071db65704f8d4df1`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1297 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ffee85a58cd0275498d785a20829c047bd03cd6ca2886f20e20ab8ad27a8aa6`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
+	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be491af2f2ff41840282c4c8a36f69f68c1a366b81cc28dae0c8fd5f743b1a56`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e7c7a67249e2e7a531fbca330108ac67ede03347e232aa47b615b5c546b9f295`  
+		Last Modified: Tue, 08 Dec 2026 22:22:11 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:157d251ac8a7dadb97d4ed0b2b447682ee8d41a55d47119dc20d7db6f99ea604`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:4e58483e9fba97f29ac068f656b537d2fec5c243ed54057ae75722deb8422aef`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7db2163bebadfaa9a026b3d7e9d84aeedf8958a29a01a0a768fd629e932a058c`  
-		Last Modified: Tue, 08 Dec 2026 18:20:56 GMT  
-		Size: 43.4 MB (43353776 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6afd0c7261ff7155619557cb5b88fef7ebba40162617311f38e5f60e4e884c1b`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08451e72f7cdf39ab92ae5e5d802baf1003239b5ca0e84934bb51377ab01973f`  
-		Last Modified: Tue, 08 Dec 2026 18:20:50 GMT  
-		Size: 292.0 KB (292011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e737b703eb9e59e0aa449bd936925f5f857cdeb5f96caa83e6951db068a9d5e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5203d8af4d8c8b00df6a29b8c076ea15e3352f2da8208d7bc0b7856a3edde830`  
-		Last Modified: Tue, 08 Dec 2026 18:20:59 GMT  
-		Size: 73.9 MB (73920333 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:60563d38e1646134a9c1bf9beacce9553ca7e587cb11317df40739ebab06fc1e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.4 KB (1445 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c049ef2e3486b9096985c8f00286a8ec8747e363d1dbf83ab5cc98b11514a53e`  
-		Last Modified: Tue, 08 Dec 2026 18:45:27 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:36245c3beea71c547c2a3fb3de788a159db167afb802092ad843484019412ddd`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5953fa263dc64e69ca40a241915232077b025d75514d3940d3ef25b7ae09a97`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:a931279459dc8c44c109341da2ecdd6dc2912d07e954ad5fbc0186a40a5fa06d`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:abfc4ffb4e57ed0f15ddb9f17b81b4505dce5ca8cb07333ee9fcae80cf72ccba`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:f4198c8a0ebb1bf09bb6a2594b5db50ac75c85610c0f1f962937f773ff6360a4`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:137f5fd82b21a170e65f154802b5da64d17d65b03ae378b6cdc3fe2a344f905c`  
+		Last Modified: Tue, 08 Dec 2026 22:22:13 GMT  
+		Size: 43.3 MB (43338303 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:549fac07000f385b29b6a00c700b543becf1151ffdf900a8335b2ec80df37e1b`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:405cdaef9d79819b44fcc5ae6f1e8f1405578b70f38869d43e7e7296f9e10b72`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 328.6 KB (328650 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:284c07de3b7bd523a581caf11cbd8cc6da3e9efead4467fe027dc85ce36300ca`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c42bddc77cef3e83300248813b0924c1326bfb636de6df4d964aed47c22ba909`  
+		Last Modified: Tue, 08 Dec 2026 22:22:17 GMT  
+		Size: 73.9 MB (73941080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:def81a7c6c6a873e84d62573326e74410451c6d85cb010cb47f113462f97c2c8`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.5 KB (1472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:711164783233cdfbd3ed1c7d72cfbb054e2a4fd40b4e32006bfc0098ea2a5fd1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:52 GMT  
+		Size: 1.3 KB (1327 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5c40eccce2442a62926fd90191e2ae1c4e70845e8156cda6b8f8d7ccff5e8e76`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1324 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4001099ed84ad517ca6efed6c1ecc1fe774f51bc09506d41eb0325a6705c411a`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1a258c32148094b133cbd151b0d73d4743586cf46b27b9279bd0ae5044422c28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d5b81deb054c6f58ecbe885c1365261abb3272d1d4670bcf34a0968e75f46fb5`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 2.5 MB (2479876 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dfc062883a81d4f1dfaa31e063ad9682407e196a887d3f550b4de6487502ca6c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3d99006d5ce9bdd38d7596082dafe7543b6a8e88e5b551372f48fba49aa7a1ad`  
-		Last Modified: Tue, 08 Dec 2026 18:45:28 GMT  
-		Size: 2.5 MB (2455543 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d4bb03d8b534de5b7359724ca143062b55144f2f71900f367542bad42dffa39`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11-builder-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull caddy@sha256:a8b1e030d738d9717b072d5b59ccd9d34052d25e478d0cb5a6755fb24af7d901
+$ docker pull caddy@sha256:1ff55b46aef517859662563dcf479ad15cb49c56cfa5ec811f1d4255e9f26fca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.33828; amd64
+	-	windows version 10.0.26100.34029; amd64
 
-### `caddy:2.11-builder-windowsservercore-ltsc2025` - windows version 10.0.26100.33828; amd64
+### `caddy:2.11-builder-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:84ad0bdfd38a9ad11fb30f34b3f2218e82eda285d7b3ff1d4dace6b467696c37
+$ docker pull caddy@sha256:978c9bf6f13e1e19c2ed9ad1342698fd67606602cf2578a288aa28fe721d654f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2527220760 bytes)**  
+-	Total Size: **2.5 GB (2537680865 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd56d9cb90040dccc24728e102868591186acbbeb3e467ad127e25d5ede12626`
+-	Image ID: `sha256:e91f23dae87f651f386936fdd1bd20fbd300b28b18c5efda016700a06c9e4049`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Tue, 08 Dec 2026 18:14:34 GMT
+# Sat, 05 Dec 2026 21:01:55 GMT
+RUN Install update 10.0.26100.34029
+# Tue, 08 Dec 2026 22:11:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:14:37 GMT
+# Tue, 08 Dec 2026 22:18:58 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:14:39 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:14:42 GMT
+# Tue, 08 Dec 2026 22:19:00 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:16:29 GMT
+# Tue, 08 Dec 2026 22:19:11 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:16:30 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:16:44 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:16:45 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:18:19 GMT
+# Tue, 08 Dec 2026 22:20:42 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:18:20 GMT
+# Tue, 08 Dec 2026 22:20:43 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:43:02 GMT
+# Tue, 08 Dec 2026 23:16:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:43:04 GMT
+# Tue, 08 Dec 2026 23:16:31 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:43:10 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:43:11 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 WORKDIR C:\
 ```
 
@@ -9192,684 +9192,684 @@ WORKDIR C:\
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
+	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
+		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
+		Size: 894.5 MB (894497090 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9c0c5f8dd10da05b3b750f3ea62426d0d3c3fa8aec4ddca9f96b7672d828bc0`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:187862e1f6d9ccd44305d9cd2145ba519ca971429f98c65388c6805e0509525a`  
+		Last Modified: Tue, 08 Dec 2026 22:13:15 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:657025aec28692ab87dba256dc544f7da330d5518820d2b26f9a7e6699bf1a80`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d25afc707feadc787c111b828cd1f18458013b6b4ca5a8ba4b9b2eb5649860cd`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
+	-	`sha256:24159ab8ffac755b968d7c214afd7998f329a9f0a7a94bf28f766e5a489101d8`  
+		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:762de67a83a5c0ef048637052ecd5b4b2012f6afeb2078a32375edc2cbaf8688`  
-		Last Modified: Tue, 08 Dec 2026 18:18:30 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:c3f2e26ab10a7f311030731620f992886be5548f042da42822588a2b57b6fd58`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7a32ab6955c4d827b65d06faf79496cc0f5b5fb052a0dbbb4319992dd626d47`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
-		Size: 1.3 KB (1314 bytes)  
+	-	`sha256:0eed519b6df75c9b1bdf70f5d4251645b3822ef8479016a7f6f4bcb724d91679`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:936529e0c964fa44e53d1c859cac21de0d2c79a22df0b48daacb2978312a00b5`  
-		Last Modified: Tue, 08 Dec 2026 18:18:35 GMT  
-		Size: 43.4 MB (43370164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c13d39b65327939375c0f2be3c65feac6a921c679b4cccc044b0ffa788d106`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3aaf9377a07c129fcf7ae3fe5093b2316a6eca2f9b938db19a6e25dbd99e8b5a`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 355.6 KB (355627 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:972a8c7b7e1d2f848bd86c85c2f544da9e94900b309b4fbbeb0d540c2e3f9021`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5c9d4e496953942c1ea7110834ef0ee255264d8e1cd8ff5fe6398b9b34d8c21`  
-		Last Modified: Tue, 08 Dec 2026 18:18:40 GMT  
-		Size: 73.9 MB (73938240 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628b28563dd4154ad7a92a5592c060a6f088a254067d9bbe2cec24e48d2de392`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.4 KB (1434 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1692129edb29e35d3b653c65befed91e64c7f4fc84a6fb87dc46ed64fa3ff87e`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
+	-	`sha256:f927be50120ff5f6cb11e03a4261c6816603718387c4bcbb7af41b0aa169cd76`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c8047d605a586b2159eab7628be1f15a474dbfdebe9ee2ca3c3b1e5224e783a`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:3c4f65887e115e81a330dc23ff7fa51b0934c816e8903810d48a324cddcb1f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+		Size: 43.3 MB (43347155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d1965992bf0a4c45c63bf10eb90e6beb46d3ad023ed4d45981a6198e0a802b0`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:b3320f0a50ab436c1aa62905c70864d82dd29f48adb77de96148d5120c60638b`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4456a85322b8404c29241e2f3f9da0afc1df18ad422edc40bab8cbb4e32cdc0f`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c8b9c241bc1e886a4bb39df37ba10b9533a99d0a9c686af3f9207e85b0ab4189`  
+		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+		Size: 344.1 KB (344057 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebaffda3d03929860a170868dd76485e733b46d41bae1897fcde721056495de3`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
-		Size: 2.5 MB (2472140 bytes)  
+	-	`sha256:30243414fe3dcdbdd5358974c3c7db73ffd3ca9560f6acef3c1b3ff999923b7f`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7df8ea61ffcf585aa7f2288545a49ceaa815d840f403b57e7bad6909abbeeda9`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:e171e87c4dc400319783647019a11689f7d71ba7a3a69baf3020434a840e2e70`  
+		Last Modified: Tue, 08 Dec 2026 22:21:05 GMT  
+		Size: 74.0 MB (73961970 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6299d6d0b5549ef41dbe7042c15172522db75dbdc429a662161cd3e3cf115803`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.4 KB (1413 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9299bcd248c0d24e8960ff5faad37a2b5e9032782578b817c3bfd9bb68837005`  
+		Last Modified: Tue, 08 Dec 2026 23:16:47 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ddf09e42805cde563f455edccad29277a610e9e902ca7afb88bc79760fda7f3f`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1316 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f25f03efd8221cc719d66856b764d97515f20477c60f5592bb3bdc0b289164c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1304 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc9f4a2e3e8cdb52bddc7b7a3f92e35eed04b3acaa2411f2d446b8ba6e60e80e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b29cca5d44f93e7eb4f1267994e88f6fc157d4b5e3a06520f3751233ef66a0a3`  
+		Last Modified: Tue, 08 Dec 2026 23:16:46 GMT  
+		Size: 2.5 MB (2454330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:433aca2c71a21f4e27762903c71752a889f53ed0f2e74a5e98c5c6e813125860`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11-nanoserver`
 
 ```console
-$ docker pull caddy@sha256:0881cfc4d0ac25fb15920306d9cfbc0738c3eedcd4d3ebfcac306edd697d6247
+$ docker pull caddy@sha256:cbb3539be742fb040e9b6f5d5dd8c8d5d1bc990557be5cd725ade5405799f797
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:2.11-nanoserver` - windows version 10.0.26100.33828; amd64
+### `caddy:2.11-nanoserver` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:f55f3a21bb9f3efa8c13a86aea6f8e4bb96ebbb6ed674727d5fbb787a6e737cc
+$ docker pull caddy@sha256:8ba0f32825fb98ecffb6e583f62424f4b31569193136a79b63592b6a96b2b9cd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.3 MB (219339083 bytes)**  
+-	Total Size: **219.6 MB (219606408 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27f8b23be7e80db2781d4f7a456db003181a0e6705c54f6cc6f78882d99e5e55`
+-	Image ID: `sha256:9286d461ddc201a756f2bde836ca006833d21bf2c459a7550494b07d20df4747`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Wed, 11 Nov 2026 22:43:48 GMT
-RUN Apply image 10.0.26100.33828
-# Mon, 16 Nov 2026 20:45:51 GMT
+# Sat, 05 Dec 2026 20:30:00 GMT
+RUN Apply image 10.0.26100.34029
+# Tue, 08 Dec 2026 23:16:02 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 20:45:52 GMT
+# Tue, 08 Dec 2026 23:16:04 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 20:45:56 GMT
+# Tue, 08 Dec 2026 23:16:06 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 20:46:00 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:12 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 20:46:02 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 20:46:03 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:15 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 20:46:07 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 20:46:09 GMT
+# Tue, 08 Dec 2026 23:16:20 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 20:46:10 GMT
+# Tue, 08 Dec 2026 23:16:21 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:6ba6a8d6630dc641648821a651879fd111e21b736d72f09f1eabafe7a0e18a9a`  
-		Last Modified: Fri, 13 Nov 2026 21:31:52 GMT  
-		Size: 200.2 MB (200239817 bytes)  
+	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
+		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
+		Size: 200.5 MB (200480225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3f7c749b8a8f0063b8f4adb5ef2005694dfd8abc44ec2d8b8fba38a5bf9380f1`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 71.5 KB (71483 bytes)  
+	-	`sha256:a9d38a4e9b6b8a89271ef6a97285a7254c7536e1b55e2a534b84300a6e8e59a0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 72.2 KB (72200 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6e0ea7103a105e5aa7a393bf1c32aefc485454c68dca715f43cb70116a543c28`  
-		Last Modified: Mon, 16 Nov 2026 20:46:21 GMT  
-		Size: 18.5 MB (18498161 bytes)  
+	-	`sha256:149b9d79b0044548b3eee7f1b3af6c87872c470bd9c1629fd6e23d93665aed9e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:32 GMT  
+		Size: 18.5 MB (18498180 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1bd1d276adda171a3094c6d232def062beb85435ee72af980460a9c0eb3914a`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 291.3 KB (291286 bytes)  
+	-	`sha256:bc1353fc9441f349cb62bee08505b5f83e962ead70414d5312968efd791c78b5`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 319.1 KB (319066 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb57681ec182e6c980a843ac724ef84bfa2c29f4c26c020dfb98b1fdfcd6b8cd`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 111.3 KB (111268 bytes)  
+	-	`sha256:084893b451c3bedab867f3281838d5502583fcfb6c8b7ef47024249a914fc460`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 111.1 KB (111092 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8466a8db84c2705bc8aa28bdb526104ad01874c9e3730de98617e5d4c059c416`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e72f705799793b1f8d032b229087082e4db5b6fe27f42745f4e570ac02704c71`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bf674763ce7317b2788700764b3049937d8b4eee47bdb3d6f811eca7d3d1ab13`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:99d0f6f936b43880cd026cf0491a9898b9d4ceadc3d82943f7a817c18831cca6`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1013 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:067b6b255ceccae4f47492405c7b2ec8802caa1862fff03e6e26270a5609d544`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1037 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fddb42406532974b2ef349ee937160a897acd702951126c368f6bc34e5f95581`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:117a155b4fa0feb4395c18557ce80a90b1e69bb2206499b4430dd46c226aa32e`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
+	-	`sha256:438da107fe93c6405884933410b1ab89c992b2bb4c83284f11ec7a43441a56d4`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0123d73e9cb9609ad7129904bca2ec8a1f4c076f4ce3c565487af81c90857227`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1008 bytes)  
+	-	`sha256:41e3a384e0aac7f9d7ecd900b67e76664f7ab90b3e4ac7968c80a1000967b136`  
+		Last Modified: Tue, 08 Dec 2026 23:16:29 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991517821b7e52311a0d3932d916d5660393b535be8dd3ca0337d0a1a1e41afe`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6230cd607cbc2fcde0817f8547baf4f4707099c07a02e33c8a830fdecd14db8`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
+	-	`sha256:086bcbff8502094962972eec1ba73f167dfc1a9ee0bb0835e114cf9db447d5e7`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
 		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6205adf93ff72b4bc4111742aaf777836aaff9c2aacda1595b44dcd9f5f09559`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
-		Size: 1.0 KB (1042 bytes)  
+	-	`sha256:39417b8b16b59872d7fbd81336ebb15a96bab642df8264a2775f3d4876022e4e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.1 KB (1052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df4096665c6f579db5778168eee3616ef9a1cfcdca0d3583d867cb93ac8918c0`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:e87c22d95bcf2a8d877af86fc6ba677344376b289b63f2581b411d7255edee12`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f07e99ebad67cf4f53d9c0ce2a6346a7aa4d92db2cc087ced1126d33b7d492`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4662b96946f7ebbb5111d85c868e599ce3bcdea871eb2e06be90dc3eda3420da`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:859a988d8a1abee19e6afd596d69fc4d21e994642ce9d339df4cb7578a9b4a46`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1051 bytes)  
+	-	`sha256:138f2c2de5debf398f1e38c9d5f7de635855d5aa79f697d1ff12c4c1060c2df2`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.1 KB (1095 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06c5780113e81b2679c8ace6fd82d1f01b87980785ee1c8f21adeadfbcf1daec`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 111.5 KB (111510 bytes)  
+	-	`sha256:f1f52df0d13a69581bcaf900ea42b014460f1f2328f2d3fb331a803be6e18b71`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1007 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:560b0cc3e3d153c26cd772d61bf3a5142f7c0e34ff217f287e1440b0401d4758`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1053 bytes)  
+	-	`sha256:29472a5fb72a75ca814fc8c111a66d0b62ae37fbaeb7d52e67e3e8084cbeb15d`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1012 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e34dbc887cc0f68c319a994d8d909ef9464cab8c62a60cec7335e794971b38b0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:997ed7dcfcbf831fea4f5b308e3d5975b9b57a5a673c358f3c0c75cf98b104f0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f6370b62653ccc6d26014eaf95f5e1696e9c94883db8bf5e9c6953ce6762513`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f1ec3166da00f87567f98f9b4b85305f11a81cba36b811a406ef05468c23314c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1049 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d03d6a15d8e88a3591c92a9d40e471d311d483bcf3a2c858a4571b10443132eb`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1d1fdf388c19ce64b1da7cf975cb801564e28aa1a01e5b6e6b6e2f5520ee086`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 110.2 KB (110172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc255770d1091fa7ea7d621a19fb8d0eef9f8c23ec25e981a9b68063d0e53f67`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `caddy:2.11-nanoserver` - windows version 10.0.20348.5873; amd64
+### `caddy:2.11-nanoserver` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:0cdcd73cb46b20261b273c62ce40a5470a9f95dde7e4b27af1550314bea6b140
+$ docker pull caddy@sha256:07f540c11934ad0eb4371248ce4727acd7cc2177cdfab98c8d1e2b320b3f116f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145403613 bytes)**  
+-	Total Size: **145.8 MB (145815440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89b10d0acfae658c1c22548f1b604aa5de7c55a8ff65ea3c775b9b74ee572fa7`
+-	Image ID: `sha256:fc63d625957323391bbbe5d698a971f7a564989ab70ba779f2adf5df186b6f5f`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Thu, 12 Nov 2026 02:20:28 GMT
-RUN Apply image 10.0.20348.5873
-# Mon, 16 Nov 2026 21:08:28 GMT
+# Mon, 07 Dec 2026 01:29:53 GMT
+RUN Apply image 10.0.20348.6016
+# Tue, 08 Dec 2026 23:20:27 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 21:08:29 GMT
+# Tue, 08 Dec 2026 23:20:29 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 21:08:32 GMT
+# Tue, 08 Dec 2026 23:20:33 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 21:08:35 GMT
+# Tue, 08 Dec 2026 23:20:35 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 21:08:45 GMT
+# Tue, 08 Dec 2026 23:20:45 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 21:08:46 GMT
+# Tue, 08 Dec 2026 23:20:46 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:533f90db12914056d2c2d338afdeb6ce815e38f2a5fdf28be8b9614e39964ffc`  
-		Last Modified: Fri, 13 Nov 2026 18:24:32 GMT  
-		Size: 126.3 MB (126273899 bytes)  
+	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
+		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
+		Size: 126.7 MB (126656363 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d019b0a53048cf2f5a5bedf3c22c1f75237da117a6fd8991a80a99b9a1a6fcb3`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 77.3 KB (77295 bytes)  
+	-	`sha256:2c7cb8d7788f6a0c7889360d5550b5eb171372b10d963714d19fe8b10a0e9faf`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 76.8 KB (76775 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f439b6ea5314db10cfb02c3f77217886df307bee61b8b6a732975f2722eb963`  
-		Last Modified: Mon, 16 Nov 2026 21:08:58 GMT  
-		Size: 18.5 MB (18498195 bytes)  
+	-	`sha256:95b96ca6ea108f94bc86157f230e1af78ba9271a3e8eade2c4b445d4baca1d03`  
+		Last Modified: Tue, 08 Dec 2026 23:20:57 GMT  
+		Size: 18.5 MB (18498199 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bcfe23815dbea45b69b44e4ab85b03ad512117f46e8b831cd695702b2ef3fb9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 299.0 KB (299001 bytes)  
+	-	`sha256:839a4f8bc5586c2162a2b188629167bf654226ab92efe966dc0d4503f1a4bb58`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 328.6 KB (328564 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fe0f46033680df889653f8fdaa6650e16501874ebab8cc2cf7230ecc8eb92bc`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 119.2 KB (119162 bytes)  
+	-	`sha256:67223ce9352ec1c5810a3507d4d731f2fbdc3b5ccca4a1e998357463f891dd13`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 119.5 KB (119516 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:54939255802e2b08d6164b8275d3f568ce5d7c299e737654a80d69201b53f94f`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e9f38ed6a6449375dd56f0578640d656341c458cef04d47f12843a323d0d8c9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.0 KB (1040 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa3888049ff07ac8157474ed85e60c758b3d28f39ba825e110f125dd5ff1e07d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.1 KB (1082 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d28a55916a163ca371c7ad0f4c6d72f160bea8f308cb705cdfdd65ade47c0d1`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6ad6780f6ca7080db381989c2a33b3a91b623760351a11ab8ebe9ed7619f2db8`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1039 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:073ff8748382f823161bc3075540b065b6ab4c56050391259754df65af8aaf0b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1048 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee71d731bbf9d1832de174d40d59f69df381839cb575c1175a6b4921608af21a`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ae020319f93f392dc4ba106803ffd70ec037f3596e1e379f6974c05bc858796b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1066 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8dbba5ce00682775cf871d5fd8ee7ecc3dd45d0af14d1591a88975ffb108475b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
+	-	`sha256:92bafeabcbccdc4268ee7cdb27cddd309270c5bbf1e782ecbc9c697a8f177e28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
 		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1bb0613d6eec327e9fe5af13f722c6eff353ff88c4f41f51feff42844472e8e0`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1068 bytes)  
+	-	`sha256:7b54972203af518995d8cb40ff63dc4e7eb2ec6ddb7ee79072d2964cf10b51f1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e475cd10675a430c7a4fb5115610d46c8735fc528f2dc2f427e9438086a2028b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1078 bytes)  
+	-	`sha256:cb6df91d53fdd4dd5134996f2a854bb508d0414fe912362e03d4b8ad43b12aba`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1070 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b83b6758b3e54cac95b92065f03ccb980f9122a917c59e04d4a482c6a1e7c623`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4a6e1f3f68bc8df31da059cde06f06eb1e19fac7065bcc075cc28e03e58e1d44`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d94b1e277ca0c8c152771ad1bf26335cff4f4be88bef88e612ad3cab76b3017d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
+	-	`sha256:11fa52180fa6cd96aeca780f765ff806b2ef7b103b008284e65cce8f2b6d6759`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
 		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0c95d6735b5c66bdbfc7fac07121a9c2bca68d29db7d3241686466b1a9ef571e`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 120.2 KB (120185 bytes)  
+	-	`sha256:d31b2b5099965b9c77bdbaaed35aec2b2694b9dfc84d2e6a19c0edf071afe4de`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ac66ac4c008143f4b9aae51028e0bbc79b762a56776bb1f41b25b5584bce9afd`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1046 bytes)  
+	-	`sha256:715046944d3a94fe37f28d333ef9de9367f64d7beb31e0f1b7fe910c4ae56103`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b6a85343db93b3dd5a55aef1cdc1c14ab88b7f5cb2b954aa3c725d52652c0b5c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1082 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f4e3c97910691fb753714995879943d3d689936f622593768b3660ce8d11a591`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffde4cfb0b5ba40ef429fa3774d7671af6b8cf0629d2895b525f32e51dbad08c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1073 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f49301ec99503342e9780c5190c998fbc59e5c644b3dc2a38cda5e15bae9ce06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1039 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:912e97d03d9f63cef28a21f64486a454425ab86a7a0ece896adb5b1d5a7ee911`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:adb02902786f7951df4ef19897e5d1f74f4bc3cfbaa4a6385a38387375950744`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d39068636706d170c67f8ae1924284db0a7943df5feeb94a758ee43a80aea14f`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1043 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8bc8e6c3fbfc1e427e7ddaf9619b750081309123de059f85bbe82aaf9dcab236`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1042 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c7aa4d4ca24ccbbd3567efc1d03c9ffce448e673c4e2a3f55a5764248ed7a198`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 120.2 KB (120154 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e71a1d8e7d1aca7a6e170917039a7cda092ad64c2946c74a6fbd098ab389cc06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11-nanoserver-ltsc2022`
 
 ```console
-$ docker pull caddy@sha256:b499f807dd04740c7ddbb09c83466d0d8b262a96f586ac9d2fc0e4ef910714c7
+$ docker pull caddy@sha256:cc3792f42c44e9132752127ef438d6a08666328b3de2b1472724e94bf44b57e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:2.11-nanoserver-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `caddy:2.11-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:0cdcd73cb46b20261b273c62ce40a5470a9f95dde7e4b27af1550314bea6b140
+$ docker pull caddy@sha256:07f540c11934ad0eb4371248ce4727acd7cc2177cdfab98c8d1e2b320b3f116f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145403613 bytes)**  
+-	Total Size: **145.8 MB (145815440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89b10d0acfae658c1c22548f1b604aa5de7c55a8ff65ea3c775b9b74ee572fa7`
+-	Image ID: `sha256:fc63d625957323391bbbe5d698a971f7a564989ab70ba779f2adf5df186b6f5f`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Thu, 12 Nov 2026 02:20:28 GMT
-RUN Apply image 10.0.20348.5873
-# Mon, 16 Nov 2026 21:08:28 GMT
+# Mon, 07 Dec 2026 01:29:53 GMT
+RUN Apply image 10.0.20348.6016
+# Tue, 08 Dec 2026 23:20:27 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 21:08:29 GMT
+# Tue, 08 Dec 2026 23:20:29 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 21:08:32 GMT
+# Tue, 08 Dec 2026 23:20:33 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 21:08:35 GMT
+# Tue, 08 Dec 2026 23:20:35 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 21:08:45 GMT
+# Tue, 08 Dec 2026 23:20:45 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 21:08:46 GMT
+# Tue, 08 Dec 2026 23:20:46 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:533f90db12914056d2c2d338afdeb6ce815e38f2a5fdf28be8b9614e39964ffc`  
-		Last Modified: Fri, 13 Nov 2026 18:24:32 GMT  
-		Size: 126.3 MB (126273899 bytes)  
+	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
+		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
+		Size: 126.7 MB (126656363 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d019b0a53048cf2f5a5bedf3c22c1f75237da117a6fd8991a80a99b9a1a6fcb3`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 77.3 KB (77295 bytes)  
+	-	`sha256:2c7cb8d7788f6a0c7889360d5550b5eb171372b10d963714d19fe8b10a0e9faf`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 76.8 KB (76775 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f439b6ea5314db10cfb02c3f77217886df307bee61b8b6a732975f2722eb963`  
-		Last Modified: Mon, 16 Nov 2026 21:08:58 GMT  
-		Size: 18.5 MB (18498195 bytes)  
+	-	`sha256:95b96ca6ea108f94bc86157f230e1af78ba9271a3e8eade2c4b445d4baca1d03`  
+		Last Modified: Tue, 08 Dec 2026 23:20:57 GMT  
+		Size: 18.5 MB (18498199 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bcfe23815dbea45b69b44e4ab85b03ad512117f46e8b831cd695702b2ef3fb9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 299.0 KB (299001 bytes)  
+	-	`sha256:839a4f8bc5586c2162a2b188629167bf654226ab92efe966dc0d4503f1a4bb58`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 328.6 KB (328564 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fe0f46033680df889653f8fdaa6650e16501874ebab8cc2cf7230ecc8eb92bc`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 119.2 KB (119162 bytes)  
+	-	`sha256:67223ce9352ec1c5810a3507d4d731f2fbdc3b5ccca4a1e998357463f891dd13`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 119.5 KB (119516 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:54939255802e2b08d6164b8275d3f568ce5d7c299e737654a80d69201b53f94f`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e9f38ed6a6449375dd56f0578640d656341c458cef04d47f12843a323d0d8c9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.0 KB (1040 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa3888049ff07ac8157474ed85e60c758b3d28f39ba825e110f125dd5ff1e07d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.1 KB (1082 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d28a55916a163ca371c7ad0f4c6d72f160bea8f308cb705cdfdd65ade47c0d1`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6ad6780f6ca7080db381989c2a33b3a91b623760351a11ab8ebe9ed7619f2db8`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1039 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:073ff8748382f823161bc3075540b065b6ab4c56050391259754df65af8aaf0b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1048 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee71d731bbf9d1832de174d40d59f69df381839cb575c1175a6b4921608af21a`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ae020319f93f392dc4ba106803ffd70ec037f3596e1e379f6974c05bc858796b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1066 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8dbba5ce00682775cf871d5fd8ee7ecc3dd45d0af14d1591a88975ffb108475b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
+	-	`sha256:92bafeabcbccdc4268ee7cdb27cddd309270c5bbf1e782ecbc9c697a8f177e28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
 		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1bb0613d6eec327e9fe5af13f722c6eff353ff88c4f41f51feff42844472e8e0`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1068 bytes)  
+	-	`sha256:7b54972203af518995d8cb40ff63dc4e7eb2ec6ddb7ee79072d2964cf10b51f1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e475cd10675a430c7a4fb5115610d46c8735fc528f2dc2f427e9438086a2028b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1078 bytes)  
+	-	`sha256:cb6df91d53fdd4dd5134996f2a854bb508d0414fe912362e03d4b8ad43b12aba`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1070 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b83b6758b3e54cac95b92065f03ccb980f9122a917c59e04d4a482c6a1e7c623`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4a6e1f3f68bc8df31da059cde06f06eb1e19fac7065bcc075cc28e03e58e1d44`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d94b1e277ca0c8c152771ad1bf26335cff4f4be88bef88e612ad3cab76b3017d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
+	-	`sha256:11fa52180fa6cd96aeca780f765ff806b2ef7b103b008284e65cce8f2b6d6759`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
 		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0c95d6735b5c66bdbfc7fac07121a9c2bca68d29db7d3241686466b1a9ef571e`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 120.2 KB (120185 bytes)  
+	-	`sha256:d31b2b5099965b9c77bdbaaed35aec2b2694b9dfc84d2e6a19c0edf071afe4de`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ac66ac4c008143f4b9aae51028e0bbc79b762a56776bb1f41b25b5584bce9afd`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1046 bytes)  
+	-	`sha256:715046944d3a94fe37f28d333ef9de9367f64d7beb31e0f1b7fe910c4ae56103`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b6a85343db93b3dd5a55aef1cdc1c14ab88b7f5cb2b954aa3c725d52652c0b5c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1082 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f4e3c97910691fb753714995879943d3d689936f622593768b3660ce8d11a591`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffde4cfb0b5ba40ef429fa3774d7671af6b8cf0629d2895b525f32e51dbad08c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1073 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f49301ec99503342e9780c5190c998fbc59e5c644b3dc2a38cda5e15bae9ce06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1039 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:912e97d03d9f63cef28a21f64486a454425ab86a7a0ece896adb5b1d5a7ee911`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:adb02902786f7951df4ef19897e5d1f74f4bc3cfbaa4a6385a38387375950744`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d39068636706d170c67f8ae1924284db0a7943df5feeb94a758ee43a80aea14f`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1043 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8bc8e6c3fbfc1e427e7ddaf9619b750081309123de059f85bbe82aaf9dcab236`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1042 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c7aa4d4ca24ccbbd3567efc1d03c9ffce448e673c4e2a3f55a5764248ed7a198`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 120.2 KB (120154 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e71a1d8e7d1aca7a6e170917039a7cda092ad64c2946c74a6fbd098ab389cc06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11-nanoserver-ltsc2025`
 
 ```console
-$ docker pull caddy@sha256:1280153d255f8a67bd8feadf942e575df6f415b49ed3554be5e11ca8b0cbb21c
+$ docker pull caddy@sha256:e4c384048ffc4ede1f29027cf131ea7a8e1bebd770d3f1b4e7213bf2ef8c8bc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.33828; amd64
+	-	windows version 10.0.26100.34029; amd64
 
-### `caddy:2.11-nanoserver-ltsc2025` - windows version 10.0.26100.33828; amd64
+### `caddy:2.11-nanoserver-ltsc2025` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:f55f3a21bb9f3efa8c13a86aea6f8e4bb96ebbb6ed674727d5fbb787a6e737cc
+$ docker pull caddy@sha256:8ba0f32825fb98ecffb6e583f62424f4b31569193136a79b63592b6a96b2b9cd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.3 MB (219339083 bytes)**  
+-	Total Size: **219.6 MB (219606408 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27f8b23be7e80db2781d4f7a456db003181a0e6705c54f6cc6f78882d99e5e55`
+-	Image ID: `sha256:9286d461ddc201a756f2bde836ca006833d21bf2c459a7550494b07d20df4747`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Wed, 11 Nov 2026 22:43:48 GMT
-RUN Apply image 10.0.26100.33828
-# Mon, 16 Nov 2026 20:45:51 GMT
+# Sat, 05 Dec 2026 20:30:00 GMT
+RUN Apply image 10.0.26100.34029
+# Tue, 08 Dec 2026 23:16:02 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 20:45:52 GMT
+# Tue, 08 Dec 2026 23:16:04 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 20:45:56 GMT
+# Tue, 08 Dec 2026 23:16:06 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 20:46:00 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:12 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 20:46:02 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 20:46:03 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:15 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 20:46:07 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 20:46:09 GMT
+# Tue, 08 Dec 2026 23:16:20 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 20:46:10 GMT
+# Tue, 08 Dec 2026 23:16:21 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:6ba6a8d6630dc641648821a651879fd111e21b736d72f09f1eabafe7a0e18a9a`  
-		Last Modified: Fri, 13 Nov 2026 21:31:52 GMT  
-		Size: 200.2 MB (200239817 bytes)  
+	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
+		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
+		Size: 200.5 MB (200480225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3f7c749b8a8f0063b8f4adb5ef2005694dfd8abc44ec2d8b8fba38a5bf9380f1`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 71.5 KB (71483 bytes)  
+	-	`sha256:a9d38a4e9b6b8a89271ef6a97285a7254c7536e1b55e2a534b84300a6e8e59a0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 72.2 KB (72200 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6e0ea7103a105e5aa7a393bf1c32aefc485454c68dca715f43cb70116a543c28`  
-		Last Modified: Mon, 16 Nov 2026 20:46:21 GMT  
-		Size: 18.5 MB (18498161 bytes)  
+	-	`sha256:149b9d79b0044548b3eee7f1b3af6c87872c470bd9c1629fd6e23d93665aed9e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:32 GMT  
+		Size: 18.5 MB (18498180 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1bd1d276adda171a3094c6d232def062beb85435ee72af980460a9c0eb3914a`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 291.3 KB (291286 bytes)  
+	-	`sha256:bc1353fc9441f349cb62bee08505b5f83e962ead70414d5312968efd791c78b5`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 319.1 KB (319066 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb57681ec182e6c980a843ac724ef84bfa2c29f4c26c020dfb98b1fdfcd6b8cd`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 111.3 KB (111268 bytes)  
+	-	`sha256:084893b451c3bedab867f3281838d5502583fcfb6c8b7ef47024249a914fc460`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 111.1 KB (111092 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8466a8db84c2705bc8aa28bdb526104ad01874c9e3730de98617e5d4c059c416`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e72f705799793b1f8d032b229087082e4db5b6fe27f42745f4e570ac02704c71`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bf674763ce7317b2788700764b3049937d8b4eee47bdb3d6f811eca7d3d1ab13`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:99d0f6f936b43880cd026cf0491a9898b9d4ceadc3d82943f7a817c18831cca6`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1013 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:067b6b255ceccae4f47492405c7b2ec8802caa1862fff03e6e26270a5609d544`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1037 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fddb42406532974b2ef349ee937160a897acd702951126c368f6bc34e5f95581`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:117a155b4fa0feb4395c18557ce80a90b1e69bb2206499b4430dd46c226aa32e`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
+	-	`sha256:438da107fe93c6405884933410b1ab89c992b2bb4c83284f11ec7a43441a56d4`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0123d73e9cb9609ad7129904bca2ec8a1f4c076f4ce3c565487af81c90857227`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1008 bytes)  
+	-	`sha256:41e3a384e0aac7f9d7ecd900b67e76664f7ab90b3e4ac7968c80a1000967b136`  
+		Last Modified: Tue, 08 Dec 2026 23:16:29 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991517821b7e52311a0d3932d916d5660393b535be8dd3ca0337d0a1a1e41afe`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6230cd607cbc2fcde0817f8547baf4f4707099c07a02e33c8a830fdecd14db8`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
+	-	`sha256:086bcbff8502094962972eec1ba73f167dfc1a9ee0bb0835e114cf9db447d5e7`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
 		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6205adf93ff72b4bc4111742aaf777836aaff9c2aacda1595b44dcd9f5f09559`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
-		Size: 1.0 KB (1042 bytes)  
+	-	`sha256:39417b8b16b59872d7fbd81336ebb15a96bab642df8264a2775f3d4876022e4e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.1 KB (1052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df4096665c6f579db5778168eee3616ef9a1cfcdca0d3583d867cb93ac8918c0`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:e87c22d95bcf2a8d877af86fc6ba677344376b289b63f2581b411d7255edee12`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f07e99ebad67cf4f53d9c0ce2a6346a7aa4d92db2cc087ced1126d33b7d492`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4662b96946f7ebbb5111d85c868e599ce3bcdea871eb2e06be90dc3eda3420da`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:859a988d8a1abee19e6afd596d69fc4d21e994642ce9d339df4cb7578a9b4a46`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1051 bytes)  
+	-	`sha256:138f2c2de5debf398f1e38c9d5f7de635855d5aa79f697d1ff12c4c1060c2df2`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.1 KB (1095 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06c5780113e81b2679c8ace6fd82d1f01b87980785ee1c8f21adeadfbcf1daec`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 111.5 KB (111510 bytes)  
+	-	`sha256:f1f52df0d13a69581bcaf900ea42b014460f1f2328f2d3fb331a803be6e18b71`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1007 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:560b0cc3e3d153c26cd772d61bf3a5142f7c0e34ff217f287e1440b0401d4758`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1053 bytes)  
+	-	`sha256:29472a5fb72a75ca814fc8c111a66d0b62ae37fbaeb7d52e67e3e8084cbeb15d`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1012 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e34dbc887cc0f68c319a994d8d909ef9464cab8c62a60cec7335e794971b38b0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:997ed7dcfcbf831fea4f5b308e3d5975b9b57a5a673c358f3c0c75cf98b104f0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f6370b62653ccc6d26014eaf95f5e1696e9c94883db8bf5e9c6953ce6762513`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f1ec3166da00f87567f98f9b4b85305f11a81cba36b811a406ef05468c23314c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1049 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d03d6a15d8e88a3591c92a9d40e471d311d483bcf3a2c858a4571b10443132eb`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1d1fdf388c19ce64b1da7cf975cb801564e28aa1a01e5b6e6b6e2f5520ee086`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 110.2 KB (110172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc255770d1091fa7ea7d621a19fb8d0eef9f8c23ec25e981a9b68063d0e53f67`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11-windowsservercore`
@@ -12322,7 +12322,7 @@ $ docker pull caddy@sha256:dea9f745c1354f8ad1c7593c72de63700980e2b1acf07e5130f93
 ## `caddy:2.11.9-builder`
 
 ```console
-$ docker pull caddy@sha256:0d050ef6a4631dce247bf0a33cc9c131ad3cf88b81f67f745d22c916a00202af
+$ docker pull caddy@sha256:debf8261e1329521375b2b780e854f0fd0f34d47d866df1cd31647f21b139257
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12341,8 +12341,8 @@ $ docker pull caddy@sha256:0d050ef6a4631dce247bf0a33cc9c131ad3cf88b81f67f745d22c
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.20348.6016; amd64
 
 ### `caddy:2.11.9-builder` - linux; amd64
 
@@ -13131,58 +13131,58 @@ $ docker pull caddy@sha256:ee264d90965a11f650986ed6c3288248f75fff3c187f35ecbb4d2
 		Size: 20.1 KB (20128 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `caddy:2.11.9-builder` - windows version 10.0.26100.33828; amd64
+### `caddy:2.11.9-builder` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:84ad0bdfd38a9ad11fb30f34b3f2218e82eda285d7b3ff1d4dace6b467696c37
+$ docker pull caddy@sha256:978c9bf6f13e1e19c2ed9ad1342698fd67606602cf2578a288aa28fe721d654f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2527220760 bytes)**  
+-	Total Size: **2.5 GB (2537680865 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd56d9cb90040dccc24728e102868591186acbbeb3e467ad127e25d5ede12626`
+-	Image ID: `sha256:e91f23dae87f651f386936fdd1bd20fbd300b28b18c5efda016700a06c9e4049`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Tue, 08 Dec 2026 18:14:34 GMT
+# Sat, 05 Dec 2026 21:01:55 GMT
+RUN Install update 10.0.26100.34029
+# Tue, 08 Dec 2026 22:11:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:14:37 GMT
+# Tue, 08 Dec 2026 22:18:58 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:14:39 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:14:42 GMT
+# Tue, 08 Dec 2026 22:19:00 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:16:29 GMT
+# Tue, 08 Dec 2026 22:19:11 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:16:30 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:16:44 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:16:45 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:18:19 GMT
+# Tue, 08 Dec 2026 22:20:42 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:18:20 GMT
+# Tue, 08 Dec 2026 22:20:43 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:43:02 GMT
+# Tue, 08 Dec 2026 23:16:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:43:04 GMT
+# Tue, 08 Dec 2026 23:16:31 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:43:10 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:43:11 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 WORKDIR C:\
 ```
 
@@ -13191,131 +13191,131 @@ WORKDIR C:\
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
+	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
+		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
+		Size: 894.5 MB (894497090 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9c0c5f8dd10da05b3b750f3ea62426d0d3c3fa8aec4ddca9f96b7672d828bc0`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:187862e1f6d9ccd44305d9cd2145ba519ca971429f98c65388c6805e0509525a`  
+		Last Modified: Tue, 08 Dec 2026 22:13:15 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:657025aec28692ab87dba256dc544f7da330d5518820d2b26f9a7e6699bf1a80`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d25afc707feadc787c111b828cd1f18458013b6b4ca5a8ba4b9b2eb5649860cd`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
+	-	`sha256:24159ab8ffac755b968d7c214afd7998f329a9f0a7a94bf28f766e5a489101d8`  
+		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:762de67a83a5c0ef048637052ecd5b4b2012f6afeb2078a32375edc2cbaf8688`  
-		Last Modified: Tue, 08 Dec 2026 18:18:30 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:c3f2e26ab10a7f311030731620f992886be5548f042da42822588a2b57b6fd58`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7a32ab6955c4d827b65d06faf79496cc0f5b5fb052a0dbbb4319992dd626d47`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
-		Size: 1.3 KB (1314 bytes)  
+	-	`sha256:0eed519b6df75c9b1bdf70f5d4251645b3822ef8479016a7f6f4bcb724d91679`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:936529e0c964fa44e53d1c859cac21de0d2c79a22df0b48daacb2978312a00b5`  
-		Last Modified: Tue, 08 Dec 2026 18:18:35 GMT  
-		Size: 43.4 MB (43370164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c13d39b65327939375c0f2be3c65feac6a921c679b4cccc044b0ffa788d106`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3aaf9377a07c129fcf7ae3fe5093b2316a6eca2f9b938db19a6e25dbd99e8b5a`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 355.6 KB (355627 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:972a8c7b7e1d2f848bd86c85c2f544da9e94900b309b4fbbeb0d540c2e3f9021`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5c9d4e496953942c1ea7110834ef0ee255264d8e1cd8ff5fe6398b9b34d8c21`  
-		Last Modified: Tue, 08 Dec 2026 18:18:40 GMT  
-		Size: 73.9 MB (73938240 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628b28563dd4154ad7a92a5592c060a6f088a254067d9bbe2cec24e48d2de392`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.4 KB (1434 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1692129edb29e35d3b653c65befed91e64c7f4fc84a6fb87dc46ed64fa3ff87e`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
+	-	`sha256:f927be50120ff5f6cb11e03a4261c6816603718387c4bcbb7af41b0aa169cd76`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c8047d605a586b2159eab7628be1f15a474dbfdebe9ee2ca3c3b1e5224e783a`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:3c4f65887e115e81a330dc23ff7fa51b0934c816e8903810d48a324cddcb1f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+		Size: 43.3 MB (43347155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d1965992bf0a4c45c63bf10eb90e6beb46d3ad023ed4d45981a6198e0a802b0`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:b3320f0a50ab436c1aa62905c70864d82dd29f48adb77de96148d5120c60638b`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4456a85322b8404c29241e2f3f9da0afc1df18ad422edc40bab8cbb4e32cdc0f`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c8b9c241bc1e886a4bb39df37ba10b9533a99d0a9c686af3f9207e85b0ab4189`  
+		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+		Size: 344.1 KB (344057 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebaffda3d03929860a170868dd76485e733b46d41bae1897fcde721056495de3`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
-		Size: 2.5 MB (2472140 bytes)  
+	-	`sha256:30243414fe3dcdbdd5358974c3c7db73ffd3ca9560f6acef3c1b3ff999923b7f`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7df8ea61ffcf585aa7f2288545a49ceaa815d840f403b57e7bad6909abbeeda9`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:e171e87c4dc400319783647019a11689f7d71ba7a3a69baf3020434a840e2e70`  
+		Last Modified: Tue, 08 Dec 2026 22:21:05 GMT  
+		Size: 74.0 MB (73961970 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6299d6d0b5549ef41dbe7042c15172522db75dbdc429a662161cd3e3cf115803`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.4 KB (1413 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9299bcd248c0d24e8960ff5faad37a2b5e9032782578b817c3bfd9bb68837005`  
+		Last Modified: Tue, 08 Dec 2026 23:16:47 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ddf09e42805cde563f455edccad29277a610e9e902ca7afb88bc79760fda7f3f`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1316 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f25f03efd8221cc719d66856b764d97515f20477c60f5592bb3bdc0b289164c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1304 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc9f4a2e3e8cdb52bddc7b7a3f92e35eed04b3acaa2411f2d446b8ba6e60e80e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b29cca5d44f93e7eb4f1267994e88f6fc157d4b5e3a06520f3751233ef66a0a3`  
+		Last Modified: Tue, 08 Dec 2026 23:16:46 GMT  
+		Size: 2.5 MB (2454330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:433aca2c71a21f4e27762903c71752a889f53ed0f2e74a5e98c5c6e813125860`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `caddy:2.11.9-builder` - windows version 10.0.20348.5873; amd64
+### `caddy:2.11.9-builder` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:7e0bb17289e53db63151fb4b887f0d9f8e9d201a68c06c64d865ed7abb52cf2e
+$ docker pull caddy@sha256:ab456c8ae7d4b9239a6caf77db495b7daca81397fe4ebb5828c6ac691ca9c41e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2366129376 bytes)**  
+-	Total Size: **2.4 GB (2381383124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ac36a3f5113a744c6be4f2b51f3232c52e69b6efc6c8b08a8a55b71d03a1ec2`
+-	Image ID: `sha256:992a4742b905c6f6fe5e877a9f64fbe7d175a0cd5f70a6d0c59149a6c91286e9`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Tue, 08 Dec 2026 18:15:21 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:03:41 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:15:25 GMT
+# Tue, 08 Dec 2026 22:20:02 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:15:28 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:15:30 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:15:33 GMT
+# Tue, 08 Dec 2026 22:20:04 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:17:51 GMT
+# Tue, 08 Dec 2026 22:20:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:17:53 GMT
+# Tue, 08 Dec 2026 22:20:18 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:20:43 GMT
+# Tue, 08 Dec 2026 22:21:52 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:20:44 GMT
+# Tue, 08 Dec 2026 22:21:54 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:43 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:44 GMT
 WORKDIR C:\
 ```
 
@@ -13324,77 +13324,77 @@ WORKDIR C:\
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d5f97b2d37d161536740dbf00523bbd4b35715e8f0ae1085c725160d5fbaadb`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5ef6afda24bb4b94fc2e557391e1473c0388d8251a9da2071db65704f8d4df1`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1297 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ffee85a58cd0275498d785a20829c047bd03cd6ca2886f20e20ab8ad27a8aa6`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
+	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be491af2f2ff41840282c4c8a36f69f68c1a366b81cc28dae0c8fd5f743b1a56`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e7c7a67249e2e7a531fbca330108ac67ede03347e232aa47b615b5c546b9f295`  
+		Last Modified: Tue, 08 Dec 2026 22:22:11 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:157d251ac8a7dadb97d4ed0b2b447682ee8d41a55d47119dc20d7db6f99ea604`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:4e58483e9fba97f29ac068f656b537d2fec5c243ed54057ae75722deb8422aef`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7db2163bebadfaa9a026b3d7e9d84aeedf8958a29a01a0a768fd629e932a058c`  
-		Last Modified: Tue, 08 Dec 2026 18:20:56 GMT  
-		Size: 43.4 MB (43353776 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6afd0c7261ff7155619557cb5b88fef7ebba40162617311f38e5f60e4e884c1b`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08451e72f7cdf39ab92ae5e5d802baf1003239b5ca0e84934bb51377ab01973f`  
-		Last Modified: Tue, 08 Dec 2026 18:20:50 GMT  
-		Size: 292.0 KB (292011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e737b703eb9e59e0aa449bd936925f5f857cdeb5f96caa83e6951db068a9d5e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5203d8af4d8c8b00df6a29b8c076ea15e3352f2da8208d7bc0b7856a3edde830`  
-		Last Modified: Tue, 08 Dec 2026 18:20:59 GMT  
-		Size: 73.9 MB (73920333 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:60563d38e1646134a9c1bf9beacce9553ca7e587cb11317df40739ebab06fc1e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.4 KB (1445 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c049ef2e3486b9096985c8f00286a8ec8747e363d1dbf83ab5cc98b11514a53e`  
-		Last Modified: Tue, 08 Dec 2026 18:45:27 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:36245c3beea71c547c2a3fb3de788a159db167afb802092ad843484019412ddd`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5953fa263dc64e69ca40a241915232077b025d75514d3940d3ef25b7ae09a97`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:a931279459dc8c44c109341da2ecdd6dc2912d07e954ad5fbc0186a40a5fa06d`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:abfc4ffb4e57ed0f15ddb9f17b81b4505dce5ca8cb07333ee9fcae80cf72ccba`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:f4198c8a0ebb1bf09bb6a2594b5db50ac75c85610c0f1f962937f773ff6360a4`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:137f5fd82b21a170e65f154802b5da64d17d65b03ae378b6cdc3fe2a344f905c`  
+		Last Modified: Tue, 08 Dec 2026 22:22:13 GMT  
+		Size: 43.3 MB (43338303 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:549fac07000f385b29b6a00c700b543becf1151ffdf900a8335b2ec80df37e1b`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:405cdaef9d79819b44fcc5ae6f1e8f1405578b70f38869d43e7e7296f9e10b72`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 328.6 KB (328650 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:284c07de3b7bd523a581caf11cbd8cc6da3e9efead4467fe027dc85ce36300ca`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c42bddc77cef3e83300248813b0924c1326bfb636de6df4d964aed47c22ba909`  
+		Last Modified: Tue, 08 Dec 2026 22:22:17 GMT  
+		Size: 73.9 MB (73941080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:def81a7c6c6a873e84d62573326e74410451c6d85cb010cb47f113462f97c2c8`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.5 KB (1472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:711164783233cdfbd3ed1c7d72cfbb054e2a4fd40b4e32006bfc0098ea2a5fd1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:52 GMT  
+		Size: 1.3 KB (1327 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5c40eccce2442a62926fd90191e2ae1c4e70845e8156cda6b8f8d7ccff5e8e76`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1324 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4001099ed84ad517ca6efed6c1ecc1fe774f51bc09506d41eb0325a6705c411a`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1a258c32148094b133cbd151b0d73d4743586cf46b27b9279bd0ae5044422c28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d5b81deb054c6f58ecbe885c1365261abb3272d1d4670bcf34a0968e75f46fb5`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 2.5 MB (2479876 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dfc062883a81d4f1dfaa31e063ad9682407e196a887d3f550b4de6487502ca6c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3d99006d5ce9bdd38d7596082dafe7543b6a8e88e5b551372f48fba49aa7a1ad`  
-		Last Modified: Tue, 08 Dec 2026 18:45:28 GMT  
-		Size: 2.5 MB (2455543 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d4bb03d8b534de5b7359724ca143062b55144f2f71900f367542bad42dffa39`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11.9-builder-alpine`
@@ -14210,65 +14210,65 @@ $ docker pull caddy@sha256:ee264d90965a11f650986ed6c3288248f75fff3c187f35ecbb4d2
 ## `caddy:2.11.9-builder-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull caddy@sha256:7e14c79f889594aaf5269462e0f7869b77c411ce2d7b365fc708f5f09a11f315
+$ docker pull caddy@sha256:50a7a2c438308f313208235c46e3438a65bec20a6d3cee0026670417a288ded7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:2.11.9-builder-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `caddy:2.11.9-builder-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:7e0bb17289e53db63151fb4b887f0d9f8e9d201a68c06c64d865ed7abb52cf2e
+$ docker pull caddy@sha256:ab456c8ae7d4b9239a6caf77db495b7daca81397fe4ebb5828c6ac691ca9c41e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2366129376 bytes)**  
+-	Total Size: **2.4 GB (2381383124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ac36a3f5113a744c6be4f2b51f3232c52e69b6efc6c8b08a8a55b71d03a1ec2`
+-	Image ID: `sha256:992a4742b905c6f6fe5e877a9f64fbe7d175a0cd5f70a6d0c59149a6c91286e9`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Tue, 08 Dec 2026 18:15:21 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:03:41 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:15:25 GMT
+# Tue, 08 Dec 2026 22:20:02 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:15:28 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:15:30 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:15:33 GMT
+# Tue, 08 Dec 2026 22:20:04 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:17:51 GMT
+# Tue, 08 Dec 2026 22:20:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:17:53 GMT
+# Tue, 08 Dec 2026 22:20:18 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:20:43 GMT
+# Tue, 08 Dec 2026 22:21:52 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:20:44 GMT
+# Tue, 08 Dec 2026 22:21:54 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:43 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:44 GMT
 WORKDIR C:\
 ```
 
@@ -14277,141 +14277,141 @@ WORKDIR C:\
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d5f97b2d37d161536740dbf00523bbd4b35715e8f0ae1085c725160d5fbaadb`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5ef6afda24bb4b94fc2e557391e1473c0388d8251a9da2071db65704f8d4df1`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1297 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ffee85a58cd0275498d785a20829c047bd03cd6ca2886f20e20ab8ad27a8aa6`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
+	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be491af2f2ff41840282c4c8a36f69f68c1a366b81cc28dae0c8fd5f743b1a56`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e7c7a67249e2e7a531fbca330108ac67ede03347e232aa47b615b5c546b9f295`  
+		Last Modified: Tue, 08 Dec 2026 22:22:11 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:157d251ac8a7dadb97d4ed0b2b447682ee8d41a55d47119dc20d7db6f99ea604`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:4e58483e9fba97f29ac068f656b537d2fec5c243ed54057ae75722deb8422aef`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7db2163bebadfaa9a026b3d7e9d84aeedf8958a29a01a0a768fd629e932a058c`  
-		Last Modified: Tue, 08 Dec 2026 18:20:56 GMT  
-		Size: 43.4 MB (43353776 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6afd0c7261ff7155619557cb5b88fef7ebba40162617311f38e5f60e4e884c1b`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08451e72f7cdf39ab92ae5e5d802baf1003239b5ca0e84934bb51377ab01973f`  
-		Last Modified: Tue, 08 Dec 2026 18:20:50 GMT  
-		Size: 292.0 KB (292011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e737b703eb9e59e0aa449bd936925f5f857cdeb5f96caa83e6951db068a9d5e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5203d8af4d8c8b00df6a29b8c076ea15e3352f2da8208d7bc0b7856a3edde830`  
-		Last Modified: Tue, 08 Dec 2026 18:20:59 GMT  
-		Size: 73.9 MB (73920333 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:60563d38e1646134a9c1bf9beacce9553ca7e587cb11317df40739ebab06fc1e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.4 KB (1445 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c049ef2e3486b9096985c8f00286a8ec8747e363d1dbf83ab5cc98b11514a53e`  
-		Last Modified: Tue, 08 Dec 2026 18:45:27 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:36245c3beea71c547c2a3fb3de788a159db167afb802092ad843484019412ddd`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5953fa263dc64e69ca40a241915232077b025d75514d3940d3ef25b7ae09a97`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:a931279459dc8c44c109341da2ecdd6dc2912d07e954ad5fbc0186a40a5fa06d`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:abfc4ffb4e57ed0f15ddb9f17b81b4505dce5ca8cb07333ee9fcae80cf72ccba`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:f4198c8a0ebb1bf09bb6a2594b5db50ac75c85610c0f1f962937f773ff6360a4`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:137f5fd82b21a170e65f154802b5da64d17d65b03ae378b6cdc3fe2a344f905c`  
+		Last Modified: Tue, 08 Dec 2026 22:22:13 GMT  
+		Size: 43.3 MB (43338303 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:549fac07000f385b29b6a00c700b543becf1151ffdf900a8335b2ec80df37e1b`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:405cdaef9d79819b44fcc5ae6f1e8f1405578b70f38869d43e7e7296f9e10b72`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 328.6 KB (328650 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:284c07de3b7bd523a581caf11cbd8cc6da3e9efead4467fe027dc85ce36300ca`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c42bddc77cef3e83300248813b0924c1326bfb636de6df4d964aed47c22ba909`  
+		Last Modified: Tue, 08 Dec 2026 22:22:17 GMT  
+		Size: 73.9 MB (73941080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:def81a7c6c6a873e84d62573326e74410451c6d85cb010cb47f113462f97c2c8`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.5 KB (1472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:711164783233cdfbd3ed1c7d72cfbb054e2a4fd40b4e32006bfc0098ea2a5fd1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:52 GMT  
+		Size: 1.3 KB (1327 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5c40eccce2442a62926fd90191e2ae1c4e70845e8156cda6b8f8d7ccff5e8e76`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1324 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4001099ed84ad517ca6efed6c1ecc1fe774f51bc09506d41eb0325a6705c411a`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1a258c32148094b133cbd151b0d73d4743586cf46b27b9279bd0ae5044422c28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d5b81deb054c6f58ecbe885c1365261abb3272d1d4670bcf34a0968e75f46fb5`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 2.5 MB (2479876 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dfc062883a81d4f1dfaa31e063ad9682407e196a887d3f550b4de6487502ca6c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3d99006d5ce9bdd38d7596082dafe7543b6a8e88e5b551372f48fba49aa7a1ad`  
-		Last Modified: Tue, 08 Dec 2026 18:45:28 GMT  
-		Size: 2.5 MB (2455543 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d4bb03d8b534de5b7359724ca143062b55144f2f71900f367542bad42dffa39`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11.9-builder-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull caddy@sha256:a8b1e030d738d9717b072d5b59ccd9d34052d25e478d0cb5a6755fb24af7d901
+$ docker pull caddy@sha256:1ff55b46aef517859662563dcf479ad15cb49c56cfa5ec811f1d4255e9f26fca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.33828; amd64
+	-	windows version 10.0.26100.34029; amd64
 
-### `caddy:2.11.9-builder-windowsservercore-ltsc2025` - windows version 10.0.26100.33828; amd64
+### `caddy:2.11.9-builder-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:84ad0bdfd38a9ad11fb30f34b3f2218e82eda285d7b3ff1d4dace6b467696c37
+$ docker pull caddy@sha256:978c9bf6f13e1e19c2ed9ad1342698fd67606602cf2578a288aa28fe721d654f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2527220760 bytes)**  
+-	Total Size: **2.5 GB (2537680865 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd56d9cb90040dccc24728e102868591186acbbeb3e467ad127e25d5ede12626`
+-	Image ID: `sha256:e91f23dae87f651f386936fdd1bd20fbd300b28b18c5efda016700a06c9e4049`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Tue, 08 Dec 2026 18:14:34 GMT
+# Sat, 05 Dec 2026 21:01:55 GMT
+RUN Install update 10.0.26100.34029
+# Tue, 08 Dec 2026 22:11:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:14:37 GMT
+# Tue, 08 Dec 2026 22:18:58 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:14:39 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:14:42 GMT
+# Tue, 08 Dec 2026 22:19:00 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:16:29 GMT
+# Tue, 08 Dec 2026 22:19:11 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:16:30 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:16:44 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:16:45 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:18:19 GMT
+# Tue, 08 Dec 2026 22:20:42 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:18:20 GMT
+# Tue, 08 Dec 2026 22:20:43 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:43:02 GMT
+# Tue, 08 Dec 2026 23:16:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:43:04 GMT
+# Tue, 08 Dec 2026 23:16:31 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:43:10 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:43:11 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 WORKDIR C:\
 ```
 
@@ -14420,684 +14420,684 @@ WORKDIR C:\
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
+	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
+		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
+		Size: 894.5 MB (894497090 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9c0c5f8dd10da05b3b750f3ea62426d0d3c3fa8aec4ddca9f96b7672d828bc0`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:187862e1f6d9ccd44305d9cd2145ba519ca971429f98c65388c6805e0509525a`  
+		Last Modified: Tue, 08 Dec 2026 22:13:15 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:657025aec28692ab87dba256dc544f7da330d5518820d2b26f9a7e6699bf1a80`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d25afc707feadc787c111b828cd1f18458013b6b4ca5a8ba4b9b2eb5649860cd`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
+	-	`sha256:24159ab8ffac755b968d7c214afd7998f329a9f0a7a94bf28f766e5a489101d8`  
+		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:762de67a83a5c0ef048637052ecd5b4b2012f6afeb2078a32375edc2cbaf8688`  
-		Last Modified: Tue, 08 Dec 2026 18:18:30 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:c3f2e26ab10a7f311030731620f992886be5548f042da42822588a2b57b6fd58`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7a32ab6955c4d827b65d06faf79496cc0f5b5fb052a0dbbb4319992dd626d47`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
-		Size: 1.3 KB (1314 bytes)  
+	-	`sha256:0eed519b6df75c9b1bdf70f5d4251645b3822ef8479016a7f6f4bcb724d91679`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:936529e0c964fa44e53d1c859cac21de0d2c79a22df0b48daacb2978312a00b5`  
-		Last Modified: Tue, 08 Dec 2026 18:18:35 GMT  
-		Size: 43.4 MB (43370164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c13d39b65327939375c0f2be3c65feac6a921c679b4cccc044b0ffa788d106`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3aaf9377a07c129fcf7ae3fe5093b2316a6eca2f9b938db19a6e25dbd99e8b5a`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 355.6 KB (355627 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:972a8c7b7e1d2f848bd86c85c2f544da9e94900b309b4fbbeb0d540c2e3f9021`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5c9d4e496953942c1ea7110834ef0ee255264d8e1cd8ff5fe6398b9b34d8c21`  
-		Last Modified: Tue, 08 Dec 2026 18:18:40 GMT  
-		Size: 73.9 MB (73938240 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628b28563dd4154ad7a92a5592c060a6f088a254067d9bbe2cec24e48d2de392`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.4 KB (1434 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1692129edb29e35d3b653c65befed91e64c7f4fc84a6fb87dc46ed64fa3ff87e`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
+	-	`sha256:f927be50120ff5f6cb11e03a4261c6816603718387c4bcbb7af41b0aa169cd76`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c8047d605a586b2159eab7628be1f15a474dbfdebe9ee2ca3c3b1e5224e783a`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:3c4f65887e115e81a330dc23ff7fa51b0934c816e8903810d48a324cddcb1f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+		Size: 43.3 MB (43347155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d1965992bf0a4c45c63bf10eb90e6beb46d3ad023ed4d45981a6198e0a802b0`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:b3320f0a50ab436c1aa62905c70864d82dd29f48adb77de96148d5120c60638b`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4456a85322b8404c29241e2f3f9da0afc1df18ad422edc40bab8cbb4e32cdc0f`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c8b9c241bc1e886a4bb39df37ba10b9533a99d0a9c686af3f9207e85b0ab4189`  
+		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+		Size: 344.1 KB (344057 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebaffda3d03929860a170868dd76485e733b46d41bae1897fcde721056495de3`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
-		Size: 2.5 MB (2472140 bytes)  
+	-	`sha256:30243414fe3dcdbdd5358974c3c7db73ffd3ca9560f6acef3c1b3ff999923b7f`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7df8ea61ffcf585aa7f2288545a49ceaa815d840f403b57e7bad6909abbeeda9`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:e171e87c4dc400319783647019a11689f7d71ba7a3a69baf3020434a840e2e70`  
+		Last Modified: Tue, 08 Dec 2026 22:21:05 GMT  
+		Size: 74.0 MB (73961970 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6299d6d0b5549ef41dbe7042c15172522db75dbdc429a662161cd3e3cf115803`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.4 KB (1413 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9299bcd248c0d24e8960ff5faad37a2b5e9032782578b817c3bfd9bb68837005`  
+		Last Modified: Tue, 08 Dec 2026 23:16:47 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ddf09e42805cde563f455edccad29277a610e9e902ca7afb88bc79760fda7f3f`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1316 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f25f03efd8221cc719d66856b764d97515f20477c60f5592bb3bdc0b289164c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1304 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc9f4a2e3e8cdb52bddc7b7a3f92e35eed04b3acaa2411f2d446b8ba6e60e80e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b29cca5d44f93e7eb4f1267994e88f6fc157d4b5e3a06520f3751233ef66a0a3`  
+		Last Modified: Tue, 08 Dec 2026 23:16:46 GMT  
+		Size: 2.5 MB (2454330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:433aca2c71a21f4e27762903c71752a889f53ed0f2e74a5e98c5c6e813125860`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11.9-nanoserver`
 
 ```console
-$ docker pull caddy@sha256:0881cfc4d0ac25fb15920306d9cfbc0738c3eedcd4d3ebfcac306edd697d6247
+$ docker pull caddy@sha256:cbb3539be742fb040e9b6f5d5dd8c8d5d1bc990557be5cd725ade5405799f797
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:2.11.9-nanoserver` - windows version 10.0.26100.33828; amd64
+### `caddy:2.11.9-nanoserver` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:f55f3a21bb9f3efa8c13a86aea6f8e4bb96ebbb6ed674727d5fbb787a6e737cc
+$ docker pull caddy@sha256:8ba0f32825fb98ecffb6e583f62424f4b31569193136a79b63592b6a96b2b9cd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.3 MB (219339083 bytes)**  
+-	Total Size: **219.6 MB (219606408 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27f8b23be7e80db2781d4f7a456db003181a0e6705c54f6cc6f78882d99e5e55`
+-	Image ID: `sha256:9286d461ddc201a756f2bde836ca006833d21bf2c459a7550494b07d20df4747`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Wed, 11 Nov 2026 22:43:48 GMT
-RUN Apply image 10.0.26100.33828
-# Mon, 16 Nov 2026 20:45:51 GMT
+# Sat, 05 Dec 2026 20:30:00 GMT
+RUN Apply image 10.0.26100.34029
+# Tue, 08 Dec 2026 23:16:02 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 20:45:52 GMT
+# Tue, 08 Dec 2026 23:16:04 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 20:45:56 GMT
+# Tue, 08 Dec 2026 23:16:06 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 20:46:00 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:12 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 20:46:02 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 20:46:03 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:15 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 20:46:07 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 20:46:09 GMT
+# Tue, 08 Dec 2026 23:16:20 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 20:46:10 GMT
+# Tue, 08 Dec 2026 23:16:21 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:6ba6a8d6630dc641648821a651879fd111e21b736d72f09f1eabafe7a0e18a9a`  
-		Last Modified: Fri, 13 Nov 2026 21:31:52 GMT  
-		Size: 200.2 MB (200239817 bytes)  
+	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
+		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
+		Size: 200.5 MB (200480225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3f7c749b8a8f0063b8f4adb5ef2005694dfd8abc44ec2d8b8fba38a5bf9380f1`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 71.5 KB (71483 bytes)  
+	-	`sha256:a9d38a4e9b6b8a89271ef6a97285a7254c7536e1b55e2a534b84300a6e8e59a0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 72.2 KB (72200 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6e0ea7103a105e5aa7a393bf1c32aefc485454c68dca715f43cb70116a543c28`  
-		Last Modified: Mon, 16 Nov 2026 20:46:21 GMT  
-		Size: 18.5 MB (18498161 bytes)  
+	-	`sha256:149b9d79b0044548b3eee7f1b3af6c87872c470bd9c1629fd6e23d93665aed9e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:32 GMT  
+		Size: 18.5 MB (18498180 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1bd1d276adda171a3094c6d232def062beb85435ee72af980460a9c0eb3914a`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 291.3 KB (291286 bytes)  
+	-	`sha256:bc1353fc9441f349cb62bee08505b5f83e962ead70414d5312968efd791c78b5`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 319.1 KB (319066 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb57681ec182e6c980a843ac724ef84bfa2c29f4c26c020dfb98b1fdfcd6b8cd`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 111.3 KB (111268 bytes)  
+	-	`sha256:084893b451c3bedab867f3281838d5502583fcfb6c8b7ef47024249a914fc460`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 111.1 KB (111092 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8466a8db84c2705bc8aa28bdb526104ad01874c9e3730de98617e5d4c059c416`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e72f705799793b1f8d032b229087082e4db5b6fe27f42745f4e570ac02704c71`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bf674763ce7317b2788700764b3049937d8b4eee47bdb3d6f811eca7d3d1ab13`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:99d0f6f936b43880cd026cf0491a9898b9d4ceadc3d82943f7a817c18831cca6`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1013 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:067b6b255ceccae4f47492405c7b2ec8802caa1862fff03e6e26270a5609d544`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1037 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fddb42406532974b2ef349ee937160a897acd702951126c368f6bc34e5f95581`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:117a155b4fa0feb4395c18557ce80a90b1e69bb2206499b4430dd46c226aa32e`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
+	-	`sha256:438da107fe93c6405884933410b1ab89c992b2bb4c83284f11ec7a43441a56d4`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0123d73e9cb9609ad7129904bca2ec8a1f4c076f4ce3c565487af81c90857227`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1008 bytes)  
+	-	`sha256:41e3a384e0aac7f9d7ecd900b67e76664f7ab90b3e4ac7968c80a1000967b136`  
+		Last Modified: Tue, 08 Dec 2026 23:16:29 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991517821b7e52311a0d3932d916d5660393b535be8dd3ca0337d0a1a1e41afe`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6230cd607cbc2fcde0817f8547baf4f4707099c07a02e33c8a830fdecd14db8`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
+	-	`sha256:086bcbff8502094962972eec1ba73f167dfc1a9ee0bb0835e114cf9db447d5e7`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
 		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6205adf93ff72b4bc4111742aaf777836aaff9c2aacda1595b44dcd9f5f09559`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
-		Size: 1.0 KB (1042 bytes)  
+	-	`sha256:39417b8b16b59872d7fbd81336ebb15a96bab642df8264a2775f3d4876022e4e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.1 KB (1052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df4096665c6f579db5778168eee3616ef9a1cfcdca0d3583d867cb93ac8918c0`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:e87c22d95bcf2a8d877af86fc6ba677344376b289b63f2581b411d7255edee12`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f07e99ebad67cf4f53d9c0ce2a6346a7aa4d92db2cc087ced1126d33b7d492`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4662b96946f7ebbb5111d85c868e599ce3bcdea871eb2e06be90dc3eda3420da`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:859a988d8a1abee19e6afd596d69fc4d21e994642ce9d339df4cb7578a9b4a46`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1051 bytes)  
+	-	`sha256:138f2c2de5debf398f1e38c9d5f7de635855d5aa79f697d1ff12c4c1060c2df2`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.1 KB (1095 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06c5780113e81b2679c8ace6fd82d1f01b87980785ee1c8f21adeadfbcf1daec`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 111.5 KB (111510 bytes)  
+	-	`sha256:f1f52df0d13a69581bcaf900ea42b014460f1f2328f2d3fb331a803be6e18b71`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1007 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:560b0cc3e3d153c26cd772d61bf3a5142f7c0e34ff217f287e1440b0401d4758`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1053 bytes)  
+	-	`sha256:29472a5fb72a75ca814fc8c111a66d0b62ae37fbaeb7d52e67e3e8084cbeb15d`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1012 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e34dbc887cc0f68c319a994d8d909ef9464cab8c62a60cec7335e794971b38b0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:997ed7dcfcbf831fea4f5b308e3d5975b9b57a5a673c358f3c0c75cf98b104f0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f6370b62653ccc6d26014eaf95f5e1696e9c94883db8bf5e9c6953ce6762513`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f1ec3166da00f87567f98f9b4b85305f11a81cba36b811a406ef05468c23314c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1049 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d03d6a15d8e88a3591c92a9d40e471d311d483bcf3a2c858a4571b10443132eb`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1d1fdf388c19ce64b1da7cf975cb801564e28aa1a01e5b6e6b6e2f5520ee086`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 110.2 KB (110172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc255770d1091fa7ea7d621a19fb8d0eef9f8c23ec25e981a9b68063d0e53f67`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `caddy:2.11.9-nanoserver` - windows version 10.0.20348.5873; amd64
+### `caddy:2.11.9-nanoserver` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:0cdcd73cb46b20261b273c62ce40a5470a9f95dde7e4b27af1550314bea6b140
+$ docker pull caddy@sha256:07f540c11934ad0eb4371248ce4727acd7cc2177cdfab98c8d1e2b320b3f116f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145403613 bytes)**  
+-	Total Size: **145.8 MB (145815440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89b10d0acfae658c1c22548f1b604aa5de7c55a8ff65ea3c775b9b74ee572fa7`
+-	Image ID: `sha256:fc63d625957323391bbbe5d698a971f7a564989ab70ba779f2adf5df186b6f5f`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Thu, 12 Nov 2026 02:20:28 GMT
-RUN Apply image 10.0.20348.5873
-# Mon, 16 Nov 2026 21:08:28 GMT
+# Mon, 07 Dec 2026 01:29:53 GMT
+RUN Apply image 10.0.20348.6016
+# Tue, 08 Dec 2026 23:20:27 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 21:08:29 GMT
+# Tue, 08 Dec 2026 23:20:29 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 21:08:32 GMT
+# Tue, 08 Dec 2026 23:20:33 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 21:08:35 GMT
+# Tue, 08 Dec 2026 23:20:35 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 21:08:45 GMT
+# Tue, 08 Dec 2026 23:20:45 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 21:08:46 GMT
+# Tue, 08 Dec 2026 23:20:46 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:533f90db12914056d2c2d338afdeb6ce815e38f2a5fdf28be8b9614e39964ffc`  
-		Last Modified: Fri, 13 Nov 2026 18:24:32 GMT  
-		Size: 126.3 MB (126273899 bytes)  
+	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
+		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
+		Size: 126.7 MB (126656363 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d019b0a53048cf2f5a5bedf3c22c1f75237da117a6fd8991a80a99b9a1a6fcb3`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 77.3 KB (77295 bytes)  
+	-	`sha256:2c7cb8d7788f6a0c7889360d5550b5eb171372b10d963714d19fe8b10a0e9faf`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 76.8 KB (76775 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f439b6ea5314db10cfb02c3f77217886df307bee61b8b6a732975f2722eb963`  
-		Last Modified: Mon, 16 Nov 2026 21:08:58 GMT  
-		Size: 18.5 MB (18498195 bytes)  
+	-	`sha256:95b96ca6ea108f94bc86157f230e1af78ba9271a3e8eade2c4b445d4baca1d03`  
+		Last Modified: Tue, 08 Dec 2026 23:20:57 GMT  
+		Size: 18.5 MB (18498199 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bcfe23815dbea45b69b44e4ab85b03ad512117f46e8b831cd695702b2ef3fb9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 299.0 KB (299001 bytes)  
+	-	`sha256:839a4f8bc5586c2162a2b188629167bf654226ab92efe966dc0d4503f1a4bb58`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 328.6 KB (328564 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fe0f46033680df889653f8fdaa6650e16501874ebab8cc2cf7230ecc8eb92bc`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 119.2 KB (119162 bytes)  
+	-	`sha256:67223ce9352ec1c5810a3507d4d731f2fbdc3b5ccca4a1e998357463f891dd13`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 119.5 KB (119516 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:54939255802e2b08d6164b8275d3f568ce5d7c299e737654a80d69201b53f94f`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e9f38ed6a6449375dd56f0578640d656341c458cef04d47f12843a323d0d8c9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.0 KB (1040 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa3888049ff07ac8157474ed85e60c758b3d28f39ba825e110f125dd5ff1e07d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.1 KB (1082 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d28a55916a163ca371c7ad0f4c6d72f160bea8f308cb705cdfdd65ade47c0d1`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6ad6780f6ca7080db381989c2a33b3a91b623760351a11ab8ebe9ed7619f2db8`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1039 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:073ff8748382f823161bc3075540b065b6ab4c56050391259754df65af8aaf0b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1048 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee71d731bbf9d1832de174d40d59f69df381839cb575c1175a6b4921608af21a`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ae020319f93f392dc4ba106803ffd70ec037f3596e1e379f6974c05bc858796b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1066 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8dbba5ce00682775cf871d5fd8ee7ecc3dd45d0af14d1591a88975ffb108475b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
+	-	`sha256:92bafeabcbccdc4268ee7cdb27cddd309270c5bbf1e782ecbc9c697a8f177e28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
 		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1bb0613d6eec327e9fe5af13f722c6eff353ff88c4f41f51feff42844472e8e0`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1068 bytes)  
+	-	`sha256:7b54972203af518995d8cb40ff63dc4e7eb2ec6ddb7ee79072d2964cf10b51f1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e475cd10675a430c7a4fb5115610d46c8735fc528f2dc2f427e9438086a2028b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1078 bytes)  
+	-	`sha256:cb6df91d53fdd4dd5134996f2a854bb508d0414fe912362e03d4b8ad43b12aba`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1070 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b83b6758b3e54cac95b92065f03ccb980f9122a917c59e04d4a482c6a1e7c623`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4a6e1f3f68bc8df31da059cde06f06eb1e19fac7065bcc075cc28e03e58e1d44`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d94b1e277ca0c8c152771ad1bf26335cff4f4be88bef88e612ad3cab76b3017d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
+	-	`sha256:11fa52180fa6cd96aeca780f765ff806b2ef7b103b008284e65cce8f2b6d6759`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
 		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0c95d6735b5c66bdbfc7fac07121a9c2bca68d29db7d3241686466b1a9ef571e`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 120.2 KB (120185 bytes)  
+	-	`sha256:d31b2b5099965b9c77bdbaaed35aec2b2694b9dfc84d2e6a19c0edf071afe4de`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ac66ac4c008143f4b9aae51028e0bbc79b762a56776bb1f41b25b5584bce9afd`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1046 bytes)  
+	-	`sha256:715046944d3a94fe37f28d333ef9de9367f64d7beb31e0f1b7fe910c4ae56103`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b6a85343db93b3dd5a55aef1cdc1c14ab88b7f5cb2b954aa3c725d52652c0b5c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1082 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f4e3c97910691fb753714995879943d3d689936f622593768b3660ce8d11a591`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffde4cfb0b5ba40ef429fa3774d7671af6b8cf0629d2895b525f32e51dbad08c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1073 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f49301ec99503342e9780c5190c998fbc59e5c644b3dc2a38cda5e15bae9ce06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1039 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:912e97d03d9f63cef28a21f64486a454425ab86a7a0ece896adb5b1d5a7ee911`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:adb02902786f7951df4ef19897e5d1f74f4bc3cfbaa4a6385a38387375950744`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d39068636706d170c67f8ae1924284db0a7943df5feeb94a758ee43a80aea14f`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1043 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8bc8e6c3fbfc1e427e7ddaf9619b750081309123de059f85bbe82aaf9dcab236`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1042 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c7aa4d4ca24ccbbd3567efc1d03c9ffce448e673c4e2a3f55a5764248ed7a198`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 120.2 KB (120154 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e71a1d8e7d1aca7a6e170917039a7cda092ad64c2946c74a6fbd098ab389cc06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11.9-nanoserver-ltsc2022`
 
 ```console
-$ docker pull caddy@sha256:b499f807dd04740c7ddbb09c83466d0d8b262a96f586ac9d2fc0e4ef910714c7
+$ docker pull caddy@sha256:cc3792f42c44e9132752127ef438d6a08666328b3de2b1472724e94bf44b57e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:2.11.9-nanoserver-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `caddy:2.11.9-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:0cdcd73cb46b20261b273c62ce40a5470a9f95dde7e4b27af1550314bea6b140
+$ docker pull caddy@sha256:07f540c11934ad0eb4371248ce4727acd7cc2177cdfab98c8d1e2b320b3f116f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145403613 bytes)**  
+-	Total Size: **145.8 MB (145815440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89b10d0acfae658c1c22548f1b604aa5de7c55a8ff65ea3c775b9b74ee572fa7`
+-	Image ID: `sha256:fc63d625957323391bbbe5d698a971f7a564989ab70ba779f2adf5df186b6f5f`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Thu, 12 Nov 2026 02:20:28 GMT
-RUN Apply image 10.0.20348.5873
-# Mon, 16 Nov 2026 21:08:28 GMT
+# Mon, 07 Dec 2026 01:29:53 GMT
+RUN Apply image 10.0.20348.6016
+# Tue, 08 Dec 2026 23:20:27 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 21:08:29 GMT
+# Tue, 08 Dec 2026 23:20:29 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 21:08:32 GMT
+# Tue, 08 Dec 2026 23:20:33 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 21:08:35 GMT
+# Tue, 08 Dec 2026 23:20:35 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 21:08:45 GMT
+# Tue, 08 Dec 2026 23:20:45 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 21:08:46 GMT
+# Tue, 08 Dec 2026 23:20:46 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:533f90db12914056d2c2d338afdeb6ce815e38f2a5fdf28be8b9614e39964ffc`  
-		Last Modified: Fri, 13 Nov 2026 18:24:32 GMT  
-		Size: 126.3 MB (126273899 bytes)  
+	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
+		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
+		Size: 126.7 MB (126656363 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d019b0a53048cf2f5a5bedf3c22c1f75237da117a6fd8991a80a99b9a1a6fcb3`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 77.3 KB (77295 bytes)  
+	-	`sha256:2c7cb8d7788f6a0c7889360d5550b5eb171372b10d963714d19fe8b10a0e9faf`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 76.8 KB (76775 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f439b6ea5314db10cfb02c3f77217886df307bee61b8b6a732975f2722eb963`  
-		Last Modified: Mon, 16 Nov 2026 21:08:58 GMT  
-		Size: 18.5 MB (18498195 bytes)  
+	-	`sha256:95b96ca6ea108f94bc86157f230e1af78ba9271a3e8eade2c4b445d4baca1d03`  
+		Last Modified: Tue, 08 Dec 2026 23:20:57 GMT  
+		Size: 18.5 MB (18498199 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bcfe23815dbea45b69b44e4ab85b03ad512117f46e8b831cd695702b2ef3fb9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 299.0 KB (299001 bytes)  
+	-	`sha256:839a4f8bc5586c2162a2b188629167bf654226ab92efe966dc0d4503f1a4bb58`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 328.6 KB (328564 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fe0f46033680df889653f8fdaa6650e16501874ebab8cc2cf7230ecc8eb92bc`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 119.2 KB (119162 bytes)  
+	-	`sha256:67223ce9352ec1c5810a3507d4d731f2fbdc3b5ccca4a1e998357463f891dd13`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 119.5 KB (119516 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:54939255802e2b08d6164b8275d3f568ce5d7c299e737654a80d69201b53f94f`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e9f38ed6a6449375dd56f0578640d656341c458cef04d47f12843a323d0d8c9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.0 KB (1040 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa3888049ff07ac8157474ed85e60c758b3d28f39ba825e110f125dd5ff1e07d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.1 KB (1082 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d28a55916a163ca371c7ad0f4c6d72f160bea8f308cb705cdfdd65ade47c0d1`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6ad6780f6ca7080db381989c2a33b3a91b623760351a11ab8ebe9ed7619f2db8`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1039 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:073ff8748382f823161bc3075540b065b6ab4c56050391259754df65af8aaf0b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1048 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee71d731bbf9d1832de174d40d59f69df381839cb575c1175a6b4921608af21a`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ae020319f93f392dc4ba106803ffd70ec037f3596e1e379f6974c05bc858796b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1066 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8dbba5ce00682775cf871d5fd8ee7ecc3dd45d0af14d1591a88975ffb108475b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
+	-	`sha256:92bafeabcbccdc4268ee7cdb27cddd309270c5bbf1e782ecbc9c697a8f177e28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
 		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1bb0613d6eec327e9fe5af13f722c6eff353ff88c4f41f51feff42844472e8e0`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1068 bytes)  
+	-	`sha256:7b54972203af518995d8cb40ff63dc4e7eb2ec6ddb7ee79072d2964cf10b51f1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e475cd10675a430c7a4fb5115610d46c8735fc528f2dc2f427e9438086a2028b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1078 bytes)  
+	-	`sha256:cb6df91d53fdd4dd5134996f2a854bb508d0414fe912362e03d4b8ad43b12aba`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1070 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b83b6758b3e54cac95b92065f03ccb980f9122a917c59e04d4a482c6a1e7c623`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4a6e1f3f68bc8df31da059cde06f06eb1e19fac7065bcc075cc28e03e58e1d44`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d94b1e277ca0c8c152771ad1bf26335cff4f4be88bef88e612ad3cab76b3017d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
+	-	`sha256:11fa52180fa6cd96aeca780f765ff806b2ef7b103b008284e65cce8f2b6d6759`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
 		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0c95d6735b5c66bdbfc7fac07121a9c2bca68d29db7d3241686466b1a9ef571e`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 120.2 KB (120185 bytes)  
+	-	`sha256:d31b2b5099965b9c77bdbaaed35aec2b2694b9dfc84d2e6a19c0edf071afe4de`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ac66ac4c008143f4b9aae51028e0bbc79b762a56776bb1f41b25b5584bce9afd`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1046 bytes)  
+	-	`sha256:715046944d3a94fe37f28d333ef9de9367f64d7beb31e0f1b7fe910c4ae56103`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b6a85343db93b3dd5a55aef1cdc1c14ab88b7f5cb2b954aa3c725d52652c0b5c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1082 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f4e3c97910691fb753714995879943d3d689936f622593768b3660ce8d11a591`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffde4cfb0b5ba40ef429fa3774d7671af6b8cf0629d2895b525f32e51dbad08c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1073 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f49301ec99503342e9780c5190c998fbc59e5c644b3dc2a38cda5e15bae9ce06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1039 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:912e97d03d9f63cef28a21f64486a454425ab86a7a0ece896adb5b1d5a7ee911`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:adb02902786f7951df4ef19897e5d1f74f4bc3cfbaa4a6385a38387375950744`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d39068636706d170c67f8ae1924284db0a7943df5feeb94a758ee43a80aea14f`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1043 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8bc8e6c3fbfc1e427e7ddaf9619b750081309123de059f85bbe82aaf9dcab236`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1042 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c7aa4d4ca24ccbbd3567efc1d03c9ffce448e673c4e2a3f55a5764248ed7a198`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 120.2 KB (120154 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e71a1d8e7d1aca7a6e170917039a7cda092ad64c2946c74a6fbd098ab389cc06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11.9-nanoserver-ltsc2025`
 
 ```console
-$ docker pull caddy@sha256:1280153d255f8a67bd8feadf942e575df6f415b49ed3554be5e11ca8b0cbb21c
+$ docker pull caddy@sha256:e4c384048ffc4ede1f29027cf131ea7a8e1bebd770d3f1b4e7213bf2ef8c8bc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.33828; amd64
+	-	windows version 10.0.26100.34029; amd64
 
-### `caddy:2.11.9-nanoserver-ltsc2025` - windows version 10.0.26100.33828; amd64
+### `caddy:2.11.9-nanoserver-ltsc2025` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:f55f3a21bb9f3efa8c13a86aea6f8e4bb96ebbb6ed674727d5fbb787a6e737cc
+$ docker pull caddy@sha256:8ba0f32825fb98ecffb6e583f62424f4b31569193136a79b63592b6a96b2b9cd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.3 MB (219339083 bytes)**  
+-	Total Size: **219.6 MB (219606408 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27f8b23be7e80db2781d4f7a456db003181a0e6705c54f6cc6f78882d99e5e55`
+-	Image ID: `sha256:9286d461ddc201a756f2bde836ca006833d21bf2c459a7550494b07d20df4747`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Wed, 11 Nov 2026 22:43:48 GMT
-RUN Apply image 10.0.26100.33828
-# Mon, 16 Nov 2026 20:45:51 GMT
+# Sat, 05 Dec 2026 20:30:00 GMT
+RUN Apply image 10.0.26100.34029
+# Tue, 08 Dec 2026 23:16:02 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 20:45:52 GMT
+# Tue, 08 Dec 2026 23:16:04 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 20:45:56 GMT
+# Tue, 08 Dec 2026 23:16:06 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 20:46:00 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:12 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 20:46:02 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 20:46:03 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:15 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 20:46:07 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 20:46:09 GMT
+# Tue, 08 Dec 2026 23:16:20 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 20:46:10 GMT
+# Tue, 08 Dec 2026 23:16:21 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:6ba6a8d6630dc641648821a651879fd111e21b736d72f09f1eabafe7a0e18a9a`  
-		Last Modified: Fri, 13 Nov 2026 21:31:52 GMT  
-		Size: 200.2 MB (200239817 bytes)  
+	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
+		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
+		Size: 200.5 MB (200480225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3f7c749b8a8f0063b8f4adb5ef2005694dfd8abc44ec2d8b8fba38a5bf9380f1`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 71.5 KB (71483 bytes)  
+	-	`sha256:a9d38a4e9b6b8a89271ef6a97285a7254c7536e1b55e2a534b84300a6e8e59a0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 72.2 KB (72200 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6e0ea7103a105e5aa7a393bf1c32aefc485454c68dca715f43cb70116a543c28`  
-		Last Modified: Mon, 16 Nov 2026 20:46:21 GMT  
-		Size: 18.5 MB (18498161 bytes)  
+	-	`sha256:149b9d79b0044548b3eee7f1b3af6c87872c470bd9c1629fd6e23d93665aed9e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:32 GMT  
+		Size: 18.5 MB (18498180 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1bd1d276adda171a3094c6d232def062beb85435ee72af980460a9c0eb3914a`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 291.3 KB (291286 bytes)  
+	-	`sha256:bc1353fc9441f349cb62bee08505b5f83e962ead70414d5312968efd791c78b5`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 319.1 KB (319066 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb57681ec182e6c980a843ac724ef84bfa2c29f4c26c020dfb98b1fdfcd6b8cd`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 111.3 KB (111268 bytes)  
+	-	`sha256:084893b451c3bedab867f3281838d5502583fcfb6c8b7ef47024249a914fc460`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 111.1 KB (111092 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8466a8db84c2705bc8aa28bdb526104ad01874c9e3730de98617e5d4c059c416`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e72f705799793b1f8d032b229087082e4db5b6fe27f42745f4e570ac02704c71`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bf674763ce7317b2788700764b3049937d8b4eee47bdb3d6f811eca7d3d1ab13`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:99d0f6f936b43880cd026cf0491a9898b9d4ceadc3d82943f7a817c18831cca6`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1013 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:067b6b255ceccae4f47492405c7b2ec8802caa1862fff03e6e26270a5609d544`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1037 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fddb42406532974b2ef349ee937160a897acd702951126c368f6bc34e5f95581`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:117a155b4fa0feb4395c18557ce80a90b1e69bb2206499b4430dd46c226aa32e`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
+	-	`sha256:438da107fe93c6405884933410b1ab89c992b2bb4c83284f11ec7a43441a56d4`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0123d73e9cb9609ad7129904bca2ec8a1f4c076f4ce3c565487af81c90857227`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1008 bytes)  
+	-	`sha256:41e3a384e0aac7f9d7ecd900b67e76664f7ab90b3e4ac7968c80a1000967b136`  
+		Last Modified: Tue, 08 Dec 2026 23:16:29 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991517821b7e52311a0d3932d916d5660393b535be8dd3ca0337d0a1a1e41afe`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6230cd607cbc2fcde0817f8547baf4f4707099c07a02e33c8a830fdecd14db8`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
+	-	`sha256:086bcbff8502094962972eec1ba73f167dfc1a9ee0bb0835e114cf9db447d5e7`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
 		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6205adf93ff72b4bc4111742aaf777836aaff9c2aacda1595b44dcd9f5f09559`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
-		Size: 1.0 KB (1042 bytes)  
+	-	`sha256:39417b8b16b59872d7fbd81336ebb15a96bab642df8264a2775f3d4876022e4e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.1 KB (1052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df4096665c6f579db5778168eee3616ef9a1cfcdca0d3583d867cb93ac8918c0`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:e87c22d95bcf2a8d877af86fc6ba677344376b289b63f2581b411d7255edee12`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f07e99ebad67cf4f53d9c0ce2a6346a7aa4d92db2cc087ced1126d33b7d492`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4662b96946f7ebbb5111d85c868e599ce3bcdea871eb2e06be90dc3eda3420da`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:859a988d8a1abee19e6afd596d69fc4d21e994642ce9d339df4cb7578a9b4a46`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1051 bytes)  
+	-	`sha256:138f2c2de5debf398f1e38c9d5f7de635855d5aa79f697d1ff12c4c1060c2df2`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.1 KB (1095 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06c5780113e81b2679c8ace6fd82d1f01b87980785ee1c8f21adeadfbcf1daec`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 111.5 KB (111510 bytes)  
+	-	`sha256:f1f52df0d13a69581bcaf900ea42b014460f1f2328f2d3fb331a803be6e18b71`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1007 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:560b0cc3e3d153c26cd772d61bf3a5142f7c0e34ff217f287e1440b0401d4758`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1053 bytes)  
+	-	`sha256:29472a5fb72a75ca814fc8c111a66d0b62ae37fbaeb7d52e67e3e8084cbeb15d`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1012 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e34dbc887cc0f68c319a994d8d909ef9464cab8c62a60cec7335e794971b38b0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:997ed7dcfcbf831fea4f5b308e3d5975b9b57a5a673c358f3c0c75cf98b104f0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f6370b62653ccc6d26014eaf95f5e1696e9c94883db8bf5e9c6953ce6762513`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f1ec3166da00f87567f98f9b4b85305f11a81cba36b811a406ef05468c23314c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1049 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d03d6a15d8e88a3591c92a9d40e471d311d483bcf3a2c858a4571b10443132eb`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1d1fdf388c19ce64b1da7cf975cb801564e28aa1a01e5b6e6b6e2f5520ee086`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 110.2 KB (110172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc255770d1091fa7ea7d621a19fb8d0eef9f8c23ec25e981a9b68063d0e53f67`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:2.11.9-windowsservercore`
@@ -16492,7 +16492,7 @@ $ docker pull caddy@sha256:dea9f745c1354f8ad1c7593c72de63700980e2b1acf07e5130f93
 ## `caddy:builder`
 
 ```console
-$ docker pull caddy@sha256:0d050ef6a4631dce247bf0a33cc9c131ad3cf88b81f67f745d22c916a00202af
+$ docker pull caddy@sha256:debf8261e1329521375b2b780e854f0fd0f34d47d866df1cd31647f21b139257
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16511,8 +16511,8 @@ $ docker pull caddy@sha256:0d050ef6a4631dce247bf0a33cc9c131ad3cf88b81f67f745d22c
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.20348.6016; amd64
 
 ### `caddy:builder` - linux; amd64
 
@@ -17301,58 +17301,58 @@ $ docker pull caddy@sha256:ee264d90965a11f650986ed6c3288248f75fff3c187f35ecbb4d2
 		Size: 20.1 KB (20128 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `caddy:builder` - windows version 10.0.26100.33828; amd64
+### `caddy:builder` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:84ad0bdfd38a9ad11fb30f34b3f2218e82eda285d7b3ff1d4dace6b467696c37
+$ docker pull caddy@sha256:978c9bf6f13e1e19c2ed9ad1342698fd67606602cf2578a288aa28fe721d654f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2527220760 bytes)**  
+-	Total Size: **2.5 GB (2537680865 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd56d9cb90040dccc24728e102868591186acbbeb3e467ad127e25d5ede12626`
+-	Image ID: `sha256:e91f23dae87f651f386936fdd1bd20fbd300b28b18c5efda016700a06c9e4049`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Tue, 08 Dec 2026 18:14:34 GMT
+# Sat, 05 Dec 2026 21:01:55 GMT
+RUN Install update 10.0.26100.34029
+# Tue, 08 Dec 2026 22:11:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:14:37 GMT
+# Tue, 08 Dec 2026 22:18:58 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:14:39 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:14:42 GMT
+# Tue, 08 Dec 2026 22:19:00 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:16:29 GMT
+# Tue, 08 Dec 2026 22:19:11 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:16:30 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:16:44 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:16:45 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:18:19 GMT
+# Tue, 08 Dec 2026 22:20:42 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:18:20 GMT
+# Tue, 08 Dec 2026 22:20:43 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:43:02 GMT
+# Tue, 08 Dec 2026 23:16:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:43:04 GMT
+# Tue, 08 Dec 2026 23:16:31 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:43:10 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:43:11 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 WORKDIR C:\
 ```
 
@@ -17361,131 +17361,131 @@ WORKDIR C:\
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
+	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
+		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
+		Size: 894.5 MB (894497090 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9c0c5f8dd10da05b3b750f3ea62426d0d3c3fa8aec4ddca9f96b7672d828bc0`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:187862e1f6d9ccd44305d9cd2145ba519ca971429f98c65388c6805e0509525a`  
+		Last Modified: Tue, 08 Dec 2026 22:13:15 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:657025aec28692ab87dba256dc544f7da330d5518820d2b26f9a7e6699bf1a80`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d25afc707feadc787c111b828cd1f18458013b6b4ca5a8ba4b9b2eb5649860cd`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
+	-	`sha256:24159ab8ffac755b968d7c214afd7998f329a9f0a7a94bf28f766e5a489101d8`  
+		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:762de67a83a5c0ef048637052ecd5b4b2012f6afeb2078a32375edc2cbaf8688`  
-		Last Modified: Tue, 08 Dec 2026 18:18:30 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:c3f2e26ab10a7f311030731620f992886be5548f042da42822588a2b57b6fd58`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7a32ab6955c4d827b65d06faf79496cc0f5b5fb052a0dbbb4319992dd626d47`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
-		Size: 1.3 KB (1314 bytes)  
+	-	`sha256:0eed519b6df75c9b1bdf70f5d4251645b3822ef8479016a7f6f4bcb724d91679`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:936529e0c964fa44e53d1c859cac21de0d2c79a22df0b48daacb2978312a00b5`  
-		Last Modified: Tue, 08 Dec 2026 18:18:35 GMT  
-		Size: 43.4 MB (43370164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c13d39b65327939375c0f2be3c65feac6a921c679b4cccc044b0ffa788d106`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3aaf9377a07c129fcf7ae3fe5093b2316a6eca2f9b938db19a6e25dbd99e8b5a`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 355.6 KB (355627 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:972a8c7b7e1d2f848bd86c85c2f544da9e94900b309b4fbbeb0d540c2e3f9021`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5c9d4e496953942c1ea7110834ef0ee255264d8e1cd8ff5fe6398b9b34d8c21`  
-		Last Modified: Tue, 08 Dec 2026 18:18:40 GMT  
-		Size: 73.9 MB (73938240 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628b28563dd4154ad7a92a5592c060a6f088a254067d9bbe2cec24e48d2de392`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.4 KB (1434 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1692129edb29e35d3b653c65befed91e64c7f4fc84a6fb87dc46ed64fa3ff87e`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
+	-	`sha256:f927be50120ff5f6cb11e03a4261c6816603718387c4bcbb7af41b0aa169cd76`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c8047d605a586b2159eab7628be1f15a474dbfdebe9ee2ca3c3b1e5224e783a`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:3c4f65887e115e81a330dc23ff7fa51b0934c816e8903810d48a324cddcb1f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+		Size: 43.3 MB (43347155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d1965992bf0a4c45c63bf10eb90e6beb46d3ad023ed4d45981a6198e0a802b0`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:b3320f0a50ab436c1aa62905c70864d82dd29f48adb77de96148d5120c60638b`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4456a85322b8404c29241e2f3f9da0afc1df18ad422edc40bab8cbb4e32cdc0f`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c8b9c241bc1e886a4bb39df37ba10b9533a99d0a9c686af3f9207e85b0ab4189`  
+		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+		Size: 344.1 KB (344057 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebaffda3d03929860a170868dd76485e733b46d41bae1897fcde721056495de3`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
-		Size: 2.5 MB (2472140 bytes)  
+	-	`sha256:30243414fe3dcdbdd5358974c3c7db73ffd3ca9560f6acef3c1b3ff999923b7f`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7df8ea61ffcf585aa7f2288545a49ceaa815d840f403b57e7bad6909abbeeda9`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:e171e87c4dc400319783647019a11689f7d71ba7a3a69baf3020434a840e2e70`  
+		Last Modified: Tue, 08 Dec 2026 22:21:05 GMT  
+		Size: 74.0 MB (73961970 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6299d6d0b5549ef41dbe7042c15172522db75dbdc429a662161cd3e3cf115803`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.4 KB (1413 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9299bcd248c0d24e8960ff5faad37a2b5e9032782578b817c3bfd9bb68837005`  
+		Last Modified: Tue, 08 Dec 2026 23:16:47 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ddf09e42805cde563f455edccad29277a610e9e902ca7afb88bc79760fda7f3f`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1316 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f25f03efd8221cc719d66856b764d97515f20477c60f5592bb3bdc0b289164c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1304 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc9f4a2e3e8cdb52bddc7b7a3f92e35eed04b3acaa2411f2d446b8ba6e60e80e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b29cca5d44f93e7eb4f1267994e88f6fc157d4b5e3a06520f3751233ef66a0a3`  
+		Last Modified: Tue, 08 Dec 2026 23:16:46 GMT  
+		Size: 2.5 MB (2454330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:433aca2c71a21f4e27762903c71752a889f53ed0f2e74a5e98c5c6e813125860`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `caddy:builder` - windows version 10.0.20348.5873; amd64
+### `caddy:builder` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:7e0bb17289e53db63151fb4b887f0d9f8e9d201a68c06c64d865ed7abb52cf2e
+$ docker pull caddy@sha256:ab456c8ae7d4b9239a6caf77db495b7daca81397fe4ebb5828c6ac691ca9c41e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2366129376 bytes)**  
+-	Total Size: **2.4 GB (2381383124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ac36a3f5113a744c6be4f2b51f3232c52e69b6efc6c8b08a8a55b71d03a1ec2`
+-	Image ID: `sha256:992a4742b905c6f6fe5e877a9f64fbe7d175a0cd5f70a6d0c59149a6c91286e9`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Tue, 08 Dec 2026 18:15:21 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:03:41 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:15:25 GMT
+# Tue, 08 Dec 2026 22:20:02 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:15:28 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:15:30 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:15:33 GMT
+# Tue, 08 Dec 2026 22:20:04 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:17:51 GMT
+# Tue, 08 Dec 2026 22:20:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:17:53 GMT
+# Tue, 08 Dec 2026 22:20:18 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:20:43 GMT
+# Tue, 08 Dec 2026 22:21:52 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:20:44 GMT
+# Tue, 08 Dec 2026 22:21:54 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:43 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:44 GMT
 WORKDIR C:\
 ```
 
@@ -17494,77 +17494,77 @@ WORKDIR C:\
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d5f97b2d37d161536740dbf00523bbd4b35715e8f0ae1085c725160d5fbaadb`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5ef6afda24bb4b94fc2e557391e1473c0388d8251a9da2071db65704f8d4df1`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1297 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ffee85a58cd0275498d785a20829c047bd03cd6ca2886f20e20ab8ad27a8aa6`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
+	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be491af2f2ff41840282c4c8a36f69f68c1a366b81cc28dae0c8fd5f743b1a56`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e7c7a67249e2e7a531fbca330108ac67ede03347e232aa47b615b5c546b9f295`  
+		Last Modified: Tue, 08 Dec 2026 22:22:11 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:157d251ac8a7dadb97d4ed0b2b447682ee8d41a55d47119dc20d7db6f99ea604`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:4e58483e9fba97f29ac068f656b537d2fec5c243ed54057ae75722deb8422aef`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7db2163bebadfaa9a026b3d7e9d84aeedf8958a29a01a0a768fd629e932a058c`  
-		Last Modified: Tue, 08 Dec 2026 18:20:56 GMT  
-		Size: 43.4 MB (43353776 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6afd0c7261ff7155619557cb5b88fef7ebba40162617311f38e5f60e4e884c1b`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08451e72f7cdf39ab92ae5e5d802baf1003239b5ca0e84934bb51377ab01973f`  
-		Last Modified: Tue, 08 Dec 2026 18:20:50 GMT  
-		Size: 292.0 KB (292011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e737b703eb9e59e0aa449bd936925f5f857cdeb5f96caa83e6951db068a9d5e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5203d8af4d8c8b00df6a29b8c076ea15e3352f2da8208d7bc0b7856a3edde830`  
-		Last Modified: Tue, 08 Dec 2026 18:20:59 GMT  
-		Size: 73.9 MB (73920333 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:60563d38e1646134a9c1bf9beacce9553ca7e587cb11317df40739ebab06fc1e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.4 KB (1445 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c049ef2e3486b9096985c8f00286a8ec8747e363d1dbf83ab5cc98b11514a53e`  
-		Last Modified: Tue, 08 Dec 2026 18:45:27 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:36245c3beea71c547c2a3fb3de788a159db167afb802092ad843484019412ddd`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5953fa263dc64e69ca40a241915232077b025d75514d3940d3ef25b7ae09a97`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:a931279459dc8c44c109341da2ecdd6dc2912d07e954ad5fbc0186a40a5fa06d`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:abfc4ffb4e57ed0f15ddb9f17b81b4505dce5ca8cb07333ee9fcae80cf72ccba`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:f4198c8a0ebb1bf09bb6a2594b5db50ac75c85610c0f1f962937f773ff6360a4`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:137f5fd82b21a170e65f154802b5da64d17d65b03ae378b6cdc3fe2a344f905c`  
+		Last Modified: Tue, 08 Dec 2026 22:22:13 GMT  
+		Size: 43.3 MB (43338303 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:549fac07000f385b29b6a00c700b543becf1151ffdf900a8335b2ec80df37e1b`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:405cdaef9d79819b44fcc5ae6f1e8f1405578b70f38869d43e7e7296f9e10b72`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 328.6 KB (328650 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:284c07de3b7bd523a581caf11cbd8cc6da3e9efead4467fe027dc85ce36300ca`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c42bddc77cef3e83300248813b0924c1326bfb636de6df4d964aed47c22ba909`  
+		Last Modified: Tue, 08 Dec 2026 22:22:17 GMT  
+		Size: 73.9 MB (73941080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:def81a7c6c6a873e84d62573326e74410451c6d85cb010cb47f113462f97c2c8`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.5 KB (1472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:711164783233cdfbd3ed1c7d72cfbb054e2a4fd40b4e32006bfc0098ea2a5fd1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:52 GMT  
+		Size: 1.3 KB (1327 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5c40eccce2442a62926fd90191e2ae1c4e70845e8156cda6b8f8d7ccff5e8e76`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1324 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4001099ed84ad517ca6efed6c1ecc1fe774f51bc09506d41eb0325a6705c411a`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1a258c32148094b133cbd151b0d73d4743586cf46b27b9279bd0ae5044422c28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d5b81deb054c6f58ecbe885c1365261abb3272d1d4670bcf34a0968e75f46fb5`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 2.5 MB (2479876 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dfc062883a81d4f1dfaa31e063ad9682407e196a887d3f550b4de6487502ca6c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3d99006d5ce9bdd38d7596082dafe7543b6a8e88e5b551372f48fba49aa7a1ad`  
-		Last Modified: Tue, 08 Dec 2026 18:45:28 GMT  
-		Size: 2.5 MB (2455543 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d4bb03d8b534de5b7359724ca143062b55144f2f71900f367542bad42dffa39`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:builder-alpine`
@@ -18380,65 +18380,65 @@ $ docker pull caddy@sha256:ee264d90965a11f650986ed6c3288248f75fff3c187f35ecbb4d2
 ## `caddy:builder-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull caddy@sha256:7e14c79f889594aaf5269462e0f7869b77c411ce2d7b365fc708f5f09a11f315
+$ docker pull caddy@sha256:50a7a2c438308f313208235c46e3438a65bec20a6d3cee0026670417a288ded7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:builder-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `caddy:builder-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:7e0bb17289e53db63151fb4b887f0d9f8e9d201a68c06c64d865ed7abb52cf2e
+$ docker pull caddy@sha256:ab456c8ae7d4b9239a6caf77db495b7daca81397fe4ebb5828c6ac691ca9c41e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2366129376 bytes)**  
+-	Total Size: **2.4 GB (2381383124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ac36a3f5113a744c6be4f2b51f3232c52e69b6efc6c8b08a8a55b71d03a1ec2`
+-	Image ID: `sha256:992a4742b905c6f6fe5e877a9f64fbe7d175a0cd5f70a6d0c59149a6c91286e9`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Tue, 08 Dec 2026 18:15:21 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:03:41 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:15:25 GMT
+# Tue, 08 Dec 2026 22:20:02 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:15:28 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:15:30 GMT
+# Tue, 08 Dec 2026 22:20:03 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:15:33 GMT
+# Tue, 08 Dec 2026 22:20:04 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:17:51 GMT
+# Tue, 08 Dec 2026 22:20:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:17:53 GMT
+# Tue, 08 Dec 2026 22:20:18 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:18:04 GMT
+# Tue, 08 Dec 2026 22:20:24 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:20:43 GMT
+# Tue, 08 Dec 2026 22:21:52 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:20:44 GMT
+# Tue, 08 Dec 2026 22:21:54 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:45:10 GMT
+# Tue, 08 Dec 2026 23:20:19 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:45:11 GMT
+# Tue, 08 Dec 2026 23:20:20 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:43 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:45:22 GMT
+# Tue, 08 Dec 2026 23:20:44 GMT
 WORKDIR C:\
 ```
 
@@ -18447,141 +18447,141 @@ WORKDIR C:\
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d5f97b2d37d161536740dbf00523bbd4b35715e8f0ae1085c725160d5fbaadb`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5ef6afda24bb4b94fc2e557391e1473c0388d8251a9da2071db65704f8d4df1`  
-		Last Modified: Tue, 08 Dec 2026 18:20:52 GMT  
-		Size: 1.3 KB (1297 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ffee85a58cd0275498d785a20829c047bd03cd6ca2886f20e20ab8ad27a8aa6`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
+	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be491af2f2ff41840282c4c8a36f69f68c1a366b81cc28dae0c8fd5f743b1a56`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e7c7a67249e2e7a531fbca330108ac67ede03347e232aa47b615b5c546b9f295`  
+		Last Modified: Tue, 08 Dec 2026 22:22:11 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:157d251ac8a7dadb97d4ed0b2b447682ee8d41a55d47119dc20d7db6f99ea604`  
-		Last Modified: Tue, 08 Dec 2026 18:20:51 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:4e58483e9fba97f29ac068f656b537d2fec5c243ed54057ae75722deb8422aef`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7db2163bebadfaa9a026b3d7e9d84aeedf8958a29a01a0a768fd629e932a058c`  
-		Last Modified: Tue, 08 Dec 2026 18:20:56 GMT  
-		Size: 43.4 MB (43353776 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6afd0c7261ff7155619557cb5b88fef7ebba40162617311f38e5f60e4e884c1b`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08451e72f7cdf39ab92ae5e5d802baf1003239b5ca0e84934bb51377ab01973f`  
-		Last Modified: Tue, 08 Dec 2026 18:20:50 GMT  
-		Size: 292.0 KB (292011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e737b703eb9e59e0aa449bd936925f5f857cdeb5f96caa83e6951db068a9d5e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5203d8af4d8c8b00df6a29b8c076ea15e3352f2da8208d7bc0b7856a3edde830`  
-		Last Modified: Tue, 08 Dec 2026 18:20:59 GMT  
-		Size: 73.9 MB (73920333 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:60563d38e1646134a9c1bf9beacce9553ca7e587cb11317df40739ebab06fc1e`  
-		Last Modified: Tue, 08 Dec 2026 18:20:49 GMT  
-		Size: 1.4 KB (1445 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c049ef2e3486b9096985c8f00286a8ec8747e363d1dbf83ab5cc98b11514a53e`  
-		Last Modified: Tue, 08 Dec 2026 18:45:27 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:36245c3beea71c547c2a3fb3de788a159db167afb802092ad843484019412ddd`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5953fa263dc64e69ca40a241915232077b025d75514d3940d3ef25b7ae09a97`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:a931279459dc8c44c109341da2ecdd6dc2912d07e954ad5fbc0186a40a5fa06d`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:abfc4ffb4e57ed0f15ddb9f17b81b4505dce5ca8cb07333ee9fcae80cf72ccba`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
+	-	`sha256:f4198c8a0ebb1bf09bb6a2594b5db50ac75c85610c0f1f962937f773ff6360a4`  
+		Last Modified: Tue, 08 Dec 2026 22:22:09 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:137f5fd82b21a170e65f154802b5da64d17d65b03ae378b6cdc3fe2a344f905c`  
+		Last Modified: Tue, 08 Dec 2026 22:22:13 GMT  
+		Size: 43.3 MB (43338303 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:549fac07000f385b29b6a00c700b543becf1151ffdf900a8335b2ec80df37e1b`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:405cdaef9d79819b44fcc5ae6f1e8f1405578b70f38869d43e7e7296f9e10b72`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 328.6 KB (328650 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:284c07de3b7bd523a581caf11cbd8cc6da3e9efead4467fe027dc85ce36300ca`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c42bddc77cef3e83300248813b0924c1326bfb636de6df4d964aed47c22ba909`  
+		Last Modified: Tue, 08 Dec 2026 22:22:17 GMT  
+		Size: 73.9 MB (73941080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:def81a7c6c6a873e84d62573326e74410451c6d85cb010cb47f113462f97c2c8`  
+		Last Modified: Tue, 08 Dec 2026 22:22:07 GMT  
+		Size: 1.5 KB (1472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:711164783233cdfbd3ed1c7d72cfbb054e2a4fd40b4e32006bfc0098ea2a5fd1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:52 GMT  
+		Size: 1.3 KB (1327 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5c40eccce2442a62926fd90191e2ae1c4e70845e8156cda6b8f8d7ccff5e8e76`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1324 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4001099ed84ad517ca6efed6c1ecc1fe774f51bc09506d41eb0325a6705c411a`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1a258c32148094b133cbd151b0d73d4743586cf46b27b9279bd0ae5044422c28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d5b81deb054c6f58ecbe885c1365261abb3272d1d4670bcf34a0968e75f46fb5`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 2.5 MB (2479876 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dfc062883a81d4f1dfaa31e063ad9682407e196a887d3f550b4de6487502ca6c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3d99006d5ce9bdd38d7596082dafe7543b6a8e88e5b551372f48fba49aa7a1ad`  
-		Last Modified: Tue, 08 Dec 2026 18:45:28 GMT  
-		Size: 2.5 MB (2455543 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d4bb03d8b534de5b7359724ca143062b55144f2f71900f367542bad42dffa39`  
-		Last Modified: Tue, 08 Dec 2026 18:45:26 GMT  
-		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:builder-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull caddy@sha256:a8b1e030d738d9717b072d5b59ccd9d34052d25e478d0cb5a6755fb24af7d901
+$ docker pull caddy@sha256:1ff55b46aef517859662563dcf479ad15cb49c56cfa5ec811f1d4255e9f26fca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.33828; amd64
+	-	windows version 10.0.26100.34029; amd64
 
-### `caddy:builder-windowsservercore-ltsc2025` - windows version 10.0.26100.33828; amd64
+### `caddy:builder-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:84ad0bdfd38a9ad11fb30f34b3f2218e82eda285d7b3ff1d4dace6b467696c37
+$ docker pull caddy@sha256:978c9bf6f13e1e19c2ed9ad1342698fd67606602cf2578a288aa28fe721d654f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2527220760 bytes)**  
+-	Total Size: **2.5 GB (2537680865 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd56d9cb90040dccc24728e102868591186acbbeb3e467ad127e25d5ede12626`
+-	Image ID: `sha256:e91f23dae87f651f386936fdd1bd20fbd300b28b18c5efda016700a06c9e4049`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Tue, 08 Dec 2026 18:14:34 GMT
+# Sat, 05 Dec 2026 21:01:55 GMT
+RUN Install update 10.0.26100.34029
+# Tue, 08 Dec 2026 22:11:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:14:37 GMT
+# Tue, 08 Dec 2026 22:18:58 GMT
 ENV GIT_VERSION=2.56.1
-# Tue, 08 Dec 2026 18:14:39 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_TAG=v2.56.1.windows.1
-# Tue, 08 Dec 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:18:59 GMT
 ENV GIT_DOWNLOAD_URL=https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip
-# Tue, 08 Dec 2026 18:14:42 GMT
+# Tue, 08 Dec 2026 22:19:00 GMT
 ENV GIT_DOWNLOAD_SHA256=4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd
-# Tue, 08 Dec 2026 18:16:29 GMT
+# Tue, 08 Dec 2026 22:19:11 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:GIT_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:GIT_DOWNLOAD_URL -OutFile 'git.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:GIT_DOWNLOAD_SHA256); 	if ((Get-FileHash git.zip -Algorithm sha256).Hash -ne $env:GIT_DOWNLOAD_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive -Path git.zip -DestinationPath C:\git\.; 		Write-Host 'Removing ...'; 	Remove-Item git.zip -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\git\cmd;C:\git\ucrt64\bin;C:\git\usr\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("git version") ...'; 	git version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:16:30 GMT
+# Tue, 08 Dec 2026 22:19:12 GMT
 ENV GOPATH=C:\go
-# Tue, 08 Dec 2026 18:16:44 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 RUN $newPath = ('{0}\bin;C:\Program Files\Go\bin;{1}' -f $env:GOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 18:16:45 GMT
+# Tue, 08 Dec 2026 22:19:18 GMT
 ENV GOLANG_VERSION=1.27.5
-# Tue, 08 Dec 2026 18:18:19 GMT
+# Tue, 08 Dec 2026 22:20:42 GMT
 RUN $url = 'https://dl.google.com/go/go1.27.5.windows-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'go.zip'; 		$sha256 = 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847'; 	Write-Host ('Verifying sha256 ({0}) ...' -f $sha256); 	if ((Get-FileHash go.zip -Algorithm sha256).Hash -ne $sha256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive go.zip -DestinationPath C:\; 		Write-Host 'Moving ...'; 	Move-Item -Path C:\go -Destination 'C:\Program Files\Go'; 		Write-Host 'Removing ...'; 	Remove-Item go.zip -Force; 		Write-Host 'Verifying install ("go version") ...'; 	go version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 18:18:20 GMT
+# Tue, 08 Dec 2026 22:20:43 GMT
 WORKDIR C:\go
-# Tue, 08 Dec 2026 18:43:02 GMT
+# Tue, 08 Dec 2026 23:16:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV XCADDY_VERSION=v0.4.7
-# Tue, 08 Dec 2026 18:43:03 GMT
+# Tue, 08 Dec 2026 23:16:29 GMT
 ENV CADDY_VERSION=v2.11.9
-# Tue, 08 Dec 2026 18:43:04 GMT
+# Tue, 08 Dec 2026 23:16:31 GMT
 ENV XCADDY_SKIP_CLEANUP=1
-# Tue, 08 Dec 2026 18:43:10 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 RUN Invoke-WebRequest         -Uri "https://github.com/caddyserver/xcaddy/releases/download/v0.4.7/xcaddy_0.4.7_windows_amd64.zip"         -OutFile "/xcaddy.zip";     if (!(Get-FileHash -Path /xcaddy.zip -Algorithm SHA512).Hash.ToLower().Equals('d39c613490286e68416285b495cbfc0cf955c6155561f9bee2d64fe9a95d46272d6123a69356c0246f8acf368b56fc6a941ffca511f170e843dca1d51192ba47')) { exit 1; };     Expand-Archive -Path "/xcaddy.zip" -DestinationPath "/" -Force;     Remove-Item "/xcaddy.zip" -Force
-# Tue, 08 Dec 2026 18:43:11 GMT
+# Tue, 08 Dec 2026 23:16:41 GMT
 WORKDIR C:\
 ```
 
@@ -18590,77 +18590,77 @@ WORKDIR C:\
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
+	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
+		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
+		Size: 894.5 MB (894497090 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9c0c5f8dd10da05b3b750f3ea62426d0d3c3fa8aec4ddca9f96b7672d828bc0`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:187862e1f6d9ccd44305d9cd2145ba519ca971429f98c65388c6805e0509525a`  
+		Last Modified: Tue, 08 Dec 2026 22:13:15 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:657025aec28692ab87dba256dc544f7da330d5518820d2b26f9a7e6699bf1a80`  
-		Last Modified: Tue, 08 Dec 2026 18:18:32 GMT  
-		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d25afc707feadc787c111b828cd1f18458013b6b4ca5a8ba4b9b2eb5649860cd`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
+	-	`sha256:24159ab8ffac755b968d7c214afd7998f329a9f0a7a94bf28f766e5a489101d8`  
+		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:762de67a83a5c0ef048637052ecd5b4b2012f6afeb2078a32375edc2cbaf8688`  
-		Last Modified: Tue, 08 Dec 2026 18:18:30 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:c3f2e26ab10a7f311030731620f992886be5548f042da42822588a2b57b6fd58`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7a32ab6955c4d827b65d06faf79496cc0f5b5fb052a0dbbb4319992dd626d47`  
-		Last Modified: Tue, 08 Dec 2026 18:18:31 GMT  
-		Size: 1.3 KB (1314 bytes)  
+	-	`sha256:0eed519b6df75c9b1bdf70f5d4251645b3822ef8479016a7f6f4bcb724d91679`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:936529e0c964fa44e53d1c859cac21de0d2c79a22df0b48daacb2978312a00b5`  
-		Last Modified: Tue, 08 Dec 2026 18:18:35 GMT  
-		Size: 43.4 MB (43370164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c13d39b65327939375c0f2be3c65feac6a921c679b4cccc044b0ffa788d106`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3aaf9377a07c129fcf7ae3fe5093b2316a6eca2f9b938db19a6e25dbd99e8b5a`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 355.6 KB (355627 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:972a8c7b7e1d2f848bd86c85c2f544da9e94900b309b4fbbeb0d540c2e3f9021`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5c9d4e496953942c1ea7110834ef0ee255264d8e1cd8ff5fe6398b9b34d8c21`  
-		Last Modified: Tue, 08 Dec 2026 18:18:40 GMT  
-		Size: 73.9 MB (73938240 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628b28563dd4154ad7a92a5592c060a6f088a254067d9bbe2cec24e48d2de392`  
-		Last Modified: Tue, 08 Dec 2026 18:18:29 GMT  
-		Size: 1.4 KB (1434 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1692129edb29e35d3b653c65befed91e64c7f4fc84a6fb87dc46ed64fa3ff87e`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
+	-	`sha256:f927be50120ff5f6cb11e03a4261c6816603718387c4bcbb7af41b0aa169cd76`  
+		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c8047d605a586b2159eab7628be1f15a474dbfdebe9ee2ca3c3b1e5224e783a`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:3c4f65887e115e81a330dc23ff7fa51b0934c816e8903810d48a324cddcb1f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+		Size: 43.3 MB (43347155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d1965992bf0a4c45c63bf10eb90e6beb46d3ad023ed4d45981a6198e0a802b0`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:b3320f0a50ab436c1aa62905c70864d82dd29f48adb77de96148d5120c60638b`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4456a85322b8404c29241e2f3f9da0afc1df18ad422edc40bab8cbb4e32cdc0f`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c8b9c241bc1e886a4bb39df37ba10b9533a99d0a9c686af3f9207e85b0ab4189`  
+		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+		Size: 344.1 KB (344057 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebaffda3d03929860a170868dd76485e733b46d41bae1897fcde721056495de3`  
-		Last Modified: Tue, 08 Dec 2026 18:43:17 GMT  
-		Size: 2.5 MB (2472140 bytes)  
+	-	`sha256:30243414fe3dcdbdd5358974c3c7db73ffd3ca9560f6acef3c1b3ff999923b7f`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7df8ea61ffcf585aa7f2288545a49ceaa815d840f403b57e7bad6909abbeeda9`  
-		Last Modified: Tue, 08 Dec 2026 18:43:15 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:e171e87c4dc400319783647019a11689f7d71ba7a3a69baf3020434a840e2e70`  
+		Last Modified: Tue, 08 Dec 2026 22:21:05 GMT  
+		Size: 74.0 MB (73961970 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6299d6d0b5549ef41dbe7042c15172522db75dbdc429a662161cd3e3cf115803`  
+		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+		Size: 1.4 KB (1413 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9299bcd248c0d24e8960ff5faad37a2b5e9032782578b817c3bfd9bb68837005`  
+		Last Modified: Tue, 08 Dec 2026 23:16:47 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ddf09e42805cde563f455edccad29277a610e9e902ca7afb88bc79760fda7f3f`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1316 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f25f03efd8221cc719d66856b764d97515f20477c60f5592bb3bdc0b289164c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1304 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc9f4a2e3e8cdb52bddc7b7a3f92e35eed04b3acaa2411f2d446b8ba6e60e80e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b29cca5d44f93e7eb4f1267994e88f6fc157d4b5e3a06520f3751233ef66a0a3`  
+		Last Modified: Tue, 08 Dec 2026 23:16:46 GMT  
+		Size: 2.5 MB (2454330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:433aca2c71a21f4e27762903c71752a889f53ed0f2e74a5e98c5c6e813125860`  
+		Last Modified: Tue, 08 Dec 2026 23:16:45 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:latest`
@@ -19724,608 +19724,608 @@ CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ## `caddy:nanoserver`
 
 ```console
-$ docker pull caddy@sha256:0881cfc4d0ac25fb15920306d9cfbc0738c3eedcd4d3ebfcac306edd697d6247
+$ docker pull caddy@sha256:cbb3539be742fb040e9b6f5d5dd8c8d5d1bc990557be5cd725ade5405799f797
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:nanoserver` - windows version 10.0.26100.33828; amd64
+### `caddy:nanoserver` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:f55f3a21bb9f3efa8c13a86aea6f8e4bb96ebbb6ed674727d5fbb787a6e737cc
+$ docker pull caddy@sha256:8ba0f32825fb98ecffb6e583f62424f4b31569193136a79b63592b6a96b2b9cd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.3 MB (219339083 bytes)**  
+-	Total Size: **219.6 MB (219606408 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27f8b23be7e80db2781d4f7a456db003181a0e6705c54f6cc6f78882d99e5e55`
+-	Image ID: `sha256:9286d461ddc201a756f2bde836ca006833d21bf2c459a7550494b07d20df4747`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Wed, 11 Nov 2026 22:43:48 GMT
-RUN Apply image 10.0.26100.33828
-# Mon, 16 Nov 2026 20:45:51 GMT
+# Sat, 05 Dec 2026 20:30:00 GMT
+RUN Apply image 10.0.26100.34029
+# Tue, 08 Dec 2026 23:16:02 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 20:45:52 GMT
+# Tue, 08 Dec 2026 23:16:04 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 20:45:56 GMT
+# Tue, 08 Dec 2026 23:16:06 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 20:46:00 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:12 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 20:46:02 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 20:46:03 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:15 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 20:46:07 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 20:46:09 GMT
+# Tue, 08 Dec 2026 23:16:20 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 20:46:10 GMT
+# Tue, 08 Dec 2026 23:16:21 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:6ba6a8d6630dc641648821a651879fd111e21b736d72f09f1eabafe7a0e18a9a`  
-		Last Modified: Fri, 13 Nov 2026 21:31:52 GMT  
-		Size: 200.2 MB (200239817 bytes)  
+	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
+		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
+		Size: 200.5 MB (200480225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3f7c749b8a8f0063b8f4adb5ef2005694dfd8abc44ec2d8b8fba38a5bf9380f1`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 71.5 KB (71483 bytes)  
+	-	`sha256:a9d38a4e9b6b8a89271ef6a97285a7254c7536e1b55e2a534b84300a6e8e59a0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 72.2 KB (72200 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6e0ea7103a105e5aa7a393bf1c32aefc485454c68dca715f43cb70116a543c28`  
-		Last Modified: Mon, 16 Nov 2026 20:46:21 GMT  
-		Size: 18.5 MB (18498161 bytes)  
+	-	`sha256:149b9d79b0044548b3eee7f1b3af6c87872c470bd9c1629fd6e23d93665aed9e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:32 GMT  
+		Size: 18.5 MB (18498180 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1bd1d276adda171a3094c6d232def062beb85435ee72af980460a9c0eb3914a`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 291.3 KB (291286 bytes)  
+	-	`sha256:bc1353fc9441f349cb62bee08505b5f83e962ead70414d5312968efd791c78b5`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 319.1 KB (319066 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb57681ec182e6c980a843ac724ef84bfa2c29f4c26c020dfb98b1fdfcd6b8cd`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 111.3 KB (111268 bytes)  
+	-	`sha256:084893b451c3bedab867f3281838d5502583fcfb6c8b7ef47024249a914fc460`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 111.1 KB (111092 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8466a8db84c2705bc8aa28bdb526104ad01874c9e3730de98617e5d4c059c416`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e72f705799793b1f8d032b229087082e4db5b6fe27f42745f4e570ac02704c71`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bf674763ce7317b2788700764b3049937d8b4eee47bdb3d6f811eca7d3d1ab13`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:99d0f6f936b43880cd026cf0491a9898b9d4ceadc3d82943f7a817c18831cca6`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1013 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:067b6b255ceccae4f47492405c7b2ec8802caa1862fff03e6e26270a5609d544`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1037 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fddb42406532974b2ef349ee937160a897acd702951126c368f6bc34e5f95581`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:117a155b4fa0feb4395c18557ce80a90b1e69bb2206499b4430dd46c226aa32e`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
+	-	`sha256:438da107fe93c6405884933410b1ab89c992b2bb4c83284f11ec7a43441a56d4`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0123d73e9cb9609ad7129904bca2ec8a1f4c076f4ce3c565487af81c90857227`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1008 bytes)  
+	-	`sha256:41e3a384e0aac7f9d7ecd900b67e76664f7ab90b3e4ac7968c80a1000967b136`  
+		Last Modified: Tue, 08 Dec 2026 23:16:29 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991517821b7e52311a0d3932d916d5660393b535be8dd3ca0337d0a1a1e41afe`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6230cd607cbc2fcde0817f8547baf4f4707099c07a02e33c8a830fdecd14db8`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
+	-	`sha256:086bcbff8502094962972eec1ba73f167dfc1a9ee0bb0835e114cf9db447d5e7`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
 		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6205adf93ff72b4bc4111742aaf777836aaff9c2aacda1595b44dcd9f5f09559`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
-		Size: 1.0 KB (1042 bytes)  
+	-	`sha256:39417b8b16b59872d7fbd81336ebb15a96bab642df8264a2775f3d4876022e4e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.1 KB (1052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df4096665c6f579db5778168eee3616ef9a1cfcdca0d3583d867cb93ac8918c0`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:e87c22d95bcf2a8d877af86fc6ba677344376b289b63f2581b411d7255edee12`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f07e99ebad67cf4f53d9c0ce2a6346a7aa4d92db2cc087ced1126d33b7d492`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4662b96946f7ebbb5111d85c868e599ce3bcdea871eb2e06be90dc3eda3420da`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:859a988d8a1abee19e6afd596d69fc4d21e994642ce9d339df4cb7578a9b4a46`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1051 bytes)  
+	-	`sha256:138f2c2de5debf398f1e38c9d5f7de635855d5aa79f697d1ff12c4c1060c2df2`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.1 KB (1095 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06c5780113e81b2679c8ace6fd82d1f01b87980785ee1c8f21adeadfbcf1daec`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 111.5 KB (111510 bytes)  
+	-	`sha256:f1f52df0d13a69581bcaf900ea42b014460f1f2328f2d3fb331a803be6e18b71`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1007 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:560b0cc3e3d153c26cd772d61bf3a5142f7c0e34ff217f287e1440b0401d4758`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1053 bytes)  
+	-	`sha256:29472a5fb72a75ca814fc8c111a66d0b62ae37fbaeb7d52e67e3e8084cbeb15d`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1012 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e34dbc887cc0f68c319a994d8d909ef9464cab8c62a60cec7335e794971b38b0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:997ed7dcfcbf831fea4f5b308e3d5975b9b57a5a673c358f3c0c75cf98b104f0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f6370b62653ccc6d26014eaf95f5e1696e9c94883db8bf5e9c6953ce6762513`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f1ec3166da00f87567f98f9b4b85305f11a81cba36b811a406ef05468c23314c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1049 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d03d6a15d8e88a3591c92a9d40e471d311d483bcf3a2c858a4571b10443132eb`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1d1fdf388c19ce64b1da7cf975cb801564e28aa1a01e5b6e6b6e2f5520ee086`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 110.2 KB (110172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc255770d1091fa7ea7d621a19fb8d0eef9f8c23ec25e981a9b68063d0e53f67`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `caddy:nanoserver` - windows version 10.0.20348.5873; amd64
+### `caddy:nanoserver` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:0cdcd73cb46b20261b273c62ce40a5470a9f95dde7e4b27af1550314bea6b140
+$ docker pull caddy@sha256:07f540c11934ad0eb4371248ce4727acd7cc2177cdfab98c8d1e2b320b3f116f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145403613 bytes)**  
+-	Total Size: **145.8 MB (145815440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89b10d0acfae658c1c22548f1b604aa5de7c55a8ff65ea3c775b9b74ee572fa7`
+-	Image ID: `sha256:fc63d625957323391bbbe5d698a971f7a564989ab70ba779f2adf5df186b6f5f`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Thu, 12 Nov 2026 02:20:28 GMT
-RUN Apply image 10.0.20348.5873
-# Mon, 16 Nov 2026 21:08:28 GMT
+# Mon, 07 Dec 2026 01:29:53 GMT
+RUN Apply image 10.0.20348.6016
+# Tue, 08 Dec 2026 23:20:27 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 21:08:29 GMT
+# Tue, 08 Dec 2026 23:20:29 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 21:08:32 GMT
+# Tue, 08 Dec 2026 23:20:33 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 21:08:35 GMT
+# Tue, 08 Dec 2026 23:20:35 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 21:08:45 GMT
+# Tue, 08 Dec 2026 23:20:45 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 21:08:46 GMT
+# Tue, 08 Dec 2026 23:20:46 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:533f90db12914056d2c2d338afdeb6ce815e38f2a5fdf28be8b9614e39964ffc`  
-		Last Modified: Fri, 13 Nov 2026 18:24:32 GMT  
-		Size: 126.3 MB (126273899 bytes)  
+	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
+		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
+		Size: 126.7 MB (126656363 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d019b0a53048cf2f5a5bedf3c22c1f75237da117a6fd8991a80a99b9a1a6fcb3`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 77.3 KB (77295 bytes)  
+	-	`sha256:2c7cb8d7788f6a0c7889360d5550b5eb171372b10d963714d19fe8b10a0e9faf`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 76.8 KB (76775 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f439b6ea5314db10cfb02c3f77217886df307bee61b8b6a732975f2722eb963`  
-		Last Modified: Mon, 16 Nov 2026 21:08:58 GMT  
-		Size: 18.5 MB (18498195 bytes)  
+	-	`sha256:95b96ca6ea108f94bc86157f230e1af78ba9271a3e8eade2c4b445d4baca1d03`  
+		Last Modified: Tue, 08 Dec 2026 23:20:57 GMT  
+		Size: 18.5 MB (18498199 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bcfe23815dbea45b69b44e4ab85b03ad512117f46e8b831cd695702b2ef3fb9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 299.0 KB (299001 bytes)  
+	-	`sha256:839a4f8bc5586c2162a2b188629167bf654226ab92efe966dc0d4503f1a4bb58`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 328.6 KB (328564 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fe0f46033680df889653f8fdaa6650e16501874ebab8cc2cf7230ecc8eb92bc`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 119.2 KB (119162 bytes)  
+	-	`sha256:67223ce9352ec1c5810a3507d4d731f2fbdc3b5ccca4a1e998357463f891dd13`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 119.5 KB (119516 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:54939255802e2b08d6164b8275d3f568ce5d7c299e737654a80d69201b53f94f`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e9f38ed6a6449375dd56f0578640d656341c458cef04d47f12843a323d0d8c9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.0 KB (1040 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa3888049ff07ac8157474ed85e60c758b3d28f39ba825e110f125dd5ff1e07d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.1 KB (1082 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d28a55916a163ca371c7ad0f4c6d72f160bea8f308cb705cdfdd65ade47c0d1`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6ad6780f6ca7080db381989c2a33b3a91b623760351a11ab8ebe9ed7619f2db8`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1039 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:073ff8748382f823161bc3075540b065b6ab4c56050391259754df65af8aaf0b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1048 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee71d731bbf9d1832de174d40d59f69df381839cb575c1175a6b4921608af21a`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ae020319f93f392dc4ba106803ffd70ec037f3596e1e379f6974c05bc858796b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1066 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8dbba5ce00682775cf871d5fd8ee7ecc3dd45d0af14d1591a88975ffb108475b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
+	-	`sha256:92bafeabcbccdc4268ee7cdb27cddd309270c5bbf1e782ecbc9c697a8f177e28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
 		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1bb0613d6eec327e9fe5af13f722c6eff353ff88c4f41f51feff42844472e8e0`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1068 bytes)  
+	-	`sha256:7b54972203af518995d8cb40ff63dc4e7eb2ec6ddb7ee79072d2964cf10b51f1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e475cd10675a430c7a4fb5115610d46c8735fc528f2dc2f427e9438086a2028b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1078 bytes)  
+	-	`sha256:cb6df91d53fdd4dd5134996f2a854bb508d0414fe912362e03d4b8ad43b12aba`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1070 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b83b6758b3e54cac95b92065f03ccb980f9122a917c59e04d4a482c6a1e7c623`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4a6e1f3f68bc8df31da059cde06f06eb1e19fac7065bcc075cc28e03e58e1d44`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d94b1e277ca0c8c152771ad1bf26335cff4f4be88bef88e612ad3cab76b3017d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
+	-	`sha256:11fa52180fa6cd96aeca780f765ff806b2ef7b103b008284e65cce8f2b6d6759`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
 		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0c95d6735b5c66bdbfc7fac07121a9c2bca68d29db7d3241686466b1a9ef571e`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 120.2 KB (120185 bytes)  
+	-	`sha256:d31b2b5099965b9c77bdbaaed35aec2b2694b9dfc84d2e6a19c0edf071afe4de`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ac66ac4c008143f4b9aae51028e0bbc79b762a56776bb1f41b25b5584bce9afd`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1046 bytes)  
+	-	`sha256:715046944d3a94fe37f28d333ef9de9367f64d7beb31e0f1b7fe910c4ae56103`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b6a85343db93b3dd5a55aef1cdc1c14ab88b7f5cb2b954aa3c725d52652c0b5c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1082 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f4e3c97910691fb753714995879943d3d689936f622593768b3660ce8d11a591`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffde4cfb0b5ba40ef429fa3774d7671af6b8cf0629d2895b525f32e51dbad08c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1073 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f49301ec99503342e9780c5190c998fbc59e5c644b3dc2a38cda5e15bae9ce06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1039 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:912e97d03d9f63cef28a21f64486a454425ab86a7a0ece896adb5b1d5a7ee911`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:adb02902786f7951df4ef19897e5d1f74f4bc3cfbaa4a6385a38387375950744`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d39068636706d170c67f8ae1924284db0a7943df5feeb94a758ee43a80aea14f`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1043 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8bc8e6c3fbfc1e427e7ddaf9619b750081309123de059f85bbe82aaf9dcab236`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1042 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c7aa4d4ca24ccbbd3567efc1d03c9ffce448e673c4e2a3f55a5764248ed7a198`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 120.2 KB (120154 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e71a1d8e7d1aca7a6e170917039a7cda092ad64c2946c74a6fbd098ab389cc06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:nanoserver-ltsc2022`
 
 ```console
-$ docker pull caddy@sha256:b499f807dd04740c7ddbb09c83466d0d8b262a96f586ac9d2fc0e4ef910714c7
+$ docker pull caddy@sha256:cc3792f42c44e9132752127ef438d6a08666328b3de2b1472724e94bf44b57e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `caddy:nanoserver-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `caddy:nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull caddy@sha256:0cdcd73cb46b20261b273c62ce40a5470a9f95dde7e4b27af1550314bea6b140
+$ docker pull caddy@sha256:07f540c11934ad0eb4371248ce4727acd7cc2177cdfab98c8d1e2b320b3f116f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145403613 bytes)**  
+-	Total Size: **145.8 MB (145815440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89b10d0acfae658c1c22548f1b604aa5de7c55a8ff65ea3c775b9b74ee572fa7`
+-	Image ID: `sha256:fc63d625957323391bbbe5d698a971f7a564989ab70ba779f2adf5df186b6f5f`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Thu, 12 Nov 2026 02:20:28 GMT
-RUN Apply image 10.0.20348.5873
-# Mon, 16 Nov 2026 21:08:28 GMT
+# Mon, 07 Dec 2026 01:29:53 GMT
+RUN Apply image 10.0.20348.6016
+# Tue, 08 Dec 2026 23:20:27 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 21:08:29 GMT
+# Tue, 08 Dec 2026 23:20:29 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 21:08:32 GMT
+# Tue, 08 Dec 2026 23:20:33 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 21:08:35 GMT
+# Tue, 08 Dec 2026 23:20:35 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 21:08:36 GMT
+# Tue, 08 Dec 2026 23:20:36 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 21:08:37 GMT
+# Tue, 08 Dec 2026 23:20:37 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 21:08:38 GMT
+# Tue, 08 Dec 2026 23:20:38 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 21:08:39 GMT
+# Tue, 08 Dec 2026 23:20:39 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 21:08:40 GMT
+# Tue, 08 Dec 2026 23:20:40 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 21:08:41 GMT
+# Tue, 08 Dec 2026 23:20:41 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 21:08:42 GMT
+# Tue, 08 Dec 2026 23:20:42 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 21:08:45 GMT
+# Tue, 08 Dec 2026 23:20:45 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 21:08:46 GMT
+# Tue, 08 Dec 2026 23:20:46 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:533f90db12914056d2c2d338afdeb6ce815e38f2a5fdf28be8b9614e39964ffc`  
-		Last Modified: Fri, 13 Nov 2026 18:24:32 GMT  
-		Size: 126.3 MB (126273899 bytes)  
+	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
+		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
+		Size: 126.7 MB (126656363 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d019b0a53048cf2f5a5bedf3c22c1f75237da117a6fd8991a80a99b9a1a6fcb3`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 77.3 KB (77295 bytes)  
+	-	`sha256:2c7cb8d7788f6a0c7889360d5550b5eb171372b10d963714d19fe8b10a0e9faf`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 76.8 KB (76775 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f439b6ea5314db10cfb02c3f77217886df307bee61b8b6a732975f2722eb963`  
-		Last Modified: Mon, 16 Nov 2026 21:08:58 GMT  
-		Size: 18.5 MB (18498195 bytes)  
+	-	`sha256:95b96ca6ea108f94bc86157f230e1af78ba9271a3e8eade2c4b445d4baca1d03`  
+		Last Modified: Tue, 08 Dec 2026 23:20:57 GMT  
+		Size: 18.5 MB (18498199 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bcfe23815dbea45b69b44e4ab85b03ad512117f46e8b831cd695702b2ef3fb9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 299.0 KB (299001 bytes)  
+	-	`sha256:839a4f8bc5586c2162a2b188629167bf654226ab92efe966dc0d4503f1a4bb58`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 328.6 KB (328564 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fe0f46033680df889653f8fdaa6650e16501874ebab8cc2cf7230ecc8eb92bc`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 119.2 KB (119162 bytes)  
+	-	`sha256:67223ce9352ec1c5810a3507d4d731f2fbdc3b5ccca4a1e998357463f891dd13`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
+		Size: 119.5 KB (119516 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:54939255802e2b08d6164b8275d3f568ce5d7c299e737654a80d69201b53f94f`  
-		Last Modified: Mon, 16 Nov 2026 21:08:55 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e9f38ed6a6449375dd56f0578640d656341c458cef04d47f12843a323d0d8c9`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.0 KB (1040 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa3888049ff07ac8157474ed85e60c758b3d28f39ba825e110f125dd5ff1e07d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:54 GMT  
-		Size: 1.1 KB (1082 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1d28a55916a163ca371c7ad0f4c6d72f160bea8f308cb705cdfdd65ade47c0d1`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6ad6780f6ca7080db381989c2a33b3a91b623760351a11ab8ebe9ed7619f2db8`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1039 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:073ff8748382f823161bc3075540b065b6ab4c56050391259754df65af8aaf0b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:53 GMT  
-		Size: 1.0 KB (1048 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee71d731bbf9d1832de174d40d59f69df381839cb575c1175a6b4921608af21a`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ae020319f93f392dc4ba106803ffd70ec037f3596e1e379f6974c05bc858796b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1066 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8dbba5ce00682775cf871d5fd8ee7ecc3dd45d0af14d1591a88975ffb108475b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
+	-	`sha256:92bafeabcbccdc4268ee7cdb27cddd309270c5bbf1e782ecbc9c697a8f177e28`  
+		Last Modified: Tue, 08 Dec 2026 23:20:55 GMT  
 		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1bb0613d6eec327e9fe5af13f722c6eff353ff88c4f41f51feff42844472e8e0`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1068 bytes)  
+	-	`sha256:7b54972203af518995d8cb40ff63dc4e7eb2ec6ddb7ee79072d2964cf10b51f1`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e475cd10675a430c7a4fb5115610d46c8735fc528f2dc2f427e9438086a2028b`  
-		Last Modified: Mon, 16 Nov 2026 21:08:52 GMT  
-		Size: 1.1 KB (1078 bytes)  
+	-	`sha256:cb6df91d53fdd4dd5134996f2a854bb508d0414fe912362e03d4b8ad43b12aba`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1070 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b83b6758b3e54cac95b92065f03ccb980f9122a917c59e04d4a482c6a1e7c623`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4a6e1f3f68bc8df31da059cde06f06eb1e19fac7065bcc075cc28e03e58e1d44`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d94b1e277ca0c8c152771ad1bf26335cff4f4be88bef88e612ad3cab76b3017d`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
+	-	`sha256:11fa52180fa6cd96aeca780f765ff806b2ef7b103b008284e65cce8f2b6d6759`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
 		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0c95d6735b5c66bdbfc7fac07121a9c2bca68d29db7d3241686466b1a9ef571e`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 120.2 KB (120185 bytes)  
+	-	`sha256:d31b2b5099965b9c77bdbaaed35aec2b2694b9dfc84d2e6a19c0edf071afe4de`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ac66ac4c008143f4b9aae51028e0bbc79b762a56776bb1f41b25b5584bce9afd`  
-		Last Modified: Mon, 16 Nov 2026 21:08:50 GMT  
-		Size: 1.0 KB (1046 bytes)  
+	-	`sha256:715046944d3a94fe37f28d333ef9de9367f64d7beb31e0f1b7fe910c4ae56103`  
+		Last Modified: Tue, 08 Dec 2026 23:20:53 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b6a85343db93b3dd5a55aef1cdc1c14ab88b7f5cb2b954aa3c725d52652c0b5c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1082 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f4e3c97910691fb753714995879943d3d689936f622593768b3660ce8d11a591`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffde4cfb0b5ba40ef429fa3774d7671af6b8cf0629d2895b525f32e51dbad08c`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.1 KB (1073 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f49301ec99503342e9780c5190c998fbc59e5c644b3dc2a38cda5e15bae9ce06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1039 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:912e97d03d9f63cef28a21f64486a454425ab86a7a0ece896adb5b1d5a7ee911`  
+		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
+		Size: 1.0 KB (1047 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:adb02902786f7951df4ef19897e5d1f74f4bc3cfbaa4a6385a38387375950744`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d39068636706d170c67f8ae1924284db0a7943df5feeb94a758ee43a80aea14f`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1043 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8bc8e6c3fbfc1e427e7ddaf9619b750081309123de059f85bbe82aaf9dcab236`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1042 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c7aa4d4ca24ccbbd3567efc1d03c9ffce448e673c4e2a3f55a5764248ed7a198`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 120.2 KB (120154 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e71a1d8e7d1aca7a6e170917039a7cda092ad64c2946c74a6fbd098ab389cc06`  
+		Last Modified: Tue, 08 Dec 2026 23:20:50 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:nanoserver-ltsc2025`
 
 ```console
-$ docker pull caddy@sha256:1280153d255f8a67bd8feadf942e575df6f415b49ed3554be5e11ca8b0cbb21c
+$ docker pull caddy@sha256:e4c384048ffc4ede1f29027cf131ea7a8e1bebd770d3f1b4e7213bf2ef8c8bc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.33828; amd64
+	-	windows version 10.0.26100.34029; amd64
 
-### `caddy:nanoserver-ltsc2025` - windows version 10.0.26100.33828; amd64
+### `caddy:nanoserver-ltsc2025` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull caddy@sha256:f55f3a21bb9f3efa8c13a86aea6f8e4bb96ebbb6ed674727d5fbb787a6e737cc
+$ docker pull caddy@sha256:8ba0f32825fb98ecffb6e583f62424f4b31569193136a79b63592b6a96b2b9cd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.3 MB (219339083 bytes)**  
+-	Total Size: **219.6 MB (219606408 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27f8b23be7e80db2781d4f7a456db003181a0e6705c54f6cc6f78882d99e5e55`
+-	Image ID: `sha256:9286d461ddc201a756f2bde836ca006833d21bf2c459a7550494b07d20df4747`
 -	Default Command: `["caddy","run","--config","\/etc\/caddy\/Caddyfile","--adapter","caddyfile"]`
 
 ```dockerfile
-# Wed, 11 Nov 2026 22:43:48 GMT
-RUN Apply image 10.0.26100.33828
-# Mon, 16 Nov 2026 20:45:51 GMT
+# Sat, 05 Dec 2026 20:30:00 GMT
+RUN Apply image 10.0.26100.34029
+# Tue, 08 Dec 2026 23:16:02 GMT
 RUN cmd /S /C mkdir c:\config && mkdir c:\data && mkdir c:\etc\caddy && mkdir c:\usr\share\caddy
-# Mon, 16 Nov 2026 20:45:52 GMT
+# Tue, 08 Dec 2026 23:16:04 GMT
 RUN cmd /S /C #(nop) COPY file:f6fd9f7c8bd53ad2dea712d2b3468beaa8adaf6a9b8689f2f467c74c0f14078e in c:\caddy.exe 
-# Mon, 16 Nov 2026 20:45:56 GMT
+# Tue, 08 Dec 2026 23:16:06 GMT
 RUN cmd /S /C curl -fsSL -o c:\etc\caddy\Caddyfile https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/config/Caddyfile
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C curl -fsSL -o c:\usr\share\caddy\index.html https://github.com/caddyserver/dist/raw/33ae08ff08d168572df2956ed14fbc4949880d94/welcome/index.html
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:10 GMT
 RUN cmd /S /C #(nop)  ENV XDG_CONFIG_HOME=c:/config
-# Mon, 16 Nov 2026 20:45:59 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  ENV XDG_DATA_HOME=c:/data
-# Mon, 16 Nov 2026 20:46:00 GMT
+# Tue, 08 Dec 2026 23:16:11 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.version=v2.11.9
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:12 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.title=Caddy
-# Mon, 16 Nov 2026 20:46:01 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go
-# Mon, 16 Nov 2026 20:46:02 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.url=https://caddyserver.com
-# Mon, 16 Nov 2026 20:46:03 GMT
+# Tue, 08 Dec 2026 23:16:13 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.documentation=https://caddyserver.com/docs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Light Code Labs
-# Mon, 16 Nov 2026 20:46:04 GMT
+# Tue, 08 Dec 2026 23:16:14 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.licenses=Apache-2.0
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:15 GMT
 RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker
-# Mon, 16 Nov 2026 20:46:05 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 80
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:16 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443
-# Mon, 16 Nov 2026 20:46:06 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 443/udp
-# Mon, 16 Nov 2026 20:46:07 GMT
+# Tue, 08 Dec 2026 23:16:17 GMT
 RUN cmd /S /C #(nop)  EXPOSE 2019
-# Mon, 16 Nov 2026 20:46:09 GMT
+# Tue, 08 Dec 2026 23:16:20 GMT
 RUN caddy version
-# Mon, 16 Nov 2026 20:46:10 GMT
+# Tue, 08 Dec 2026 23:16:21 GMT
 RUN cmd /S /C #(nop)  CMD ["caddy" "run" "--config" "/etc/caddy/Caddyfile" "--adapter" "caddyfile"]
 ```
 
 -	Layers:
-	-	`sha256:6ba6a8d6630dc641648821a651879fd111e21b736d72f09f1eabafe7a0e18a9a`  
-		Last Modified: Fri, 13 Nov 2026 21:31:52 GMT  
-		Size: 200.2 MB (200239817 bytes)  
+	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
+		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
+		Size: 200.5 MB (200480225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3f7c749b8a8f0063b8f4adb5ef2005694dfd8abc44ec2d8b8fba38a5bf9380f1`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 71.5 KB (71483 bytes)  
+	-	`sha256:a9d38a4e9b6b8a89271ef6a97285a7254c7536e1b55e2a534b84300a6e8e59a0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 72.2 KB (72200 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6e0ea7103a105e5aa7a393bf1c32aefc485454c68dca715f43cb70116a543c28`  
-		Last Modified: Mon, 16 Nov 2026 20:46:21 GMT  
-		Size: 18.5 MB (18498161 bytes)  
+	-	`sha256:149b9d79b0044548b3eee7f1b3af6c87872c470bd9c1629fd6e23d93665aed9e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:32 GMT  
+		Size: 18.5 MB (18498180 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1bd1d276adda171a3094c6d232def062beb85435ee72af980460a9c0eb3914a`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 291.3 KB (291286 bytes)  
+	-	`sha256:bc1353fc9441f349cb62bee08505b5f83e962ead70414d5312968efd791c78b5`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 319.1 KB (319066 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb57681ec182e6c980a843ac724ef84bfa2c29f4c26c020dfb98b1fdfcd6b8cd`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 111.3 KB (111268 bytes)  
+	-	`sha256:084893b451c3bedab867f3281838d5502583fcfb6c8b7ef47024249a914fc460`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
+		Size: 111.1 KB (111092 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8466a8db84c2705bc8aa28bdb526104ad01874c9e3730de98617e5d4c059c416`  
-		Last Modified: Mon, 16 Nov 2026 20:46:19 GMT  
-		Size: 1.0 KB (1045 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e72f705799793b1f8d032b229087082e4db5b6fe27f42745f4e570ac02704c71`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bf674763ce7317b2788700764b3049937d8b4eee47bdb3d6f811eca7d3d1ab13`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:99d0f6f936b43880cd026cf0491a9898b9d4ceadc3d82943f7a817c18831cca6`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1013 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:067b6b255ceccae4f47492405c7b2ec8802caa1862fff03e6e26270a5609d544`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1037 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fddb42406532974b2ef349ee937160a897acd702951126c368f6bc34e5f95581`  
-		Last Modified: Mon, 16 Nov 2026 20:46:17 GMT  
-		Size: 1.0 KB (1036 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:117a155b4fa0feb4395c18557ce80a90b1e69bb2206499b4430dd46c226aa32e`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
+	-	`sha256:438da107fe93c6405884933410b1ab89c992b2bb4c83284f11ec7a43441a56d4`  
+		Last Modified: Tue, 08 Dec 2026 23:16:30 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0123d73e9cb9609ad7129904bca2ec8a1f4c076f4ce3c565487af81c90857227`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1008 bytes)  
+	-	`sha256:41e3a384e0aac7f9d7ecd900b67e76664f7ab90b3e4ac7968c80a1000967b136`  
+		Last Modified: Tue, 08 Dec 2026 23:16:29 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991517821b7e52311a0d3932d916d5660393b535be8dd3ca0337d0a1a1e41afe`  
-		Last Modified: Mon, 16 Nov 2026 20:46:16 GMT  
-		Size: 1.0 KB (1011 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6230cd607cbc2fcde0817f8547baf4f4707099c07a02e33c8a830fdecd14db8`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
+	-	`sha256:086bcbff8502094962972eec1ba73f167dfc1a9ee0bb0835e114cf9db447d5e7`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
 		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6205adf93ff72b4bc4111742aaf777836aaff9c2aacda1595b44dcd9f5f09559`  
-		Last Modified: Mon, 16 Nov 2026 20:46:15 GMT  
-		Size: 1.0 KB (1042 bytes)  
+	-	`sha256:39417b8b16b59872d7fbd81336ebb15a96bab642df8264a2775f3d4876022e4e`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.1 KB (1052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df4096665c6f579db5778168eee3616ef9a1cfcdca0d3583d867cb93ac8918c0`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:e87c22d95bcf2a8d877af86fc6ba677344376b289b63f2581b411d7255edee12`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f07e99ebad67cf4f53d9c0ce2a6346a7aa4d92db2cc087ced1126d33b7d492`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4662b96946f7ebbb5111d85c868e599ce3bcdea871eb2e06be90dc3eda3420da`  
+		Last Modified: Tue, 08 Dec 2026 23:16:28 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:859a988d8a1abee19e6afd596d69fc4d21e994642ce9d339df4cb7578a9b4a46`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1051 bytes)  
+	-	`sha256:138f2c2de5debf398f1e38c9d5f7de635855d5aa79f697d1ff12c4c1060c2df2`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.1 KB (1095 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06c5780113e81b2679c8ace6fd82d1f01b87980785ee1c8f21adeadfbcf1daec`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 111.5 KB (111510 bytes)  
+	-	`sha256:f1f52df0d13a69581bcaf900ea42b014460f1f2328f2d3fb331a803be6e18b71`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1007 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:560b0cc3e3d153c26cd772d61bf3a5142f7c0e34ff217f287e1440b0401d4758`  
-		Last Modified: Mon, 16 Nov 2026 20:46:14 GMT  
-		Size: 1.1 KB (1053 bytes)  
+	-	`sha256:29472a5fb72a75ca814fc8c111a66d0b62ae37fbaeb7d52e67e3e8084cbeb15d`  
+		Last Modified: Tue, 08 Dec 2026 23:16:27 GMT  
+		Size: 1.0 KB (1012 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e34dbc887cc0f68c319a994d8d909ef9464cab8c62a60cec7335e794971b38b0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:997ed7dcfcbf831fea4f5b308e3d5975b9b57a5a673c358f3c0c75cf98b104f0`  
+		Last Modified: Tue, 08 Dec 2026 23:16:26 GMT  
+		Size: 1.0 KB (1010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f6370b62653ccc6d26014eaf95f5e1696e9c94883db8bf5e9c6953ce6762513`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f1ec3166da00f87567f98f9b4b85305f11a81cba36b811a406ef05468c23314c`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1049 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d03d6a15d8e88a3591c92a9d40e471d311d483bcf3a2c858a4571b10443132eb`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1009 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1d1fdf388c19ce64b1da7cf975cb801564e28aa1a01e5b6e6b6e2f5520ee086`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 110.2 KB (110172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc255770d1091fa7ea7d621a19fb8d0eef9f8c23ec25e981a9b68063d0e53f67`  
+		Last Modified: Tue, 08 Dec 2026 23:16:25 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `caddy:windowsservercore`
