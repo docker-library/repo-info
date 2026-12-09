@@ -1,44 +1,44 @@
 ## `julia:rc-windowsservercore`
 
 ```console
-$ docker pull julia@sha256:f563279d94d96cd4d398c8d780cde564fd12865c26cac17ee34d00cd01cfa3a2
+$ docker pull julia@sha256:26d06eac6a756055090cfa5d3a64512611e37475d8b87cd1b954290c3236be75
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `julia:rc-windowsservercore` - windows version 10.0.26100.33828; amd64
+### `julia:rc-windowsservercore` - windows version 10.0.26100.34029; amd64
 
 ```console
-$ docker pull julia@sha256:1f0e91982667f11c45243e6672defb7c146f4faf0ed5e20a76727ff2c0a29800
+$ docker pull julia@sha256:809ecd4c969fe8da2c9e66e04e77672eda1c4ba6b41efe914ac9f32ceaa73c19
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 GB (2633179750 bytes)**  
+-	Total Size: **2.6 GB (2643655381 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9f19a8ce14bdc5a296809296661941d0b0aab42ee0ebed4bfb40af3f64bae8f3`
+-	Image ID: `sha256:764a552a7f186a31fe46aedd0ee8fc6c3b71dd96592b3a0f8e327fc9893aa176`
 -	Default Command: `["julia"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Tue, 01 Dec 2026 18:33:49 GMT
+# Sat, 05 Dec 2026 21:01:55 GMT
+RUN Install update 10.0.26100.34029
+# Tue, 08 Dec 2026 22:11:28 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 01 Dec 2026 18:33:50 GMT
+# Tue, 08 Dec 2026 22:11:29 GMT
 ENV JULIA_VERSION=1.14.0-beta2
-# Tue, 01 Dec 2026 18:33:51 GMT
+# Tue, 08 Dec 2026 22:11:30 GMT
 ENV JULIA_URL=https://julialang-s3.julialang.org/bin/winnt/x64/1.14/julia-1.14.0-beta2-win64.exe
-# Tue, 01 Dec 2026 18:33:53 GMT
+# Tue, 08 Dec 2026 22:11:31 GMT
 ENV JULIA_SHA256=edcd1f217b2adfd2d4002e9d8440cd64373ef13f198e66c716506a20a31956b7
-# Tue, 01 Dec 2026 18:36:06 GMT
+# Tue, 08 Dec 2026 22:12:43 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:JULIA_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:JULIA_URL -OutFile 'julia.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:JULIA_SHA256); 	if ((Get-FileHash julia.exe -Algorithm sha256).Hash -ne $env:JULIA_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -Wait -NoNewWindow 		-FilePath '.\julia.exe' 		-ArgumentList @( 			'/SILENT', 			'/DIR=C:\julia' 		); 		Write-Host 'Removing ...'; 	Remove-Item julia.exe -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\julia\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("julia --version") ...'; 	julia --version; 		Write-Host 'Complete.'
-# Tue, 01 Dec 2026 18:36:06 GMT
+# Tue, 08 Dec 2026 22:12:44 GMT
 CMD ["julia"]
 ```
 
@@ -47,65 +47,65 @@ CMD ["julia"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
+	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
+		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
+		Size: 894.5 MB (894497090 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:99155d519426be0620dd367f2d558307f35632abb7c86bfbe76e364fe953f773`  
-		Last Modified: Tue, 01 Dec 2026 18:36:18 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:fe7081632dbb8e16856c85f28737e43209eab40f323fcd3d4f8204693ef1de11`  
+		Last Modified: Tue, 08 Dec 2026 22:12:53 GMT  
+		Size: 1.3 KB (1279 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:751a9a86977bec9e736d7d36f3e55a4d1add81c4d6285cc12e1103f12d6abba3`  
-		Last Modified: Tue, 01 Dec 2026 18:36:16 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:be6d3b2be900df1d37ebaa7eee77d87d9c8829f6a497c3f0c487d907a2eb8ca6`  
+		Last Modified: Tue, 08 Dec 2026 22:12:52 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:65e58aa7a0e54ee859e3c3bffceda4c018c552cb93c4dc1cae11e674e015263b`  
-		Last Modified: Tue, 01 Dec 2026 18:36:16 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:53a0b8127e20c5793db80fc4d29a16b61e0d7b4b1d177eba50d653baf660539a`  
+		Last Modified: Tue, 08 Dec 2026 22:12:52 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3dd2ac62b1d605cf30b2d0f6ee94a1bb7e68fffa06e5c5048d5b7fc5b1122c92`  
-		Last Modified: Tue, 01 Dec 2026 18:36:16 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:db5bc29a2d6d7e62aed18633ebc3ac7b205fbf0a0d0cb6e6e59e8d208deec44d`  
+		Last Modified: Tue, 08 Dec 2026 22:12:52 GMT  
+		Size: 1.3 KB (1280 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bedda4e8b6e81324f7e1231b14a9a2ea8e16297bc350d841d6e5833737c6aff6`  
-		Last Modified: Tue, 01 Dec 2026 18:36:44 GMT  
-		Size: 226.1 MB (226105590 bytes)  
+	-	`sha256:dfc8783c42354100c3a88edaae2c98bf1fa4c23abdecd918bd2480f49672553c`  
+		Last Modified: Tue, 08 Dec 2026 22:13:20 GMT  
+		Size: 226.1 MB (226092511 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ac5dde9367cc4a361dc1d581291d0e913ae414765bedac521a017f10dc81d9ea`  
-		Last Modified: Tue, 01 Dec 2026 18:36:16 GMT  
-		Size: 1.3 KB (1258 bytes)  
+	-	`sha256:82f03ac7aa579ee37a14712805720601d888e94aa90c53cdb1ad33da119e94af`  
+		Last Modified: Tue, 08 Dec 2026 22:12:52 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `julia:rc-windowsservercore` - windows version 10.0.20348.5873; amd64
+### `julia:rc-windowsservercore` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull julia@sha256:bd049bc4d81bced04e796d5a1e1ee8df8ed89d52d25acd38ca6bcc99808ffb6b
+$ docker pull julia@sha256:343a8459fbc019be086e91c50f5ca414d116c45576f0c199cb7ea955672740de
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2472146787 bytes)**  
+-	Total Size: **2.5 GB (2487351315 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89c61d7e045bf9bb65bd0e96a8d3d17df8e5266011e9fd86237bddd50285d8ec`
+-	Image ID: `sha256:72dc4bb8ff5e33b8edaafb00e2cb01c38655e52705d9967ebe50eb4c82fffd1b`
 -	Default Command: `["julia"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Tue, 01 Dec 2026 18:34:33 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:10:39 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 01 Dec 2026 18:34:35 GMT
+# Tue, 08 Dec 2026 22:10:41 GMT
 ENV JULIA_VERSION=1.14.0-beta2
-# Tue, 01 Dec 2026 18:34:36 GMT
+# Tue, 08 Dec 2026 22:10:43 GMT
 ENV JULIA_URL=https://julialang-s3.julialang.org/bin/winnt/x64/1.14/julia-1.14.0-beta2-win64.exe
-# Tue, 01 Dec 2026 18:34:38 GMT
+# Tue, 08 Dec 2026 22:10:44 GMT
 ENV JULIA_SHA256=edcd1f217b2adfd2d4002e9d8440cd64373ef13f198e66c716506a20a31956b7
-# Tue, 01 Dec 2026 18:38:08 GMT
+# Tue, 08 Dec 2026 22:12:51 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:JULIA_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $env:JULIA_URL -OutFile 'julia.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:JULIA_SHA256); 	if ((Get-FileHash julia.exe -Algorithm sha256).Hash -ne $env:JULIA_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -Wait -NoNewWindow 		-FilePath '.\julia.exe' 		-ArgumentList @( 			'/SILENT', 			'/DIR=C:\julia' 		); 		Write-Host 'Removing ...'; 	Remove-Item julia.exe -Force; 		Write-Host 'Updating PATH ...'; 	$env:PATH = 'C:\julia\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ("julia --version") ...'; 	julia --version; 		Write-Host 'Complete.'
-# Tue, 01 Dec 2026 18:38:08 GMT
+# Tue, 08 Dec 2026 22:12:52 GMT
 CMD ["julia"]
 ```
 
@@ -114,31 +114,31 @@ CMD ["julia"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f641301bdf4d4b18ce93ed9c550ed6f92fd6799faadcbdcd307057fcefc8878`  
-		Last Modified: Tue, 01 Dec 2026 18:38:15 GMT  
-		Size: 1.3 KB (1316 bytes)  
+	-	`sha256:f284ca22099d03fd49df0e7a8a956508f5196331a52bbc879e0752f8840a3dfc`  
+		Last Modified: Tue, 08 Dec 2026 22:13:10 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5af35eec23f15f639a6277bd3e56c1f18ee4eb3795023f86aac35881b0d66c3`  
-		Last Modified: Tue, 01 Dec 2026 18:38:13 GMT  
+	-	`sha256:752df5c1f63aebb8508108aa68d2f5b7f366fa5ebd478747da2af2705ef848c3`  
+		Last Modified: Tue, 08 Dec 2026 22:13:09 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:129e1300baf3e4d76c7dff3768d30be88446462821538a3cb12d2ea0acb52649`  
+		Last Modified: Tue, 08 Dec 2026 22:13:09 GMT  
+		Size: 1.3 KB (1287 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:cf2be15a6fc853ea613e2c6c739e6bbabccf65979dc43dce7996249ecab38e78`  
+		Last Modified: Tue, 08 Dec 2026 22:13:09 GMT  
+		Size: 1.3 KB (1318 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9b46945405576889a708baf54ac3b5a6dba149dbf0c6b85db9444a2ff4e53d40`  
+		Last Modified: Tue, 08 Dec 2026 22:13:34 GMT  
+		Size: 226.1 MB (226066698 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e5bc395e89bdfba2dd41cc5d4f68d7be5b5b2f033ab8ed5314cb38f979f04314`  
+		Last Modified: Tue, 08 Dec 2026 22:13:09 GMT  
 		Size: 1.3 KB (1327 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06972c7f1c7b30500a893ab3630315f058e59c0f71b4749564289059957ed0db`  
-		Last Modified: Tue, 01 Dec 2026 18:38:13 GMT  
-		Size: 1.3 KB (1331 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:72ef1a3d09766a759f4d8279d95796a2cab0b29e17b67e9166d6dfef1ac8c0be`  
-		Last Modified: Tue, 01 Dec 2026 18:38:13 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2754ed93bc312bae043d59f04ce59cee59bd461e6124fc692b9ab99be4a777aa`  
-		Last Modified: Tue, 01 Dec 2026 18:38:40 GMT  
-		Size: 226.0 MB (226049502 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:864426ad1290fd46baabbfcd10661c82384109a66cdeb2ca1ab7b30c9f860c3f`  
-		Last Modified: Tue, 01 Dec 2026 18:38:13 GMT  
-		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
