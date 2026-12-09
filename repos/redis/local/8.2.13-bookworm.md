@@ -1,17 +1,17 @@
-# `redis:8.2.12`
+# `redis:8.2.13`
 
 ## Docker Metadata
 
-- Image ID: `sha256:ed1df2dae8307327e283c5f722f1359fa5e6275eb83622b90359d89928ae94eb`
-- Created: `2026-12-04T20:41:14.202879958Z`
-- Virtual Size: ~ 138.31 Mb  
+- Image ID: `sha256:ee7cb468441d165253a10c515071c6b92494679097736b9e3aa364d6f6bc772d`
+- Created: `2026-12-08T18:18:35.56362447Z`
+- Virtual Size: ~ 138.32 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["redis-server"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `REDIS_VERSION=8.2.12`
+  - `REDIS_VERSION=8.2.13`
 
 ## `dpkg` (`.deb`-based packages)
 

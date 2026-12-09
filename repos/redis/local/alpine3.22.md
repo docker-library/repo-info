@@ -1,9 +1,9 @@
-# `redis:8.4.9-alpine`
+# `redis:8.4.10-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:7015b8fcc9c3464b241b4897f9ced427c65eab45229d95444bd95ac8fd86eeed`
-- Created: `2026-12-04T20:36:00.723555314Z`
+- Image ID: `sha256:14bcef5fba23936a5712b8719d31ed2f135ff2a62d7f245a0f223594aa37063e`
+- Created: `2026-12-08T18:09:44.707386044Z`
 - Virtual Size: ~ 102.79 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -11,7 +11,7 @@
 - Command: `["redis-server"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `REDIS_VERSION=8.4.9`
+  - `REDIS_VERSION=8.4.10`
 
 ## `apk` (`.apk`-based packages)
 
