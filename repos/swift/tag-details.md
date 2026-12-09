@@ -2274,69 +2274,69 @@ $ docker pull swift@sha256:0ce7c59a5c80580760c9eefb86cc31d6f482fee237dd1027ce6ca
 ## `swift:6.0-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:6105c54fff1486981c403312f23d230b4773c322b8948e0fe9fb2d743598c16b
+$ docker pull swift@sha256:646824e3efd886acc1441617b39280d78b30328894689317773a3d1870718c3e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.0-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:6f79c626a62449ff3343753e439fcd4f331c9f78eb2f335e233afc13133729f8
+$ docker pull swift@sha256:3217c472cabc16b0b1d52d99a37fa5290c419de98f0c3ef48c3287d2c1777d3e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 GB (5940561467 bytes)**  
+-	Total Size: **5.9 GB (5949857119 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:254e9e4e9301565d9650c4b86cb65a13a4b2abc0014d8f016b0a8c17ddeb1243`
+-	Image ID: `sha256:95d6c311d8ec7b440d443e8cec3c66cff5cb30864710b7f1d167b183a025432b`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Mon, 16 Nov 2026 20:12:30 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:29:04 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 16 Nov 2026 20:12:30 GMT
+# Tue, 08 Dec 2026 22:29:04 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Mon, 16 Nov 2026 20:12:31 GMT
+# Tue, 08 Dec 2026 22:29:05 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 16 Nov 2026 20:12:33 GMT
+# Tue, 08 Dec 2026 22:29:06 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Mon, 16 Nov 2026 20:12:33 GMT
+# Tue, 08 Dec 2026 22:29:06 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe
-# Mon, 16 Nov 2026 20:12:34 GMT
+# Tue, 08 Dec 2026 22:29:07 GMT
 ARG GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
-# Mon, 16 Nov 2026 20:13:22 GMT
+# Tue, 08 Dec 2026 22:29:56 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:22 GMT
+# Tue, 08 Dec 2026 22:29:57 GMT
 ARG PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe
-# Mon, 16 Nov 2026 20:13:23 GMT
+# Tue, 08 Dec 2026 22:29:57 GMT
 ARG PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D
-# Mon, 16 Nov 2026 20:13:53 GMT
+# Tue, 08 Dec 2026 22:30:28 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY39});                  Invoke-WebRequest -Uri ${env:PY39} -OutFile python-3.9.13-amd64.exe;            Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY39_SHA256});    $Hash = Get-FileHash python-3.9.13-amd64.exe -Algorithm sha256;                 if ($Hash.Hash -eq ${env:PY39_SHA256}) {                                          Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.9.13-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.9.13-amd64.exe;                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:53 GMT
+# Tue, 08 Dec 2026 22:30:28 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe
-# Mon, 16 Nov 2026 20:13:54 GMT
+# Tue, 08 Dec 2026 22:30:29 GMT
 ARG VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
-# Mon, 16 Nov 2026 20:23:17 GMT
+# Tue, 08 Dec 2026 22:40:06 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                         }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:23:17 GMT
+# Tue, 08 Dec 2026 22:40:07 GMT
 ARG SWIFT=https://download.swift.org/swift-6.0.3-release/windows10/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-windows10.exe
-# Mon, 16 Nov 2026 20:23:18 GMT
+# Tue, 08 Dec 2026 22:40:07 GMT
 ARG SWIFT_SHA256=AB205D83A38047882DB80E6A88C7D33B651F3BAC96D4515D7CBA5335F37999D3
-# Mon, 16 Nov 2026 20:26:20 GMT
+# Tue, 08 Dec 2026 22:42:56 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D SWIFT=https://download.swift.org/swift-6.0.3-release/windows10/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-windows10.exe SWIFT_SHA256=AB205D83A38047882DB80E6A88C7D33B651F3BAC96D4515D7CBA5335F37999D3 VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:26:21 GMT
+# Tue, 08 Dec 2026 22:42:57 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -2345,77 +2345,77 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6030efdac90c0140f41f9623cc1ebe683b5d96242062327c04c7ddec4fd3ad79`  
-		Last Modified: Mon, 16 Nov 2026 20:26:37 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:68711d61bcd45696733b40cf906b9e19b23267710ac93a7e3ea43a8d5fcecea2`  
+		Last Modified: Tue, 08 Dec 2026 22:43:14 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:83eea00f5cd505363bb35ff9e49e915fc610f48c3f4749961458494ea94fffd3`  
-		Last Modified: Mon, 16 Nov 2026 20:26:37 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4d95a5f86709bef4a546a7a7e8bf27ce616616077d8a9168a2f0175726742b76`  
-		Last Modified: Mon, 16 Nov 2026 20:26:36 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:35efd2875ab7b46487f0b126a0333540efe5f07b0af01d1b3fc4442d773aa69c`  
-		Last Modified: Mon, 16 Nov 2026 20:26:35 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f50d5b8d1004911a9d18d26aedd2a686c51ca2d6df6bfc95dbca88b657efc602`  
-		Last Modified: Mon, 16 Nov 2026 20:26:34 GMT  
-		Size: 1.3 KB (1311 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a822ff10d554a43e3ac218e2538555898fdc95fb25f69c40e580974637dc2304`  
-		Last Modified: Mon, 16 Nov 2026 20:26:32 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5a2893f0b8ba73f30fc6496c6d680d4cda402667d157a7b8b09c36cfb0579c9d`  
-		Last Modified: Mon, 16 Nov 2026 20:27:11 GMT  
-		Size: 150.4 MB (150354332 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df2c8e25ab6023b86e8ff4216db705922468ec5aa2430827b60d8d3aca5f8789`  
-		Last Modified: Mon, 16 Nov 2026 20:26:30 GMT  
-		Size: 1.3 KB (1330 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:017848132a7542288fe7201c4e8a235b5680f55ca6dc88aebdf8aca6217b0810`  
-		Last Modified: Mon, 16 Nov 2026 20:26:30 GMT  
+	-	`sha256:d49a564e09b3321ddb984dc697ae436997f1cb98d670ee5b0f2e95f269e1ad74`  
+		Last Modified: Tue, 08 Dec 2026 22:43:14 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4299818e917de54473c0fdc67628a69efaefc1ef9a7de82b14961c960b86dca`  
-		Last Modified: Mon, 16 Nov 2026 20:26:33 GMT  
-		Size: 47.9 MB (47886418 bytes)  
+	-	`sha256:bb32d1e51906adf5c639f0d56c9f398815574bf58af4a12e3f84ac70c2f19e1d`  
+		Last Modified: Tue, 08 Dec 2026 22:43:13 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2568e1ff98ce7d0f156baea968863c19d02eace0f276baeadb3b0ed376280215`  
-		Last Modified: Mon, 16 Nov 2026 20:26:28 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:ce509a4e2bfb36e5c5e05bd7f019a930818a97c5eb2e9fb6e4864dcb7a1f9138`  
+		Last Modified: Tue, 08 Dec 2026 22:43:12 GMT  
+		Size: 1.3 KB (1339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c13b6371dee7d49694de73c2c8c58dbea6f63ecfb709838ba99fc51516ffbab3`  
-		Last Modified: Mon, 16 Nov 2026 20:26:28 GMT  
+	-	`sha256:789f9ab1388e02e993ee7e569a827de149fe5b06f722701e478a9917edc73205`  
+		Last Modified: Tue, 08 Dec 2026 22:43:11 GMT  
+		Size: 1.3 KB (1300 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e516af0251e62225d828097d625ee915f741086354a2f65f74729294c347a1d3`  
+		Last Modified: Tue, 08 Dec 2026 22:43:09 GMT  
+		Size: 1.3 KB (1312 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c9a2482307c4e68f4fe7600e337b934a18f2d80975e4a49d343e1793e4feb9ec`  
+		Last Modified: Tue, 08 Dec 2026 22:43:27 GMT  
+		Size: 150.4 MB (150363172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c2ff03689f87ac6077355f60b1aa7d0d876b0d7faaab1d4b8650e336e07ac461`  
+		Last Modified: Tue, 08 Dec 2026 22:43:07 GMT  
 		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06117ec0425b3f3b135ca8d80fd55fb3db0d60ee14204fa2508abdfe6d9cb48d`  
-		Last Modified: Mon, 16 Nov 2026 20:29:03 GMT  
-		Size: 1.7 GB (1722500755 bytes)  
+	-	`sha256:161c9c3e98a000e30dc697f3bc1a54e452afe7923e87f878788d52813a218f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:43:07 GMT  
+		Size: 1.3 KB (1296 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2143639e8c8697f3d1140e6ca97f0ada1e50d08a2f8a5af302004a64bf3e3255`  
-		Last Modified: Mon, 16 Nov 2026 20:26:27 GMT  
+	-	`sha256:fe3466c1a39bd2e6efcb50a5ca04a6faec8f19922f6f4f94a452ed46cc8bee52`  
+		Last Modified: Tue, 08 Dec 2026 22:43:11 GMT  
+		Size: 47.9 MB (47885773 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f04e1631f89ab10d43c229c348ea48f987bf3f5c9b7132d163f0b02df3a85662`  
+		Last Modified: Tue, 08 Dec 2026 22:43:05 GMT  
+		Size: 1.3 KB (1318 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83099ee08631b06cedd7fe46341da04b3cd2a3cab6ea089baca6d0ba05abb45e`  
+		Last Modified: Tue, 08 Dec 2026 22:43:05 GMT  
 		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:600adf0e1a1d393e3dcd1a75e7d9f476fded964ebf1a3f12770504060a0490db`  
-		Last Modified: Mon, 16 Nov 2026 20:26:27 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:b899eeba04c553fdfbfed7617111dbec9e7bedd7e66041b5355f36b72daafcfc`  
+		Last Modified: Tue, 08 Dec 2026 22:45:22 GMT  
+		Size: 1.7 GB (1722463503 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb74bd17b31411bb6c3cb93adb62cd7ff96350c52e946bd27b6fff834eb271c4`  
-		Last Modified: Mon, 16 Nov 2026 20:28:32 GMT  
-		Size: 1.8 GB (1773712195 bytes)  
+	-	`sha256:11a8c2b7267c80456e5f911584fe1fa94caf1fa5acb4f89bce2a4b47ad523fad`  
+		Last Modified: Tue, 08 Dec 2026 22:43:03 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d2febb4306891e3e0ce5acbcb78c43707e6ec52c9f30dfc02c27a494baac8add`  
-		Last Modified: Mon, 16 Nov 2026 20:26:27 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:0305bc9658214c44976c1efc8fe8f5ce5edb0a1b683a317f28e5eee73aecf5ed`  
+		Last Modified: Tue, 08 Dec 2026 22:43:04 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e89aab59e679a16cf7b95cc31cf4cf1d81ad2f71a0b1bda79ac840b7fe8833e6`  
+		Last Modified: Tue, 08 Dec 2026 22:45:12 GMT  
+		Size: 1.8 GB (1767849574 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c4c7f73f5d26e7419837bdea648ab4808ec7ed330690f3f681d8df941c26ab5e`  
+		Last Modified: Tue, 08 Dec 2026 22:43:03 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:6.0.3`
@@ -4528,69 +4528,69 @@ $ docker pull swift@sha256:0ce7c59a5c80580760c9eefb86cc31d6f482fee237dd1027ce6ca
 ## `swift:6.0.3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:6105c54fff1486981c403312f23d230b4773c322b8948e0fe9fb2d743598c16b
+$ docker pull swift@sha256:646824e3efd886acc1441617b39280d78b30328894689317773a3d1870718c3e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.0.3-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.0.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:6f79c626a62449ff3343753e439fcd4f331c9f78eb2f335e233afc13133729f8
+$ docker pull swift@sha256:3217c472cabc16b0b1d52d99a37fa5290c419de98f0c3ef48c3287d2c1777d3e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.9 GB (5940561467 bytes)**  
+-	Total Size: **5.9 GB (5949857119 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:254e9e4e9301565d9650c4b86cb65a13a4b2abc0014d8f016b0a8c17ddeb1243`
+-	Image ID: `sha256:95d6c311d8ec7b440d443e8cec3c66cff5cb30864710b7f1d167b183a025432b`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Mon, 16 Nov 2026 20:12:30 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:29:04 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 16 Nov 2026 20:12:30 GMT
+# Tue, 08 Dec 2026 22:29:04 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Mon, 16 Nov 2026 20:12:31 GMT
+# Tue, 08 Dec 2026 22:29:05 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 16 Nov 2026 20:12:33 GMT
+# Tue, 08 Dec 2026 22:29:06 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Mon, 16 Nov 2026 20:12:33 GMT
+# Tue, 08 Dec 2026 22:29:06 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe
-# Mon, 16 Nov 2026 20:12:34 GMT
+# Tue, 08 Dec 2026 22:29:07 GMT
 ARG GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
-# Mon, 16 Nov 2026 20:13:22 GMT
+# Tue, 08 Dec 2026 22:29:56 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:22 GMT
+# Tue, 08 Dec 2026 22:29:57 GMT
 ARG PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe
-# Mon, 16 Nov 2026 20:13:23 GMT
+# Tue, 08 Dec 2026 22:29:57 GMT
 ARG PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D
-# Mon, 16 Nov 2026 20:13:53 GMT
+# Tue, 08 Dec 2026 22:30:28 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY39});                  Invoke-WebRequest -Uri ${env:PY39} -OutFile python-3.9.13-amd64.exe;            Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY39_SHA256});    $Hash = Get-FileHash python-3.9.13-amd64.exe -Algorithm sha256;                 if ($Hash.Hash -eq ${env:PY39_SHA256}) {                                          Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.9.13-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.9.13-amd64.exe;                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:53 GMT
+# Tue, 08 Dec 2026 22:30:28 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe
-# Mon, 16 Nov 2026 20:13:54 GMT
+# Tue, 08 Dec 2026 22:30:29 GMT
 ARG VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
-# Mon, 16 Nov 2026 20:23:17 GMT
+# Tue, 08 Dec 2026 22:40:06 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                         }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:23:17 GMT
+# Tue, 08 Dec 2026 22:40:07 GMT
 ARG SWIFT=https://download.swift.org/swift-6.0.3-release/windows10/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-windows10.exe
-# Mon, 16 Nov 2026 20:23:18 GMT
+# Tue, 08 Dec 2026 22:40:07 GMT
 ARG SWIFT_SHA256=AB205D83A38047882DB80E6A88C7D33B651F3BAC96D4515D7CBA5335F37999D3
-# Mon, 16 Nov 2026 20:26:20 GMT
+# Tue, 08 Dec 2026 22:42:56 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D SWIFT=https://download.swift.org/swift-6.0.3-release/windows10/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-windows10.exe SWIFT_SHA256=AB205D83A38047882DB80E6A88C7D33B651F3BAC96D4515D7CBA5335F37999D3 VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:26:21 GMT
+# Tue, 08 Dec 2026 22:42:57 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -4599,77 +4599,77 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6030efdac90c0140f41f9623cc1ebe683b5d96242062327c04c7ddec4fd3ad79`  
-		Last Modified: Mon, 16 Nov 2026 20:26:37 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:68711d61bcd45696733b40cf906b9e19b23267710ac93a7e3ea43a8d5fcecea2`  
+		Last Modified: Tue, 08 Dec 2026 22:43:14 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:83eea00f5cd505363bb35ff9e49e915fc610f48c3f4749961458494ea94fffd3`  
-		Last Modified: Mon, 16 Nov 2026 20:26:37 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4d95a5f86709bef4a546a7a7e8bf27ce616616077d8a9168a2f0175726742b76`  
-		Last Modified: Mon, 16 Nov 2026 20:26:36 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:35efd2875ab7b46487f0b126a0333540efe5f07b0af01d1b3fc4442d773aa69c`  
-		Last Modified: Mon, 16 Nov 2026 20:26:35 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f50d5b8d1004911a9d18d26aedd2a686c51ca2d6df6bfc95dbca88b657efc602`  
-		Last Modified: Mon, 16 Nov 2026 20:26:34 GMT  
-		Size: 1.3 KB (1311 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a822ff10d554a43e3ac218e2538555898fdc95fb25f69c40e580974637dc2304`  
-		Last Modified: Mon, 16 Nov 2026 20:26:32 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5a2893f0b8ba73f30fc6496c6d680d4cda402667d157a7b8b09c36cfb0579c9d`  
-		Last Modified: Mon, 16 Nov 2026 20:27:11 GMT  
-		Size: 150.4 MB (150354332 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:df2c8e25ab6023b86e8ff4216db705922468ec5aa2430827b60d8d3aca5f8789`  
-		Last Modified: Mon, 16 Nov 2026 20:26:30 GMT  
-		Size: 1.3 KB (1330 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:017848132a7542288fe7201c4e8a235b5680f55ca6dc88aebdf8aca6217b0810`  
-		Last Modified: Mon, 16 Nov 2026 20:26:30 GMT  
+	-	`sha256:d49a564e09b3321ddb984dc697ae436997f1cb98d670ee5b0f2e95f269e1ad74`  
+		Last Modified: Tue, 08 Dec 2026 22:43:14 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4299818e917de54473c0fdc67628a69efaefc1ef9a7de82b14961c960b86dca`  
-		Last Modified: Mon, 16 Nov 2026 20:26:33 GMT  
-		Size: 47.9 MB (47886418 bytes)  
+	-	`sha256:bb32d1e51906adf5c639f0d56c9f398815574bf58af4a12e3f84ac70c2f19e1d`  
+		Last Modified: Tue, 08 Dec 2026 22:43:13 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2568e1ff98ce7d0f156baea968863c19d02eace0f276baeadb3b0ed376280215`  
-		Last Modified: Mon, 16 Nov 2026 20:26:28 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:ce509a4e2bfb36e5c5e05bd7f019a930818a97c5eb2e9fb6e4864dcb7a1f9138`  
+		Last Modified: Tue, 08 Dec 2026 22:43:12 GMT  
+		Size: 1.3 KB (1339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c13b6371dee7d49694de73c2c8c58dbea6f63ecfb709838ba99fc51516ffbab3`  
-		Last Modified: Mon, 16 Nov 2026 20:26:28 GMT  
+	-	`sha256:789f9ab1388e02e993ee7e569a827de149fe5b06f722701e478a9917edc73205`  
+		Last Modified: Tue, 08 Dec 2026 22:43:11 GMT  
+		Size: 1.3 KB (1300 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e516af0251e62225d828097d625ee915f741086354a2f65f74729294c347a1d3`  
+		Last Modified: Tue, 08 Dec 2026 22:43:09 GMT  
+		Size: 1.3 KB (1312 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c9a2482307c4e68f4fe7600e337b934a18f2d80975e4a49d343e1793e4feb9ec`  
+		Last Modified: Tue, 08 Dec 2026 22:43:27 GMT  
+		Size: 150.4 MB (150363172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c2ff03689f87ac6077355f60b1aa7d0d876b0d7faaab1d4b8650e336e07ac461`  
+		Last Modified: Tue, 08 Dec 2026 22:43:07 GMT  
 		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06117ec0425b3f3b135ca8d80fd55fb3db0d60ee14204fa2508abdfe6d9cb48d`  
-		Last Modified: Mon, 16 Nov 2026 20:29:03 GMT  
-		Size: 1.7 GB (1722500755 bytes)  
+	-	`sha256:161c9c3e98a000e30dc697f3bc1a54e452afe7923e87f878788d52813a218f2b`  
+		Last Modified: Tue, 08 Dec 2026 22:43:07 GMT  
+		Size: 1.3 KB (1296 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2143639e8c8697f3d1140e6ca97f0ada1e50d08a2f8a5af302004a64bf3e3255`  
-		Last Modified: Mon, 16 Nov 2026 20:26:27 GMT  
+	-	`sha256:fe3466c1a39bd2e6efcb50a5ca04a6faec8f19922f6f4f94a452ed46cc8bee52`  
+		Last Modified: Tue, 08 Dec 2026 22:43:11 GMT  
+		Size: 47.9 MB (47885773 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f04e1631f89ab10d43c229c348ea48f987bf3f5c9b7132d163f0b02df3a85662`  
+		Last Modified: Tue, 08 Dec 2026 22:43:05 GMT  
+		Size: 1.3 KB (1318 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83099ee08631b06cedd7fe46341da04b3cd2a3cab6ea089baca6d0ba05abb45e`  
+		Last Modified: Tue, 08 Dec 2026 22:43:05 GMT  
 		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:600adf0e1a1d393e3dcd1a75e7d9f476fded964ebf1a3f12770504060a0490db`  
-		Last Modified: Mon, 16 Nov 2026 20:26:27 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:b899eeba04c553fdfbfed7617111dbec9e7bedd7e66041b5355f36b72daafcfc`  
+		Last Modified: Tue, 08 Dec 2026 22:45:22 GMT  
+		Size: 1.7 GB (1722463503 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb74bd17b31411bb6c3cb93adb62cd7ff96350c52e946bd27b6fff834eb271c4`  
-		Last Modified: Mon, 16 Nov 2026 20:28:32 GMT  
-		Size: 1.8 GB (1773712195 bytes)  
+	-	`sha256:11a8c2b7267c80456e5f911584fe1fa94caf1fa5acb4f89bce2a4b47ad523fad`  
+		Last Modified: Tue, 08 Dec 2026 22:43:03 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d2febb4306891e3e0ce5acbcb78c43707e6ec52c9f30dfc02c27a494baac8add`  
-		Last Modified: Mon, 16 Nov 2026 20:26:27 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:0305bc9658214c44976c1efc8fe8f5ce5edb0a1b683a317f28e5eee73aecf5ed`  
+		Last Modified: Tue, 08 Dec 2026 22:43:04 GMT  
+		Size: 1.3 KB (1317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e89aab59e679a16cf7b95cc31cf4cf1d81ad2f71a0b1bda79ac840b7fe8833e6`  
+		Last Modified: Tue, 08 Dec 2026 22:45:12 GMT  
+		Size: 1.8 GB (1767849574 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c4c7f73f5d26e7419837bdea648ab4808ec7ed330690f3f681d8df941c26ab5e`  
+		Last Modified: Tue, 08 Dec 2026 22:43:03 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:6.1`
@@ -6782,69 +6782,69 @@ $ docker pull swift@sha256:50c92be898eae56fd45d54b74ed1cd8530ca931f9f1ebeb437496
 ## `swift:6.1-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:ba6cecef80f3d0d253b9ebde08df24cf27bea96f8bdb09af519bb64806b351b9
+$ docker pull swift@sha256:3458b1444add833464316218a54fcc86cc3706f636bd80d91b0b48013f0f0fb6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.1-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.1-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:266b4bbef49138760b63c98e82d8a3016ec2ba57a672b22010d7f8878ca3dd08
+$ docker pull swift@sha256:54454b50c94e0d0e8d8b3a355e7914dc53b10d2bb22c341aebcd9ea73dfe3d8a
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.0 GB (6025442105 bytes)**  
+-	Total Size: **6.0 GB (6040900738 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:884d1908aba9da535e259fdb3ea29d2eeb63e33b6d44fae752e98a63829c614c`
+-	Image ID: `sha256:ffdea1e0909bd0aab1f23709c430940483596cefc7069871e95b25b53f5b7217`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Mon, 16 Nov 2026 20:11:58 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:28:56 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 16 Nov 2026 20:11:58 GMT
+# Tue, 08 Dec 2026 22:28:57 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Mon, 16 Nov 2026 20:11:59 GMT
+# Tue, 08 Dec 2026 22:28:57 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 16 Nov 2026 20:11:59 GMT
+# Tue, 08 Dec 2026 22:28:58 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Mon, 16 Nov 2026 20:12:00 GMT
+# Tue, 08 Dec 2026 22:28:59 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe
-# Mon, 16 Nov 2026 20:12:00 GMT
+# Tue, 08 Dec 2026 22:28:59 GMT
 ARG GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
-# Mon, 16 Nov 2026 20:12:54 GMT
+# Tue, 08 Dec 2026 22:29:51 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:12:54 GMT
+# Tue, 08 Dec 2026 22:29:52 GMT
 ARG PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe
-# Mon, 16 Nov 2026 20:12:55 GMT
+# Tue, 08 Dec 2026 22:29:53 GMT
 ARG PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D
-# Mon, 16 Nov 2026 20:13:29 GMT
+# Tue, 08 Dec 2026 22:30:26 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY39});                  Invoke-WebRequest -Uri ${env:PY39} -OutFile python-3.9.13-amd64.exe;            Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY39_SHA256});    $Hash = Get-FileHash python-3.9.13-amd64.exe -Algorithm sha256;                 if ($Hash.Hash -eq ${env:PY39_SHA256}) {                                          Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.9.13-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.9.13-amd64.exe;                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:29 GMT
+# Tue, 08 Dec 2026 22:30:26 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe
-# Mon, 16 Nov 2026 20:13:30 GMT
+# Tue, 08 Dec 2026 22:30:27 GMT
 ARG VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
-# Mon, 16 Nov 2026 20:23:05 GMT
+# Tue, 08 Dec 2026 22:39:50 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:23:06 GMT
+# Tue, 08 Dec 2026 22:39:51 GMT
 ARG SWIFT=https://download.swift.org/swift-6.1.3-release/windows10/swift-6.1.3-RELEASE/swift-6.1.3-RELEASE-windows10.exe
-# Mon, 16 Nov 2026 20:23:06 GMT
+# Tue, 08 Dec 2026 22:39:52 GMT
 ARG SWIFT_SHA256=E298FB5EED208E94E02C365772B31976462439446A9C9CD6499309B8BA50D999
-# Mon, 16 Nov 2026 20:26:07 GMT
+# Tue, 08 Dec 2026 22:42:36 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D SWIFT=https://download.swift.org/swift-6.1.3-release/windows10/swift-6.1.3-RELEASE/swift-6.1.3-RELEASE-windows10.exe SWIFT_SHA256=E298FB5EED208E94E02C365772B31976462439446A9C9CD6499309B8BA50D999 VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:26:08 GMT
+# Tue, 08 Dec 2026 22:42:37 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -6853,77 +6853,77 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c61f46068712aa9a68fbb6b957b0fefcd6a944d24ce962e250c9624d7812112`  
-		Last Modified: Mon, 16 Nov 2026 20:26:28 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:7e989b3cb0d8fb9ead5e7000ad94840c569dc6f88370bb4c0707d22368d7577c`  
+		Last Modified: Tue, 08 Dec 2026 22:42:56 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:355ea1694a93c0ebc7e1bc03c6893c9db92b0492352a4c68f14c563500a6dac1`  
-		Last Modified: Mon, 16 Nov 2026 20:26:26 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:25dcc24ce3d6fbc93bafec71ada645b59382cdeaead2438dbfdfab07b3034511`  
+		Last Modified: Tue, 08 Dec 2026 22:42:54 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bebcd650ef2a488ded2b61b122077eca2e632679e992fe8cc082e07597f4f38`  
-		Last Modified: Mon, 16 Nov 2026 20:26:24 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:760d2756e98e1d409e9c3be9d0c200217b090c64519531054cdb4d008dc9cc79`  
+		Last Modified: Tue, 08 Dec 2026 22:42:52 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1a1b357973f09295b4716fb1048fd13c30adbc866739a18c262680634a5a5506`  
-		Last Modified: Mon, 16 Nov 2026 20:26:23 GMT  
-		Size: 1.3 KB (1318 bytes)  
+	-	`sha256:c42eafe3821399afbd62590509a3719b46218fa5e38ed85dbeec09f4f118012c`  
+		Last Modified: Tue, 08 Dec 2026 22:42:50 GMT  
+		Size: 1.3 KB (1313 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a8191a0465f327e48d0a4b9ad635aa80cd77668167d838a413f83352ee8465e`  
-		Last Modified: Mon, 16 Nov 2026 20:26:21 GMT  
+	-	`sha256:3f44f2922d116ed509b4584cbf015d6ab8f2e288c8a4017a56c9cba57ac27ced`  
+		Last Modified: Tue, 08 Dec 2026 22:42:49 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5b6809609312865f816c3b7e468ccc805b8cef02135db839eb108c47ce3f6f11`  
+		Last Modified: Tue, 08 Dec 2026 22:42:47 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:456ad522e31059b065e4dc0e8280ae2cc6b7942a38e1fc0d918c201386ec0b62`  
-		Last Modified: Mon, 16 Nov 2026 20:26:19 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:7772d37bf1e690c2ecdb2d37c378008d933936cfe1d60017bd902f962b50b5f1`  
+		Last Modified: Tue, 08 Dec 2026 22:43:55 GMT  
+		Size: 150.4 MB (150362488 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:27165151faee8121ef33fb0f21fce2b8bcef66d504c2688dcff01720ec6d96af`  
-		Last Modified: Mon, 16 Nov 2026 20:27:11 GMT  
-		Size: 150.4 MB (150363777 bytes)  
+	-	`sha256:63cab036a2a7db6905a1b1f39298a74b4d712d876cdf71f3902d909843df3524`  
+		Last Modified: Tue, 08 Dec 2026 22:42:45 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8b2f01d777ab241b67e61411de9c51156843b394a60f1d688fd34098215fee04`  
-		Last Modified: Mon, 16 Nov 2026 20:26:18 GMT  
-		Size: 1.3 KB (1332 bytes)  
+	-	`sha256:13977e3f2429c8792cb976b6240b982e4ad98a77d5b6b26de25a744ea05c3953`  
+		Last Modified: Tue, 08 Dec 2026 22:42:45 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fcdb8b06dfdb28fa4a95e05d4f469a1733535614d42b0aee5160db8538b0d20`  
-		Last Modified: Mon, 16 Nov 2026 20:26:18 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:9012a3ac0b98620a86e72fdd28cc3aeeead82da5a25610eb61c5b7ecfe6d89bd`  
+		Last Modified: Tue, 08 Dec 2026 22:42:57 GMT  
+		Size: 47.9 MB (47886752 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:07dc73d6fcf1cc1fbee5ef55905bd6dc1b04eb0779017085160eb64135f5f4d0`  
-		Last Modified: Mon, 16 Nov 2026 20:26:31 GMT  
-		Size: 47.9 MB (47888131 bytes)  
+	-	`sha256:b1388a248e014d32a09f4afedebb2590c693a930ae4909a237a5b0017c75af87`  
+		Last Modified: Tue, 08 Dec 2026 22:42:43 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06fbc6d73432fe16db5896afc1aeb484c612b63845291b63608b7a83763cf94c`  
-		Last Modified: Mon, 16 Nov 2026 20:26:16 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:3a9025152a3128f192689876bda270bb944448300471b9126618c11d2a7d4f5e`  
+		Last Modified: Tue, 08 Dec 2026 22:42:43 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:53d386a450bcac83c3c88da6fe2fbf662eb7f881f2b34a6c333ff2a32b27d3aa`  
-		Last Modified: Mon, 16 Nov 2026 20:26:16 GMT  
-		Size: 1.3 KB (1299 bytes)  
+	-	`sha256:1e5418e2d12a7e34938790edb907175f88f271ee09567ccaab405df82550251e`  
+		Last Modified: Tue, 08 Dec 2026 22:45:47 GMT  
+		Size: 1.7 GB (1722722498 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1f330171720c6f4842b421f4ba37cbdf21c539dfac327055398c038d00add280`  
-		Last Modified: Mon, 16 Nov 2026 20:29:23 GMT  
-		Size: 1.7 GB (1722457494 bytes)  
+	-	`sha256:f2498c41b71776507b573875a050ccfa55f2e07bef3929a87cb15d5b151b0b73`  
+		Last Modified: Tue, 08 Dec 2026 22:42:41 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2200c6302a6ca6ec552e2d42fa3d6c51ea0f458a634f1d51a5ae3b3165c6ccdf`  
-		Last Modified: Mon, 16 Nov 2026 20:26:14 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:32df044ee69f2842464bc18321c73c33bad55369c0df3ad8e54a3862f2f87874`  
+		Last Modified: Tue, 08 Dec 2026 22:42:41 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:51b2fd190115daf12db26a38a6daaa6ebf9955f34d224d47df939bb761716405`  
-		Last Modified: Mon, 16 Nov 2026 20:26:14 GMT  
-		Size: 1.3 KB (1318 bytes)  
+	-	`sha256:ce0c225256bc0c21c2e7ce761c0e3832cc8092df8f1883d8bb80aec5d42ced04`  
+		Last Modified: Tue, 08 Dec 2026 22:44:58 GMT  
+		Size: 1.9 GB (1858633995 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b3a7f3c0fc90735d71923b49084a621e5c042d087df4d299a40df97d823b1213`  
-		Last Modified: Mon, 16 Nov 2026 20:28:37 GMT  
-		Size: 1.9 GB (1858624994 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee564f97c9cbfaae6588b87cc2a543ba2c61470d1c13443e52b79391d510c46b`  
-		Last Modified: Mon, 16 Nov 2026 20:26:14 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:a42e39ddf2a2dafd1b1a6912b62a498a7c181048414de3fe9c9e4fcbfbbdc474`  
+		Last Modified: Tue, 08 Dec 2026 22:42:41 GMT  
+		Size: 1.3 KB (1304 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:6.1.3`
@@ -9036,69 +9036,69 @@ $ docker pull swift@sha256:50c92be898eae56fd45d54b74ed1cd8530ca931f9f1ebeb437496
 ## `swift:6.1.3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:ba6cecef80f3d0d253b9ebde08df24cf27bea96f8bdb09af519bb64806b351b9
+$ docker pull swift@sha256:3458b1444add833464316218a54fcc86cc3706f636bd80d91b0b48013f0f0fb6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.1.3-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.1.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:266b4bbef49138760b63c98e82d8a3016ec2ba57a672b22010d7f8878ca3dd08
+$ docker pull swift@sha256:54454b50c94e0d0e8d8b3a355e7914dc53b10d2bb22c341aebcd9ea73dfe3d8a
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.0 GB (6025442105 bytes)**  
+-	Total Size: **6.0 GB (6040900738 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:884d1908aba9da535e259fdb3ea29d2eeb63e33b6d44fae752e98a63829c614c`
+-	Image ID: `sha256:ffdea1e0909bd0aab1f23709c430940483596cefc7069871e95b25b53f5b7217`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Mon, 16 Nov 2026 20:11:58 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:28:56 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 16 Nov 2026 20:11:58 GMT
+# Tue, 08 Dec 2026 22:28:57 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Mon, 16 Nov 2026 20:11:59 GMT
+# Tue, 08 Dec 2026 22:28:57 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 16 Nov 2026 20:11:59 GMT
+# Tue, 08 Dec 2026 22:28:58 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Mon, 16 Nov 2026 20:12:00 GMT
+# Tue, 08 Dec 2026 22:28:59 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe
-# Mon, 16 Nov 2026 20:12:00 GMT
+# Tue, 08 Dec 2026 22:28:59 GMT
 ARG GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
-# Mon, 16 Nov 2026 20:12:54 GMT
+# Tue, 08 Dec 2026 22:29:51 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:12:54 GMT
+# Tue, 08 Dec 2026 22:29:52 GMT
 ARG PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe
-# Mon, 16 Nov 2026 20:12:55 GMT
+# Tue, 08 Dec 2026 22:29:53 GMT
 ARG PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D
-# Mon, 16 Nov 2026 20:13:29 GMT
+# Tue, 08 Dec 2026 22:30:26 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY39});                  Invoke-WebRequest -Uri ${env:PY39} -OutFile python-3.9.13-amd64.exe;            Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY39_SHA256});    $Hash = Get-FileHash python-3.9.13-amd64.exe -Algorithm sha256;                 if ($Hash.Hash -eq ${env:PY39_SHA256}) {                                          Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.9.13-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.9.13-amd64.exe;                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:29 GMT
+# Tue, 08 Dec 2026 22:30:26 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe
-# Mon, 16 Nov 2026 20:13:30 GMT
+# Tue, 08 Dec 2026 22:30:27 GMT
 ARG VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
-# Mon, 16 Nov 2026 20:23:05 GMT
+# Tue, 08 Dec 2026 22:39:50 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:23:06 GMT
+# Tue, 08 Dec 2026 22:39:51 GMT
 ARG SWIFT=https://download.swift.org/swift-6.1.3-release/windows10/swift-6.1.3-RELEASE/swift-6.1.3-RELEASE-windows10.exe
-# Mon, 16 Nov 2026 20:23:06 GMT
+# Tue, 08 Dec 2026 22:39:52 GMT
 ARG SWIFT_SHA256=E298FB5EED208E94E02C365772B31976462439446A9C9CD6499309B8BA50D999
-# Mon, 16 Nov 2026 20:26:07 GMT
+# Tue, 08 Dec 2026 22:42:36 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY39=https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe PY39_SHA256=FB3D0466F3754752CA7FD839A09FFE53375FF2C981279FD4BC23A005458F7F5D SWIFT=https://download.swift.org/swift-6.1.3-release/windows10/swift-6.1.3-RELEASE/swift-6.1.3-RELEASE-windows10.exe SWIFT_SHA256=E298FB5EED208E94E02C365772B31976462439446A9C9CD6499309B8BA50D999 VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:26:08 GMT
+# Tue, 08 Dec 2026 22:42:37 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -9107,77 +9107,77 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c61f46068712aa9a68fbb6b957b0fefcd6a944d24ce962e250c9624d7812112`  
-		Last Modified: Mon, 16 Nov 2026 20:26:28 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:7e989b3cb0d8fb9ead5e7000ad94840c569dc6f88370bb4c0707d22368d7577c`  
+		Last Modified: Tue, 08 Dec 2026 22:42:56 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:355ea1694a93c0ebc7e1bc03c6893c9db92b0492352a4c68f14c563500a6dac1`  
-		Last Modified: Mon, 16 Nov 2026 20:26:26 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:25dcc24ce3d6fbc93bafec71ada645b59382cdeaead2438dbfdfab07b3034511`  
+		Last Modified: Tue, 08 Dec 2026 22:42:54 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bebcd650ef2a488ded2b61b122077eca2e632679e992fe8cc082e07597f4f38`  
-		Last Modified: Mon, 16 Nov 2026 20:26:24 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:760d2756e98e1d409e9c3be9d0c200217b090c64519531054cdb4d008dc9cc79`  
+		Last Modified: Tue, 08 Dec 2026 22:42:52 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1a1b357973f09295b4716fb1048fd13c30adbc866739a18c262680634a5a5506`  
-		Last Modified: Mon, 16 Nov 2026 20:26:23 GMT  
-		Size: 1.3 KB (1318 bytes)  
+	-	`sha256:c42eafe3821399afbd62590509a3719b46218fa5e38ed85dbeec09f4f118012c`  
+		Last Modified: Tue, 08 Dec 2026 22:42:50 GMT  
+		Size: 1.3 KB (1313 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a8191a0465f327e48d0a4b9ad635aa80cd77668167d838a413f83352ee8465e`  
-		Last Modified: Mon, 16 Nov 2026 20:26:21 GMT  
+	-	`sha256:3f44f2922d116ed509b4584cbf015d6ab8f2e288c8a4017a56c9cba57ac27ced`  
+		Last Modified: Tue, 08 Dec 2026 22:42:49 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5b6809609312865f816c3b7e468ccc805b8cef02135db839eb108c47ce3f6f11`  
+		Last Modified: Tue, 08 Dec 2026 22:42:47 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:456ad522e31059b065e4dc0e8280ae2cc6b7942a38e1fc0d918c201386ec0b62`  
-		Last Modified: Mon, 16 Nov 2026 20:26:19 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:7772d37bf1e690c2ecdb2d37c378008d933936cfe1d60017bd902f962b50b5f1`  
+		Last Modified: Tue, 08 Dec 2026 22:43:55 GMT  
+		Size: 150.4 MB (150362488 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:27165151faee8121ef33fb0f21fce2b8bcef66d504c2688dcff01720ec6d96af`  
-		Last Modified: Mon, 16 Nov 2026 20:27:11 GMT  
-		Size: 150.4 MB (150363777 bytes)  
+	-	`sha256:63cab036a2a7db6905a1b1f39298a74b4d712d876cdf71f3902d909843df3524`  
+		Last Modified: Tue, 08 Dec 2026 22:42:45 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8b2f01d777ab241b67e61411de9c51156843b394a60f1d688fd34098215fee04`  
-		Last Modified: Mon, 16 Nov 2026 20:26:18 GMT  
-		Size: 1.3 KB (1332 bytes)  
+	-	`sha256:13977e3f2429c8792cb976b6240b982e4ad98a77d5b6b26de25a744ea05c3953`  
+		Last Modified: Tue, 08 Dec 2026 22:42:45 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9fcdb8b06dfdb28fa4a95e05d4f469a1733535614d42b0aee5160db8538b0d20`  
-		Last Modified: Mon, 16 Nov 2026 20:26:18 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:9012a3ac0b98620a86e72fdd28cc3aeeead82da5a25610eb61c5b7ecfe6d89bd`  
+		Last Modified: Tue, 08 Dec 2026 22:42:57 GMT  
+		Size: 47.9 MB (47886752 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:07dc73d6fcf1cc1fbee5ef55905bd6dc1b04eb0779017085160eb64135f5f4d0`  
-		Last Modified: Mon, 16 Nov 2026 20:26:31 GMT  
-		Size: 47.9 MB (47888131 bytes)  
+	-	`sha256:b1388a248e014d32a09f4afedebb2590c693a930ae4909a237a5b0017c75af87`  
+		Last Modified: Tue, 08 Dec 2026 22:42:43 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:06fbc6d73432fe16db5896afc1aeb484c612b63845291b63608b7a83763cf94c`  
-		Last Modified: Mon, 16 Nov 2026 20:26:16 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:3a9025152a3128f192689876bda270bb944448300471b9126618c11d2a7d4f5e`  
+		Last Modified: Tue, 08 Dec 2026 22:42:43 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:53d386a450bcac83c3c88da6fe2fbf662eb7f881f2b34a6c333ff2a32b27d3aa`  
-		Last Modified: Mon, 16 Nov 2026 20:26:16 GMT  
-		Size: 1.3 KB (1299 bytes)  
+	-	`sha256:1e5418e2d12a7e34938790edb907175f88f271ee09567ccaab405df82550251e`  
+		Last Modified: Tue, 08 Dec 2026 22:45:47 GMT  
+		Size: 1.7 GB (1722722498 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1f330171720c6f4842b421f4ba37cbdf21c539dfac327055398c038d00add280`  
-		Last Modified: Mon, 16 Nov 2026 20:29:23 GMT  
-		Size: 1.7 GB (1722457494 bytes)  
+	-	`sha256:f2498c41b71776507b573875a050ccfa55f2e07bef3929a87cb15d5b151b0b73`  
+		Last Modified: Tue, 08 Dec 2026 22:42:41 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2200c6302a6ca6ec552e2d42fa3d6c51ea0f458a634f1d51a5ae3b3165c6ccdf`  
-		Last Modified: Mon, 16 Nov 2026 20:26:14 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:32df044ee69f2842464bc18321c73c33bad55369c0df3ad8e54a3862f2f87874`  
+		Last Modified: Tue, 08 Dec 2026 22:42:41 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:51b2fd190115daf12db26a38a6daaa6ebf9955f34d224d47df939bb761716405`  
-		Last Modified: Mon, 16 Nov 2026 20:26:14 GMT  
-		Size: 1.3 KB (1318 bytes)  
+	-	`sha256:ce0c225256bc0c21c2e7ce761c0e3832cc8092df8f1883d8bb80aec5d42ced04`  
+		Last Modified: Tue, 08 Dec 2026 22:44:58 GMT  
+		Size: 1.9 GB (1858633995 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b3a7f3c0fc90735d71923b49084a621e5c042d087df4d299a40df97d823b1213`  
-		Last Modified: Mon, 16 Nov 2026 20:28:37 GMT  
-		Size: 1.9 GB (1858624994 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ee564f97c9cbfaae6588b87cc2a543ba2c61470d1c13443e52b79391d510c46b`  
-		Last Modified: Mon, 16 Nov 2026 20:26:14 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:a42e39ddf2a2dafd1b1a6912b62a498a7c181048414de3fe9c9e4fcbfbbdc474`  
+		Last Modified: Tue, 08 Dec 2026 22:42:41 GMT  
+		Size: 1.3 KB (1304 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:6.2`
@@ -11455,69 +11455,69 @@ $ docker pull swift@sha256:8b95ce3777775f234ea5c733da4cc13f925b307e3e31c1986131c
 ## `swift:6.2-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:2b1e301fb0a3008d272c0d3697749db244d139ee1342ae6093bb7a50a14527c8
+$ docker pull swift@sha256:7a3e25dbd597a12a5ac2e13bc773809df76bcc26b79f34deed6e75a7a9213a5c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.2-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.2-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:52cf33744f9d69b5aa7b92c0028886480647882370ee1fa25cfbfd9e226494a9
+$ docker pull swift@sha256:f0a4986005cfb3954e61899ac94eca331f3d32052bbf75a06b18ad8da69b8f98
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 GB (6685600779 bytes)**  
+-	Total Size: **6.7 GB (6701031110 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5769277e68e3ff9d22d6403ea79fa38df326ac9d9b90fefb96249b499a7f176`
+-	Image ID: `sha256:459077cb453d0a9c8c5947e753e26ea66a68b6a933830e52452301a8375fde75`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Mon, 16 Nov 2026 20:11:53 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:28:48 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 16 Nov 2026 20:11:53 GMT
+# Tue, 08 Dec 2026 22:28:49 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Mon, 16 Nov 2026 20:11:54 GMT
+# Tue, 08 Dec 2026 22:28:49 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 16 Nov 2026 20:11:54 GMT
+# Tue, 08 Dec 2026 22:28:50 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Mon, 16 Nov 2026 20:11:54 GMT
+# Tue, 08 Dec 2026 22:28:51 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe
-# Mon, 16 Nov 2026 20:11:55 GMT
+# Tue, 08 Dec 2026 22:28:51 GMT
 ARG GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
-# Mon, 16 Nov 2026 20:12:44 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:12:45 GMT
+# Tue, 08 Dec 2026 22:29:45 GMT
 ARG PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
-# Mon, 16 Nov 2026 20:12:46 GMT
+# Tue, 08 Dec 2026 22:29:46 GMT
 ARG PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
-# Mon, 16 Nov 2026 20:13:19 GMT
+# Tue, 08 Dec 2026 22:30:21 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY310});                 Invoke-WebRequest -Uri ${env:PY310} -OutFile python-3.10.11-amd64.exe;          Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY310_SHA256});    $Hash = Get-FileHash python-3.10.11-amd64.exe -Algorithm sha256;                if ($Hash.Hash -eq ${env:PY310_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.10.11-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.10.11-amd64.exe;                                    Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:20 GMT
+# Tue, 08 Dec 2026 22:30:22 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe
-# Mon, 16 Nov 2026 20:13:20 GMT
+# Tue, 08 Dec 2026 22:30:23 GMT
 ARG VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
-# Mon, 16 Nov 2026 20:22:57 GMT
+# Tue, 08 Dec 2026 22:40:08 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:22:58 GMT
+# Tue, 08 Dec 2026 22:40:09 GMT
 ARG SWIFT=https://download.swift.org/swift-6.2.4-release/windows10/swift-6.2.4-RELEASE/swift-6.2.4-RELEASE-windows10.exe
-# Mon, 16 Nov 2026 20:22:59 GMT
+# Tue, 08 Dec 2026 22:40:09 GMT
 ARG SWIFT_SHA256=222501D4A0EF6EC3B2F08B3E0055140BB3A5136527542239BB925F979689F4AD
-# Mon, 16 Nov 2026 20:26:50 GMT
+# Tue, 08 Dec 2026 22:44:15 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B SWIFT=https://download.swift.org/swift-6.2.4-release/windows10/swift-6.2.4-RELEASE/swift-6.2.4-RELEASE-windows10.exe SWIFT_SHA256=222501D4A0EF6EC3B2F08B3E0055140BB3A5136527542239BB925F979689F4AD VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:26:51 GMT
+# Tue, 08 Dec 2026 22:44:15 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -11526,77 +11526,77 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fa6742a57bb89f7ea79f1768e3ab8bed84b93fd92724b0f4f423535bb5402a3f`  
-		Last Modified: Mon, 16 Nov 2026 20:27:19 GMT  
+	-	`sha256:eea90f82335767f27d9385667cefb2990298b164c9450d1c539dc75d6d8075b9`  
+		Last Modified: Tue, 08 Dec 2026 22:44:32 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1f0f25ab86de4171efb7e8350da1e943b09d8aa0b3553751f8b638d2b054dc7a`  
+		Last Modified: Tue, 08 Dec 2026 22:44:31 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2f1d12fa09829c7d5f10a15febd91d363f749c94bf99663597040e9031b2629a`  
+		Last Modified: Tue, 08 Dec 2026 22:44:29 GMT  
+		Size: 1.3 KB (1328 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ef09b2b9320e1e9218b143c99176e11e5c6c7fda49d24e657de09c567efd8d12`  
+		Last Modified: Tue, 08 Dec 2026 22:44:28 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:464c789442b23f07761e6115d4a6ff5febb6239197a19afb725d9b8a5ba6713d`  
+		Last Modified: Tue, 08 Dec 2026 22:44:26 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bebb2b32690bac4ee342ef05317314226fba8390a11984d9472a780644dac60`  
-		Last Modified: Mon, 16 Nov 2026 20:27:18 GMT  
-		Size: 1.3 KB (1318 bytes)  
+	-	`sha256:e05d0e6541d545bea594f4456fb31b4cd0e6583b2888f89ff437a709c654594f`  
+		Last Modified: Tue, 08 Dec 2026 22:44:24 GMT  
+		Size: 1.3 KB (1334 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40dd7ad68a225251fb03d108df6be02a1686f143cfedcb3bc3b9b0628bdf4c7b`  
-		Last Modified: Mon, 16 Nov 2026 20:27:16 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:7230710021b2cc2714b74657b39fb1dcf9314d5a51c1578223dabcd57c010d17`  
+		Last Modified: Tue, 08 Dec 2026 22:45:36 GMT  
+		Size: 150.4 MB (150365294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ba3436207362fba68615327ef89552b59ac2c74b6ceb9157ffe0843820b5d936`  
-		Last Modified: Mon, 16 Nov 2026 20:27:14 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:d00e70032cee39acc1a897e6f0da682ffb38225aa485e0fa18b77b4dc143f866`  
+		Last Modified: Tue, 08 Dec 2026 22:44:23 GMT  
+		Size: 1.3 KB (1311 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7591e2e53ae890bacfbdd72a25bc5cdd5709e17f2c1009cf5902fb7d4c37f50e`  
-		Last Modified: Mon, 16 Nov 2026 20:27:13 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:1b261fe87a95356645b2925ff7b94fbeb6af9b80f404e70886e04962bdb9f4cc`  
+		Last Modified: Tue, 08 Dec 2026 22:44:23 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e941fd614d78a4e7e3ddcee3ef61a766f0c0b09d1a49377bdc34bd10d1c3a9f`  
-		Last Modified: Mon, 16 Nov 2026 20:27:11 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:d17c6507a2ae2bd81f2fc473c2568b656f1b035670e528dbe29a8a0536dc6598`  
+		Last Modified: Tue, 08 Dec 2026 22:44:38 GMT  
+		Size: 46.2 MB (46244021 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b98e564e61f0e08e6bb5b288c77ef81f65d5c03733044307ef7a0fd8c7b3fedb`  
-		Last Modified: Mon, 16 Nov 2026 20:28:47 GMT  
-		Size: 150.4 MB (150363524 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8303c98f9e8c88693aa2af6a7f40212b2b9f140bed49b245b559b1a1cefb3c90`  
-		Last Modified: Mon, 16 Nov 2026 20:27:09 GMT  
-		Size: 1.3 KB (1336 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:efb2ce8bbc74a5eaac16f11575d2e415588c49a5bcc54167d248f2b78bbc5766`  
-		Last Modified: Mon, 16 Nov 2026 20:27:09 GMT  
-		Size: 1.3 KB (1274 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b98aeaa3af30bbcea3840fbdecc5ae0d9f26c068eb23129573db763c368ec762`  
-		Last Modified: Mon, 16 Nov 2026 20:27:29 GMT  
-		Size: 46.2 MB (46244351 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d3a3fe92b95bdb4e5bf576d33985bd4dbe725234dae6880aa1f301d73ddfd119`  
-		Last Modified: Mon, 16 Nov 2026 20:27:08 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2fcd55b1fc2150b6b01ceeba8d648a70063d5b39117b537fa6fd249e5993c978`  
-		Last Modified: Mon, 16 Nov 2026 20:27:08 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7131d4dba37c967698a63894e8ea6e2a1a51f6f616c3eed456bf5bfc60efc351`  
-		Last Modified: Mon, 16 Nov 2026 20:30:32 GMT  
-		Size: 1.7 GB (1721920638 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:431596179ce1824b23f8ed78066c91e66d0920e4313ff43fa20871194aece944`  
-		Last Modified: Mon, 16 Nov 2026 20:27:06 GMT  
+	-	`sha256:ed0fd988547978e16651128e573803297ad3d5c9f0dc2e05fd30fdc03a2f1fb6`  
+		Last Modified: Tue, 08 Dec 2026 22:44:21 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:70bed30cb2fb04b143d041c67731e49d21c334b7774e285d1d8745e9556de5d3`  
-		Last Modified: Mon, 16 Nov 2026 20:27:06 GMT  
-		Size: 1.3 KB (1327 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d512f5ccf2c2db7ea49bf20b82922eca8f948cafe0827ac60f8c6458462a99ad`  
-		Last Modified: Mon, 16 Nov 2026 20:30:10 GMT  
-		Size: 2.5 GB (2520964590 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4024a77101ca6cd185c765495bb9b857621e576241e1c65e24857ad1335761df`  
-		Last Modified: Mon, 16 Nov 2026 20:27:06 GMT  
+	-	`sha256:0747904dd7d013b1b8041887d36dae7d015d9bdfc92873dc8b8c2573928d6fdf`  
+		Last Modified: Tue, 08 Dec 2026 22:44:21 GMT  
 		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ea868b0fd353c39347f4280fbbf81b7bcac5e66a5aa4cbc4dba5f93a577ca630`  
+		Last Modified: Tue, 08 Dec 2026 22:48:57 GMT  
+		Size: 1.7 GB (1722109683 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83c2013f8042ddfb74f752090ea2cb3f3507954ca4d5dc1bb8d95d84343044df`  
+		Last Modified: Tue, 08 Dec 2026 22:44:19 GMT  
+		Size: 1.3 KB (1314 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a77371b0c798bd9f5c814365de0d255a8bc3ea28125105a0a81af56aa172cfdf`  
+		Last Modified: Tue, 08 Dec 2026 22:44:19 GMT  
+		Size: 1.3 KB (1291 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3e0c829e5fb8a42786050492eb94f0061db1f853b89d3975831b6d1908cf9136`  
+		Last Modified: Tue, 08 Dec 2026 22:47:33 GMT  
+		Size: 2.5 GB (2521016979 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1dd2f25458dbd18784f1bd0c1d5d888b19a83073503eed2702e565ddc40c91a2`  
+		Last Modified: Tue, 08 Dec 2026 22:44:19 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:6.2.4`
@@ -13874,69 +13874,69 @@ $ docker pull swift@sha256:8b95ce3777775f234ea5c733da4cc13f925b307e3e31c1986131c
 ## `swift:6.2.4-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:2b1e301fb0a3008d272c0d3697749db244d139ee1342ae6093bb7a50a14527c8
+$ docker pull swift@sha256:7a3e25dbd597a12a5ac2e13bc773809df76bcc26b79f34deed6e75a7a9213a5c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.2.4-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.2.4-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:52cf33744f9d69b5aa7b92c0028886480647882370ee1fa25cfbfd9e226494a9
+$ docker pull swift@sha256:f0a4986005cfb3954e61899ac94eca331f3d32052bbf75a06b18ad8da69b8f98
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 GB (6685600779 bytes)**  
+-	Total Size: **6.7 GB (6701031110 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5769277e68e3ff9d22d6403ea79fa38df326ac9d9b90fefb96249b499a7f176`
+-	Image ID: `sha256:459077cb453d0a9c8c5947e753e26ea66a68b6a933830e52452301a8375fde75`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Mon, 16 Nov 2026 20:11:53 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:28:48 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 16 Nov 2026 20:11:53 GMT
+# Tue, 08 Dec 2026 22:28:49 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Mon, 16 Nov 2026 20:11:54 GMT
+# Tue, 08 Dec 2026 22:28:49 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 16 Nov 2026 20:11:54 GMT
+# Tue, 08 Dec 2026 22:28:50 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Mon, 16 Nov 2026 20:11:54 GMT
+# Tue, 08 Dec 2026 22:28:51 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe
-# Mon, 16 Nov 2026 20:11:55 GMT
+# Tue, 08 Dec 2026 22:28:51 GMT
 ARG GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
-# Mon, 16 Nov 2026 20:12:44 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:12:45 GMT
+# Tue, 08 Dec 2026 22:29:45 GMT
 ARG PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
-# Mon, 16 Nov 2026 20:12:46 GMT
+# Tue, 08 Dec 2026 22:29:46 GMT
 ARG PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
-# Mon, 16 Nov 2026 20:13:19 GMT
+# Tue, 08 Dec 2026 22:30:21 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY310});                 Invoke-WebRequest -Uri ${env:PY310} -OutFile python-3.10.11-amd64.exe;          Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY310_SHA256});    $Hash = Get-FileHash python-3.10.11-amd64.exe -Algorithm sha256;                if ($Hash.Hash -eq ${env:PY310_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.10.11-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.10.11-amd64.exe;                                    Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:20 GMT
+# Tue, 08 Dec 2026 22:30:22 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe
-# Mon, 16 Nov 2026 20:13:20 GMT
+# Tue, 08 Dec 2026 22:30:23 GMT
 ARG VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
-# Mon, 16 Nov 2026 20:22:57 GMT
+# Tue, 08 Dec 2026 22:40:08 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:22:58 GMT
+# Tue, 08 Dec 2026 22:40:09 GMT
 ARG SWIFT=https://download.swift.org/swift-6.2.4-release/windows10/swift-6.2.4-RELEASE/swift-6.2.4-RELEASE-windows10.exe
-# Mon, 16 Nov 2026 20:22:59 GMT
+# Tue, 08 Dec 2026 22:40:09 GMT
 ARG SWIFT_SHA256=222501D4A0EF6EC3B2F08B3E0055140BB3A5136527542239BB925F979689F4AD
-# Mon, 16 Nov 2026 20:26:50 GMT
+# Tue, 08 Dec 2026 22:44:15 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B SWIFT=https://download.swift.org/swift-6.2.4-release/windows10/swift-6.2.4-RELEASE/swift-6.2.4-RELEASE-windows10.exe SWIFT_SHA256=222501D4A0EF6EC3B2F08B3E0055140BB3A5136527542239BB925F979689F4AD VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:26:51 GMT
+# Tue, 08 Dec 2026 22:44:15 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -13945,77 +13945,77 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fa6742a57bb89f7ea79f1768e3ab8bed84b93fd92724b0f4f423535bb5402a3f`  
-		Last Modified: Mon, 16 Nov 2026 20:27:19 GMT  
+	-	`sha256:eea90f82335767f27d9385667cefb2990298b164c9450d1c539dc75d6d8075b9`  
+		Last Modified: Tue, 08 Dec 2026 22:44:32 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1f0f25ab86de4171efb7e8350da1e943b09d8aa0b3553751f8b638d2b054dc7a`  
+		Last Modified: Tue, 08 Dec 2026 22:44:31 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2f1d12fa09829c7d5f10a15febd91d363f749c94bf99663597040e9031b2629a`  
+		Last Modified: Tue, 08 Dec 2026 22:44:29 GMT  
+		Size: 1.3 KB (1328 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ef09b2b9320e1e9218b143c99176e11e5c6c7fda49d24e657de09c567efd8d12`  
+		Last Modified: Tue, 08 Dec 2026 22:44:28 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:464c789442b23f07761e6115d4a6ff5febb6239197a19afb725d9b8a5ba6713d`  
+		Last Modified: Tue, 08 Dec 2026 22:44:26 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3bebb2b32690bac4ee342ef05317314226fba8390a11984d9472a780644dac60`  
-		Last Modified: Mon, 16 Nov 2026 20:27:18 GMT  
-		Size: 1.3 KB (1318 bytes)  
+	-	`sha256:e05d0e6541d545bea594f4456fb31b4cd0e6583b2888f89ff437a709c654594f`  
+		Last Modified: Tue, 08 Dec 2026 22:44:24 GMT  
+		Size: 1.3 KB (1334 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40dd7ad68a225251fb03d108df6be02a1686f143cfedcb3bc3b9b0628bdf4c7b`  
-		Last Modified: Mon, 16 Nov 2026 20:27:16 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:7230710021b2cc2714b74657b39fb1dcf9314d5a51c1578223dabcd57c010d17`  
+		Last Modified: Tue, 08 Dec 2026 22:45:36 GMT  
+		Size: 150.4 MB (150365294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ba3436207362fba68615327ef89552b59ac2c74b6ceb9157ffe0843820b5d936`  
-		Last Modified: Mon, 16 Nov 2026 20:27:14 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:d00e70032cee39acc1a897e6f0da682ffb38225aa485e0fa18b77b4dc143f866`  
+		Last Modified: Tue, 08 Dec 2026 22:44:23 GMT  
+		Size: 1.3 KB (1311 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7591e2e53ae890bacfbdd72a25bc5cdd5709e17f2c1009cf5902fb7d4c37f50e`  
-		Last Modified: Mon, 16 Nov 2026 20:27:13 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:1b261fe87a95356645b2925ff7b94fbeb6af9b80f404e70886e04962bdb9f4cc`  
+		Last Modified: Tue, 08 Dec 2026 22:44:23 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2e941fd614d78a4e7e3ddcee3ef61a766f0c0b09d1a49377bdc34bd10d1c3a9f`  
-		Last Modified: Mon, 16 Nov 2026 20:27:11 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:d17c6507a2ae2bd81f2fc473c2568b656f1b035670e528dbe29a8a0536dc6598`  
+		Last Modified: Tue, 08 Dec 2026 22:44:38 GMT  
+		Size: 46.2 MB (46244021 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b98e564e61f0e08e6bb5b288c77ef81f65d5c03733044307ef7a0fd8c7b3fedb`  
-		Last Modified: Mon, 16 Nov 2026 20:28:47 GMT  
-		Size: 150.4 MB (150363524 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8303c98f9e8c88693aa2af6a7f40212b2b9f140bed49b245b559b1a1cefb3c90`  
-		Last Modified: Mon, 16 Nov 2026 20:27:09 GMT  
-		Size: 1.3 KB (1336 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:efb2ce8bbc74a5eaac16f11575d2e415588c49a5bcc54167d248f2b78bbc5766`  
-		Last Modified: Mon, 16 Nov 2026 20:27:09 GMT  
-		Size: 1.3 KB (1274 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b98aeaa3af30bbcea3840fbdecc5ae0d9f26c068eb23129573db763c368ec762`  
-		Last Modified: Mon, 16 Nov 2026 20:27:29 GMT  
-		Size: 46.2 MB (46244351 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d3a3fe92b95bdb4e5bf576d33985bd4dbe725234dae6880aa1f301d73ddfd119`  
-		Last Modified: Mon, 16 Nov 2026 20:27:08 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2fcd55b1fc2150b6b01ceeba8d648a70063d5b39117b537fa6fd249e5993c978`  
-		Last Modified: Mon, 16 Nov 2026 20:27:08 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7131d4dba37c967698a63894e8ea6e2a1a51f6f616c3eed456bf5bfc60efc351`  
-		Last Modified: Mon, 16 Nov 2026 20:30:32 GMT  
-		Size: 1.7 GB (1721920638 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:431596179ce1824b23f8ed78066c91e66d0920e4313ff43fa20871194aece944`  
-		Last Modified: Mon, 16 Nov 2026 20:27:06 GMT  
+	-	`sha256:ed0fd988547978e16651128e573803297ad3d5c9f0dc2e05fd30fdc03a2f1fb6`  
+		Last Modified: Tue, 08 Dec 2026 22:44:21 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:70bed30cb2fb04b143d041c67731e49d21c334b7774e285d1d8745e9556de5d3`  
-		Last Modified: Mon, 16 Nov 2026 20:27:06 GMT  
-		Size: 1.3 KB (1327 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d512f5ccf2c2db7ea49bf20b82922eca8f948cafe0827ac60f8c6458462a99ad`  
-		Last Modified: Mon, 16 Nov 2026 20:30:10 GMT  
-		Size: 2.5 GB (2520964590 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4024a77101ca6cd185c765495bb9b857621e576241e1c65e24857ad1335761df`  
-		Last Modified: Mon, 16 Nov 2026 20:27:06 GMT  
+	-	`sha256:0747904dd7d013b1b8041887d36dae7d015d9bdfc92873dc8b8c2573928d6fdf`  
+		Last Modified: Tue, 08 Dec 2026 22:44:21 GMT  
 		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ea868b0fd353c39347f4280fbbf81b7bcac5e66a5aa4cbc4dba5f93a577ca630`  
+		Last Modified: Tue, 08 Dec 2026 22:48:57 GMT  
+		Size: 1.7 GB (1722109683 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83c2013f8042ddfb74f752090ea2cb3f3507954ca4d5dc1bb8d95d84343044df`  
+		Last Modified: Tue, 08 Dec 2026 22:44:19 GMT  
+		Size: 1.3 KB (1314 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a77371b0c798bd9f5c814365de0d255a8bc3ea28125105a0a81af56aa172cfdf`  
+		Last Modified: Tue, 08 Dec 2026 22:44:19 GMT  
+		Size: 1.3 KB (1291 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3e0c829e5fb8a42786050492eb94f0061db1f853b89d3975831b6d1908cf9136`  
+		Last Modified: Tue, 08 Dec 2026 22:47:33 GMT  
+		Size: 2.5 GB (2521016979 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1dd2f25458dbd18784f1bd0c1d5d888b19a83073503eed2702e565ddc40c91a2`  
+		Last Modified: Tue, 08 Dec 2026 22:44:19 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:6.3`
@@ -16659,69 +16659,69 @@ $ docker pull swift@sha256:aef9a25d7cb1615c29fef43ebf0f4a3e06461096119a114a29872
 ## `swift:6.3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:55ee7c5a9c3aed202647c6889d0cbfb84f80fe9a62415d66bbfe48a9898ccb0d
+$ docker pull swift@sha256:4b7aab2b7de1f6ee8b25fda6a5ef1e8d789c690a72103ef90572ac878288e304
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.3-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:ab657082c10ca531c950f036af52bdc88c9c5e913a411dc729cc74ddb3ecaa5a
+$ docker pull swift@sha256:ee3be0559714a8fd43df326489aada1122be76b9438e3d7321f5e99a897dcf91
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 GB (7238965936 bytes)**  
+-	Total Size: **7.3 GB (7254460569 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:932ff95085d1e02a5c39c15d4ecd1d63919e7314553fd3c3c6f2734d4d96cb1a`
+-	Image ID: `sha256:ca4c884e43ef9e91d9ffb4c32619dad94bcedf4988218e39cc560b8b77ac6726`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Mon, 16 Nov 2026 20:11:51 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:29:04 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 16 Nov 2026 20:11:51 GMT
+# Tue, 08 Dec 2026 22:29:04 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Mon, 16 Nov 2026 20:11:52 GMT
+# Tue, 08 Dec 2026 22:29:05 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 16 Nov 2026 20:11:52 GMT
+# Tue, 08 Dec 2026 22:29:06 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Mon, 16 Nov 2026 20:11:53 GMT
+# Tue, 08 Dec 2026 22:29:06 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe
-# Mon, 16 Nov 2026 20:11:54 GMT
+# Tue, 08 Dec 2026 22:29:07 GMT
 ARG GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
-# Mon, 16 Nov 2026 20:12:43 GMT
+# Tue, 08 Dec 2026 22:29:56 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:12:44 GMT
+# Tue, 08 Dec 2026 22:53:32 GMT
 ARG PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
-# Mon, 16 Nov 2026 20:12:45 GMT
+# Tue, 08 Dec 2026 22:53:33 GMT
 ARG PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
-# Mon, 16 Nov 2026 20:13:19 GMT
+# Tue, 08 Dec 2026 22:54:04 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY310});                 Invoke-WebRequest -Uri ${env:PY310} -OutFile python-3.10.11-amd64.exe;          Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY310_SHA256});    $Hash = Get-FileHash python-3.10.11-amd64.exe -Algorithm sha256;                if ($Hash.Hash -eq ${env:PY310_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.10.11-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.10.11-amd64.exe;                                    Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:19 GMT
+# Tue, 08 Dec 2026 22:54:05 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe
-# Mon, 16 Nov 2026 20:13:20 GMT
+# Tue, 08 Dec 2026 22:54:06 GMT
 ARG VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
-# Mon, 16 Nov 2026 20:22:52 GMT
+# Tue, 08 Dec 2026 23:03:15 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:22:53 GMT
+# Tue, 08 Dec 2026 23:03:16 GMT
 ARG SWIFT=https://download.swift.org/swift-6.3.3-release/windows10/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-windows10.exe
-# Mon, 16 Nov 2026 20:22:53 GMT
+# Tue, 08 Dec 2026 23:03:16 GMT
 ARG SWIFT_SHA256=235626548F249CD516D3D4D90EEE980DCCAD46F3822DAC1F8E3119B0FEDE94B7
-# Mon, 16 Nov 2026 20:27:25 GMT
+# Tue, 08 Dec 2026 23:07:44 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B SWIFT=https://download.swift.org/swift-6.3.3-release/windows10/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-windows10.exe SWIFT_SHA256=235626548F249CD516D3D4D90EEE980DCCAD46F3822DAC1F8E3119B0FEDE94B7 VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:27:26 GMT
+# Tue, 08 Dec 2026 23:07:44 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -16730,77 +16730,77 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cea8538816efeee13eb36f0abd51079cd044e209295e78d25877f7aa4c139df4`  
-		Last Modified: Mon, 16 Nov 2026 20:27:54 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:17a5ed1df4756828dea9d7e2be7103f1867d5eb2cc68e386a988e90f4a151780`  
-		Last Modified: Mon, 16 Nov 2026 20:27:52 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4efd3df6b4f21317052918af75f15c77f10678ce3cee7fce991d984a34f27e89`  
-		Last Modified: Mon, 16 Nov 2026 20:27:50 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:574e40de26c899c38d61b5ff351e6cfa0f1e14a658ad21b356c478961e1365e3`  
-		Last Modified: Mon, 16 Nov 2026 20:27:49 GMT  
-		Size: 1.3 KB (1288 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:51cea3f7400eceeeecb3be25bf994924d94bd4e9d651866ddb1afe0c7eab4580`  
-		Last Modified: Mon, 16 Nov 2026 20:27:47 GMT  
-		Size: 1.3 KB (1334 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:52fdf950ba656ff390f4e93b44579abeaa7f14b3215544cec2307a3fd83e1524`  
-		Last Modified: Mon, 16 Nov 2026 20:27:45 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95c80cf8d84804394fdbbd9a591aad591ec0c884865a320c008dd8f2d08ae5d2`  
-		Last Modified: Mon, 16 Nov 2026 20:28:59 GMT  
-		Size: 150.4 MB (150363382 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f4b27add5ec6c9ef75c31c781a7fdb4d84de7bdcb9247426712d8ca8fab8a29`  
-		Last Modified: Mon, 16 Nov 2026 20:27:43 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b65faac4ce02d184bea0fa65fe97c205119d666cb3ab0c985663052c58c7e296`  
-		Last Modified: Mon, 16 Nov 2026 20:27:43 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2275798b613bf4dc3418d23a086fbea47dc7944bf03572b0dd78ce18575211a5`  
-		Last Modified: Mon, 16 Nov 2026 20:27:52 GMT  
-		Size: 46.2 MB (46244704 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:330e482b2dee7f01d49702942adc34f16c3a143045e244ee2304beb8643aadf2`  
-		Last Modified: Mon, 16 Nov 2026 20:27:42 GMT  
-		Size: 1.3 KB (1345 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:33213d24caea95744b6d1a35148a685acd774e0b228ab4539efc3b5065052b5e`  
-		Last Modified: Mon, 16 Nov 2026 20:27:42 GMT  
+	-	`sha256:68711d61bcd45696733b40cf906b9e19b23267710ac93a7e3ea43a8d5fcecea2`  
+		Last Modified: Tue, 08 Dec 2026 22:43:14 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:44dde65639ca79c29180018421c22363f59d275eb96a6292a00608431f911ac2`  
-		Last Modified: Mon, 16 Nov 2026 20:30:37 GMT  
-		Size: 1.7 GB (1721914017 bytes)  
+	-	`sha256:d49a564e09b3321ddb984dc697ae436997f1cb98d670ee5b0f2e95f269e1ad74`  
+		Last Modified: Tue, 08 Dec 2026 22:43:14 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e764dc3faf8862ea856365d3a76364fb560a4373801ad1baf4eafea2592e07de`  
-		Last Modified: Mon, 16 Nov 2026 20:27:40 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:bb32d1e51906adf5c639f0d56c9f398815574bf58af4a12e3f84ac70c2f19e1d`  
+		Last Modified: Tue, 08 Dec 2026 22:43:13 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f43fc02c95156dbb0c0c044d80ca866fb16c22c9ca1dc441ec092ff1dc3a2008`  
-		Last Modified: Mon, 16 Nov 2026 20:27:40 GMT  
-		Size: 1.3 KB (1318 bytes)  
+	-	`sha256:ce509a4e2bfb36e5c5e05bd7f019a930818a97c5eb2e9fb6e4864dcb7a1f9138`  
+		Last Modified: Tue, 08 Dec 2026 22:43:12 GMT  
+		Size: 1.3 KB (1339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9268f6688c390954b2c589184e60af28bf307f5f9e44793238098fb8d72696d0`  
-		Last Modified: Mon, 16 Nov 2026 20:31:28 GMT  
-		Size: 3.1 GB (3074336033 bytes)  
+	-	`sha256:789f9ab1388e02e993ee7e569a827de149fe5b06f722701e478a9917edc73205`  
+		Last Modified: Tue, 08 Dec 2026 22:43:11 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:403b0331067ed7c40b341b4cab52a89c35ec2cc5aea6f3850e9b07af684978e1`  
-		Last Modified: Mon, 16 Nov 2026 20:27:40 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:e516af0251e62225d828097d625ee915f741086354a2f65f74729294c347a1d3`  
+		Last Modified: Tue, 08 Dec 2026 22:43:09 GMT  
+		Size: 1.3 KB (1312 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c9a2482307c4e68f4fe7600e337b934a18f2d80975e4a49d343e1793e4feb9ec`  
+		Last Modified: Tue, 08 Dec 2026 22:43:27 GMT  
+		Size: 150.4 MB (150363172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f252678d656aa7862d7c848f6c279a5ac1e230f3642ba5a3b1f738385886fb63`  
+		Last Modified: Tue, 08 Dec 2026 23:08:04 GMT  
+		Size: 1.3 KB (1297 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6139b903ab3f13136fed34bd85f9ebe2e9490b2fcbdb09298673b783985e7a2a`  
+		Last Modified: Tue, 08 Dec 2026 23:08:04 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:64ec6a7d4dde522964ae3ca3d50195e4469414b6d4de3253d399641bfd2bf625`  
+		Last Modified: Tue, 08 Dec 2026 23:08:08 GMT  
+		Size: 46.2 MB (46244069 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1f953438fc70ff7bcdd9f3edaa5819c95c560ae02d2c7c783d3680aa3222293`  
+		Last Modified: Tue, 08 Dec 2026 23:08:02 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:174b348b315100c7bee5a19b63a05bc55c8562348488298c0446252881904ed5`  
+		Last Modified: Tue, 08 Dec 2026 23:08:02 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d22e32d0f46836e91f946c1de07b68406ee460cbdd39a50c1ed0f20b0438bdad`  
+		Last Modified: Tue, 08 Dec 2026 23:10:32 GMT  
+		Size: 1.7 GB (1722190194 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c0ff11e9b025bf1d25325b7c1e9c0583b96cd839e0fe9814c52f488fd3ae1d27`  
+		Last Modified: Tue, 08 Dec 2026 23:08:01 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9320aebfe1f55686478c1a15ecd22be9e73879ab8814181acf7df1722be64869`  
+		Last Modified: Tue, 08 Dec 2026 23:08:01 GMT  
+		Size: 1.3 KB (1311 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7488da5d91dec72d41318fbcc3d9e0615c4b253e3073a644be4506110da8325a`  
+		Last Modified: Tue, 08 Dec 2026 23:11:38 GMT  
+		Size: 3.1 GB (3074368010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1ea1d2329b4ddba19df0d948a4c72da5a2cfd4826f35bf20e490d9dd305bcb02`  
+		Last Modified: Tue, 08 Dec 2026 23:08:01 GMT  
+		Size: 1.3 KB (1313 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:6.3.3`
@@ -19444,69 +19444,69 @@ $ docker pull swift@sha256:aef9a25d7cb1615c29fef43ebf0f4a3e06461096119a114a29872
 ## `swift:6.3.3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:55ee7c5a9c3aed202647c6889d0cbfb84f80fe9a62415d66bbfe48a9898ccb0d
+$ docker pull swift@sha256:4b7aab2b7de1f6ee8b25fda6a5ef1e8d789c690a72103ef90572ac878288e304
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.3.3-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.3.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:ab657082c10ca531c950f036af52bdc88c9c5e913a411dc729cc74ddb3ecaa5a
+$ docker pull swift@sha256:ee3be0559714a8fd43df326489aada1122be76b9438e3d7321f5e99a897dcf91
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 GB (7238965936 bytes)**  
+-	Total Size: **7.3 GB (7254460569 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:932ff95085d1e02a5c39c15d4ecd1d63919e7314553fd3c3c6f2734d4d96cb1a`
+-	Image ID: `sha256:ca4c884e43ef9e91d9ffb4c32619dad94bcedf4988218e39cc560b8b77ac6726`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Mon, 16 Nov 2026 20:11:51 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:29:04 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Mon, 16 Nov 2026 20:11:51 GMT
+# Tue, 08 Dec 2026 22:29:04 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Mon, 16 Nov 2026 20:11:52 GMT
+# Tue, 08 Dec 2026 22:29:05 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 16 Nov 2026 20:11:52 GMT
+# Tue, 08 Dec 2026 22:29:06 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Mon, 16 Nov 2026 20:11:53 GMT
+# Tue, 08 Dec 2026 22:29:06 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe
-# Mon, 16 Nov 2026 20:11:54 GMT
+# Tue, 08 Dec 2026 22:29:07 GMT
 ARG GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
-# Mon, 16 Nov 2026 20:12:43 GMT
+# Tue, 08 Dec 2026 22:29:56 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:12:44 GMT
+# Tue, 08 Dec 2026 22:53:32 GMT
 ARG PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
-# Mon, 16 Nov 2026 20:12:45 GMT
+# Tue, 08 Dec 2026 22:53:33 GMT
 ARG PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
-# Mon, 16 Nov 2026 20:13:19 GMT
+# Tue, 08 Dec 2026 22:54:04 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY310});                 Invoke-WebRequest -Uri ${env:PY310} -OutFile python-3.10.11-amd64.exe;          Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY310_SHA256});    $Hash = Get-FileHash python-3.10.11-amd64.exe -Algorithm sha256;                if ($Hash.Hash -eq ${env:PY310_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.10.11-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.10.11-amd64.exe;                                    Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:13:19 GMT
+# Tue, 08 Dec 2026 22:54:05 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe
-# Mon, 16 Nov 2026 20:13:20 GMT
+# Tue, 08 Dec 2026 22:54:06 GMT
 ARG VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
-# Mon, 16 Nov 2026 20:22:52 GMT
+# Tue, 08 Dec 2026 23:03:15 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:22:53 GMT
+# Tue, 08 Dec 2026 23:03:16 GMT
 ARG SWIFT=https://download.swift.org/swift-6.3.3-release/windows10/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-windows10.exe
-# Mon, 16 Nov 2026 20:22:53 GMT
+# Tue, 08 Dec 2026 23:03:16 GMT
 ARG SWIFT_SHA256=235626548F249CD516D3D4D90EEE980DCCAD46F3822DAC1F8E3119B0FEDE94B7
-# Mon, 16 Nov 2026 20:27:25 GMT
+# Tue, 08 Dec 2026 23:07:44 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-64-bit.exe GIT_SHA256=BD9B41641A258FD16D99BEECEC66132160331D685DFB4C714CEA2BCC78D63BDB PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B SWIFT=https://download.swift.org/swift-6.3.3-release/windows10/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-windows10.exe SWIFT_SHA256=235626548F249CD516D3D4D90EEE980DCCAD46F3822DAC1F8E3119B0FEDE94B7 VSB=https://download.visualstudio.microsoft.com/download/pr/5536698c-711c-4834-876f-2817d31a2ef2/c792bdb0fd46155de19955269cac85d52c4c63c23db2cf43d96b9390146f9390/vs_BuildTools.exe VSB_SHA256=C792BDB0FD46155DE19955269CAC85D52C4C63C23DB2CF43D96B9390146F9390
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Mon, 16 Nov 2026 20:27:26 GMT
+# Tue, 08 Dec 2026 23:07:44 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -19515,77 +19515,77 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cea8538816efeee13eb36f0abd51079cd044e209295e78d25877f7aa4c139df4`  
-		Last Modified: Mon, 16 Nov 2026 20:27:54 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:17a5ed1df4756828dea9d7e2be7103f1867d5eb2cc68e386a988e90f4a151780`  
-		Last Modified: Mon, 16 Nov 2026 20:27:52 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4efd3df6b4f21317052918af75f15c77f10678ce3cee7fce991d984a34f27e89`  
-		Last Modified: Mon, 16 Nov 2026 20:27:50 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:574e40de26c899c38d61b5ff351e6cfa0f1e14a658ad21b356c478961e1365e3`  
-		Last Modified: Mon, 16 Nov 2026 20:27:49 GMT  
-		Size: 1.3 KB (1288 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:51cea3f7400eceeeecb3be25bf994924d94bd4e9d651866ddb1afe0c7eab4580`  
-		Last Modified: Mon, 16 Nov 2026 20:27:47 GMT  
-		Size: 1.3 KB (1334 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:52fdf950ba656ff390f4e93b44579abeaa7f14b3215544cec2307a3fd83e1524`  
-		Last Modified: Mon, 16 Nov 2026 20:27:45 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95c80cf8d84804394fdbbd9a591aad591ec0c884865a320c008dd8f2d08ae5d2`  
-		Last Modified: Mon, 16 Nov 2026 20:28:59 GMT  
-		Size: 150.4 MB (150363382 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f4b27add5ec6c9ef75c31c781a7fdb4d84de7bdcb9247426712d8ca8fab8a29`  
-		Last Modified: Mon, 16 Nov 2026 20:27:43 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b65faac4ce02d184bea0fa65fe97c205119d666cb3ab0c985663052c58c7e296`  
-		Last Modified: Mon, 16 Nov 2026 20:27:43 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2275798b613bf4dc3418d23a086fbea47dc7944bf03572b0dd78ce18575211a5`  
-		Last Modified: Mon, 16 Nov 2026 20:27:52 GMT  
-		Size: 46.2 MB (46244704 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:330e482b2dee7f01d49702942adc34f16c3a143045e244ee2304beb8643aadf2`  
-		Last Modified: Mon, 16 Nov 2026 20:27:42 GMT  
-		Size: 1.3 KB (1345 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:33213d24caea95744b6d1a35148a685acd774e0b228ab4539efc3b5065052b5e`  
-		Last Modified: Mon, 16 Nov 2026 20:27:42 GMT  
+	-	`sha256:68711d61bcd45696733b40cf906b9e19b23267710ac93a7e3ea43a8d5fcecea2`  
+		Last Modified: Tue, 08 Dec 2026 22:43:14 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:44dde65639ca79c29180018421c22363f59d275eb96a6292a00608431f911ac2`  
-		Last Modified: Mon, 16 Nov 2026 20:30:37 GMT  
-		Size: 1.7 GB (1721914017 bytes)  
+	-	`sha256:d49a564e09b3321ddb984dc697ae436997f1cb98d670ee5b0f2e95f269e1ad74`  
+		Last Modified: Tue, 08 Dec 2026 22:43:14 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e764dc3faf8862ea856365d3a76364fb560a4373801ad1baf4eafea2592e07de`  
-		Last Modified: Mon, 16 Nov 2026 20:27:40 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:bb32d1e51906adf5c639f0d56c9f398815574bf58af4a12e3f84ac70c2f19e1d`  
+		Last Modified: Tue, 08 Dec 2026 22:43:13 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f43fc02c95156dbb0c0c044d80ca866fb16c22c9ca1dc441ec092ff1dc3a2008`  
-		Last Modified: Mon, 16 Nov 2026 20:27:40 GMT  
-		Size: 1.3 KB (1318 bytes)  
+	-	`sha256:ce509a4e2bfb36e5c5e05bd7f019a930818a97c5eb2e9fb6e4864dcb7a1f9138`  
+		Last Modified: Tue, 08 Dec 2026 22:43:12 GMT  
+		Size: 1.3 KB (1339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9268f6688c390954b2c589184e60af28bf307f5f9e44793238098fb8d72696d0`  
-		Last Modified: Mon, 16 Nov 2026 20:31:28 GMT  
-		Size: 3.1 GB (3074336033 bytes)  
+	-	`sha256:789f9ab1388e02e993ee7e569a827de149fe5b06f722701e478a9917edc73205`  
+		Last Modified: Tue, 08 Dec 2026 22:43:11 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:403b0331067ed7c40b341b4cab52a89c35ec2cc5aea6f3850e9b07af684978e1`  
-		Last Modified: Mon, 16 Nov 2026 20:27:40 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:e516af0251e62225d828097d625ee915f741086354a2f65f74729294c347a1d3`  
+		Last Modified: Tue, 08 Dec 2026 22:43:09 GMT  
+		Size: 1.3 KB (1312 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c9a2482307c4e68f4fe7600e337b934a18f2d80975e4a49d343e1793e4feb9ec`  
+		Last Modified: Tue, 08 Dec 2026 22:43:27 GMT  
+		Size: 150.4 MB (150363172 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f252678d656aa7862d7c848f6c279a5ac1e230f3642ba5a3b1f738385886fb63`  
+		Last Modified: Tue, 08 Dec 2026 23:08:04 GMT  
+		Size: 1.3 KB (1297 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6139b903ab3f13136fed34bd85f9ebe2e9490b2fcbdb09298673b783985e7a2a`  
+		Last Modified: Tue, 08 Dec 2026 23:08:04 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:64ec6a7d4dde522964ae3ca3d50195e4469414b6d4de3253d399641bfd2bf625`  
+		Last Modified: Tue, 08 Dec 2026 23:08:08 GMT  
+		Size: 46.2 MB (46244069 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1f953438fc70ff7bcdd9f3edaa5819c95c560ae02d2c7c783d3680aa3222293`  
+		Last Modified: Tue, 08 Dec 2026 23:08:02 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:174b348b315100c7bee5a19b63a05bc55c8562348488298c0446252881904ed5`  
+		Last Modified: Tue, 08 Dec 2026 23:08:02 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d22e32d0f46836e91f946c1de07b68406ee460cbdd39a50c1ed0f20b0438bdad`  
+		Last Modified: Tue, 08 Dec 2026 23:10:32 GMT  
+		Size: 1.7 GB (1722190194 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c0ff11e9b025bf1d25325b7c1e9c0583b96cd839e0fe9814c52f488fd3ae1d27`  
+		Last Modified: Tue, 08 Dec 2026 23:08:01 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9320aebfe1f55686478c1a15ecd22be9e73879ab8814181acf7df1722be64869`  
+		Last Modified: Tue, 08 Dec 2026 23:08:01 GMT  
+		Size: 1.3 KB (1311 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7488da5d91dec72d41318fbcc3d9e0615c4b253e3073a644be4506110da8325a`  
+		Last Modified: Tue, 08 Dec 2026 23:11:38 GMT  
+		Size: 3.1 GB (3074368010 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1ea1d2329b4ddba19df0d948a4c72da5a2cfd4826f35bf20e490d9dd305bcb02`  
+		Last Modified: Tue, 08 Dec 2026 23:08:01 GMT  
+		Size: 1.3 KB (1313 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:6.4`
@@ -23221,73 +23221,73 @@ $ docker pull swift@sha256:d823cd0d86a1b18ecf4f75ba831ed880af017ae8bad4adbae4f0d
 ## `swift:6.4-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:38f9375caf689e2f9c78abb93b421b3daf6ca477d39e9db96fbb9403d4137535
+$ docker pull swift@sha256:008e916ca80320ed47a49d77d17e174a79440bc37f251dab7a35ff33bf450bf4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.4-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.4-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:cb0765a694c95b26ad875b22a14b067ec1622e5af12afde4e759ba1f0b1ad30c
+$ docker pull swift@sha256:4918f75900115c9722b74dfdc1eade87443ad13977b7d80d0b3a4c4bc25eee03
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.6 GB (7621992441 bytes)**  
+-	Total Size: **7.6 GB (7637246903 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:76fd55716d8a303e08730d7236c1ef77f8f4b8ddb7f80eb30558aeddcaa09497`
+-	Image ID: `sha256:49841ab2017ec91422adb9e46888d95e94f1eee10c2c8b3cc3524ba4012223ba`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Fri, 20 Nov 2026 20:03:00 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:52:35 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Fri, 20 Nov 2026 20:03:04 GMT
+# Tue, 08 Dec 2026 22:52:35 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Fri, 20 Nov 2026 20:03:05 GMT
+# Tue, 08 Dec 2026 22:52:36 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Fri, 20 Nov 2026 20:03:06 GMT
+# Tue, 08 Dec 2026 22:52:36 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Fri, 20 Nov 2026 20:03:08 GMT
+# Tue, 08 Dec 2026 22:52:37 GMT
 ENV PYTHONUTF8=1
-# Fri, 20 Nov 2026 20:03:59 GMT
+# Tue, 08 Dec 2026 22:52:42 GMT
 RUN reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v "AllowDevelopmentWithoutDevLicense" /d "1"
-# Fri, 20 Nov 2026 20:04:00 GMT
+# Tue, 08 Dec 2026 22:52:42 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe
-# Fri, 20 Nov 2026 20:04:01 GMT
+# Tue, 08 Dec 2026 22:52:43 GMT
 ARG GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C
-# Fri, 20 Nov 2026 20:06:25 GMT
+# Tue, 08 Dec 2026 22:53:43 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:06:26 GMT
+# Tue, 08 Dec 2026 22:53:43 GMT
 ARG PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
-# Fri, 20 Nov 2026 20:06:27 GMT
+# Tue, 08 Dec 2026 22:53:44 GMT
 ARG PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
-# Fri, 20 Nov 2026 20:07:32 GMT
+# Tue, 08 Dec 2026 22:54:17 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY310});                 Invoke-WebRequest -Uri ${env:PY310} -OutFile python-3.10.11-amd64.exe;          Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY310_SHA256});    $Hash = Get-FileHash python-3.10.11-amd64.exe -Algorithm sha256;                if ($Hash.Hash -eq ${env:PY310_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.10.11-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.10.11-amd64.exe;                                    Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:07:32 GMT
+# Tue, 08 Dec 2026 22:54:18 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/ae7ac791-9759-4076-bba7-47ff510c57af/a783199025439d65f310bff041e278b966a6dbed8dbcd7fc96b55389f574ef41/vs_BuildTools.exe
-# Fri, 20 Nov 2026 20:07:33 GMT
+# Tue, 08 Dec 2026 22:54:18 GMT
 ARG VSB_SHA256=A783199025439D65F310BFF041E278B966A6DBED8DBCD7FC96B55389F574EF41
-# Fri, 20 Nov 2026 20:19:22 GMT
+# Tue, 08 Dec 2026 23:03:50 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B VSB=https://download.visualstudio.microsoft.com/download/pr/ae7ac791-9759-4076-bba7-47ff510c57af/a783199025439d65f310bff041e278b966a6dbed8dbcd7fc96b55389f574ef41/vs_BuildTools.exe VSB_SHA256=A783199025439D65F310BFF041E278B966A6DBED8DBCD7FC96B55389F574EF41
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:19:23 GMT
+# Tue, 08 Dec 2026 23:03:51 GMT
 ARG SWIFT=https://download.swift.org/swift-6.4.3-release/windows10/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-windows10.exe
-# Fri, 20 Nov 2026 20:19:24 GMT
+# Tue, 08 Dec 2026 23:03:52 GMT
 ARG SWIFT_SHA256=A4F1369833F77DE28DBAC998C8DEBE1C1D6044410DC6380238AE61A0D7CE5F77
-# Fri, 20 Nov 2026 20:24:18 GMT
+# Tue, 08 Dec 2026 23:08:51 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B SWIFT=https://download.swift.org/swift-6.4.3-release/windows10/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-windows10.exe SWIFT_SHA256=A4F1369833F77DE28DBAC998C8DEBE1C1D6044410DC6380238AE61A0D7CE5F77 VSB=https://download.visualstudio.microsoft.com/download/pr/ae7ac791-9759-4076-bba7-47ff510c57af/a783199025439d65f310bff041e278b966a6dbed8dbcd7fc96b55389f574ef41/vs_BuildTools.exe VSB_SHA256=A783199025439D65F310BFF041E278B966A6DBED8DBCD7FC96B55389F574EF41
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:24:18 GMT
+# Tue, 08 Dec 2026 23:08:52 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -23296,85 +23296,85 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f99684d41935f39fc82190d64b37f6e1c95fc1619e3ca958d9c7334bcf07e5a9`  
-		Last Modified: Fri, 20 Nov 2026 20:24:50 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:7ece54416a74819525845a0401e4937c74c65237b67b8d9c63f68f21de921219`  
+		Last Modified: Tue, 08 Dec 2026 23:09:20 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8448f4902d13c2c35dfc69d5fb812436046e3a8284afd943302ae17bfcb4ea37`  
-		Last Modified: Fri, 20 Nov 2026 20:24:48 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:2fe0cceefd41df18d80c84f96e157cb3aa08e1134124fe8fa1e8fe2e2bcb72d0`  
+		Last Modified: Tue, 08 Dec 2026 23:09:18 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2840bcad0d44d6196478672df130aae2bca0db23fc936daa074180f3a18ddebb`  
-		Last Modified: Fri, 20 Nov 2026 20:24:46 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:f3fee3769e07ee19fed8cb605b2c664e4aaf14f80a4cff9cc92f44f4358b663d`  
+		Last Modified: Tue, 08 Dec 2026 23:09:16 GMT  
+		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c52badbb3160646d151a0d837c73f3ed067d0db88f486ae4965e5f8f8b2bc8bf`  
-		Last Modified: Fri, 20 Nov 2026 20:24:45 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:ecd3a0a38137914526fedbc5584ee15bf5268e8ed83759ea9047e296954c1222`  
+		Last Modified: Tue, 08 Dec 2026 23:09:15 GMT  
+		Size: 1.3 KB (1296 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:45dbaf5ee0353457e700318f37c9d861f47f38be1a566401e739a61594e95de4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:43 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:2d6b510df1e8afc5850e95cbb205af37ca5fa51de0e46c03cf5388123be3ce3d`  
+		Last Modified: Tue, 08 Dec 2026 23:09:13 GMT  
+		Size: 1.3 KB (1296 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fc8da9f697f7c6912794679d00c55c3960941d7344c6f154d7b0e13a83db28af`  
-		Last Modified: Fri, 20 Nov 2026 20:24:41 GMT  
-		Size: 357.0 KB (356960 bytes)  
+	-	`sha256:2b172541b034be99df995b41f806bd3c872b57533791fa93a47686f00ce49429`  
+		Last Modified: Tue, 08 Dec 2026 23:09:12 GMT  
+		Size: 338.5 KB (338523 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e6649de07e478fafd478242febfaec2b086222c67797bb6f6cddf683aafb44fc`  
-		Last Modified: Fri, 20 Nov 2026 20:24:38 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4949df4c5d91355a6e144c42367739434f89a81cb394d85da15c768702d30a47`  
+		Last Modified: Tue, 08 Dec 2026 23:09:10 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d51072273c6e1e64a3d83745704b018e538226fd96c9d5dfa32a0fbb2ad715d`  
-		Last Modified: Fri, 20 Nov 2026 20:24:37 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:46ab3cf54809983d0b70c50b216cfa6cf6d45cb49f3ae0920250d2b6ba278551`  
+		Last Modified: Tue, 08 Dec 2026 23:09:08 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c3f958fefbf4a7f02b1ff1648d7e8fb4107fef4700b4b5eff8c054dd1a80d198`  
-		Last Modified: Fri, 20 Nov 2026 20:26:46 GMT  
-		Size: 163.9 MB (163911435 bytes)  
+	-	`sha256:1077903453a590fb3a35f2f7b255737061bc074598054192e511ab584fe4c529`  
+		Last Modified: Tue, 08 Dec 2026 23:10:17 GMT  
+		Size: 163.9 MB (163903766 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3ae276edbf79d556410e4df5d99db67f5b652a1addfa1400a870644273c5d02b`  
-		Last Modified: Fri, 20 Nov 2026 20:24:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e59f7df6bb07b75041e35594e692d1edd160180645ebfc6a906386813bd6e18`  
-		Last Modified: Fri, 20 Nov 2026 20:24:35 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db7e3614956f7ba46bb9d2d2c80a3652eb766eeea57f025e18c299bc47c1f640`  
-		Last Modified: Fri, 20 Nov 2026 20:25:08 GMT  
-		Size: 46.2 MB (46234753 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:41cc6bbd6c9857b0a99acd2719b06be401d4136e5cd4fb9d14baba99c5f44752`  
-		Last Modified: Fri, 20 Nov 2026 20:24:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bcde6d963086e58d8549285b098682e639fac94ec178ff9f2dcaada4a6e3d2e5`  
-		Last Modified: Fri, 20 Nov 2026 20:24:33 GMT  
-		Size: 1.3 KB (1288 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7cd456990caae8f998ca4fe48b9ce79d8d234a0ab1b2beab032f17d60b4de20b`  
-		Last Modified: Fri, 20 Nov 2026 20:29:21 GMT  
-		Size: 1.7 GB (1739683208 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b244325e86aef6f8b83c2635ea579a2e00f55adf6531d9b452afbdc3686d5c8`  
-		Last Modified: Fri, 20 Nov 2026 20:24:31 GMT  
+	-	`sha256:12d504469e0c778e986da91ae4d152edd1162e6f561443bdf9447b39eea803db`  
+		Last Modified: Tue, 08 Dec 2026 23:09:06 GMT  
 		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:17a411f670ebf3961ec08542273cfb8a4df17a33592d0fa1ab6b015d3a481f71`  
-		Last Modified: Fri, 20 Nov 2026 20:24:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d1fdca857a42218f6af5a4ddf65331961609b94e3fb99b8cbe3651903fe3c7bb`  
+		Last Modified: Tue, 08 Dec 2026 23:09:06 GMT  
+		Size: 1.3 KB (1335 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:779a51d97eaf0a9cf3a305c8149d356177e934de9969ba1890cc3cbd0b9d0823`  
-		Last Modified: Fri, 20 Nov 2026 20:28:24 GMT  
-		Size: 3.4 GB (3425697150 bytes)  
+	-	`sha256:74f193e6ecac6046b96dc219eee95ce00ee49fdf09bac9a7f80c2ad5e0d9a55c`  
+		Last Modified: Tue, 08 Dec 2026 23:09:22 GMT  
+		Size: 46.3 MB (46257998 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:364a458b57fce644d38935749fd6389097f70633603c2debd0929246e6c97c45`  
-		Last Modified: Fri, 20 Nov 2026 20:24:32 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:b4f5a06e924fe3a0475fa087d6d0e6990a093fe290bd453637f6479a2975ad07`  
+		Last Modified: Tue, 08 Dec 2026 23:09:04 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:89fe3f2602643a76626066fdac51f366a988a4797e6ae927900e22a206903f0f`  
+		Last Modified: Tue, 08 Dec 2026 23:09:04 GMT  
+		Size: 1.3 KB (1321 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5db10f3cef239e4a10f162fc67cee0a3b2ce371dbebc5e62037f4a817b67b594`  
+		Last Modified: Tue, 08 Dec 2026 23:12:47 GMT  
+		Size: 1.7 GB (1739707260 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1c607d925cc17566735d791ff1107a360a650ccb3347b3bcfa77012061b3b548`  
+		Last Modified: Tue, 08 Dec 2026 23:09:03 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:622eb79285bfff230929537d57546df7995675a5dbc8050f6d81e32a9e1c3343`  
+		Last Modified: Tue, 08 Dec 2026 23:09:03 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2e079d4f3c677a1b864c1bc0d15446bbacb9342d892378843799eb0b1c708267`  
+		Last Modified: Tue, 08 Dec 2026 23:13:31 GMT  
+		Size: 3.4 GB (3425742871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2152d274aee41fcd485037e825c872a6ebb4053ce08f6eda74f6dc9dc23d8c52`  
+		Last Modified: Tue, 08 Dec 2026 23:09:03 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:6.4.3`
@@ -27010,73 +27010,73 @@ $ docker pull swift@sha256:d823cd0d86a1b18ecf4f75ba831ed880af017ae8bad4adbae4f0d
 ## `swift:6.4.3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:38f9375caf689e2f9c78abb93b421b3daf6ca477d39e9db96fbb9403d4137535
+$ docker pull swift@sha256:008e916ca80320ed47a49d77d17e174a79440bc37f251dab7a35ff33bf450bf4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:6.4.3-windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:6.4.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:cb0765a694c95b26ad875b22a14b067ec1622e5af12afde4e759ba1f0b1ad30c
+$ docker pull swift@sha256:4918f75900115c9722b74dfdc1eade87443ad13977b7d80d0b3a4c4bc25eee03
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.6 GB (7621992441 bytes)**  
+-	Total Size: **7.6 GB (7637246903 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:76fd55716d8a303e08730d7236c1ef77f8f4b8ddb7f80eb30558aeddcaa09497`
+-	Image ID: `sha256:49841ab2017ec91422adb9e46888d95e94f1eee10c2c8b3cc3524ba4012223ba`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Fri, 20 Nov 2026 20:03:00 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:52:35 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Fri, 20 Nov 2026 20:03:04 GMT
+# Tue, 08 Dec 2026 22:52:35 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Fri, 20 Nov 2026 20:03:05 GMT
+# Tue, 08 Dec 2026 22:52:36 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Fri, 20 Nov 2026 20:03:06 GMT
+# Tue, 08 Dec 2026 22:52:36 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Fri, 20 Nov 2026 20:03:08 GMT
+# Tue, 08 Dec 2026 22:52:37 GMT
 ENV PYTHONUTF8=1
-# Fri, 20 Nov 2026 20:03:59 GMT
+# Tue, 08 Dec 2026 22:52:42 GMT
 RUN reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v "AllowDevelopmentWithoutDevLicense" /d "1"
-# Fri, 20 Nov 2026 20:04:00 GMT
+# Tue, 08 Dec 2026 22:52:42 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe
-# Fri, 20 Nov 2026 20:04:01 GMT
+# Tue, 08 Dec 2026 22:52:43 GMT
 ARG GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C
-# Fri, 20 Nov 2026 20:06:25 GMT
+# Tue, 08 Dec 2026 22:53:43 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:06:26 GMT
+# Tue, 08 Dec 2026 22:53:43 GMT
 ARG PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
-# Fri, 20 Nov 2026 20:06:27 GMT
+# Tue, 08 Dec 2026 22:53:44 GMT
 ARG PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
-# Fri, 20 Nov 2026 20:07:32 GMT
+# Tue, 08 Dec 2026 22:54:17 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY310});                 Invoke-WebRequest -Uri ${env:PY310} -OutFile python-3.10.11-amd64.exe;          Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY310_SHA256});    $Hash = Get-FileHash python-3.10.11-amd64.exe -Algorithm sha256;                if ($Hash.Hash -eq ${env:PY310_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.10.11-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.10.11-amd64.exe;                                    Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:07:32 GMT
+# Tue, 08 Dec 2026 22:54:18 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/ae7ac791-9759-4076-bba7-47ff510c57af/a783199025439d65f310bff041e278b966a6dbed8dbcd7fc96b55389f574ef41/vs_BuildTools.exe
-# Fri, 20 Nov 2026 20:07:33 GMT
+# Tue, 08 Dec 2026 22:54:18 GMT
 ARG VSB_SHA256=A783199025439D65F310BFF041E278B966A6DBED8DBCD7FC96B55389F574EF41
-# Fri, 20 Nov 2026 20:19:22 GMT
+# Tue, 08 Dec 2026 23:03:50 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B VSB=https://download.visualstudio.microsoft.com/download/pr/ae7ac791-9759-4076-bba7-47ff510c57af/a783199025439d65f310bff041e278b966a6dbed8dbcd7fc96b55389f574ef41/vs_BuildTools.exe VSB_SHA256=A783199025439D65F310BFF041E278B966A6DBED8DBCD7FC96B55389F574EF41
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:19:23 GMT
+# Tue, 08 Dec 2026 23:03:51 GMT
 ARG SWIFT=https://download.swift.org/swift-6.4.3-release/windows10/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-windows10.exe
-# Fri, 20 Nov 2026 20:19:24 GMT
+# Tue, 08 Dec 2026 23:03:52 GMT
 ARG SWIFT_SHA256=A4F1369833F77DE28DBAC998C8DEBE1C1D6044410DC6380238AE61A0D7CE5F77
-# Fri, 20 Nov 2026 20:24:18 GMT
+# Tue, 08 Dec 2026 23:08:51 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B SWIFT=https://download.swift.org/swift-6.4.3-release/windows10/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-windows10.exe SWIFT_SHA256=A4F1369833F77DE28DBAC998C8DEBE1C1D6044410DC6380238AE61A0D7CE5F77 VSB=https://download.visualstudio.microsoft.com/download/pr/ae7ac791-9759-4076-bba7-47ff510c57af/a783199025439d65f310bff041e278b966a6dbed8dbcd7fc96b55389f574ef41/vs_BuildTools.exe VSB_SHA256=A783199025439D65F310BFF041E278B966A6DBED8DBCD7FC96B55389F574EF41
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:24:18 GMT
+# Tue, 08 Dec 2026 23:08:52 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -27085,85 +27085,85 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f99684d41935f39fc82190d64b37f6e1c95fc1619e3ca958d9c7334bcf07e5a9`  
-		Last Modified: Fri, 20 Nov 2026 20:24:50 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:7ece54416a74819525845a0401e4937c74c65237b67b8d9c63f68f21de921219`  
+		Last Modified: Tue, 08 Dec 2026 23:09:20 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8448f4902d13c2c35dfc69d5fb812436046e3a8284afd943302ae17bfcb4ea37`  
-		Last Modified: Fri, 20 Nov 2026 20:24:48 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:2fe0cceefd41df18d80c84f96e157cb3aa08e1134124fe8fa1e8fe2e2bcb72d0`  
+		Last Modified: Tue, 08 Dec 2026 23:09:18 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2840bcad0d44d6196478672df130aae2bca0db23fc936daa074180f3a18ddebb`  
-		Last Modified: Fri, 20 Nov 2026 20:24:46 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:f3fee3769e07ee19fed8cb605b2c664e4aaf14f80a4cff9cc92f44f4358b663d`  
+		Last Modified: Tue, 08 Dec 2026 23:09:16 GMT  
+		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c52badbb3160646d151a0d837c73f3ed067d0db88f486ae4965e5f8f8b2bc8bf`  
-		Last Modified: Fri, 20 Nov 2026 20:24:45 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:ecd3a0a38137914526fedbc5584ee15bf5268e8ed83759ea9047e296954c1222`  
+		Last Modified: Tue, 08 Dec 2026 23:09:15 GMT  
+		Size: 1.3 KB (1296 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:45dbaf5ee0353457e700318f37c9d861f47f38be1a566401e739a61594e95de4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:43 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:2d6b510df1e8afc5850e95cbb205af37ca5fa51de0e46c03cf5388123be3ce3d`  
+		Last Modified: Tue, 08 Dec 2026 23:09:13 GMT  
+		Size: 1.3 KB (1296 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fc8da9f697f7c6912794679d00c55c3960941d7344c6f154d7b0e13a83db28af`  
-		Last Modified: Fri, 20 Nov 2026 20:24:41 GMT  
-		Size: 357.0 KB (356960 bytes)  
+	-	`sha256:2b172541b034be99df995b41f806bd3c872b57533791fa93a47686f00ce49429`  
+		Last Modified: Tue, 08 Dec 2026 23:09:12 GMT  
+		Size: 338.5 KB (338523 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e6649de07e478fafd478242febfaec2b086222c67797bb6f6cddf683aafb44fc`  
-		Last Modified: Fri, 20 Nov 2026 20:24:38 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4949df4c5d91355a6e144c42367739434f89a81cb394d85da15c768702d30a47`  
+		Last Modified: Tue, 08 Dec 2026 23:09:10 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d51072273c6e1e64a3d83745704b018e538226fd96c9d5dfa32a0fbb2ad715d`  
-		Last Modified: Fri, 20 Nov 2026 20:24:37 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:46ab3cf54809983d0b70c50b216cfa6cf6d45cb49f3ae0920250d2b6ba278551`  
+		Last Modified: Tue, 08 Dec 2026 23:09:08 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c3f958fefbf4a7f02b1ff1648d7e8fb4107fef4700b4b5eff8c054dd1a80d198`  
-		Last Modified: Fri, 20 Nov 2026 20:26:46 GMT  
-		Size: 163.9 MB (163911435 bytes)  
+	-	`sha256:1077903453a590fb3a35f2f7b255737061bc074598054192e511ab584fe4c529`  
+		Last Modified: Tue, 08 Dec 2026 23:10:17 GMT  
+		Size: 163.9 MB (163903766 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3ae276edbf79d556410e4df5d99db67f5b652a1addfa1400a870644273c5d02b`  
-		Last Modified: Fri, 20 Nov 2026 20:24:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e59f7df6bb07b75041e35594e692d1edd160180645ebfc6a906386813bd6e18`  
-		Last Modified: Fri, 20 Nov 2026 20:24:35 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db7e3614956f7ba46bb9d2d2c80a3652eb766eeea57f025e18c299bc47c1f640`  
-		Last Modified: Fri, 20 Nov 2026 20:25:08 GMT  
-		Size: 46.2 MB (46234753 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:41cc6bbd6c9857b0a99acd2719b06be401d4136e5cd4fb9d14baba99c5f44752`  
-		Last Modified: Fri, 20 Nov 2026 20:24:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bcde6d963086e58d8549285b098682e639fac94ec178ff9f2dcaada4a6e3d2e5`  
-		Last Modified: Fri, 20 Nov 2026 20:24:33 GMT  
-		Size: 1.3 KB (1288 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7cd456990caae8f998ca4fe48b9ce79d8d234a0ab1b2beab032f17d60b4de20b`  
-		Last Modified: Fri, 20 Nov 2026 20:29:21 GMT  
-		Size: 1.7 GB (1739683208 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b244325e86aef6f8b83c2635ea579a2e00f55adf6531d9b452afbdc3686d5c8`  
-		Last Modified: Fri, 20 Nov 2026 20:24:31 GMT  
+	-	`sha256:12d504469e0c778e986da91ae4d152edd1162e6f561443bdf9447b39eea803db`  
+		Last Modified: Tue, 08 Dec 2026 23:09:06 GMT  
 		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:17a411f670ebf3961ec08542273cfb8a4df17a33592d0fa1ab6b015d3a481f71`  
-		Last Modified: Fri, 20 Nov 2026 20:24:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d1fdca857a42218f6af5a4ddf65331961609b94e3fb99b8cbe3651903fe3c7bb`  
+		Last Modified: Tue, 08 Dec 2026 23:09:06 GMT  
+		Size: 1.3 KB (1335 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:779a51d97eaf0a9cf3a305c8149d356177e934de9969ba1890cc3cbd0b9d0823`  
-		Last Modified: Fri, 20 Nov 2026 20:28:24 GMT  
-		Size: 3.4 GB (3425697150 bytes)  
+	-	`sha256:74f193e6ecac6046b96dc219eee95ce00ee49fdf09bac9a7f80c2ad5e0d9a55c`  
+		Last Modified: Tue, 08 Dec 2026 23:09:22 GMT  
+		Size: 46.3 MB (46257998 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:364a458b57fce644d38935749fd6389097f70633603c2debd0929246e6c97c45`  
-		Last Modified: Fri, 20 Nov 2026 20:24:32 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:b4f5a06e924fe3a0475fa087d6d0e6990a093fe290bd453637f6479a2975ad07`  
+		Last Modified: Tue, 08 Dec 2026 23:09:04 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:89fe3f2602643a76626066fdac51f366a988a4797e6ae927900e22a206903f0f`  
+		Last Modified: Tue, 08 Dec 2026 23:09:04 GMT  
+		Size: 1.3 KB (1321 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5db10f3cef239e4a10f162fc67cee0a3b2ce371dbebc5e62037f4a817b67b594`  
+		Last Modified: Tue, 08 Dec 2026 23:12:47 GMT  
+		Size: 1.7 GB (1739707260 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1c607d925cc17566735d791ff1107a360a650ccb3347b3bcfa77012061b3b548`  
+		Last Modified: Tue, 08 Dec 2026 23:09:03 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:622eb79285bfff230929537d57546df7995675a5dbc8050f6d81e32a9e1c3343`  
+		Last Modified: Tue, 08 Dec 2026 23:09:03 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2e079d4f3c677a1b864c1bc0d15446bbacb9342d892378843799eb0b1c708267`  
+		Last Modified: Tue, 08 Dec 2026 23:13:31 GMT  
+		Size: 3.4 GB (3425742871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2152d274aee41fcd485037e825c872a6ebb4053ce08f6eda74f6dc9dc23d8c52`  
+		Last Modified: Tue, 08 Dec 2026 23:09:03 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `swift:amazonlinux2023`
@@ -30799,73 +30799,73 @@ $ docker pull swift@sha256:d823cd0d86a1b18ecf4f75ba831ed880af017ae8bad4adbae4f0d
 ## `swift:windowsservercore-ltsc2022`
 
 ```console
-$ docker pull swift@sha256:38f9375caf689e2f9c78abb93b421b3daf6ca477d39e9db96fbb9403d4137535
+$ docker pull swift@sha256:008e916ca80320ed47a49d77d17e174a79440bc37f251dab7a35ff33bf450bf4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
-### `swift:windowsservercore-ltsc2022` - windows version 10.0.20348.5873; amd64
+### `swift:windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull swift@sha256:cb0765a694c95b26ad875b22a14b067ec1622e5af12afde4e759ba1f0b1ad30c
+$ docker pull swift@sha256:4918f75900115c9722b74dfdc1eade87443ad13977b7d80d0b3a4c4bc25eee03
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.6 GB (7621992441 bytes)**  
+-	Total Size: **7.6 GB (7637246903 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:76fd55716d8a303e08730d7236c1ef77f8f4b8ddb7f80eb30558aeddcaa09497`
+-	Image ID: `sha256:49841ab2017ec91422adb9e46888d95e94f1eee10c2c8b3cc3524ba4012223ba`
 -	Default Command: `["powershell.exe","-nologo","-ExecutionPolicy","Bypass"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Fri, 20 Nov 2026 20:03:00 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:52:35 GMT
 RUN cmd /S /C #(nop)  LABEL maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>
-# Fri, 20 Nov 2026 20:03:04 GMT
+# Tue, 08 Dec 2026 22:52:35 GMT
 RUN cmd /S /C #(nop)  LABEL description=Docker Container for the Swift programming language
-# Fri, 20 Nov 2026 20:03:05 GMT
+# Tue, 08 Dec 2026 22:52:36 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Fri, 20 Nov 2026 20:03:06 GMT
+# Tue, 08 Dec 2026 22:52:36 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Fri, 20 Nov 2026 20:03:08 GMT
+# Tue, 08 Dec 2026 22:52:37 GMT
 ENV PYTHONUTF8=1
-# Fri, 20 Nov 2026 20:03:59 GMT
+# Tue, 08 Dec 2026 22:52:42 GMT
 RUN reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v "AllowDevelopmentWithoutDevLicense" /d "1"
-# Fri, 20 Nov 2026 20:04:00 GMT
+# Tue, 08 Dec 2026 22:52:42 GMT
 ARG GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe
-# Fri, 20 Nov 2026 20:04:01 GMT
+# Tue, 08 Dec 2026 22:52:43 GMT
 ARG GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C
-# Fri, 20 Nov 2026 20:06:25 GMT
+# Tue, 08 Dec 2026 22:53:43 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:GIT});                   Invoke-WebRequest -Uri ${env:GIT} -OutFile git.exe;                             Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:GIT_SHA256});     $Hash = Get-FileHash git.exe -Algorithm sha256;                                 if ($Hash.Hash -eq ${env:GIT_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing git ... ';                                    $Process =                                                                          Start-Process git.exe -Wait -PassThru -NoNewWindow -ArgumentList @(               '/SP-',                                                                         '/VERYSILENT',                                                                  '/SUPPRESSMSGBOXES',                                                            '/NOCANCEL',                                                                    '/NORESTART',                                                                   '/CLOSEAPPLICATIONS',                                                           '/FORCECLOSEAPPLICATIONS',                                                      '/NOICONS',                                                                     '/COMPONENTS="gitlfs"',                                                         '/EditorOption=VIM',                                                            '/PathOption=Cmd',                                                              '/SSHOption=OpenSSH',                                                           '/CURLOption=WinSSL',                                                           '/UseCredentialManager=Enabled',                                                '/EnableSymlinks=Enabled',                                                      '/EnableFSMonitor=Enabled'                                                    );                                                                          if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force git.exe;                                                     Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:06:26 GMT
+# Tue, 08 Dec 2026 22:53:43 GMT
 ARG PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
-# Fri, 20 Nov 2026 20:06:27 GMT
+# Tue, 08 Dec 2026 22:53:44 GMT
 ARG PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
-# Fri, 20 Nov 2026 20:07:32 GMT
+# Tue, 08 Dec 2026 22:54:17 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:PY310});                 Invoke-WebRequest -Uri ${env:PY310} -OutFile python-3.10.11-amd64.exe;          Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:PY310_SHA256});    $Hash = Get-FileHash python-3.10.11-amd64.exe -Algorithm sha256;                if ($Hash.Hash -eq ${env:PY310_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Python ... ';                                 $Process =                                                                          Start-Process python-3.10.11-amd64.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            'AssociateFiles=0',                                                             'Include_doc=0',                                                                'Include_debug=0',                                                              'Include_lib=1',                                                                'Include_tcltk=0',                                                              'Include_test=0',                                                               'InstallAllUsers=1',                                                            'InstallLauncherAllUsers=0',                                                    'PrependPath=1',                                                                '/quiet'                                                                      );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force python-3.10.11-amd64.exe;                                    Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:07:32 GMT
+# Tue, 08 Dec 2026 22:54:18 GMT
 ARG VSB=https://download.visualstudio.microsoft.com/download/pr/ae7ac791-9759-4076-bba7-47ff510c57af/a783199025439d65f310bff041e278b966a6dbed8dbcd7fc96b55389f574ef41/vs_BuildTools.exe
-# Fri, 20 Nov 2026 20:07:33 GMT
+# Tue, 08 Dec 2026 22:54:18 GMT
 ARG VSB_SHA256=A783199025439D65F310BFF041E278B966A6DBED8DBCD7FC96B55389F574EF41
-# Fri, 20 Nov 2026 20:19:22 GMT
+# Tue, 08 Dec 2026 23:03:50 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B VSB=https://download.visualstudio.microsoft.com/download/pr/ae7ac791-9759-4076-bba7-47ff510c57af/a783199025439d65f310bff041e278b966a6dbed8dbcd7fc96b55389f574ef41/vs_BuildTools.exe VSB_SHA256=A783199025439D65F310BFF041E278B966A6DBED8DBCD7FC96B55389F574EF41
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:VSB});                   Invoke-WebRequest -Uri ${env:VSB} -OutFile vs_buildtools.exe;                   Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:VSB_SHA256});     $Hash = Get-FileHash vs_buildtools.exe -Algorithm sha256;                       if ($Hash.Hash -eq ${env:VSB_SHA256}) {                                           Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Visual Studio Build Tools ... ';              $Process =                                                                          Start-Process vs_buildtools.exe -Wait -PassThru -NoNewWindow -ArgumentList @(           '--quiet',                                                                      '--wait',                                                                       '--norestart',                                                                  '--nocache',                                                                    '--add', 'Microsoft.VisualStudio.Component.Windows11SDK.22000',                 '--add', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'                  );                                                                          if ($Process.ExitCode -eq 0 -or $Process.ExitCode -eq 3010) {                     Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force vs_buildtools.exe;                                           Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:19:23 GMT
+# Tue, 08 Dec 2026 23:03:51 GMT
 ARG SWIFT=https://download.swift.org/swift-6.4.3-release/windows10/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-windows10.exe
-# Fri, 20 Nov 2026 20:19:24 GMT
+# Tue, 08 Dec 2026 23:03:52 GMT
 ARG SWIFT_SHA256=A4F1369833F77DE28DBAC998C8DEBE1C1D6044410DC6380238AE61A0D7CE5F77
-# Fri, 20 Nov 2026 20:24:18 GMT
+# Tue, 08 Dec 2026 23:08:51 GMT
 # ARGS: GIT=https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/Git-2.49.0-64-bit.exe GIT_SHA256=726056328967F242FE6E9AFBFE7823903A928AFF577DCF6F517F2FB6DA6CE83C PY310=https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe PY310_SHA256=D8DEDE5005564B408BA50317108B765ED9C3C510342A598F9FD42681CBE0648B SWIFT=https://download.swift.org/swift-6.4.3-release/windows10/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-windows10.exe SWIFT_SHA256=A4F1369833F77DE28DBAC998C8DEBE1C1D6044410DC6380238AE61A0D7CE5F77 VSB=https://download.visualstudio.microsoft.com/download/pr/ae7ac791-9759-4076-bba7-47ff510c57af/a783199025439d65f310bff041e278b966a6dbed8dbcd7fc96b55389f574ef41/vs_BuildTools.exe VSB_SHA256=A783199025439D65F310BFF041E278B966A6DBED8DBCD7FC96B55389F574EF41
 RUN Write-Host -NoNewLine ('Downloading {0} ... ' -f ${env:SWIFT});                 Invoke-WebRequest -Uri ${env:SWIFT} -OutFile installer.exe;                     Write-Host '✓';                                                                 Write-Host -NoNewLine ('Verifying SHA256 ({0}) ... ' -f ${env:SWIFT_SHA256});     $Hash = Get-FileHash installer.exe -Algorithm sha256;                           if ($Hash.Hash -eq ${env:SWIFT_SHA256}) {                                         Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Hash.Hash);                                           exit 1;                                                                       }                                                                               Write-Host -NoNewLine 'Installing Swift ... ';                                  $Process =                                                                          Start-Process installer.exe -Wait -PassThru -NoNewWindow -ArgumentList @(            '/quiet',                                                                       '/norestart'                                                                  );                                                                         if ($Process.ExitCode -eq 0) {                                                    Write-Host '✓';                                                               } else {                                                                          Write-Host ('✘ ({0})' -f $Process.ExitCode);                                    exit 1;                                                                       }                                                                               Remove-Item -Force installer.exe;                                               Remove-Item -ErrorAction SilentlyContinue -Force -Recurse ${env:TEMP}\*
-# Fri, 20 Nov 2026 20:24:18 GMT
+# Tue, 08 Dec 2026 23:08:52 GMT
 CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 ```
 
@@ -30874,83 +30874,83 @@ CMD ["powershell.exe" "-nologo" "-ExecutionPolicy" "Bypass"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f99684d41935f39fc82190d64b37f6e1c95fc1619e3ca958d9c7334bcf07e5a9`  
-		Last Modified: Fri, 20 Nov 2026 20:24:50 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:7ece54416a74819525845a0401e4937c74c65237b67b8d9c63f68f21de921219`  
+		Last Modified: Tue, 08 Dec 2026 23:09:20 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8448f4902d13c2c35dfc69d5fb812436046e3a8284afd943302ae17bfcb4ea37`  
-		Last Modified: Fri, 20 Nov 2026 20:24:48 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:2fe0cceefd41df18d80c84f96e157cb3aa08e1134124fe8fa1e8fe2e2bcb72d0`  
+		Last Modified: Tue, 08 Dec 2026 23:09:18 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2840bcad0d44d6196478672df130aae2bca0db23fc936daa074180f3a18ddebb`  
-		Last Modified: Fri, 20 Nov 2026 20:24:46 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:f3fee3769e07ee19fed8cb605b2c664e4aaf14f80a4cff9cc92f44f4358b663d`  
+		Last Modified: Tue, 08 Dec 2026 23:09:16 GMT  
+		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c52badbb3160646d151a0d837c73f3ed067d0db88f486ae4965e5f8f8b2bc8bf`  
-		Last Modified: Fri, 20 Nov 2026 20:24:45 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:ecd3a0a38137914526fedbc5584ee15bf5268e8ed83759ea9047e296954c1222`  
+		Last Modified: Tue, 08 Dec 2026 23:09:15 GMT  
+		Size: 1.3 KB (1296 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:45dbaf5ee0353457e700318f37c9d861f47f38be1a566401e739a61594e95de4`  
-		Last Modified: Fri, 20 Nov 2026 20:24:43 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:2d6b510df1e8afc5850e95cbb205af37ca5fa51de0e46c03cf5388123be3ce3d`  
+		Last Modified: Tue, 08 Dec 2026 23:09:13 GMT  
+		Size: 1.3 KB (1296 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fc8da9f697f7c6912794679d00c55c3960941d7344c6f154d7b0e13a83db28af`  
-		Last Modified: Fri, 20 Nov 2026 20:24:41 GMT  
-		Size: 357.0 KB (356960 bytes)  
+	-	`sha256:2b172541b034be99df995b41f806bd3c872b57533791fa93a47686f00ce49429`  
+		Last Modified: Tue, 08 Dec 2026 23:09:12 GMT  
+		Size: 338.5 KB (338523 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e6649de07e478fafd478242febfaec2b086222c67797bb6f6cddf683aafb44fc`  
-		Last Modified: Fri, 20 Nov 2026 20:24:38 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4949df4c5d91355a6e144c42367739434f89a81cb394d85da15c768702d30a47`  
+		Last Modified: Tue, 08 Dec 2026 23:09:10 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6d51072273c6e1e64a3d83745704b018e538226fd96c9d5dfa32a0fbb2ad715d`  
-		Last Modified: Fri, 20 Nov 2026 20:24:37 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:46ab3cf54809983d0b70c50b216cfa6cf6d45cb49f3ae0920250d2b6ba278551`  
+		Last Modified: Tue, 08 Dec 2026 23:09:08 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c3f958fefbf4a7f02b1ff1648d7e8fb4107fef4700b4b5eff8c054dd1a80d198`  
-		Last Modified: Fri, 20 Nov 2026 20:26:46 GMT  
-		Size: 163.9 MB (163911435 bytes)  
+	-	`sha256:1077903453a590fb3a35f2f7b255737061bc074598054192e511ab584fe4c529`  
+		Last Modified: Tue, 08 Dec 2026 23:10:17 GMT  
+		Size: 163.9 MB (163903766 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3ae276edbf79d556410e4df5d99db67f5b652a1addfa1400a870644273c5d02b`  
-		Last Modified: Fri, 20 Nov 2026 20:24:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e59f7df6bb07b75041e35594e692d1edd160180645ebfc6a906386813bd6e18`  
-		Last Modified: Fri, 20 Nov 2026 20:24:35 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db7e3614956f7ba46bb9d2d2c80a3652eb766eeea57f025e18c299bc47c1f640`  
-		Last Modified: Fri, 20 Nov 2026 20:25:08 GMT  
-		Size: 46.2 MB (46234753 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:41cc6bbd6c9857b0a99acd2719b06be401d4136e5cd4fb9d14baba99c5f44752`  
-		Last Modified: Fri, 20 Nov 2026 20:24:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bcde6d963086e58d8549285b098682e639fac94ec178ff9f2dcaada4a6e3d2e5`  
-		Last Modified: Fri, 20 Nov 2026 20:24:33 GMT  
-		Size: 1.3 KB (1288 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7cd456990caae8f998ca4fe48b9ce79d8d234a0ab1b2beab032f17d60b4de20b`  
-		Last Modified: Fri, 20 Nov 2026 20:29:21 GMT  
-		Size: 1.7 GB (1739683208 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b244325e86aef6f8b83c2635ea579a2e00f55adf6531d9b452afbdc3686d5c8`  
-		Last Modified: Fri, 20 Nov 2026 20:24:31 GMT  
+	-	`sha256:12d504469e0c778e986da91ae4d152edd1162e6f561443bdf9447b39eea803db`  
+		Last Modified: Tue, 08 Dec 2026 23:09:06 GMT  
 		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:17a411f670ebf3961ec08542273cfb8a4df17a33592d0fa1ab6b015d3a481f71`  
-		Last Modified: Fri, 20 Nov 2026 20:24:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d1fdca857a42218f6af5a4ddf65331961609b94e3fb99b8cbe3651903fe3c7bb`  
+		Last Modified: Tue, 08 Dec 2026 23:09:06 GMT  
+		Size: 1.3 KB (1335 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:779a51d97eaf0a9cf3a305c8149d356177e934de9969ba1890cc3cbd0b9d0823`  
-		Last Modified: Fri, 20 Nov 2026 20:28:24 GMT  
-		Size: 3.4 GB (3425697150 bytes)  
+	-	`sha256:74f193e6ecac6046b96dc219eee95ce00ee49fdf09bac9a7f80c2ad5e0d9a55c`  
+		Last Modified: Tue, 08 Dec 2026 23:09:22 GMT  
+		Size: 46.3 MB (46257998 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:364a458b57fce644d38935749fd6389097f70633603c2debd0929246e6c97c45`  
-		Last Modified: Fri, 20 Nov 2026 20:24:32 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:b4f5a06e924fe3a0475fa087d6d0e6990a093fe290bd453637f6479a2975ad07`  
+		Last Modified: Tue, 08 Dec 2026 23:09:04 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:89fe3f2602643a76626066fdac51f366a988a4797e6ae927900e22a206903f0f`  
+		Last Modified: Tue, 08 Dec 2026 23:09:04 GMT  
+		Size: 1.3 KB (1321 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5db10f3cef239e4a10f162fc67cee0a3b2ce371dbebc5e62037f4a817b67b594`  
+		Last Modified: Tue, 08 Dec 2026 23:12:47 GMT  
+		Size: 1.7 GB (1739707260 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1c607d925cc17566735d791ff1107a360a650ccb3347b3bcfa77012061b3b548`  
+		Last Modified: Tue, 08 Dec 2026 23:09:03 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:622eb79285bfff230929537d57546df7995675a5dbc8050f6d81e32a9e1c3343`  
+		Last Modified: Tue, 08 Dec 2026 23:09:03 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2e079d4f3c677a1b864c1bc0d15446bbacb9342d892378843799eb0b1c708267`  
+		Last Modified: Tue, 08 Dec 2026 23:13:31 GMT  
+		Size: 3.4 GB (3425742871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2152d274aee41fcd485037e825c872a6ebb4053ce08f6eda74f6dc9dc23d8c52`  
+		Last Modified: Tue, 08 Dec 2026 23:09:03 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
