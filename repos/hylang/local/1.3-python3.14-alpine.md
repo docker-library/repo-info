@@ -1,18 +1,18 @@
-# `hylang:1.3.1-python3.14-alpine3.24`
+# `hylang:1.3.1-python3.14-alpine3.25`
 
 ## Docker Metadata
 
-- Image ID: `sha256:7b0ebc492ffb773df29efdc02ea116969f09de02aa77246c9fad21d21d13466e`
-- Created: `2026-11-05T20:31:43.709162718Z`
-- Virtual Size: ~ 60.05 Mb  
+- Image ID: `sha256:9797de373438400b26f52f2b1fc9700dd9808a675f2b2aac4224363be1869fa4`
+- Created: `2026-12-08T22:27:05.212497967Z`
+- Virtual Size: ~ 61.12 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["hy"]`
 - Environment:
   - `PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `PYTHON_VERSION=3.14.10`
-  - `PYTHON_SHA256=de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032`
+  - `PYTHON_VERSION=3.14.11`
+  - `PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335`
   - `HY_VERSION=1.3.1`
   - `HYRULE_VERSION=1.1.0`
 
@@ -21,16 +21,16 @@
 ### `apk` package: `alpine-baselayout`
 
 ```console
-alpine-baselayout-3.7.2-r1 description:
+alpine-baselayout-3.8.0-r0 description:
 Alpine base dir structure and init scripts
 
-alpine-baselayout-3.7.2-r1 webpage:
+alpine-baselayout-3.8.0-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout
 
-alpine-baselayout-3.7.2-r1 installed size:
+alpine-baselayout-3.8.0-r0 installed size:
 6552 B
 
-alpine-baselayout-3.7.2-r1 license:
+alpine-baselayout-3.8.0-r0 license:
 GPL-2.0-only
 
 ```
@@ -38,16 +38,16 @@ GPL-2.0-only
 ### `apk` package: `alpine-baselayout-data`
 
 ```console
-alpine-baselayout-data-3.7.2-r1 description:
+alpine-baselayout-data-3.8.0-r0 description:
 Alpine base dir structure and init scripts
 
-alpine-baselayout-data-3.7.2-r1 webpage:
+alpine-baselayout-data-3.8.0-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout
 
-alpine-baselayout-data-3.7.2-r1 installed size:
+alpine-baselayout-data-3.8.0-r0 installed size:
 18 KiB
 
-alpine-baselayout-data-3.7.2-r1 license:
+alpine-baselayout-data-3.8.0-r0 license:
 GPL-2.0-only
 
 ```
@@ -72,16 +72,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.24.4-r0 description:
+alpine-release-3.25.0-r0 description:
 Alpine release data
 
-alpine-release-3.24.4-r0 webpage:
+alpine-release-3.25.0-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.24.4-r0 installed size:
+alpine-release-3.25.0-r0 installed size:
 343 B
 
-alpine-release-3.24.4-r0 license:
+alpine-release-3.25.0-r0 license:
 MIT
 
 ```
@@ -89,16 +89,16 @@ MIT
 ### `apk` package: `apk-tools`
 
 ```console
-apk-tools-3.0.9-r0 description:
+apk-tools-3.0.11-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-apk-tools-3.0.9-r0 webpage:
+apk-tools-3.0.11-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-apk-tools-3.0.9-r0 installed size:
+apk-tools-3.0.11-r0 installed size:
 112 KiB
 
-apk-tools-3.0.9-r0 license:
+apk-tools-3.0.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -106,16 +106,16 @@ GPL-2.0-only
 ### `apk` package: `busybox`
 
 ```console
-busybox-1.37.0-r31 description:
+busybox-1.38.0-r9 description:
 Size optimized toolbox of many common UNIX utilities
 
-busybox-1.37.0-r31 webpage:
+busybox-1.38.0-r9 webpage:
 https://busybox.net/
 
-busybox-1.37.0-r31 installed size:
-794 KiB
+busybox-1.38.0-r9 installed size:
+802 KiB
 
-busybox-1.37.0-r31 license:
+busybox-1.38.0-r9 license:
 GPL-2.0-only
 
 ```
@@ -123,16 +123,16 @@ GPL-2.0-only
 ### `apk` package: `busybox-binsh`
 
 ```console
-busybox-binsh-1.37.0-r31 description:
+busybox-binsh-1.38.0-r9 description:
 busybox ash /bin/sh
 
-busybox-binsh-1.37.0-r31 webpage:
+busybox-binsh-1.38.0-r9 webpage:
 https://busybox.net/
 
-busybox-binsh-1.37.0-r31 installed size:
+busybox-binsh-1.38.0-r9 installed size:
 1 B
 
-busybox-binsh-1.37.0-r31 license:
+busybox-binsh-1.38.0-r9 license:
 GPL-2.0-only
 
 ```
@@ -191,16 +191,16 @@ GPL-3.0-or-later
 ### `apk` package: `libapk`
 
 ```console
-libapk-3.0.9-r0 description:
+libapk-3.0.11-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-libapk-3.0.9-r0 webpage:
+libapk-3.0.11-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-libapk-3.0.9-r0 installed size:
-274 KiB
+libapk-3.0.11-r0 installed size:
+282 KiB
 
-libapk-3.0.9-r0 license:
+libapk-3.0.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -225,16 +225,16 @@ bzip2-1.0.6
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r0 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r0 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r0 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r0 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -242,16 +242,16 @@ Apache-2.0
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.5.2-r1 description:
+libffi-3.8.2-r1 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.5.2-r1 webpage:
+libffi-3.8.2-r1 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.5.2-r1 installed size:
-38 KiB
+libffi-3.8.2-r1 installed size:
+42 KiB
 
-libffi-3.5.2-r1 license:
+libffi-3.8.2-r1 license:
 MIT
 
 ```
@@ -259,16 +259,16 @@ MIT
 ### `apk` package: `libncursesw`
 
 ```console
-libncursesw-6.6_p20260516-r0 description:
+libncursesw-6.6_p20261114-r0 description:
 Console display library (libncursesw)
 
-libncursesw-6.6_p20260516-r0 webpage:
+libncursesw-6.6_p20261114-r0 webpage:
 https://invisible-island.net/ncurses/
 
-libncursesw-6.6_p20260516-r0 installed size:
-334 KiB
+libncursesw-6.6_p20261114-r0 installed size:
+338 KiB
 
-libncursesw-6.6_p20260516-r0 license:
+libncursesw-6.6_p20261114-r0 license:
 X11
 
 ```
@@ -276,16 +276,16 @@ X11
 ### `apk` package: `libpanelw`
 
 ```console
-libpanelw-6.6_p20260516-r0 description:
+libpanelw-6.6_p20261114-r0 description:
 Console display library (libpanelw)
 
-libpanelw-6.6_p20260516-r0 webpage:
+libpanelw-6.6_p20261114-r0 webpage:
 https://invisible-island.net/ncurses/
 
-libpanelw-6.6_p20260516-r0 installed size:
+libpanelw-6.6_p20261114-r0 installed size:
 17 KiB
 
-libpanelw-6.6_p20260516-r0 license:
+libpanelw-6.6_p20261114-r0 license:
 X11
 
 ```
@@ -293,16 +293,16 @@ X11
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r0 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r0 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r0 installed size:
-823 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r0 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -310,16 +310,16 @@ Apache-2.0
 ### `apk` package: `libuuid`
 
 ```console
-libuuid-2.42.3-r1 description:
+libuuid-2.42.4-r3 description:
 DCE compatible Universally Unique Identifier library
 
-libuuid-2.42.3-r1 webpage:
+libuuid-2.42.4-r3 webpage:
 https://git.kernel.org/cgit/utils/util-linux/util-linux.git
 
-libuuid-2.42.3-r1 installed size:
+libuuid-2.42.4-r3 installed size:
 29 KiB
 
-libuuid-2.42.3-r1 license:
+libuuid-2.42.4-r3 license:
 BSD-3-Clause
 
 ```
@@ -327,16 +327,16 @@ BSD-3-Clause
 ### `apk` package: `musl`
 
 ```console
-musl-1.2.6-r3 description:
+musl-1.2.6-r7 description:
 the musl c library (libc) implementation
 
-musl-1.2.6-r3 webpage:
+musl-1.2.6-r7 webpage:
 https://musl.libc.org/
 
-musl-1.2.6-r3 installed size:
+musl-1.2.6-r7 installed size:
 654 KiB
 
-musl-1.2.6-r3 license:
+musl-1.2.6-r7 license:
 MIT
 
 ```
@@ -344,16 +344,16 @@ MIT
 ### `apk` package: `musl-utils`
 
 ```console
-musl-utils-1.2.6-r3 description:
+musl-utils-1.2.6-r7 description:
 the musl c library (libc) implementation
 
-musl-utils-1.2.6-r3 webpage:
+musl-utils-1.2.6-r7 webpage:
 https://musl.libc.org/
 
-musl-utils-1.2.6-r3 installed size:
+musl-utils-1.2.6-r7 installed size:
 54 KiB
 
-musl-utils-1.2.6-r3 license:
+musl-utils-1.2.6-r7 license:
 MIT AND BSD-2-Clause AND GPL-2.0-or-later
 
 ```
@@ -361,16 +361,16 @@ MIT AND BSD-2-Clause AND GPL-2.0-or-later
 ### `apk` package: `ncurses-terminfo-base`
 
 ```console
-ncurses-terminfo-base-6.6_p20260516-r0 description:
+ncurses-terminfo-base-6.6_p20261114-r0 description:
 Descriptions of common terminals
 
-ncurses-terminfo-base-6.6_p20260516-r0 webpage:
+ncurses-terminfo-base-6.6_p20261114-r0 webpage:
 https://invisible-island.net/ncurses/
 
-ncurses-terminfo-base-6.6_p20260516-r0 installed size:
-100 KiB
+ncurses-terminfo-base-6.6_p20261114-r0 installed size:
+103 KiB
 
-ncurses-terminfo-base-6.6_p20260516-r0 license:
+ncurses-terminfo-base-6.6_p20261114-r0 license:
 X11
 
 ```
@@ -395,16 +395,16 @@ GPL-3.0-or-later
 ### `apk` package: `scanelf`
 
 ```console
-scanelf-1.3.9-r1 description:
+scanelf-1.3.11-r0 description:
 Scan ELF binaries for stuff
 
-scanelf-1.3.9-r1 webpage:
+scanelf-1.3.11-r0 webpage:
 https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities
 
-scanelf-1.3.9-r1 installed size:
+scanelf-1.3.11-r0 installed size:
 65 KiB
 
-scanelf-1.3.9-r1 license:
+scanelf-1.3.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -412,16 +412,16 @@ GPL-2.0-only
 ### `apk` package: `sqlite-libs`
 
 ```console
-sqlite-libs-3.53.4-r0 description:
+sqlite-libs-3.54.1-r0 description:
 C library that implements an SQL database engine (libraries)
 
-sqlite-libs-3.53.4-r0 webpage:
+sqlite-libs-3.54.1-r0 webpage:
 https://www.sqlite.org/
 
-sqlite-libs-3.53.4-r0 installed size:
-1602 KiB
+sqlite-libs-3.54.1-r0 installed size:
+1625 KiB
 
-sqlite-libs-3.53.4-r0 license:
+sqlite-libs-3.54.1-r0 license:
 blessing
 
 ```
@@ -429,16 +429,16 @@ blessing
 ### `apk` package: `ssl_client`
 
 ```console
-ssl_client-1.37.0-r31 description:
+ssl_client-1.38.0-r9 description:
 External ssl_client for busybox wget
 
-ssl_client-1.37.0-r31 webpage:
+ssl_client-1.38.0-r9 webpage:
 https://busybox.net/
 
-ssl_client-1.37.0-r31 installed size:
+ssl_client-1.38.0-r9 installed size:
 14 KiB
 
-ssl_client-1.37.0-r31 license:
+ssl_client-1.38.0-r9 license:
 GPL-2.0-only
 
 ```
@@ -463,16 +463,16 @@ Public-Domain
 ### `apk` package: `xz-libs`
 
 ```console
-xz-libs-5.8.4-r0 description:
+xz-libs-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files (libraries)
 
-xz-libs-5.8.4-r0 webpage:
+xz-libs-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-libs-5.8.4-r0 installed size:
-221 KiB
+xz-libs-5.8.5-r0 installed size:
+229 KiB
 
-xz-libs-5.8.4-r0 license:
+xz-libs-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```
@@ -480,16 +480,16 @@ GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 ### `apk` package: `zlib`
 
 ```console
-zlib-1.3.2-r1 description:
+zlib-1.4-r0 description:
 A compression/decompression Library
 
-zlib-1.3.2-r1 webpage:
+zlib-1.4-r0 webpage:
 https://zlib.net/
 
-zlib-1.3.2-r1 installed size:
+zlib-1.4-r0 installed size:
 105 KiB
 
-zlib-1.3.2-r1 license:
+zlib-1.4-r0 license:
 Zlib
 
 ```
@@ -497,16 +497,16 @@ Zlib
 ### `apk` package: `zstd-libs`
 
 ```console
-zstd-libs-1.5.7-r2 description:
+zstd-libs-1.6.0-r1 description:
 Zstandard - Fast real-time compression algorithm (libraries)
 
-zstd-libs-1.5.7-r2 webpage:
+zstd-libs-1.6.0-r1 webpage:
 https://facebook.github.io/zstd/
 
-zstd-libs-1.5.7-r2 installed size:
-697 KiB
+zstd-libs-1.6.0-r1 installed size:
+645 KiB
 
-zstd-libs-1.5.7-r2 license:
+zstd-libs-1.6.0-r1 license:
 BSD-3-Clause OR GPL-2.0-or-later
 
 ```
