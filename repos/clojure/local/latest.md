@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:8d84493ceaf5378d89b47b680bee2bb67070afe870791d34add0f18c695ba8bf`
-- Created: `2026-12-02T06:31:29.091247636Z`
+- Image ID: `sha256:a997002a7b15c3ff9ff988c124641a4db057eb70b90ffeb8f25bc02425de9660`
+- Created: `2026-12-07T21:29:26.792174205Z`
 - Virtual Size: ~ 582.5 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -15,7 +15,7 @@
   - `LEIN_VERSION=2.13.1`
   - `LEIN_INSTALL=/usr/local/bin/`
   - `LEIN_ROOT=1`
-  - `CLOJURE_VERSION=1.12.7.1681`
+  - `CLOJURE_VERSION=1.12.8.1686`
 
 ## `dpkg` (`.deb`-based packages)
 

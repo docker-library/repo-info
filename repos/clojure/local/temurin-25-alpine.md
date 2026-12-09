@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:d01716e37550512eccd3c605dabc48662a030d2f192e7ed98e41eeb6ba3188bc`
-- Created: `2026-11-20T17:45:21.232239084Z`
+- Image ID: `sha256:74cdc52894b2304d8f85d4540e3c0f2e2673f7a263854b63c0670bb9a96d48e7`
+- Created: `2026-12-07T21:30:30.970476624Z`
 - Virtual Size: ~ 345.49 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -16,7 +16,7 @@
   - `LANGUAGE=en_US:en`
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk-25.0.5.1+2`
-  - `CLOJURE_VERSION=1.12.7.1681`
+  - `CLOJURE_VERSION=1.12.8.1686`
 
 ## `apk` (`.apk`-based packages)
 

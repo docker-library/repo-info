@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:4423206bf5ffc64eeae2eb2b79d421f4977e57321b9b232648732f69334694a4`
-- Created: `2026-12-02T06:30:22.590644448Z`
+- Image ID: `sha256:36610cecc1a8aecf9ccf997104ae699af2781793d88638d47462c9b6de95a66b`
+- Created: `2026-12-07T21:28:43.672466014Z`
 - Virtual Size: ~ 449.13 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -11,7 +11,7 @@
 - Environment:
   - `PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `JAVA_HOME=/opt/java/openjdk`
-  - `CLOJURE_VERSION=1.12.7.1681`
+  - `CLOJURE_VERSION=1.12.8.1686`
 
 ## `dpkg` (`.deb`-based packages)
 
