@@ -1,7 +1,7 @@
 ## `satosa:alpine`
 
 ```console
-$ docker pull satosa@sha256:225fb613726b32dbde8035bf6a3175a5cd2813fdfd4ba4c3b03c973d60e64837
+$ docker pull satosa@sha256:17d2d0132ed56745723860d696d8949a6679ee99e344345e9b3cc6cd54937f2a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,13 +14,13 @@ $ docker pull satosa@sha256:225fb613726b32dbde8035bf6a3175a5cd2813fdfd4ba4c3b03c
 ### `satosa:alpine` - linux; amd64
 
 ```console
-$ docker pull satosa@sha256:afe0b70c069c5602024a097dc5de9e98b9207b8d5112d4ef5d40003f236d4821
+$ docker pull satosa@sha256:aa0bc1738b295e5171204e2a0f52fd15177f6e3313ec1a1e0464cd479dd5dfed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.7 MB (53713842 bytes)**  
+-	Total Size: **57.6 MB (57587873 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4275dcecbc1be2c5882bcf55ea4411b221c5cf327e7ac45dd9d86707aed0e7fb`
+-	Image ID: `sha256:9d2fec8e5833d13c19b08ab72b29bbef1dbddbf2f134a9d884fa41df17e65383`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["gunicorn","-b0.0.0.0:8080","satosa.wsgi:app"]`
 
@@ -29,41 +29,41 @@ $ docker pull satosa@sha256:afe0b70c069c5602024a097dc5de9e98b9207b8d5112d4ef5d40
 ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:25:26 GMT
+# Tue, 08 Dec 2026 22:08:37 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:25:26 GMT
+# Tue, 08 Dec 2026 22:08:37 GMT
 ENV LANG=C.UTF-8
-# Thu, 05 Nov 2026 19:25:26 GMT
+# Tue, 08 Dec 2026 22:08:37 GMT
 RUN set -eux; 	apk add --no-cache 		ca-certificates 		tzdata 	; # buildkit
-# Thu, 05 Nov 2026 19:25:26 GMT
-ENV PYTHON_VERSION=3.14.10
-# Thu, 05 Nov 2026 19:25:26 GMT
-ENV PYTHON_SHA256=de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032
-# Thu, 05 Nov 2026 19:28:05 GMT
+# Tue, 08 Dec 2026 22:08:37 GMT
+ENV PYTHON_VERSION=3.14.11
+# Tue, 08 Dec 2026 22:08:37 GMT
+ENV PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335
+# Tue, 08 Dec 2026 22:13:53 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bluez-dev 		bzip2-dev 		dpkg-dev dpkg 		findutils 		g++ 		gcc 		gdbm-dev 		gnupg 		libc-dev 		libffi-dev 		libnsl-dev 		libtirpc-dev 		linux-headers 		make 		ncurses-dev 		openssl-dev 		pax-utils 		readline-dev 		sqlite-dev 		tar 		tcl-dev 		tk 		tk-dev 		util-linux-dev 		xz 		xz-dev 		zlib-dev 		zstd-dev 	; 		wget -O python.tar.xz "https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz"; 	echo "$PYTHON_SHA256 *python.tar.xz" | sha256sum -c -; 	mkdir -p /usr/src/python; 	tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; 	rm python.tar.xz; 		cd /usr/src/python; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-loadable-sqlite-extensions 		--enable-option-checking=fatal 		--enable-shared 		$(test "${gnuArch%%-*}" != 'riscv64' && echo '--with-lto') 		--with-ensurepip 	; 	nproc="$(nproc)"; 	EXTRA_CFLAGS="-DTHREAD_STACK_SIZE=0x100000"; 	LDFLAGS="${LDFLAGS:-} -Wl,--strip-all"; 	arch="$(apk --print-arch)"; 	case "$arch" in 		x86_64|aarch64) 			EXTRA_CFLAGS="${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer"; 			;; 		x86) 			;; 		*) 			EXTRA_CFLAGS="${EXTRA_CFLAGS:-} -fno-omit-frame-pointer"; 			;; 	esac; 	make -j "$nproc" 		"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}" 		"LDFLAGS=${LDFLAGS:-}" 	; 	rm python; 	make -j "$nproc" 		"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}" 		"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\$\$ORIGIN/../lib'" 		python 	; 	make install; 		cd /; 	rm -rf /usr/src/python; 		find /usr/local -depth 		\( 			\( -type d -a \( -name test -o -name tests -o -name idle_test \) \) 			-o \( -type f -a \( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \) \) 		\) -exec rm -rf '{}' + 	; 		find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec scanelf --needed --nobanner --format '%n#p' '{}' ';' 		| tr ',' '\n' 		| sort -u 		| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 		| xargs -rt apk add --no-network --virtual .python-rundeps 	; 	apk del --no-network .build-deps; 		export PYTHONDONTWRITEBYTECODE=1; 	python3 --version; 	pip3 --version # buildkit
-# Thu, 05 Nov 2026 19:28:05 GMT
+# Tue, 08 Dec 2026 22:13:54 GMT
 RUN set -eux; 	for src in idle3 pip3 pydoc3 python3 python3-config; do 		dst="$(echo "$src" | tr -d 3)"; 		[ -s "/usr/local/bin/$src" ]; 		[ ! -e "/usr/local/bin/$dst" ]; 		ln -svT "$src" "/usr/local/bin/$dst"; 	done # buildkit
-# Thu, 05 Nov 2026 19:28:05 GMT
+# Tue, 08 Dec 2026 22:13:54 GMT
 CMD ["python3"]
-# Thu, 05 Nov 2026 20:25:11 GMT
+# Tue, 08 Dec 2026 22:26:05 GMT
 RUN set -eux; 	addgroup --gid 1000 satosa; 	adduser -D -G satosa --uid 1000 satosa; 	apk add --no-cache 		bash 		jq 		libxml2-utils 		openssl 		xmlsec 	; 	pip install --no-cache-dir 		yq 	; # buildkit
-# Thu, 05 Nov 2026 20:25:34 GMT
+# Tue, 08 Dec 2026 22:26:27 GMT
 ENV SATOSA_VERSION=8.6.0
-# Thu, 05 Nov 2026 20:25:34 GMT
+# Tue, 08 Dec 2026 22:26:27 GMT
 RUN set -eux; 	apk add --no-cache --virtual .build-deps 		bluez-dev 		bzip2-dev 		cargo 		coreutils 		dpkg 		dpkg-dev 		expat-dev 		findutils 		gcc 		gdbm-dev 		libc-dev 		libffi-dev 		libnsl-dev 		libtirpc-dev 		linux-headers 		make 		musl-dev 		ncurses-dev 		openssl-dev 		pax-utils 		pkgconfig 		python3-dev 		readline-dev 		sqlite-dev 		tcl-dev 		tk 		tk-dev 		util-linux-dev 		xz-dev 		zlib-dev 	; 	pip install --no-cache-dir 		satosa[idpy_oidc_backend,ldap,pyop_mongo,pyop_redis]==${SATOSA_VERSION} 	; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec scanelf --needed --nobanner --format '%n#p' '{}' ';' 		| tr ',' '\n' 		| sort -u 		| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 		| fgrep -v libgcc_s- 		| fgrep -v libc.so 		| xargs -rt apk add --no-network --virtual .satosa-rundeps 	; 	apk del --no-network .build-deps; 	mkdir /etc/satosa; 	chown -R satosa:satosa /etc/satosa # buildkit
-# Thu, 05 Nov 2026 20:25:35 GMT
+# Tue, 08 Dec 2026 22:26:28 GMT
 RUN set -eux; 	python -c 'import urllib.request; urllib.request.urlretrieve("https://github.com/IdentityPython/SATOSA/archive/refs/tags/v'${SATOSA_VERSION%%[a-z]*}'.tar.gz","/tmp/satosa.tgz")'; 	mkdir /usr/share/satosa; 	tar --extract --directory /usr/share/satosa --strip-components=1 --file /tmp/satosa.tgz SATOSA-${SATOSA_VERSION%%[a-z]*}/example/; 	rm /tmp/satosa.tgz # buildkit
-# Thu, 05 Nov 2026 20:25:35 GMT
+# Tue, 08 Dec 2026 22:26:28 GMT
 WORKDIR /etc/satosa
-# Thu, 05 Nov 2026 20:25:35 GMT
+# Tue, 08 Dec 2026 22:26:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 20:25:35 GMT
+# Tue, 08 Dec 2026 22:26:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 20:25:35 GMT
+# Tue, 08 Dec 2026 22:26:28 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 05 Nov 2026 20:25:35 GMT
+# Tue, 08 Dec 2026 22:26:28 GMT
 USER satosa:satosa
-# Thu, 05 Nov 2026 20:25:35 GMT
+# Tue, 08 Dec 2026 22:26:28 GMT
 CMD ["gunicorn" "-b0.0.0.0:8080" "satosa.wsgi:app"]
 ```
 
@@ -72,73 +72,73 @@ CMD ["gunicorn" "-b0.0.0.0:8080" "satosa.wsgi:app"]
 		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
 		Size: 3.9 MB (3853673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69f156d17328c6499d12383769c39c5de3ec2b8706bd81bb977f27cfe9aa0c30`  
-		Last Modified: Thu, 05 Nov 2026 19:28:12 GMT  
-		Size: 412.0 KB (411990 bytes)  
+	-	`sha256:bceb0b937793803a27f3e0ad6d6a9688958d850d3c0509f9afada7f97069cf05`  
+		Last Modified: Tue, 08 Dec 2026 22:11:18 GMT  
+		Size: 412.0 KB (412045 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ddab54470924185bca4fbf91b4991764cc716d44e363c60a4e3876db764f15d3`  
-		Last Modified: Thu, 05 Nov 2026 19:28:12 GMT  
-		Size: 13.6 MB (13580204 bytes)  
+	-	`sha256:339483345e5503acd5acab70cd68989fb297b3a3fbe055573f6e5830cc128fcc`  
+		Last Modified: Tue, 08 Dec 2026 22:14:00 GMT  
+		Size: 16.4 MB (16418318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6898526789b2690410db36a9609f51f6f36aceb6b77facb4aa13ff1039416523`  
-		Last Modified: Thu, 05 Nov 2026 19:28:11 GMT  
-		Size: 252.0 B  
+	-	`sha256:3c978825c885e5002078d520ec381704bc3b20a929a74e49bf79c7f76e3f902a`  
+		Last Modified: Tue, 08 Dec 2026 22:14:00 GMT  
+		Size: 248.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a5b9b359a1a125eba57e867e9379db42e9618a164a9ed345eff770ba973b72c`  
-		Last Modified: Thu, 05 Nov 2026 20:25:44 GMT  
-		Size: 7.2 MB (7240798 bytes)  
+	-	`sha256:d4ddf373709a36765f2f5ed4996c0109be23d654732de19839870bb20300a6a7`  
+		Last Modified: Tue, 08 Dec 2026 22:26:37 GMT  
+		Size: 7.4 MB (7441166 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae9c752d6169765b86a88f266eea7054771c3a8589df084018bcd6adeca5304c`  
-		Last Modified: Thu, 05 Nov 2026 20:25:45 GMT  
-		Size: 28.6 MB (28614364 bytes)  
+	-	`sha256:50f0e55beaf70f597e44a583b36668409b5feb1aeba5f07682f543b41bd31d22`  
+		Last Modified: Tue, 08 Dec 2026 22:26:38 GMT  
+		Size: 29.4 MB (29449860 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5dd69fa91dadad8eb49ed3db4afe403abfab9cf5c69afd3c9295d024d2a87097`  
-		Last Modified: Thu, 05 Nov 2026 20:25:44 GMT  
-		Size: 10.4 KB (10449 bytes)  
+	-	`sha256:8519c59ef7caa463561c44528e5bf6e188a4bbf78ed5aff713268b6231f9ad7f`  
+		Last Modified: Tue, 08 Dec 2026 22:26:37 GMT  
+		Size: 10.5 KB (10452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a086bcc13802b67b732c756d7608a2f14b1be2c3c2e602aebcc87355d06ed215`  
-		Last Modified: Thu, 05 Nov 2026 20:25:44 GMT  
-		Size: 2.1 KB (2080 bytes)  
+	-	`sha256:5b00003484939c471104f99ae848f847182a2c3822d13292aea507764af02b62`  
+		Last Modified: Tue, 08 Dec 2026 22:26:37 GMT  
+		Size: 2.1 KB (2079 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `satosa:alpine` - unknown; unknown
 
 ```console
-$ docker pull satosa@sha256:26c9b151ee5f90271e56053a90d8a0d4a759fb8619b11f76961075b1efa2bb5a
+$ docker pull satosa@sha256:71049f8735fdb38a04e3108ececa8f0248e2beb539baeeeace281b48e420afcb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **806.4 KB (806413 bytes)**  
+-	Total Size: **806.7 KB (806693 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd4914122951a09c76a4bef7533bff7f0393bd611878e74a53bf60d834344366`
+-	Image ID: `sha256:8b54040f1c348241f934cdcf0be57c646c4a350315f9cc7cb0597b83481d78d3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a508db30ec3697ff4f94be3a2476130216b44652e3850a42d7a3d236e76b094b`  
-		Last Modified: Thu, 05 Nov 2026 20:25:44 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:ac84fbdbe4d082120bd8f9b92daf3e44870acbb3ae3d65f504b7ad98d6eff09b`  
+		Last Modified: Tue, 08 Dec 2026 22:26:37 GMT  
+		Size: 783.8 KB (783841 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e7cd3fc072c186df38ad17d7e24a7aa0e89b42f2d524d512510f115d566e0c46`  
-		Last Modified: Thu, 05 Nov 2026 20:25:44 GMT  
+	-	`sha256:cf6c43dd21f6683e5ab0c8501ae01e0c1f7475b7cfd80f728ef49b8f92766438`  
+		Last Modified: Tue, 08 Dec 2026 22:26:37 GMT  
 		Size: 22.9 KB (22852 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `satosa:alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull satosa@sha256:8ae2533a7bb0052400af00c3cf101b7e181682368fe0e8b5d852cad87cda0d43
+$ docker pull satosa@sha256:3786dbe94fe4b5bb6fe8172fdbe160985e4b69ca3596cc375b62fa6ce4f69fd9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.8 MB (53780866 bytes)**  
+-	Total Size: **57.9 MB (57919320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a956d38e5066f7923468b6918fd1f8ff83396c2c683411b65999b379c940fd3`
+-	Image ID: `sha256:dc5024994445e2641b02b63ad59d7c59b91374379593ebbd53ec45544092823e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["gunicorn","-b0.0.0.0:8080","satosa.wsgi:app"]`
 
@@ -147,41 +147,41 @@ $ docker pull satosa@sha256:8ae2533a7bb0052400af00c3cf101b7e181682368fe0e8b5d852
 ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:31 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 19:21:50 GMT
+# Tue, 08 Dec 2026 22:16:12 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 05 Nov 2026 19:21:50 GMT
+# Tue, 08 Dec 2026 22:16:12 GMT
 ENV LANG=C.UTF-8
-# Thu, 05 Nov 2026 19:21:50 GMT
+# Tue, 08 Dec 2026 22:16:12 GMT
 RUN set -eux; 	apk add --no-cache 		ca-certificates 		tzdata 	; # buildkit
-# Thu, 05 Nov 2026 19:21:50 GMT
-ENV PYTHON_VERSION=3.14.10
-# Thu, 05 Nov 2026 19:21:50 GMT
-ENV PYTHON_SHA256=de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032
-# Thu, 05 Nov 2026 19:24:33 GMT
+# Tue, 08 Dec 2026 22:16:12 GMT
+ENV PYTHON_VERSION=3.14.11
+# Tue, 08 Dec 2026 22:16:12 GMT
+ENV PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335
+# Tue, 08 Dec 2026 22:18:57 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bluez-dev 		bzip2-dev 		dpkg-dev dpkg 		findutils 		g++ 		gcc 		gdbm-dev 		gnupg 		libc-dev 		libffi-dev 		libnsl-dev 		libtirpc-dev 		linux-headers 		make 		ncurses-dev 		openssl-dev 		pax-utils 		readline-dev 		sqlite-dev 		tar 		tcl-dev 		tk 		tk-dev 		util-linux-dev 		xz 		xz-dev 		zlib-dev 		zstd-dev 	; 		wget -O python.tar.xz "https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz"; 	echo "$PYTHON_SHA256 *python.tar.xz" | sha256sum -c -; 	mkdir -p /usr/src/python; 	tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; 	rm python.tar.xz; 		cd /usr/src/python; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-loadable-sqlite-extensions 		--enable-option-checking=fatal 		--enable-shared 		$(test "${gnuArch%%-*}" != 'riscv64' && echo '--with-lto') 		--with-ensurepip 	; 	nproc="$(nproc)"; 	EXTRA_CFLAGS="-DTHREAD_STACK_SIZE=0x100000"; 	LDFLAGS="${LDFLAGS:-} -Wl,--strip-all"; 	arch="$(apk --print-arch)"; 	case "$arch" in 		x86_64|aarch64) 			EXTRA_CFLAGS="${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer"; 			;; 		x86) 			;; 		*) 			EXTRA_CFLAGS="${EXTRA_CFLAGS:-} -fno-omit-frame-pointer"; 			;; 	esac; 	make -j "$nproc" 		"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}" 		"LDFLAGS=${LDFLAGS:-}" 	; 	rm python; 	make -j "$nproc" 		"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}" 		"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\$\$ORIGIN/../lib'" 		python 	; 	make install; 		cd /; 	rm -rf /usr/src/python; 		find /usr/local -depth 		\( 			\( -type d -a \( -name test -o -name tests -o -name idle_test \) \) 			-o \( -type f -a \( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \) \) 		\) -exec rm -rf '{}' + 	; 		find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec scanelf --needed --nobanner --format '%n#p' '{}' ';' 		| tr ',' '\n' 		| sort -u 		| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 		| xargs -rt apk add --no-network --virtual .python-rundeps 	; 	apk del --no-network .build-deps; 		export PYTHONDONTWRITEBYTECODE=1; 	python3 --version; 	pip3 --version # buildkit
-# Thu, 05 Nov 2026 19:24:34 GMT
+# Tue, 08 Dec 2026 22:18:57 GMT
 RUN set -eux; 	for src in idle3 pip3 pydoc3 python3 python3-config; do 		dst="$(echo "$src" | tr -d 3)"; 		[ -s "/usr/local/bin/$src" ]; 		[ ! -e "/usr/local/bin/$dst" ]; 		ln -svT "$src" "/usr/local/bin/$dst"; 	done # buildkit
-# Thu, 05 Nov 2026 19:24:34 GMT
+# Tue, 08 Dec 2026 22:18:57 GMT
 CMD ["python3"]
-# Thu, 05 Nov 2026 21:33:47 GMT
+# Tue, 08 Dec 2026 23:10:49 GMT
 RUN set -eux; 	addgroup --gid 1000 satosa; 	adduser -D -G satosa --uid 1000 satosa; 	apk add --no-cache 		bash 		jq 		libxml2-utils 		openssl 		xmlsec 	; 	pip install --no-cache-dir 		yq 	; # buildkit
-# Thu, 05 Nov 2026 21:34:09 GMT
+# Tue, 08 Dec 2026 23:11:13 GMT
 ENV SATOSA_VERSION=8.6.0
-# Thu, 05 Nov 2026 21:34:09 GMT
+# Tue, 08 Dec 2026 23:11:13 GMT
 RUN set -eux; 	apk add --no-cache --virtual .build-deps 		bluez-dev 		bzip2-dev 		cargo 		coreutils 		dpkg 		dpkg-dev 		expat-dev 		findutils 		gcc 		gdbm-dev 		libc-dev 		libffi-dev 		libnsl-dev 		libtirpc-dev 		linux-headers 		make 		musl-dev 		ncurses-dev 		openssl-dev 		pax-utils 		pkgconfig 		python3-dev 		readline-dev 		sqlite-dev 		tcl-dev 		tk 		tk-dev 		util-linux-dev 		xz-dev 		zlib-dev 	; 	pip install --no-cache-dir 		satosa[idpy_oidc_backend,ldap,pyop_mongo,pyop_redis]==${SATOSA_VERSION} 	; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec scanelf --needed --nobanner --format '%n#p' '{}' ';' 		| tr ',' '\n' 		| sort -u 		| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 		| fgrep -v libgcc_s- 		| fgrep -v libc.so 		| xargs -rt apk add --no-network --virtual .satosa-rundeps 	; 	apk del --no-network .build-deps; 	mkdir /etc/satosa; 	chown -R satosa:satosa /etc/satosa # buildkit
-# Thu, 05 Nov 2026 21:34:10 GMT
+# Tue, 08 Dec 2026 23:11:14 GMT
 RUN set -eux; 	python -c 'import urllib.request; urllib.request.urlretrieve("https://github.com/IdentityPython/SATOSA/archive/refs/tags/v'${SATOSA_VERSION%%[a-z]*}'.tar.gz","/tmp/satosa.tgz")'; 	mkdir /usr/share/satosa; 	tar --extract --directory /usr/share/satosa --strip-components=1 --file /tmp/satosa.tgz SATOSA-${SATOSA_VERSION%%[a-z]*}/example/; 	rm /tmp/satosa.tgz # buildkit
-# Thu, 05 Nov 2026 21:34:10 GMT
+# Tue, 08 Dec 2026 23:11:14 GMT
 WORKDIR /etc/satosa
-# Thu, 05 Nov 2026 21:34:10 GMT
+# Tue, 08 Dec 2026 23:11:14 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:34:10 GMT
+# Tue, 08 Dec 2026 23:11:14 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:34:10 GMT
+# Tue, 08 Dec 2026 23:11:14 GMT
 EXPOSE map[8080/tcp:{}]
-# Thu, 05 Nov 2026 21:34:10 GMT
+# Tue, 08 Dec 2026 23:11:14 GMT
 USER satosa:satosa
-# Thu, 05 Nov 2026 21:34:10 GMT
+# Tue, 08 Dec 2026 23:11:14 GMT
 CMD ["gunicorn" "-b0.0.0.0:8080" "satosa.wsgi:app"]
 ```
 
@@ -190,59 +190,59 @@ CMD ["gunicorn" "-b0.0.0.0:8080" "satosa.wsgi:app"]
 		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
 		Size: 4.2 MB (4190595 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:04f886017a72a598b8c5bc682c8f8d4bb3ffffeee958e04d20604c20b5c92960`  
-		Last Modified: Thu, 05 Nov 2026 19:24:40 GMT  
-		Size: 415.5 KB (415548 bytes)  
+	-	`sha256:de635ac8f1d737b343ee4e6be1f74d1e02b4a250bcd768014f4726d44b1e9b1a`  
+		Last Modified: Tue, 08 Dec 2026 22:19:04 GMT  
+		Size: 415.6 KB (415564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40028eda5c69f532302c054f13641e4de30523a134b33de828648f90eac93411`  
-		Last Modified: Thu, 05 Nov 2026 19:24:41 GMT  
-		Size: 13.7 MB (13661367 bytes)  
+	-	`sha256:ca8b2a09caec2134b17f6df08ac0a2d03dea1f0a7955314bd9d37160293065bc`  
+		Last Modified: Tue, 08 Dec 2026 22:19:05 GMT  
+		Size: 16.8 MB (16801029 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59e89a7e13cc0496ed5e5004a75a95aa279417f5ef513f6471761d6c6a433f28`  
-		Last Modified: Thu, 05 Nov 2026 19:24:40 GMT  
+	-	`sha256:f2219e1fd2162e9b78ec05a61e0ad3350b60a7f56278b51c69a711ab653f3107`  
+		Last Modified: Tue, 08 Dec 2026 22:19:04 GMT  
 		Size: 249.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2c4ebfd58c86a160a0fef68edb259ad7fa78b7be7ce571740fb044eafffd1761`  
-		Last Modified: Thu, 05 Nov 2026 21:34:20 GMT  
-		Size: 7.2 MB (7237320 bytes)  
+	-	`sha256:2cc0c780f64244d317d09c5310dfa4a1ae252ccbd142b3634a8d7266364932f6`  
+		Last Modified: Tue, 08 Dec 2026 23:11:24 GMT  
+		Size: 7.4 MB (7438314 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:11e6592defaf001f81607144be9bd234fbb48c30ea71d5393089bced938f4bab`  
-		Last Modified: Thu, 05 Nov 2026 21:34:21 GMT  
-		Size: 28.3 MB (28263229 bytes)  
+	-	`sha256:3194059ce0a29cf09d2334268d91c062decc605efb5e8cf00816ec6ce990f819`  
+		Last Modified: Tue, 08 Dec 2026 23:11:24 GMT  
+		Size: 29.1 MB (29061007 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0c22531f7cad3f6ded305f91fb7b67194f9630fe4ea02fa0fa4ed547bfb05a28`  
-		Last Modified: Thu, 05 Nov 2026 21:34:20 GMT  
-		Size: 10.4 KB (10450 bytes)  
+	-	`sha256:3aa03161f9a8255c5ed582b46b1ebcc383a90ee9f30432dd1b96fe025775b0f8`  
+		Last Modified: Tue, 08 Dec 2026 23:11:23 GMT  
+		Size: 10.5 KB (10452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:013e34d751c2a6cd7f1add7eb721767cc04498c5160eff9f75868705e8e0406b`  
-		Last Modified: Thu, 05 Nov 2026 21:34:20 GMT  
-		Size: 2.1 KB (2076 bytes)  
+	-	`sha256:7f6e5d17ef6f207212ac79b110b446784bfc4ec4f1a5b8fa919c2bf18751dd71`  
+		Last Modified: Tue, 08 Dec 2026 23:11:23 GMT  
+		Size: 2.1 KB (2078 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `satosa:alpine` - unknown; unknown
 
 ```console
-$ docker pull satosa@sha256:330beec1e0ff9fec362e6237e68c9b9b49ece027c6572e7dfa2f12b69a9d2ce8
+$ docker pull satosa@sha256:5aa66d91ee420790852ee51e048f8979c40edbd973ca25ddf366a9a03636f28b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **806.1 KB (806055 bytes)**  
+-	Total Size: **806.3 KB (806336 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bcd83b389f9b5724d02e843e25563dd667f5631088015d1c013450d004f3d0e`
+-	Image ID: `sha256:216eaee904d5cc2a18da03b02919fe8ea1c117517de852803270fb93d1a937f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3f865f37fc8dc320b7025df3fb355f6f361e6a5953748da788f6d63689f448a6`  
-		Last Modified: Thu, 05 Nov 2026 21:34:20 GMT  
-		Size: 783.0 KB (783022 bytes)  
+	-	`sha256:d370825100fceb87e8cc04a8d5c022a43982fe1f864fc1f1ed767491e140968d`  
+		Last Modified: Tue, 08 Dec 2026 23:11:23 GMT  
+		Size: 783.3 KB (783302 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2bc55a10caa88ac1c84dc4edd6c66d5eff238d2869cb63609038078e364d0747`  
-		Last Modified: Thu, 05 Nov 2026 21:34:19 GMT  
-		Size: 23.0 KB (23033 bytes)  
+	-	`sha256:367448c31296465958f0a8d374e7184155b92d14f839d9e96b1f5cb632514557`  
+		Last Modified: Tue, 08 Dec 2026 23:11:23 GMT  
+		Size: 23.0 KB (23034 bytes)  
 		MIME: application/vnd.in-toto+json
