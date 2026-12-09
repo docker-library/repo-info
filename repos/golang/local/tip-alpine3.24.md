@@ -1,10 +1,10 @@
-# `golang:tip-20261127-alpine3.24`
+# `golang:tip-20261206-alpine3.24`
 
 ## Docker Metadata
 
-- Image ID: `sha256:9f9b450b61035683135ae07502968bb659fa14f95adb74d0c5420921c5ab2afe`
-- Created: `2026-12-01T18:34:42.369625308Z`
-- Virtual Size: ~ 301.22 Mb  
+- Image ID: `sha256:5803192963a6b5f0c4af5670a5a1b0303c7bec796cad6563215e1399879471f1`
+- Created: `2026-12-08T18:23:40.806405283Z`
+- Virtual Size: ~ 301.73 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["/bin/sh"]`

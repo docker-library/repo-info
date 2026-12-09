@@ -1,10 +1,10 @@
-# `golang:tip-20261127-bookworm`
+# `golang:tip-20261206-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:85e1d47ce9137b53b235bc12e3735463dadcb6fc7fc2cc924b27339e865ce9cf`
-- Created: `2026-12-01T18:34:57.758451877Z`
-- Virtual Size: ~ 892.84 Mb  
+- Image ID: `sha256:ee44f72c31ab6af79b7e3b8563aa33554957efb72ee57a2fe887740553b493c8`
+- Created: `2026-12-08T18:23:42.4194556Z`
+- Virtual Size: ~ 893.43 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
@@ -2152,11 +2152,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libzstd/1.5.4+dfsg2-5/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libzstd/1.5.4+dfsg2-5/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `linux=6.1.192-3`
+### `dpkg` source package: `linux=6.1.194-1`
 
 Binary Packages:
 
-- `linux-libc-dev:amd64=6.1.192-3`
+- `linux-libc-dev:amd64=6.1.194-1`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
@@ -2171,17 +2171,17 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris linux=6.1.192-3
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192-3.dsc' linux_6.1.192-3.dsc 399396 SHA256:935ea63f59b054c1b1f686f2ed5812c240ee7455959627157c872df57bd9c122
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192.orig.tar.xz' linux_6.1.192.orig.tar.xz 138014500 SHA256:22c0dd635fead7dcba91baf1893e6569634df86ffe6b7b96a201624cc0e88efe
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192-3.debian.tar.xz' linux_6.1.192-3.debian.tar.xz 1977048 SHA256:1a93e6c24ac6ac14f757dc4dc103b908b5f77eb9727ed5664551479482c91aa8
+$ apt-get source -qq --print-uris linux=6.1.194-1
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.194-1.dsc' linux_6.1.194-1.dsc 399396 SHA256:622ab6a1a51d40229867d9ca0af645d059d16ff60917bc6b2413eca79883c975
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.194.orig.tar.xz' linux_6.1.194.orig.tar.xz 138759352 SHA256:5e89b5ad3cd141e4d8bb35c77371ed59aac04c359d52f100092a6a4979c5acb0
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.194-1.debian.tar.xz' linux_6.1.194-1.debian.tar.xz 2034536 SHA256:d143346cb1d848314ab2971a3a3953a20e625271919660a363376858764c75d6
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/linux/6.1.192-3/ (for browsing the source)
-- https://sources.debian.net/src/linux/6.1.192-3/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/linux/6.1.192-3/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/linux/6.1.194-1/ (for browsing the source)
+- https://sources.debian.net/src/linux/6.1.194-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/linux/6.1.194-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `lz4=1.9.4-1`
 
@@ -2817,11 +2817,10 @@ Other potentially useful URLs:
 Binary Packages:
 
 - `libpkgconf3:amd64=1.8.1-1`
-- `pkg-config:amd64=1.8.1-1`
 - `pkgconf:amd64=1.8.1-1`
 - `pkgconf-bin=1.8.1-1`
 
-Licenses: (parsed from: `/usr/share/doc/libpkgconf3/copyright`, `/usr/share/doc/pkg-config/copyright`, `/usr/share/doc/pkgconf/copyright`, `/usr/share/doc/pkgconf-bin/copyright`)
+Licenses: (parsed from: `/usr/share/doc/libpkgconf3/copyright`, `/usr/share/doc/pkgconf/copyright`, `/usr/share/doc/pkgconf-bin/copyright`)
 
 - `BSD-2`
 - `BSD-4`

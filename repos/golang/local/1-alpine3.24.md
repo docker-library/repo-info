@@ -1,16 +1,16 @@
-# `golang:1.27.4-alpine3.24`
+# `golang:1.27.5-alpine3.24`
 
 ## Docker Metadata
 
-- Image ID: `sha256:3f9f7b68d2300deb4acba48650f28dec9098ead84cd167a56c0e2bf361f24592`
-- Created: `2026-11-10T18:20:56.574365446Z`
-- Virtual Size: ~ 253.2 Mb  
+- Image ID: `sha256:3eb57f1b6adebd88f6afa0ff32e7071071e3155c5bc6354b2997e993652b81dc`
+- Created: `2026-12-08T18:11:39.510672788Z`
+- Virtual Size: ~ 253.46 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["/bin/sh"]`
 - Environment:
   - `PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `GOLANG_VERSION=1.27.4`
+  - `GOLANG_VERSION=1.27.5`
   - `GOTOOLCHAIN=local`
   - `GOPATH=/go`
 
