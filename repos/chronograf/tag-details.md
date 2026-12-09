@@ -8,8 +8,8 @@
 -	[`chronograf:1.10.9-alpine`](#chronograf1109-alpine)
 -	[`chronograf:1.11`](#chronograf111)
 -	[`chronograf:1.11-alpine`](#chronograf111-alpine)
--	[`chronograf:1.11.8`](#chronograf1118)
--	[`chronograf:1.11.8-alpine`](#chronograf1118-alpine)
+-	[`chronograf:1.11.9`](#chronograf1119)
+-	[`chronograf:1.11.9-alpine`](#chronograf1119-alpine)
 -	[`chronograf:alpine`](#chronografalpine)
 -	[`chronograf:latest`](#chronograflatest)
 
@@ -788,7 +788,7 @@ $ docker pull chronograf@sha256:13d24eb02dff4f6c73c9599a678533f74f5d7fae1c0c1e6e
 ## `chronograf:1.11`
 
 ```console
-$ docker pull chronograf@sha256:c6312948e367e0c189cfbd0ac161fb9286755cb644fc796b74e16120efe91e44
+$ docker pull chronograf@sha256:4392c52304c40ea5256fb81a26292be0caee8d91439b93bcae935c03a18daa8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -801,38 +801,38 @@ $ docker pull chronograf@sha256:c6312948e367e0c189cfbd0ac161fb9286755cb644fc796b
 ### `chronograf:1.11` - linux; amd64
 
 ```console
-$ docker pull chronograf@sha256:74b2bddf7cea9c6fb1d24800b0f631944e993b8f53f479dd3846d3abdfead5b5
+$ docker pull chronograf@sha256:d6616b0087e9dc6beed389fd83d2140bc33684145a4d81b93d2d0875911dd8aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **97.0 MB (97024549 bytes)**  
+-	Total Size: **97.1 MB (97082756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a69caff4ad0ac51281560d2c0b1e6042b5b96cbd75e07cc68360a4e2bd2cc3ca`
+-	Image ID: `sha256:a3abc5d53abdee6398ab992ebe511a975c34d02111c8868746b567482ef97e8a`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["chronograf"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Thu, 26 Nov 2026 01:18:44 GMT
+# Wed, 09 Dec 2026 19:44:26 GMT
 RUN set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apt-get update && apt-get install -y gnupg ca-certificates dirmngr --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
-ENV CHRONOGRAF_VERSION=1.11.8
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
+ENV CHRONOGRAF_VERSION=1.11.9
+# Wed, 09 Dec 2026 19:44:32 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in       amd64) ARCH='amd64';;       arm64) ARCH='arm64';;       armhf) ARCH='armhf';;       armel) ARCH='armel';;       *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     set -x &&     apt-get update && apt-get install -y ca-certificates curl --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc" &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb" &&     gpg --batch --verify chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     dpkg -i chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     rm -f chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb* &&     apt-get purge -y --auto-remove $buildDeps # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 COPY LICENSE /usr/share/chronograf/LICENSE # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 COPY agpl-3.0.md /usr/share/chronograf/agpl-3.0.md # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 EXPOSE map[8888/tcp:{}]
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 VOLUME [/var/lib/chronograf]
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:33 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:33 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:33 GMT
 CMD ["chronograf"]
 ```
 
@@ -841,86 +841,86 @@ CMD ["chronograf"]
 		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
 		Size: 28.2 MB (28247960 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:72da6bff2bf3dae3e70e86eefd8750bffe190112791bf7d4564553ff2adf1df9`  
-		Last Modified: Thu, 26 Nov 2026 01:19:06 GMT  
-		Size: 7.7 MB (7704268 bytes)  
+	-	`sha256:7b594760736f87d1f31c69a95a6e716cb55c7a964cb8cb5652b7840e08c33026`  
+		Last Modified: Wed, 09 Dec 2026 19:44:47 GMT  
+		Size: 7.7 MB (7704323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b22d21034498aa265c68f7c23c7c8cc61956971061e98434e9c4803074f5142`  
-		Last Modified: Thu, 26 Nov 2026 01:19:07 GMT  
-		Size: 61.0 MB (61047849 bytes)  
+	-	`sha256:0986a50c355cd744a5fc8bece0d6a9eb7c24ed27dd7dd0c0b3d816fbc84eff81`  
+		Last Modified: Wed, 09 Dec 2026 19:44:48 GMT  
+		Size: 61.1 MB (61106016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a749d207fc253da1276440d17a9972d0c1f96064ca843a5f938095a7098691ec`  
-		Last Modified: Thu, 26 Nov 2026 01:19:05 GMT  
-		Size: 12.2 KB (12249 bytes)  
+	-	`sha256:dff9fc5017d7cba554cd393353bf3075ac7f5eb4ef23b6862f53b70283217e8c`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
+		Size: 12.2 KB (12241 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0fbea1920184f65f40a01e89874bcd763f2c1451af5ba18fc98bbc93bb7e9a71`  
-		Last Modified: Thu, 26 Nov 2026 01:19:05 GMT  
-		Size: 11.9 KB (11909 bytes)  
+	-	`sha256:5bb49f50f064de0a4e3ee97701da5d1e59c25722d3cb47cc3c6ecab86ec80343`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
+		Size: 11.9 KB (11901 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce7ced5677ad3a05da5bad0f6897619d92d09691faae6edf19fa59868433831c`  
-		Last Modified: Thu, 26 Nov 2026 01:19:06 GMT  
-		Size: 314.0 B  
+	-	`sha256:d8fd7e69e79f8eed31047f278829681640dcc1360516e0e139c16c5841ca13e0`  
+		Last Modified: Wed, 09 Dec 2026 19:44:47 GMT  
+		Size: 315.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `chronograf:1.11` - unknown; unknown
 
 ```console
-$ docker pull chronograf@sha256:b18f4e2f7ab3c40ce01b8d0313315fbe289e37a53556a6357d4245d21494d415
+$ docker pull chronograf@sha256:0fc9249d77db5def13944d901618e762b636afcbd545a905d2ef07a73e0fa792
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.9 MB (2894972 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9a2791bcb00ad2a25a205e2c070ba033644888bf88f49be6f892b9b08150733`
+-	Image ID: `sha256:531da62b234a9ee7e651fe5878dcc6073e80d6276c0410c502235b7c6b3de9e7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf542f46c8b801969726a2cf4aed8de1bba922d3ac26d21e3546ed3eb3aac6d4`  
-		Last Modified: Thu, 26 Nov 2026 01:19:06 GMT  
+	-	`sha256:8fc7a063afb19e32b28df68e0badbc2d6cbdf8109449c71d069be3e87b6d5cd3`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
 		Size: 2.9 MB (2878887 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f3a12839cff2cc547635c4445cb46819395ccb3ac90716c164a66e5bde076dbd`  
-		Last Modified: Thu, 26 Nov 2026 01:19:05 GMT  
+	-	`sha256:af458c062a8808b167b5777c539cd9483eafc06298b7254ec1fd63e720c23b34`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
 		Size: 16.1 KB (16085 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `chronograf:1.11` - linux; arm64 variant v8
 
 ```console
-$ docker pull chronograf@sha256:fcb0fa157ccaffbc121952695904336d92e9d5018fd0227fb47d0561276ee548
+$ docker pull chronograf@sha256:b83946779a52cd450cac8d916afeab1fb9d27f5f1e46fc22ac993a936f85afc5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **93.7 MB (93673147 bytes)**  
+-	Total Size: **93.7 MB (93721838 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e294da3a7efb5fef40198556d53d3df1ca3d94ae6dfd24d8bb8d7bc1e1f0728f`
+-	Image ID: `sha256:62528c519911582f08181a57568854522187271b07d686498bc1ce59b1fe78e5`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["chronograf"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Thu, 26 Nov 2026 01:18:16 GMT
+# Wed, 09 Dec 2026 19:45:15 GMT
 RUN set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apt-get update && apt-get install -y gnupg ca-certificates dirmngr --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
-ENV CHRONOGRAF_VERSION=1.11.8
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
+ENV CHRONOGRAF_VERSION=1.11.9
+# Wed, 09 Dec 2026 19:45:22 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in       amd64) ARCH='amd64';;       arm64) ARCH='arm64';;       armhf) ARCH='armhf';;       armel) ARCH='armel';;       *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     set -x &&     apt-get update && apt-get install -y ca-certificates curl --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc" &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb" &&     gpg --batch --verify chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     dpkg -i chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     rm -f chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb* &&     apt-get purge -y --auto-remove $buildDeps # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 COPY LICENSE /usr/share/chronograf/LICENSE # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 COPY agpl-3.0.md /usr/share/chronograf/agpl-3.0.md # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 EXPOSE map[8888/tcp:{}]
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 VOLUME [/var/lib/chronograf]
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 CMD ["chronograf"]
 ```
 
@@ -929,55 +929,55 @@ CMD ["chronograf"]
 		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
 		Size: 28.1 MB (28144305 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ccf50dcd96652e6c1c3dce247c9cdf39f845ba2592060faed5d8dcac850d633`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
-		Size: 7.5 MB (7515176 bytes)  
+	-	`sha256:3336747c10f5ddc7f3898b1a21320218110ac52db8663e449d21dd515ba300f6`  
+		Last Modified: Wed, 09 Dec 2026 19:45:37 GMT  
+		Size: 7.5 MB (7515194 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3fadd0011deaac9883f90ad2d1910ac322889e070f71ff573858edda92e97dce`  
-		Last Modified: Thu, 26 Nov 2026 01:18:39 GMT  
-		Size: 58.0 MB (57989200 bytes)  
+	-	`sha256:b8f262c7cdc7fbaad133a36bf51ebbe83e663b33edca9de2695dcf852ac80ebd`  
+		Last Modified: Wed, 09 Dec 2026 19:45:38 GMT  
+		Size: 58.0 MB (58037867 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f87a05e367e464ae2a63ab8f6b354053bb2682c6673552a27df94f4515f752f6`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
-		Size: 12.2 KB (12246 bytes)  
+	-	`sha256:8c93f441c0aa3a4d2422dcd23bc1e8f250ef0f671dd3582f2233e9b34436adb3`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
+		Size: 12.2 KB (12248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d64e7db823b4537fdd999080991eb85eed31f92bce20f735b6bf89bcf4131dca`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
-		Size: 11.9 KB (11906 bytes)  
+	-	`sha256:9c13996b74cc5b96a13c35770c0a968bff04e93e0ac3301b8469a4b3dc8c6fa9`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
+		Size: 11.9 KB (11908 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:153bce12ddb1d5ce918a3da0488302cffd01e57b956caf45277d963e38994065`  
-		Last Modified: Thu, 26 Nov 2026 01:18:38 GMT  
-		Size: 314.0 B  
+	-	`sha256:d08e9442b1d0da9c49c9d82ef7a1f3af56508a77d4cbf1ee414ffac601f34238`  
+		Last Modified: Wed, 09 Dec 2026 19:45:37 GMT  
+		Size: 316.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `chronograf:1.11` - unknown; unknown
 
 ```console
-$ docker pull chronograf@sha256:e850d0dc1e302f24178901d3e9f6e31c0857bf2d5abb53a33377894b6a8dda01
+$ docker pull chronograf@sha256:9d572e7781ca291379b7aebfec5f4a05059dbc668ee67584ff606f7948e0c509
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.9 MB (2894293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df6750a2763f87c2f338bc51ef92b6d78466b2ea635a4520d276caf8b4cec61b`
+-	Image ID: `sha256:c5124a0bf36f374519741744e48853687d2e8fbb64841a18dde1b9b2a2709a2e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:16c3f22c80fcc08cf83d5fa7c0bfdcc07bd9fa9ff6108a5f350d57209c304dc7`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
+	-	`sha256:c6900b2c0c4c088f01b24cf42fe5f037a5a3882345e052e083de6d8ccf02fd20`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
 		Size: 2.9 MB (2878101 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:91ee24c758c8dc48339abe382e5226c010a616c9c5de1c0605e934fdf62a77ac`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
+	-	`sha256:077b60f1166c010740a694682522e525e133a90c4f502598f27843b9c2b1ab33`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
 		Size: 16.2 KB (16192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `chronograf:1.11-alpine`
 
 ```console
-$ docker pull chronograf@sha256:6c336668d10159a3d4431ee99b96a256eb71023859ebf41d18f813086cbe86c6
+$ docker pull chronograf@sha256:7bca5973cdb6d7e274c15233fc04a3d48434007afd032be5afd674b075e16eaf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -988,13 +988,13 @@ $ docker pull chronograf@sha256:6c336668d10159a3d4431ee99b96a256eb71023859ebf41d
 ### `chronograf:1.11-alpine` - linux; amd64
 
 ```console
-$ docker pull chronograf@sha256:1a8aa044b5cffc5471b68f89ce1cbe57db6fd30b67f8dcb2b65550e11605a5ea
+$ docker pull chronograf@sha256:42596109347d483bf88700ee3ca35caba6a7935c78624182397eb745abb24512
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **66.2 MB (66244813 bytes)**  
+-	Total Size: **66.3 MB (66305246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4953460b78fa25ec27dae5f1a379b39ad94412431c9dd9478ff6025fc9d8b8f`
+-	Image ID: `sha256:2e8e22267e9f557ef767a201596b01a4c93fdd242ae2d86bf2512e9393eb924f`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["chronograf"]`
 
@@ -1003,27 +1003,27 @@ $ docker pull chronograf@sha256:1a8aa044b5cffc5471b68f89ce1cbe57db6fd30b67f8dcb2
 ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:28 GMT
 CMD ["/bin/sh"]
-# Thu, 26 Nov 2026 01:19:12 GMT
+# Wed, 09 Dec 2026 19:44:20 GMT
 RUN echo 'hosts: files dns' >> /etc/nsswitch.conf # buildkit
-# Thu, 26 Nov 2026 01:19:13 GMT
+# Wed, 09 Dec 2026 19:44:21 GMT
 RUN apk add --no-cache ca-certificates setpriv &&     update-ca-certificates # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
-ENV CHRONOGRAF_VERSION=1.11.8
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
+ENV CHRONOGRAF_VERSION=1.11.9
+# Wed, 09 Dec 2026 19:44:27 GMT
 RUN set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apk add --no-cache --virtual .build-deps wget gnupg tar &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done &&     wget --no-verbose https://dl.influxdata.com/chronograf/releases/chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz.asc &&     wget --no-verbose https://dl.influxdata.com/chronograf/releases/chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz &&     gpg --batch --verify chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz.asc chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz &&     mkdir -p /usr/src &&     tar -C /usr/src -xzf chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz &&     rm -f /usr/src/chronograf-*/chronograf.conf &&     chmod +x /usr/src/chronograf-*/usr/bin/* &&     cp -a /usr/src/chronograf-*/usr/bin/* /usr/bin &&     gpgconf --kill all &&     rm -rf *.tar.gz* /usr/src /root/.gnupg &&     apk del .build-deps &&     addgroup -S chronograf &&     adduser -S chronograf -G chronograf &&     mkdir -m 0750 -p /var/lib/chronograf &&     chown chronograf:chronograf /var/lib/chronograf # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 COPY LICENSE /usr/share/chronograf/LICENSE # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 COPY agpl-3.0.md /usr/share/chronograf/agpl-3.0.md # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 EXPOSE map[8888/tcp:{}]
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 VOLUME [/var/lib/chronograf]
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 CMD ["chronograf"]
 ```
 
@@ -1032,59 +1032,59 @@ CMD ["chronograf"]
 		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
 		Size: 3.9 MB (3853673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4d6af22584cd1b9dcf67341a90e4cf1c48e47ad3a1613a68b0a6d1dc12508fd5`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
+	-	`sha256:173d91f44bbff001ac440672e232dfc44a6e8d08cf84dda2f17792072e4fa11e`  
+		Last Modified: Wed, 09 Dec 2026 19:44:39 GMT  
 		Size: 279.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:85d3269fc557ff669140006bccd41e158177ba45345c29699b22237497d48816`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
-		Size: 293.9 KB (293858 bytes)  
+	-	`sha256:d5462b0041b54a4722d96f06cf2291d2b24f3137236a9b71c56b9818f30faed1`  
+		Last Modified: Wed, 09 Dec 2026 19:44:40 GMT  
+		Size: 293.9 KB (293856 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:80589b471cee029b40bae9ee9cd76017a99500b490efe7326c78a2584063d97c`  
-		Last Modified: Thu, 26 Nov 2026 01:19:35 GMT  
-		Size: 62.1 MB (62072560 bytes)  
+	-	`sha256:b8d352653bb6b703e86e1ee49ccf5d845cd5bd1345248292942608d7e6e8e7fa`  
+		Last Modified: Wed, 09 Dec 2026 19:44:41 GMT  
+		Size: 62.1 MB (62132987 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:728bf3d96a2bfd44b3173cbc478fa9c07afade00a75641b675755932f999e99e`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
-		Size: 12.2 KB (12235 bytes)  
+	-	`sha256:883342a45a19cc0f259c2f616cd67ede1d4c3339be57f79efe807df74efbfb94`  
+		Last Modified: Wed, 09 Dec 2026 19:44:40 GMT  
+		Size: 12.2 KB (12239 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cdeda14b4fd32e78c15013fe334b396ce63b6f92d8a0f8138a5b4625de1b012b`  
-		Last Modified: Thu, 26 Nov 2026 01:19:34 GMT  
-		Size: 11.9 KB (11894 bytes)  
+	-	`sha256:bacb25c16811cd830fb8d0dd225884a7fd2528fc2b7fdce519b6d9558a74e388`  
+		Last Modified: Wed, 09 Dec 2026 19:44:41 GMT  
+		Size: 11.9 KB (11898 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96803b24b122e427921c6379ffcaa6ee6b412fbabf056b277e0de68ed1598c55`  
-		Last Modified: Thu, 26 Nov 2026 01:19:34 GMT  
+	-	`sha256:5c8a617a1d973d34ab50ee3525bde585f9b48003679419bf015f71f88c99dbf9`  
+		Last Modified: Wed, 09 Dec 2026 19:44:41 GMT  
 		Size: 314.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `chronograf:1.11-alpine` - unknown; unknown
 
 ```console
-$ docker pull chronograf@sha256:50e5ffee8a4f96ecca21f48709e3d03fbbc8c734a0dd72680c97d14129b7177d
+$ docker pull chronograf@sha256:6876286d6cb33e28659db8da30dc0f3830bec4085b933f3d68a528c39d9d91b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **271.5 KB (271534 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a2472bdf037a0f82a541dc6448955c90afad9e4dd218d688ab62a6297db4dc04`
+-	Image ID: `sha256:2c4779ebf37fb19dee0138adc044fe5937eb43cde68c2e377378c7d4ff21eca7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:815df22a58e956e189936559976f3e0372d621edb6aaf36454cd6a6dc7a68056`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
+	-	`sha256:cb666dc609adb56e8837c9503d0192aecdf59b5217490e63013ca3262d4304a7`  
+		Last Modified: Wed, 09 Dec 2026 19:44:40 GMT  
 		Size: 253.8 KB (253770 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a23e48958671cc375d1cb44c9e61965b392b55d95e9eb18db4d6c92834577bf`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
+	-	`sha256:d7cf0b4f5d750f191a8493f2607f0c1d87e7acaaf49d7a925560d28029fbd924`  
+		Last Modified: Wed, 09 Dec 2026 19:44:39 GMT  
 		Size: 17.8 KB (17764 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `chronograf:1.11.8`
+## `chronograf:1.11.9`
 
 ```console
-$ docker pull chronograf@sha256:c6312948e367e0c189cfbd0ac161fb9286755cb644fc796b74e16120efe91e44
+$ docker pull chronograf@sha256:4392c52304c40ea5256fb81a26292be0caee8d91439b93bcae935c03a18daa8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1094,41 +1094,41 @@ $ docker pull chronograf@sha256:c6312948e367e0c189cfbd0ac161fb9286755cb644fc796b
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 
-### `chronograf:1.11.8` - linux; amd64
+### `chronograf:1.11.9` - linux; amd64
 
 ```console
-$ docker pull chronograf@sha256:74b2bddf7cea9c6fb1d24800b0f631944e993b8f53f479dd3846d3abdfead5b5
+$ docker pull chronograf@sha256:d6616b0087e9dc6beed389fd83d2140bc33684145a4d81b93d2d0875911dd8aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **97.0 MB (97024549 bytes)**  
+-	Total Size: **97.1 MB (97082756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a69caff4ad0ac51281560d2c0b1e6042b5b96cbd75e07cc68360a4e2bd2cc3ca`
+-	Image ID: `sha256:a3abc5d53abdee6398ab992ebe511a975c34d02111c8868746b567482ef97e8a`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["chronograf"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Thu, 26 Nov 2026 01:18:44 GMT
+# Wed, 09 Dec 2026 19:44:26 GMT
 RUN set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apt-get update && apt-get install -y gnupg ca-certificates dirmngr --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
-ENV CHRONOGRAF_VERSION=1.11.8
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
+ENV CHRONOGRAF_VERSION=1.11.9
+# Wed, 09 Dec 2026 19:44:32 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in       amd64) ARCH='amd64';;       arm64) ARCH='arm64';;       armhf) ARCH='armhf';;       armel) ARCH='armel';;       *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     set -x &&     apt-get update && apt-get install -y ca-certificates curl --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc" &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb" &&     gpg --batch --verify chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     dpkg -i chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     rm -f chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb* &&     apt-get purge -y --auto-remove $buildDeps # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 COPY LICENSE /usr/share/chronograf/LICENSE # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 COPY agpl-3.0.md /usr/share/chronograf/agpl-3.0.md # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 EXPOSE map[8888/tcp:{}]
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 VOLUME [/var/lib/chronograf]
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:33 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:33 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:33 GMT
 CMD ["chronograf"]
 ```
 
@@ -1137,86 +1137,86 @@ CMD ["chronograf"]
 		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
 		Size: 28.2 MB (28247960 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:72da6bff2bf3dae3e70e86eefd8750bffe190112791bf7d4564553ff2adf1df9`  
-		Last Modified: Thu, 26 Nov 2026 01:19:06 GMT  
-		Size: 7.7 MB (7704268 bytes)  
+	-	`sha256:7b594760736f87d1f31c69a95a6e716cb55c7a964cb8cb5652b7840e08c33026`  
+		Last Modified: Wed, 09 Dec 2026 19:44:47 GMT  
+		Size: 7.7 MB (7704323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b22d21034498aa265c68f7c23c7c8cc61956971061e98434e9c4803074f5142`  
-		Last Modified: Thu, 26 Nov 2026 01:19:07 GMT  
-		Size: 61.0 MB (61047849 bytes)  
+	-	`sha256:0986a50c355cd744a5fc8bece0d6a9eb7c24ed27dd7dd0c0b3d816fbc84eff81`  
+		Last Modified: Wed, 09 Dec 2026 19:44:48 GMT  
+		Size: 61.1 MB (61106016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a749d207fc253da1276440d17a9972d0c1f96064ca843a5f938095a7098691ec`  
-		Last Modified: Thu, 26 Nov 2026 01:19:05 GMT  
-		Size: 12.2 KB (12249 bytes)  
+	-	`sha256:dff9fc5017d7cba554cd393353bf3075ac7f5eb4ef23b6862f53b70283217e8c`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
+		Size: 12.2 KB (12241 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0fbea1920184f65f40a01e89874bcd763f2c1451af5ba18fc98bbc93bb7e9a71`  
-		Last Modified: Thu, 26 Nov 2026 01:19:05 GMT  
-		Size: 11.9 KB (11909 bytes)  
+	-	`sha256:5bb49f50f064de0a4e3ee97701da5d1e59c25722d3cb47cc3c6ecab86ec80343`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
+		Size: 11.9 KB (11901 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce7ced5677ad3a05da5bad0f6897619d92d09691faae6edf19fa59868433831c`  
-		Last Modified: Thu, 26 Nov 2026 01:19:06 GMT  
-		Size: 314.0 B  
+	-	`sha256:d8fd7e69e79f8eed31047f278829681640dcc1360516e0e139c16c5841ca13e0`  
+		Last Modified: Wed, 09 Dec 2026 19:44:47 GMT  
+		Size: 315.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `chronograf:1.11.8` - unknown; unknown
+### `chronograf:1.11.9` - unknown; unknown
 
 ```console
-$ docker pull chronograf@sha256:b18f4e2f7ab3c40ce01b8d0313315fbe289e37a53556a6357d4245d21494d415
+$ docker pull chronograf@sha256:0fc9249d77db5def13944d901618e762b636afcbd545a905d2ef07a73e0fa792
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.9 MB (2894972 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9a2791bcb00ad2a25a205e2c070ba033644888bf88f49be6f892b9b08150733`
+-	Image ID: `sha256:531da62b234a9ee7e651fe5878dcc6073e80d6276c0410c502235b7c6b3de9e7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf542f46c8b801969726a2cf4aed8de1bba922d3ac26d21e3546ed3eb3aac6d4`  
-		Last Modified: Thu, 26 Nov 2026 01:19:06 GMT  
+	-	`sha256:8fc7a063afb19e32b28df68e0badbc2d6cbdf8109449c71d069be3e87b6d5cd3`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
 		Size: 2.9 MB (2878887 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f3a12839cff2cc547635c4445cb46819395ccb3ac90716c164a66e5bde076dbd`  
-		Last Modified: Thu, 26 Nov 2026 01:19:05 GMT  
+	-	`sha256:af458c062a8808b167b5777c539cd9483eafc06298b7254ec1fd63e720c23b34`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
 		Size: 16.1 KB (16085 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `chronograf:1.11.8` - linux; arm64 variant v8
+### `chronograf:1.11.9` - linux; arm64 variant v8
 
 ```console
-$ docker pull chronograf@sha256:fcb0fa157ccaffbc121952695904336d92e9d5018fd0227fb47d0561276ee548
+$ docker pull chronograf@sha256:b83946779a52cd450cac8d916afeab1fb9d27f5f1e46fc22ac993a936f85afc5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **93.7 MB (93673147 bytes)**  
+-	Total Size: **93.7 MB (93721838 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e294da3a7efb5fef40198556d53d3df1ca3d94ae6dfd24d8bb8d7bc1e1f0728f`
+-	Image ID: `sha256:62528c519911582f08181a57568854522187271b07d686498bc1ce59b1fe78e5`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["chronograf"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Thu, 26 Nov 2026 01:18:16 GMT
+# Wed, 09 Dec 2026 19:45:15 GMT
 RUN set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apt-get update && apt-get install -y gnupg ca-certificates dirmngr --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
-ENV CHRONOGRAF_VERSION=1.11.8
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
+ENV CHRONOGRAF_VERSION=1.11.9
+# Wed, 09 Dec 2026 19:45:22 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in       amd64) ARCH='amd64';;       arm64) ARCH='arm64';;       armhf) ARCH='armhf';;       armel) ARCH='armel';;       *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     set -x &&     apt-get update && apt-get install -y ca-certificates curl --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc" &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb" &&     gpg --batch --verify chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     dpkg -i chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     rm -f chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb* &&     apt-get purge -y --auto-remove $buildDeps # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 COPY LICENSE /usr/share/chronograf/LICENSE # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 COPY agpl-3.0.md /usr/share/chronograf/agpl-3.0.md # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 EXPOSE map[8888/tcp:{}]
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 VOLUME [/var/lib/chronograf]
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 CMD ["chronograf"]
 ```
 
@@ -1225,55 +1225,55 @@ CMD ["chronograf"]
 		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
 		Size: 28.1 MB (28144305 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ccf50dcd96652e6c1c3dce247c9cdf39f845ba2592060faed5d8dcac850d633`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
-		Size: 7.5 MB (7515176 bytes)  
+	-	`sha256:3336747c10f5ddc7f3898b1a21320218110ac52db8663e449d21dd515ba300f6`  
+		Last Modified: Wed, 09 Dec 2026 19:45:37 GMT  
+		Size: 7.5 MB (7515194 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3fadd0011deaac9883f90ad2d1910ac322889e070f71ff573858edda92e97dce`  
-		Last Modified: Thu, 26 Nov 2026 01:18:39 GMT  
-		Size: 58.0 MB (57989200 bytes)  
+	-	`sha256:b8f262c7cdc7fbaad133a36bf51ebbe83e663b33edca9de2695dcf852ac80ebd`  
+		Last Modified: Wed, 09 Dec 2026 19:45:38 GMT  
+		Size: 58.0 MB (58037867 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f87a05e367e464ae2a63ab8f6b354053bb2682c6673552a27df94f4515f752f6`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
-		Size: 12.2 KB (12246 bytes)  
+	-	`sha256:8c93f441c0aa3a4d2422dcd23bc1e8f250ef0f671dd3582f2233e9b34436adb3`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
+		Size: 12.2 KB (12248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d64e7db823b4537fdd999080991eb85eed31f92bce20f735b6bf89bcf4131dca`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
-		Size: 11.9 KB (11906 bytes)  
+	-	`sha256:9c13996b74cc5b96a13c35770c0a968bff04e93e0ac3301b8469a4b3dc8c6fa9`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
+		Size: 11.9 KB (11908 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:153bce12ddb1d5ce918a3da0488302cffd01e57b956caf45277d963e38994065`  
-		Last Modified: Thu, 26 Nov 2026 01:18:38 GMT  
-		Size: 314.0 B  
+	-	`sha256:d08e9442b1d0da9c49c9d82ef7a1f3af56508a77d4cbf1ee414ffac601f34238`  
+		Last Modified: Wed, 09 Dec 2026 19:45:37 GMT  
+		Size: 316.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `chronograf:1.11.8` - unknown; unknown
+### `chronograf:1.11.9` - unknown; unknown
 
 ```console
-$ docker pull chronograf@sha256:e850d0dc1e302f24178901d3e9f6e31c0857bf2d5abb53a33377894b6a8dda01
+$ docker pull chronograf@sha256:9d572e7781ca291379b7aebfec5f4a05059dbc668ee67584ff606f7948e0c509
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.9 MB (2894293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df6750a2763f87c2f338bc51ef92b6d78466b2ea635a4520d276caf8b4cec61b`
+-	Image ID: `sha256:c5124a0bf36f374519741744e48853687d2e8fbb64841a18dde1b9b2a2709a2e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:16c3f22c80fcc08cf83d5fa7c0bfdcc07bd9fa9ff6108a5f350d57209c304dc7`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
+	-	`sha256:c6900b2c0c4c088f01b24cf42fe5f037a5a3882345e052e083de6d8ccf02fd20`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
 		Size: 2.9 MB (2878101 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:91ee24c758c8dc48339abe382e5226c010a616c9c5de1c0605e934fdf62a77ac`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
+	-	`sha256:077b60f1166c010740a694682522e525e133a90c4f502598f27843b9c2b1ab33`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
 		Size: 16.2 KB (16192 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `chronograf:1.11.8-alpine`
+## `chronograf:1.11.9-alpine`
 
 ```console
-$ docker pull chronograf@sha256:6c336668d10159a3d4431ee99b96a256eb71023859ebf41d18f813086cbe86c6
+$ docker pull chronograf@sha256:7bca5973cdb6d7e274c15233fc04a3d48434007afd032be5afd674b075e16eaf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1281,16 +1281,16 @@ $ docker pull chronograf@sha256:6c336668d10159a3d4431ee99b96a256eb71023859ebf41d
 	-	linux; amd64
 	-	unknown; unknown
 
-### `chronograf:1.11.8-alpine` - linux; amd64
+### `chronograf:1.11.9-alpine` - linux; amd64
 
 ```console
-$ docker pull chronograf@sha256:1a8aa044b5cffc5471b68f89ce1cbe57db6fd30b67f8dcb2b65550e11605a5ea
+$ docker pull chronograf@sha256:42596109347d483bf88700ee3ca35caba6a7935c78624182397eb745abb24512
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **66.2 MB (66244813 bytes)**  
+-	Total Size: **66.3 MB (66305246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4953460b78fa25ec27dae5f1a379b39ad94412431c9dd9478ff6025fc9d8b8f`
+-	Image ID: `sha256:2e8e22267e9f557ef767a201596b01a4c93fdd242ae2d86bf2512e9393eb924f`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["chronograf"]`
 
@@ -1299,27 +1299,27 @@ $ docker pull chronograf@sha256:1a8aa044b5cffc5471b68f89ce1cbe57db6fd30b67f8dcb2
 ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:28 GMT
 CMD ["/bin/sh"]
-# Thu, 26 Nov 2026 01:19:12 GMT
+# Wed, 09 Dec 2026 19:44:20 GMT
 RUN echo 'hosts: files dns' >> /etc/nsswitch.conf # buildkit
-# Thu, 26 Nov 2026 01:19:13 GMT
+# Wed, 09 Dec 2026 19:44:21 GMT
 RUN apk add --no-cache ca-certificates setpriv &&     update-ca-certificates # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
-ENV CHRONOGRAF_VERSION=1.11.8
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
+ENV CHRONOGRAF_VERSION=1.11.9
+# Wed, 09 Dec 2026 19:44:27 GMT
 RUN set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apk add --no-cache --virtual .build-deps wget gnupg tar &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done &&     wget --no-verbose https://dl.influxdata.com/chronograf/releases/chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz.asc &&     wget --no-verbose https://dl.influxdata.com/chronograf/releases/chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz &&     gpg --batch --verify chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz.asc chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz &&     mkdir -p /usr/src &&     tar -C /usr/src -xzf chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz &&     rm -f /usr/src/chronograf-*/chronograf.conf &&     chmod +x /usr/src/chronograf-*/usr/bin/* &&     cp -a /usr/src/chronograf-*/usr/bin/* /usr/bin &&     gpgconf --kill all &&     rm -rf *.tar.gz* /usr/src /root/.gnupg &&     apk del .build-deps &&     addgroup -S chronograf &&     adduser -S chronograf -G chronograf &&     mkdir -m 0750 -p /var/lib/chronograf &&     chown chronograf:chronograf /var/lib/chronograf # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 COPY LICENSE /usr/share/chronograf/LICENSE # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 COPY agpl-3.0.md /usr/share/chronograf/agpl-3.0.md # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 EXPOSE map[8888/tcp:{}]
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 VOLUME [/var/lib/chronograf]
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 CMD ["chronograf"]
 ```
 
@@ -1328,59 +1328,59 @@ CMD ["chronograf"]
 		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
 		Size: 3.9 MB (3853673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4d6af22584cd1b9dcf67341a90e4cf1c48e47ad3a1613a68b0a6d1dc12508fd5`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
+	-	`sha256:173d91f44bbff001ac440672e232dfc44a6e8d08cf84dda2f17792072e4fa11e`  
+		Last Modified: Wed, 09 Dec 2026 19:44:39 GMT  
 		Size: 279.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:85d3269fc557ff669140006bccd41e158177ba45345c29699b22237497d48816`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
-		Size: 293.9 KB (293858 bytes)  
+	-	`sha256:d5462b0041b54a4722d96f06cf2291d2b24f3137236a9b71c56b9818f30faed1`  
+		Last Modified: Wed, 09 Dec 2026 19:44:40 GMT  
+		Size: 293.9 KB (293856 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:80589b471cee029b40bae9ee9cd76017a99500b490efe7326c78a2584063d97c`  
-		Last Modified: Thu, 26 Nov 2026 01:19:35 GMT  
-		Size: 62.1 MB (62072560 bytes)  
+	-	`sha256:b8d352653bb6b703e86e1ee49ccf5d845cd5bd1345248292942608d7e6e8e7fa`  
+		Last Modified: Wed, 09 Dec 2026 19:44:41 GMT  
+		Size: 62.1 MB (62132987 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:728bf3d96a2bfd44b3173cbc478fa9c07afade00a75641b675755932f999e99e`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
-		Size: 12.2 KB (12235 bytes)  
+	-	`sha256:883342a45a19cc0f259c2f616cd67ede1d4c3339be57f79efe807df74efbfb94`  
+		Last Modified: Wed, 09 Dec 2026 19:44:40 GMT  
+		Size: 12.2 KB (12239 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cdeda14b4fd32e78c15013fe334b396ce63b6f92d8a0f8138a5b4625de1b012b`  
-		Last Modified: Thu, 26 Nov 2026 01:19:34 GMT  
-		Size: 11.9 KB (11894 bytes)  
+	-	`sha256:bacb25c16811cd830fb8d0dd225884a7fd2528fc2b7fdce519b6d9558a74e388`  
+		Last Modified: Wed, 09 Dec 2026 19:44:41 GMT  
+		Size: 11.9 KB (11898 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96803b24b122e427921c6379ffcaa6ee6b412fbabf056b277e0de68ed1598c55`  
-		Last Modified: Thu, 26 Nov 2026 01:19:34 GMT  
+	-	`sha256:5c8a617a1d973d34ab50ee3525bde585f9b48003679419bf015f71f88c99dbf9`  
+		Last Modified: Wed, 09 Dec 2026 19:44:41 GMT  
 		Size: 314.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `chronograf:1.11.8-alpine` - unknown; unknown
+### `chronograf:1.11.9-alpine` - unknown; unknown
 
 ```console
-$ docker pull chronograf@sha256:50e5ffee8a4f96ecca21f48709e3d03fbbc8c734a0dd72680c97d14129b7177d
+$ docker pull chronograf@sha256:6876286d6cb33e28659db8da30dc0f3830bec4085b933f3d68a528c39d9d91b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **271.5 KB (271534 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a2472bdf037a0f82a541dc6448955c90afad9e4dd218d688ab62a6297db4dc04`
+-	Image ID: `sha256:2c4779ebf37fb19dee0138adc044fe5937eb43cde68c2e377378c7d4ff21eca7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:815df22a58e956e189936559976f3e0372d621edb6aaf36454cd6a6dc7a68056`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
+	-	`sha256:cb666dc609adb56e8837c9503d0192aecdf59b5217490e63013ca3262d4304a7`  
+		Last Modified: Wed, 09 Dec 2026 19:44:40 GMT  
 		Size: 253.8 KB (253770 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a23e48958671cc375d1cb44c9e61965b392b55d95e9eb18db4d6c92834577bf`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
+	-	`sha256:d7cf0b4f5d750f191a8493f2607f0c1d87e7acaaf49d7a925560d28029fbd924`  
+		Last Modified: Wed, 09 Dec 2026 19:44:39 GMT  
 		Size: 17.8 KB (17764 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `chronograf:alpine`
 
 ```console
-$ docker pull chronograf@sha256:6c336668d10159a3d4431ee99b96a256eb71023859ebf41d18f813086cbe86c6
+$ docker pull chronograf@sha256:7bca5973cdb6d7e274c15233fc04a3d48434007afd032be5afd674b075e16eaf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1391,13 +1391,13 @@ $ docker pull chronograf@sha256:6c336668d10159a3d4431ee99b96a256eb71023859ebf41d
 ### `chronograf:alpine` - linux; amd64
 
 ```console
-$ docker pull chronograf@sha256:1a8aa044b5cffc5471b68f89ce1cbe57db6fd30b67f8dcb2b65550e11605a5ea
+$ docker pull chronograf@sha256:42596109347d483bf88700ee3ca35caba6a7935c78624182397eb745abb24512
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **66.2 MB (66244813 bytes)**  
+-	Total Size: **66.3 MB (66305246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c4953460b78fa25ec27dae5f1a379b39ad94412431c9dd9478ff6025fc9d8b8f`
+-	Image ID: `sha256:2e8e22267e9f557ef767a201596b01a4c93fdd242ae2d86bf2512e9393eb924f`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["chronograf"]`
 
@@ -1406,27 +1406,27 @@ $ docker pull chronograf@sha256:1a8aa044b5cffc5471b68f89ce1cbe57db6fd30b67f8dcb2
 ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:28 GMT
 CMD ["/bin/sh"]
-# Thu, 26 Nov 2026 01:19:12 GMT
+# Wed, 09 Dec 2026 19:44:20 GMT
 RUN echo 'hosts: files dns' >> /etc/nsswitch.conf # buildkit
-# Thu, 26 Nov 2026 01:19:13 GMT
+# Wed, 09 Dec 2026 19:44:21 GMT
 RUN apk add --no-cache ca-certificates setpriv &&     update-ca-certificates # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
-ENV CHRONOGRAF_VERSION=1.11.8
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
+ENV CHRONOGRAF_VERSION=1.11.9
+# Wed, 09 Dec 2026 19:44:27 GMT
 RUN set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apk add --no-cache --virtual .build-deps wget gnupg tar &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done &&     wget --no-verbose https://dl.influxdata.com/chronograf/releases/chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz.asc &&     wget --no-verbose https://dl.influxdata.com/chronograf/releases/chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz &&     gpg --batch --verify chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz.asc chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz &&     mkdir -p /usr/src &&     tar -C /usr/src -xzf chronograf-${CHRONOGRAF_VERSION}_linux_amd64.tar.gz &&     rm -f /usr/src/chronograf-*/chronograf.conf &&     chmod +x /usr/src/chronograf-*/usr/bin/* &&     cp -a /usr/src/chronograf-*/usr/bin/* /usr/bin &&     gpgconf --kill all &&     rm -rf *.tar.gz* /usr/src /root/.gnupg &&     apk del .build-deps &&     addgroup -S chronograf &&     adduser -S chronograf -G chronograf &&     mkdir -m 0750 -p /var/lib/chronograf &&     chown chronograf:chronograf /var/lib/chronograf # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 COPY LICENSE /usr/share/chronograf/LICENSE # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 COPY agpl-3.0.md /usr/share/chronograf/agpl-3.0.md # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 EXPOSE map[8888/tcp:{}]
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 VOLUME [/var/lib/chronograf]
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:19:20 GMT
+# Wed, 09 Dec 2026 19:44:27 GMT
 CMD ["chronograf"]
 ```
 
@@ -1435,59 +1435,59 @@ CMD ["chronograf"]
 		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
 		Size: 3.9 MB (3853673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4d6af22584cd1b9dcf67341a90e4cf1c48e47ad3a1613a68b0a6d1dc12508fd5`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
+	-	`sha256:173d91f44bbff001ac440672e232dfc44a6e8d08cf84dda2f17792072e4fa11e`  
+		Last Modified: Wed, 09 Dec 2026 19:44:39 GMT  
 		Size: 279.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:85d3269fc557ff669140006bccd41e158177ba45345c29699b22237497d48816`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
-		Size: 293.9 KB (293858 bytes)  
+	-	`sha256:d5462b0041b54a4722d96f06cf2291d2b24f3137236a9b71c56b9818f30faed1`  
+		Last Modified: Wed, 09 Dec 2026 19:44:40 GMT  
+		Size: 293.9 KB (293856 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:80589b471cee029b40bae9ee9cd76017a99500b490efe7326c78a2584063d97c`  
-		Last Modified: Thu, 26 Nov 2026 01:19:35 GMT  
-		Size: 62.1 MB (62072560 bytes)  
+	-	`sha256:b8d352653bb6b703e86e1ee49ccf5d845cd5bd1345248292942608d7e6e8e7fa`  
+		Last Modified: Wed, 09 Dec 2026 19:44:41 GMT  
+		Size: 62.1 MB (62132987 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:728bf3d96a2bfd44b3173cbc478fa9c07afade00a75641b675755932f999e99e`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
-		Size: 12.2 KB (12235 bytes)  
+	-	`sha256:883342a45a19cc0f259c2f616cd67ede1d4c3339be57f79efe807df74efbfb94`  
+		Last Modified: Wed, 09 Dec 2026 19:44:40 GMT  
+		Size: 12.2 KB (12239 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cdeda14b4fd32e78c15013fe334b396ce63b6f92d8a0f8138a5b4625de1b012b`  
-		Last Modified: Thu, 26 Nov 2026 01:19:34 GMT  
-		Size: 11.9 KB (11894 bytes)  
+	-	`sha256:bacb25c16811cd830fb8d0dd225884a7fd2528fc2b7fdce519b6d9558a74e388`  
+		Last Modified: Wed, 09 Dec 2026 19:44:41 GMT  
+		Size: 11.9 KB (11898 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96803b24b122e427921c6379ffcaa6ee6b412fbabf056b277e0de68ed1598c55`  
-		Last Modified: Thu, 26 Nov 2026 01:19:34 GMT  
+	-	`sha256:5c8a617a1d973d34ab50ee3525bde585f9b48003679419bf015f71f88c99dbf9`  
+		Last Modified: Wed, 09 Dec 2026 19:44:41 GMT  
 		Size: 314.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `chronograf:alpine` - unknown; unknown
 
 ```console
-$ docker pull chronograf@sha256:50e5ffee8a4f96ecca21f48709e3d03fbbc8c734a0dd72680c97d14129b7177d
+$ docker pull chronograf@sha256:6876286d6cb33e28659db8da30dc0f3830bec4085b933f3d68a528c39d9d91b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **271.5 KB (271534 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a2472bdf037a0f82a541dc6448955c90afad9e4dd218d688ab62a6297db4dc04`
+-	Image ID: `sha256:2c4779ebf37fb19dee0138adc044fe5937eb43cde68c2e377378c7d4ff21eca7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:815df22a58e956e189936559976f3e0372d621edb6aaf36454cd6a6dc7a68056`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
+	-	`sha256:cb666dc609adb56e8837c9503d0192aecdf59b5217490e63013ca3262d4304a7`  
+		Last Modified: Wed, 09 Dec 2026 19:44:40 GMT  
 		Size: 253.8 KB (253770 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a23e48958671cc375d1cb44c9e61965b392b55d95e9eb18db4d6c92834577bf`  
-		Last Modified: Thu, 26 Nov 2026 01:19:33 GMT  
+	-	`sha256:d7cf0b4f5d750f191a8493f2607f0c1d87e7acaaf49d7a925560d28029fbd924`  
+		Last Modified: Wed, 09 Dec 2026 19:44:39 GMT  
 		Size: 17.8 KB (17764 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `chronograf:latest`
 
 ```console
-$ docker pull chronograf@sha256:c6312948e367e0c189cfbd0ac161fb9286755cb644fc796b74e16120efe91e44
+$ docker pull chronograf@sha256:4392c52304c40ea5256fb81a26292be0caee8d91439b93bcae935c03a18daa8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1500,38 +1500,38 @@ $ docker pull chronograf@sha256:c6312948e367e0c189cfbd0ac161fb9286755cb644fc796b
 ### `chronograf:latest` - linux; amd64
 
 ```console
-$ docker pull chronograf@sha256:74b2bddf7cea9c6fb1d24800b0f631944e993b8f53f479dd3846d3abdfead5b5
+$ docker pull chronograf@sha256:d6616b0087e9dc6beed389fd83d2140bc33684145a4d81b93d2d0875911dd8aa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **97.0 MB (97024549 bytes)**  
+-	Total Size: **97.1 MB (97082756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a69caff4ad0ac51281560d2c0b1e6042b5b96cbd75e07cc68360a4e2bd2cc3ca`
+-	Image ID: `sha256:a3abc5d53abdee6398ab992ebe511a975c34d02111c8868746b567482ef97e8a`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["chronograf"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Thu, 26 Nov 2026 01:18:44 GMT
+# Wed, 09 Dec 2026 19:44:26 GMT
 RUN set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apt-get update && apt-get install -y gnupg ca-certificates dirmngr --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
-ENV CHRONOGRAF_VERSION=1.11.8
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
+ENV CHRONOGRAF_VERSION=1.11.9
+# Wed, 09 Dec 2026 19:44:32 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in       amd64) ARCH='amd64';;       arm64) ARCH='arm64';;       armhf) ARCH='armhf';;       armel) ARCH='armel';;       *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     set -x &&     apt-get update && apt-get install -y ca-certificates curl --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc" &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb" &&     gpg --batch --verify chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     dpkg -i chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     rm -f chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb* &&     apt-get purge -y --auto-remove $buildDeps # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 COPY LICENSE /usr/share/chronograf/LICENSE # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 COPY agpl-3.0.md /usr/share/chronograf/agpl-3.0.md # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 EXPOSE map[8888/tcp:{}]
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:32 GMT
 VOLUME [/var/lib/chronograf]
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:33 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:33 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:18:51 GMT
+# Wed, 09 Dec 2026 19:44:33 GMT
 CMD ["chronograf"]
 ```
 
@@ -1540,86 +1540,86 @@ CMD ["chronograf"]
 		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
 		Size: 28.2 MB (28247960 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:72da6bff2bf3dae3e70e86eefd8750bffe190112791bf7d4564553ff2adf1df9`  
-		Last Modified: Thu, 26 Nov 2026 01:19:06 GMT  
-		Size: 7.7 MB (7704268 bytes)  
+	-	`sha256:7b594760736f87d1f31c69a95a6e716cb55c7a964cb8cb5652b7840e08c33026`  
+		Last Modified: Wed, 09 Dec 2026 19:44:47 GMT  
+		Size: 7.7 MB (7704323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b22d21034498aa265c68f7c23c7c8cc61956971061e98434e9c4803074f5142`  
-		Last Modified: Thu, 26 Nov 2026 01:19:07 GMT  
-		Size: 61.0 MB (61047849 bytes)  
+	-	`sha256:0986a50c355cd744a5fc8bece0d6a9eb7c24ed27dd7dd0c0b3d816fbc84eff81`  
+		Last Modified: Wed, 09 Dec 2026 19:44:48 GMT  
+		Size: 61.1 MB (61106016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a749d207fc253da1276440d17a9972d0c1f96064ca843a5f938095a7098691ec`  
-		Last Modified: Thu, 26 Nov 2026 01:19:05 GMT  
-		Size: 12.2 KB (12249 bytes)  
+	-	`sha256:dff9fc5017d7cba554cd393353bf3075ac7f5eb4ef23b6862f53b70283217e8c`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
+		Size: 12.2 KB (12241 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0fbea1920184f65f40a01e89874bcd763f2c1451af5ba18fc98bbc93bb7e9a71`  
-		Last Modified: Thu, 26 Nov 2026 01:19:05 GMT  
-		Size: 11.9 KB (11909 bytes)  
+	-	`sha256:5bb49f50f064de0a4e3ee97701da5d1e59c25722d3cb47cc3c6ecab86ec80343`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
+		Size: 11.9 KB (11901 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce7ced5677ad3a05da5bad0f6897619d92d09691faae6edf19fa59868433831c`  
-		Last Modified: Thu, 26 Nov 2026 01:19:06 GMT  
-		Size: 314.0 B  
+	-	`sha256:d8fd7e69e79f8eed31047f278829681640dcc1360516e0e139c16c5841ca13e0`  
+		Last Modified: Wed, 09 Dec 2026 19:44:47 GMT  
+		Size: 315.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `chronograf:latest` - unknown; unknown
 
 ```console
-$ docker pull chronograf@sha256:b18f4e2f7ab3c40ce01b8d0313315fbe289e37a53556a6357d4245d21494d415
+$ docker pull chronograf@sha256:0fc9249d77db5def13944d901618e762b636afcbd545a905d2ef07a73e0fa792
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.9 MB (2894972 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9a2791bcb00ad2a25a205e2c070ba033644888bf88f49be6f892b9b08150733`
+-	Image ID: `sha256:531da62b234a9ee7e651fe5878dcc6073e80d6276c0410c502235b7c6b3de9e7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf542f46c8b801969726a2cf4aed8de1bba922d3ac26d21e3546ed3eb3aac6d4`  
-		Last Modified: Thu, 26 Nov 2026 01:19:06 GMT  
+	-	`sha256:8fc7a063afb19e32b28df68e0badbc2d6cbdf8109449c71d069be3e87b6d5cd3`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
 		Size: 2.9 MB (2878887 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f3a12839cff2cc547635c4445cb46819395ccb3ac90716c164a66e5bde076dbd`  
-		Last Modified: Thu, 26 Nov 2026 01:19:05 GMT  
+	-	`sha256:af458c062a8808b167b5777c539cd9483eafc06298b7254ec1fd63e720c23b34`  
+		Last Modified: Wed, 09 Dec 2026 19:44:46 GMT  
 		Size: 16.1 KB (16085 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `chronograf:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull chronograf@sha256:fcb0fa157ccaffbc121952695904336d92e9d5018fd0227fb47d0561276ee548
+$ docker pull chronograf@sha256:b83946779a52cd450cac8d916afeab1fb9d27f5f1e46fc22ac993a936f85afc5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **93.7 MB (93673147 bytes)**  
+-	Total Size: **93.7 MB (93721838 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e294da3a7efb5fef40198556d53d3df1ca3d94ae6dfd24d8bb8d7bc1e1f0728f`
+-	Image ID: `sha256:62528c519911582f08181a57568854522187271b07d686498bc1ce59b1fe78e5`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["chronograf"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Thu, 26 Nov 2026 01:18:16 GMT
+# Wed, 09 Dec 2026 19:45:15 GMT
 RUN set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apt-get update && apt-get install -y gnupg ca-certificates dirmngr --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
-ENV CHRONOGRAF_VERSION=1.11.8
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
+ENV CHRONOGRAF_VERSION=1.11.9
+# Wed, 09 Dec 2026 19:45:22 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in       amd64) ARCH='amd64';;       arm64) ARCH='arm64';;       armhf) ARCH='armhf';;       armel) ARCH='armel';;       *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     set -x &&     apt-get update && apt-get install -y ca-certificates curl --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc" &&     curl -SLO "https://dl.influxdata.com/chronograf/releases/chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb" &&     gpg --batch --verify chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb.asc chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     dpkg -i chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb &&     rm -f chronograf_${CHRONOGRAF_VERSION}_${ARCH}.deb* &&     apt-get purge -y --auto-remove $buildDeps # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 COPY LICENSE /usr/share/chronograf/LICENSE # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 COPY agpl-3.0.md /usr/share/chronograf/agpl-3.0.md # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 EXPOSE map[8888/tcp:{}]
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 VOLUME [/var/lib/chronograf]
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:18:23 GMT
+# Wed, 09 Dec 2026 19:45:22 GMT
 CMD ["chronograf"]
 ```
 
@@ -1628,47 +1628,47 @@ CMD ["chronograf"]
 		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
 		Size: 28.1 MB (28144305 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ccf50dcd96652e6c1c3dce247c9cdf39f845ba2592060faed5d8dcac850d633`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
-		Size: 7.5 MB (7515176 bytes)  
+	-	`sha256:3336747c10f5ddc7f3898b1a21320218110ac52db8663e449d21dd515ba300f6`  
+		Last Modified: Wed, 09 Dec 2026 19:45:37 GMT  
+		Size: 7.5 MB (7515194 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3fadd0011deaac9883f90ad2d1910ac322889e070f71ff573858edda92e97dce`  
-		Last Modified: Thu, 26 Nov 2026 01:18:39 GMT  
-		Size: 58.0 MB (57989200 bytes)  
+	-	`sha256:b8f262c7cdc7fbaad133a36bf51ebbe83e663b33edca9de2695dcf852ac80ebd`  
+		Last Modified: Wed, 09 Dec 2026 19:45:38 GMT  
+		Size: 58.0 MB (58037867 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f87a05e367e464ae2a63ab8f6b354053bb2682c6673552a27df94f4515f752f6`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
-		Size: 12.2 KB (12246 bytes)  
+	-	`sha256:8c93f441c0aa3a4d2422dcd23bc1e8f250ef0f671dd3582f2233e9b34436adb3`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
+		Size: 12.2 KB (12248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d64e7db823b4537fdd999080991eb85eed31f92bce20f735b6bf89bcf4131dca`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
-		Size: 11.9 KB (11906 bytes)  
+	-	`sha256:9c13996b74cc5b96a13c35770c0a968bff04e93e0ac3301b8469a4b3dc8c6fa9`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
+		Size: 11.9 KB (11908 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:153bce12ddb1d5ce918a3da0488302cffd01e57b956caf45277d963e38994065`  
-		Last Modified: Thu, 26 Nov 2026 01:18:38 GMT  
-		Size: 314.0 B  
+	-	`sha256:d08e9442b1d0da9c49c9d82ef7a1f3af56508a77d4cbf1ee414ffac601f34238`  
+		Last Modified: Wed, 09 Dec 2026 19:45:37 GMT  
+		Size: 316.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `chronograf:latest` - unknown; unknown
 
 ```console
-$ docker pull chronograf@sha256:e850d0dc1e302f24178901d3e9f6e31c0857bf2d5abb53a33377894b6a8dda01
+$ docker pull chronograf@sha256:9d572e7781ca291379b7aebfec5f4a05059dbc668ee67584ff606f7948e0c509
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.9 MB (2894293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df6750a2763f87c2f338bc51ef92b6d78466b2ea635a4520d276caf8b4cec61b`
+-	Image ID: `sha256:c5124a0bf36f374519741744e48853687d2e8fbb64841a18dde1b9b2a2709a2e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:16c3f22c80fcc08cf83d5fa7c0bfdcc07bd9fa9ff6108a5f350d57209c304dc7`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
+	-	`sha256:c6900b2c0c4c088f01b24cf42fe5f037a5a3882345e052e083de6d8ccf02fd20`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
 		Size: 2.9 MB (2878101 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:91ee24c758c8dc48339abe382e5226c010a616c9c5de1c0605e934fdf62a77ac`  
-		Last Modified: Thu, 26 Nov 2026 01:18:37 GMT  
+	-	`sha256:077b60f1166c010740a694682522e525e133a90c4f502598f27843b9c2b1ab33`  
+		Last Modified: Wed, 09 Dec 2026 19:45:36 GMT  
 		Size: 16.2 KB (16192 bytes)  
 		MIME: application/vnd.in-toto+json
