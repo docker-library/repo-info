@@ -1,7 +1,7 @@
 ## `wordpress:7-php8.5-fpm-alpine`
 
 ```console
-$ docker pull wordpress@sha256:7d161794e2fec88472eaa641a83e6a391e2dc5246b57932946e75e1069de5c10
+$ docker pull wordpress@sha256:51e28d92ff0e089fe1637bb6d2ea27a4392edba054077b87c823e3ce6e284d7f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26,13 +26,13 @@ $ docker pull wordpress@sha256:7d161794e2fec88472eaa641a83e6a391e2dc5246b5793294
 ### `wordpress:7-php8.5-fpm-alpine` - linux; amd64
 
 ```console
-$ docker pull wordpress@sha256:8e24cf99e9599fc6f2f44c451bbabb86380588a00871e79d690f9609b049f8d7
+$ docker pull wordpress@sha256:4ea8b45aa3a1022e24d67e0795837d080e5ba5703ee348a4e59d34750da3c5c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **118.1 MB (118120266 bytes)**  
+-	Total Size: **124.8 MB (124827421 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd8c2e65927282effd16ee5c8d90e4a174fc07c9ea6b33fb5f834e56066d7deb`
+-	Image ID: `sha256:f30da57c56f30eb0f9481123b628323c94e6d36204b2de9641ebaa06a10e3d57`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -87,27 +87,27 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 08 Dec 2026 01:10:43 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 01:22:21 GMT
+# Tue, 08 Dec 2026 21:46:44 GMT
 RUN set -eux; 	apk add --no-cache 		bash 		ghostscript 		imagemagick 		imagemagick-heic 	; # buildkit
-# Tue, 08 Dec 2026 01:23:07 GMT
+# Tue, 08 Dec 2026 21:47:34 GMT
 RUN set -ex; 		apk add --no-cache --virtual .build-deps 		$PHPIZE_DEPS 		freetype-dev 		icu-dev 		imagemagick-dev libheif-dev 		libavif-dev 		libjpeg-turbo-dev 		libpng-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg 		--with-webp 	; 	docker-php-ext-install -j "$(nproc)" 		bcmath 		exif 		gd 		intl 		mysqli 		zip 	; 	pecl install imagick-3.8.1; 	docker-php-ext-enable imagick; 	rm -r /tmp/pear; 		out="$(php -r 'exit(0);')"; 	[ -z "$out" ]; 	err="$(php -r 'exit(0);' 3>&1 1>&2 2>&3)"; 	[ -z "$err" ]; 		extDir="$(php -r 'echo ini_get("extension_dir");')"; 	[ -d "$extDir" ]; 	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive "$extDir" 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .wordpress-phpexts-rundeps $runDeps; 	apk del --no-network .build-deps; 		! { ldd "$extDir"/*.so | grep 'not found'; }; 	err="$(php --version 3>&1 1>&2 2>&3)"; 	[ -z "$err" ] # buildkit
-# Tue, 08 Dec 2026 01:23:07 GMT
+# Tue, 08 Dec 2026 21:47:34 GMT
 RUN set -eux; 	{ 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 	} > "$PHP_INI_DIR/conf.d/opcache-recommended.ini" # buildkit
-# Tue, 08 Dec 2026 01:23:07 GMT
+# Tue, 08 Dec 2026 21:47:34 GMT
 RUN set -eux; 	{ 		echo 'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR'; 		echo 'display_errors = Off'; 		echo 'display_startup_errors = Off'; 		echo 'log_errors = On'; 		echo 'error_log = /dev/stderr'; 		echo 'log_errors_max_len = 1024'; 		echo 'ignore_repeated_errors = On'; 		echo 'ignore_repeated_source = Off'; 		echo 'html_errors = Off'; 	} > "$PHP_INI_DIR/conf.d/error-logging.ini" # buildkit
-# Tue, 08 Dec 2026 01:23:10 GMT
-RUN set -eux; 	version='7.1.5'; 	sha1='f79cd80a8f8152edd88ef9be859ae765f2ec6c36'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
-# Tue, 08 Dec 2026 01:23:10 GMT
+# Tue, 08 Dec 2026 21:47:37 GMT
+RUN set -eux; 	version='7.2'; 	sha1='c637150bf7f49be7027514ba96cc3ff5389caf40'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
+# Tue, 08 Dec 2026 21:47:37 GMT
 VOLUME [/var/www/html]
-# Tue, 08 Dec 2026 01:23:10 GMT
+# Tue, 08 Dec 2026 21:47:37 GMT
 COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/ # buildkit
-# Tue, 08 Dec 2026 01:23:10 GMT
+# Tue, 08 Dec 2026 21:47:37 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 01:23:10 GMT
+# Tue, 08 Dec 2026 21:47:37 GMT
 RUN ln -svfT docker-entrypoint.sh /usr/local/bin/docker-ensure-installed.sh # buildkit
-# Tue, 08 Dec 2026 01:23:10 GMT
+# Tue, 08 Dec 2026 21:47:37 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 01:23:10 GMT
+# Tue, 08 Dec 2026 21:47:37 GMT
 CMD ["php-fpm"]
 ```
 
@@ -156,73 +156,73 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 08 Dec 2026 01:10:53 GMT  
 		Size: 9.3 KB (9260 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:984a99532c54b80524aeb18bb8f80232f47b3d89a512c1882c148621520ec750`  
-		Last Modified: Tue, 08 Dec 2026 01:23:21 GMT  
-		Size: 34.8 MB (34752204 bytes)  
+	-	`sha256:8100ece1f8636f033d4b37baa3e9a226e2fd46783175e04b5c39c166960e573c`  
+		Last Modified: Tue, 08 Dec 2026 21:47:49 GMT  
+		Size: 34.8 MB (34752171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bab8eeab21ae1bc7e84bef5682c573a729d3f1978c19f11eddccdb4048d7c40c`  
-		Last Modified: Tue, 08 Dec 2026 01:23:20 GMT  
-		Size: 9.0 MB (9004336 bytes)  
+	-	`sha256:ebb69f6678bd0e9ba54c002962f6c46bf2902fcfb24380be85f56d1b07b803bc`  
+		Last Modified: Tue, 08 Dec 2026 21:47:49 GMT  
+		Size: 9.0 MB (9004337 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bc08df0edd640399b8ee9783f01bf662b52af932232c523305d0591c11563d5f`  
-		Last Modified: Tue, 08 Dec 2026 01:23:20 GMT  
-		Size: 306.0 B  
+	-	`sha256:2180ba91866300adc10732e561cf0fff9340fc20478335931745e01a47557a9d`  
+		Last Modified: Tue, 08 Dec 2026 21:47:48 GMT  
+		Size: 310.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:946fbd5cb4763aa129ee19b108112f6611300ddf9b740a299ba5baeffdb253f9`  
-		Last Modified: Tue, 08 Dec 2026 01:23:20 GMT  
-		Size: 381.0 B  
+	-	`sha256:b90b30d68c832d7e0de450b02a09a3e56340b392be32f1eb3254388b5fff3e13`  
+		Last Modified: Tue, 08 Dec 2026 21:47:48 GMT  
+		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5e1ed73a5c10312950b48cb4a62679d3f4b0606aa9c4c99d7cd866330f3f9d34`  
-		Last Modified: Tue, 08 Dec 2026 01:23:22 GMT  
-		Size: 35.4 MB (35418530 bytes)  
+	-	`sha256:e3790ebd4a7995366d561004865609666f683a6bb79aaf12067950ccef0126ed`  
+		Last Modified: Tue, 08 Dec 2026 21:47:50 GMT  
+		Size: 42.1 MB (42125688 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54d3da5abcc967edbed5d63888beec62802eb87c046f90c2ed55a9cab6182c93`  
-		Last Modified: Tue, 08 Dec 2026 01:23:21 GMT  
-		Size: 2.4 KB (2435 bytes)  
+	-	`sha256:703b18e0f823678f6f3f8c95a66943c679dd442ed81cbfc31ea29a86101c0ec8`  
+		Last Modified: Tue, 08 Dec 2026 21:47:49 GMT  
+		Size: 2.4 KB (2439 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a77a001eae98c431c1771b8f09443e777b8452371a82efe4a7fe422402bd08d0`  
-		Last Modified: Tue, 08 Dec 2026 01:23:22 GMT  
-		Size: 1.8 KB (1759 bytes)  
+	-	`sha256:79209550a41038846eba6eeabf4cc70aa472012f5f54500172bf73a6996411e9`  
+		Last Modified: Tue, 08 Dec 2026 21:47:50 GMT  
+		Size: 1.8 KB (1769 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:447434accf53e0dd5c99b986e5e050f7261cd1b1153b432843f7172b413f4ebc`  
-		Last Modified: Tue, 08 Dec 2026 01:23:22 GMT  
-		Size: 192.0 B  
+	-	`sha256:01b25b04b4f66ea0486a1b6a69fffefcaf91985a5202f0b43bf52a60c49a5e9e`  
+		Last Modified: Tue, 08 Dec 2026 21:47:51 GMT  
+		Size: 195.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `wordpress:7-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull wordpress@sha256:b6fe1a68c6c8e309cba3f2debfe08536a7238bdbb744a5e11348f2d444163b4b
+$ docker pull wordpress@sha256:57bb4c3e221d063d19fc9b23d894b1086d407c98252c0418ae184078c8592ccb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 MB (1175873 bytes)**  
+-	Total Size: **1.2 MB (1176009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f8e7c33d278027049bca79ed146be6ea4f58c8efd7a80437349f6b1f877c5b5d`
+-	Image ID: `sha256:e34e3fce816c18f94f4db2a4079620661bf687e9a8a0480f5380fc643fd97f00`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:84fd134adb43e5a41ccb891e42b64bcfff9958ea8005c8bce37ec6c833192756`  
-		Last Modified: Tue, 08 Dec 2026 01:23:20 GMT  
-		Size: 1.1 MB (1125154 bytes)  
+	-	`sha256:0191e789f7b410e9d3d2013b791ebf4382d480025167a6d78e35b2993741da18`  
+		Last Modified: Tue, 08 Dec 2026 21:47:48 GMT  
+		Size: 1.1 MB (1125295 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9d7da927cf4bb18636f38cd3c03c99b3f767b25dcc08f32d92a0d895d6597eb7`  
-		Last Modified: Tue, 08 Dec 2026 01:23:20 GMT  
-		Size: 50.7 KB (50719 bytes)  
+	-	`sha256:e8d23743b09ef88684d008918b0e5ff5286d831500cd4dbbf9f28a43e3d77d21`  
+		Last Modified: Tue, 08 Dec 2026 21:47:48 GMT  
+		Size: 50.7 KB (50714 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `wordpress:7-php8.5-fpm-alpine` - linux; arm variant v6
 
 ```console
-$ docker pull wordpress@sha256:d426b04dc1acf4429a896239c20a21c13184a0bce8cd2ffb934dbdbaec15c050
+$ docker pull wordpress@sha256:d92756ad8c4a4c42daa1dd244ccd3f3115b9c3de0a7c952dea5cef0047f19a19
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.6 MB (109607592 bytes)**  
+-	Total Size: **116.3 MB (116314787 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3343abb6a19bba56edb2aeb9fc31e0b95e4f3d2374066ae46f38ba4fab32a3b9`
+-	Image ID: `sha256:c0b96d0c8ea42be697101639c0eecf84ff011dd6de17f32846fbd060692a318b`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -277,27 +277,27 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 08 Dec 2026 01:14:58 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 01:36:50 GMT
+# Tue, 08 Dec 2026 23:05:35 GMT
 RUN set -eux; 	apk add --no-cache 		bash 		ghostscript 		imagemagick 		imagemagick-heic 	; # buildkit
-# Tue, 08 Dec 2026 01:38:35 GMT
+# Tue, 08 Dec 2026 23:07:21 GMT
 RUN set -ex; 		apk add --no-cache --virtual .build-deps 		$PHPIZE_DEPS 		freetype-dev 		icu-dev 		imagemagick-dev libheif-dev 		libavif-dev 		libjpeg-turbo-dev 		libpng-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg 		--with-webp 	; 	docker-php-ext-install -j "$(nproc)" 		bcmath 		exif 		gd 		intl 		mysqli 		zip 	; 	pecl install imagick-3.8.1; 	docker-php-ext-enable imagick; 	rm -r /tmp/pear; 		out="$(php -r 'exit(0);')"; 	[ -z "$out" ]; 	err="$(php -r 'exit(0);' 3>&1 1>&2 2>&3)"; 	[ -z "$err" ]; 		extDir="$(php -r 'echo ini_get("extension_dir");')"; 	[ -d "$extDir" ]; 	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive "$extDir" 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .wordpress-phpexts-rundeps $runDeps; 	apk del --no-network .build-deps; 		! { ldd "$extDir"/*.so | grep 'not found'; }; 	err="$(php --version 3>&1 1>&2 2>&3)"; 	[ -z "$err" ] # buildkit
-# Tue, 08 Dec 2026 01:38:35 GMT
+# Tue, 08 Dec 2026 23:07:22 GMT
 RUN set -eux; 	{ 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 	} > "$PHP_INI_DIR/conf.d/opcache-recommended.ini" # buildkit
-# Tue, 08 Dec 2026 01:38:35 GMT
+# Tue, 08 Dec 2026 23:07:22 GMT
 RUN set -eux; 	{ 		echo 'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR'; 		echo 'display_errors = Off'; 		echo 'display_startup_errors = Off'; 		echo 'log_errors = On'; 		echo 'error_log = /dev/stderr'; 		echo 'log_errors_max_len = 1024'; 		echo 'ignore_repeated_errors = On'; 		echo 'ignore_repeated_source = Off'; 		echo 'html_errors = Off'; 	} > "$PHP_INI_DIR/conf.d/error-logging.ini" # buildkit
-# Tue, 08 Dec 2026 01:38:38 GMT
-RUN set -eux; 	version='7.1.5'; 	sha1='f79cd80a8f8152edd88ef9be859ae765f2ec6c36'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
-# Tue, 08 Dec 2026 01:38:38 GMT
+# Tue, 08 Dec 2026 23:07:25 GMT
+RUN set -eux; 	version='7.2'; 	sha1='c637150bf7f49be7027514ba96cc3ff5389caf40'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
+# Tue, 08 Dec 2026 23:07:25 GMT
 VOLUME [/var/www/html]
-# Tue, 08 Dec 2026 01:38:38 GMT
+# Tue, 08 Dec 2026 23:07:25 GMT
 COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/ # buildkit
-# Tue, 08 Dec 2026 01:38:38 GMT
+# Tue, 08 Dec 2026 23:07:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 01:38:38 GMT
+# Tue, 08 Dec 2026 23:07:25 GMT
 RUN ln -svfT docker-entrypoint.sh /usr/local/bin/docker-ensure-installed.sh # buildkit
-# Tue, 08 Dec 2026 01:38:38 GMT
+# Tue, 08 Dec 2026 23:07:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 01:38:38 GMT
+# Tue, 08 Dec 2026 23:07:25 GMT
 CMD ["php-fpm"]
 ```
 
@@ -346,69 +346,69 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 08 Dec 2026 01:15:05 GMT  
 		Size: 9.3 KB (9260 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3308ee34ae8fc6a1f061645c2c805a1b199390712ca17da813a90e916f565292`  
-		Last Modified: Tue, 08 Dec 2026 01:38:46 GMT  
-		Size: 31.0 MB (31004232 bytes)  
+	-	`sha256:143987ac9e6cb4884230aa112c24218ca016b2bc056db8b8766601c1e96cb97f`  
+		Last Modified: Tue, 08 Dec 2026 23:07:35 GMT  
+		Size: 31.0 MB (31004289 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c5ca5dee951766d2b684d17e4f18a434bac2594fef6112e2273ad922224d380`  
-		Last Modified: Tue, 08 Dec 2026 01:38:46 GMT  
-		Size: 6.7 MB (6692311 bytes)  
+	-	`sha256:3660cedf50b14a0e0d933c6bb0c6cd227b41d01bd32456450ad62b481ceb93a7`  
+		Last Modified: Tue, 08 Dec 2026 23:07:34 GMT  
+		Size: 6.7 MB (6692289 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02ea6a3d4f399fa40398d1aa05a9f9b1e15e5e5a0bba1bf79ea08ad5878ff98d`  
-		Last Modified: Tue, 08 Dec 2026 01:38:45 GMT  
-		Size: 309.0 B  
+	-	`sha256:4cdc84565f9ef02184e05bffc1112ecba1358e394d01e73bd34a89f951764abd`  
+		Last Modified: Tue, 08 Dec 2026 23:07:34 GMT  
+		Size: 310.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9318d5f21e691d012cf7fb48c4ec45b0b566a82b40f97a6e7a86d580d5082f30`  
-		Last Modified: Tue, 08 Dec 2026 01:38:45 GMT  
-		Size: 386.0 B  
+	-	`sha256:028211312e0f882e9542e8d1976c0df952e4b0ce6488a88c08ecbd16e65340b5`  
+		Last Modified: Tue, 08 Dec 2026 23:07:34 GMT  
+		Size: 394.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e0b27e7fe6682110da9167304a2972bfcdd920d93c28efd71c36b919425b5f14`  
-		Last Modified: Tue, 08 Dec 2026 01:38:47 GMT  
-		Size: 35.4 MB (35418539 bytes)  
+	-	`sha256:191fcbe83f3e01b03f3d6695493803598cda71ca81c09215c8dbf7fd360e5490`  
+		Last Modified: Tue, 08 Dec 2026 23:07:36 GMT  
+		Size: 42.1 MB (42125685 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bac9f85dff35130663722a497dd08ad032e56df133b1fc4ee81b68cb71e68911`  
-		Last Modified: Tue, 08 Dec 2026 01:38:46 GMT  
+	-	`sha256:b3b1a4c33f25b402cc15a7ddb60277c192bd395efc4b0a0f1a75c4600a03532a`  
+		Last Modified: Tue, 08 Dec 2026 23:07:35 GMT  
 		Size: 2.4 KB (2436 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0ede932eab5946466cb2aa0ab67c26c83dd6db9405a74545fa943d0b5e9d4310`  
-		Last Modified: Tue, 08 Dec 2026 01:38:47 GMT  
-		Size: 1.8 KB (1761 bytes)  
+	-	`sha256:acdb0c0c30841ee1c449eca2fcdc82d29ed9a7117b61b58520c954fe1015d698`  
+		Last Modified: Tue, 08 Dec 2026 23:07:35 GMT  
+		Size: 1.8 KB (1765 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f7116b4bd6616246a4ffaada889ee4e69523fb8a40b89958b482ca67f06380b1`  
-		Last Modified: Tue, 08 Dec 2026 01:38:48 GMT  
-		Size: 193.0 B  
+	-	`sha256:d3caab0629e42814a79242bae7635d89bc877e09da800f50662f222640f2928f`  
+		Last Modified: Tue, 08 Dec 2026 23:07:36 GMT  
+		Size: 194.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `wordpress:7-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull wordpress@sha256:8397c8a701743226e8a6b6b0d8682b9ad1b4d68523902b0e7cf800062577c975
+$ docker pull wordpress@sha256:2c33a258e72c74d2156d01d930169b35848130c81d0a15ab8c58e5179dd4ec0a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.6 KB (50650 bytes)**  
+-	Total Size: **50.6 KB (50643 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c08f1b1612a695ab4d72560add52766109bbb2c16b67c1dc5211f483fc87dc34`
+-	Image ID: `sha256:95037d684a960015d56d7680791114d7f49901c368a0050bd180cd4ddc427d83`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5894dc269efb33bad41b75b1a18ef6b68b7dec707f7eed7bdc904fe9b460c1e2`  
-		Last Modified: Tue, 08 Dec 2026 01:38:45 GMT  
-		Size: 50.6 KB (50650 bytes)  
+	-	`sha256:8dcf188ae2c28bb34ed0790724bb98dc722f8b80dff01d98f0b0afe5cbaefd08`  
+		Last Modified: Tue, 08 Dec 2026 23:07:33 GMT  
+		Size: 50.6 KB (50643 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `wordpress:7-php8.5-fpm-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull wordpress@sha256:78770118815f0cee0235ee83fcd35ec74082c48c4b37fcda8f98f0caa4b8105e
+$ docker pull wordpress@sha256:62680a4e6bb2bd7d17fed87b3a9ae6b1002c2ca30c3dde9ea8176c21c04eb50f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **107.6 MB (107553433 bytes)**  
+-	Total Size: **114.3 MB (114260484 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fed88851087c6cd907b8f2c40c4b1e2ad16a8ac7960201551d57e70bd0735d56`
+-	Image ID: `sha256:3568032572ae79ff506ff7478137eb5b6c23da48ea2fc2f5a7772cd387deb2e1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -463,27 +463,27 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 08 Dec 2026 01:26:11 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 02:16:00 GMT
+# Tue, 08 Dec 2026 21:49:49 GMT
 RUN set -eux; 	apk add --no-cache 		bash 		ghostscript 		imagemagick 		imagemagick-heic 	; # buildkit
-# Tue, 08 Dec 2026 02:17:55 GMT
+# Tue, 08 Dec 2026 21:51:43 GMT
 RUN set -ex; 		apk add --no-cache --virtual .build-deps 		$PHPIZE_DEPS 		freetype-dev 		icu-dev 		imagemagick-dev libheif-dev 		libavif-dev 		libjpeg-turbo-dev 		libpng-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg 		--with-webp 	; 	docker-php-ext-install -j "$(nproc)" 		bcmath 		exif 		gd 		intl 		mysqli 		zip 	; 	pecl install imagick-3.8.1; 	docker-php-ext-enable imagick; 	rm -r /tmp/pear; 		out="$(php -r 'exit(0);')"; 	[ -z "$out" ]; 	err="$(php -r 'exit(0);' 3>&1 1>&2 2>&3)"; 	[ -z "$err" ]; 		extDir="$(php -r 'echo ini_get("extension_dir");')"; 	[ -d "$extDir" ]; 	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive "$extDir" 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .wordpress-phpexts-rundeps $runDeps; 	apk del --no-network .build-deps; 		! { ldd "$extDir"/*.so | grep 'not found'; }; 	err="$(php --version 3>&1 1>&2 2>&3)"; 	[ -z "$err" ] # buildkit
-# Tue, 08 Dec 2026 02:17:55 GMT
+# Tue, 08 Dec 2026 21:51:43 GMT
 RUN set -eux; 	{ 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 	} > "$PHP_INI_DIR/conf.d/opcache-recommended.ini" # buildkit
-# Tue, 08 Dec 2026 02:17:55 GMT
+# Tue, 08 Dec 2026 21:51:43 GMT
 RUN set -eux; 	{ 		echo 'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR'; 		echo 'display_errors = Off'; 		echo 'display_startup_errors = Off'; 		echo 'log_errors = On'; 		echo 'error_log = /dev/stderr'; 		echo 'log_errors_max_len = 1024'; 		echo 'ignore_repeated_errors = On'; 		echo 'ignore_repeated_source = Off'; 		echo 'html_errors = Off'; 	} > "$PHP_INI_DIR/conf.d/error-logging.ini" # buildkit
-# Tue, 08 Dec 2026 02:17:58 GMT
-RUN set -eux; 	version='7.1.5'; 	sha1='f79cd80a8f8152edd88ef9be859ae765f2ec6c36'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
-# Tue, 08 Dec 2026 02:17:58 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
+RUN set -eux; 	version='7.2'; 	sha1='c637150bf7f49be7027514ba96cc3ff5389caf40'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
+# Tue, 08 Dec 2026 21:51:47 GMT
 VOLUME [/var/www/html]
-# Tue, 08 Dec 2026 02:17:58 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/ # buildkit
-# Tue, 08 Dec 2026 02:17:58 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 02:17:58 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 RUN ln -svfT docker-entrypoint.sh /usr/local/bin/docker-ensure-installed.sh # buildkit
-# Tue, 08 Dec 2026 02:17:58 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 02:17:58 GMT
+# Tue, 08 Dec 2026 21:51:47 GMT
 CMD ["php-fpm"]
 ```
 
@@ -532,73 +532,73 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 08 Dec 2026 01:26:18 GMT  
 		Size: 9.3 KB (9262 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ed19e524fe0fea8e77a5d8e4f49278cce47f153faa9af243eab7401ea369571`  
-		Last Modified: Tue, 08 Dec 2026 02:18:10 GMT  
-		Size: 29.1 MB (29148961 bytes)  
+	-	`sha256:72b57c443256f3e832f5a62e19640bcd4441016188d2b83f6d37a5e5a84df378`  
+		Last Modified: Tue, 08 Dec 2026 21:51:59 GMT  
+		Size: 29.1 MB (29148864 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40b03ee088950ce2020611264229867eaf474252a04387ab7446dee27e7ae045`  
-		Last Modified: Tue, 08 Dec 2026 02:18:09 GMT  
-		Size: 7.8 MB (7802403 bytes)  
+	-	`sha256:64dd7bf16ca8a4cdcecfca0d0d59d6db25137509d1f3b8d5116060d5d7d91b22`  
+		Last Modified: Tue, 08 Dec 2026 21:51:58 GMT  
+		Size: 7.8 MB (7802387 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b8364519d299ff96f46836a8fa4e65504a9f4df1af42b5eb75645863178d47a`  
-		Last Modified: Tue, 08 Dec 2026 02:18:09 GMT  
-		Size: 309.0 B  
+	-	`sha256:e6577706edcc71ef5d4e92052e900b3351f5c6ccbe8cd81db45826973530d097`  
+		Last Modified: Tue, 08 Dec 2026 21:51:58 GMT  
+		Size: 310.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:04acb86f1b91357a6bb81ff8e09ef13a351259d11fbdb907042580cfd721685b`  
-		Last Modified: Tue, 08 Dec 2026 02:18:09 GMT  
+	-	`sha256:3deded5eb33121db5628dad0377544461c4258e83c802e9525faa3b9f07bc318`  
+		Last Modified: Tue, 08 Dec 2026 21:51:58 GMT  
 		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa322a2f5ed1c7239c85b0d3901655a041b4e6778a26202c075f1c3f990830a0`  
-		Last Modified: Tue, 08 Dec 2026 02:18:11 GMT  
-		Size: 35.4 MB (35418541 bytes)  
+	-	`sha256:f4ba24222e5dad4d7ea7ab7b29dec83e02946610ea7013e8433d2da67972b9b6`  
+		Last Modified: Tue, 08 Dec 2026 21:52:00 GMT  
+		Size: 42.1 MB (42125698 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abd78d7cab6ff7c6a631139149ce115a68f342aabba6280ac17640d92b86536e`  
-		Last Modified: Tue, 08 Dec 2026 02:18:10 GMT  
-		Size: 2.4 KB (2435 bytes)  
+	-	`sha256:c5aa464b43f7b841e91c2c792ae30604b26c8640410caa9563271f3d06bea666`  
+		Last Modified: Tue, 08 Dec 2026 21:51:59 GMT  
+		Size: 2.4 KB (2439 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:361c3976d45c2bf091b4146671d6e2cbe584a7874cf783e3836b22133b2869a0`  
-		Last Modified: Tue, 08 Dec 2026 02:18:11 GMT  
-		Size: 1.8 KB (1766 bytes)  
+	-	`sha256:f06a0da6698662d9f281ad6598e40015ee05ce4a36606f028cb70e9def1c4423`  
+		Last Modified: Tue, 08 Dec 2026 21:51:59 GMT  
+		Size: 1.8 KB (1767 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aef3fdabcb9343186ac29fb285680c54fea58859b967bac5bf6d5b81b7d22352`  
-		Last Modified: Tue, 08 Dec 2026 02:18:11 GMT  
-		Size: 195.0 B  
+	-	`sha256:7e68fe0f93a202bbc54685c249c4a3913c753336a1e4f48f0b5963a016e2a500`  
+		Last Modified: Tue, 08 Dec 2026 21:52:00 GMT  
+		Size: 196.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `wordpress:7-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull wordpress@sha256:3a8d0fa308dce2f25d744cf72ad2471dfddf3c928ff6626930edb3487a222447
+$ docker pull wordpress@sha256:13a99ad2d7eb9e0de7d2ba7cb215eeae474ea57d638f0eef7a83bcb0331703ba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 MB (1174161 bytes)**  
+-	Total Size: **1.2 MB (1174296 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e5ef235998014e2037969dda1ce516ebf56633f7b88dbe549be7cb754f402dd0`
+-	Image ID: `sha256:7ed96b9bcffadfd83db0029062924f394b85bdaccab2238b57a4467d3dfa89c4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fa725d3ad182510c12bfdf89f584f4ac10d2714bd0b28273e63315f825729a9e`  
-		Last Modified: Tue, 08 Dec 2026 02:18:09 GMT  
-		Size: 1.1 MB (1123296 bytes)  
+	-	`sha256:8dcbfc0677f0251233108a58c5127b80addcf19a999684fffa1cb66d7ebcda80`  
+		Last Modified: Tue, 08 Dec 2026 21:51:58 GMT  
+		Size: 1.1 MB (1123437 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:65721a6812a1ae79d2a54d651310c0b57470dfe6fffd2bf11be7d97c70f8bf1f`  
-		Last Modified: Tue, 08 Dec 2026 02:18:09 GMT  
-		Size: 50.9 KB (50865 bytes)  
+	-	`sha256:e163615930b74a04fd4e4ee953964680e13a5c01fe3608e10d6f44fbb05b77ea`  
+		Last Modified: Tue, 08 Dec 2026 21:51:57 GMT  
+		Size: 50.9 KB (50859 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `wordpress:7-php8.5-fpm-alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull wordpress@sha256:00f9e2230e91ab8a744f534bd06fada4167513d649474686e6e4058757a47b27
+$ docker pull wordpress@sha256:858dba0c9551c5354b3ea8d58ecbeb03db386994cc2aced7834be69e2ed5ec1c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **117.1 MB (117149180 bytes)**  
+-	Total Size: **123.9 MB (123856401 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f311abfab77469d80ce812a6dc8e16d34a4d1e0c550c5cf63f0985f5d30316d`
+-	Image ID: `sha256:ab0e2db80f7923a7610564fe0fea73b50072d8ed7d0fabb8a687d4a451aa0261`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -653,27 +653,27 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 08 Dec 2026 01:11:37 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 01:25:23 GMT
+# Tue, 08 Dec 2026 21:48:21 GMT
 RUN set -eux; 	apk add --no-cache 		bash 		ghostscript 		imagemagick 		imagemagick-heic 	; # buildkit
-# Tue, 08 Dec 2026 01:26:36 GMT
+# Tue, 08 Dec 2026 21:49:35 GMT
 RUN set -ex; 		apk add --no-cache --virtual .build-deps 		$PHPIZE_DEPS 		freetype-dev 		icu-dev 		imagemagick-dev libheif-dev 		libavif-dev 		libjpeg-turbo-dev 		libpng-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg 		--with-webp 	; 	docker-php-ext-install -j "$(nproc)" 		bcmath 		exif 		gd 		intl 		mysqli 		zip 	; 	pecl install imagick-3.8.1; 	docker-php-ext-enable imagick; 	rm -r /tmp/pear; 		out="$(php -r 'exit(0);')"; 	[ -z "$out" ]; 	err="$(php -r 'exit(0);' 3>&1 1>&2 2>&3)"; 	[ -z "$err" ]; 		extDir="$(php -r 'echo ini_get("extension_dir");')"; 	[ -d "$extDir" ]; 	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive "$extDir" 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .wordpress-phpexts-rundeps $runDeps; 	apk del --no-network .build-deps; 		! { ldd "$extDir"/*.so | grep 'not found'; }; 	err="$(php --version 3>&1 1>&2 2>&3)"; 	[ -z "$err" ] # buildkit
-# Tue, 08 Dec 2026 01:26:36 GMT
+# Tue, 08 Dec 2026 21:49:35 GMT
 RUN set -eux; 	{ 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 	} > "$PHP_INI_DIR/conf.d/opcache-recommended.ini" # buildkit
-# Tue, 08 Dec 2026 01:26:36 GMT
+# Tue, 08 Dec 2026 21:49:35 GMT
 RUN set -eux; 	{ 		echo 'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR'; 		echo 'display_errors = Off'; 		echo 'display_startup_errors = Off'; 		echo 'log_errors = On'; 		echo 'error_log = /dev/stderr'; 		echo 'log_errors_max_len = 1024'; 		echo 'ignore_repeated_errors = On'; 		echo 'ignore_repeated_source = Off'; 		echo 'html_errors = Off'; 	} > "$PHP_INI_DIR/conf.d/error-logging.ini" # buildkit
-# Tue, 08 Dec 2026 01:26:38 GMT
-RUN set -eux; 	version='7.1.5'; 	sha1='f79cd80a8f8152edd88ef9be859ae765f2ec6c36'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
-# Tue, 08 Dec 2026 01:26:38 GMT
+# Tue, 08 Dec 2026 21:49:38 GMT
+RUN set -eux; 	version='7.2'; 	sha1='c637150bf7f49be7027514ba96cc3ff5389caf40'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
+# Tue, 08 Dec 2026 21:49:38 GMT
 VOLUME [/var/www/html]
-# Tue, 08 Dec 2026 01:26:38 GMT
+# Tue, 08 Dec 2026 21:49:38 GMT
 COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/ # buildkit
-# Tue, 08 Dec 2026 01:26:39 GMT
+# Tue, 08 Dec 2026 21:49:38 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 01:26:39 GMT
+# Tue, 08 Dec 2026 21:49:38 GMT
 RUN ln -svfT docker-entrypoint.sh /usr/local/bin/docker-ensure-installed.sh # buildkit
-# Tue, 08 Dec 2026 01:26:39 GMT
+# Tue, 08 Dec 2026 21:49:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 01:26:39 GMT
+# Tue, 08 Dec 2026 21:49:38 GMT
 CMD ["php-fpm"]
 ```
 
@@ -722,73 +722,73 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 08 Dec 2026 01:11:45 GMT  
 		Size: 9.3 KB (9262 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57ff1ed47d16fc7bd3335b58151ec3aba5e31bd995f60b62ace63fee923f7686`  
-		Last Modified: Tue, 08 Dec 2026 01:26:50 GMT  
-		Size: 33.9 MB (33926917 bytes)  
+	-	`sha256:bd4a0d94dea7d51e1fdc4e7dc3dc5e3e5997ee4121ba168c804a9ada5055773a`  
+		Last Modified: Tue, 08 Dec 2026 21:49:51 GMT  
+		Size: 33.9 MB (33926936 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b4201cc56f01479e45390e15e84e624c0fe8838ed21eb4098272f3b63d9e7be`  
-		Last Modified: Tue, 08 Dec 2026 01:26:49 GMT  
-		Size: 9.1 MB (9095248 bytes)  
+	-	`sha256:84d91c29a30181d31583323fd9912fdef7dca033c8f819416302ee4ddd2fe5f3`  
+		Last Modified: Tue, 08 Dec 2026 21:49:50 GMT  
+		Size: 9.1 MB (9095288 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03d6183bde34159b69f6026b06dd37e6483aa91424ca059964628927c39d6621`  
-		Last Modified: Tue, 08 Dec 2026 01:26:49 GMT  
-		Size: 312.0 B  
+	-	`sha256:2b04b681edf263f6f9b21e96eccf0ad554b211503bdb9fb417ceec4f85d068c1`  
+		Last Modified: Tue, 08 Dec 2026 21:49:50 GMT  
+		Size: 309.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba3df6c29826fdbec4f2bd4f4c80a7f3ba4d6f3fc743e0a98a8e807a893cf46`  
-		Last Modified: Tue, 08 Dec 2026 01:26:49 GMT  
-		Size: 388.0 B  
+	-	`sha256:0078c3f1ba06637deea5696f2aea0373d56ff2553f34c6a2fff3266e52df1c51`  
+		Last Modified: Tue, 08 Dec 2026 21:49:50 GMT  
+		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef333e9d2df98cad7c02e8b1970cb82ca18032a0d969c8fa578780d2aeed735a`  
-		Last Modified: Tue, 08 Dec 2026 01:26:51 GMT  
-		Size: 35.4 MB (35418527 bytes)  
+	-	`sha256:dbacdc4106a0a310290e5be85b5d69434b8341ee694f31c1a5e61044896777f9`  
+		Last Modified: Tue, 08 Dec 2026 21:49:52 GMT  
+		Size: 42.1 MB (42125688 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df91ce0f76d1b839d61786f8e97524ba8037db4c2478248595ff4a81f72c4a10`  
-		Last Modified: Tue, 08 Dec 2026 01:26:50 GMT  
-		Size: 2.4 KB (2437 bytes)  
+	-	`sha256:8bfa0dd354081d3d1c9bbf41f8ed9fb567c4d70fdb8857b702ea2ad0c95fa1cb`  
+		Last Modified: Tue, 08 Dec 2026 21:49:51 GMT  
+		Size: 2.4 KB (2436 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2db31ce83d64c67eda6cdf155bfb592a6fceab40cdf5aff4bab377af1914ce32`  
-		Last Modified: Tue, 08 Dec 2026 01:26:51 GMT  
-		Size: 1.8 KB (1763 bytes)  
+	-	`sha256:2ce05c321bb84ee34a35503677b64fd5697dad395e762886a9faf3a7861d8b51`  
+		Last Modified: Tue, 08 Dec 2026 21:49:52 GMT  
+		Size: 1.8 KB (1765 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:85087b41484ce6046186a534b4c48a687a6baddc35d7972a5c50bfc76ff9e9ed`  
-		Last Modified: Tue, 08 Dec 2026 01:26:51 GMT  
-		Size: 193.0 B  
+	-	`sha256:439d9f3ff7fe26c07437b440536a59f2029ff73db05f6eac2c5559d8140c9dd3`  
+		Last Modified: Tue, 08 Dec 2026 21:49:52 GMT  
+		Size: 195.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `wordpress:7-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull wordpress@sha256:d39619b976b81f067bbb62b0cd19e12de9c06a0635a1349638e857164e4a0949
+$ docker pull wordpress@sha256:967db68a9b43662363c590384eff27162159e7fedad6908d933e405e6f543cda
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 MB (1174215 bytes)**  
+-	Total Size: **1.2 MB (1174350 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a7ff848084f53968a6f3ae2937dffe9da7e345b428739ce92d9cdc56bd001a06`
+-	Image ID: `sha256:6bc4247501a9389f83218590616b87ffe17645221c06c393d7cbe03f60e9218a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f5a2b54ab8b363597898e467c94cede0561ecb5c11c263e784f7127fa52cf3d7`  
-		Last Modified: Tue, 08 Dec 2026 01:26:49 GMT  
-		Size: 1.1 MB (1123316 bytes)  
+	-	`sha256:daa3949886449dbe017dd59daa0f8b40c3f73fb67f8eed55b97dc7d120b96ab7`  
+		Last Modified: Tue, 08 Dec 2026 21:49:50 GMT  
+		Size: 1.1 MB (1123457 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8f17f2b9a0bc3b4b117e5a2ef27bdb7816b1a2893945f79fd0096d7e185094f8`  
-		Last Modified: Tue, 08 Dec 2026 01:26:49 GMT  
-		Size: 50.9 KB (50899 bytes)  
+	-	`sha256:af289d6a76589702b8a160db052456f264bf49db212a6a231a4df30cb7a6ca15`  
+		Last Modified: Tue, 08 Dec 2026 21:49:49 GMT  
+		Size: 50.9 KB (50893 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `wordpress:7-php8.5-fpm-alpine` - linux; 386
 
 ```console
-$ docker pull wordpress@sha256:d353350f9dbf99023437286200c47a095e9eba29c1c89e5145d7ed2b6bbbc58b
+$ docker pull wordpress@sha256:b670144dcfef2e3289573a9821988e4e743eebdcbdc3079407f05177ef2f008f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **117.6 MB (117617978 bytes)**  
+-	Total Size: **124.3 MB (124325004 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bb525d7bf486d07f77aab845f0dbb6ae215b866a2e17e9404805c0ec28e76342`
+-	Image ID: `sha256:ca85ad2d89b6c557b30417d0a1cd6bfc5705c234220f7df1f80cf50ef07e5a81`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -843,27 +843,27 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 08 Dec 2026 01:12:56 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 01:26:48 GMT
+# Tue, 08 Dec 2026 21:47:59 GMT
 RUN set -eux; 	apk add --no-cache 		bash 		ghostscript 		imagemagick 		imagemagick-heic 	; # buildkit
-# Tue, 08 Dec 2026 01:27:53 GMT
+# Tue, 08 Dec 2026 21:48:56 GMT
 RUN set -ex; 		apk add --no-cache --virtual .build-deps 		$PHPIZE_DEPS 		freetype-dev 		icu-dev 		imagemagick-dev libheif-dev 		libavif-dev 		libjpeg-turbo-dev 		libpng-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg 		--with-webp 	; 	docker-php-ext-install -j "$(nproc)" 		bcmath 		exif 		gd 		intl 		mysqli 		zip 	; 	pecl install imagick-3.8.1; 	docker-php-ext-enable imagick; 	rm -r /tmp/pear; 		out="$(php -r 'exit(0);')"; 	[ -z "$out" ]; 	err="$(php -r 'exit(0);' 3>&1 1>&2 2>&3)"; 	[ -z "$err" ]; 		extDir="$(php -r 'echo ini_get("extension_dir");')"; 	[ -d "$extDir" ]; 	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive "$extDir" 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .wordpress-phpexts-rundeps $runDeps; 	apk del --no-network .build-deps; 		! { ldd "$extDir"/*.so | grep 'not found'; }; 	err="$(php --version 3>&1 1>&2 2>&3)"; 	[ -z "$err" ] # buildkit
-# Tue, 08 Dec 2026 01:27:54 GMT
+# Tue, 08 Dec 2026 21:48:57 GMT
 RUN set -eux; 	{ 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 	} > "$PHP_INI_DIR/conf.d/opcache-recommended.ini" # buildkit
-# Tue, 08 Dec 2026 01:27:54 GMT
+# Tue, 08 Dec 2026 21:48:57 GMT
 RUN set -eux; 	{ 		echo 'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR'; 		echo 'display_errors = Off'; 		echo 'display_startup_errors = Off'; 		echo 'log_errors = On'; 		echo 'error_log = /dev/stderr'; 		echo 'log_errors_max_len = 1024'; 		echo 'ignore_repeated_errors = On'; 		echo 'ignore_repeated_source = Off'; 		echo 'html_errors = Off'; 	} > "$PHP_INI_DIR/conf.d/error-logging.ini" # buildkit
-# Tue, 08 Dec 2026 01:27:56 GMT
-RUN set -eux; 	version='7.1.5'; 	sha1='f79cd80a8f8152edd88ef9be859ae765f2ec6c36'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
-# Tue, 08 Dec 2026 01:27:56 GMT
+# Tue, 08 Dec 2026 21:48:59 GMT
+RUN set -eux; 	version='7.2'; 	sha1='c637150bf7f49be7027514ba96cc3ff5389caf40'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
+# Tue, 08 Dec 2026 21:48:59 GMT
 VOLUME [/var/www/html]
-# Tue, 08 Dec 2026 01:27:56 GMT
+# Tue, 08 Dec 2026 21:48:59 GMT
 COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/ # buildkit
-# Tue, 08 Dec 2026 01:27:56 GMT
+# Tue, 08 Dec 2026 21:49:00 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 01:27:57 GMT
+# Tue, 08 Dec 2026 21:49:00 GMT
 RUN ln -svfT docker-entrypoint.sh /usr/local/bin/docker-ensure-installed.sh # buildkit
-# Tue, 08 Dec 2026 01:27:57 GMT
+# Tue, 08 Dec 2026 21:49:00 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 01:27:57 GMT
+# Tue, 08 Dec 2026 21:49:00 GMT
 CMD ["php-fpm"]
 ```
 
@@ -912,73 +912,73 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 08 Dec 2026 01:13:06 GMT  
 		Size: 9.3 KB (9262 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ffd1c72069b84086752ce6fb8c73259718169a86a867a8a9485463e4b72c1bf`  
-		Last Modified: Tue, 08 Dec 2026 01:28:08 GMT  
-		Size: 34.9 MB (34930011 bytes)  
+	-	`sha256:e510caac263bb3a425f98723931ae11baa6ce9d35b59128816f953cfc1c2f182`  
+		Last Modified: Tue, 08 Dec 2026 21:49:11 GMT  
+		Size: 34.9 MB (34929967 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:98b0ec6ed2f8c3b65d11a18aea98ce19975f487dbc2bc10fee8028e2c6576317`  
-		Last Modified: Tue, 08 Dec 2026 01:28:07 GMT  
-		Size: 8.1 MB (8089155 bytes)  
+	-	`sha256:449935b9d0e9b3728bd5c714eaf1fc6ee06cc000800be54e9334d859ce6c6b91`  
+		Last Modified: Tue, 08 Dec 2026 21:49:10 GMT  
+		Size: 8.1 MB (8089063 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5916e7344b4ddfa0fd689bc800bea9027ff325d499e4298f84945af918ec3377`  
-		Last Modified: Tue, 08 Dec 2026 01:28:07 GMT  
+	-	`sha256:fe55695bc0cceebc3ac26459470813176ceae72a4feb6f6e3e3df745c1a7b55c`  
+		Last Modified: Tue, 08 Dec 2026 21:49:10 GMT  
 		Size: 312.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:793dec0457841f2e52eb62b31147130aa8fde8a9709e7c2fbfb649e767c30cd4`  
-		Last Modified: Tue, 08 Dec 2026 01:28:07 GMT  
-		Size: 389.0 B  
+	-	`sha256:b7105e548652ee22047a927f117abf7a1ef96d5a227ccbb583c91fdad1156668`  
+		Last Modified: Tue, 08 Dec 2026 21:49:10 GMT  
+		Size: 392.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa8b8c82574d2414d0f59799164339cf0a2544a508a8c8916f463fc3db628a2c`  
-		Last Modified: Tue, 08 Dec 2026 01:28:09 GMT  
-		Size: 35.4 MB (35418530 bytes)  
+	-	`sha256:64519a6166ebf3943779a76c4a2edd2a0153f3f7e0ab6cfdc7baeac84530c5b4`  
+		Last Modified: Tue, 08 Dec 2026 21:49:12 GMT  
+		Size: 42.1 MB (42125691 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce3d5997f37750e7fe6c4c907e92e48eba70742b4add6dccfe8a96f8a96da9ed`  
-		Last Modified: Tue, 08 Dec 2026 01:28:08 GMT  
-		Size: 2.4 KB (2437 bytes)  
+	-	`sha256:6337b39fccd9468b78fe8d9df9b7d9c7795f8b9bed1e5b67a0b12c6cd95e1125`  
+		Last Modified: Tue, 08 Dec 2026 21:49:11 GMT  
+		Size: 2.4 KB (2436 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8df2a211f83f7383626fc826d74e7e0a7f62b93d2c1bfa6316c3a36a034f659f`  
-		Last Modified: Tue, 08 Dec 2026 01:28:08 GMT  
+	-	`sha256:3c1bdfbfccf730af930e75c832844604b0c9ade9997a9bd36f12d2cf814f00a4`  
+		Last Modified: Tue, 08 Dec 2026 21:49:12 GMT  
 		Size: 1.8 KB (1765 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c09d92db5d12928e8e8219ca837f408606022614d1634a38a143549cd3132441`  
-		Last Modified: Tue, 08 Dec 2026 01:28:09 GMT  
-		Size: 195.0 B  
+	-	`sha256:a8beb359a2068857d534d4a76eb5895f720069336bdbfb8c2749bf5d439401f8`  
+		Last Modified: Tue, 08 Dec 2026 21:49:13 GMT  
+		Size: 194.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `wordpress:7-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull wordpress@sha256:baeb9b3de038edf9437cdad7e5002f2995ffb98f6edc123e33ed738b0c74c267
+$ docker pull wordpress@sha256:8f910d54820d61bd614261e804a6b8473019b34184006b2cc08c040eb70ed99f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 MB (1175806 bytes)**  
+-	Total Size: **1.2 MB (1175942 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f7146cdb5fc6f6345d574588415cfd6e20309c08b798e00873ee9d41982fccb5`
+-	Image ID: `sha256:0f71bb04c5c899bf050fde56aaef55a5ae84e50cb7c8f0bbbb9b01e201bc5e96`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e7724b02aa25e9263d7677aab4f939b9f70e92439f511ec284679a7c70d4fa5`  
-		Last Modified: Tue, 08 Dec 2026 01:28:07 GMT  
-		Size: 1.1 MB (1125129 bytes)  
+	-	`sha256:797584bf449be1c59f207b5241312110b499c6291770d74812201102f67cf17f`  
+		Last Modified: Tue, 08 Dec 2026 21:49:10 GMT  
+		Size: 1.1 MB (1125270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:42a2667354b871cab76a540ed5da6c7df07d2594315c81aad42b41f9e4c29d08`  
-		Last Modified: Tue, 08 Dec 2026 01:28:07 GMT  
-		Size: 50.7 KB (50677 bytes)  
+	-	`sha256:9c5421def24106c5e8e85a1b11a219772d53a5a4c81f9a3a08a9e65b985ce4a6`  
+		Last Modified: Tue, 08 Dec 2026 21:49:10 GMT  
+		Size: 50.7 KB (50672 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `wordpress:7-php8.5-fpm-alpine` - linux; ppc64le
 
 ```console
-$ docker pull wordpress@sha256:bdd83b7913312c55c5e6dac149a307888826a6982d2453be7344093f90f39ec8
+$ docker pull wordpress@sha256:330ced18589ba7e555fc6c0fc0c1ed1cf4a8bff298323a54276e591f45b0dc84
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **119.2 MB (119235932 bytes)**  
+-	Total Size: **125.9 MB (125943084 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:90d5ff7bf67aafc1a8eee6187cb21a2143c48ded278eaa0f06d6c73e135ce2cf`
+-	Image ID: `sha256:91689afc922359ba956dfaf7f5c71172290baa70583a6f20a501c3b37a6e5cab`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -1041,19 +1041,19 @@ RUN set -ex; 		apk add --no-cache --virtual .build-deps 		$PHPIZE_DEPS 		freetyp
 RUN set -eux; 	{ 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 	} > "$PHP_INI_DIR/conf.d/opcache-recommended.ini" # buildkit
 # Tue, 08 Dec 2026 05:37:17 GMT
 RUN set -eux; 	{ 		echo 'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR'; 		echo 'display_errors = Off'; 		echo 'display_startup_errors = Off'; 		echo 'log_errors = On'; 		echo 'error_log = /dev/stderr'; 		echo 'log_errors_max_len = 1024'; 		echo 'ignore_repeated_errors = On'; 		echo 'ignore_repeated_source = Off'; 		echo 'html_errors = Off'; 	} > "$PHP_INI_DIR/conf.d/error-logging.ini" # buildkit
-# Tue, 08 Dec 2026 05:37:22 GMT
-RUN set -eux; 	version='7.1.5'; 	sha1='f79cd80a8f8152edd88ef9be859ae765f2ec6c36'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
-# Tue, 08 Dec 2026 05:37:23 GMT
+# Tue, 08 Dec 2026 21:49:51 GMT
+RUN set -eux; 	version='7.2'; 	sha1='c637150bf7f49be7027514ba96cc3ff5389caf40'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
+# Tue, 08 Dec 2026 21:49:53 GMT
 VOLUME [/var/www/html]
-# Tue, 08 Dec 2026 05:37:23 GMT
+# Tue, 08 Dec 2026 21:49:53 GMT
 COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/ # buildkit
-# Tue, 08 Dec 2026 05:37:23 GMT
+# Tue, 08 Dec 2026 21:49:54 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 05:37:24 GMT
+# Tue, 08 Dec 2026 21:49:54 GMT
 RUN ln -svfT docker-entrypoint.sh /usr/local/bin/docker-ensure-installed.sh # buildkit
-# Tue, 08 Dec 2026 05:37:24 GMT
+# Tue, 08 Dec 2026 21:49:54 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 05:37:24 GMT
+# Tue, 08 Dec 2026 21:49:54 GMT
 CMD ["php-fpm"]
 ```
 
@@ -1118,45 +1118,45 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 08 Dec 2026 05:37:47 GMT  
 		Size: 392.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5275bf30eba1430beea8bc20065b04f8cbb7e1fe3d4f138c48b34928d913ce9b`  
-		Last Modified: Tue, 08 Dec 2026 05:37:49 GMT  
-		Size: 35.4 MB (35418544 bytes)  
+	-	`sha256:a4f0c22c76e3249c3bea28e5dd004f32acfcffa94f39f28f4dce836333a300e8`  
+		Last Modified: Tue, 08 Dec 2026 21:50:22 GMT  
+		Size: 42.1 MB (42125690 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f29db2bc03fcbc91793576b0fb7784078d318afa7364e4abb61d279ce70946eb`  
-		Last Modified: Tue, 08 Dec 2026 05:37:48 GMT  
-		Size: 2.4 KB (2438 bytes)  
+	-	`sha256:35871c05d0d184356d89f93ae72dbd0a7e01933d0c579062c92579543dd02663`  
+		Last Modified: Tue, 08 Dec 2026 21:50:21 GMT  
+		Size: 2.4 KB (2436 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bc93ac420eeb504ee68a63fcb2a8db7e33f322cc068fe46254e47510948ada02`  
-		Last Modified: Tue, 08 Dec 2026 05:37:49 GMT  
-		Size: 1.8 KB (1764 bytes)  
+	-	`sha256:e42fc79f4243c443af042109d2b9085ea45176e4da1a72b1aadb12e33500fa8e`  
+		Last Modified: Tue, 08 Dec 2026 21:50:21 GMT  
+		Size: 1.8 KB (1769 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:132befb4c2266b838c5146aa0439d8788403361e3381b371b8202bba14d190e5`  
-		Last Modified: Tue, 08 Dec 2026 05:37:49 GMT  
-		Size: 194.0 B  
+	-	`sha256:35de4d0e3ead0c6432ba9a54f67aa6f68be55d229258b8f26813d6501c3d688b`  
+		Last Modified: Tue, 08 Dec 2026 21:50:21 GMT  
+		Size: 197.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `wordpress:7-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull wordpress@sha256:756e1349ad8e0e96e5729f6333e9bc23a975baddfbeb496587499d48080fbbb0
+$ docker pull wordpress@sha256:3590d01f3022fa84ed387f74cf69400cc7e20749f8290082667eb4a4f66ee97e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 MB (1174067 bytes)**  
+-	Total Size: **1.2 MB (1174202 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1528d58eb384b8b62b113ca70eea8f2c6aef0e7a39811ed516a5878a230f088c`
+-	Image ID: `sha256:e6589ce276d62b0242f3903a109b34c787a75e2edb503927544506bed12a70ff`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e8f45a8ce2a406d04c46ddb7bfc51c5db642b89ce7d1dc3870f77ac102c9f836`  
-		Last Modified: Tue, 08 Dec 2026 05:37:47 GMT  
-		Size: 1.1 MB (1123293 bytes)  
+	-	`sha256:4a1927c1ae5c72bdca3e738b7060cb60c6dd8d2fe12bf7c812c1da63fb5cb3f7`  
+		Last Modified: Tue, 08 Dec 2026 21:50:21 GMT  
+		Size: 1.1 MB (1123434 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:74510a2011f1cc52ceace797c55445b421154110e5fe48e0daa6f8be691bc821`  
-		Last Modified: Tue, 08 Dec 2026 05:37:46 GMT  
-		Size: 50.8 KB (50774 bytes)  
+	-	`sha256:4a56e8e06dbde496cd780d51cb408be6eefa6d29eef36c185a7e764e8d119d71`  
+		Last Modified: Tue, 08 Dec 2026 21:50:20 GMT  
+		Size: 50.8 KB (50768 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `wordpress:7-php8.5-fpm-alpine` - linux; riscv64
@@ -1352,13 +1352,13 @@ $ docker pull wordpress@sha256:ba7e7b9db24160619b8839216132627d70bbc37e2fb268c47
 ### `wordpress:7-php8.5-fpm-alpine` - linux; s390x
 
 ```console
-$ docker pull wordpress@sha256:605b00d796bf4022031ea87c25dddb57acceb71aa3dbc3b3e4300b187a7dbead
+$ docker pull wordpress@sha256:74e4ca2a6337993980934ecf540e12b90079d10a72d2c25386bea6255c7926bc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **117.7 MB (117680425 bytes)**  
+-	Total Size: **124.4 MB (124387495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5744087d474425b39578ebb9fd8232e2ca636600d674eb76b7313e861c9c0d6b`
+-	Image ID: `sha256:907229622a9796f1860f2b319af30603af828491cbd80210432a13f0f9f7870e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["php-fpm"]`
 
@@ -1413,27 +1413,27 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 08 Dec 2026 01:30:34 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 02:47:56 GMT
+# Tue, 08 Dec 2026 02:54:19 GMT
 RUN set -eux; 	apk add --no-cache 		bash 		ghostscript 		imagemagick 		imagemagick-heic 	; # buildkit
-# Tue, 08 Dec 2026 02:49:58 GMT
+# Tue, 08 Dec 2026 02:56:18 GMT
 RUN set -ex; 		apk add --no-cache --virtual .build-deps 		$PHPIZE_DEPS 		freetype-dev 		icu-dev 		imagemagick-dev libheif-dev 		libavif-dev 		libjpeg-turbo-dev 		libpng-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg 		--with-webp 	; 	docker-php-ext-install -j "$(nproc)" 		bcmath 		exif 		gd 		intl 		mysqli 		zip 	; 	pecl install imagick-3.8.1; 	docker-php-ext-enable imagick; 	rm -r /tmp/pear; 		out="$(php -r 'exit(0);')"; 	[ -z "$out" ]; 	err="$(php -r 'exit(0);' 3>&1 1>&2 2>&3)"; 	[ -z "$err" ]; 		extDir="$(php -r 'echo ini_get("extension_dir");')"; 	[ -d "$extDir" ]; 	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive "$extDir" 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .wordpress-phpexts-rundeps $runDeps; 	apk del --no-network .build-deps; 		! { ldd "$extDir"/*.so | grep 'not found'; }; 	err="$(php --version 3>&1 1>&2 2>&3)"; 	[ -z "$err" ] # buildkit
-# Tue, 08 Dec 2026 02:49:59 GMT
+# Tue, 08 Dec 2026 02:56:19 GMT
 RUN set -eux; 	{ 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 	} > "$PHP_INI_DIR/conf.d/opcache-recommended.ini" # buildkit
-# Tue, 08 Dec 2026 02:50:00 GMT
+# Tue, 08 Dec 2026 02:56:19 GMT
 RUN set -eux; 	{ 		echo 'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR'; 		echo 'display_errors = Off'; 		echo 'display_startup_errors = Off'; 		echo 'log_errors = On'; 		echo 'error_log = /dev/stderr'; 		echo 'log_errors_max_len = 1024'; 		echo 'ignore_repeated_errors = On'; 		echo 'ignore_repeated_source = Off'; 		echo 'html_errors = Off'; 	} > "$PHP_INI_DIR/conf.d/error-logging.ini" # buildkit
-# Tue, 08 Dec 2026 02:50:06 GMT
-RUN set -eux; 	version='7.1.5'; 	sha1='f79cd80a8f8152edd88ef9be859ae765f2ec6c36'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
-# Tue, 08 Dec 2026 02:50:08 GMT
+# Tue, 08 Dec 2026 21:46:14 GMT
+RUN set -eux; 	version='7.2'; 	sha1='c637150bf7f49be7027514ba96cc3ff5389caf40'; 		curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; 		tar -xzf wordpress.tar.gz -C /usr/src/; 	rm wordpress.tar.gz; 		[ ! -e /usr/src/wordpress/.htaccess ]; 	{ 		echo '# BEGIN WordPress'; 		echo ''; 		echo 'RewriteEngine On'; 		echo 'RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]'; 		echo 'RewriteBase /'; 		echo 'RewriteRule ^index\.php$ - [L]'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-f'; 		echo 'RewriteCond %{REQUEST_FILENAME} !-d'; 		echo 'RewriteRule . /index.php [L]'; 		echo ''; 		echo '# END WordPress'; 	} > /usr/src/wordpress/.htaccess; 		chown -R www-data:www-data /usr/src/wordpress; 	mkdir wp-content; 	for dir in /usr/src/wordpress/wp-content/*/ cache; do 		dir="$(basename "${dir%/}")"; 		mkdir "wp-content/$dir"; 	done; 	chown -R www-data:www-data wp-content; 	chmod -R 1777 wp-content # buildkit
+# Tue, 08 Dec 2026 21:46:14 GMT
 VOLUME [/var/www/html]
-# Tue, 08 Dec 2026 02:50:08 GMT
+# Tue, 08 Dec 2026 21:46:14 GMT
 COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/ # buildkit
-# Tue, 08 Dec 2026 02:50:09 GMT
+# Tue, 08 Dec 2026 21:46:14 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 02:50:11 GMT
+# Tue, 08 Dec 2026 21:46:14 GMT
 RUN ln -svfT docker-entrypoint.sh /usr/local/bin/docker-ensure-installed.sh # buildkit
-# Tue, 08 Dec 2026 02:50:11 GMT
+# Tue, 08 Dec 2026 21:46:14 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 02:50:11 GMT
+# Tue, 08 Dec 2026 21:46:14 GMT
 CMD ["php-fpm"]
 ```
 
@@ -1482,59 +1482,59 @@ CMD ["php-fpm"]
 		Last Modified: Tue, 08 Dec 2026 01:30:51 GMT  
 		Size: 9.3 KB (9260 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74e2427db8ba22e1ef7d3ec1e91530531a37114b7ae9415bda6101e47fe2c1ff`  
-		Last Modified: Tue, 08 Dec 2026 02:51:02 GMT  
-		Size: 35.5 MB (35513143 bytes)  
+	-	`sha256:510475348ad8f2e3e126927559f4ef64d4a879e91779ced6deff9892ef66b3ef`  
+		Last Modified: Tue, 08 Dec 2026 02:57:12 GMT  
+		Size: 35.5 MB (35513081 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9a02665445575ec28339070cae36b02567de4e9dbca10b8a703aba2b75e25bee`  
-		Last Modified: Tue, 08 Dec 2026 02:50:56 GMT  
-		Size: 8.5 MB (8515458 bytes)  
+	-	`sha256:64859c2397b2cec8217788a59375af512e3807b14afda77553d695c68c24bb8c`  
+		Last Modified: Tue, 08 Dec 2026 02:57:11 GMT  
+		Size: 8.5 MB (8515445 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2267f016d6d1e54df0c1e89ebabced10eb3caa6db07ee0a4ba84d1fca7bd9b65`  
-		Last Modified: Tue, 08 Dec 2026 02:50:52 GMT  
-		Size: 312.0 B  
+	-	`sha256:16bbdbac5a2730994155df9be51c1d79916465e600d01c377644ec2e2b5c5424`  
+		Last Modified: Tue, 08 Dec 2026 02:57:10 GMT  
+		Size: 309.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b442367eae16a5a590a95240ee910bbec6f8d5e14c46d863e24370c9b4f8b71`  
-		Last Modified: Tue, 08 Dec 2026 02:50:52 GMT  
-		Size: 391.0 B  
+	-	`sha256:babf3de5c7ac16e8aa2423ca076edfbf979436f6890fbf225a9b9e43a6a7c8fd`  
+		Last Modified: Tue, 08 Dec 2026 02:57:10 GMT  
+		Size: 388.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:04400aed836e4068872e1daee33729eea3d0dc93ae7021552101e47193a49ada`  
-		Last Modified: Tue, 08 Dec 2026 02:51:03 GMT  
-		Size: 35.4 MB (35418525 bytes)  
+	-	`sha256:3d0ed5ce69b5745a752455228025cf862cfc2efc57d5c2ba4e95a43e9a83eeaf`  
+		Last Modified: Tue, 08 Dec 2026 21:46:33 GMT  
+		Size: 42.1 MB (42125677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95d492a579e911ac3c03fb32090ff91a726d7dfbe3fb0b56eb8dd3c38adb1339`  
-		Last Modified: Tue, 08 Dec 2026 02:50:56 GMT  
+	-	`sha256:3379c3d1bf3942ee70fe7e0b5c37704a43a3c53889764b1bcd647f2a59266d28`  
+		Last Modified: Tue, 08 Dec 2026 21:46:33 GMT  
 		Size: 2.4 KB (2442 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1579d1ee44360efa11e4c90434e34d4701a5d18433104de7947892535a479ef`  
-		Last Modified: Tue, 08 Dec 2026 02:50:58 GMT  
-		Size: 1.8 KB (1765 bytes)  
+	-	`sha256:b2cb65bfd3ef7d04b245d8c49acbb90666f4ff8b5b68120a5a3907a8cf6e8e35`  
+		Last Modified: Tue, 08 Dec 2026 21:46:32 GMT  
+		Size: 1.8 KB (1766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:686ddd7fd31cce376fc23445101d791f5a74d3e03ecbb87687a9a636c05226d4`  
-		Last Modified: Tue, 08 Dec 2026 02:50:59 GMT  
-		Size: 196.0 B  
+	-	`sha256:92bc8507cf946dabbdf6bae49bc79ef51e3062ae8955ff70f8e46960f204693f`  
+		Last Modified: Tue, 08 Dec 2026 21:46:32 GMT  
+		Size: 194.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `wordpress:7-php8.5-fpm-alpine` - unknown; unknown
 
 ```console
-$ docker pull wordpress@sha256:4fb260a1497048f045f31b2bc3ed11810a8dd80e16ee59a25b57abc036c7399f
+$ docker pull wordpress@sha256:4c2bc10194a652e2d7648390184034349356125d7c7a142367053be20a36717c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 MB (1173979 bytes)**  
+-	Total Size: **1.2 MB (1174114 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6ceb12491a4a602a0daec513612e24e80356b5ef64ef4e00c233e5c656618524`
+-	Image ID: `sha256:e2f6719997515ab7775df4d69e437413d47f72a488e3fc767e14b4acf7473c7a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ef88b62049ec76779baa010c4b53c65b739cb538c74d21fa34b47487e8a939a2`  
-		Last Modified: Tue, 08 Dec 2026 02:50:52 GMT  
-		Size: 1.1 MB (1123259 bytes)  
+	-	`sha256:d824faa08763c4a092d304e4c3453c51bfdd949829f5902ea54e79172bb94e41`  
+		Last Modified: Tue, 08 Dec 2026 21:46:32 GMT  
+		Size: 1.1 MB (1123400 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a6f80504f870a43d3f84fa4443a1ae1bb8bf3cf0530dce2709b4d52f0c1c63f1`  
-		Last Modified: Tue, 08 Dec 2026 02:50:52 GMT  
-		Size: 50.7 KB (50720 bytes)  
+	-	`sha256:5ef625b6193557f9ca52ce9b8da4d8445faf719cf70eb13b04f81a7f59308588`  
+		Last Modified: Tue, 08 Dec 2026 21:46:32 GMT  
+		Size: 50.7 KB (50714 bytes)  
 		MIME: application/vnd.in-toto+json
