@@ -1,9 +1,9 @@
-# `pypy:3.11-8.0.1-trixie`
+# `pypy:3.12-8.1.1-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:a62d4255591a62d85021fdeab77136de86a1ca76ba6bf9c73527035d49e960af`
-- Created: `2026-12-04T22:23:15.350298327Z`
+- Image ID: `sha256:86408efddab7b6aa0ed92126dc680358ebee3c55cd1a31c6b55315bebcf7663d`
+- Created: `2026-12-08T19:51:50.947850924Z`
 - Virtual Size: ~ 1.16 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -11,7 +11,7 @@
 - Environment:
   - `PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `PYPY_VERSION=8.0.1`
+  - `PYPY_VERSION=8.1.1`
 
 ## `dpkg` (`.deb`-based packages)
 
