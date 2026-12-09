@@ -2,16 +2,16 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:c4953460b78fa25ec27dae5f1a379b39ad94412431c9dd9478ff6025fc9d8b8f`
-- Created: `2026-11-26T01:19:20.902060075Z`
-- Virtual Size: ~ 227.78 Mb  
+- Image ID: `sha256:2e8e22267e9f557ef767a201596b01a4c93fdd242ae2d86bf2512e9393eb924f`
+- Created: `2026-12-09T19:44:27.39202871Z`
+- Virtual Size: ~ 227.93 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/entrypoint.sh"]`
 - Command: `["chronograf"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `CHRONOGRAF_VERSION=1.11.8`
+  - `CHRONOGRAF_VERSION=1.11.9`
 
 ## `apk` (`.apk`-based packages)
 
