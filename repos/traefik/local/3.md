@@ -1,10 +1,10 @@
-# `traefik:v3.8.0`
+# `traefik:v3.8.1`
 
 ## Docker Metadata
 
-- Image ID: `sha256:01cfccdef2fd9144a75922dcc0dc71f6c76bb25244c709a709a4b5fa1a5c9c13`
-- Created: `2026-11-23T19:37:01.321953516Z`
-- Virtual Size: ~ 225.66 Mb  
+- Image ID: `sha256:7f52f7a355c2a691a2ac110f0a6b5a9eafad50056c38c0ae12ddad00e1fcafcd`
+- Created: `2026-12-07T19:35:26.889653634Z`
+- Virtual Size: ~ 225.82 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/entrypoint.sh"]`
@@ -18,7 +18,7 @@
   - `org.opencontainers.image.title=Traefik`
   - `org.opencontainers.image.url=https://traefik.io`
   - `org.opencontainers.image.vendor=Traefik Labs`
-  - `org.opencontainers.image.version=v3.8.0`
+  - `org.opencontainers.image.version=v3.8.1`
 
 ## `apk` (`.apk`-based packages)
 
