@@ -1,7 +1,7 @@
 ## `tomcat:11-jre21-temurin-jammy`
 
 ```console
-$ docker pull tomcat@sha256:b492976033188216230809b1e737ca42b28c98719fe3bdfb86d176e7db427f60
+$ docker pull tomcat@sha256:dac2177ae1ddc48a83ebc9724651b70268657658856dc7617f75b9a4d4708aa2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -296,13 +296,13 @@ $ docker pull tomcat@sha256:55b4345ffe30ff016bebcbb0289b7d790b40234876ab7a1dd55e
 ### `tomcat:11-jre21-temurin-jammy` - linux; ppc64le
 
 ```console
-$ docker pull tomcat@sha256:a8e8d2d063b7a35ee68a465f906a20bdf8200fc6e6e88b8baf8f10352d64ec08
+$ docker pull tomcat@sha256:97517a7d46613f82be24fa2fd7828eb7698e96345a18b37d00eec9756f3d085d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **120.4 MB (120380201 bytes)**  
+-	Total Size: **123.6 MB (123626459 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e86b5bf927f355b990a2a8556d67aa0d192b102deb9b580be86993e35e789af8`
+-	Image ID: `sha256:b6f4a2473a3f9f1b0d03531a99b1155d909203fecbc2f5dbd66c3fff1b4d3ccc`
 -	Default Command: `["catalina.sh","run"]`
 
 ```dockerfile
@@ -349,20 +349,20 @@ ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
 # Tue, 01 Dec 2026 01:37:35 GMT
 ENV TOMCAT_MAJOR=11
 # Tue, 01 Dec 2026 01:37:35 GMT
-ENV TOMCAT_VERSION=11.0.29
+ENV TOMCAT_VERSION=11.0.30
 # Tue, 01 Dec 2026 01:37:35 GMT
-ENV TOMCAT_SHA512=be277ce58876a584653f980fd695c82e6708029f05fc7ad9fcfbdcede3836ae6ffa4f858eac26de6ff938f130f31158be8a54b5f546393ea1ad5da0cd202873c
-# Tue, 01 Dec 2026 01:37:36 GMT
+ENV TOMCAT_SHA512=52d494ecbae8359a086cca3cf5c378ca1fbecd226d1faa15df9d6c43947edbdaf392e56526ab14806628f97b014063f3849f11de6df61727c1a359eb5f2feec3
+# Wed, 09 Dec 2026 02:13:22 GMT
 COPY /usr/local/tomcat /usr/local/tomcat # buildkit
-# Tue, 01 Dec 2026 01:37:45 GMT
+# Wed, 09 Dec 2026 02:13:33 GMT
 RUN set -eux; 	apt-get update; 	xargs -rt apt-get install -y --no-install-recommends < "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt"; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 01 Dec 2026 01:37:48 GMT
+# Wed, 09 Dec 2026 02:13:36 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Tue, 01 Dec 2026 01:37:48 GMT
+# Wed, 09 Dec 2026 02:13:36 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 01 Dec 2026 01:37:48 GMT
+# Wed, 09 Dec 2026 02:13:36 GMT
 ENTRYPOINT []
-# Tue, 01 Dec 2026 01:37:48 GMT
+# Wed, 09 Dec 2026 02:13:36 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -395,13 +395,13 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bc774487032419485dc6b43ac9dc9f46244c8bb6413a3eec99821b42de4efb28`  
-		Last Modified: Tue, 01 Dec 2026 01:38:07 GMT  
-		Size: 14.8 MB (14763537 bytes)  
+	-	`sha256:8743da09566e7912ddec7360c8309690bffe2cdaa26e2de48441b94299a83053`  
+		Last Modified: Wed, 09 Dec 2026 02:14:01 GMT  
+		Size: 14.8 MB (14847611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3997d80a6ed3f56d1a03de298a886e76dce61875552c26209bcc748a38d2ce8`  
-		Last Modified: Tue, 01 Dec 2026 01:38:07 GMT  
-		Size: 259.7 KB (259685 bytes)  
+	-	`sha256:214dc797eb22523328591311c1231a4d4c3d80c2c141104d9d2f3f30f290559a`  
+		Last Modified: Wed, 09 Dec 2026 02:14:00 GMT  
+		Size: 3.4 MB (3421869 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -411,25 +411,25 @@ CMD ["catalina.sh" "run"]
 ### `tomcat:11-jre21-temurin-jammy` - unknown; unknown
 
 ```console
-$ docker pull tomcat@sha256:4041779c99367562398797e0db9f98c78cb82cba3bde230b55fad1826f75e06c
+$ docker pull tomcat@sha256:96168f55bc4c9fcf341d08fc96ecf464755f33757ac0bb14c32c6c8794a90434
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.0 MB (3951647 bytes)**  
+-	Total Size: **4.0 MB (3953552 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4817b4e07495427cb2c1834d62d7d1614310cfcf76f0ebeea8ea544b28790f04`
+-	Image ID: `sha256:3290d232dbdca8d21ecc35eba8bb952ac7358b803564be0c6e6209981013c4ba`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:549fe40a6bd04e75661a34d63268204929bd12c597815ba110e5436a2674c718`  
-		Last Modified: Tue, 01 Dec 2026 01:38:07 GMT  
-		Size: 3.9 MB (3930038 bytes)  
+	-	`sha256:5b86d064caa01499b47ed39423f01fdcac54fbe1a9e9166fde74165270863f6a`  
+		Last Modified: Wed, 09 Dec 2026 02:14:00 GMT  
+		Size: 3.9 MB (3931941 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7fdf09995f35d70a11ef1660a91d1526d24724b95a004004ba625ecca92306fb`  
-		Last Modified: Tue, 01 Dec 2026 01:38:06 GMT  
-		Size: 21.6 KB (21609 bytes)  
+	-	`sha256:e9572f05d764836b4bb181d0cc489d46e76089b444b75ecbd2c1fe628ea346c9`  
+		Last Modified: Wed, 09 Dec 2026 02:14:00 GMT  
+		Size: 21.6 KB (21611 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `tomcat:11-jre21-temurin-jammy` - linux; s390x
