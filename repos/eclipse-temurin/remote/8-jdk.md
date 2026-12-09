@@ -1,11 +1,11 @@
 ## `eclipse-temurin:8-jdk`
 
 ```console
-$ docker pull eclipse-temurin@sha256:40b8d68dd99282f58915876835551df5747893d4e4c9c371f2ba1872807057c3
+$ docker pull eclipse-temurin@sha256:78c801d8ccbe837d4b703f604d294157d77ee2db46e21378b2d98c4e1874a2fe
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 9
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v7
@@ -14,8 +14,7 @@ $ docker pull eclipse-temurin@sha256:40b8d68dd99282f58915876835551df5747893d4e4c
 	-	unknown; unknown
 	-	linux; ppc64le
 	-	unknown; unknown
-	-	windows version 10.0.26100.33828; amd64
-	-	windows version 10.0.20348.5873; amd64
+	-	windows version 10.0.20348.6016; amd64
 
 ### `eclipse-temurin:8-jdk` - linux; amd64
 
@@ -453,87 +452,32 @@ $ docker pull eclipse-temurin@sha256:61041298dbcc3b2dc9d0ef5a61589034af7fe6c44d7
 		Size: 24.0 KB (24048 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `eclipse-temurin:8-jdk` - windows version 10.0.26100.33828; amd64
+### `eclipse-temurin:8-jdk` - windows version 10.0.20348.6016; amd64
 
 ```console
-$ docker pull eclipse-temurin@sha256:a46652e36d4975b634d99927b6e1bc103d40d096fc3f13e922dac299bc18b323
+$ docker pull eclipse-temurin@sha256:1ebc5f5a22459416eafaaef146551da5c32585e29b7b792574e08fc34a9e0433
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 GB (2598312442 bytes)**  
+-	Total Size: **2.5 GB (2452499354 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:52d0cb99fa8c32927ab53f857ddaecb48a7be6f18268cd43f739477e4a85fc56`
--	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
--	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
-
-```dockerfile
-# Sun, 11 Jan 2026 09:57:36 GMT
-RUN Apply image 10.0.26100.32230
-# Wed, 11 Nov 2026 23:09:50 GMT
-RUN Install update 10.0.26100.33828
-# Mon, 30 Nov 2026 19:44:19 GMT
-SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 30 Nov 2026 19:44:21 GMT
-ENV JAVA_VERSION=jdk8u514-b01
-# Mon, 30 Nov 2026 19:45:25 GMT
-RUN Write-Host ('Downloading https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi ...');     curl.exe -LfsSo openjdk.msi https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi ;     Write-Host ('Verifying sha256 (6ac94e5559cda472e867800a18d56afbfb24d9f1220bed1d16bafe1849fa25ca) ...');     if ((Get-FileHash openjdk.msi -Algorithm sha256).Hash -ne '6ac94e5559cda472e867800a18d56afbfb24d9f1220bed1d16bafe1849fa25ca') {         Write-Host 'FAILED!';         exit 1;     };         New-Item -ItemType Directory -Path C:\temp | Out-Null;         Write-Host 'Installing using MSI ...';     $proc = Start-Process -FilePath "msiexec.exe" -ArgumentList '/i', 'openjdk.msi', '/L*V', 'C:\temp\OpenJDK.log',     '/quiet', 'ADDLOCAL=FeatureEnvironment,FeatureJarFileRunWith,FeatureJavaHome', 'INSTALLDIR=C:\openjdk-8' -Wait -Passthru;     $proc.WaitForExit() ;     if ($proc.ExitCode -ne 0) {         Write-Host 'FAILED installing MSI!' ;         exit 1;     };         Remove-Item -Path C:\temp -Recurse | Out-Null;     Write-Host 'Removing openjdk.msi ...';     Remove-Item openjdk.msi -Force
-# Mon, 30 Nov 2026 19:45:32 GMT
-RUN Write-Host 'Verifying install ...';     Write-Host 'javac -version'; javac -version;     Write-Host 'java -version'; java -version;         Write-Host 'Complete.'
-```
-
--	Layers:
-	-	`sha256:0938cf51b672b81c9804d1d5f0c57031c931f41b279270e84820c63642d6a3bd`  
-		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
-		Size: 1.5 GB (1523059351 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9defc15cca887258ad49b1f75aa00c54b7a6a070717bc0cd09bcae97046b4b3c`  
-		Last Modified: Fri, 13 Nov 2026 18:53:03 GMT  
-		Size: 884.0 MB (884008369 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dfe9d00b527bd2e0dd1dff16f5d66e556adf0d52f0cb5548dc8af2c2f1d251ba`  
-		Last Modified: Mon, 30 Nov 2026 19:45:37 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a10c0b0cdefeebd01daf1482ab4c5b7a4cb3bc4f63a0d52d0c2e5cf1a6a0a643`  
-		Last Modified: Mon, 30 Nov 2026 19:45:37 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cb321d9e6896e6bbb9885bfb8d84e15948a4928d5dd1e4056fbf4c69b3a1a07f`  
-		Last Modified: Mon, 30 Nov 2026 19:45:46 GMT  
-		Size: 190.9 MB (190910319 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fc5b7012e2c491fa5b462723136ae079cf1dd638344f92a4c7fdbc9bc224ef6c`  
-		Last Modified: Mon, 30 Nov 2026 19:45:37 GMT  
-		Size: 331.8 KB (331830 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-
-### `eclipse-temurin:8-jdk` - windows version 10.0.20348.5873; amd64
-
-```console
-$ docker pull eclipse-temurin@sha256:3ee1ea006bda78a37eeeec9af9271a7560f5dcdbf1302ad6d842147db1dd19e9
-```
-
--	Docker Version: 23.0.6
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2437307057 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d419625a47a1f511484260743e3feaccd571e0863e0f85285989504f5a28ddd6`
+-	Image ID: `sha256:80a7019fec675111daea6fb4f30a73f52c7b04c91a412568bc112cf2115a9131`
 -	Default Command: `["c:\\windows\\system32\\cmd.exe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Thu, 12 Nov 2026 02:40:01 GMT
-RUN Install update 10.0.20348.5873
-# Mon, 30 Nov 2026 19:44:40 GMT
+# Mon, 07 Dec 2026 01:50:05 GMT
+RUN Install update 10.0.20348.6016
+# Tue, 08 Dec 2026 22:03:41 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Mon, 30 Nov 2026 19:44:42 GMT
+# Tue, 08 Dec 2026 22:12:47 GMT
 ENV JAVA_VERSION=jdk8u514-b01
-# Mon, 30 Nov 2026 19:46:34 GMT
+# Tue, 08 Dec 2026 22:13:04 GMT
 RUN Write-Host ('Downloading https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi ...');     curl.exe -LfsSo openjdk.msi https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi ;     Write-Host ('Verifying sha256 (6ac94e5559cda472e867800a18d56afbfb24d9f1220bed1d16bafe1849fa25ca) ...');     if ((Get-FileHash openjdk.msi -Algorithm sha256).Hash -ne '6ac94e5559cda472e867800a18d56afbfb24d9f1220bed1d16bafe1849fa25ca') {         Write-Host 'FAILED!';         exit 1;     };         New-Item -ItemType Directory -Path C:\temp | Out-Null;         Write-Host 'Installing using MSI ...';     $proc = Start-Process -FilePath "msiexec.exe" -ArgumentList '/i', 'openjdk.msi', '/L*V', 'C:\temp\OpenJDK.log',     '/quiet', 'ADDLOCAL=FeatureEnvironment,FeatureJarFileRunWith,FeatureJavaHome', 'INSTALLDIR=C:\openjdk-8' -Wait -Passthru;     $proc.WaitForExit() ;     if ($proc.ExitCode -ne 0) {         Write-Host 'FAILED installing MSI!' ;         exit 1;     };         Remove-Item -Path C:\temp -Recurse | Out-Null;     Write-Host 'Removing openjdk.msi ...';     Remove-Item openjdk.msi -Force
-# Mon, 30 Nov 2026 19:46:46 GMT
+# Tue, 08 Dec 2026 22:13:10 GMT
 RUN Write-Host 'Verifying install ...';     Write-Host 'javac -version'; javac -version;     Write-Host 'java -version'; java -version;         Write-Host 'Complete.'
 ```
 
@@ -542,23 +486,23 @@ RUN Write-Host 'Verifying install ...';     Write-Host 'javac -version'; javac -
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:514cbd3dfae445158cf4fa5649b0749cf2aab51510ffee9cbb4a56b3d3adc7d4`  
-		Last Modified: Fri, 13 Nov 2026 18:51:30 GMT  
-		Size: 757.1 MB (757071602 bytes)  
+	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
+		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
+		Size: 772.3 MB (772258968 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bdcb93c24a9d965c9e5800638708b8d4390f8b896b424f8897b8d22c29fe9631`  
-		Last Modified: Mon, 30 Nov 2026 19:46:50 GMT  
-		Size: 1.3 KB (1348 bytes)  
+	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
+		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:91cd4558486c9d92b6f31697abae8bf55a5b8362cca3a4a4aa0b6ae7af8aa7a5`  
-		Last Modified: Mon, 30 Nov 2026 19:46:50 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:8d5a4ff5376c7b241cb6ae0b233ce553aee8995000b2320e2ed7ee1e8eb05ed5`  
+		Last Modified: Tue, 08 Dec 2026 22:13:14 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:059fbf71886385418325921bfe9a60a0221c381f89499c444bb8b947352c5afc`  
-		Last Modified: Mon, 30 Nov 2026 19:47:00 GMT  
-		Size: 190.9 MB (190893214 bytes)  
+	-	`sha256:14c309a93007a4eb105a5b60f95158b6d430649eab220d2e7ee5c1f7d7178e3a`  
+		Last Modified: Tue, 08 Dec 2026 22:13:24 GMT  
+		Size: 190.9 MB (190877825 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cb6a2cb462929b0a920e5851ce9b3be37d8e01c2ff2ab36d8dee7f636b0b7b39`  
-		Last Modified: Mon, 30 Nov 2026 19:46:51 GMT  
-		Size: 320.5 KB (320498 bytes)  
+	-	`sha256:4fe1bb9bf02823253f1b91d794788b6993d416989808d111fd2ed95739e04848`  
+		Last Modified: Tue, 08 Dec 2026 22:13:15 GMT  
+		Size: 340.8 KB (340840 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
