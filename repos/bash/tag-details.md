@@ -66,7 +66,7 @@
 ## `bash:3`
 
 ```console
-$ docker pull bash@sha256:951354f47ae1b9a7b760bb9ca9152478caf50dfa9a6842b53e5ccccf1ebed39d
+$ docker pull bash@sha256:5a8d2385dd24f9adc3de52a068bfbb249d974a6df1e75e238a05dbe70fe25202
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -235,81 +235,75 @@ $ docker pull bash@sha256:0b3aa9a6375eedc6a130e16c00b31333f3fc1c7196aee45a704733
 ### `bash:3` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:83ba43daf5d9c1b12664c88757d3e4f25f6e0cfdc27b87791dd53b71f9ee4ca5
+$ docker pull bash@sha256:04aa483aa2da55d96e7fbfe13751402a7aec71d7e30f19ffaf25cd6ad8a93b3a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3835598 bytes)**  
+-	Total Size: **4.9 MB (4854908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41a7219336914b7ce87956826c8286c24a4f16dbf9ab7ca22ef8b990d1b5957a`
+-	Image ID: `sha256:265503a417acc69dcd1e4b6f3156cd64969df4c7477b75ef625555717f5589f1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_VERSION=3.2.57
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_BASELINE=3.2.57
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_BASELINE_PATCH=57
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_LATEST_PATCH=57
-# Thu, 05 Nov 2026 18:16:34 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:17:14 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:17:14 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:04 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:17:14 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:17:14 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f59377b55895e420ef5b60257342e64be89be6e8fbb5a0a5659697be7c0c275a`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 1.6 KB (1631 bytes)  
+	-	`sha256:c47602c1ba67c4583bb78fc6384ee4105ca3db7615ca859e6bdff9dab8d3c24f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 1.6 MB (1569061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:558dc0dafb9ae45600a48c5093797cd744d4e2b2a73f5107a32630aba419df5e`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 618.2 KB (618167 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:91fa73a3e121c5806fe9bb44516f54a61e1f47a36c8cf23958e8799bb5307045`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 331.0 B  
+	-	`sha256:012401605231c411d3e02a190a96dad6c514ca3da8e9ceecf7564f670ce31969`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 330.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:d1b9b4441476fbc5ba5d2cb32a573af079aeb90445c7b4ee0f76ace8db26be86
+$ docker pull bash@sha256:5b9be68c09f679236c70ad36d26218338aec75fda240dcef0ab51a26b8899b50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **143.2 KB (143164 bytes)**  
+-	Total Size: **140.4 KB (140351 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9ebaa89d89289b4851c5da36bc4ca9278102440efcfa7ac62b82dfbedafaae3c`
+-	Image ID: `sha256:18bf4b4733efed9eeddc66cb875854ac295b03648d9db7a60b55e9e5ef46df75`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eea0e73d0389b9029c20ab8c3b335e4a375946a2446ea7ed704d3bf31b05b54b`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 119.0 KB (119038 bytes)  
+	-	`sha256:cddd9eb52853826c07a8469f93e706b2c038d537abab158a941ad283fefa17fe`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 117.9 KB (117861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:626883ccbd7e5f07362f0899e217e7e710971262577c21a1b88fd6c05e5ac1d4`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 24.1 KB (24126 bytes)  
+	-	`sha256:32f12982f458fed4f010bebe35b7196a8b13db0ab13026a20d398dd3c0046b31`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 22.5 KB (22490 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3` - linux; arm64 variant v8
@@ -463,81 +457,75 @@ $ docker pull bash@sha256:cc33cee4792e2da2b0b691004d9f3dc077b9aed37b0809b932a369
 ### `bash:3` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:12eb768c9fcc325c7debfc7e3398766dc6af07e7d061319df867d937ba359ca2
+$ docker pull bash@sha256:07e8d1ff5d3e10c2832432224cab373bc35929e55a968f9c695ba5e7a8abe347
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4394667 bytes)**  
+-	Total Size: **5.6 MB (5603524 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4dde76bc83bc693e25715def2856004c6e4804428265f12f34e217cbfdc82cc5`
+-	Image ID: `sha256:5be2c8fc6d3b0cf20fa43f1e6f383124f3e1a8da526ec936e9c27d69a9b99433`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_VERSION=3.2.57
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_BASELINE=3.2.57
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_BASELINE_PATCH=57
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_LATEST_PATCH=57
-# Thu, 05 Nov 2026 21:21:48 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:23:03 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:23:04 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:33:16 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:23:04 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:23:04 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0d5882954ee1bed42d0d982716f5139c5a6a5aad1a93404f0c9f9d36add043f`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 1.6 KB (1629 bytes)  
+	-	`sha256:c9f642f6e1be060a782d6860352a2d588a69cd74a03e365f8e009cfacf202ebd`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 1.8 MB (1765972 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f407f36d1c9eb7aa95cb25036635df37eb2631ef4957f1cbd0658502b0ec77b1`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 667.2 KB (667189 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a538a49200036f64077d24adc7d6a016d3e80e20a3ba40553b3372088211986`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
+	-	`sha256:1828e1837f8afa1ebed17bc058fc870297c00a7687c2e4e04a4ab453d2b540a1`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
 		Size: 335.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:8d1ebf33bce11d8b2037cc69d188cc215aaf3fbdb31f2a577de678b085ba388f
+$ docker pull bash@sha256:a1760d6f90ae4318e9219ebc70af36d120dc794f6de06bb9401022336a4c9478
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.2 KB (141167 bytes)**  
+-	Total Size: **140.3 KB (140303 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a7ac4424efff6bd51d80d3f35fe5beca0da898aaa7b91b2c239bb1a93ed2e8dd`
+-	Image ID: `sha256:d13ebef9c5c02601c93d8b7b5f924ea983f514fcb5cca4c491bcbe706ffc41ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:76f52c6fd17d0c2bb9853439ca48dc81b73554a4806bdb94d7b4b294482a0889`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 117.1 KB (117081 bytes)  
+	-	`sha256:956cacb79b5249d29f89fb88923d27793594d9c04572ad8f1fc0ceb12641bcd6`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 117.9 KB (117854 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:504fa92578ec9dbb1e368f34db4c671c4fd86b0444181bd5c56b63fd14061d24`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 24.1 KB (24086 bytes)  
+	-	`sha256:d8831e8fdd8f4264127baeb784b909495cb0ca145f20ab969e3f755092e7035c`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 22.4 KB (22449 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3` - linux; riscv64
@@ -697,18 +685,22 @@ $ docker pull bash@sha256:7b67e570d3642fb745b9e21db20b544488515765d9b8c7d8246ae6
 ## `bash:3-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:2bb8f1666d21e297016da769957c1c25162153132eec00244a67b3e8999a44e5
+$ docker pull bash@sha256:7a222942731b53546985018e9ff5ade727d9cdd7beaec6b5a9dd16e227bdc4bc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -855,6 +847,80 @@ $ docker pull bash@sha256:0b3aa9a6375eedc6a130e16c00b31333f3fc1c7196aee45a704733
 	-	`sha256:f07c309f766b0318a0cb4a4d1c37543f2233594f138871ae4cd89a58669f4ff0`  
 		Last Modified: Tue, 08 Dec 2026 22:14:21 GMT  
 		Size: 22.3 KB (22275 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:3-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:04aa483aa2da55d96e7fbfe13751402a7aec71d7e30f19ffaf25cd6ad8a93b3a
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.9 MB (4854908 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:265503a417acc69dcd1e4b6f3156cd64969df4c7477b75ef625555717f5589f1`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_VERSION=3.2.57
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_BASELINE=3.2.57
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_BASELINE_PATCH=57
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_LATEST_PATCH=57
+# Tue, 08 Dec 2026 22:19:04 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:04 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:19:04 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c47602c1ba67c4583bb78fc6384ee4105ca3db7615ca859e6bdff9dab8d3c24f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 1.6 MB (1569061 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:012401605231c411d3e02a190a96dad6c514ca3da8e9ceecf7564f670ce31969`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 330.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:5b9be68c09f679236c70ad36d26218338aec75fda240dcef0ab51a26b8899b50
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.4 KB (140351 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:18bf4b4733efed9eeddc66cb875854ac295b03648d9db7a60b55e9e5ef46df75`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:cddd9eb52853826c07a8469f93e706b2c038d537abab158a941ad283fefa17fe`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 117.9 KB (117861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:32f12982f458fed4f010bebe35b7196a8b13db0ab13026a20d398dd3c0046b31`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 22.5 KB (22490 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3-alpine3.25` - linux; arm64 variant v8
@@ -1005,6 +1071,80 @@ $ docker pull bash@sha256:cc33cee4792e2da2b0b691004d9f3dc077b9aed37b0809b932a369
 		Size: 22.4 KB (22352 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:3-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:07e8d1ff5d3e10c2832432224cab373bc35929e55a968f9c695ba5e7a8abe347
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.6 MB (5603524 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:5be2c8fc6d3b0cf20fa43f1e6f383124f3e1a8da526ec936e9c27d69a9b99433`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_VERSION=3.2.57
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_BASELINE=3.2.57
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_BASELINE_PATCH=57
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_LATEST_PATCH=57
+# Tue, 08 Dec 2026 22:33:16 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:33:16 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:33:16 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c9f642f6e1be060a782d6860352a2d588a69cd74a03e365f8e009cfacf202ebd`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 1.8 MB (1765972 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1828e1837f8afa1ebed17bc058fc870297c00a7687c2e4e04a4ab453d2b540a1`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 335.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:a1760d6f90ae4318e9219ebc70af36d120dc794f6de06bb9401022336a4c9478
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.3 KB (140303 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d13ebef9c5c02601c93d8b7b5f924ea983f514fcb5cca4c491bcbe706ffc41ee`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:956cacb79b5249d29f89fb88923d27793594d9c04572ad8f1fc0ceb12641bcd6`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 117.9 KB (117854 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:d8831e8fdd8f4264127baeb784b909495cb0ca145f20ab969e3f755092e7035c`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 22.4 KB (22449 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:3-alpine3.25` - linux; s390x
 
 ```console
@@ -1082,7 +1222,7 @@ $ docker pull bash@sha256:7b67e570d3642fb745b9e21db20b544488515765d9b8c7d8246ae6
 ## `bash:3.0`
 
 ```console
-$ docker pull bash@sha256:85d436edcfbd5d2b1e1924b36fced5d95328b9bcd681c773e26a4007d1e6d9ae
+$ docker pull bash@sha256:47915a766e9366e0e8d7ea4424a59f393122aee89c26760eaf71278151d8ef3b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1251,81 +1391,75 @@ $ docker pull bash@sha256:01e483d3d201f849f4b72fcc44aa766e9ed1fecb43eaea05804a1d
 ### `bash:3.0` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:e15f6e286e703f0b3b0fe0e4d963f54e80f8d81bd81e37837501f3eebd036c1e
+$ docker pull bash@sha256:302bd6f10e8721b31e5d262a8a196504f53b5ab30ce245d46086421c083645c1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3814135 bytes)**  
+-	Total Size: **4.8 MB (4781365 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:554b25c6f8d3c413672ee3b0dca40905097869fd76e4aae9d4c543de7b691e1f`
+-	Image ID: `sha256:e548ec8caddcdf013fd014deb308d95823caed04f90e22456b67aae08cb76138`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:39 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENV _BASH_VERSION=3.0.22
-# Thu, 05 Nov 2026 18:16:39 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENV _BASH_BASELINE=3.0.16
-# Thu, 05 Nov 2026 18:16:39 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENV _BASH_BASELINE_PATCH=16
-# Thu, 05 Nov 2026 18:16:39 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENV _BASH_LATEST_PATCH=22
-# Thu, 05 Nov 2026 18:16:39 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:17:24 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:17:24 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:31 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:17:24 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:17:24 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa237dcfa674ad21342aba68b77b96f3fb7c38ea07d320b7de15e2d6a302e8c9`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 2.4 KB (2391 bytes)  
+	-	`sha256:e9d6fea04b25458bb43e64229fdb77530c3aebf226edd74f74f6493caa7227aa`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 1.5 MB (1495510 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b064bcb8171e6a069707d8dd6bc7130f010370c73d54be35f82afc79d52461cb`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 595.9 KB (595941 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e0f074a45e3af70f80860666c6ca1ea906f599a5918f06f5909deb4efbbdc98`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 334.0 B  
+	-	`sha256:e92a9aa0cee4ba1ea5ee8f27a28140d97f911efb4008fbc2b540f8692f1f44b3`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 338.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.0` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:5d53f954e094b3d9e325bc2d8e2a4f88ae8dfe8b67a8b0b8c3efcd5680cfedad
+$ docker pull bash@sha256:5e71a2775e911e0dc4603aee378541aa20236c1da70793205b3d511e1c57e492
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.2 KB (142156 bytes)**  
+-	Total Size: **139.3 KB (139339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b1e7ac3e5607e97222285641d399706e8d71298264384fc53f5a59883a4b2865`
+-	Image ID: `sha256:13eb4c3edb00af2cd29ed649bc8a0485a3765c19fc9753ed69cb6bbabf6c384c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7d06824bf7c9a12e2978c9bea9c545948c8ae25679de252580bfcdb501dc6f78`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 118.4 KB (118434 bytes)  
+	-	`sha256:8f2d19f7cc3fdebb5faa34f255e9cab6be5aa38ad6d760466c0cd25323ee1cdc`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 117.3 KB (117257 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a69b869e8bea347d1ed115ef5d2f411c1f942f3b40bdd4584a85fe89f5eb9968`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 23.7 KB (23722 bytes)  
+	-	`sha256:b11353c97fa94db2ddf7bfa23122923dda218a6aabfb312ac45adca447908124`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 22.1 KB (22082 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.0` - linux; arm64 variant v8
@@ -1479,81 +1613,75 @@ $ docker pull bash@sha256:9850e94094bd4ea9b4e503ee8ebb11acce6dbdf0ff831193045245
 ### `bash:3.0` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:f96c449c6a9c53ab6576a5cd2084db44fa20ddfc701361805723444580032df2
+$ docker pull bash@sha256:071a484b6e147abedb134910a17065ecd993dc170b7f7a96202e8e428e1d424e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4376661 bytes)**  
+-	Total Size: **5.5 MB (5529123 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8cdca3d306c40094a1f8037f553f8e81bc4d56b22bfe94012cbf4e860f22e4bd`
+-	Image ID: `sha256:6ea634b8a5914c7bd7263c988d92608cbb8dcf1c548c7d1bf2d97fd5a30ceea9`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:23:27 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
 ENV _BASH_VERSION=3.0.22
-# Thu, 05 Nov 2026 21:23:27 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
 ENV _BASH_BASELINE=3.0.16
-# Thu, 05 Nov 2026 21:23:27 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
 ENV _BASH_BASELINE_PATCH=16
-# Thu, 05 Nov 2026 21:23:27 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
 ENV _BASH_LATEST_PATCH=22
-# Thu, 05 Nov 2026 21:23:27 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:24:35 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:24:37 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:36:41 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:24:37 GMT
+# Tue, 08 Dec 2026 22:36:41 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:24:37 GMT
+# Tue, 08 Dec 2026 22:36:41 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eae6dc4304a3e13a469aa7b9ef64b171b2531912479f1c3e4076750eae0a8bfe`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
-		Size: 2.4 KB (2386 bytes)  
+	-	`sha256:2542bf9604baeb7ef5c295f9db5bc2651ec259dc2bd0c277ae42b942edcebdba`  
+		Last Modified: Tue, 08 Dec 2026 22:36:54 GMT  
+		Size: 1.7 MB (1691569 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f46dbd008a9de15ba7e033511b8a7d82fc5b80b340e419359464a78843f2518e`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
-		Size: 648.4 KB (648424 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1889286cec08e845e691f16c2a0b5612185f6b835b850ae175d30cda939621e5`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
+	-	`sha256:bca1e218bcb68c310e1dbc607a22034b5a4c367dfb195f87c4cdb7ede6f0db29`  
+		Last Modified: Tue, 08 Dec 2026 22:36:53 GMT  
 		Size: 337.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.0` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:711c2019c8c858fe974c5080b0c626836853bc8483adb0e0dc58cf85bc65e640
+$ docker pull bash@sha256:11c2754ffa79df0cd5ce28ca27d5e083cab42eea154c5501b8ad8312920dca01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **140.2 KB (140167 bytes)**  
+-	Total Size: **139.3 KB (139300 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6ad5d62bec2199f5e9fa57170bc62e45ff0dbf2346546b4e5b618f13515c62fe`
+-	Image ID: `sha256:b40543ed7e7909420c554308222158d021e35a0f43e2a590d48bf9f8e94b2a27`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:850040717762a1a242ee06f88edb96a81a790f1958320c2d2dfafcfbe10e7a86`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
-		Size: 116.5 KB (116481 bytes)  
+	-	`sha256:092a2c84753176cb4d3523d4cce3935ca778d2ad1120af293ff323e07da9e452`  
+		Last Modified: Tue, 08 Dec 2026 22:36:54 GMT  
+		Size: 117.3 KB (117254 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c73a3b743a82c613b589dbd96d8a903bfa234511eb272219ad09917844ee59a2`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
-		Size: 23.7 KB (23686 bytes)  
+	-	`sha256:b51eb4efb5c1f2b564733959498e2532c7b06bb0bcdf745b8ce32c547a4965de`  
+		Last Modified: Tue, 08 Dec 2026 22:36:53 GMT  
+		Size: 22.0 KB (22046 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.0` - linux; riscv64
@@ -1713,18 +1841,22 @@ $ docker pull bash@sha256:cdd7a9cfa3b2b4dac4568f8fb4851b1038f31988be8d984c914f74
 ## `bash:3.0-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:f11e2c06b727d3f8d8a57201d3a7d7574c5393e629fdb94c5f49cc6c32f1790f
+$ docker pull bash@sha256:422d89d33612f2e0e60918d07f82a0c6b39439eb859daded7c05f051a48cbe44
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -1871,6 +2003,80 @@ $ docker pull bash@sha256:01e483d3d201f849f4b72fcc44aa766e9ed1fecb43eaea05804a1d
 	-	`sha256:b098276ed06863001acd711e03e7397abfabd26142c8fef7c13577eccf4f9c39`  
 		Last Modified: Tue, 08 Dec 2026 22:14:24 GMT  
 		Size: 21.9 KB (21867 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:3.0-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:302bd6f10e8721b31e5d262a8a196504f53b5ab30ce245d46086421c083645c1
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.8 MB (4781365 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e548ec8caddcdf013fd014deb308d95823caed04f90e22456b67aae08cb76138`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENV _BASH_VERSION=3.0.22
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENV _BASH_BASELINE=3.0.16
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENV _BASH_BASELINE_PATCH=16
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENV _BASH_LATEST_PATCH=22
+# Tue, 08 Dec 2026 22:19:31 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:31 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:19:31 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e9d6fea04b25458bb43e64229fdb77530c3aebf226edd74f74f6493caa7227aa`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 1.5 MB (1495510 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e92a9aa0cee4ba1ea5ee8f27a28140d97f911efb4008fbc2b540f8692f1f44b3`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 338.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:5e71a2775e911e0dc4603aee378541aa20236c1da70793205b3d511e1c57e492
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.3 KB (139339 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:13eb4c3edb00af2cd29ed649bc8a0485a3765c19fc9753ed69cb6bbabf6c384c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:8f2d19f7cc3fdebb5faa34f255e9cab6be5aa38ad6d760466c0cd25323ee1cdc`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 117.3 KB (117257 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b11353c97fa94db2ddf7bfa23122923dda218a6aabfb312ac45adca447908124`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 22.1 KB (22082 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.0-alpine3.25` - linux; arm64 variant v8
@@ -2021,6 +2227,80 @@ $ docker pull bash@sha256:9850e94094bd4ea9b4e503ee8ebb11acce6dbdf0ff831193045245
 		Size: 22.0 KB (21970 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:3.0-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:071a484b6e147abedb134910a17065ecd993dc170b7f7a96202e8e428e1d424e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.5 MB (5529123 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6ea634b8a5914c7bd7263c988d92608cbb8dcf1c548c7d1bf2d97fd5a30ceea9`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:36:40 GMT
+ENV _BASH_VERSION=3.0.22
+# Tue, 08 Dec 2026 22:36:40 GMT
+ENV _BASH_BASELINE=3.0.16
+# Tue, 08 Dec 2026 22:36:40 GMT
+ENV _BASH_BASELINE_PATCH=16
+# Tue, 08 Dec 2026 22:36:40 GMT
+ENV _BASH_LATEST_PATCH=22
+# Tue, 08 Dec 2026 22:36:40 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:36:41 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:36:41 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:36:41 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2542bf9604baeb7ef5c295f9db5bc2651ec259dc2bd0c277ae42b942edcebdba`  
+		Last Modified: Tue, 08 Dec 2026 22:36:54 GMT  
+		Size: 1.7 MB (1691569 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bca1e218bcb68c310e1dbc607a22034b5a4c367dfb195f87c4cdb7ede6f0db29`  
+		Last Modified: Tue, 08 Dec 2026 22:36:53 GMT  
+		Size: 337.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:11c2754ffa79df0cd5ce28ca27d5e083cab42eea154c5501b8ad8312920dca01
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.3 KB (139300 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b40543ed7e7909420c554308222158d021e35a0f43e2a590d48bf9f8e94b2a27`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:092a2c84753176cb4d3523d4cce3935ca778d2ad1120af293ff323e07da9e452`  
+		Last Modified: Tue, 08 Dec 2026 22:36:54 GMT  
+		Size: 117.3 KB (117254 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b51eb4efb5c1f2b564733959498e2532c7b06bb0bcdf745b8ce32c547a4965de`  
+		Last Modified: Tue, 08 Dec 2026 22:36:53 GMT  
+		Size: 22.0 KB (22046 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:3.0-alpine3.25` - linux; s390x
 
 ```console
@@ -2098,7 +2378,7 @@ $ docker pull bash@sha256:cdd7a9cfa3b2b4dac4568f8fb4851b1038f31988be8d984c914f74
 ## `bash:3.0.22`
 
 ```console
-$ docker pull bash@sha256:85d436edcfbd5d2b1e1924b36fced5d95328b9bcd681c773e26a4007d1e6d9ae
+$ docker pull bash@sha256:47915a766e9366e0e8d7ea4424a59f393122aee89c26760eaf71278151d8ef3b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2267,81 +2547,75 @@ $ docker pull bash@sha256:01e483d3d201f849f4b72fcc44aa766e9ed1fecb43eaea05804a1d
 ### `bash:3.0.22` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:e15f6e286e703f0b3b0fe0e4d963f54e80f8d81bd81e37837501f3eebd036c1e
+$ docker pull bash@sha256:302bd6f10e8721b31e5d262a8a196504f53b5ab30ce245d46086421c083645c1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3814135 bytes)**  
+-	Total Size: **4.8 MB (4781365 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:554b25c6f8d3c413672ee3b0dca40905097869fd76e4aae9d4c543de7b691e1f`
+-	Image ID: `sha256:e548ec8caddcdf013fd014deb308d95823caed04f90e22456b67aae08cb76138`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:39 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENV _BASH_VERSION=3.0.22
-# Thu, 05 Nov 2026 18:16:39 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENV _BASH_BASELINE=3.0.16
-# Thu, 05 Nov 2026 18:16:39 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENV _BASH_BASELINE_PATCH=16
-# Thu, 05 Nov 2026 18:16:39 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENV _BASH_LATEST_PATCH=22
-# Thu, 05 Nov 2026 18:16:39 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:17:24 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:17:24 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:31 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:17:24 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:17:24 GMT
+# Tue, 08 Dec 2026 22:19:31 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa237dcfa674ad21342aba68b77b96f3fb7c38ea07d320b7de15e2d6a302e8c9`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 2.4 KB (2391 bytes)  
+	-	`sha256:e9d6fea04b25458bb43e64229fdb77530c3aebf226edd74f74f6493caa7227aa`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 1.5 MB (1495510 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b064bcb8171e6a069707d8dd6bc7130f010370c73d54be35f82afc79d52461cb`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 595.9 KB (595941 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e0f074a45e3af70f80860666c6ca1ea906f599a5918f06f5909deb4efbbdc98`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 334.0 B  
+	-	`sha256:e92a9aa0cee4ba1ea5ee8f27a28140d97f911efb4008fbc2b540f8692f1f44b3`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 338.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.0.22` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:5d53f954e094b3d9e325bc2d8e2a4f88ae8dfe8b67a8b0b8c3efcd5680cfedad
+$ docker pull bash@sha256:5e71a2775e911e0dc4603aee378541aa20236c1da70793205b3d511e1c57e492
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.2 KB (142156 bytes)**  
+-	Total Size: **139.3 KB (139339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b1e7ac3e5607e97222285641d399706e8d71298264384fc53f5a59883a4b2865`
+-	Image ID: `sha256:13eb4c3edb00af2cd29ed649bc8a0485a3765c19fc9753ed69cb6bbabf6c384c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7d06824bf7c9a12e2978c9bea9c545948c8ae25679de252580bfcdb501dc6f78`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 118.4 KB (118434 bytes)  
+	-	`sha256:8f2d19f7cc3fdebb5faa34f255e9cab6be5aa38ad6d760466c0cd25323ee1cdc`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 117.3 KB (117257 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a69b869e8bea347d1ed115ef5d2f411c1f942f3b40bdd4584a85fe89f5eb9968`  
-		Last Modified: Thu, 05 Nov 2026 18:17:29 GMT  
-		Size: 23.7 KB (23722 bytes)  
+	-	`sha256:b11353c97fa94db2ddf7bfa23122923dda218a6aabfb312ac45adca447908124`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 22.1 KB (22082 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.0.22` - linux; arm64 variant v8
@@ -2495,81 +2769,75 @@ $ docker pull bash@sha256:9850e94094bd4ea9b4e503ee8ebb11acce6dbdf0ff831193045245
 ### `bash:3.0.22` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:f96c449c6a9c53ab6576a5cd2084db44fa20ddfc701361805723444580032df2
+$ docker pull bash@sha256:071a484b6e147abedb134910a17065ecd993dc170b7f7a96202e8e428e1d424e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4376661 bytes)**  
+-	Total Size: **5.5 MB (5529123 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8cdca3d306c40094a1f8037f553f8e81bc4d56b22bfe94012cbf4e860f22e4bd`
+-	Image ID: `sha256:6ea634b8a5914c7bd7263c988d92608cbb8dcf1c548c7d1bf2d97fd5a30ceea9`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:23:27 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
 ENV _BASH_VERSION=3.0.22
-# Thu, 05 Nov 2026 21:23:27 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
 ENV _BASH_BASELINE=3.0.16
-# Thu, 05 Nov 2026 21:23:27 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
 ENV _BASH_BASELINE_PATCH=16
-# Thu, 05 Nov 2026 21:23:27 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
 ENV _BASH_LATEST_PATCH=22
-# Thu, 05 Nov 2026 21:23:27 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:24:35 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:24:37 GMT
+# Tue, 08 Dec 2026 22:36:40 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:36:41 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:24:37 GMT
+# Tue, 08 Dec 2026 22:36:41 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:24:37 GMT
+# Tue, 08 Dec 2026 22:36:41 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eae6dc4304a3e13a469aa7b9ef64b171b2531912479f1c3e4076750eae0a8bfe`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
-		Size: 2.4 KB (2386 bytes)  
+	-	`sha256:2542bf9604baeb7ef5c295f9db5bc2651ec259dc2bd0c277ae42b942edcebdba`  
+		Last Modified: Tue, 08 Dec 2026 22:36:54 GMT  
+		Size: 1.7 MB (1691569 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f46dbd008a9de15ba7e033511b8a7d82fc5b80b340e419359464a78843f2518e`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
-		Size: 648.4 KB (648424 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1889286cec08e845e691f16c2a0b5612185f6b835b850ae175d30cda939621e5`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
+	-	`sha256:bca1e218bcb68c310e1dbc607a22034b5a4c367dfb195f87c4cdb7ede6f0db29`  
+		Last Modified: Tue, 08 Dec 2026 22:36:53 GMT  
 		Size: 337.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.0.22` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:711c2019c8c858fe974c5080b0c626836853bc8483adb0e0dc58cf85bc65e640
+$ docker pull bash@sha256:11c2754ffa79df0cd5ce28ca27d5e083cab42eea154c5501b8ad8312920dca01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **140.2 KB (140167 bytes)**  
+-	Total Size: **139.3 KB (139300 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6ad5d62bec2199f5e9fa57170bc62e45ff0dbf2346546b4e5b618f13515c62fe`
+-	Image ID: `sha256:b40543ed7e7909420c554308222158d021e35a0f43e2a590d48bf9f8e94b2a27`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:850040717762a1a242ee06f88edb96a81a790f1958320c2d2dfafcfbe10e7a86`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
-		Size: 116.5 KB (116481 bytes)  
+	-	`sha256:092a2c84753176cb4d3523d4cce3935ca778d2ad1120af293ff323e07da9e452`  
+		Last Modified: Tue, 08 Dec 2026 22:36:54 GMT  
+		Size: 117.3 KB (117254 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c73a3b743a82c613b589dbd96d8a903bfa234511eb272219ad09917844ee59a2`  
-		Last Modified: Thu, 05 Nov 2026 21:24:49 GMT  
-		Size: 23.7 KB (23686 bytes)  
+	-	`sha256:b51eb4efb5c1f2b564733959498e2532c7b06bb0bcdf745b8ce32c547a4965de`  
+		Last Modified: Tue, 08 Dec 2026 22:36:53 GMT  
+		Size: 22.0 KB (22046 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.0.22` - linux; riscv64
@@ -2729,18 +2997,22 @@ $ docker pull bash@sha256:cdd7a9cfa3b2b4dac4568f8fb4851b1038f31988be8d984c914f74
 ## `bash:3.0.22-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:f11e2c06b727d3f8d8a57201d3a7d7574c5393e629fdb94c5f49cc6c32f1790f
+$ docker pull bash@sha256:422d89d33612f2e0e60918d07f82a0c6b39439eb859daded7c05f051a48cbe44
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -2887,6 +3159,80 @@ $ docker pull bash@sha256:01e483d3d201f849f4b72fcc44aa766e9ed1fecb43eaea05804a1d
 	-	`sha256:b098276ed06863001acd711e03e7397abfabd26142c8fef7c13577eccf4f9c39`  
 		Last Modified: Tue, 08 Dec 2026 22:14:24 GMT  
 		Size: 21.9 KB (21867 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:3.0.22-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:302bd6f10e8721b31e5d262a8a196504f53b5ab30ce245d46086421c083645c1
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.8 MB (4781365 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e548ec8caddcdf013fd014deb308d95823caed04f90e22456b67aae08cb76138`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENV _BASH_VERSION=3.0.22
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENV _BASH_BASELINE=3.0.16
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENV _BASH_BASELINE_PATCH=16
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENV _BASH_LATEST_PATCH=22
+# Tue, 08 Dec 2026 22:19:31 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:31 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:19:31 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:19:31 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e9d6fea04b25458bb43e64229fdb77530c3aebf226edd74f74f6493caa7227aa`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 1.5 MB (1495510 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e92a9aa0cee4ba1ea5ee8f27a28140d97f911efb4008fbc2b540f8692f1f44b3`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 338.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.0.22-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:5e71a2775e911e0dc4603aee378541aa20236c1da70793205b3d511e1c57e492
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.3 KB (139339 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:13eb4c3edb00af2cd29ed649bc8a0485a3765c19fc9753ed69cb6bbabf6c384c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:8f2d19f7cc3fdebb5faa34f255e9cab6be5aa38ad6d760466c0cd25323ee1cdc`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 117.3 KB (117257 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b11353c97fa94db2ddf7bfa23122923dda218a6aabfb312ac45adca447908124`  
+		Last Modified: Tue, 08 Dec 2026 22:19:35 GMT  
+		Size: 22.1 KB (22082 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.0.22-alpine3.25` - linux; arm64 variant v8
@@ -3037,6 +3383,80 @@ $ docker pull bash@sha256:9850e94094bd4ea9b4e503ee8ebb11acce6dbdf0ff831193045245
 		Size: 22.0 KB (21970 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:3.0.22-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:071a484b6e147abedb134910a17065ecd993dc170b7f7a96202e8e428e1d424e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.5 MB (5529123 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6ea634b8a5914c7bd7263c988d92608cbb8dcf1c548c7d1bf2d97fd5a30ceea9`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:36:40 GMT
+ENV _BASH_VERSION=3.0.22
+# Tue, 08 Dec 2026 22:36:40 GMT
+ENV _BASH_BASELINE=3.0.16
+# Tue, 08 Dec 2026 22:36:40 GMT
+ENV _BASH_BASELINE_PATCH=16
+# Tue, 08 Dec 2026 22:36:40 GMT
+ENV _BASH_LATEST_PATCH=22
+# Tue, 08 Dec 2026 22:36:40 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "${_BASH_VERSION//.0./.00.}" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:36:41 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:36:41 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:36:41 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2542bf9604baeb7ef5c295f9db5bc2651ec259dc2bd0c277ae42b942edcebdba`  
+		Last Modified: Tue, 08 Dec 2026 22:36:54 GMT  
+		Size: 1.7 MB (1691569 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:bca1e218bcb68c310e1dbc607a22034b5a4c367dfb195f87c4cdb7ede6f0db29`  
+		Last Modified: Tue, 08 Dec 2026 22:36:53 GMT  
+		Size: 337.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.0.22-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:11c2754ffa79df0cd5ce28ca27d5e083cab42eea154c5501b8ad8312920dca01
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.3 KB (139300 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b40543ed7e7909420c554308222158d021e35a0f43e2a590d48bf9f8e94b2a27`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:092a2c84753176cb4d3523d4cce3935ca778d2ad1120af293ff323e07da9e452`  
+		Last Modified: Tue, 08 Dec 2026 22:36:54 GMT  
+		Size: 117.3 KB (117254 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b51eb4efb5c1f2b564733959498e2532c7b06bb0bcdf745b8ce32c547a4965de`  
+		Last Modified: Tue, 08 Dec 2026 22:36:53 GMT  
+		Size: 22.0 KB (22046 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:3.0.22-alpine3.25` - linux; s390x
 
 ```console
@@ -3114,7 +3534,7 @@ $ docker pull bash@sha256:cdd7a9cfa3b2b4dac4568f8fb4851b1038f31988be8d984c914f74
 ## `bash:3.1`
 
 ```console
-$ docker pull bash@sha256:5a23cb97a15318a7488d179f1e0cbca9a87c26fb76d995571d3c7b7505df8fc9
+$ docker pull bash@sha256:2c68b10be8353e87f77bdaaa95e3a2f0ffddfbf0c21e28f0e74b044f0d27f7d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3279,79 +3699,73 @@ $ docker pull bash@sha256:6f83f2b3a20a8cb9849de263fe8cefd7190c0213358094d338a19e
 ### `bash:3.1` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:776e3e337b51c441b2ecb2caa7c13cba6df8b0db7bc9fccee95f13f553124ade
+$ docker pull bash@sha256:28b3ae34a208f092225a8404f1ddbbd46d1c44765f3cd3a3022b8277730dd9b3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3827821 bytes)**  
+-	Total Size: **4.8 MB (4829711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e43e22e8980e111f72ae779bdd4c8220621f2e44c60cf5e401db776e84533d15`
+-	Image ID: `sha256:93881236a88c44e644dbcbdbf5651f777149684c2196d0600d3860a6a7957ec8`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:37 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 ENV _BASH_VERSION=3.1.23
-# Thu, 05 Nov 2026 18:16:37 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 ENV _BASH_BASELINE=3.1
-# Thu, 05 Nov 2026 18:16:37 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 18:16:37 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:17:35 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:17:35 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:17:35 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:17:35 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:68f63d138a87d3d64fc7e8c0cc516ddf3f6528b7275b2836f823abb988f54dc1`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 2.1 KB (2070 bytes)  
+	-	`sha256:8359cbb37d3c306716ae79959c14db0cddc9dbb0f76f1d4bf05c0fe76f630ecc`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 1.5 MB (1543866 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cd4c125ae3545c2186e65387e760a14104fdf221f7e49e1479115e592ce19be7`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 609.9 KB (609948 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ea03106d26d500e178654002ed2a2002f9f8c63fe53438f7cd95b14aa2a980d`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 334.0 B  
+	-	`sha256:8324065bac53bc7d2b61a6e115deebc283f0bf14af0c468764466ef51699c149`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 328.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.1` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:ab267be6b2bd5e255abd872af87d4c1619e5311f6ed3530499de8eadf5823c94
+$ docker pull bash@sha256:879f843deb9c8f264080472d3371ef4f6e150d0f1c20f9efcc36104c5de2b3b8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.9 KB (141880 bytes)**  
+-	Total Size: **139.1 KB (139064 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a265cd719b9d4caa94da66e1a5be69c0036d2b2120fbcf79e9a1ac293131385`
+-	Image ID: `sha256:a4791ed1e4e8db4e213f7543c84d4cadfc756f6d0d606d8ad050e8547cef76c0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2c399ddadc9421d1648ecc32c6d43aad8c6b483da8ac7aae927ec27f27de4c67`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:2696b4b053310c2715871fff49fe5c4b5e2a5c3a959f5488c833afbabef802b0`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2ef00d9da08d013c0e295dfe8a6f572f1d01013a5a6a95724b0dc795c4849190`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 23.4 KB (23448 bytes)  
+	-	`sha256:f51f63b91a7127246d41aa41f91ad0498aabc9784265232218c880f274bbb2f8`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 21.8 KB (21809 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.1` - linux; arm64 variant v8
@@ -3501,79 +3915,73 @@ $ docker pull bash@sha256:dde5f69f41680f6551a5ba228c21aec79ae67c9c7cae75fa8e5975
 ### `bash:3.1` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:1f2fa40e161f5763fae07d147d73c484aad4ee4d2be5a6aa1e305a874213f3b7
+$ docker pull bash@sha256:bb37d9d9e5c429b1f7caff379d28b431d53ccf1a23a95657a7c6e65d9b926ed2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4387689 bytes)**  
+-	Total Size: **5.6 MB (5578557 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2d980c4b6e941e8bec3798d288bc8b31afae6583d9c177d717d8c39ee5abf561`
+-	Image ID: `sha256:1beb629378f2d74829d97edbc72f2e78d5ac973f386010b815013d9d764180e6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:22:52 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 ENV _BASH_VERSION=3.1.23
-# Thu, 05 Nov 2026 21:22:52 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 ENV _BASH_BASELINE=3.1
-# Thu, 05 Nov 2026 21:22:52 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 21:22:52 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:24:16 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:24:16 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:36:13 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:24:16 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:24:16 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d8b318bc18350b6fafaa7b67585db416ec73a297e09798bbf5b2608266d8f00`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 2.1 KB (2067 bytes)  
+	-	`sha256:4ea5065f4fc71203bc23583c61f069929aee577cbde0a75c883de89b31b5c3ea`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 1.7 MB (1741003 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1eca701fea8aa1381023e7aabe06d5849c264b8a69c5aa3b18af19d1af40e9e2`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 659.8 KB (659770 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f855090cce5b60edc285cf4b19a1eccb7e880d1dd4238afb285bbd50eb06c845`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 338.0 B  
+	-	`sha256:a4a2d0330d35ffe99389182cfd5f5b81dce5d58028462758bb2a733de51083e2`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 337.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.1` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:c0164258748a0e2fb62d6764d71a44ac3b7dacccdb22ee509c3bec45163dee0a
+$ docker pull bash@sha256:a35d6600c48b7a56f29a66f19fe18147650cfd8b58b35201e252765a5d55e339
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **139.9 KB (139892 bytes)**  
+-	Total Size: **139.0 KB (139023 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8f91a823123964defa880696741971048b2202ebc696ee10a8533a39df1da6cc`
+-	Image ID: `sha256:e2355ebe4eedb027865cde958e186cf73a3eaf487ea5e0da81723533703d3dc1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d947da83a22eb80c8469c5eda4592b19d920203e217548d6879fe96ecfc103a1`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:dfa08f11702e22328fad89fa579a2e14df5bf9455f412482490de49b3626e5e9`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2df0d9128e096349cdd8ec15c11f2b751222fef2a733d4d5dd69ef9f53a0d309`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 23.4 KB (23413 bytes)  
+	-	`sha256:d57cc1b3da9fe3acd7f1064745f82e8f8e8c985904116ce4f5018bb9f7fc046a`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 21.8 KB (21771 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.1` - linux; riscv64
@@ -3729,18 +4137,22 @@ $ docker pull bash@sha256:f56eff3c98053b255f0dc420e85b92fcf39d97d30ab3a22937daf1
 ## `bash:3.1-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:0ab7195d52cac7bc28c676e8510678a7f97e86d75129961a6582c7fe652d8cb8
+$ docker pull bash@sha256:a70f61c0c7b36413296db3c20b726067e2597cbf2a91fbf677c977932bf84594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -3883,6 +4295,78 @@ $ docker pull bash@sha256:6f83f2b3a20a8cb9849de263fe8cefd7190c0213358094d338a19e
 	-	`sha256:ec7c1d6c05f0929d07bce49fe726d2e722a60761882ca9445b173a871b1d4f01`  
 		Last Modified: Tue, 08 Dec 2026 22:14:41 GMT  
 		Size: 21.6 KB (21594 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:3.1-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:28b3ae34a208f092225a8404f1ddbbd46d1c44765f3cd3a3022b8277730dd9b3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.8 MB (4829711 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:93881236a88c44e644dbcbdbf5651f777149684c2196d0600d3860a6a7957ec8`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:19:25 GMT
+ENV _BASH_VERSION=3.1.23
+# Tue, 08 Dec 2026 22:19:25 GMT
+ENV _BASH_BASELINE=3.1
+# Tue, 08 Dec 2026 22:19:25 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:19:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:25 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:19:25 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:19:25 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8359cbb37d3c306716ae79959c14db0cddc9dbb0f76f1d4bf05c0fe76f630ecc`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 1.5 MB (1543866 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8324065bac53bc7d2b61a6e115deebc283f0bf14af0c468764466ef51699c149`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 328.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:879f843deb9c8f264080472d3371ef4f6e150d0f1c20f9efcc36104c5de2b3b8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.1 KB (139064 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a4791ed1e4e8db4e213f7543c84d4cadfc756f6d0d606d8ad050e8547cef76c0`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:2696b4b053310c2715871fff49fe5c4b5e2a5c3a959f5488c833afbabef802b0`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:f51f63b91a7127246d41aa41f91ad0498aabc9784265232218c880f274bbb2f8`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 21.8 KB (21809 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.1-alpine3.25` - linux; arm64 variant v8
@@ -4029,6 +4513,78 @@ $ docker pull bash@sha256:dde5f69f41680f6551a5ba228c21aec79ae67c9c7cae75fa8e5975
 		Size: 21.7 KB (21697 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:3.1-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:bb37d9d9e5c429b1f7caff379d28b431d53ccf1a23a95657a7c6e65d9b926ed2
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.6 MB (5578557 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1beb629378f2d74829d97edbc72f2e78d5ac973f386010b815013d9d764180e6`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:36:13 GMT
+ENV _BASH_VERSION=3.1.23
+# Tue, 08 Dec 2026 22:36:13 GMT
+ENV _BASH_BASELINE=3.1
+# Tue, 08 Dec 2026 22:36:13 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:36:13 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:36:13 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:36:13 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:36:13 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4ea5065f4fc71203bc23583c61f069929aee577cbde0a75c883de89b31b5c3ea`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 1.7 MB (1741003 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a4a2d0330d35ffe99389182cfd5f5b81dce5d58028462758bb2a733de51083e2`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 337.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:a35d6600c48b7a56f29a66f19fe18147650cfd8b58b35201e252765a5d55e339
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.0 KB (139023 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e2355ebe4eedb027865cde958e186cf73a3eaf487ea5e0da81723533703d3dc1`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:dfa08f11702e22328fad89fa579a2e14df5bf9455f412482490de49b3626e5e9`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:d57cc1b3da9fe3acd7f1064745f82e8f8e8c985904116ce4f5018bb9f7fc046a`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 21.8 KB (21771 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:3.1-alpine3.25` - linux; s390x
 
 ```console
@@ -4104,7 +4660,7 @@ $ docker pull bash@sha256:f56eff3c98053b255f0dc420e85b92fcf39d97d30ab3a22937daf1
 ## `bash:3.1.23`
 
 ```console
-$ docker pull bash@sha256:5a23cb97a15318a7488d179f1e0cbca9a87c26fb76d995571d3c7b7505df8fc9
+$ docker pull bash@sha256:2c68b10be8353e87f77bdaaa95e3a2f0ffddfbf0c21e28f0e74b044f0d27f7d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4269,79 +4825,73 @@ $ docker pull bash@sha256:6f83f2b3a20a8cb9849de263fe8cefd7190c0213358094d338a19e
 ### `bash:3.1.23` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:776e3e337b51c441b2ecb2caa7c13cba6df8b0db7bc9fccee95f13f553124ade
+$ docker pull bash@sha256:28b3ae34a208f092225a8404f1ddbbd46d1c44765f3cd3a3022b8277730dd9b3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3827821 bytes)**  
+-	Total Size: **4.8 MB (4829711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e43e22e8980e111f72ae779bdd4c8220621f2e44c60cf5e401db776e84533d15`
+-	Image ID: `sha256:93881236a88c44e644dbcbdbf5651f777149684c2196d0600d3860a6a7957ec8`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:37 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 ENV _BASH_VERSION=3.1.23
-# Thu, 05 Nov 2026 18:16:37 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 ENV _BASH_BASELINE=3.1
-# Thu, 05 Nov 2026 18:16:37 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 18:16:37 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:17:35 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:17:35 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:17:35 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:17:35 GMT
+# Tue, 08 Dec 2026 22:19:25 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:68f63d138a87d3d64fc7e8c0cc516ddf3f6528b7275b2836f823abb988f54dc1`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 2.1 KB (2070 bytes)  
+	-	`sha256:8359cbb37d3c306716ae79959c14db0cddc9dbb0f76f1d4bf05c0fe76f630ecc`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 1.5 MB (1543866 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cd4c125ae3545c2186e65387e760a14104fdf221f7e49e1479115e592ce19be7`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 609.9 KB (609948 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ea03106d26d500e178654002ed2a2002f9f8c63fe53438f7cd95b14aa2a980d`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 334.0 B  
+	-	`sha256:8324065bac53bc7d2b61a6e115deebc283f0bf14af0c468764466ef51699c149`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 328.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.1.23` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:ab267be6b2bd5e255abd872af87d4c1619e5311f6ed3530499de8eadf5823c94
+$ docker pull bash@sha256:879f843deb9c8f264080472d3371ef4f6e150d0f1c20f9efcc36104c5de2b3b8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.9 KB (141880 bytes)**  
+-	Total Size: **139.1 KB (139064 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a265cd719b9d4caa94da66e1a5be69c0036d2b2120fbcf79e9a1ac293131385`
+-	Image ID: `sha256:a4791ed1e4e8db4e213f7543c84d4cadfc756f6d0d606d8ad050e8547cef76c0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2c399ddadc9421d1648ecc32c6d43aad8c6b483da8ac7aae927ec27f27de4c67`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:2696b4b053310c2715871fff49fe5c4b5e2a5c3a959f5488c833afbabef802b0`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2ef00d9da08d013c0e295dfe8a6f572f1d01013a5a6a95724b0dc795c4849190`  
-		Last Modified: Thu, 05 Nov 2026 18:17:40 GMT  
-		Size: 23.4 KB (23448 bytes)  
+	-	`sha256:f51f63b91a7127246d41aa41f91ad0498aabc9784265232218c880f274bbb2f8`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 21.8 KB (21809 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.1.23` - linux; arm64 variant v8
@@ -4491,79 +5041,73 @@ $ docker pull bash@sha256:dde5f69f41680f6551a5ba228c21aec79ae67c9c7cae75fa8e5975
 ### `bash:3.1.23` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:1f2fa40e161f5763fae07d147d73c484aad4ee4d2be5a6aa1e305a874213f3b7
+$ docker pull bash@sha256:bb37d9d9e5c429b1f7caff379d28b431d53ccf1a23a95657a7c6e65d9b926ed2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4387689 bytes)**  
+-	Total Size: **5.6 MB (5578557 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2d980c4b6e941e8bec3798d288bc8b31afae6583d9c177d717d8c39ee5abf561`
+-	Image ID: `sha256:1beb629378f2d74829d97edbc72f2e78d5ac973f386010b815013d9d764180e6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:22:52 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 ENV _BASH_VERSION=3.1.23
-# Thu, 05 Nov 2026 21:22:52 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 ENV _BASH_BASELINE=3.1
-# Thu, 05 Nov 2026 21:22:52 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 21:22:52 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:24:16 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:24:16 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:36:13 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:24:16 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:24:16 GMT
+# Tue, 08 Dec 2026 22:36:13 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d8b318bc18350b6fafaa7b67585db416ec73a297e09798bbf5b2608266d8f00`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 2.1 KB (2067 bytes)  
+	-	`sha256:4ea5065f4fc71203bc23583c61f069929aee577cbde0a75c883de89b31b5c3ea`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 1.7 MB (1741003 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1eca701fea8aa1381023e7aabe06d5849c264b8a69c5aa3b18af19d1af40e9e2`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 659.8 KB (659770 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f855090cce5b60edc285cf4b19a1eccb7e880d1dd4238afb285bbd50eb06c845`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 338.0 B  
+	-	`sha256:a4a2d0330d35ffe99389182cfd5f5b81dce5d58028462758bb2a733de51083e2`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 337.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.1.23` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:c0164258748a0e2fb62d6764d71a44ac3b7dacccdb22ee509c3bec45163dee0a
+$ docker pull bash@sha256:a35d6600c48b7a56f29a66f19fe18147650cfd8b58b35201e252765a5d55e339
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **139.9 KB (139892 bytes)**  
+-	Total Size: **139.0 KB (139023 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8f91a823123964defa880696741971048b2202ebc696ee10a8533a39df1da6cc`
+-	Image ID: `sha256:e2355ebe4eedb027865cde958e186cf73a3eaf487ea5e0da81723533703d3dc1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d947da83a22eb80c8469c5eda4592b19d920203e217548d6879fe96ecfc103a1`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:dfa08f11702e22328fad89fa579a2e14df5bf9455f412482490de49b3626e5e9`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2df0d9128e096349cdd8ec15c11f2b751222fef2a733d4d5dd69ef9f53a0d309`  
-		Last Modified: Thu, 05 Nov 2026 21:24:27 GMT  
-		Size: 23.4 KB (23413 bytes)  
+	-	`sha256:d57cc1b3da9fe3acd7f1064745f82e8f8e8c985904116ce4f5018bb9f7fc046a`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 21.8 KB (21771 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.1.23` - linux; riscv64
@@ -4719,18 +5263,22 @@ $ docker pull bash@sha256:f56eff3c98053b255f0dc420e85b92fcf39d97d30ab3a22937daf1
 ## `bash:3.1.23-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:0ab7195d52cac7bc28c676e8510678a7f97e86d75129961a6582c7fe652d8cb8
+$ docker pull bash@sha256:a70f61c0c7b36413296db3c20b726067e2597cbf2a91fbf677c977932bf84594
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -4873,6 +5421,78 @@ $ docker pull bash@sha256:6f83f2b3a20a8cb9849de263fe8cefd7190c0213358094d338a19e
 	-	`sha256:ec7c1d6c05f0929d07bce49fe726d2e722a60761882ca9445b173a871b1d4f01`  
 		Last Modified: Tue, 08 Dec 2026 22:14:41 GMT  
 		Size: 21.6 KB (21594 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:3.1.23-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:28b3ae34a208f092225a8404f1ddbbd46d1c44765f3cd3a3022b8277730dd9b3
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.8 MB (4829711 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:93881236a88c44e644dbcbdbf5651f777149684c2196d0600d3860a6a7957ec8`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:19:25 GMT
+ENV _BASH_VERSION=3.1.23
+# Tue, 08 Dec 2026 22:19:25 GMT
+ENV _BASH_BASELINE=3.1
+# Tue, 08 Dec 2026 22:19:25 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:19:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:25 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:19:25 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:19:25 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8359cbb37d3c306716ae79959c14db0cddc9dbb0f76f1d4bf05c0fe76f630ecc`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 1.5 MB (1543866 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8324065bac53bc7d2b61a6e115deebc283f0bf14af0c468764466ef51699c149`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 328.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.1.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:879f843deb9c8f264080472d3371ef4f6e150d0f1c20f9efcc36104c5de2b3b8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.1 KB (139064 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a4791ed1e4e8db4e213f7543c84d4cadfc756f6d0d606d8ad050e8547cef76c0`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:2696b4b053310c2715871fff49fe5c4b5e2a5c3a959f5488c833afbabef802b0`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:f51f63b91a7127246d41aa41f91ad0498aabc9784265232218c880f274bbb2f8`  
+		Last Modified: Tue, 08 Dec 2026 22:19:30 GMT  
+		Size: 21.8 KB (21809 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.1.23-alpine3.25` - linux; arm64 variant v8
@@ -5019,6 +5639,78 @@ $ docker pull bash@sha256:dde5f69f41680f6551a5ba228c21aec79ae67c9c7cae75fa8e5975
 		Size: 21.7 KB (21697 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:3.1.23-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:bb37d9d9e5c429b1f7caff379d28b431d53ccf1a23a95657a7c6e65d9b926ed2
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.6 MB (5578557 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1beb629378f2d74829d97edbc72f2e78d5ac973f386010b815013d9d764180e6`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:36:13 GMT
+ENV _BASH_VERSION=3.1.23
+# Tue, 08 Dec 2026 22:36:13 GMT
+ENV _BASH_BASELINE=3.1
+# Tue, 08 Dec 2026 22:36:13 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:36:13 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:36:13 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:36:13 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:36:13 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4ea5065f4fc71203bc23583c61f069929aee577cbde0a75c883de89b31b5c3ea`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 1.7 MB (1741003 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a4a2d0330d35ffe99389182cfd5f5b81dce5d58028462758bb2a733de51083e2`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 337.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.1.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:a35d6600c48b7a56f29a66f19fe18147650cfd8b58b35201e252765a5d55e339
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.0 KB (139023 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e2355ebe4eedb027865cde958e186cf73a3eaf487ea5e0da81723533703d3dc1`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:dfa08f11702e22328fad89fa579a2e14df5bf9455f412482490de49b3626e5e9`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:d57cc1b3da9fe3acd7f1064745f82e8f8e8c985904116ce4f5018bb9f7fc046a`  
+		Last Modified: Tue, 08 Dec 2026 22:36:21 GMT  
+		Size: 21.8 KB (21771 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:3.1.23-alpine3.25` - linux; s390x
 
 ```console
@@ -5094,7 +5786,7 @@ $ docker pull bash@sha256:f56eff3c98053b255f0dc420e85b92fcf39d97d30ab3a22937daf1
 ## `bash:3.2`
 
 ```console
-$ docker pull bash@sha256:951354f47ae1b9a7b760bb9ca9152478caf50dfa9a6842b53e5ccccf1ebed39d
+$ docker pull bash@sha256:5a8d2385dd24f9adc3de52a068bfbb249d974a6df1e75e238a05dbe70fe25202
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5263,81 +5955,75 @@ $ docker pull bash@sha256:0b3aa9a6375eedc6a130e16c00b31333f3fc1c7196aee45a704733
 ### `bash:3.2` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:83ba43daf5d9c1b12664c88757d3e4f25f6e0cfdc27b87791dd53b71f9ee4ca5
+$ docker pull bash@sha256:04aa483aa2da55d96e7fbfe13751402a7aec71d7e30f19ffaf25cd6ad8a93b3a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3835598 bytes)**  
+-	Total Size: **4.9 MB (4854908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41a7219336914b7ce87956826c8286c24a4f16dbf9ab7ca22ef8b990d1b5957a`
+-	Image ID: `sha256:265503a417acc69dcd1e4b6f3156cd64969df4c7477b75ef625555717f5589f1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_VERSION=3.2.57
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_BASELINE=3.2.57
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_BASELINE_PATCH=57
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_LATEST_PATCH=57
-# Thu, 05 Nov 2026 18:16:34 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:17:14 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:17:14 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:04 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:17:14 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:17:14 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f59377b55895e420ef5b60257342e64be89be6e8fbb5a0a5659697be7c0c275a`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 1.6 KB (1631 bytes)  
+	-	`sha256:c47602c1ba67c4583bb78fc6384ee4105ca3db7615ca859e6bdff9dab8d3c24f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 1.6 MB (1569061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:558dc0dafb9ae45600a48c5093797cd744d4e2b2a73f5107a32630aba419df5e`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 618.2 KB (618167 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:91fa73a3e121c5806fe9bb44516f54a61e1f47a36c8cf23958e8799bb5307045`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 331.0 B  
+	-	`sha256:012401605231c411d3e02a190a96dad6c514ca3da8e9ceecf7564f670ce31969`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 330.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.2` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:d1b9b4441476fbc5ba5d2cb32a573af079aeb90445c7b4ee0f76ace8db26be86
+$ docker pull bash@sha256:5b9be68c09f679236c70ad36d26218338aec75fda240dcef0ab51a26b8899b50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **143.2 KB (143164 bytes)**  
+-	Total Size: **140.4 KB (140351 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9ebaa89d89289b4851c5da36bc4ca9278102440efcfa7ac62b82dfbedafaae3c`
+-	Image ID: `sha256:18bf4b4733efed9eeddc66cb875854ac295b03648d9db7a60b55e9e5ef46df75`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eea0e73d0389b9029c20ab8c3b335e4a375946a2446ea7ed704d3bf31b05b54b`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 119.0 KB (119038 bytes)  
+	-	`sha256:cddd9eb52853826c07a8469f93e706b2c038d537abab158a941ad283fefa17fe`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 117.9 KB (117861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:626883ccbd7e5f07362f0899e217e7e710971262577c21a1b88fd6c05e5ac1d4`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 24.1 KB (24126 bytes)  
+	-	`sha256:32f12982f458fed4f010bebe35b7196a8b13db0ab13026a20d398dd3c0046b31`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 22.5 KB (22490 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.2` - linux; arm64 variant v8
@@ -5491,81 +6177,75 @@ $ docker pull bash@sha256:cc33cee4792e2da2b0b691004d9f3dc077b9aed37b0809b932a369
 ### `bash:3.2` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:12eb768c9fcc325c7debfc7e3398766dc6af07e7d061319df867d937ba359ca2
+$ docker pull bash@sha256:07e8d1ff5d3e10c2832432224cab373bc35929e55a968f9c695ba5e7a8abe347
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4394667 bytes)**  
+-	Total Size: **5.6 MB (5603524 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4dde76bc83bc693e25715def2856004c6e4804428265f12f34e217cbfdc82cc5`
+-	Image ID: `sha256:5be2c8fc6d3b0cf20fa43f1e6f383124f3e1a8da526ec936e9c27d69a9b99433`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_VERSION=3.2.57
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_BASELINE=3.2.57
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_BASELINE_PATCH=57
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_LATEST_PATCH=57
-# Thu, 05 Nov 2026 21:21:48 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:23:03 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:23:04 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:33:16 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:23:04 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:23:04 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0d5882954ee1bed42d0d982716f5139c5a6a5aad1a93404f0c9f9d36add043f`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 1.6 KB (1629 bytes)  
+	-	`sha256:c9f642f6e1be060a782d6860352a2d588a69cd74a03e365f8e009cfacf202ebd`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 1.8 MB (1765972 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f407f36d1c9eb7aa95cb25036635df37eb2631ef4957f1cbd0658502b0ec77b1`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 667.2 KB (667189 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a538a49200036f64077d24adc7d6a016d3e80e20a3ba40553b3372088211986`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
+	-	`sha256:1828e1837f8afa1ebed17bc058fc870297c00a7687c2e4e04a4ab453d2b540a1`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
 		Size: 335.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.2` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:8d1ebf33bce11d8b2037cc69d188cc215aaf3fbdb31f2a577de678b085ba388f
+$ docker pull bash@sha256:a1760d6f90ae4318e9219ebc70af36d120dc794f6de06bb9401022336a4c9478
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.2 KB (141167 bytes)**  
+-	Total Size: **140.3 KB (140303 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a7ac4424efff6bd51d80d3f35fe5beca0da898aaa7b91b2c239bb1a93ed2e8dd`
+-	Image ID: `sha256:d13ebef9c5c02601c93d8b7b5f924ea983f514fcb5cca4c491bcbe706ffc41ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:76f52c6fd17d0c2bb9853439ca48dc81b73554a4806bdb94d7b4b294482a0889`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 117.1 KB (117081 bytes)  
+	-	`sha256:956cacb79b5249d29f89fb88923d27793594d9c04572ad8f1fc0ceb12641bcd6`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 117.9 KB (117854 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:504fa92578ec9dbb1e368f34db4c671c4fd86b0444181bd5c56b63fd14061d24`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 24.1 KB (24086 bytes)  
+	-	`sha256:d8831e8fdd8f4264127baeb784b909495cb0ca145f20ab969e3f755092e7035c`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 22.4 KB (22449 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.2` - linux; riscv64
@@ -5725,18 +6405,22 @@ $ docker pull bash@sha256:7b67e570d3642fb745b9e21db20b544488515765d9b8c7d8246ae6
 ## `bash:3.2-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:2bb8f1666d21e297016da769957c1c25162153132eec00244a67b3e8999a44e5
+$ docker pull bash@sha256:7a222942731b53546985018e9ff5ade727d9cdd7beaec6b5a9dd16e227bdc4bc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -5883,6 +6567,80 @@ $ docker pull bash@sha256:0b3aa9a6375eedc6a130e16c00b31333f3fc1c7196aee45a704733
 	-	`sha256:f07c309f766b0318a0cb4a4d1c37543f2233594f138871ae4cd89a58669f4ff0`  
 		Last Modified: Tue, 08 Dec 2026 22:14:21 GMT  
 		Size: 22.3 KB (22275 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:3.2-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:04aa483aa2da55d96e7fbfe13751402a7aec71d7e30f19ffaf25cd6ad8a93b3a
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.9 MB (4854908 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:265503a417acc69dcd1e4b6f3156cd64969df4c7477b75ef625555717f5589f1`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_VERSION=3.2.57
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_BASELINE=3.2.57
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_BASELINE_PATCH=57
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_LATEST_PATCH=57
+# Tue, 08 Dec 2026 22:19:04 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:04 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:19:04 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c47602c1ba67c4583bb78fc6384ee4105ca3db7615ca859e6bdff9dab8d3c24f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 1.6 MB (1569061 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:012401605231c411d3e02a190a96dad6c514ca3da8e9ceecf7564f670ce31969`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 330.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.2-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:5b9be68c09f679236c70ad36d26218338aec75fda240dcef0ab51a26b8899b50
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.4 KB (140351 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:18bf4b4733efed9eeddc66cb875854ac295b03648d9db7a60b55e9e5ef46df75`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:cddd9eb52853826c07a8469f93e706b2c038d537abab158a941ad283fefa17fe`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 117.9 KB (117861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:32f12982f458fed4f010bebe35b7196a8b13db0ab13026a20d398dd3c0046b31`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 22.5 KB (22490 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.2-alpine3.25` - linux; arm64 variant v8
@@ -6033,6 +6791,80 @@ $ docker pull bash@sha256:cc33cee4792e2da2b0b691004d9f3dc077b9aed37b0809b932a369
 		Size: 22.4 KB (22352 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:3.2-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:07e8d1ff5d3e10c2832432224cab373bc35929e55a968f9c695ba5e7a8abe347
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.6 MB (5603524 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:5be2c8fc6d3b0cf20fa43f1e6f383124f3e1a8da526ec936e9c27d69a9b99433`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_VERSION=3.2.57
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_BASELINE=3.2.57
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_BASELINE_PATCH=57
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_LATEST_PATCH=57
+# Tue, 08 Dec 2026 22:33:16 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:33:16 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:33:16 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c9f642f6e1be060a782d6860352a2d588a69cd74a03e365f8e009cfacf202ebd`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 1.8 MB (1765972 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1828e1837f8afa1ebed17bc058fc870297c00a7687c2e4e04a4ab453d2b540a1`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 335.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.2-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:a1760d6f90ae4318e9219ebc70af36d120dc794f6de06bb9401022336a4c9478
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.3 KB (140303 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d13ebef9c5c02601c93d8b7b5f924ea983f514fcb5cca4c491bcbe706ffc41ee`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:956cacb79b5249d29f89fb88923d27793594d9c04572ad8f1fc0ceb12641bcd6`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 117.9 KB (117854 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:d8831e8fdd8f4264127baeb784b909495cb0ca145f20ab969e3f755092e7035c`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 22.4 KB (22449 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:3.2-alpine3.25` - linux; s390x
 
 ```console
@@ -6110,7 +6942,7 @@ $ docker pull bash@sha256:7b67e570d3642fb745b9e21db20b544488515765d9b8c7d8246ae6
 ## `bash:3.2.57`
 
 ```console
-$ docker pull bash@sha256:951354f47ae1b9a7b760bb9ca9152478caf50dfa9a6842b53e5ccccf1ebed39d
+$ docker pull bash@sha256:5a8d2385dd24f9adc3de52a068bfbb249d974a6df1e75e238a05dbe70fe25202
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6279,81 +7111,75 @@ $ docker pull bash@sha256:0b3aa9a6375eedc6a130e16c00b31333f3fc1c7196aee45a704733
 ### `bash:3.2.57` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:83ba43daf5d9c1b12664c88757d3e4f25f6e0cfdc27b87791dd53b71f9ee4ca5
+$ docker pull bash@sha256:04aa483aa2da55d96e7fbfe13751402a7aec71d7e30f19ffaf25cd6ad8a93b3a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3835598 bytes)**  
+-	Total Size: **4.9 MB (4854908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41a7219336914b7ce87956826c8286c24a4f16dbf9ab7ca22ef8b990d1b5957a`
+-	Image ID: `sha256:265503a417acc69dcd1e4b6f3156cd64969df4c7477b75ef625555717f5589f1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_VERSION=3.2.57
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_BASELINE=3.2.57
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_BASELINE_PATCH=57
-# Thu, 05 Nov 2026 18:16:34 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENV _BASH_LATEST_PATCH=57
-# Thu, 05 Nov 2026 18:16:34 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:17:14 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:17:14 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:04 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:17:14 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:17:14 GMT
+# Tue, 08 Dec 2026 22:19:04 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f59377b55895e420ef5b60257342e64be89be6e8fbb5a0a5659697be7c0c275a`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 1.6 KB (1631 bytes)  
+	-	`sha256:c47602c1ba67c4583bb78fc6384ee4105ca3db7615ca859e6bdff9dab8d3c24f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 1.6 MB (1569061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:558dc0dafb9ae45600a48c5093797cd744d4e2b2a73f5107a32630aba419df5e`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 618.2 KB (618167 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:91fa73a3e121c5806fe9bb44516f54a61e1f47a36c8cf23958e8799bb5307045`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 331.0 B  
+	-	`sha256:012401605231c411d3e02a190a96dad6c514ca3da8e9ceecf7564f670ce31969`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 330.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.2.57` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:d1b9b4441476fbc5ba5d2cb32a573af079aeb90445c7b4ee0f76ace8db26be86
+$ docker pull bash@sha256:5b9be68c09f679236c70ad36d26218338aec75fda240dcef0ab51a26b8899b50
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **143.2 KB (143164 bytes)**  
+-	Total Size: **140.4 KB (140351 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9ebaa89d89289b4851c5da36bc4ca9278102440efcfa7ac62b82dfbedafaae3c`
+-	Image ID: `sha256:18bf4b4733efed9eeddc66cb875854ac295b03648d9db7a60b55e9e5ef46df75`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eea0e73d0389b9029c20ab8c3b335e4a375946a2446ea7ed704d3bf31b05b54b`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 119.0 KB (119038 bytes)  
+	-	`sha256:cddd9eb52853826c07a8469f93e706b2c038d537abab158a941ad283fefa17fe`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 117.9 KB (117861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:626883ccbd7e5f07362f0899e217e7e710971262577c21a1b88fd6c05e5ac1d4`  
-		Last Modified: Thu, 05 Nov 2026 18:17:19 GMT  
-		Size: 24.1 KB (24126 bytes)  
+	-	`sha256:32f12982f458fed4f010bebe35b7196a8b13db0ab13026a20d398dd3c0046b31`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 22.5 KB (22490 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.2.57` - linux; arm64 variant v8
@@ -6507,81 +7333,75 @@ $ docker pull bash@sha256:cc33cee4792e2da2b0b691004d9f3dc077b9aed37b0809b932a369
 ### `bash:3.2.57` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:12eb768c9fcc325c7debfc7e3398766dc6af07e7d061319df867d937ba359ca2
+$ docker pull bash@sha256:07e8d1ff5d3e10c2832432224cab373bc35929e55a968f9c695ba5e7a8abe347
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4394667 bytes)**  
+-	Total Size: **5.6 MB (5603524 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4dde76bc83bc693e25715def2856004c6e4804428265f12f34e217cbfdc82cc5`
+-	Image ID: `sha256:5be2c8fc6d3b0cf20fa43f1e6f383124f3e1a8da526ec936e9c27d69a9b99433`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_VERSION=3.2.57
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_BASELINE=3.2.57
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_BASELINE_PATCH=57
-# Thu, 05 Nov 2026 21:21:48 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENV _BASH_LATEST_PATCH=57
-# Thu, 05 Nov 2026 21:21:48 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:23:03 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:23:04 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:33:16 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:23:04 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:23:04 GMT
+# Tue, 08 Dec 2026 22:33:16 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0d5882954ee1bed42d0d982716f5139c5a6a5aad1a93404f0c9f9d36add043f`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 1.6 KB (1629 bytes)  
+	-	`sha256:c9f642f6e1be060a782d6860352a2d588a69cd74a03e365f8e009cfacf202ebd`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 1.8 MB (1765972 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f407f36d1c9eb7aa95cb25036635df37eb2631ef4957f1cbd0658502b0ec77b1`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 667.2 KB (667189 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a538a49200036f64077d24adc7d6a016d3e80e20a3ba40553b3372088211986`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
+	-	`sha256:1828e1837f8afa1ebed17bc058fc870297c00a7687c2e4e04a4ab453d2b540a1`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
 		Size: 335.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:3.2.57` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:8d1ebf33bce11d8b2037cc69d188cc215aaf3fbdb31f2a577de678b085ba388f
+$ docker pull bash@sha256:a1760d6f90ae4318e9219ebc70af36d120dc794f6de06bb9401022336a4c9478
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.2 KB (141167 bytes)**  
+-	Total Size: **140.3 KB (140303 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a7ac4424efff6bd51d80d3f35fe5beca0da898aaa7b91b2c239bb1a93ed2e8dd`
+-	Image ID: `sha256:d13ebef9c5c02601c93d8b7b5f924ea983f514fcb5cca4c491bcbe706ffc41ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:76f52c6fd17d0c2bb9853439ca48dc81b73554a4806bdb94d7b4b294482a0889`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 117.1 KB (117081 bytes)  
+	-	`sha256:956cacb79b5249d29f89fb88923d27793594d9c04572ad8f1fc0ceb12641bcd6`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 117.9 KB (117854 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:504fa92578ec9dbb1e368f34db4c671c4fd86b0444181bd5c56b63fd14061d24`  
-		Last Modified: Thu, 05 Nov 2026 21:23:15 GMT  
-		Size: 24.1 KB (24086 bytes)  
+	-	`sha256:d8831e8fdd8f4264127baeb784b909495cb0ca145f20ab969e3f755092e7035c`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 22.4 KB (22449 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.2.57` - linux; riscv64
@@ -6741,18 +7561,22 @@ $ docker pull bash@sha256:7b67e570d3642fb745b9e21db20b544488515765d9b8c7d8246ae6
 ## `bash:3.2.57-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:2bb8f1666d21e297016da769957c1c25162153132eec00244a67b3e8999a44e5
+$ docker pull bash@sha256:7a222942731b53546985018e9ff5ade727d9cdd7beaec6b5a9dd16e227bdc4bc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -6899,6 +7723,80 @@ $ docker pull bash@sha256:0b3aa9a6375eedc6a130e16c00b31333f3fc1c7196aee45a704733
 	-	`sha256:f07c309f766b0318a0cb4a4d1c37543f2233594f138871ae4cd89a58669f4ff0`  
 		Last Modified: Tue, 08 Dec 2026 22:14:21 GMT  
 		Size: 22.3 KB (22275 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:3.2.57-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:04aa483aa2da55d96e7fbfe13751402a7aec71d7e30f19ffaf25cd6ad8a93b3a
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.9 MB (4854908 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:265503a417acc69dcd1e4b6f3156cd64969df4c7477b75ef625555717f5589f1`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_VERSION=3.2.57
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_BASELINE=3.2.57
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_BASELINE_PATCH=57
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENV _BASH_LATEST_PATCH=57
+# Tue, 08 Dec 2026 22:19:04 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:19:04 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:19:04 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:19:04 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c47602c1ba67c4583bb78fc6384ee4105ca3db7615ca859e6bdff9dab8d3c24f`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 1.6 MB (1569061 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:012401605231c411d3e02a190a96dad6c514ca3da8e9ceecf7564f670ce31969`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 330.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.2.57-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:5b9be68c09f679236c70ad36d26218338aec75fda240dcef0ab51a26b8899b50
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.4 KB (140351 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:18bf4b4733efed9eeddc66cb875854ac295b03648d9db7a60b55e9e5ef46df75`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:cddd9eb52853826c07a8469f93e706b2c038d537abab158a941ad283fefa17fe`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 117.9 KB (117861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:32f12982f458fed4f010bebe35b7196a8b13db0ab13026a20d398dd3c0046b31`  
+		Last Modified: Tue, 08 Dec 2026 22:19:09 GMT  
+		Size: 22.5 KB (22490 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:3.2.57-alpine3.25` - linux; arm64 variant v8
@@ -7049,6 +7947,80 @@ $ docker pull bash@sha256:cc33cee4792e2da2b0b691004d9f3dc077b9aed37b0809b932a369
 		Size: 22.4 KB (22352 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:3.2.57-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:07e8d1ff5d3e10c2832432224cab373bc35929e55a968f9c695ba5e7a8abe347
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.6 MB (5603524 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:5be2c8fc6d3b0cf20fa43f1e6f383124f3e1a8da526ec936e9c27d69a9b99433`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_VERSION=3.2.57
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_BASELINE=3.2.57
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_BASELINE_PATCH=57
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENV _BASH_LATEST_PATCH=57
+# Tue, 08 Dec 2026 22:33:16 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j 1; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:33:16 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:33:16 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:33:16 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c9f642f6e1be060a782d6860352a2d588a69cd74a03e365f8e009cfacf202ebd`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 1.8 MB (1765972 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1828e1837f8afa1ebed17bc058fc870297c00a7687c2e4e04a4ab453d2b540a1`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 335.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:3.2.57-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:a1760d6f90ae4318e9219ebc70af36d120dc794f6de06bb9401022336a4c9478
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.3 KB (140303 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d13ebef9c5c02601c93d8b7b5f924ea983f514fcb5cca4c491bcbe706ffc41ee`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:956cacb79b5249d29f89fb88923d27793594d9c04572ad8f1fc0ceb12641bcd6`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 117.9 KB (117854 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:d8831e8fdd8f4264127baeb784b909495cb0ca145f20ab969e3f755092e7035c`  
+		Last Modified: Tue, 08 Dec 2026 22:33:24 GMT  
+		Size: 22.4 KB (22449 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:3.2.57-alpine3.25` - linux; s390x
 
 ```console
@@ -7126,7 +8098,7 @@ $ docker pull bash@sha256:7b67e570d3642fb745b9e21db20b544488515765d9b8c7d8246ae6
 ## `bash:4`
 
 ```console
-$ docker pull bash@sha256:fd93b376033bee427d0b3956c679ac2b4a4e1e470d0229caea3be3aed63b68e4
+$ docker pull bash@sha256:20e6e30b43a7d924ecacc79e5e3519a7dc53985b83e36d887bf01c7cebb8fe59
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7295,81 +8267,75 @@ $ docker pull bash@sha256:f4c265e8a0e8ccb9148600a22ae61472cd4d4c0792fbc5e6f6b0fe
 ### `bash:4` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:c9f6ea3d5fabcd211c77e7fb248883ca1624e15c2a284e97556eafdc09ebf6d6
+$ docker pull bash@sha256:01101fcab7a19d462fc68bdcb5f1205b2c6b9c4edd2a15af8cb278d70ffcbd06
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4249530 bytes)**  
+-	Total Size: **5.6 MB (5578264 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e44d0716ce92cdf35832802460afea8adff7cf6726d5573d35c88694069984d5`
+-	Image ID: `sha256:8e735553417653bd09a679b7b887ddd8fb055667714e6a532c91dbcf3b07869e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_VERSION=4.4.23
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_BASELINE=4.4.18
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_BASELINE_PATCH=18
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 18:13:52 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:14:31 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:14:31 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:14:31 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:14:31 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:45a483297bc4f6f3632206c3c9eccd054f57ceaecaf57613c3d26f661da2dc36`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 596.0 B  
+	-	`sha256:66319c0f51eff02e2ecbf67c93f60714b14e2ed10ff3626407976883ec34f0df`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 2.3 MB (2292417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71a42cc9057789199286a3f3fadd0b2f123735eedd2efd7a75e0cd02d3063efa`  
-		Last Modified: Thu, 05 Nov 2026 18:14:36 GMT  
-		Size: 1.0 MB (1033128 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08e9341e94d2a402c758bd334605160f807ead6b70ce906c4547c640b3de5c4a`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 337.0 B  
+	-	`sha256:5006101f8491e515d33e77edada93731588798427716a20b215c90a14872dc71`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 330.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:96d3c3094e9373b2a88c5b3e22763c854b22e364e70725fdba95ce642b7a4c34
+$ docker pull bash@sha256:a35297e23eb136cc1aef5c06680e9759f88bfdf80b7fe9c74f9cf41b30cac8f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.9 KB (142929 bytes)**  
+-	Total Size: **140.1 KB (140112 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a04cf2b784d4ee8533bd2fc1843eb926382f43a09d1537d1aca00855aff2433`
+-	Image ID: `sha256:1e197e2386b3e3bcd5a0a058a99cd66004c55c740843a1079b10027da0ff4e0c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89fff29da3127e1a9e8e43bb97a8d925a25ad6402bba2d9b65365721319b1dc8`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 119.0 KB (119038 bytes)  
+	-	`sha256:92350001d0e906725ea2ef1139b9ae70d1f5f71f19e25f10bc7cd8ab3f63381d`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 117.9 KB (117861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62852bc805c3cd6690b48f258b90e4987bec5786fe48cc85412379abb2cf6a8e`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 23.9 KB (23891 bytes)  
+	-	`sha256:ace0d7ab44aaacf1b4ce2676b86701ce253317a402cb04cd75fc6acc82b3ef60`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 22.3 KB (22251 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4` - linux; arm64 variant v8
@@ -7523,81 +8489,75 @@ $ docker pull bash@sha256:69a883980e187fc94a3ba21a498cf83492035e4ff4a1e8f7281e74
 ### `bash:4` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:bb71bba2165ae49a75fa9f21fa121f833dd06ecb5e55cc2625f42775e96e71ef
+$ docker pull bash@sha256:eb9b93de5062cf8671622f596e06e7cc50532f2a72d9bc71e0ac843fd548dea4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.9 MB (4861861 bytes)**  
+-	Total Size: **6.4 MB (6437162 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5d701e094af5e612b9572ec4e2f6acbfcd2d25e22e8d279730da2921e0e98955`
+-	Image ID: `sha256:ee4b47e917bdcb1e4455d8801cd9fcf5dc814409b28acdc9f89050e8494e27e7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_VERSION=4.4.23
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_BASELINE=4.4.18
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_BASELINE_PATCH=18
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 21:16:38 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:17:43 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:17:44 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:08 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:17:44 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:17:44 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b9978974f64ecb77e4f175f0ba66b59f4d8afba354067aaf3012f40f2dce1e8`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 595.0 B  
+	-	`sha256:3aa662e319611b93ebcac060575dd48af1e311d15fa5e8bdcceebe8507d4fbe8`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 2.6 MB (2599610 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1f4ecab407022858ff1ad145d53f025f71e57a71c7069c1faf127bea8102684`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 1.1 MB (1135413 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e7e9933e6d08f7a03c10b9da4ef2cc0505700089b7049c4b8c0ce7eab4f62034`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 339.0 B  
+	-	`sha256:2249b298368fc24ecc08d0e2b47c55d638d51e455f06c491effa55b9f0449c46`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 335.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:12225a9e2e66ed0e52710d63fba437ee5639e6a2b62739f240a5181fbdf11646
+$ docker pull bash@sha256:db5131fa4f5285c9076be71098af39f157ef3f4ce4de694b29d55bbecf385b7c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **140.9 KB (140932 bytes)**  
+-	Total Size: **140.1 KB (140066 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8682490edd46766ecc76680ee5a373a61635f90a48454b8f11d11f1bd547adb`
+-	Image ID: `sha256:834f8060d50aad6e1f741089da647063d6ac2ec907500e9da86810f52a349496`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d54bf4b5bdf2e0e811542d057a500185842d0a1cea7a7ee89b243d04642ab21`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 117.1 KB (117081 bytes)  
+	-	`sha256:0b9b1dd6ba16a4d7846cb3df576aae13ba623f6e9eb93b538d5795de71b595f1`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 117.9 KB (117854 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:91fd8afbf5e0405811a84bba4d98224fe2c4ebea89def208b4847645c04a66f9`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 23.9 KB (23851 bytes)  
+	-	`sha256:0c296523c88b2f224905d976e71a8765bfedec9f13c2e1fbc8f7fd7947b357fd`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 22.2 KB (22212 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4` - linux; riscv64
@@ -7757,18 +8717,22 @@ $ docker pull bash@sha256:491f2a3260a9e11dff4108a1b7740845301101fc6907e6211e0b93
 ## `bash:4-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:a775515546f957659942a3e81c2b8bedc7b576ac106d0ae89fc1dae4c639fe54
+$ docker pull bash@sha256:1b7d6b249706bb720758ad3cb27163e27673af83dad55e13bb638bb5f253b49e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -7915,6 +8879,80 @@ $ docker pull bash@sha256:f4c265e8a0e8ccb9148600a22ae61472cd4d4c0792fbc5e6f6b0fe
 	-	`sha256:d0c7e3bddd3ba9ba11f6fb2070724638b5aafcbd97db31e4664195c1a67577e2`  
 		Last Modified: Tue, 08 Dec 2026 22:11:57 GMT  
 		Size: 22.0 KB (22037 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:01101fcab7a19d462fc68bdcb5f1205b2c6b9c4edd2a15af8cb278d70ffcbd06
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.6 MB (5578264 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8e735553417653bd09a679b7b887ddd8fb055667714e6a532c91dbcf3b07869e`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_VERSION=4.4.23
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_BASELINE=4.4.18
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_BASELINE_PATCH=18
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:16:27 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:27 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:16:27 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:66319c0f51eff02e2ecbf67c93f60714b14e2ed10ff3626407976883ec34f0df`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 2.3 MB (2292417 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5006101f8491e515d33e77edada93731588798427716a20b215c90a14872dc71`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 330.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:a35297e23eb136cc1aef5c06680e9759f88bfdf80b7fe9c74f9cf41b30cac8f7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.1 KB (140112 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1e197e2386b3e3bcd5a0a058a99cd66004c55c740843a1079b10027da0ff4e0c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:92350001d0e906725ea2ef1139b9ae70d1f5f71f19e25f10bc7cd8ab3f63381d`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 117.9 KB (117861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ace0d7ab44aaacf1b4ce2676b86701ce253317a402cb04cd75fc6acc82b3ef60`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 22.3 KB (22251 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4-alpine3.25` - linux; arm64 variant v8
@@ -8065,6 +9103,80 @@ $ docker pull bash@sha256:69a883980e187fc94a3ba21a498cf83492035e4ff4a1e8f7281e74
 		Size: 22.1 KB (22114 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:eb9b93de5062cf8671622f596e06e7cc50532f2a72d9bc71e0ac843fd548dea4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.4 MB (6437162 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ee4b47e917bdcb1e4455d8801cd9fcf5dc814409b28acdc9f89050e8494e27e7`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_VERSION=4.4.23
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_BASELINE=4.4.18
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_BASELINE_PATCH=18
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:28:08 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:08 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:28:08 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3aa662e319611b93ebcac060575dd48af1e311d15fa5e8bdcceebe8507d4fbe8`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 2.6 MB (2599610 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2249b298368fc24ecc08d0e2b47c55d638d51e455f06c491effa55b9f0449c46`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 335.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:db5131fa4f5285c9076be71098af39f157ef3f4ce4de694b29d55bbecf385b7c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.1 KB (140066 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:834f8060d50aad6e1f741089da647063d6ac2ec907500e9da86810f52a349496`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0b9b1dd6ba16a4d7846cb3df576aae13ba623f6e9eb93b538d5795de71b595f1`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 117.9 KB (117854 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:0c296523c88b2f224905d976e71a8765bfedec9f13c2e1fbc8f7fd7947b357fd`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 22.2 KB (22212 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4-alpine3.25` - linux; s390x
 
 ```console
@@ -8142,7 +9254,7 @@ $ docker pull bash@sha256:491f2a3260a9e11dff4108a1b7740845301101fc6907e6211e0b93
 ## `bash:4.0`
 
 ```console
-$ docker pull bash@sha256:9f52b2caa46942bb73a2cb7aed3d7383caf27332ddb17de8a322ce8c03141ec8
+$ docker pull bash@sha256:35be135a8dc91ab1b0a609dd3a3906683d2246162134cb745a86c2df66ee373c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8307,79 +9419,73 @@ $ docker pull bash@sha256:35fc20a1c865cf02ae3b52e247cbf4c207a2a1a0308042c60fc522
 ### `bash:4.0` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:9fbab0ab0d33ee2fff5aa6cd3019d7829da2fa406a44dd0e4531aa6b3982bb71
+$ docker pull bash@sha256:0cebf9f43ea34dca76e77d82954fa2623e9e22429d73a1a8a64b4459dd74d1ec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3873298 bytes)**  
+-	Total Size: **5.0 MB (4975011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a7a216d4c615f5f74477bfd128b4437f72bf9b98886f602b3060cd0d46a9e3ed`
+-	Image ID: `sha256:d55ab570c6f3b08f6e91cc64527650b67b601579366831928a85d58b65e73a9a`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:35 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 ENV _BASH_VERSION=4.0.44
-# Thu, 05 Nov 2026 18:16:35 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 ENV _BASH_BASELINE=4.0
-# Thu, 05 Nov 2026 18:16:35 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 ENV _BASH_LATEST_PATCH=44
-# Thu, 05 Nov 2026 18:16:35 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:18:06 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:18:06 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:18:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:18:06 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:18:06 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e7536cf910ef565aac474c9e453a1f33f300b06fcd72a268c6bac527081670cd`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 1.6 KB (1594 bytes)  
+	-	`sha256:c99073fd83dd4cab271d3d6505996ebeab48d5ecd71652c2a1f05e5c8c213fe9`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 1.7 MB (1689158 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcc8f6f9817cb2b8020b679b2c6a1bad28f33500219cc076b256ca3495a5f030`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 655.9 KB (655895 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c3e9b5eaef25e4476d80922728b68c001f36a7b7c5516d0fed7d68e990cdff23`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 340.0 B  
+	-	`sha256:14a938cff15f531d51a0e0d25c8141d25e9d5b6ebff3898d06e683dde887b655`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 336.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.0` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:74bab3988ed9a91f93f08a48d0a3f4eeb1d32d5c724c9821b95373c6ed207ba6
+$ docker pull bash@sha256:149970cf60398b02c2eeaf19079cc4b6abbb36add2db326a2af135c8dc136d1e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.6 KB (142585 bytes)**  
+-	Total Size: **139.8 KB (139772 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:80ba1776a3a16d8bdbff9a94d6df2e478b8c41fab2c0b98091a0d1935ed3574a`
+-	Image ID: `sha256:abfda96e94d8e8692030bbdf5dbd6a2ff8bca3188ffa36fa2bef98502b410726`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9bc64f465f31628342f5aadd1edb87b0ad2fe5bd8315d78a030be6997aaaa12d`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:4ef94a302484d788fb642526d2a3d6ea63a96ed7e8f11f5e089fc130d49ce8d0`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8ecd2e4f74f59390eb7b186b94fc51c00303c4e45b1e081cd008eab4bb790803`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 24.2 KB (24153 bytes)  
+	-	`sha256:bbb0e274184ff7475913401435d67be68f70934bb6382236323ab3a9897ebef3`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 22.5 KB (22517 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.0` - linux; arm64 variant v8
@@ -8529,79 +9635,73 @@ $ docker pull bash@sha256:2f761714c0caff286f88fe2c416f649cfef23b264f6ff3fc860751
 ### `bash:4.0` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:3e9e63e98bb954b6ced06682e9552a7e1756d73cac8ab7061eb579c8bfbaab46
+$ docker pull bash@sha256:2c3bd5d2db38ac29a9eab79dd4abe1b6a817d38b2b9ee3abcc843f20ddceb3e1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4433102 bytes)**  
+-	Total Size: **5.7 MB (5736089 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1b89ebb387c272fbfb063ad416c3f4f11670e24d0eaf19315848004c4594d397`
+-	Image ID: `sha256:799090e92deb1f59a9a661ce81dd73563cad64777fb640f551de73968d9930a9`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:20:22 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 ENV _BASH_VERSION=4.0.44
-# Thu, 05 Nov 2026 21:20:22 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 ENV _BASH_BASELINE=4.0
-# Thu, 05 Nov 2026 21:20:22 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 ENV _BASH_LATEST_PATCH=44
-# Thu, 05 Nov 2026 21:20:22 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:22:22 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:22:23 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:32:29 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:22:23 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:22:23 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d2f0d5fc281e90cac5629a9064927fe634aeb1769462f9f7e57445761b58df52`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 1.6 KB (1592 bytes)  
+	-	`sha256:17a87dde6c22c8213291373f652ff092d4651a37df7d89848d800413e48affbd`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 1.9 MB (1898534 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f526d0d62c242c9d1783639534c7ea829aa4ba5982d9047abdfbdf3d9a0ce200`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 705.7 KB (705655 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201b51fe84204c94bd78e248e66951ebf98c872d23bafe6a6c8e9f05ca87ef5f`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 341.0 B  
+	-	`sha256:4b96af9d1427070266626718a1184d9202036fb1ba1f7eb812867fcebe32164a`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 338.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.0` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:fd9ea37ce573039d94602a15f961e3a9bbf945b3cfab11227d13b4e17d59c742
+$ docker pull bash@sha256:219b1ab139cf82024336befec50b70bb36c6456c8bd05a21f1a1e5fd9a2e526b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **140.6 KB (140596 bytes)**  
+-	Total Size: **139.7 KB (139731 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33c5f2cf3a080ea8eee3377df009da45535122fc34c3f4f086cc165f712343bb`
+-	Image ID: `sha256:aa331b93e7041716798efa34038e2f056f81704dc03325ac74573dd0409a51b4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:46a86443583dd0e3c0bf923504506b3dc11ef1c2f1b9784f71a37bcfc3e1834d`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:75e64c327eab631356e65ef529d86d691df76ce0292af1fe17d2cc075f3459ed`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:712e8dc3eb2dee26ed1fdfd8ffb5b2178728d5b456aa3a93f22addc8d53e00b8`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 24.1 KB (24117 bytes)  
+	-	`sha256:71cb9b16ae65a4eface811ada7e92c2d69d341f4d593c8ced657cd827da04ec5`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 22.5 KB (22479 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.0` - linux; riscv64
@@ -8757,18 +9857,22 @@ $ docker pull bash@sha256:a01acf6777926db0a5fb7802ff35aeb022300e6e78effd6d9474ec
 ## `bash:4.0-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:b0de05cb6fa9a7493a0c449310b03814f098bdd63b15427be9a6bf132ae6e7f8
+$ docker pull bash@sha256:fa086a488913b9c7c2c85f8755f9638b7c34ef66cb6f0c053b59ac3ff46be007
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -8911,6 +10015,78 @@ $ docker pull bash@sha256:35fc20a1c865cf02ae3b52e247cbf4c207a2a1a0308042c60fc522
 	-	`sha256:d01a990a0bdac8da5df14f7b81d1d3d1eaf4084695b895fa26311ba13df40e07`  
 		Last Modified: Tue, 08 Dec 2026 22:13:44 GMT  
 		Size: 22.3 KB (22302 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.0-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:0cebf9f43ea34dca76e77d82954fa2623e9e22429d73a1a8a64b4459dd74d1ec
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.0 MB (4975011 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d55ab570c6f3b08f6e91cc64527650b67b601579366831928a85d58b65e73a9a`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:18:11 GMT
+ENV _BASH_VERSION=4.0.44
+# Tue, 08 Dec 2026 22:18:11 GMT
+ENV _BASH_BASELINE=4.0
+# Tue, 08 Dec 2026 22:18:11 GMT
+ENV _BASH_LATEST_PATCH=44
+# Tue, 08 Dec 2026 22:18:11 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:18:11 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:18:11 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:18:11 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c99073fd83dd4cab271d3d6505996ebeab48d5ecd71652c2a1f05e5c8c213fe9`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 1.7 MB (1689158 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:14a938cff15f531d51a0e0d25c8141d25e9d5b6ebff3898d06e683dde887b655`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 336.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:149970cf60398b02c2eeaf19079cc4b6abbb36add2db326a2af135c8dc136d1e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.8 KB (139772 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:abfda96e94d8e8692030bbdf5dbd6a2ff8bca3188ffa36fa2bef98502b410726`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:4ef94a302484d788fb642526d2a3d6ea63a96ed7e8f11f5e089fc130d49ce8d0`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:bbb0e274184ff7475913401435d67be68f70934bb6382236323ab3a9897ebef3`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 22.5 KB (22517 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.0-alpine3.25` - linux; arm64 variant v8
@@ -9057,6 +10233,78 @@ $ docker pull bash@sha256:2f761714c0caff286f88fe2c416f649cfef23b264f6ff3fc860751
 		Size: 22.4 KB (22404 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.0-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:2c3bd5d2db38ac29a9eab79dd4abe1b6a817d38b2b9ee3abcc843f20ddceb3e1
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.7 MB (5736089 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:799090e92deb1f59a9a661ce81dd73563cad64777fb640f551de73968d9930a9`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:32:29 GMT
+ENV _BASH_VERSION=4.0.44
+# Tue, 08 Dec 2026 22:32:29 GMT
+ENV _BASH_BASELINE=4.0
+# Tue, 08 Dec 2026 22:32:29 GMT
+ENV _BASH_LATEST_PATCH=44
+# Tue, 08 Dec 2026 22:32:29 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:32:29 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:32:29 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:32:29 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:17a87dde6c22c8213291373f652ff092d4651a37df7d89848d800413e48affbd`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 1.9 MB (1898534 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4b96af9d1427070266626718a1184d9202036fb1ba1f7eb812867fcebe32164a`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 338.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:219b1ab139cf82024336befec50b70bb36c6456c8bd05a21f1a1e5fd9a2e526b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.7 KB (139731 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:aa331b93e7041716798efa34038e2f056f81704dc03325ac74573dd0409a51b4`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:75e64c327eab631356e65ef529d86d691df76ce0292af1fe17d2cc075f3459ed`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:71cb9b16ae65a4eface811ada7e92c2d69d341f4d593c8ced657cd827da04ec5`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 22.5 KB (22479 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.0-alpine3.25` - linux; s390x
 
 ```console
@@ -9132,7 +10380,7 @@ $ docker pull bash@sha256:a01acf6777926db0a5fb7802ff35aeb022300e6e78effd6d9474ec
 ## `bash:4.0.44`
 
 ```console
-$ docker pull bash@sha256:9f52b2caa46942bb73a2cb7aed3d7383caf27332ddb17de8a322ce8c03141ec8
+$ docker pull bash@sha256:35be135a8dc91ab1b0a609dd3a3906683d2246162134cb745a86c2df66ee373c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9297,79 +10545,73 @@ $ docker pull bash@sha256:35fc20a1c865cf02ae3b52e247cbf4c207a2a1a0308042c60fc522
 ### `bash:4.0.44` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:9fbab0ab0d33ee2fff5aa6cd3019d7829da2fa406a44dd0e4531aa6b3982bb71
+$ docker pull bash@sha256:0cebf9f43ea34dca76e77d82954fa2623e9e22429d73a1a8a64b4459dd74d1ec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3873298 bytes)**  
+-	Total Size: **5.0 MB (4975011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a7a216d4c615f5f74477bfd128b4437f72bf9b98886f602b3060cd0d46a9e3ed`
+-	Image ID: `sha256:d55ab570c6f3b08f6e91cc64527650b67b601579366831928a85d58b65e73a9a`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:35 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 ENV _BASH_VERSION=4.0.44
-# Thu, 05 Nov 2026 18:16:35 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 ENV _BASH_BASELINE=4.0
-# Thu, 05 Nov 2026 18:16:35 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 ENV _BASH_LATEST_PATCH=44
-# Thu, 05 Nov 2026 18:16:35 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:18:06 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:18:06 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:18:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:18:06 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:18:06 GMT
+# Tue, 08 Dec 2026 22:18:11 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e7536cf910ef565aac474c9e453a1f33f300b06fcd72a268c6bac527081670cd`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 1.6 KB (1594 bytes)  
+	-	`sha256:c99073fd83dd4cab271d3d6505996ebeab48d5ecd71652c2a1f05e5c8c213fe9`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 1.7 MB (1689158 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcc8f6f9817cb2b8020b679b2c6a1bad28f33500219cc076b256ca3495a5f030`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 655.9 KB (655895 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c3e9b5eaef25e4476d80922728b68c001f36a7b7c5516d0fed7d68e990cdff23`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 340.0 B  
+	-	`sha256:14a938cff15f531d51a0e0d25c8141d25e9d5b6ebff3898d06e683dde887b655`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 336.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.0.44` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:74bab3988ed9a91f93f08a48d0a3f4eeb1d32d5c724c9821b95373c6ed207ba6
+$ docker pull bash@sha256:149970cf60398b02c2eeaf19079cc4b6abbb36add2db326a2af135c8dc136d1e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.6 KB (142585 bytes)**  
+-	Total Size: **139.8 KB (139772 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:80ba1776a3a16d8bdbff9a94d6df2e478b8c41fab2c0b98091a0d1935ed3574a`
+-	Image ID: `sha256:abfda96e94d8e8692030bbdf5dbd6a2ff8bca3188ffa36fa2bef98502b410726`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9bc64f465f31628342f5aadd1edb87b0ad2fe5bd8315d78a030be6997aaaa12d`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:4ef94a302484d788fb642526d2a3d6ea63a96ed7e8f11f5e089fc130d49ce8d0`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8ecd2e4f74f59390eb7b186b94fc51c00303c4e45b1e081cd008eab4bb790803`  
-		Last Modified: Thu, 05 Nov 2026 18:18:11 GMT  
-		Size: 24.2 KB (24153 bytes)  
+	-	`sha256:bbb0e274184ff7475913401435d67be68f70934bb6382236323ab3a9897ebef3`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 22.5 KB (22517 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.0.44` - linux; arm64 variant v8
@@ -9519,79 +10761,73 @@ $ docker pull bash@sha256:2f761714c0caff286f88fe2c416f649cfef23b264f6ff3fc860751
 ### `bash:4.0.44` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:3e9e63e98bb954b6ced06682e9552a7e1756d73cac8ab7061eb579c8bfbaab46
+$ docker pull bash@sha256:2c3bd5d2db38ac29a9eab79dd4abe1b6a817d38b2b9ee3abcc843f20ddceb3e1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4433102 bytes)**  
+-	Total Size: **5.7 MB (5736089 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1b89ebb387c272fbfb063ad416c3f4f11670e24d0eaf19315848004c4594d397`
+-	Image ID: `sha256:799090e92deb1f59a9a661ce81dd73563cad64777fb640f551de73968d9930a9`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:20:22 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 ENV _BASH_VERSION=4.0.44
-# Thu, 05 Nov 2026 21:20:22 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 ENV _BASH_BASELINE=4.0
-# Thu, 05 Nov 2026 21:20:22 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 ENV _BASH_LATEST_PATCH=44
-# Thu, 05 Nov 2026 21:20:22 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:22:22 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:22:23 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:32:29 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:22:23 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:22:23 GMT
+# Tue, 08 Dec 2026 22:32:29 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d2f0d5fc281e90cac5629a9064927fe634aeb1769462f9f7e57445761b58df52`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 1.6 KB (1592 bytes)  
+	-	`sha256:17a87dde6c22c8213291373f652ff092d4651a37df7d89848d800413e48affbd`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 1.9 MB (1898534 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f526d0d62c242c9d1783639534c7ea829aa4ba5982d9047abdfbdf3d9a0ce200`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 705.7 KB (705655 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:201b51fe84204c94bd78e248e66951ebf98c872d23bafe6a6c8e9f05ca87ef5f`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 341.0 B  
+	-	`sha256:4b96af9d1427070266626718a1184d9202036fb1ba1f7eb812867fcebe32164a`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 338.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.0.44` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:fd9ea37ce573039d94602a15f961e3a9bbf945b3cfab11227d13b4e17d59c742
+$ docker pull bash@sha256:219b1ab139cf82024336befec50b70bb36c6456c8bd05a21f1a1e5fd9a2e526b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **140.6 KB (140596 bytes)**  
+-	Total Size: **139.7 KB (139731 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33c5f2cf3a080ea8eee3377df009da45535122fc34c3f4f086cc165f712343bb`
+-	Image ID: `sha256:aa331b93e7041716798efa34038e2f056f81704dc03325ac74573dd0409a51b4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:46a86443583dd0e3c0bf923504506b3dc11ef1c2f1b9784f71a37bcfc3e1834d`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:75e64c327eab631356e65ef529d86d691df76ce0292af1fe17d2cc075f3459ed`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:712e8dc3eb2dee26ed1fdfd8ffb5b2178728d5b456aa3a93f22addc8d53e00b8`  
-		Last Modified: Thu, 05 Nov 2026 21:22:37 GMT  
-		Size: 24.1 KB (24117 bytes)  
+	-	`sha256:71cb9b16ae65a4eface811ada7e92c2d69d341f4d593c8ced657cd827da04ec5`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 22.5 KB (22479 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.0.44` - linux; riscv64
@@ -9747,18 +10983,22 @@ $ docker pull bash@sha256:a01acf6777926db0a5fb7802ff35aeb022300e6e78effd6d9474ec
 ## `bash:4.0.44-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:b0de05cb6fa9a7493a0c449310b03814f098bdd63b15427be9a6bf132ae6e7f8
+$ docker pull bash@sha256:fa086a488913b9c7c2c85f8755f9638b7c34ef66cb6f0c053b59ac3ff46be007
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -9901,6 +11141,78 @@ $ docker pull bash@sha256:35fc20a1c865cf02ae3b52e247cbf4c207a2a1a0308042c60fc522
 	-	`sha256:d01a990a0bdac8da5df14f7b81d1d3d1eaf4084695b895fa26311ba13df40e07`  
 		Last Modified: Tue, 08 Dec 2026 22:13:44 GMT  
 		Size: 22.3 KB (22302 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.0.44-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:0cebf9f43ea34dca76e77d82954fa2623e9e22429d73a1a8a64b4459dd74d1ec
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.0 MB (4975011 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d55ab570c6f3b08f6e91cc64527650b67b601579366831928a85d58b65e73a9a`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:18:11 GMT
+ENV _BASH_VERSION=4.0.44
+# Tue, 08 Dec 2026 22:18:11 GMT
+ENV _BASH_BASELINE=4.0
+# Tue, 08 Dec 2026 22:18:11 GMT
+ENV _BASH_LATEST_PATCH=44
+# Tue, 08 Dec 2026 22:18:11 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:18:11 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:18:11 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:18:11 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c99073fd83dd4cab271d3d6505996ebeab48d5ecd71652c2a1f05e5c8c213fe9`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 1.7 MB (1689158 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:14a938cff15f531d51a0e0d25c8141d25e9d5b6ebff3898d06e683dde887b655`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 336.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.0.44-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:149970cf60398b02c2eeaf19079cc4b6abbb36add2db326a2af135c8dc136d1e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.8 KB (139772 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:abfda96e94d8e8692030bbdf5dbd6a2ff8bca3188ffa36fa2bef98502b410726`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:4ef94a302484d788fb642526d2a3d6ea63a96ed7e8f11f5e089fc130d49ce8d0`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:bbb0e274184ff7475913401435d67be68f70934bb6382236323ab3a9897ebef3`  
+		Last Modified: Tue, 08 Dec 2026 22:18:16 GMT  
+		Size: 22.5 KB (22517 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.0.44-alpine3.25` - linux; arm64 variant v8
@@ -10047,6 +11359,78 @@ $ docker pull bash@sha256:2f761714c0caff286f88fe2c416f649cfef23b264f6ff3fc860751
 		Size: 22.4 KB (22404 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.0.44-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:2c3bd5d2db38ac29a9eab79dd4abe1b6a817d38b2b9ee3abcc843f20ddceb3e1
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.7 MB (5736089 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:799090e92deb1f59a9a661ce81dd73563cad64777fb640f551de73968d9930a9`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:32:29 GMT
+ENV _BASH_VERSION=4.0.44
+# Tue, 08 Dec 2026 22:32:29 GMT
+ENV _BASH_BASELINE=4.0
+# Tue, 08 Dec 2026 22:32:29 GMT
+ENV _BASH_LATEST_PATCH=44
+# Tue, 08 Dec 2026 22:32:29 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	touch configure; 	make y.tab.c; make builtins/libbuiltins.a; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:32:29 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:32:29 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:32:29 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:17a87dde6c22c8213291373f652ff092d4651a37df7d89848d800413e48affbd`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 1.9 MB (1898534 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4b96af9d1427070266626718a1184d9202036fb1ba1f7eb812867fcebe32164a`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 338.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.0.44-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:219b1ab139cf82024336befec50b70bb36c6456c8bd05a21f1a1e5fd9a2e526b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **139.7 KB (139731 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:aa331b93e7041716798efa34038e2f056f81704dc03325ac74573dd0409a51b4`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:75e64c327eab631356e65ef529d86d691df76ce0292af1fe17d2cc075f3459ed`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:71cb9b16ae65a4eface811ada7e92c2d69d341f4d593c8ced657cd827da04ec5`  
+		Last Modified: Tue, 08 Dec 2026 22:32:39 GMT  
+		Size: 22.5 KB (22479 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.0.44-alpine3.25` - linux; s390x
 
 ```console
@@ -10122,7 +11506,7 @@ $ docker pull bash@sha256:a01acf6777926db0a5fb7802ff35aeb022300e6e78effd6d9474ec
 ## `bash:4.1`
 
 ```console
-$ docker pull bash@sha256:9fe84fd0bf2da9fe433350f7bd128091470b771d64475d0910cbd1a5d214c739
+$ docker pull bash@sha256:d06ec4bc356f637207d8d369ae11ab0d496e38c258e93f102728866a8f531a6a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10219,153 +11603,141 @@ $ docker pull bash@sha256:2e233b2914e15895da57bc013b983b4781a99e976f580c382158d0
 ### `bash:4.1` - linux; arm variant v6
 
 ```console
-$ docker pull bash@sha256:72acf6b41e707fa0d1411cedbc63b1d38bbfe2d355b21f8a8e47294123eb08db
+$ docker pull bash@sha256:6a2006faa8e50a159535ed8643be62d6cd92bbfe77016541582f5602c9a459c8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4209632 bytes)**  
+-	Total Size: **5.3 MB (5332653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53bb2309269252b660508ea4780fbd237383947f5d47e676d0aa53884687567f`
+-	Image ID: `sha256:48418688ac7035d50cb0590ed5431692b8198abe69944a9d6cc1e2a5b2fd6c9f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:04 GMT
-ADD alpine-minirootfs-3.22.8-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:04 GMT
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:14:02 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 ENV _BASH_VERSION=4.1.17
-# Thu, 05 Nov 2026 18:14:02 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 ENV _BASH_BASELINE=4.1
-# Thu, 05 Nov 2026 18:14:02 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 ENV _BASH_LATEST_PATCH=17
-# Thu, 05 Nov 2026 18:14:02 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:14:49 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:14:49 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:27:39 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:14:49 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:14:49 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:96eaaef38ddb1a93e79eca26be3ef5d90b755c3c38dedda34d5ad3e46fb46a0e`  
-		Last Modified: Thu, 05 Nov 2026 18:01:08 GMT  
-		Size: 3.5 MB (3501535 bytes)  
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef788b6cb23fd3be8ab6ed38e21b63e8f6af5ba9735cbfa9d78fc4c8f82e4196`  
-		Last Modified: Thu, 05 Nov 2026 18:14:53 GMT  
-		Size: 1.5 KB (1453 bytes)  
+	-	`sha256:2f43dce732f6a9e1388151037b2dad0231785506d6c890d9b31e40b8f796492a`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 1.8 MB (1754112 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0756c7475061570f7725e1e1182723535aaa29ff621e00db409c3e31ce085694`  
-		Last Modified: Thu, 05 Nov 2026 18:14:53 GMT  
-		Size: 706.3 KB (706306 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2a4eec18dc0b375082d653170eebbd6e46c96a4f1273475328821efb1e71a85`  
-		Last Modified: Thu, 05 Nov 2026 18:14:53 GMT  
-		Size: 338.0 B  
+	-	`sha256:a80dd38038d86015a1ea947a7f678f6944158180f780951f6e53e35a8159f293`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 337.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.1` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:04dfc828fab7c28cf9a8ee0eee1e6c5e96b67ee1a287b98df1a650cd523188a3
+$ docker pull bash@sha256:5807fa9417e30f5cb5ef2ab464825a8e0c7e33bc9e81e0ef5bbdde7523d85f6c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.0 KB (22999 bytes)**  
+-	Total Size: **21.4 KB (21360 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f53a68694398f11ad27131e1dfc360a91bee46f99968e23f07ae05fd1c069193`
+-	Image ID: `sha256:c3dbbbd9a6cba4e35d40e711a74f2cb1302fbb11d9926c922f39b8e7ea2c2a60`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eed0202d0c9dad34c7caf1d6cf0f70de9a338c7d90aed5500f84e097c02edc31`  
-		Last Modified: Thu, 05 Nov 2026 18:14:53 GMT  
-		Size: 23.0 KB (22999 bytes)  
+	-	`sha256:746f56a4ef0a9a1bf0a76e6aa6d604c825ccdebda218bf2d02674b6d8f188400`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 21.4 KB (21360 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.1` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:34ac19a4b2af326f828e171d9b2c3964faa84f5242e2d5ed78c791368b91d368
+$ docker pull bash@sha256:e3ebca0632db4feebf82117b1d2db48350e270d7abc91ab2531e710d3355d3d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3885062 bytes)**  
+-	Total Size: **5.0 MB (5004231 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:18c3e55c17c3e5120b6b280865897d5636791091d39c30feb68f69c622d199e5`
+-	Image ID: `sha256:d718a11cb891d8d8fd83ddb06ac7615e2d8497dae2458596609ca6cf89885bcb`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:26 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 ENV _BASH_VERSION=4.1.17
-# Thu, 05 Nov 2026 18:16:26 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 ENV _BASH_BASELINE=4.1
-# Thu, 05 Nov 2026 18:16:26 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 ENV _BASH_LATEST_PATCH=17
-# Thu, 05 Nov 2026 18:16:26 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:17:13 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:17:13 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:17:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:17:13 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:17:13 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bafef40e1d200a813b4b31588dd8fa7103d6472a0c86bd5b084c299c8435449f`  
-		Last Modified: Thu, 05 Nov 2026 18:17:17 GMT  
-		Size: 1.5 KB (1454 bytes)  
+	-	`sha256:d99fb84a929cdb01eed973e1981aa05026130eadc807d14a4c35cde8dbea585f`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 1.7 MB (1718378 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10e634dcdc06a85a50c20c2531e1be47105229a5f4b1356b3a337c8729b8cdb5`  
-		Last Modified: Thu, 05 Nov 2026 18:17:18 GMT  
-		Size: 667.8 KB (667800 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65eb3c6087d2ff53ac4699b3db76c56c6e0377b206e0043bcd27bb4baf6db458`  
-		Last Modified: Thu, 05 Nov 2026 18:17:17 GMT  
-		Size: 339.0 B  
+	-	`sha256:005ada8e406ada209918e7fbb31872e698544abb524414ea0d6dd23e058486b4`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 336.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.1` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:6ab6b46406bdf773a85ca6e0829c17581f6a83b79373475a1b42b182ff0d0463
+$ docker pull bash@sha256:0180559f740e306854615d8dc70f14fd857ff0f81e7cdf1864397245c304bb75
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.6 KB (141646 bytes)**  
+-	Total Size: **138.8 KB (138830 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2731701e086faa789412ba60e9f4677b88b5a06198a1c6ff6e4e970445ebcb8d`
+-	Image ID: `sha256:69564038903868d3def565f3628a448db6b6ce170ca92d86c94a9f38ac575b3e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aaa7f52ab1286ba1272f044efc2326ef22f409d96365b00c82acb89a5abfad62`  
-		Last Modified: Thu, 05 Nov 2026 18:17:18 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:302b71d76e7ebd29c3b0dbfe348722f162bdc00d509f388032bedd42973ebe81`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7f2128222e7b66b102a41f8ea52d2187dcbbd27626df78fe7749f7d17bbf93ba`  
-		Last Modified: Thu, 05 Nov 2026 18:17:17 GMT  
-		Size: 23.2 KB (23214 bytes)  
+	-	`sha256:b5a363bdd9f6cf6c779ef2a61c24dec6b1299e52e2151eeb870ef104362324b8`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 21.6 KB (21575 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.1` - linux; arm64 variant v8
@@ -10515,79 +11887,73 @@ $ docker pull bash@sha256:fd714ba520f6d8ff36e060632c8a9484b126ef7ec6cf3e7860cf2a
 ### `bash:4.1` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:4684583b24e583d27eb5ce1087227492e80a95acc75e97ab433be6564194d8f2
+$ docker pull bash@sha256:a9a98c49c998ee385c4c2e596088bb400499a138df6598692e3d5e896954a677
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4441736 bytes)**  
+-	Total Size: **5.8 MB (5769328 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c918fab5adc360f65a80ed246875ebe790e5b206c5c9200b72731d5a6b4473cc`
+-	Image ID: `sha256:659d2bc2d488919297d6db95bbdb34bfecebbcfa56bc2b42adf90e8a333b259e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:20:16 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
 ENV _BASH_VERSION=4.1.17
-# Thu, 05 Nov 2026 21:20:16 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
 ENV _BASH_BASELINE=4.1
-# Thu, 05 Nov 2026 21:20:16 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
 ENV _BASH_LATEST_PATCH=17
-# Thu, 05 Nov 2026 21:20:16 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:21:21 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:21:22 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:29:45 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:21:22 GMT
+# Tue, 08 Dec 2026 22:29:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:21:22 GMT
+# Tue, 08 Dec 2026 22:29:45 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9de5dae49e84eb5354114c7ee2050ea7843f3673d5da3e464a0d9f3ff007412b`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 1.5 KB (1455 bytes)  
+	-	`sha256:d78b87e52a41a15e3fe51657b21908388562a9345ca66391a18217745492790d`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 1.9 MB (1931770 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:266d770b48be2f0a2c28d062ec2fe32ab2e81088540361b988e602575ca57c16`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 714.4 KB (714429 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df0ef59ccf18ca1f6471c7b8f32663b1638774dd003804c4ba79ecf58cbcb6a9`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 338.0 B  
+	-	`sha256:ca9b669c40040afda69933a91106ea1870d1cf491cb4269fcb1416e8bf092068`  
+		Last Modified: Tue, 08 Dec 2026 22:29:53 GMT  
+		Size: 341.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.1` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:79921bdc57b3ba02dcc22551939a57d2546177345ada56b01f571441313786a5
+$ docker pull bash@sha256:7813b652287e6293a874ae9452b9bcf8721a97f8a830c723eac6d6b3e3bc284c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **139.7 KB (139657 bytes)**  
+-	Total Size: **138.8 KB (138791 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffa7559cd9c4169651b463e9037cc75af2fe13b25fbce0a997876528988562a9`
+-	Image ID: `sha256:cf06a2b090651b94ef017e7ff6704820d82bca9e11fb4cd8fa4a7eefaab32fac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2942e900814a993b694fa44837aed9da2d8849ab1798fecfd70cff7757717604`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:748f10686537f3b7d8e4c9beb0be82cdb3ad8adbbccbd21cc0feba92817ee126`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a112e5956dc8cd2d29289a4081bc7620dce23212ebce0fe6d7e64a18cfe58229`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 23.2 KB (23178 bytes)  
+	-	`sha256:5eba2d3303fde59e228f2705f0b0c9e1d7b0dfaa1bf1a6f0934e3dc2cfbb421f`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 21.5 KB (21539 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.1` - linux; riscv64
@@ -10743,16 +12109,22 @@ $ docker pull bash@sha256:1a275d8bcb26dab91fee8f28a11722aa6c0d7de801ee5a2e905ec2
 ## `bash:4.1-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:51885bfebc6338717bc53afb4f59eb470b463d37920c8ffcf2b131c395753273
+$ docker pull bash@sha256:931e6e99e4ae12636a32efbe3d4dfa4aa7bbe8ba93b653c5e416e5f3e2260218
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 8
+-	Platforms: 14
 	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v6
+	-	unknown; unknown
+	-	linux; arm variant v7
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -10827,6 +12199,146 @@ $ docker pull bash@sha256:2e233b2914e15895da57bc013b983b4781a99e976f580c382158d0
 	-	`sha256:6e9e7e8d857372ad9d5deb433ecaef61b76e2732fed9b7a6ece54d0145732023`  
 		Last Modified: Tue, 08 Dec 2026 22:06:24 GMT  
 		Size: 21.5 KB (21493 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.1-alpine3.25` - linux; arm variant v6
+
+```console
+$ docker pull bash@sha256:6a2006faa8e50a159535ed8643be62d6cd92bbfe77016541582f5602c9a459c8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.3 MB (5332653 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:48418688ac7035d50cb0590ed5431692b8198abe69944a9d6cc1e2a5b2fd6c9f`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:27:39 GMT
+ENV _BASH_VERSION=4.1.17
+# Tue, 08 Dec 2026 22:27:39 GMT
+ENV _BASH_BASELINE=4.1
+# Tue, 08 Dec 2026 22:27:39 GMT
+ENV _BASH_LATEST_PATCH=17
+# Tue, 08 Dec 2026 22:27:39 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:27:39 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:27:39 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:27:39 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2f43dce732f6a9e1388151037b2dad0231785506d6c890d9b31e40b8f796492a`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 1.8 MB (1754112 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a80dd38038d86015a1ea947a7f678f6944158180f780951f6e53e35a8159f293`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 337.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:5807fa9417e30f5cb5ef2ab464825a8e0c7e33bc9e81e0ef5bbdde7523d85f6c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **21.4 KB (21360 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:c3dbbbd9a6cba4e35d40e711a74f2cb1302fbb11d9926c922f39b8e7ea2c2a60`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:746f56a4ef0a9a1bf0a76e6aa6d604c825ccdebda218bf2d02674b6d8f188400`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 21.4 KB (21360 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.1-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:e3ebca0632db4feebf82117b1d2db48350e270d7abc91ab2531e710d3355d3d2
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.0 MB (5004231 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d718a11cb891d8d8fd83ddb06ac7615e2d8497dae2458596609ca6cf89885bcb`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:17:25 GMT
+ENV _BASH_VERSION=4.1.17
+# Tue, 08 Dec 2026 22:17:25 GMT
+ENV _BASH_BASELINE=4.1
+# Tue, 08 Dec 2026 22:17:25 GMT
+ENV _BASH_LATEST_PATCH=17
+# Tue, 08 Dec 2026 22:17:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:17:25 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:17:25 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:17:25 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d99fb84a929cdb01eed973e1981aa05026130eadc807d14a4c35cde8dbea585f`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 1.7 MB (1718378 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:005ada8e406ada209918e7fbb31872e698544abb524414ea0d6dd23e058486b4`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 336.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:0180559f740e306854615d8dc70f14fd857ff0f81e7cdf1864397245c304bb75
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.8 KB (138830 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:69564038903868d3def565f3628a448db6b6ce170ca92d86c94a9f38ac575b3e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:302b71d76e7ebd29c3b0dbfe348722f162bdc00d509f388032bedd42973ebe81`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b5a363bdd9f6cf6c779ef2a61c24dec6b1299e52e2151eeb870ef104362324b8`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 21.6 KB (21575 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.1-alpine3.25` - linux; arm64 variant v8
@@ -10973,6 +12485,78 @@ $ docker pull bash@sha256:fd714ba520f6d8ff36e060632c8a9484b126ef7ec6cf3e7860cf2a
 		Size: 21.5 KB (21462 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.1-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:a9a98c49c998ee385c4c2e596088bb400499a138df6598692e3d5e896954a677
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.8 MB (5769328 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:659d2bc2d488919297d6db95bbdb34bfecebbcfa56bc2b42adf90e8a333b259e`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:29:44 GMT
+ENV _BASH_VERSION=4.1.17
+# Tue, 08 Dec 2026 22:29:44 GMT
+ENV _BASH_BASELINE=4.1
+# Tue, 08 Dec 2026 22:29:44 GMT
+ENV _BASH_LATEST_PATCH=17
+# Tue, 08 Dec 2026 22:29:44 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:29:45 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:29:45 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:29:45 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d78b87e52a41a15e3fe51657b21908388562a9345ca66391a18217745492790d`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 1.9 MB (1931770 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ca9b669c40040afda69933a91106ea1870d1cf491cb4269fcb1416e8bf092068`  
+		Last Modified: Tue, 08 Dec 2026 22:29:53 GMT  
+		Size: 341.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:7813b652287e6293a874ae9452b9bcf8721a97f8a830c723eac6d6b3e3bc284c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.8 KB (138791 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cf06a2b090651b94ef017e7ff6704820d82bca9e11fb4cd8fa4a7eefaab32fac`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:748f10686537f3b7d8e4c9beb0be82cdb3ad8adbbccbd21cc0feba92817ee126`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:5eba2d3303fde59e228f2705f0b0c9e1d7b0dfaa1bf1a6f0934e3dc2cfbb421f`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 21.5 KB (21539 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.1-alpine3.25` - linux; s390x
 
 ```console
@@ -11048,7 +12632,7 @@ $ docker pull bash@sha256:1a275d8bcb26dab91fee8f28a11722aa6c0d7de801ee5a2e905ec2
 ## `bash:4.1.17`
 
 ```console
-$ docker pull bash@sha256:9fe84fd0bf2da9fe433350f7bd128091470b771d64475d0910cbd1a5d214c739
+$ docker pull bash@sha256:d06ec4bc356f637207d8d369ae11ab0d496e38c258e93f102728866a8f531a6a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11145,153 +12729,141 @@ $ docker pull bash@sha256:2e233b2914e15895da57bc013b983b4781a99e976f580c382158d0
 ### `bash:4.1.17` - linux; arm variant v6
 
 ```console
-$ docker pull bash@sha256:72acf6b41e707fa0d1411cedbc63b1d38bbfe2d355b21f8a8e47294123eb08db
+$ docker pull bash@sha256:6a2006faa8e50a159535ed8643be62d6cd92bbfe77016541582f5602c9a459c8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4209632 bytes)**  
+-	Total Size: **5.3 MB (5332653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53bb2309269252b660508ea4780fbd237383947f5d47e676d0aa53884687567f`
+-	Image ID: `sha256:48418688ac7035d50cb0590ed5431692b8198abe69944a9d6cc1e2a5b2fd6c9f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:04 GMT
-ADD alpine-minirootfs-3.22.8-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:04 GMT
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:14:02 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 ENV _BASH_VERSION=4.1.17
-# Thu, 05 Nov 2026 18:14:02 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 ENV _BASH_BASELINE=4.1
-# Thu, 05 Nov 2026 18:14:02 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 ENV _BASH_LATEST_PATCH=17
-# Thu, 05 Nov 2026 18:14:02 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:14:49 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:14:49 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:27:39 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:14:49 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:14:49 GMT
+# Tue, 08 Dec 2026 22:27:39 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:96eaaef38ddb1a93e79eca26be3ef5d90b755c3c38dedda34d5ad3e46fb46a0e`  
-		Last Modified: Thu, 05 Nov 2026 18:01:08 GMT  
-		Size: 3.5 MB (3501535 bytes)  
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef788b6cb23fd3be8ab6ed38e21b63e8f6af5ba9735cbfa9d78fc4c8f82e4196`  
-		Last Modified: Thu, 05 Nov 2026 18:14:53 GMT  
-		Size: 1.5 KB (1453 bytes)  
+	-	`sha256:2f43dce732f6a9e1388151037b2dad0231785506d6c890d9b31e40b8f796492a`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 1.8 MB (1754112 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0756c7475061570f7725e1e1182723535aaa29ff621e00db409c3e31ce085694`  
-		Last Modified: Thu, 05 Nov 2026 18:14:53 GMT  
-		Size: 706.3 KB (706306 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2a4eec18dc0b375082d653170eebbd6e46c96a4f1273475328821efb1e71a85`  
-		Last Modified: Thu, 05 Nov 2026 18:14:53 GMT  
-		Size: 338.0 B  
+	-	`sha256:a80dd38038d86015a1ea947a7f678f6944158180f780951f6e53e35a8159f293`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 337.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.1.17` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:04dfc828fab7c28cf9a8ee0eee1e6c5e96b67ee1a287b98df1a650cd523188a3
+$ docker pull bash@sha256:5807fa9417e30f5cb5ef2ab464825a8e0c7e33bc9e81e0ef5bbdde7523d85f6c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.0 KB (22999 bytes)**  
+-	Total Size: **21.4 KB (21360 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f53a68694398f11ad27131e1dfc360a91bee46f99968e23f07ae05fd1c069193`
+-	Image ID: `sha256:c3dbbbd9a6cba4e35d40e711a74f2cb1302fbb11d9926c922f39b8e7ea2c2a60`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eed0202d0c9dad34c7caf1d6cf0f70de9a338c7d90aed5500f84e097c02edc31`  
-		Last Modified: Thu, 05 Nov 2026 18:14:53 GMT  
-		Size: 23.0 KB (22999 bytes)  
+	-	`sha256:746f56a4ef0a9a1bf0a76e6aa6d604c825ccdebda218bf2d02674b6d8f188400`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 21.4 KB (21360 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.1.17` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:34ac19a4b2af326f828e171d9b2c3964faa84f5242e2d5ed78c791368b91d368
+$ docker pull bash@sha256:e3ebca0632db4feebf82117b1d2db48350e270d7abc91ab2531e710d3355d3d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3885062 bytes)**  
+-	Total Size: **5.0 MB (5004231 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:18c3e55c17c3e5120b6b280865897d5636791091d39c30feb68f69c622d199e5`
+-	Image ID: `sha256:d718a11cb891d8d8fd83ddb06ac7615e2d8497dae2458596609ca6cf89885bcb`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:16:26 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 ENV _BASH_VERSION=4.1.17
-# Thu, 05 Nov 2026 18:16:26 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 ENV _BASH_BASELINE=4.1
-# Thu, 05 Nov 2026 18:16:26 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 ENV _BASH_LATEST_PATCH=17
-# Thu, 05 Nov 2026 18:16:26 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:17:13 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:17:13 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:17:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:17:13 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:17:13 GMT
+# Tue, 08 Dec 2026 22:17:25 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bafef40e1d200a813b4b31588dd8fa7103d6472a0c86bd5b084c299c8435449f`  
-		Last Modified: Thu, 05 Nov 2026 18:17:17 GMT  
-		Size: 1.5 KB (1454 bytes)  
+	-	`sha256:d99fb84a929cdb01eed973e1981aa05026130eadc807d14a4c35cde8dbea585f`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 1.7 MB (1718378 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10e634dcdc06a85a50c20c2531e1be47105229a5f4b1356b3a337c8729b8cdb5`  
-		Last Modified: Thu, 05 Nov 2026 18:17:18 GMT  
-		Size: 667.8 KB (667800 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65eb3c6087d2ff53ac4699b3db76c56c6e0377b206e0043bcd27bb4baf6db458`  
-		Last Modified: Thu, 05 Nov 2026 18:17:17 GMT  
-		Size: 339.0 B  
+	-	`sha256:005ada8e406ada209918e7fbb31872e698544abb524414ea0d6dd23e058486b4`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 336.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.1.17` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:6ab6b46406bdf773a85ca6e0829c17581f6a83b79373475a1b42b182ff0d0463
+$ docker pull bash@sha256:0180559f740e306854615d8dc70f14fd857ff0f81e7cdf1864397245c304bb75
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.6 KB (141646 bytes)**  
+-	Total Size: **138.8 KB (138830 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2731701e086faa789412ba60e9f4677b88b5a06198a1c6ff6e4e970445ebcb8d`
+-	Image ID: `sha256:69564038903868d3def565f3628a448db6b6ce170ca92d86c94a9f38ac575b3e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aaa7f52ab1286ba1272f044efc2326ef22f409d96365b00c82acb89a5abfad62`  
-		Last Modified: Thu, 05 Nov 2026 18:17:18 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:302b71d76e7ebd29c3b0dbfe348722f162bdc00d509f388032bedd42973ebe81`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7f2128222e7b66b102a41f8ea52d2187dcbbd27626df78fe7749f7d17bbf93ba`  
-		Last Modified: Thu, 05 Nov 2026 18:17:17 GMT  
-		Size: 23.2 KB (23214 bytes)  
+	-	`sha256:b5a363bdd9f6cf6c779ef2a61c24dec6b1299e52e2151eeb870ef104362324b8`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 21.6 KB (21575 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.1.17` - linux; arm64 variant v8
@@ -11441,79 +13013,73 @@ $ docker pull bash@sha256:fd714ba520f6d8ff36e060632c8a9484b126ef7ec6cf3e7860cf2a
 ### `bash:4.1.17` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:4684583b24e583d27eb5ce1087227492e80a95acc75e97ab433be6564194d8f2
+$ docker pull bash@sha256:a9a98c49c998ee385c4c2e596088bb400499a138df6598692e3d5e896954a677
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4441736 bytes)**  
+-	Total Size: **5.8 MB (5769328 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c918fab5adc360f65a80ed246875ebe790e5b206c5c9200b72731d5a6b4473cc`
+-	Image ID: `sha256:659d2bc2d488919297d6db95bbdb34bfecebbcfa56bc2b42adf90e8a333b259e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:20:16 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
 ENV _BASH_VERSION=4.1.17
-# Thu, 05 Nov 2026 21:20:16 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
 ENV _BASH_BASELINE=4.1
-# Thu, 05 Nov 2026 21:20:16 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
 ENV _BASH_LATEST_PATCH=17
-# Thu, 05 Nov 2026 21:20:16 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:21:21 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:21:22 GMT
+# Tue, 08 Dec 2026 22:29:44 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:29:45 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:21:22 GMT
+# Tue, 08 Dec 2026 22:29:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:21:22 GMT
+# Tue, 08 Dec 2026 22:29:45 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9de5dae49e84eb5354114c7ee2050ea7843f3673d5da3e464a0d9f3ff007412b`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 1.5 KB (1455 bytes)  
+	-	`sha256:d78b87e52a41a15e3fe51657b21908388562a9345ca66391a18217745492790d`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 1.9 MB (1931770 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:266d770b48be2f0a2c28d062ec2fe32ab2e81088540361b988e602575ca57c16`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 714.4 KB (714429 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df0ef59ccf18ca1f6471c7b8f32663b1638774dd003804c4ba79ecf58cbcb6a9`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 338.0 B  
+	-	`sha256:ca9b669c40040afda69933a91106ea1870d1cf491cb4269fcb1416e8bf092068`  
+		Last Modified: Tue, 08 Dec 2026 22:29:53 GMT  
+		Size: 341.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.1.17` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:79921bdc57b3ba02dcc22551939a57d2546177345ada56b01f571441313786a5
+$ docker pull bash@sha256:7813b652287e6293a874ae9452b9bcf8721a97f8a830c723eac6d6b3e3bc284c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **139.7 KB (139657 bytes)**  
+-	Total Size: **138.8 KB (138791 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffa7559cd9c4169651b463e9037cc75af2fe13b25fbce0a997876528988562a9`
+-	Image ID: `sha256:cf06a2b090651b94ef017e7ff6704820d82bca9e11fb4cd8fa4a7eefaab32fac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2942e900814a993b694fa44837aed9da2d8849ab1798fecfd70cff7757717604`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:748f10686537f3b7d8e4c9beb0be82cdb3ad8adbbccbd21cc0feba92817ee126`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a112e5956dc8cd2d29289a4081bc7620dce23212ebce0fe6d7e64a18cfe58229`  
-		Last Modified: Thu, 05 Nov 2026 21:21:37 GMT  
-		Size: 23.2 KB (23178 bytes)  
+	-	`sha256:5eba2d3303fde59e228f2705f0b0c9e1d7b0dfaa1bf1a6f0934e3dc2cfbb421f`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 21.5 KB (21539 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.1.17` - linux; riscv64
@@ -11669,16 +13235,22 @@ $ docker pull bash@sha256:1a275d8bcb26dab91fee8f28a11722aa6c0d7de801ee5a2e905ec2
 ## `bash:4.1.17-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:51885bfebc6338717bc53afb4f59eb470b463d37920c8ffcf2b131c395753273
+$ docker pull bash@sha256:931e6e99e4ae12636a32efbe3d4dfa4aa7bbe8ba93b653c5e416e5f3e2260218
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 8
+-	Platforms: 14
 	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v6
+	-	unknown; unknown
+	-	linux; arm variant v7
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -11753,6 +13325,146 @@ $ docker pull bash@sha256:2e233b2914e15895da57bc013b983b4781a99e976f580c382158d0
 	-	`sha256:6e9e7e8d857372ad9d5deb433ecaef61b76e2732fed9b7a6ece54d0145732023`  
 		Last Modified: Tue, 08 Dec 2026 22:06:24 GMT  
 		Size: 21.5 KB (21493 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.1.17-alpine3.25` - linux; arm variant v6
+
+```console
+$ docker pull bash@sha256:6a2006faa8e50a159535ed8643be62d6cd92bbfe77016541582f5602c9a459c8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.3 MB (5332653 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:48418688ac7035d50cb0590ed5431692b8198abe69944a9d6cc1e2a5b2fd6c9f`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:27:39 GMT
+ENV _BASH_VERSION=4.1.17
+# Tue, 08 Dec 2026 22:27:39 GMT
+ENV _BASH_BASELINE=4.1
+# Tue, 08 Dec 2026 22:27:39 GMT
+ENV _BASH_LATEST_PATCH=17
+# Tue, 08 Dec 2026 22:27:39 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:27:39 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:27:39 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:27:39 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2f43dce732f6a9e1388151037b2dad0231785506d6c890d9b31e40b8f796492a`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 1.8 MB (1754112 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a80dd38038d86015a1ea947a7f678f6944158180f780951f6e53e35a8159f293`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 337.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.1.17-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:5807fa9417e30f5cb5ef2ab464825a8e0c7e33bc9e81e0ef5bbdde7523d85f6c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **21.4 KB (21360 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:c3dbbbd9a6cba4e35d40e711a74f2cb1302fbb11d9926c922f39b8e7ea2c2a60`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:746f56a4ef0a9a1bf0a76e6aa6d604c825ccdebda218bf2d02674b6d8f188400`  
+		Last Modified: Tue, 08 Dec 2026 22:27:42 GMT  
+		Size: 21.4 KB (21360 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.1.17-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:e3ebca0632db4feebf82117b1d2db48350e270d7abc91ab2531e710d3355d3d2
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.0 MB (5004231 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d718a11cb891d8d8fd83ddb06ac7615e2d8497dae2458596609ca6cf89885bcb`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:17:25 GMT
+ENV _BASH_VERSION=4.1.17
+# Tue, 08 Dec 2026 22:17:25 GMT
+ENV _BASH_BASELINE=4.1
+# Tue, 08 Dec 2026 22:17:25 GMT
+ENV _BASH_LATEST_PATCH=17
+# Tue, 08 Dec 2026 22:17:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:17:25 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:17:25 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:17:25 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d99fb84a929cdb01eed973e1981aa05026130eadc807d14a4c35cde8dbea585f`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 1.7 MB (1718378 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:005ada8e406ada209918e7fbb31872e698544abb524414ea0d6dd23e058486b4`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 336.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.1.17-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:0180559f740e306854615d8dc70f14fd857ff0f81e7cdf1864397245c304bb75
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.8 KB (138830 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:69564038903868d3def565f3628a448db6b6ce170ca92d86c94a9f38ac575b3e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:302b71d76e7ebd29c3b0dbfe348722f162bdc00d509f388032bedd42973ebe81`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b5a363bdd9f6cf6c779ef2a61c24dec6b1299e52e2151eeb870ef104362324b8`  
+		Last Modified: Tue, 08 Dec 2026 22:17:29 GMT  
+		Size: 21.6 KB (21575 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.1.17-alpine3.25` - linux; arm64 variant v8
@@ -11899,6 +13611,78 @@ $ docker pull bash@sha256:fd714ba520f6d8ff36e060632c8a9484b126ef7ec6cf3e7860cf2a
 		Size: 21.5 KB (21462 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.1.17-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:a9a98c49c998ee385c4c2e596088bb400499a138df6598692e3d5e896954a677
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.8 MB (5769328 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:659d2bc2d488919297d6db95bbdb34bfecebbcfa56bc2b42adf90e8a333b259e`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:29:44 GMT
+ENV _BASH_VERSION=4.1.17
+# Tue, 08 Dec 2026 22:29:44 GMT
+ENV _BASH_BASELINE=4.1
+# Tue, 08 Dec 2026 22:29:44 GMT
+ENV _BASH_LATEST_PATCH=17
+# Tue, 08 Dec 2026 22:29:44 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:29:45 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:29:45 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:29:45 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d78b87e52a41a15e3fe51657b21908388562a9345ca66391a18217745492790d`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 1.9 MB (1931770 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ca9b669c40040afda69933a91106ea1870d1cf491cb4269fcb1416e8bf092068`  
+		Last Modified: Tue, 08 Dec 2026 22:29:53 GMT  
+		Size: 341.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.1.17-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:7813b652287e6293a874ae9452b9bcf8721a97f8a830c723eac6d6b3e3bc284c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.8 KB (138791 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cf06a2b090651b94ef017e7ff6704820d82bca9e11fb4cd8fa4a7eefaab32fac`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:748f10686537f3b7d8e4c9beb0be82cdb3ad8adbbccbd21cc0feba92817ee126`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:5eba2d3303fde59e228f2705f0b0c9e1d7b0dfaa1bf1a6f0934e3dc2cfbb421f`  
+		Last Modified: Tue, 08 Dec 2026 22:29:54 GMT  
+		Size: 21.5 KB (21539 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.1.17-alpine3.25` - linux; s390x
 
 ```console
@@ -11974,7 +13758,7 @@ $ docker pull bash@sha256:1a275d8bcb26dab91fee8f28a11722aa6c0d7de801ee5a2e905ec2
 ## `bash:4.2`
 
 ```console
-$ docker pull bash@sha256:6bc07ddc16537d5824cfe93fcbc6f12d4cba417e0002019843b1e9edc39b9b22
+$ docker pull bash@sha256:affa0cf61b8c80096a6b0b566c040aef193a10fdbf44b9f80f12e408bf976d0f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12143,81 +13927,75 @@ $ docker pull bash@sha256:33de85a15e7522e4c04e246f2d17b16e41c3132a3b18085f491d7c
 ### `bash:4.2` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:b1923250cf7585117fb36fb5e12b807c3492097d63c9d5211ea041148ae9e66e
+$ docker pull bash@sha256:09a6bbf5ca5f3ea376c74a80c91396d608c565d091650878debe4ba3eb93f2bc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3898669 bytes)**  
+-	Total Size: **5.1 MB (5057696 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3278e89e5aa47bc983768dc65ef4bd1afccf65598e641ad5314f60947b3e4733`
+-	Image ID: `sha256:1c7b3f51eccd08efc06f7b5918b32c7fa6bb366af83c36c2ade41aa26b38ee46`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:15:45 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENV _BASH_VERSION=4.2.53
-# Thu, 05 Nov 2026 18:15:45 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENV _BASH_BASELINE=4.2.53
-# Thu, 05 Nov 2026 18:15:45 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENV _BASH_BASELINE_PATCH=53
-# Thu, 05 Nov 2026 18:15:45 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENV _BASH_LATEST_PATCH=53
-# Thu, 05 Nov 2026 18:15:45 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:16:16 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:16:16 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:17:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:16:16 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:16:16 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b2cf27e13e7d25769b304cae8f17971a8e67be3825294e1826b4d2fbf42a1678`  
-		Last Modified: Thu, 05 Nov 2026 18:16:21 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:95ef503f0a63f31234f90d8fbaec9f157da712d2e8d20145f93e80438f3ed9e9`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 1.8 MB (1771843 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9f3c388d7f32d09cc8ad70b667d72b81648423b008d8806d20397dfb74d0c89`  
-		Last Modified: Thu, 05 Nov 2026 18:16:21 GMT  
-		Size: 681.6 KB (681583 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0bbe2cf8b8046cbc37205ac379a7f14e386b1811897fd8401315e919fc5df48f`  
-		Last Modified: Thu, 05 Nov 2026 18:16:21 GMT  
-		Size: 333.0 B  
+	-	`sha256:b45902d2856d38506f5b76e1718510dcf54dca84b5c56d132ab275e309935eb9`  
+		Last Modified: Tue, 08 Dec 2026 22:17:11 GMT  
+		Size: 336.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.2` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:73397189287aa3bcaf5878c2461b5466ec2660bc4ad60e7fb20dc59393dda35d
+$ docker pull bash@sha256:f89efa0253ba0183d0bf32c269cff6f6f7e271cbbd7daae3778ca2df6808b500
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.7 KB (141718 bytes)**  
+-	Total Size: **138.9 KB (138900 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f33eb02a891b7aacdf2d78e79387e68d3165612d068e026d2c29efc3edde3116`
+-	Image ID: `sha256:e41419fc463e7bd1a2b4e4659088c7d26cfbb27d6cf1d9931f21f42e69c0f21d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5236cec901f98bce7651fb50d6caf5091052c400f4afe5dee8c8dc634121f3d7`  
-		Last Modified: Thu, 05 Nov 2026 18:16:22 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:c92e2e5b36f5453e56658ceae96ce2eb691c65a215cd8353f7fc0e23b39d95ce`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d68daa2d7f7521d42f36b5701d40f9bebe2971ec20b8110571bd5003bb23756`  
-		Last Modified: Thu, 05 Nov 2026 18:16:21 GMT  
-		Size: 23.3 KB (23286 bytes)  
+	-	`sha256:ac40efebfd3ba5a5298b1d7391baa52a62ed8a63864434d7fb138169e145cb6a`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 21.6 KB (21645 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.2` - linux; arm64 variant v8
@@ -12371,81 +14149,75 @@ $ docker pull bash@sha256:6a0b11c0d143da85b33981af521fa39b3f63968c12789f9a48e2d0
 ### `bash:4.2` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:9c35ec597c1b1539babbe12550740b881707f589f50fb9fca074d4c38a0e4d93
+$ docker pull bash@sha256:8a1f140c5053edd70134bcd238fd8258cc76efc0fa4e7f46bd5cb6d1f584451c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.5 MB (4456995 bytes)**  
+-	Total Size: **5.8 MB (5822378 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8909ebfad74fe77971998d934ef5e7fa8c212ae4c96de7d4141679c9c44cf922`
+-	Image ID: `sha256:45930301df5ade587634c9187321d39fad68c44c6798bf083f12754fc5e528c7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENV _BASH_VERSION=4.2.53
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENV _BASH_BASELINE=4.2.53
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENV _BASH_BASELINE_PATCH=53
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENV _BASH_LATEST_PATCH=53
-# Thu, 05 Nov 2026 21:18:49 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:19:42 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:19:42 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:29:31 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:19:42 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:19:42 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5830656883a1863db1f3b8c3d592ca51363509b333f92ee4a3cb842c154107d7`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:1de63895c6bb3a7d39a66f5337f766521ae61ee602cb1b5f82e1ffd3cc073b55`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 2.0 MB (1984821 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7110c87aa6e5e887f91792ab33f18dfb14891313af54ed0e54846b0ab84b1035`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 729.9 KB (729856 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a5e6fd57aa5a50792b4d13d71c24e51b2cc805469f5a7848c66b3bd43847ddf`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 339.0 B  
+	-	`sha256:e9945822144bf41a12fbbdf59f79f7e73a77bce0330dd01955eaff985fdd50f5`  
+		Last Modified: Tue, 08 Dec 2026 22:29:48 GMT  
+		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.2` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:60ed70a09e7369c48cd668286a21ceda932389d072989bcab75fdcfa061c12e9
+$ docker pull bash@sha256:ed33bfccbe0f0de534208483dd122aefd9aaf7584827a82c9deb76f3d9f744a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **139.7 KB (139729 bytes)**  
+-	Total Size: **138.9 KB (138862 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89621a95c0de5b54bb1de17545819fc8362c30b4be76d84c6c715485a4239be6`
+-	Image ID: `sha256:7e45f2508fff21f52550646ab7646025979994ef034f38dbc54d33f29d29b49f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b92121cb1e38a8e12bf66d0ec3f5f24f59034c36ed6f68ad75112df96cc226d`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:56356c2e8ef03e01db9fc75334af166e5f267c8bf8303c6e932f6487af9c92a3`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f431dedabe87f97e6056b583799d8da4beaa665c9a3adc504f373a9efeaeca2e`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 23.2 KB (23250 bytes)  
+	-	`sha256:c5e6c6bce564f7c5ae7b40d18a87a4d20548ad23858a28a2848d2693144d1bc2`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 21.6 KB (21610 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.2` - linux; riscv64
@@ -12605,18 +14377,22 @@ $ docker pull bash@sha256:5f1754e30ece3c6e598dcb7b8bdabe7bd5b51105e8423648c5b00b
 ## `bash:4.2-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:5beca1286b2cc5ecd639c52175ca3b3a17b9b08a0bba5aef42c3f52b32e21c27
+$ docker pull bash@sha256:176c87f685362900ee3738d4e31bd7470af43babe5cfce7fb8a3f683b3372119
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -12763,6 +14539,80 @@ $ docker pull bash@sha256:33de85a15e7522e4c04e246f2d17b16e41c3132a3b18085f491d7c
 	-	`sha256:261c7e810187e706a38eef31e2a91d90fe58a7e305852c9db1124b3bc6fd02b4`  
 		Last Modified: Tue, 08 Dec 2026 22:12:02 GMT  
 		Size: 21.4 KB (21431 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.2-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:09a6bbf5ca5f3ea376c74a80c91396d608c565d091650878debe4ba3eb93f2bc
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.1 MB (5057696 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1c7b3f51eccd08efc06f7b5918b32c7fa6bb366af83c36c2ade41aa26b38ee46`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENV _BASH_VERSION=4.2.53
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENV _BASH_BASELINE=4.2.53
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENV _BASH_BASELINE_PATCH=53
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENV _BASH_LATEST_PATCH=53
+# Tue, 08 Dec 2026 22:17:06 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:17:06 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:17:06 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:95ef503f0a63f31234f90d8fbaec9f157da712d2e8d20145f93e80438f3ed9e9`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 1.8 MB (1771843 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b45902d2856d38506f5b76e1718510dcf54dca84b5c56d132ab275e309935eb9`  
+		Last Modified: Tue, 08 Dec 2026 22:17:11 GMT  
+		Size: 336.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.2-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:f89efa0253ba0183d0bf32c269cff6f6f7e271cbbd7daae3778ca2df6808b500
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.9 KB (138900 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e41419fc463e7bd1a2b4e4659088c7d26cfbb27d6cf1d9931f21f42e69c0f21d`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:c92e2e5b36f5453e56658ceae96ce2eb691c65a215cd8353f7fc0e23b39d95ce`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ac40efebfd3ba5a5298b1d7391baa52a62ed8a63864434d7fb138169e145cb6a`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 21.6 KB (21645 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.2-alpine3.25` - linux; arm64 variant v8
@@ -12913,6 +14763,80 @@ $ docker pull bash@sha256:6a0b11c0d143da85b33981af521fa39b3f63968c12789f9a48e2d0
 		Size: 21.5 KB (21534 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.2-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:8a1f140c5053edd70134bcd238fd8258cc76efc0fa4e7f46bd5cb6d1f584451c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.8 MB (5822378 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:45930301df5ade587634c9187321d39fad68c44c6798bf083f12754fc5e528c7`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENV _BASH_VERSION=4.2.53
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENV _BASH_BASELINE=4.2.53
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENV _BASH_BASELINE_PATCH=53
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENV _BASH_LATEST_PATCH=53
+# Tue, 08 Dec 2026 22:29:31 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:29:31 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:29:31 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1de63895c6bb3a7d39a66f5337f766521ae61ee602cb1b5f82e1ffd3cc073b55`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 2.0 MB (1984821 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e9945822144bf41a12fbbdf59f79f7e73a77bce0330dd01955eaff985fdd50f5`  
+		Last Modified: Tue, 08 Dec 2026 22:29:48 GMT  
+		Size: 340.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.2-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:ed33bfccbe0f0de534208483dd122aefd9aaf7584827a82c9deb76f3d9f744a2
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.9 KB (138862 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:7e45f2508fff21f52550646ab7646025979994ef034f38dbc54d33f29d29b49f`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:56356c2e8ef03e01db9fc75334af166e5f267c8bf8303c6e932f6487af9c92a3`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c5e6c6bce564f7c5ae7b40d18a87a4d20548ad23858a28a2848d2693144d1bc2`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 21.6 KB (21610 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.2-alpine3.25` - linux; s390x
 
 ```console
@@ -12990,7 +14914,7 @@ $ docker pull bash@sha256:5f1754e30ece3c6e598dcb7b8bdabe7bd5b51105e8423648c5b00b
 ## `bash:4.2.53`
 
 ```console
-$ docker pull bash@sha256:6bc07ddc16537d5824cfe93fcbc6f12d4cba417e0002019843b1e9edc39b9b22
+$ docker pull bash@sha256:affa0cf61b8c80096a6b0b566c040aef193a10fdbf44b9f80f12e408bf976d0f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13159,81 +15083,75 @@ $ docker pull bash@sha256:33de85a15e7522e4c04e246f2d17b16e41c3132a3b18085f491d7c
 ### `bash:4.2.53` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:b1923250cf7585117fb36fb5e12b807c3492097d63c9d5211ea041148ae9e66e
+$ docker pull bash@sha256:09a6bbf5ca5f3ea376c74a80c91396d608c565d091650878debe4ba3eb93f2bc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3898669 bytes)**  
+-	Total Size: **5.1 MB (5057696 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3278e89e5aa47bc983768dc65ef4bd1afccf65598e641ad5314f60947b3e4733`
+-	Image ID: `sha256:1c7b3f51eccd08efc06f7b5918b32c7fa6bb366af83c36c2ade41aa26b38ee46`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:15:45 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENV _BASH_VERSION=4.2.53
-# Thu, 05 Nov 2026 18:15:45 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENV _BASH_BASELINE=4.2.53
-# Thu, 05 Nov 2026 18:15:45 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENV _BASH_BASELINE_PATCH=53
-# Thu, 05 Nov 2026 18:15:45 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENV _BASH_LATEST_PATCH=53
-# Thu, 05 Nov 2026 18:15:45 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:16:16 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:16:16 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:17:06 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:16:16 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:16:16 GMT
+# Tue, 08 Dec 2026 22:17:06 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b2cf27e13e7d25769b304cae8f17971a8e67be3825294e1826b4d2fbf42a1678`  
-		Last Modified: Thu, 05 Nov 2026 18:16:21 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:95ef503f0a63f31234f90d8fbaec9f157da712d2e8d20145f93e80438f3ed9e9`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 1.8 MB (1771843 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9f3c388d7f32d09cc8ad70b667d72b81648423b008d8806d20397dfb74d0c89`  
-		Last Modified: Thu, 05 Nov 2026 18:16:21 GMT  
-		Size: 681.6 KB (681583 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0bbe2cf8b8046cbc37205ac379a7f14e386b1811897fd8401315e919fc5df48f`  
-		Last Modified: Thu, 05 Nov 2026 18:16:21 GMT  
-		Size: 333.0 B  
+	-	`sha256:b45902d2856d38506f5b76e1718510dcf54dca84b5c56d132ab275e309935eb9`  
+		Last Modified: Tue, 08 Dec 2026 22:17:11 GMT  
+		Size: 336.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.2.53` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:73397189287aa3bcaf5878c2461b5466ec2660bc4ad60e7fb20dc59393dda35d
+$ docker pull bash@sha256:f89efa0253ba0183d0bf32c269cff6f6f7e271cbbd7daae3778ca2df6808b500
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.7 KB (141718 bytes)**  
+-	Total Size: **138.9 KB (138900 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f33eb02a891b7aacdf2d78e79387e68d3165612d068e026d2c29efc3edde3116`
+-	Image ID: `sha256:e41419fc463e7bd1a2b4e4659088c7d26cfbb27d6cf1d9931f21f42e69c0f21d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5236cec901f98bce7651fb50d6caf5091052c400f4afe5dee8c8dc634121f3d7`  
-		Last Modified: Thu, 05 Nov 2026 18:16:22 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:c92e2e5b36f5453e56658ceae96ce2eb691c65a215cd8353f7fc0e23b39d95ce`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d68daa2d7f7521d42f36b5701d40f9bebe2971ec20b8110571bd5003bb23756`  
-		Last Modified: Thu, 05 Nov 2026 18:16:21 GMT  
-		Size: 23.3 KB (23286 bytes)  
+	-	`sha256:ac40efebfd3ba5a5298b1d7391baa52a62ed8a63864434d7fb138169e145cb6a`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 21.6 KB (21645 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.2.53` - linux; arm64 variant v8
@@ -13387,81 +15305,75 @@ $ docker pull bash@sha256:6a0b11c0d143da85b33981af521fa39b3f63968c12789f9a48e2d0
 ### `bash:4.2.53` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:9c35ec597c1b1539babbe12550740b881707f589f50fb9fca074d4c38a0e4d93
+$ docker pull bash@sha256:8a1f140c5053edd70134bcd238fd8258cc76efc0fa4e7f46bd5cb6d1f584451c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.5 MB (4456995 bytes)**  
+-	Total Size: **5.8 MB (5822378 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8909ebfad74fe77971998d934ef5e7fa8c212ae4c96de7d4141679c9c44cf922`
+-	Image ID: `sha256:45930301df5ade587634c9187321d39fad68c44c6798bf083f12754fc5e528c7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENV _BASH_VERSION=4.2.53
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENV _BASH_BASELINE=4.2.53
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENV _BASH_BASELINE_PATCH=53
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENV _BASH_LATEST_PATCH=53
-# Thu, 05 Nov 2026 21:18:49 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:19:42 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:19:42 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:29:31 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:19:42 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:19:42 GMT
+# Tue, 08 Dec 2026 22:29:31 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5830656883a1863db1f3b8c3d592ca51363509b333f92ee4a3cb842c154107d7`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:1de63895c6bb3a7d39a66f5337f766521ae61ee602cb1b5f82e1ffd3cc073b55`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 2.0 MB (1984821 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7110c87aa6e5e887f91792ab33f18dfb14891313af54ed0e54846b0ab84b1035`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 729.9 KB (729856 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a5e6fd57aa5a50792b4d13d71c24e51b2cc805469f5a7848c66b3bd43847ddf`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 339.0 B  
+	-	`sha256:e9945822144bf41a12fbbdf59f79f7e73a77bce0330dd01955eaff985fdd50f5`  
+		Last Modified: Tue, 08 Dec 2026 22:29:48 GMT  
+		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.2.53` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:60ed70a09e7369c48cd668286a21ceda932389d072989bcab75fdcfa061c12e9
+$ docker pull bash@sha256:ed33bfccbe0f0de534208483dd122aefd9aaf7584827a82c9deb76f3d9f744a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **139.7 KB (139729 bytes)**  
+-	Total Size: **138.9 KB (138862 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89621a95c0de5b54bb1de17545819fc8362c30b4be76d84c6c715485a4239be6`
+-	Image ID: `sha256:7e45f2508fff21f52550646ab7646025979994ef034f38dbc54d33f29d29b49f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b92121cb1e38a8e12bf66d0ec3f5f24f59034c36ed6f68ad75112df96cc226d`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:56356c2e8ef03e01db9fc75334af166e5f267c8bf8303c6e932f6487af9c92a3`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f431dedabe87f97e6056b583799d8da4beaa665c9a3adc504f373a9efeaeca2e`  
-		Last Modified: Thu, 05 Nov 2026 21:20:02 GMT  
-		Size: 23.2 KB (23250 bytes)  
+	-	`sha256:c5e6c6bce564f7c5ae7b40d18a87a4d20548ad23858a28a2848d2693144d1bc2`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 21.6 KB (21610 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.2.53` - linux; riscv64
@@ -13621,18 +15533,22 @@ $ docker pull bash@sha256:5f1754e30ece3c6e598dcb7b8bdabe7bd5b51105e8423648c5b00b
 ## `bash:4.2.53-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:5beca1286b2cc5ecd639c52175ca3b3a17b9b08a0bba5aef42c3f52b32e21c27
+$ docker pull bash@sha256:176c87f685362900ee3738d4e31bd7470af43babe5cfce7fb8a3f683b3372119
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -13779,6 +15695,80 @@ $ docker pull bash@sha256:33de85a15e7522e4c04e246f2d17b16e41c3132a3b18085f491d7c
 	-	`sha256:261c7e810187e706a38eef31e2a91d90fe58a7e305852c9db1124b3bc6fd02b4`  
 		Last Modified: Tue, 08 Dec 2026 22:12:02 GMT  
 		Size: 21.4 KB (21431 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.2.53-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:09a6bbf5ca5f3ea376c74a80c91396d608c565d091650878debe4ba3eb93f2bc
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.1 MB (5057696 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1c7b3f51eccd08efc06f7b5918b32c7fa6bb366af83c36c2ade41aa26b38ee46`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENV _BASH_VERSION=4.2.53
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENV _BASH_BASELINE=4.2.53
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENV _BASH_BASELINE_PATCH=53
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENV _BASH_LATEST_PATCH=53
+# Tue, 08 Dec 2026 22:17:06 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:17:06 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:17:06 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:17:06 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:95ef503f0a63f31234f90d8fbaec9f157da712d2e8d20145f93e80438f3ed9e9`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 1.8 MB (1771843 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b45902d2856d38506f5b76e1718510dcf54dca84b5c56d132ab275e309935eb9`  
+		Last Modified: Tue, 08 Dec 2026 22:17:11 GMT  
+		Size: 336.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.2.53-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:f89efa0253ba0183d0bf32c269cff6f6f7e271cbbd7daae3778ca2df6808b500
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.9 KB (138900 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e41419fc463e7bd1a2b4e4659088c7d26cfbb27d6cf1d9931f21f42e69c0f21d`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:c92e2e5b36f5453e56658ceae96ce2eb691c65a215cd8353f7fc0e23b39d95ce`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ac40efebfd3ba5a5298b1d7391baa52a62ed8a63864434d7fb138169e145cb6a`  
+		Last Modified: Tue, 08 Dec 2026 22:17:12 GMT  
+		Size: 21.6 KB (21645 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.2.53-alpine3.25` - linux; arm64 variant v8
@@ -13929,6 +15919,80 @@ $ docker pull bash@sha256:6a0b11c0d143da85b33981af521fa39b3f63968c12789f9a48e2d0
 		Size: 21.5 KB (21534 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.2.53-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:8a1f140c5053edd70134bcd238fd8258cc76efc0fa4e7f46bd5cb6d1f584451c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.8 MB (5822378 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:45930301df5ade587634c9187321d39fad68c44c6798bf083f12754fc5e528c7`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENV _BASH_VERSION=4.2.53
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENV _BASH_BASELINE=4.2.53
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENV _BASH_BASELINE_PATCH=53
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENV _BASH_LATEST_PATCH=53
+# Tue, 08 Dec 2026 22:29:31 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:29:31 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:29:31 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:29:31 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1de63895c6bb3a7d39a66f5337f766521ae61ee602cb1b5f82e1ffd3cc073b55`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 2.0 MB (1984821 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:e9945822144bf41a12fbbdf59f79f7e73a77bce0330dd01955eaff985fdd50f5`  
+		Last Modified: Tue, 08 Dec 2026 22:29:48 GMT  
+		Size: 340.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.2.53-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:ed33bfccbe0f0de534208483dd122aefd9aaf7584827a82c9deb76f3d9f744a2
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.9 KB (138862 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:7e45f2508fff21f52550646ab7646025979994ef034f38dbc54d33f29d29b49f`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:56356c2e8ef03e01db9fc75334af166e5f267c8bf8303c6e932f6487af9c92a3`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c5e6c6bce564f7c5ae7b40d18a87a4d20548ad23858a28a2848d2693144d1bc2`  
+		Last Modified: Tue, 08 Dec 2026 22:29:49 GMT  
+		Size: 21.6 KB (21610 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.2.53-alpine3.25` - linux; s390x
 
 ```console
@@ -14006,7 +16070,7 @@ $ docker pull bash@sha256:5f1754e30ece3c6e598dcb7b8bdabe7bd5b51105e8423648c5b00b
 ## `bash:4.3`
 
 ```console
-$ docker pull bash@sha256:ceab9ee3f64fec2b9be917fe32534e9d1a1e245555116e1f09b3948b1f095e40
+$ docker pull bash@sha256:9f7786c4da7f807cb6ea53bc0466260cf6e063bbde6ecf3e01b71dcfcecbbdfc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14175,81 +16239,75 @@ $ docker pull bash@sha256:a0375962e59a2df4af295f14a20e743208e6181f103a6b8f11f685
 ### `bash:4.3` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:09beba13b8b9d6270daaf93406068b5318bcf64ae6461d3bbda54eae933f3cc7
+$ docker pull bash@sha256:9a644fed0829fcae54d4d24d8821d9cdf6b0ef24b164cb39347f9a589894f330
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4095806 bytes)**  
+-	Total Size: **5.3 MB (5313742 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4351f4b00456b43d2370f1e5e56f3f46a418eb757fff59e9cbe7719650bed46`
+-	Image ID: `sha256:751a43a61070ba0f7f70da81ecd5b5cc096f33b4b0c4cae9a106a98dc040b7c4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENV _BASH_VERSION=4.3.48
-# Thu, 05 Nov 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENV _BASH_BASELINE=4.3.30
-# Thu, 05 Nov 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENV _BASH_BASELINE_PATCH=30
-# Thu, 05 Nov 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENV _BASH_LATEST_PATCH=48
-# Thu, 05 Nov 2026 18:14:41 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:15:35 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:15:35 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:38 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:15:35 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:15:35 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd829910e279137fd37a149ce102174c06cc72c832f7ecd45b00eb7d11a9723`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 1.6 KB (1568 bytes)  
+	-	`sha256:8f6265927fc8b66e3f241d34c70eb150226b974a8a0eeded0aa2a4872255b1c4`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 2.0 MB (2027887 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a1102519c9eb1612323d13cc1ffbb48c0da8d620465067edd74448162552e5a0`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 878.4 KB (878435 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96af99b0ba1f5609315c95d7cb50ae466de76bdd87ee2df1b383d752f7b5d301`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 334.0 B  
+	-	`sha256:dea4bfa4a47639123b8d72718896fc5667539e21c7f3247742e3dfb04dae5381`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 338.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.3` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:87d435eb8a1645e31d3e78430aa96b4f2cb48dd57bca13183f6b75a780416a1c
+$ docker pull bash@sha256:7e1bc74c4580d5e320757af82094da7b5b73d791a5a9222854aad38cc194e897
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.7 KB (141718 bytes)**  
+-	Total Size: **138.9 KB (138901 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3b9f253a479cc12d49eff20738bf5b21dee07f65d47679d9eaf6e174c2cad76`
+-	Image ID: `sha256:99e5c27bd8a36134e36fd3836026fe68ffa9944c4631688d9d5598ecb3c5b877`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:de2e42d4faed925a52cb5e7fcc522b53dce8a5373aaf886a1a28b53c791d3b94`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:0ad42f0879a7c17a0a9229fdc5c20accf044ab3e7bb1145be0dbf1083f3eecd9`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:becfc3eafc28a2f98096bb25c545ebb0a1a63d637cb3db6fc83a60a9e1c1b1c4`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 23.3 KB (23286 bytes)  
+	-	`sha256:b40fcb28ca6f6d4769c0416da6cdc4c93f3cd4e0314c534fc896d3e087fb564b`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 21.6 KB (21646 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.3` - linux; arm64 variant v8
@@ -14403,81 +16461,75 @@ $ docker pull bash@sha256:46637bc0b6676214d5cfd9f206e2d2b27a93480565810c0b6350e2
 ### `bash:4.3` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:a5fd05dc73b6622fafc8a26d9e1eaf36a01025606ecae56fa32a1f7bb66c0688
+$ docker pull bash@sha256:d5ab7a803339940d20963955b92eec428788873ee6cc7bd261ba424ea73987e9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4651873 bytes)**  
+-	Total Size: **6.1 MB (6096698 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eb2a346c48a5e742d1a59a1f7ef2630afcb68419029503ae7b7c78bc8bf276ca`
+-	Image ID: `sha256:79098d55170d33ca3bd6f336b66b90a1bcba9f7cc0b97deace480587b9c81b5b`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENV _BASH_VERSION=4.3.48
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENV _BASH_BASELINE=4.3.30
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENV _BASH_BASELINE_PATCH=30
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENV _BASH_LATEST_PATCH=48
-# Thu, 05 Nov 2026 21:18:49 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:19:54 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:19:55 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:19:55 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:19:55 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2cf410de407fe9948b090621c035728f348fe4f8b27ab7fb5ceeb4a3c83e7b5a`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 1.6 KB (1571 bytes)  
+	-	`sha256:d0713890576adbfaaee8113fbf357f763b8cac55daa37663e5923050933be96f`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 2.3 MB (2259144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5664b17f869920d0ac0b6595ed2c6e39080ac21441af290452fb45ca63ef75d1`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 924.5 KB (924450 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad5ccb2207620939deb331f5153d0c2b163fdcf4d8593281ccaeb89dac362f05`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 338.0 B  
+	-	`sha256:cc02ba25db1be01e777a4a42a9c4db7ded1638ce83170f5daaa80080f7535b89`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 337.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.3` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:da31b7beaa235a6c5f62274343f21ad3433bb0caa1ae26871322efbccef56953
+$ docker pull bash@sha256:fd3290efd9e56c20ec257536ad5ff8d1c8b0dc80897f657c720d399621cb360e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **139.7 KB (139729 bytes)**  
+-	Total Size: **138.9 KB (138862 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c08f835589c77d10b128bd5129dbccfae3fcc2be939d507d1b1863c1113602cd`
+-	Image ID: `sha256:c3f4c3ad4b0fadcb21dbe9ca16cebb3db32014da0b63f9b8d44e3b78c3067bd3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:75af68b0846b66fba0ec095783764d11ee0a265f36cc5a248b5fa095fdcd788f`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:79dd3f4a78579693f2af73b8f5f448607bb768766e339bbcf9cef18d9e658dab`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b86deb352ebf4527f2b7ef08153d38c02a6820912690168b3b5ad428a7793a95`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 23.2 KB (23250 bytes)  
+	-	`sha256:6bccd784ffafcd45e8921bba6b2a7f1d9724d511ac3f9a0227e171cb9fc3d453`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 21.6 KB (21610 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.3` - linux; riscv64
@@ -14637,18 +16689,22 @@ $ docker pull bash@sha256:100754973de067d23c5ba48a340c5d4e34b2ca504e2e41202ff586
 ## `bash:4.3-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:d9fa91e01c02023ed4f88d65831c4e3ffa771979a91264621c407150cfd3d3e7
+$ docker pull bash@sha256:b3510e6f06391b542ed97aabae29991606d8a2d4b8a3bcf55e69e39982537fbe
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -14795,6 +16851,80 @@ $ docker pull bash@sha256:a0375962e59a2df4af295f14a20e743208e6181f103a6b8f11f685
 	-	`sha256:e51a8d609f376b881d2ae203ed02f46d468ed34acba39e95a9460a357332098e`  
 		Last Modified: Tue, 08 Dec 2026 22:12:02 GMT  
 		Size: 21.4 KB (21431 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.3-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:9a644fed0829fcae54d4d24d8821d9cdf6b0ef24b164cb39347f9a589894f330
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.3 MB (5313742 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:751a43a61070ba0f7f70da81ecd5b5cc096f33b4b0c4cae9a106a98dc040b7c4`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENV _BASH_VERSION=4.3.48
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENV _BASH_BASELINE=4.3.30
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENV _BASH_BASELINE_PATCH=30
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENV _BASH_LATEST_PATCH=48
+# Tue, 08 Dec 2026 22:16:38 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:38 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:16:38 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8f6265927fc8b66e3f241d34c70eb150226b974a8a0eeded0aa2a4872255b1c4`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 2.0 MB (2027887 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dea4bfa4a47639123b8d72718896fc5667539e21c7f3247742e3dfb04dae5381`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 338.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.3-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:7e1bc74c4580d5e320757af82094da7b5b73d791a5a9222854aad38cc194e897
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.9 KB (138901 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:99e5c27bd8a36134e36fd3836026fe68ffa9944c4631688d9d5598ecb3c5b877`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0ad42f0879a7c17a0a9229fdc5c20accf044ab3e7bb1145be0dbf1083f3eecd9`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b40fcb28ca6f6d4769c0416da6cdc4c93f3cd4e0314c534fc896d3e087fb564b`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 21.6 KB (21646 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.3-alpine3.25` - linux; arm64 variant v8
@@ -14945,6 +17075,80 @@ $ docker pull bash@sha256:46637bc0b6676214d5cfd9f206e2d2b27a93480565810c0b6350e2
 		Size: 21.5 KB (21534 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.3-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:d5ab7a803339940d20963955b92eec428788873ee6cc7bd261ba424ea73987e9
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.1 MB (6096698 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:79098d55170d33ca3bd6f336b66b90a1bcba9f7cc0b97deace480587b9c81b5b`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENV _BASH_VERSION=4.3.48
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENV _BASH_BASELINE=4.3.30
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENV _BASH_BASELINE_PATCH=30
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENV _BASH_LATEST_PATCH=48
+# Tue, 08 Dec 2026 22:28:11 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:11 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:28:11 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d0713890576adbfaaee8113fbf357f763b8cac55daa37663e5923050933be96f`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 2.3 MB (2259144 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cc02ba25db1be01e777a4a42a9c4db7ded1638ce83170f5daaa80080f7535b89`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 337.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.3-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:fd3290efd9e56c20ec257536ad5ff8d1c8b0dc80897f657c720d399621cb360e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.9 KB (138862 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:c3f4c3ad4b0fadcb21dbe9ca16cebb3db32014da0b63f9b8d44e3b78c3067bd3`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:79dd3f4a78579693f2af73b8f5f448607bb768766e339bbcf9cef18d9e658dab`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:6bccd784ffafcd45e8921bba6b2a7f1d9724d511ac3f9a0227e171cb9fc3d453`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 21.6 KB (21610 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.3-alpine3.25` - linux; s390x
 
 ```console
@@ -15022,7 +17226,7 @@ $ docker pull bash@sha256:100754973de067d23c5ba48a340c5d4e34b2ca504e2e41202ff586
 ## `bash:4.3.48`
 
 ```console
-$ docker pull bash@sha256:ceab9ee3f64fec2b9be917fe32534e9d1a1e245555116e1f09b3948b1f095e40
+$ docker pull bash@sha256:9f7786c4da7f807cb6ea53bc0466260cf6e063bbde6ecf3e01b71dcfcecbbdfc
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15191,81 +17395,75 @@ $ docker pull bash@sha256:a0375962e59a2df4af295f14a20e743208e6181f103a6b8f11f685
 ### `bash:4.3.48` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:09beba13b8b9d6270daaf93406068b5318bcf64ae6461d3bbda54eae933f3cc7
+$ docker pull bash@sha256:9a644fed0829fcae54d4d24d8821d9cdf6b0ef24b164cb39347f9a589894f330
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4095806 bytes)**  
+-	Total Size: **5.3 MB (5313742 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4351f4b00456b43d2370f1e5e56f3f46a418eb757fff59e9cbe7719650bed46`
+-	Image ID: `sha256:751a43a61070ba0f7f70da81ecd5b5cc096f33b4b0c4cae9a106a98dc040b7c4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENV _BASH_VERSION=4.3.48
-# Thu, 05 Nov 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENV _BASH_BASELINE=4.3.30
-# Thu, 05 Nov 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENV _BASH_BASELINE_PATCH=30
-# Thu, 05 Nov 2026 18:14:41 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENV _BASH_LATEST_PATCH=48
-# Thu, 05 Nov 2026 18:14:41 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:15:35 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:15:35 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:38 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:15:35 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:15:35 GMT
+# Tue, 08 Dec 2026 22:16:38 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd829910e279137fd37a149ce102174c06cc72c832f7ecd45b00eb7d11a9723`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 1.6 KB (1568 bytes)  
+	-	`sha256:8f6265927fc8b66e3f241d34c70eb150226b974a8a0eeded0aa2a4872255b1c4`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 2.0 MB (2027887 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a1102519c9eb1612323d13cc1ffbb48c0da8d620465067edd74448162552e5a0`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 878.4 KB (878435 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96af99b0ba1f5609315c95d7cb50ae466de76bdd87ee2df1b383d752f7b5d301`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 334.0 B  
+	-	`sha256:dea4bfa4a47639123b8d72718896fc5667539e21c7f3247742e3dfb04dae5381`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 338.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.3.48` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:87d435eb8a1645e31d3e78430aa96b4f2cb48dd57bca13183f6b75a780416a1c
+$ docker pull bash@sha256:7e1bc74c4580d5e320757af82094da7b5b73d791a5a9222854aad38cc194e897
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **141.7 KB (141718 bytes)**  
+-	Total Size: **138.9 KB (138901 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3b9f253a479cc12d49eff20738bf5b21dee07f65d47679d9eaf6e174c2cad76`
+-	Image ID: `sha256:99e5c27bd8a36134e36fd3836026fe68ffa9944c4631688d9d5598ecb3c5b877`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:de2e42d4faed925a52cb5e7fcc522b53dce8a5373aaf886a1a28b53c791d3b94`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:0ad42f0879a7c17a0a9229fdc5c20accf044ab3e7bb1145be0dbf1083f3eecd9`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:becfc3eafc28a2f98096bb25c545ebb0a1a63d637cb3db6fc83a60a9e1c1b1c4`  
-		Last Modified: Thu, 05 Nov 2026 18:15:40 GMT  
-		Size: 23.3 KB (23286 bytes)  
+	-	`sha256:b40fcb28ca6f6d4769c0416da6cdc4c93f3cd4e0314c534fc896d3e087fb564b`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 21.6 KB (21646 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.3.48` - linux; arm64 variant v8
@@ -15419,81 +17617,75 @@ $ docker pull bash@sha256:46637bc0b6676214d5cfd9f206e2d2b27a93480565810c0b6350e2
 ### `bash:4.3.48` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:a5fd05dc73b6622fafc8a26d9e1eaf36a01025606ecae56fa32a1f7bb66c0688
+$ docker pull bash@sha256:d5ab7a803339940d20963955b92eec428788873ee6cc7bd261ba424ea73987e9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4651873 bytes)**  
+-	Total Size: **6.1 MB (6096698 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eb2a346c48a5e742d1a59a1f7ef2630afcb68419029503ae7b7c78bc8bf276ca`
+-	Image ID: `sha256:79098d55170d33ca3bd6f336b66b90a1bcba9f7cc0b97deace480587b9c81b5b`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENV _BASH_VERSION=4.3.48
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENV _BASH_BASELINE=4.3.30
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENV _BASH_BASELINE_PATCH=30
-# Thu, 05 Nov 2026 21:18:49 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENV _BASH_LATEST_PATCH=48
-# Thu, 05 Nov 2026 21:18:49 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:19:54 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:19:55 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:19:55 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:19:55 GMT
+# Tue, 08 Dec 2026 22:28:11 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2cf410de407fe9948b090621c035728f348fe4f8b27ab7fb5ceeb4a3c83e7b5a`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 1.6 KB (1571 bytes)  
+	-	`sha256:d0713890576adbfaaee8113fbf357f763b8cac55daa37663e5923050933be96f`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 2.3 MB (2259144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5664b17f869920d0ac0b6595ed2c6e39080ac21441af290452fb45ca63ef75d1`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 924.5 KB (924450 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad5ccb2207620939deb331f5153d0c2b163fdcf4d8593281ccaeb89dac362f05`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 338.0 B  
+	-	`sha256:cc02ba25db1be01e777a4a42a9c4db7ded1638ce83170f5daaa80080f7535b89`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 337.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.3.48` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:da31b7beaa235a6c5f62274343f21ad3433bb0caa1ae26871322efbccef56953
+$ docker pull bash@sha256:fd3290efd9e56c20ec257536ad5ff8d1c8b0dc80897f657c720d399621cb360e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **139.7 KB (139729 bytes)**  
+-	Total Size: **138.9 KB (138862 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c08f835589c77d10b128bd5129dbccfae3fcc2be939d507d1b1863c1113602cd`
+-	Image ID: `sha256:c3f4c3ad4b0fadcb21dbe9ca16cebb3db32014da0b63f9b8d44e3b78c3067bd3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:75af68b0846b66fba0ec095783764d11ee0a265f36cc5a248b5fa095fdcd788f`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:79dd3f4a78579693f2af73b8f5f448607bb768766e339bbcf9cef18d9e658dab`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b86deb352ebf4527f2b7ef08153d38c02a6820912690168b3b5ad428a7793a95`  
-		Last Modified: Thu, 05 Nov 2026 21:20:06 GMT  
-		Size: 23.2 KB (23250 bytes)  
+	-	`sha256:6bccd784ffafcd45e8921bba6b2a7f1d9724d511ac3f9a0227e171cb9fc3d453`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 21.6 KB (21610 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.3.48` - linux; riscv64
@@ -15653,18 +17845,22 @@ $ docker pull bash@sha256:100754973de067d23c5ba48a340c5d4e34b2ca504e2e41202ff586
 ## `bash:4.3.48-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:d9fa91e01c02023ed4f88d65831c4e3ffa771979a91264621c407150cfd3d3e7
+$ docker pull bash@sha256:b3510e6f06391b542ed97aabae29991606d8a2d4b8a3bcf55e69e39982537fbe
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -15811,6 +18007,80 @@ $ docker pull bash@sha256:a0375962e59a2df4af295f14a20e743208e6181f103a6b8f11f685
 	-	`sha256:e51a8d609f376b881d2ae203ed02f46d468ed34acba39e95a9460a357332098e`  
 		Last Modified: Tue, 08 Dec 2026 22:12:02 GMT  
 		Size: 21.4 KB (21431 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.3.48-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:9a644fed0829fcae54d4d24d8821d9cdf6b0ef24b164cb39347f9a589894f330
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.3 MB (5313742 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:751a43a61070ba0f7f70da81ecd5b5cc096f33b4b0c4cae9a106a98dc040b7c4`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENV _BASH_VERSION=4.3.48
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENV _BASH_BASELINE=4.3.30
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENV _BASH_BASELINE_PATCH=30
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENV _BASH_LATEST_PATCH=48
+# Tue, 08 Dec 2026 22:16:38 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:38 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:16:38 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:16:38 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8f6265927fc8b66e3f241d34c70eb150226b974a8a0eeded0aa2a4872255b1c4`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 2.0 MB (2027887 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dea4bfa4a47639123b8d72718896fc5667539e21c7f3247742e3dfb04dae5381`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 338.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.3.48-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:7e1bc74c4580d5e320757af82094da7b5b73d791a5a9222854aad38cc194e897
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.9 KB (138901 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:99e5c27bd8a36134e36fd3836026fe68ffa9944c4631688d9d5598ecb3c5b877`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0ad42f0879a7c17a0a9229fdc5c20accf044ab3e7bb1145be0dbf1083f3eecd9`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:b40fcb28ca6f6d4769c0416da6cdc4c93f3cd4e0314c534fc896d3e087fb564b`  
+		Last Modified: Tue, 08 Dec 2026 22:16:43 GMT  
+		Size: 21.6 KB (21646 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.3.48-alpine3.25` - linux; arm64 variant v8
@@ -15961,6 +18231,80 @@ $ docker pull bash@sha256:46637bc0b6676214d5cfd9f206e2d2b27a93480565810c0b6350e2
 		Size: 21.5 KB (21534 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.3.48-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:d5ab7a803339940d20963955b92eec428788873ee6cc7bd261ba424ea73987e9
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.1 MB (6096698 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:79098d55170d33ca3bd6f336b66b90a1bcba9f7cc0b97deace480587b9c81b5b`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENV _BASH_VERSION=4.3.48
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENV _BASH_BASELINE=4.3.30
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENV _BASH_BASELINE_PATCH=30
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENV _BASH_LATEST_PATCH=48
+# Tue, 08 Dec 2026 22:28:11 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:11 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:28:11 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:28:11 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d0713890576adbfaaee8113fbf357f763b8cac55daa37663e5923050933be96f`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 2.3 MB (2259144 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cc02ba25db1be01e777a4a42a9c4db7ded1638ce83170f5daaa80080f7535b89`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 337.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.3.48-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:fd3290efd9e56c20ec257536ad5ff8d1c8b0dc80897f657c720d399621cb360e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **138.9 KB (138862 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:c3f4c3ad4b0fadcb21dbe9ca16cebb3db32014da0b63f9b8d44e3b78c3067bd3`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:79dd3f4a78579693f2af73b8f5f448607bb768766e339bbcf9cef18d9e658dab`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:6bccd784ffafcd45e8921bba6b2a7f1d9724d511ac3f9a0227e171cb9fc3d453`  
+		Last Modified: Tue, 08 Dec 2026 22:28:20 GMT  
+		Size: 21.6 KB (21610 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.3.48-alpine3.25` - linux; s390x
 
 ```console
@@ -16038,7 +18382,7 @@ $ docker pull bash@sha256:100754973de067d23c5ba48a340c5d4e34b2ca504e2e41202ff586
 ## `bash:4.4`
 
 ```console
-$ docker pull bash@sha256:fd93b376033bee427d0b3956c679ac2b4a4e1e470d0229caea3be3aed63b68e4
+$ docker pull bash@sha256:20e6e30b43a7d924ecacc79e5e3519a7dc53985b83e36d887bf01c7cebb8fe59
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16207,81 +18551,75 @@ $ docker pull bash@sha256:f4c265e8a0e8ccb9148600a22ae61472cd4d4c0792fbc5e6f6b0fe
 ### `bash:4.4` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:c9f6ea3d5fabcd211c77e7fb248883ca1624e15c2a284e97556eafdc09ebf6d6
+$ docker pull bash@sha256:01101fcab7a19d462fc68bdcb5f1205b2c6b9c4edd2a15af8cb278d70ffcbd06
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4249530 bytes)**  
+-	Total Size: **5.6 MB (5578264 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e44d0716ce92cdf35832802460afea8adff7cf6726d5573d35c88694069984d5`
+-	Image ID: `sha256:8e735553417653bd09a679b7b887ddd8fb055667714e6a532c91dbcf3b07869e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_VERSION=4.4.23
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_BASELINE=4.4.18
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_BASELINE_PATCH=18
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 18:13:52 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:14:31 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:14:31 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:14:31 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:14:31 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:45a483297bc4f6f3632206c3c9eccd054f57ceaecaf57613c3d26f661da2dc36`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 596.0 B  
+	-	`sha256:66319c0f51eff02e2ecbf67c93f60714b14e2ed10ff3626407976883ec34f0df`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 2.3 MB (2292417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71a42cc9057789199286a3f3fadd0b2f123735eedd2efd7a75e0cd02d3063efa`  
-		Last Modified: Thu, 05 Nov 2026 18:14:36 GMT  
-		Size: 1.0 MB (1033128 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08e9341e94d2a402c758bd334605160f807ead6b70ce906c4547c640b3de5c4a`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 337.0 B  
+	-	`sha256:5006101f8491e515d33e77edada93731588798427716a20b215c90a14872dc71`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 330.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.4` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:96d3c3094e9373b2a88c5b3e22763c854b22e364e70725fdba95ce642b7a4c34
+$ docker pull bash@sha256:a35297e23eb136cc1aef5c06680e9759f88bfdf80b7fe9c74f9cf41b30cac8f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.9 KB (142929 bytes)**  
+-	Total Size: **140.1 KB (140112 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a04cf2b784d4ee8533bd2fc1843eb926382f43a09d1537d1aca00855aff2433`
+-	Image ID: `sha256:1e197e2386b3e3bcd5a0a058a99cd66004c55c740843a1079b10027da0ff4e0c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89fff29da3127e1a9e8e43bb97a8d925a25ad6402bba2d9b65365721319b1dc8`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 119.0 KB (119038 bytes)  
+	-	`sha256:92350001d0e906725ea2ef1139b9ae70d1f5f71f19e25f10bc7cd8ab3f63381d`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 117.9 KB (117861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62852bc805c3cd6690b48f258b90e4987bec5786fe48cc85412379abb2cf6a8e`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 23.9 KB (23891 bytes)  
+	-	`sha256:ace0d7ab44aaacf1b4ce2676b86701ce253317a402cb04cd75fc6acc82b3ef60`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 22.3 KB (22251 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.4` - linux; arm64 variant v8
@@ -16435,81 +18773,75 @@ $ docker pull bash@sha256:69a883980e187fc94a3ba21a498cf83492035e4ff4a1e8f7281e74
 ### `bash:4.4` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:bb71bba2165ae49a75fa9f21fa121f833dd06ecb5e55cc2625f42775e96e71ef
+$ docker pull bash@sha256:eb9b93de5062cf8671622f596e06e7cc50532f2a72d9bc71e0ac843fd548dea4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.9 MB (4861861 bytes)**  
+-	Total Size: **6.4 MB (6437162 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5d701e094af5e612b9572ec4e2f6acbfcd2d25e22e8d279730da2921e0e98955`
+-	Image ID: `sha256:ee4b47e917bdcb1e4455d8801cd9fcf5dc814409b28acdc9f89050e8494e27e7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_VERSION=4.4.23
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_BASELINE=4.4.18
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_BASELINE_PATCH=18
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 21:16:38 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:17:43 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:17:44 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:08 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:17:44 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:17:44 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b9978974f64ecb77e4f175f0ba66b59f4d8afba354067aaf3012f40f2dce1e8`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 595.0 B  
+	-	`sha256:3aa662e319611b93ebcac060575dd48af1e311d15fa5e8bdcceebe8507d4fbe8`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 2.6 MB (2599610 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1f4ecab407022858ff1ad145d53f025f71e57a71c7069c1faf127bea8102684`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 1.1 MB (1135413 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e7e9933e6d08f7a03c10b9da4ef2cc0505700089b7049c4b8c0ce7eab4f62034`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 339.0 B  
+	-	`sha256:2249b298368fc24ecc08d0e2b47c55d638d51e455f06c491effa55b9f0449c46`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 335.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.4` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:12225a9e2e66ed0e52710d63fba437ee5639e6a2b62739f240a5181fbdf11646
+$ docker pull bash@sha256:db5131fa4f5285c9076be71098af39f157ef3f4ce4de694b29d55bbecf385b7c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **140.9 KB (140932 bytes)**  
+-	Total Size: **140.1 KB (140066 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8682490edd46766ecc76680ee5a373a61635f90a48454b8f11d11f1bd547adb`
+-	Image ID: `sha256:834f8060d50aad6e1f741089da647063d6ac2ec907500e9da86810f52a349496`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d54bf4b5bdf2e0e811542d057a500185842d0a1cea7a7ee89b243d04642ab21`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 117.1 KB (117081 bytes)  
+	-	`sha256:0b9b1dd6ba16a4d7846cb3df576aae13ba623f6e9eb93b538d5795de71b595f1`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 117.9 KB (117854 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:91fd8afbf5e0405811a84bba4d98224fe2c4ebea89def208b4847645c04a66f9`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 23.9 KB (23851 bytes)  
+	-	`sha256:0c296523c88b2f224905d976e71a8765bfedec9f13c2e1fbc8f7fd7947b357fd`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 22.2 KB (22212 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.4` - linux; riscv64
@@ -16669,18 +19001,22 @@ $ docker pull bash@sha256:491f2a3260a9e11dff4108a1b7740845301101fc6907e6211e0b93
 ## `bash:4.4-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:a775515546f957659942a3e81c2b8bedc7b576ac106d0ae89fc1dae4c639fe54
+$ docker pull bash@sha256:1b7d6b249706bb720758ad3cb27163e27673af83dad55e13bb638bb5f253b49e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -16827,6 +19163,80 @@ $ docker pull bash@sha256:f4c265e8a0e8ccb9148600a22ae61472cd4d4c0792fbc5e6f6b0fe
 	-	`sha256:d0c7e3bddd3ba9ba11f6fb2070724638b5aafcbd97db31e4664195c1a67577e2`  
 		Last Modified: Tue, 08 Dec 2026 22:11:57 GMT  
 		Size: 22.0 KB (22037 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.4-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:01101fcab7a19d462fc68bdcb5f1205b2c6b9c4edd2a15af8cb278d70ffcbd06
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.6 MB (5578264 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8e735553417653bd09a679b7b887ddd8fb055667714e6a532c91dbcf3b07869e`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_VERSION=4.4.23
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_BASELINE=4.4.18
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_BASELINE_PATCH=18
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:16:27 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:27 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:16:27 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:66319c0f51eff02e2ecbf67c93f60714b14e2ed10ff3626407976883ec34f0df`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 2.3 MB (2292417 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5006101f8491e515d33e77edada93731588798427716a20b215c90a14872dc71`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 330.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.4-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:a35297e23eb136cc1aef5c06680e9759f88bfdf80b7fe9c74f9cf41b30cac8f7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.1 KB (140112 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1e197e2386b3e3bcd5a0a058a99cd66004c55c740843a1079b10027da0ff4e0c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:92350001d0e906725ea2ef1139b9ae70d1f5f71f19e25f10bc7cd8ab3f63381d`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 117.9 KB (117861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ace0d7ab44aaacf1b4ce2676b86701ce253317a402cb04cd75fc6acc82b3ef60`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 22.3 KB (22251 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.4-alpine3.25` - linux; arm64 variant v8
@@ -16977,6 +19387,80 @@ $ docker pull bash@sha256:69a883980e187fc94a3ba21a498cf83492035e4ff4a1e8f7281e74
 		Size: 22.1 KB (22114 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.4-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:eb9b93de5062cf8671622f596e06e7cc50532f2a72d9bc71e0ac843fd548dea4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.4 MB (6437162 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ee4b47e917bdcb1e4455d8801cd9fcf5dc814409b28acdc9f89050e8494e27e7`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_VERSION=4.4.23
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_BASELINE=4.4.18
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_BASELINE_PATCH=18
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:28:08 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:08 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:28:08 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3aa662e319611b93ebcac060575dd48af1e311d15fa5e8bdcceebe8507d4fbe8`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 2.6 MB (2599610 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2249b298368fc24ecc08d0e2b47c55d638d51e455f06c491effa55b9f0449c46`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 335.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.4-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:db5131fa4f5285c9076be71098af39f157ef3f4ce4de694b29d55bbecf385b7c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.1 KB (140066 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:834f8060d50aad6e1f741089da647063d6ac2ec907500e9da86810f52a349496`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0b9b1dd6ba16a4d7846cb3df576aae13ba623f6e9eb93b538d5795de71b595f1`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 117.9 KB (117854 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:0c296523c88b2f224905d976e71a8765bfedec9f13c2e1fbc8f7fd7947b357fd`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 22.2 KB (22212 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.4-alpine3.25` - linux; s390x
 
 ```console
@@ -17054,7 +19538,7 @@ $ docker pull bash@sha256:491f2a3260a9e11dff4108a1b7740845301101fc6907e6211e0b93
 ## `bash:4.4.23`
 
 ```console
-$ docker pull bash@sha256:fd93b376033bee427d0b3956c679ac2b4a4e1e470d0229caea3be3aed63b68e4
+$ docker pull bash@sha256:20e6e30b43a7d924ecacc79e5e3519a7dc53985b83e36d887bf01c7cebb8fe59
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17223,81 +19707,75 @@ $ docker pull bash@sha256:f4c265e8a0e8ccb9148600a22ae61472cd4d4c0792fbc5e6f6b0fe
 ### `bash:4.4.23` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:c9f6ea3d5fabcd211c77e7fb248883ca1624e15c2a284e97556eafdc09ebf6d6
+$ docker pull bash@sha256:01101fcab7a19d462fc68bdcb5f1205b2c6b9c4edd2a15af8cb278d70ffcbd06
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4249530 bytes)**  
+-	Total Size: **5.6 MB (5578264 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e44d0716ce92cdf35832802460afea8adff7cf6726d5573d35c88694069984d5`
+-	Image ID: `sha256:8e735553417653bd09a679b7b887ddd8fb055667714e6a532c91dbcf3b07869e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_VERSION=4.4.23
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_BASELINE=4.4.18
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_BASELINE_PATCH=18
-# Thu, 05 Nov 2026 18:13:52 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 18:13:52 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:14:31 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:14:31 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:14:31 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:14:31 GMT
+# Tue, 08 Dec 2026 22:16:27 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:45a483297bc4f6f3632206c3c9eccd054f57ceaecaf57613c3d26f661da2dc36`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 596.0 B  
+	-	`sha256:66319c0f51eff02e2ecbf67c93f60714b14e2ed10ff3626407976883ec34f0df`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 2.3 MB (2292417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71a42cc9057789199286a3f3fadd0b2f123735eedd2efd7a75e0cd02d3063efa`  
-		Last Modified: Thu, 05 Nov 2026 18:14:36 GMT  
-		Size: 1.0 MB (1033128 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08e9341e94d2a402c758bd334605160f807ead6b70ce906c4547c640b3de5c4a`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 337.0 B  
+	-	`sha256:5006101f8491e515d33e77edada93731588798427716a20b215c90a14872dc71`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 330.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.4.23` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:96d3c3094e9373b2a88c5b3e22763c854b22e364e70725fdba95ce642b7a4c34
+$ docker pull bash@sha256:a35297e23eb136cc1aef5c06680e9759f88bfdf80b7fe9c74f9cf41b30cac8f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.9 KB (142929 bytes)**  
+-	Total Size: **140.1 KB (140112 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a04cf2b784d4ee8533bd2fc1843eb926382f43a09d1537d1aca00855aff2433`
+-	Image ID: `sha256:1e197e2386b3e3bcd5a0a058a99cd66004c55c740843a1079b10027da0ff4e0c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89fff29da3127e1a9e8e43bb97a8d925a25ad6402bba2d9b65365721319b1dc8`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 119.0 KB (119038 bytes)  
+	-	`sha256:92350001d0e906725ea2ef1139b9ae70d1f5f71f19e25f10bc7cd8ab3f63381d`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 117.9 KB (117861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62852bc805c3cd6690b48f258b90e4987bec5786fe48cc85412379abb2cf6a8e`  
-		Last Modified: Thu, 05 Nov 2026 18:14:35 GMT  
-		Size: 23.9 KB (23891 bytes)  
+	-	`sha256:ace0d7ab44aaacf1b4ce2676b86701ce253317a402cb04cd75fc6acc82b3ef60`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 22.3 KB (22251 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.4.23` - linux; arm64 variant v8
@@ -17451,81 +19929,75 @@ $ docker pull bash@sha256:69a883980e187fc94a3ba21a498cf83492035e4ff4a1e8f7281e74
 ### `bash:4.4.23` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:bb71bba2165ae49a75fa9f21fa121f833dd06ecb5e55cc2625f42775e96e71ef
+$ docker pull bash@sha256:eb9b93de5062cf8671622f596e06e7cc50532f2a72d9bc71e0ac843fd548dea4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.9 MB (4861861 bytes)**  
+-	Total Size: **6.4 MB (6437162 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5d701e094af5e612b9572ec4e2f6acbfcd2d25e22e8d279730da2921e0e98955`
+-	Image ID: `sha256:ee4b47e917bdcb1e4455d8801cd9fcf5dc814409b28acdc9f89050e8494e27e7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_VERSION=4.4.23
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_BASELINE=4.4.18
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_BASELINE_PATCH=18
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENV _BASH_LATEST_PATCH=23
-# Thu, 05 Nov 2026 21:16:38 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:17:43 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CFLAGS='-Wno-error=implicit-int -Wno-error=implicit-function-declaration'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:17:44 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:08 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:17:44 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:17:44 GMT
+# Tue, 08 Dec 2026 22:28:08 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b9978974f64ecb77e4f175f0ba66b59f4d8afba354067aaf3012f40f2dce1e8`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 595.0 B  
+	-	`sha256:3aa662e319611b93ebcac060575dd48af1e311d15fa5e8bdcceebe8507d4fbe8`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 2.6 MB (2599610 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1f4ecab407022858ff1ad145d53f025f71e57a71c7069c1faf127bea8102684`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 1.1 MB (1135413 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e7e9933e6d08f7a03c10b9da4ef2cc0505700089b7049c4b8c0ce7eab4f62034`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 339.0 B  
+	-	`sha256:2249b298368fc24ecc08d0e2b47c55d638d51e455f06c491effa55b9f0449c46`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 335.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:4.4.23` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:12225a9e2e66ed0e52710d63fba437ee5639e6a2b62739f240a5181fbdf11646
+$ docker pull bash@sha256:db5131fa4f5285c9076be71098af39f157ef3f4ce4de694b29d55bbecf385b7c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **140.9 KB (140932 bytes)**  
+-	Total Size: **140.1 KB (140066 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8682490edd46766ecc76680ee5a373a61635f90a48454b8f11d11f1bd547adb`
+-	Image ID: `sha256:834f8060d50aad6e1f741089da647063d6ac2ec907500e9da86810f52a349496`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d54bf4b5bdf2e0e811542d057a500185842d0a1cea7a7ee89b243d04642ab21`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 117.1 KB (117081 bytes)  
+	-	`sha256:0b9b1dd6ba16a4d7846cb3df576aae13ba623f6e9eb93b538d5795de71b595f1`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 117.9 KB (117854 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:91fd8afbf5e0405811a84bba4d98224fe2c4ebea89def208b4847645c04a66f9`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 23.9 KB (23851 bytes)  
+	-	`sha256:0c296523c88b2f224905d976e71a8765bfedec9f13c2e1fbc8f7fd7947b357fd`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 22.2 KB (22212 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.4.23` - linux; riscv64
@@ -17685,18 +20157,22 @@ $ docker pull bash@sha256:491f2a3260a9e11dff4108a1b7740845301101fc6907e6211e0b93
 ## `bash:4.4.23-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:a775515546f957659942a3e81c2b8bedc7b576ac106d0ae89fc1dae4c639fe54
+$ docker pull bash@sha256:1b7d6b249706bb720758ad3cb27163e27673af83dad55e13bb638bb5f253b49e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -17845,6 +20321,80 @@ $ docker pull bash@sha256:f4c265e8a0e8ccb9148600a22ae61472cd4d4c0792fbc5e6f6b0fe
 		Size: 22.0 KB (22037 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:4.4.23-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:01101fcab7a19d462fc68bdcb5f1205b2c6b9c4edd2a15af8cb278d70ffcbd06
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.6 MB (5578264 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8e735553417653bd09a679b7b887ddd8fb055667714e6a532c91dbcf3b07869e`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_VERSION=4.4.23
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_BASELINE=4.4.18
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_BASELINE_PATCH=18
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:16:27 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:27 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:16:27 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:16:27 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:66319c0f51eff02e2ecbf67c93f60714b14e2ed10ff3626407976883ec34f0df`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 2.3 MB (2292417 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5006101f8491e515d33e77edada93731588798427716a20b215c90a14872dc71`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 330.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.4.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:a35297e23eb136cc1aef5c06680e9759f88bfdf80b7fe9c74f9cf41b30cac8f7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.1 KB (140112 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1e197e2386b3e3bcd5a0a058a99cd66004c55c740843a1079b10027da0ff4e0c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:92350001d0e906725ea2ef1139b9ae70d1f5f71f19e25f10bc7cd8ab3f63381d`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 117.9 KB (117861 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:ace0d7ab44aaacf1b4ce2676b86701ce253317a402cb04cd75fc6acc82b3ef60`  
+		Last Modified: Tue, 08 Dec 2026 22:16:32 GMT  
+		Size: 22.3 KB (22251 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:4.4.23-alpine3.25` - linux; arm64 variant v8
 
 ```console
@@ -17991,6 +20541,80 @@ $ docker pull bash@sha256:69a883980e187fc94a3ba21a498cf83492035e4ff4a1e8f7281e74
 	-	`sha256:4e6fa929fa7693fcdda06545f1f8bb0a73b7cb240b0b6a4900e1bc43fb2a300b`  
 		Last Modified: Tue, 08 Dec 2026 22:10:10 GMT  
 		Size: 22.1 KB (22114 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:4.4.23-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:eb9b93de5062cf8671622f596e06e7cc50532f2a72d9bc71e0ac843fd548dea4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.4 MB (6437162 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ee4b47e917bdcb1e4455d8801cd9fcf5dc814409b28acdc9f89050e8494e27e7`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_VERSION=4.4.23
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_BASELINE=4.4.18
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_BASELINE_PATCH=18
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENV _BASH_LATEST_PATCH=23
+# Tue, 08 Dec 2026 22:28:08 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	for f in config.guess config.sub; do 		wget -T2 -O "support/$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb" || 			wget -O "support/$f" "https://github.com/tianon/mirror-gnu-config/raw/7d3d27baf8107b630586c962c057e22149653deb/$f"; 	done; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:28:08 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:28:08 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:28:08 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3aa662e319611b93ebcac060575dd48af1e311d15fa5e8bdcceebe8507d4fbe8`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 2.6 MB (2599610 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2249b298368fc24ecc08d0e2b47c55d638d51e455f06c491effa55b9f0449c46`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 335.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:4.4.23-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:db5131fa4f5285c9076be71098af39f157ef3f4ce4de694b29d55bbecf385b7c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **140.1 KB (140066 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:834f8060d50aad6e1f741089da647063d6ac2ec907500e9da86810f52a349496`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0b9b1dd6ba16a4d7846cb3df576aae13ba623f6e9eb93b538d5795de71b595f1`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 117.9 KB (117854 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:0c296523c88b2f224905d976e71a8765bfedec9f13c2e1fbc8f7fd7947b357fd`  
+		Last Modified: Tue, 08 Dec 2026 22:28:19 GMT  
+		Size: 22.2 KB (22212 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:4.4.23-alpine3.25` - linux; s390x
@@ -19264,7 +21888,7 @@ $ docker pull bash@sha256:b5e57102527b79f6a95df03ebbde5a0355ab41bf357592aae3a5aa
 ## `bash:5.0`
 
 ```console
-$ docker pull bash@sha256:e8258145ffa5f5303c52ec1a1ce670f9329266e08abcf7c10f1cb93e3981c686
+$ docker pull bash@sha256:5ab7373ea13dda871beeee2b5399e0e9f0df61a32c75fc30e3b86344fb8dcb6b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -19429,79 +22053,73 @@ $ docker pull bash@sha256:ca0b5bcf9ab46a9f243b144384c8dcf48049d085e5531c3c673067
 ### `bash:5.0` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:2e3137b5998aa324b31d439e57da23c4af9ad94f0c558fd8196c2add1c0d70ef
+$ docker pull bash@sha256:e910081d54d21abdc05854dc033b12a06eb57a744cd5fa5debde91c2c76e9f36
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5425176 bytes)**  
+-	Total Size: **5.7 MB (5693393 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bcda4c982507f462acba639387e8974adc9a61ebb082b3b466a8eb032191416f`
+-	Image ID: `sha256:cff09f19067d6f159b6ced7e088193eb6db9567332801878cf7631431f919067`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:13:34 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 ENV _BASH_VERSION=5.0.18
-# Thu, 05 Nov 2026 18:13:34 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 ENV _BASH_BASELINE=5.0
-# Thu, 05 Nov 2026 18:13:34 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 ENV _BASH_LATEST_PATCH=18
-# Thu, 05 Nov 2026 18:13:34 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:14:20 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:14:20 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:14:20 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:14:20 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:11b61455ece253536bfe3cd96f5b8749e14e4ff61f36f094fc3c6e0c725510ec`  
-		Last Modified: Thu, 05 Nov 2026 18:14:25 GMT  
-		Size: 428.0 B  
+	-	`sha256:52928ec801ee1874dafcc432abc45247cf1e4f8dc8dfe40e14858f161b0ff993`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 2.4 MB (2407545 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9aca7a2a399db8b44ac7ca83971c6853af5dc62cf0bffcade04ec572f8543516`  
-		Last Modified: Thu, 05 Nov 2026 18:14:26 GMT  
-		Size: 2.2 MB (2208946 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ebb4ca934e5db353d66c7fd81b788134c447aca3d25bf44d58b1de462ec7bae6`  
-		Last Modified: Thu, 05 Nov 2026 18:14:25 GMT  
-		Size: 333.0 B  
+	-	`sha256:fc2ec7cd26b7ea6e3f18a9e93214f56a7b0ae78eb01f7d17677c960dbc42b358`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 331.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.0` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:393f970994a169350ad07e38d3ce152df3e56c01ccfa3b38f6969eea0e70d73d
+$ docker pull bash@sha256:310dd7a233f5be51f234f8b18641e7f2b9df79e408925bd1a55fff9bd7ed1f41
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **140.2 KB (140247 bytes)**  
+-	Total Size: **137.8 KB (137779 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1681c5b64db4b382d14be81d17d068aade80bd4a2b6a4daa85593a79ceba8eec`
+-	Image ID: `sha256:d0013b495d2c39c926b236c65cc4e8c91ee4c6d5b9ca54fa0e6bd9cbb2cd146e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a23d6a394ca2919c4f760646a58c32bb3a65e307025aad9bec3e78263586bc6f`  
-		Last Modified: Thu, 05 Nov 2026 18:14:25 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:65525ef70c241b2583a471163b4f67c2a686c8aacc2bb9569c5210ee797c99b0`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:61912dace910fcdad778e4efd2f8af62b02b451e1ceb173dc00faf0f99e549a7`  
-		Last Modified: Thu, 05 Nov 2026 18:14:25 GMT  
-		Size: 21.8 KB (21815 bytes)  
+	-	`sha256:7862760a784628fdc80f79dfc154f4ff4ff88e50dc527a832ff54b2b8c6323d3`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 20.5 KB (20524 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.0` - linux; arm64 variant v8
@@ -19651,79 +22269,73 @@ $ docker pull bash@sha256:f88679496558b58f8c292a169aa86529e9c97edef7a154b2e8380d
 ### `bash:5.0` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:92caca17b4beca26c79f34c13435b7bb1607ffafb47e2c9c1e17e61eb65e5ff0
+$ docker pull bash@sha256:62d55d37c37d3f66e19865118b6d2f139bfffcca875282de0f12baa419ee904f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6178755 bytes)**  
+-	Total Size: **6.6 MB (6564347 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7de774d855eb49c6a4df00716b7e692a6d238bc274d49dd5c6bce02b691992cd`
+-	Image ID: `sha256:d044e45c691cae444c26289dc235736ace61283d6438c8a1c15befe8d74b86a2`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:26:02 GMT
 ENV _BASH_VERSION=5.0.18
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:26:02 GMT
 ENV _BASH_BASELINE=5.0
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:26:02 GMT
 ENV _BASH_LATEST_PATCH=18
-# Thu, 05 Nov 2026 21:16:38 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:17:48 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:17:49 GMT
+# Tue, 08 Dec 2026 22:26:02 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:26:03 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:17:49 GMT
+# Tue, 08 Dec 2026 22:26:03 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:17:49 GMT
+# Tue, 08 Dec 2026 22:26:03 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8dd86b44764366ba40d6719e23a6a7e480672d4dd7b7d63f6ec9b3da8aa57bd`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 431.0 B  
+	-	`sha256:65a8a20fbe82ddb61bd7cd4afb0a9bbe40f48687a87ae556fff12fc9ea699a55`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 2.7 MB (2726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:17fada3c7154e4aa0eb0d0aea96f248b73ba16920ee1df68e6ba5c792a0f9d7e`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 2.5 MB (2452470 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fee400146a05337763f709cf7bd0d97233ca85d7a53228667b40ea7eaf4b5d4e`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 340.0 B  
+	-	`sha256:1c93dfb0e11c09445cef1ed4f1fcd70bd2b8c175619c6c8b7436ab4f1c725a92`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 335.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.0` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:b1725ee30e9e02cac0cf65e79a2a30a865f43146ba85ab8953fa143a9a034916
+$ docker pull bash@sha256:29a331730680a91393d51b8eb7e2a3d8dee41c39cb0d4a6d34a52eb662587cc0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **138.3 KB (138258 bytes)**  
+-	Total Size: **137.7 KB (137740 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7413f6ad785f62449a06d92f23cdc184578472a0939efdbdd5659f4978dfaf38`
+-	Image ID: `sha256:e1574bffa66f9fea4abae909611122e58615b8a3ab031960c2e24549a748480c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b033a2b2c1be22fbba9293bb83bafebae5665dd717ec127a413415819c68347`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:adf724b750312889f81f36d1860dbe056ec62e38362f751d9d20f7c954aba70b`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d660ed00acc2ec0cf3f49938b1d0b8671d1d82b3e0398bbdd6d761c7b0c1a8d4`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 21.8 KB (21779 bytes)  
+	-	`sha256:83e91b88d7b9806630e79b01960a45e6e03a6302b3c90e13b53924ab142745a4`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 20.5 KB (20488 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.0` - linux; riscv64
@@ -19879,18 +22491,22 @@ $ docker pull bash@sha256:5617d31e163d092433e068ea51d98afbca3f54954c29fcd7e0c1c7
 ## `bash:5.0-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:724f006576738af50ba28a30b0bd4f389fca6d80e45ae5cf7f2a86ae159cf956
+$ docker pull bash@sha256:55066b87c13f3062d8421cd25530a7306d8c73e497636f0472953bc035b7f2ce
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -20033,6 +22649,78 @@ $ docker pull bash@sha256:ca0b5bcf9ab46a9f243b144384c8dcf48049d085e5531c3c673067
 	-	`sha256:78aaf5458d44244ac0d28f7ab373c5fa2670106b448b7f81693092348f19b866`  
 		Last Modified: Tue, 08 Dec 2026 22:12:00 GMT  
 		Size: 20.3 KB (20309 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:5.0-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:e910081d54d21abdc05854dc033b12a06eb57a744cd5fa5debde91c2c76e9f36
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.7 MB (5693393 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cff09f19067d6f159b6ced7e088193eb6db9567332801878cf7631431f919067`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:16:25 GMT
+ENV _BASH_VERSION=5.0.18
+# Tue, 08 Dec 2026 22:16:25 GMT
+ENV _BASH_BASELINE=5.0
+# Tue, 08 Dec 2026 22:16:25 GMT
+ENV _BASH_LATEST_PATCH=18
+# Tue, 08 Dec 2026 22:16:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:25 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:16:25 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:16:25 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:52928ec801ee1874dafcc432abc45247cf1e4f8dc8dfe40e14858f161b0ff993`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 2.4 MB (2407545 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fc2ec7cd26b7ea6e3f18a9e93214f56a7b0ae78eb01f7d17677c960dbc42b358`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 331.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:310dd7a233f5be51f234f8b18641e7f2b9df79e408925bd1a55fff9bd7ed1f41
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.8 KB (137779 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d0013b495d2c39c926b236c65cc4e8c91ee4c6d5b9ca54fa0e6bd9cbb2cd146e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:65525ef70c241b2583a471163b4f67c2a686c8aacc2bb9569c5210ee797c99b0`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7862760a784628fdc80f79dfc154f4ff4ff88e50dc527a832ff54b2b8c6323d3`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 20.5 KB (20524 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.0-alpine3.25` - linux; arm64 variant v8
@@ -20179,6 +22867,78 @@ $ docker pull bash@sha256:f88679496558b58f8c292a169aa86529e9c97edef7a154b2e8380d
 		Size: 20.4 KB (20412 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:5.0-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:62d55d37c37d3f66e19865118b6d2f139bfffcca875282de0f12baa419ee904f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.6 MB (6564347 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d044e45c691cae444c26289dc235736ace61283d6438c8a1c15befe8d74b86a2`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:26:02 GMT
+ENV _BASH_VERSION=5.0.18
+# Tue, 08 Dec 2026 22:26:02 GMT
+ENV _BASH_BASELINE=5.0
+# Tue, 08 Dec 2026 22:26:02 GMT
+ENV _BASH_LATEST_PATCH=18
+# Tue, 08 Dec 2026 22:26:02 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:26:03 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:26:03 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:26:03 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:65a8a20fbe82ddb61bd7cd4afb0a9bbe40f48687a87ae556fff12fc9ea699a55`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 2.7 MB (2726795 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1c93dfb0e11c09445cef1ed4f1fcd70bd2b8c175619c6c8b7436ab4f1c725a92`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 335.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.0-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:29a331730680a91393d51b8eb7e2a3d8dee41c39cb0d4a6d34a52eb662587cc0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.7 KB (137740 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e1574bffa66f9fea4abae909611122e58615b8a3ab031960c2e24549a748480c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:adf724b750312889f81f36d1860dbe056ec62e38362f751d9d20f7c954aba70b`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:83e91b88d7b9806630e79b01960a45e6e03a6302b3c90e13b53924ab142745a4`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 20.5 KB (20488 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:5.0-alpine3.25` - linux; s390x
 
 ```console
@@ -20254,7 +23014,7 @@ $ docker pull bash@sha256:5617d31e163d092433e068ea51d98afbca3f54954c29fcd7e0c1c7
 ## `bash:5.0.18`
 
 ```console
-$ docker pull bash@sha256:e8258145ffa5f5303c52ec1a1ce670f9329266e08abcf7c10f1cb93e3981c686
+$ docker pull bash@sha256:5ab7373ea13dda871beeee2b5399e0e9f0df61a32c75fc30e3b86344fb8dcb6b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20419,79 +23179,73 @@ $ docker pull bash@sha256:ca0b5bcf9ab46a9f243b144384c8dcf48049d085e5531c3c673067
 ### `bash:5.0.18` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:2e3137b5998aa324b31d439e57da23c4af9ad94f0c558fd8196c2add1c0d70ef
+$ docker pull bash@sha256:e910081d54d21abdc05854dc033b12a06eb57a744cd5fa5debde91c2c76e9f36
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5425176 bytes)**  
+-	Total Size: **5.7 MB (5693393 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bcda4c982507f462acba639387e8974adc9a61ebb082b3b466a8eb032191416f`
+-	Image ID: `sha256:cff09f19067d6f159b6ced7e088193eb6db9567332801878cf7631431f919067`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:13:34 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 ENV _BASH_VERSION=5.0.18
-# Thu, 05 Nov 2026 18:13:34 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 ENV _BASH_BASELINE=5.0
-# Thu, 05 Nov 2026 18:13:34 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 ENV _BASH_LATEST_PATCH=18
-# Thu, 05 Nov 2026 18:13:34 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 18:14:20 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:14:20 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:14:20 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:14:20 GMT
+# Tue, 08 Dec 2026 22:16:25 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:11b61455ece253536bfe3cd96f5b8749e14e4ff61f36f094fc3c6e0c725510ec`  
-		Last Modified: Thu, 05 Nov 2026 18:14:25 GMT  
-		Size: 428.0 B  
+	-	`sha256:52928ec801ee1874dafcc432abc45247cf1e4f8dc8dfe40e14858f161b0ff993`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 2.4 MB (2407545 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9aca7a2a399db8b44ac7ca83971c6853af5dc62cf0bffcade04ec572f8543516`  
-		Last Modified: Thu, 05 Nov 2026 18:14:26 GMT  
-		Size: 2.2 MB (2208946 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ebb4ca934e5db353d66c7fd81b788134c447aca3d25bf44d58b1de462ec7bae6`  
-		Last Modified: Thu, 05 Nov 2026 18:14:25 GMT  
-		Size: 333.0 B  
+	-	`sha256:fc2ec7cd26b7ea6e3f18a9e93214f56a7b0ae78eb01f7d17677c960dbc42b358`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 331.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.0.18` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:393f970994a169350ad07e38d3ce152df3e56c01ccfa3b38f6969eea0e70d73d
+$ docker pull bash@sha256:310dd7a233f5be51f234f8b18641e7f2b9df79e408925bd1a55fff9bd7ed1f41
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **140.2 KB (140247 bytes)**  
+-	Total Size: **137.8 KB (137779 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1681c5b64db4b382d14be81d17d068aade80bd4a2b6a4daa85593a79ceba8eec`
+-	Image ID: `sha256:d0013b495d2c39c926b236c65cc4e8c91ee4c6d5b9ca54fa0e6bd9cbb2cd146e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a23d6a394ca2919c4f760646a58c32bb3a65e307025aad9bec3e78263586bc6f`  
-		Last Modified: Thu, 05 Nov 2026 18:14:25 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:65525ef70c241b2583a471163b4f67c2a686c8aacc2bb9569c5210ee797c99b0`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:61912dace910fcdad778e4efd2f8af62b02b451e1ceb173dc00faf0f99e549a7`  
-		Last Modified: Thu, 05 Nov 2026 18:14:25 GMT  
-		Size: 21.8 KB (21815 bytes)  
+	-	`sha256:7862760a784628fdc80f79dfc154f4ff4ff88e50dc527a832ff54b2b8c6323d3`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 20.5 KB (20524 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.0.18` - linux; arm64 variant v8
@@ -20641,79 +23395,73 @@ $ docker pull bash@sha256:f88679496558b58f8c292a169aa86529e9c97edef7a154b2e8380d
 ### `bash:5.0.18` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:92caca17b4beca26c79f34c13435b7bb1607ffafb47e2c9c1e17e61eb65e5ff0
+$ docker pull bash@sha256:62d55d37c37d3f66e19865118b6d2f139bfffcca875282de0f12baa419ee904f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6178755 bytes)**  
+-	Total Size: **6.6 MB (6564347 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7de774d855eb49c6a4df00716b7e692a6d238bc274d49dd5c6bce02b691992cd`
+-	Image ID: `sha256:d044e45c691cae444c26289dc235736ace61283d6438c8a1c15befe8d74b86a2`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:26:02 GMT
 ENV _BASH_VERSION=5.0.18
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:26:02 GMT
 ENV _BASH_BASELINE=5.0
-# Thu, 05 Nov 2026 21:16:38 GMT
+# Tue, 08 Dec 2026 22:26:02 GMT
 ENV _BASH_LATEST_PATCH=18
-# Thu, 05 Nov 2026 21:16:38 GMT
-COPY alpine3.21.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Thu, 05 Nov 2026 21:17:48 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:17:49 GMT
+# Tue, 08 Dec 2026 22:26:02 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:26:03 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:17:49 GMT
+# Tue, 08 Dec 2026 22:26:03 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:17:49 GMT
+# Tue, 08 Dec 2026 22:26:03 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8dd86b44764366ba40d6719e23a6a7e480672d4dd7b7d63f6ec9b3da8aa57bd`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 431.0 B  
+	-	`sha256:65a8a20fbe82ddb61bd7cd4afb0a9bbe40f48687a87ae556fff12fc9ea699a55`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 2.7 MB (2726795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:17fada3c7154e4aa0eb0d0aea96f248b73ba16920ee1df68e6ba5c792a0f9d7e`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 2.5 MB (2452470 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fee400146a05337763f709cf7bd0d97233ca85d7a53228667b40ea7eaf4b5d4e`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 340.0 B  
+	-	`sha256:1c93dfb0e11c09445cef1ed4f1fcd70bd2b8c175619c6c8b7436ab4f1c725a92`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 335.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.0.18` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:b1725ee30e9e02cac0cf65e79a2a30a865f43146ba85ab8953fa143a9a034916
+$ docker pull bash@sha256:29a331730680a91393d51b8eb7e2a3d8dee41c39cb0d4a6d34a52eb662587cc0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **138.3 KB (138258 bytes)**  
+-	Total Size: **137.7 KB (137740 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7413f6ad785f62449a06d92f23cdc184578472a0939efdbdd5659f4978dfaf38`
+-	Image ID: `sha256:e1574bffa66f9fea4abae909611122e58615b8a3ab031960c2e24549a748480c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3b033a2b2c1be22fbba9293bb83bafebae5665dd717ec127a413415819c68347`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:adf724b750312889f81f36d1860dbe056ec62e38362f751d9d20f7c954aba70b`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d660ed00acc2ec0cf3f49938b1d0b8671d1d82b3e0398bbdd6d761c7b0c1a8d4`  
-		Last Modified: Thu, 05 Nov 2026 21:18:09 GMT  
-		Size: 21.8 KB (21779 bytes)  
+	-	`sha256:83e91b88d7b9806630e79b01960a45e6e03a6302b3c90e13b53924ab142745a4`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 20.5 KB (20488 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.0.18` - linux; riscv64
@@ -20869,18 +23617,22 @@ $ docker pull bash@sha256:5617d31e163d092433e068ea51d98afbca3f54954c29fcd7e0c1c7
 ## `bash:5.0.18-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:724f006576738af50ba28a30b0bd4f389fca6d80e45ae5cf7f2a86ae159cf956
+$ docker pull bash@sha256:55066b87c13f3062d8421cd25530a7306d8c73e497636f0472953bc035b7f2ce
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -21023,6 +23775,78 @@ $ docker pull bash@sha256:ca0b5bcf9ab46a9f243b144384c8dcf48049d085e5531c3c673067
 	-	`sha256:78aaf5458d44244ac0d28f7ab373c5fa2670106b448b7f81693092348f19b866`  
 		Last Modified: Tue, 08 Dec 2026 22:12:00 GMT  
 		Size: 20.3 KB (20309 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:5.0.18-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:e910081d54d21abdc05854dc033b12a06eb57a744cd5fa5debde91c2c76e9f36
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.7 MB (5693393 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cff09f19067d6f159b6ced7e088193eb6db9567332801878cf7631431f919067`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:16:25 GMT
+ENV _BASH_VERSION=5.0.18
+# Tue, 08 Dec 2026 22:16:25 GMT
+ENV _BASH_BASELINE=5.0
+# Tue, 08 Dec 2026 22:16:25 GMT
+ENV _BASH_LATEST_PATCH=18
+# Tue, 08 Dec 2026 22:16:25 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:25 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:16:25 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:16:25 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:52928ec801ee1874dafcc432abc45247cf1e4f8dc8dfe40e14858f161b0ff993`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 2.4 MB (2407545 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:fc2ec7cd26b7ea6e3f18a9e93214f56a7b0ae78eb01f7d17677c960dbc42b358`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 331.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.0.18-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:310dd7a233f5be51f234f8b18641e7f2b9df79e408925bd1a55fff9bd7ed1f41
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.8 KB (137779 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d0013b495d2c39c926b236c65cc4e8c91ee4c6d5b9ca54fa0e6bd9cbb2cd146e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:65525ef70c241b2583a471163b4f67c2a686c8aacc2bb9569c5210ee797c99b0`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7862760a784628fdc80f79dfc154f4ff4ff88e50dc527a832ff54b2b8c6323d3`  
+		Last Modified: Tue, 08 Dec 2026 22:16:30 GMT  
+		Size: 20.5 KB (20524 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.0.18-alpine3.25` - linux; arm64 variant v8
@@ -21169,6 +23993,78 @@ $ docker pull bash@sha256:f88679496558b58f8c292a169aa86529e9c97edef7a154b2e8380d
 		Size: 20.4 KB (20412 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:5.0.18-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:62d55d37c37d3f66e19865118b6d2f139bfffcca875282de0f12baa419ee904f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.6 MB (6564347 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d044e45c691cae444c26289dc235736ace61283d6438c8a1c15befe8d74b86a2`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:26:02 GMT
+ENV _BASH_VERSION=5.0.18
+# Tue, 08 Dec 2026 22:26:02 GMT
+ENV _BASH_BASELINE=5.0
+# Tue, 08 Dec 2026 22:26:02 GMT
+ENV _BASH_LATEST_PATCH=18
+# Tue, 08 Dec 2026 22:26:02 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:26:03 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:26:03 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:26:03 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:65a8a20fbe82ddb61bd7cd4afb0a9bbe40f48687a87ae556fff12fc9ea699a55`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 2.7 MB (2726795 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1c93dfb0e11c09445cef1ed4f1fcd70bd2b8c175619c6c8b7436ab4f1c725a92`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 335.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.0.18-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:29a331730680a91393d51b8eb7e2a3d8dee41c39cb0d4a6d34a52eb662587cc0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.7 KB (137740 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e1574bffa66f9fea4abae909611122e58615b8a3ab031960c2e24549a748480c`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:adf724b750312889f81f36d1860dbe056ec62e38362f751d9d20f7c954aba70b`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:83e91b88d7b9806630e79b01960a45e6e03a6302b3c90e13b53924ab142745a4`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 20.5 KB (20488 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:5.0.18-alpine3.25` - linux; s390x
 
 ```console
@@ -21244,7 +24140,7 @@ $ docker pull bash@sha256:5617d31e163d092433e068ea51d98afbca3f54954c29fcd7e0c1c7
 ## `bash:5.1`
 
 ```console
-$ docker pull bash@sha256:55af4678faec4288e34a2c6f30fdf11e85782ae5a820ee6d758538c1459a3c41
+$ docker pull bash@sha256:84a62226a63f8a994e94fc87f5586797e245e01e2ff9a4d425f41003c1c52194
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21413,75 +24309,75 @@ $ docker pull bash@sha256:e3ca1b9c56891f89f43803f950cc7e251c238c63715c7af8679251
 ### `bash:5.1` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:751fd88f921abdcad7cece0f1766adfeac09161a9cb6d8c6da3dbc22bb4911e0
+$ docker pull bash@sha256:68e6a389213e5779f3b2ba068802de8bc6ccf78d279a521f24de3e1a6f50c1cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5716249 bytes)**  
+-	Total Size: **5.8 MB (5810514 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5966148d1e87377f567a524059e43d91e3d4a9a77f4f1dbe83ba2e85d183d690`
+-	Image ID: `sha256:6bc6c7ed4b83625ddb1842aeea8bbb29a3ef9c57132bcddc54c6d2d59e1a0386`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENV _BASH_VERSION=5.1.16
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENV _BASH_BASELINE=5.1.16
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENV _BASH_BASELINE_PATCH=16
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENV _BASH_LATEST_PATCH=16
-# Thu, 05 Nov 2026 18:13:24 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:13 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc1d7010602b97cc33c5d9c85ae567e4fdd6220d1440fe2c0501f8190f3b32d6`  
-		Last Modified: Thu, 05 Nov 2026 18:13:29 GMT  
-		Size: 2.5 MB (2500447 bytes)  
+	-	`sha256:33eb87eee6cfe645d3c1c4482b935c7b11184912038008b05bdfe2fc2146f861`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 2.5 MB (2524668 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:720483935be9628a7cede93a8ee18881703c4d0aed22be050f5cb227b786160e`  
-		Last Modified: Thu, 05 Nov 2026 18:13:29 GMT  
-		Size: 333.0 B  
+	-	`sha256:5c6a49bfb10f9d6655c41bc33e0ec64bc413c485c689938056a822fff4decdf1`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 329.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.1` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:c1cdd773b2a96af87b537cd7b1163d5179b0a9249bd258f16c0adf0b47cf831b
+$ docker pull bash@sha256:be7cec33019e1751a715e3095db22d70badf4f38cc639d6e778d3f076a98e0a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **138.4 KB (138387 bytes)**  
+-	Total Size: **137.8 KB (137850 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0ba90399ab241d34b5c230465af8656176b052eeda45e70416be3f1e6a1ff89f`
+-	Image ID: `sha256:d77fc80e103741a543ca15d7e120805787cd140d8eb71e5292d54f25ed5efbbc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:92661f91c2f166bd6fff53db12ffdf852d517dcbb1cbb11e6017763c83af2717`  
-		Last Modified: Thu, 05 Nov 2026 18:13:29 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:0d3bb83c14d29772a2ec5ce942b1580034abb69a1578a97d32621925c13daae6`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:384fc2f6c81ff8be5d1d9a6cabf3fbe8c9233f1918dbf8b3fd49fb0d5350a85d`  
-		Last Modified: Thu, 05 Nov 2026 18:13:29 GMT  
-		Size: 20.0 KB (19955 bytes)  
+	-	`sha256:877f2709fdeaf2bf49fb29d68ab1f175cd80c6439121c4ab49bfbddbed35378e`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 20.6 KB (20595 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.1` - linux; arm64 variant v8
@@ -21635,75 +24531,75 @@ $ docker pull bash@sha256:d6346cc47189303b7a7259004b23bf2f7e1e74359b4fa2164b0f30
 ### `bash:5.1` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:2d869ded098a4835e5b487eb0c0e047af6e62e983887fa5bb8ad630ff11db57f
+$ docker pull bash@sha256:f82029e013d17f34772d18e5ddc04bf0408dcb5d63f69d3da2e43e8ec93da506
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6565579 bytes)**  
+-	Total Size: **6.7 MB (6708355 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b60df850b8d589382e7b0e653c754c1154df3367feb59ebf3bce313253707c4e`
+-	Image ID: `sha256:dc0b9dff2a5c08a4a81f46e97d202ef2032ddee4945875bf18f2a4643b6bac5a`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENV _BASH_VERSION=5.1.16
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENV _BASH_BASELINE=5.1.16
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENV _BASH_BASELINE_PATCH=16
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENV _BASH_LATEST_PATCH=16
-# Thu, 05 Nov 2026 21:15:48 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:25:57 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5aadc3e23a88439294b88443eae47c026d7432fae30433bf7e31c05bc570eaa`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 2.8 MB (2839727 bytes)  
+	-	`sha256:8e34673ca613fad70cd557508ff89f27f712183ea9554b851cc6f8b1f71c65c3`  
+		Last Modified: Tue, 08 Dec 2026 22:26:33 GMT  
+		Size: 2.9 MB (2870800 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f268832fd9941ed1d9462e1835e1cb44d81044e149b95899b74046626e518ac1`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
+	-	`sha256:2f1d7aa07027417562c30be349fe1b09be2148ba7d439a26cb6991624da1482b`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
 		Size: 338.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.1` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:a59a55863f9c3a455bca42d7e0278255bcfa08fcb3643ba3f0f909c509915931
+$ docker pull bash@sha256:4b28f4b7156e6ada1b80f5e92e39130711ac4e7fc7c981143238736cec70f0b7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **136.4 KB (136398 bytes)**  
+-	Total Size: **137.8 KB (137811 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:587d5b096a9a0013fcb10ae8526c0eb8752def7b9cb9387a556f49af57c137fd`
+-	Image ID: `sha256:b0820f695c4d4d626f4915171155068981b22432a2955b5c1032cfb01df82462`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3f33df8fa025d061aa08e296d4911907aaf6a1695362549492e6a383eb27ecd8`  
-		Last Modified: Thu, 05 Nov 2026 21:16:00 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:12dc131b92609953be176685b42cd3002cb0a1981a2f66e01baa95fcaa0c8cf3`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3d04a868aa14005decb54a35af637658b8135871c2e242ee979011fe3e91b2cc`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 19.9 KB (19919 bytes)  
+	-	`sha256:be0e0122aa5083d6077e6891084800aab8dce83cfe28e7066a8ec8649e0ca341`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 20.6 KB (20559 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.1` - linux; riscv64
@@ -21857,18 +24753,22 @@ $ docker pull bash@sha256:5beda8dbeed03e0017d42a3ddc80a043d97a096c5a4510915029fc
 ## `bash:5.1-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:574b03c07386769ff5c23cfc9a9c66ad49ec506817f3d9a585100d12208abf26
+$ docker pull bash@sha256:2e2f224286d1988aa689c537f75d74b76ce5029669d746dee7738571ce914b69
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -22015,6 +24915,80 @@ $ docker pull bash@sha256:e3ca1b9c56891f89f43803f950cc7e251c238c63715c7af8679251
 	-	`sha256:7b59514134d0225f163cb67c5adc2a61a2c73888e44354dd566993187f98a06e`  
 		Last Modified: Tue, 08 Dec 2026 22:11:13 GMT  
 		Size: 20.4 KB (20380 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:5.1-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:68e6a389213e5779f3b2ba068802de8bc6ccf78d279a521f24de3e1a6f50c1cd
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.8 MB (5810514 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6bc6c7ed4b83625ddb1842aeea8bbb29a3ef9c57132bcddc54c6d2d59e1a0386`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENV _BASH_VERSION=5.1.16
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENV _BASH_BASELINE=5.1.16
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENV _BASH_BASELINE_PATCH=16
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENV _BASH_LATEST_PATCH=16
+# Tue, 08 Dec 2026 22:16:13 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:13 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:16:13 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:33eb87eee6cfe645d3c1c4482b935c7b11184912038008b05bdfe2fc2146f861`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 2.5 MB (2524668 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5c6a49bfb10f9d6655c41bc33e0ec64bc413c485c689938056a822fff4decdf1`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 329.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:be7cec33019e1751a715e3095db22d70badf4f38cc639d6e778d3f076a98e0a4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.8 KB (137850 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d77fc80e103741a543ca15d7e120805787cd140d8eb71e5292d54f25ed5efbbc`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0d3bb83c14d29772a2ec5ce942b1580034abb69a1578a97d32621925c13daae6`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:877f2709fdeaf2bf49fb29d68ab1f175cd80c6439121c4ab49bfbddbed35378e`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 20.6 KB (20595 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.1-alpine3.25` - linux; arm64 variant v8
@@ -22165,6 +25139,80 @@ $ docker pull bash@sha256:d6346cc47189303b7a7259004b23bf2f7e1e74359b4fa2164b0f30
 		Size: 20.5 KB (20482 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:5.1-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:f82029e013d17f34772d18e5ddc04bf0408dcb5d63f69d3da2e43e8ec93da506
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.7 MB (6708355 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dc0b9dff2a5c08a4a81f46e97d202ef2032ddee4945875bf18f2a4643b6bac5a`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENV _BASH_VERSION=5.1.16
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENV _BASH_BASELINE=5.1.16
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENV _BASH_BASELINE_PATCH=16
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENV _BASH_LATEST_PATCH=16
+# Tue, 08 Dec 2026 22:25:57 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:25:57 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:25:57 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8e34673ca613fad70cd557508ff89f27f712183ea9554b851cc6f8b1f71c65c3`  
+		Last Modified: Tue, 08 Dec 2026 22:26:33 GMT  
+		Size: 2.9 MB (2870800 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2f1d7aa07027417562c30be349fe1b09be2148ba7d439a26cb6991624da1482b`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 338.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.1-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:4b28f4b7156e6ada1b80f5e92e39130711ac4e7fc7c981143238736cec70f0b7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.8 KB (137811 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b0820f695c4d4d626f4915171155068981b22432a2955b5c1032cfb01df82462`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:12dc131b92609953be176685b42cd3002cb0a1981a2f66e01baa95fcaa0c8cf3`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:be0e0122aa5083d6077e6891084800aab8dce83cfe28e7066a8ec8649e0ca341`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 20.6 KB (20559 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:5.1-alpine3.25` - linux; s390x
 
 ```console
@@ -22242,7 +25290,7 @@ $ docker pull bash@sha256:5beda8dbeed03e0017d42a3ddc80a043d97a096c5a4510915029fc
 ## `bash:5.1.16`
 
 ```console
-$ docker pull bash@sha256:55af4678faec4288e34a2c6f30fdf11e85782ae5a820ee6d758538c1459a3c41
+$ docker pull bash@sha256:84a62226a63f8a994e94fc87f5586797e245e01e2ff9a4d425f41003c1c52194
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22411,75 +25459,75 @@ $ docker pull bash@sha256:e3ca1b9c56891f89f43803f950cc7e251c238c63715c7af8679251
 ### `bash:5.1.16` - linux; arm variant v7
 
 ```console
-$ docker pull bash@sha256:751fd88f921abdcad7cece0f1766adfeac09161a9cb6d8c6da3dbc22bb4911e0
+$ docker pull bash@sha256:68e6a389213e5779f3b2ba068802de8bc6ccf78d279a521f24de3e1a6f50c1cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.7 MB (5716249 bytes)**  
+-	Total Size: **5.8 MB (5810514 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5966148d1e87377f567a524059e43d91e3d4a9a77f4f1dbe83ba2e85d183d690`
+-	Image ID: `sha256:6bc6c7ed4b83625ddb1842aeea8bbb29a3ef9c57132bcddc54c6d2d59e1a0386`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENV _BASH_VERSION=5.1.16
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENV _BASH_BASELINE=5.1.16
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENV _BASH_BASELINE_PATCH=16
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENV _BASH_LATEST_PATCH=16
-# Thu, 05 Nov 2026 18:13:24 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:13 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 18:13:24 GMT
+# Tue, 08 Dec 2026 22:16:13 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc1d7010602b97cc33c5d9c85ae567e4fdd6220d1440fe2c0501f8190f3b32d6`  
-		Last Modified: Thu, 05 Nov 2026 18:13:29 GMT  
-		Size: 2.5 MB (2500447 bytes)  
+	-	`sha256:33eb87eee6cfe645d3c1c4482b935c7b11184912038008b05bdfe2fc2146f861`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 2.5 MB (2524668 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:720483935be9628a7cede93a8ee18881703c4d0aed22be050f5cb227b786160e`  
-		Last Modified: Thu, 05 Nov 2026 18:13:29 GMT  
-		Size: 333.0 B  
+	-	`sha256:5c6a49bfb10f9d6655c41bc33e0ec64bc413c485c689938056a822fff4decdf1`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 329.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.1.16` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:c1cdd773b2a96af87b537cd7b1163d5179b0a9249bd258f16c0adf0b47cf831b
+$ docker pull bash@sha256:be7cec33019e1751a715e3095db22d70badf4f38cc639d6e778d3f076a98e0a4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **138.4 KB (138387 bytes)**  
+-	Total Size: **137.8 KB (137850 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0ba90399ab241d34b5c230465af8656176b052eeda45e70416be3f1e6a1ff89f`
+-	Image ID: `sha256:d77fc80e103741a543ca15d7e120805787cd140d8eb71e5292d54f25ed5efbbc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:92661f91c2f166bd6fff53db12ffdf852d517dcbb1cbb11e6017763c83af2717`  
-		Last Modified: Thu, 05 Nov 2026 18:13:29 GMT  
-		Size: 118.4 KB (118432 bytes)  
+	-	`sha256:0d3bb83c14d29772a2ec5ce942b1580034abb69a1578a97d32621925c13daae6`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 117.3 KB (117255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:384fc2f6c81ff8be5d1d9a6cabf3fbe8c9233f1918dbf8b3fd49fb0d5350a85d`  
-		Last Modified: Thu, 05 Nov 2026 18:13:29 GMT  
-		Size: 20.0 KB (19955 bytes)  
+	-	`sha256:877f2709fdeaf2bf49fb29d68ab1f175cd80c6439121c4ab49bfbddbed35378e`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 20.6 KB (20595 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.1.16` - linux; arm64 variant v8
@@ -22633,75 +25681,75 @@ $ docker pull bash@sha256:d6346cc47189303b7a7259004b23bf2f7e1e74359b4fa2164b0f30
 ### `bash:5.1.16` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:2d869ded098a4835e5b487eb0c0e047af6e62e983887fa5bb8ad630ff11db57f
+$ docker pull bash@sha256:f82029e013d17f34772d18e5ddc04bf0408dcb5d63f69d3da2e43e8ec93da506
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6565579 bytes)**  
+-	Total Size: **6.7 MB (6708355 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b60df850b8d589382e7b0e653c754c1154df3367feb59ebf3bce313253707c4e`
+-	Image ID: `sha256:dc0b9dff2a5c08a4a81f46e97d202ef2032ddee4945875bf18f2a4643b6bac5a`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENV _BASH_VERSION=5.1.16
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENV _BASH_BASELINE=5.1.16
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENV _BASH_BASELINE_PATCH=16
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENV _BASH_LATEST_PATCH=16
-# Thu, 05 Nov 2026 21:15:48 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:25:57 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:15:48 GMT
+# Tue, 08 Dec 2026 22:25:57 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5aadc3e23a88439294b88443eae47c026d7432fae30433bf7e31c05bc570eaa`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 2.8 MB (2839727 bytes)  
+	-	`sha256:8e34673ca613fad70cd557508ff89f27f712183ea9554b851cc6f8b1f71c65c3`  
+		Last Modified: Tue, 08 Dec 2026 22:26:33 GMT  
+		Size: 2.9 MB (2870800 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f268832fd9941ed1d9462e1835e1cb44d81044e149b95899b74046626e518ac1`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
+	-	`sha256:2f1d7aa07027417562c30be349fe1b09be2148ba7d439a26cb6991624da1482b`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
 		Size: 338.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.1.16` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:a59a55863f9c3a455bca42d7e0278255bcfa08fcb3643ba3f0f909c509915931
+$ docker pull bash@sha256:4b28f4b7156e6ada1b80f5e92e39130711ac4e7fc7c981143238736cec70f0b7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **136.4 KB (136398 bytes)**  
+-	Total Size: **137.8 KB (137811 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:587d5b096a9a0013fcb10ae8526c0eb8752def7b9cb9387a556f49af57c137fd`
+-	Image ID: `sha256:b0820f695c4d4d626f4915171155068981b22432a2955b5c1032cfb01df82462`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3f33df8fa025d061aa08e296d4911907aaf6a1695362549492e6a383eb27ecd8`  
-		Last Modified: Thu, 05 Nov 2026 21:16:00 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:12dc131b92609953be176685b42cd3002cb0a1981a2f66e01baa95fcaa0c8cf3`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3d04a868aa14005decb54a35af637658b8135871c2e242ee979011fe3e91b2cc`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 19.9 KB (19919 bytes)  
+	-	`sha256:be0e0122aa5083d6077e6891084800aab8dce83cfe28e7066a8ec8649e0ca341`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 20.6 KB (20559 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.1.16` - linux; riscv64
@@ -22855,18 +25903,22 @@ $ docker pull bash@sha256:5beda8dbeed03e0017d42a3ddc80a043d97a096c5a4510915029fc
 ## `bash:5.1.16-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:574b03c07386769ff5c23cfc9a9c66ad49ec506817f3d9a585100d12208abf26
+$ docker pull bash@sha256:2e2f224286d1988aa689c537f75d74b76ce5029669d746dee7738571ce914b69
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
 	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -23013,6 +26065,80 @@ $ docker pull bash@sha256:e3ca1b9c56891f89f43803f950cc7e251c238c63715c7af8679251
 	-	`sha256:7b59514134d0225f163cb67c5adc2a61a2c73888e44354dd566993187f98a06e`  
 		Last Modified: Tue, 08 Dec 2026 22:11:13 GMT  
 		Size: 20.4 KB (20380 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:5.1.16-alpine3.25` - linux; arm variant v7
+
+```console
+$ docker pull bash@sha256:68e6a389213e5779f3b2ba068802de8bc6ccf78d279a521f24de3e1a6f50c1cd
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **5.8 MB (5810514 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6bc6c7ed4b83625ddb1842aeea8bbb29a3ef9c57132bcddc54c6d2d59e1a0386`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENV _BASH_VERSION=5.1.16
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENV _BASH_BASELINE=5.1.16
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENV _BASH_BASELINE_PATCH=16
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENV _BASH_LATEST_PATCH=16
+# Tue, 08 Dec 2026 22:16:13 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:16:13 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:16:13 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:16:13 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:33eb87eee6cfe645d3c1c4482b935c7b11184912038008b05bdfe2fc2146f861`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 2.5 MB (2524668 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5c6a49bfb10f9d6655c41bc33e0ec64bc413c485c689938056a822fff4decdf1`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 329.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.1.16-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:be7cec33019e1751a715e3095db22d70badf4f38cc639d6e778d3f076a98e0a4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.8 KB (137850 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d77fc80e103741a543ca15d7e120805787cd140d8eb71e5292d54f25ed5efbbc`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0d3bb83c14d29772a2ec5ce942b1580034abb69a1578a97d32621925c13daae6`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 117.3 KB (117255 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:877f2709fdeaf2bf49fb29d68ab1f175cd80c6439121c4ab49bfbddbed35378e`  
+		Last Modified: Tue, 08 Dec 2026 22:16:18 GMT  
+		Size: 20.6 KB (20595 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.1.16-alpine3.25` - linux; arm64 variant v8
@@ -23163,6 +26289,80 @@ $ docker pull bash@sha256:d6346cc47189303b7a7259004b23bf2f7e1e74359b4fa2164b0f30
 		Size: 20.5 KB (20482 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:5.1.16-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:f82029e013d17f34772d18e5ddc04bf0408dcb5d63f69d3da2e43e8ec93da506
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.7 MB (6708355 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dc0b9dff2a5c08a4a81f46e97d202ef2032ddee4945875bf18f2a4643b6bac5a`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENV _BASH_VERSION=5.1.16
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENV _BASH_BASELINE=5.1.16
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENV _BASH_BASELINE_PATCH=16
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENV _BASH_LATEST_PATCH=16
+# Tue, 08 Dec 2026 22:25:57 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:25:57 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:25:57 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:25:57 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8e34673ca613fad70cd557508ff89f27f712183ea9554b851cc6f8b1f71c65c3`  
+		Last Modified: Tue, 08 Dec 2026 22:26:33 GMT  
+		Size: 2.9 MB (2870800 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2f1d7aa07027417562c30be349fe1b09be2148ba7d439a26cb6991624da1482b`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 338.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.1.16-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:4b28f4b7156e6ada1b80f5e92e39130711ac4e7fc7c981143238736cec70f0b7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.8 KB (137811 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b0820f695c4d4d626f4915171155068981b22432a2955b5c1032cfb01df82462`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:12dc131b92609953be176685b42cd3002cb0a1981a2f66e01baa95fcaa0c8cf3`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:be0e0122aa5083d6077e6891084800aab8dce83cfe28e7066a8ec8649e0ca341`  
+		Last Modified: Tue, 08 Dec 2026 22:26:32 GMT  
+		Size: 20.6 KB (20559 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:5.1.16-alpine3.25` - linux; s390x
 
 ```console
@@ -23240,7 +26440,7 @@ $ docker pull bash@sha256:5beda8dbeed03e0017d42a3ddc80a043d97a096c5a4510915029fc
 ## `bash:5.2`
 
 ```console
-$ docker pull bash@sha256:364fe17ba8a3a1dc9e846da6ef40897838201fa3ab668eea5b113f1dc096cc14
+$ docker pull bash@sha256:b8d61f2a2e6424fb50ebd5f4f2bfe24943dbf4bf139ef49c709ea7798090c94f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23631,75 +26831,75 @@ $ docker pull bash@sha256:cbff7070332c117c717476d315f3631875c8cbf997066e0fd3862e
 ### `bash:5.2` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:74e3bde41e5069e5ac85aa5788f4ee3950d9a3838c5b85b9ca9c9c6269fb9d4a
+$ docker pull bash@sha256:e46d3f2f9d3dfa0d4aeee3a9830b59a4c550d8636c0357c2da53258cd73a99e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6692046 bytes)**  
+-	Total Size: **6.8 MB (6838386 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:06a06779a1255323d2184ac44c41ab0ed1c6c046ed1c35b2eb35fb4230f81e80`
+-	Image ID: `sha256:49608b53d3b9a9e3ef42f7a19c9aae32aa0d5bb4de8200bb12cdb827b20efaf5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:15:49 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
 ENV _BASH_VERSION=5.2.37
-# Thu, 05 Nov 2026 21:15:49 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
 ENV _BASH_BASELINE=5.2.37
-# Thu, 05 Nov 2026 21:15:49 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
 ENV _BASH_BASELINE_PATCH=37
-# Thu, 05 Nov 2026 21:15:49 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
 ENV _BASH_LATEST_PATCH=37
-# Thu, 05 Nov 2026 21:15:49 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:15:50 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:24:13 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:15:50 GMT
+# Tue, 08 Dec 2026 22:24:13 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:15:50 GMT
+# Tue, 08 Dec 2026 22:24:13 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37168054457a084b46a7fa829c5ed1f902e5c795253ab297581f2eab72cfed71`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 3.0 MB (2966200 bytes)  
+	-	`sha256:6221287f342b6e4bfb363e499d5204d1cd2fbd4f829312a80f4e3b3916b52804`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 3.0 MB (3000833 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6519c5ab2fa221cc4c0319e4aaee266f76d1a52a620b19dfbb97717387212ab9`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 332.0 B  
+	-	`sha256:18854ee8a3156ad434c9966344668b4fbfb26105bf3d8fa65bbb74a39dafec84`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 336.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.2` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:65452d33386d1e4d2a1126996346add183cdc9b68abae92c4ab34444d3bbdb10
+$ docker pull bash@sha256:790a50fee607b47e683e5067db7322bbf498f52ed02e012b36d5f8bf3ad7148c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **136.4 KB (136398 bytes)**  
+-	Total Size: **137.8 KB (137811 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c14997d085248610740a57c14ccae8d20d1ca1e6c327d374d0a77e03436eb9be`
+-	Image ID: `sha256:f9d44d8915421f890da8efc07d1b6ba5b2ec3d145b612bf9057734dc5b89de57`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72c4b9dc4c578287a5becc06daee8abf4ed43b040c08b0bef97d63c6157a8c24`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:52af079ab2c678d2b90064a29177638de471e5ac4bebe11ddd4b49f3bc24dc8a`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:65f76b8ed7f9feab7aeb7eee5be63b2d5478dd289345a2c257a45c5459ef307b`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 19.9 KB (19919 bytes)  
+	-	`sha256:c97c639c3f8bae2d745b9e1597c7e62347acf4fbc58b546670a7fecd8719a9ed`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 20.6 KB (20559 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.2` - linux; riscv64
@@ -23853,11 +27053,11 @@ $ docker pull bash@sha256:8303d1e4a9197d772da8163509b18a6c449e9646314a2195b7517e
 ## `bash:5.2-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:65e41bf7b1018b91706fe36561e886153302e721305c0d4ab508bfadaf90f187
+$ docker pull bash@sha256:218e490eb14af20b84e86e88886751b1a706329ce0cf0a57d9bd08e134aaaa26
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -23867,6 +27067,8 @@ $ docker pull bash@sha256:65e41bf7b1018b91706fe36561e886153302e721305c0d4ab508bf
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -24237,6 +27439,80 @@ $ docker pull bash@sha256:cbff7070332c117c717476d315f3631875c8cbf997066e0fd3862e
 		Size: 20.5 KB (20483 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:5.2-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:e46d3f2f9d3dfa0d4aeee3a9830b59a4c550d8636c0357c2da53258cd73a99e4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.8 MB (6838386 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:49608b53d3b9a9e3ef42f7a19c9aae32aa0d5bb4de8200bb12cdb827b20efaf5`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:24:12 GMT
+ENV _BASH_VERSION=5.2.37
+# Tue, 08 Dec 2026 22:24:12 GMT
+ENV _BASH_BASELINE=5.2.37
+# Tue, 08 Dec 2026 22:24:12 GMT
+ENV _BASH_BASELINE_PATCH=37
+# Tue, 08 Dec 2026 22:24:12 GMT
+ENV _BASH_LATEST_PATCH=37
+# Tue, 08 Dec 2026 22:24:12 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:24:13 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:24:13 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:24:13 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:6221287f342b6e4bfb363e499d5204d1cd2fbd4f829312a80f4e3b3916b52804`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 3.0 MB (3000833 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:18854ee8a3156ad434c9966344668b4fbfb26105bf3d8fa65bbb74a39dafec84`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 336.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.2-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:790a50fee607b47e683e5067db7322bbf498f52ed02e012b36d5f8bf3ad7148c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.8 KB (137811 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f9d44d8915421f890da8efc07d1b6ba5b2ec3d145b612bf9057734dc5b89de57`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:52af079ab2c678d2b90064a29177638de471e5ac4bebe11ddd4b49f3bc24dc8a`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c97c639c3f8bae2d745b9e1597c7e62347acf4fbc58b546670a7fecd8719a9ed`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 20.6 KB (20559 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:5.2-alpine3.25` - linux; s390x
 
 ```console
@@ -24314,7 +27590,7 @@ $ docker pull bash@sha256:8303d1e4a9197d772da8163509b18a6c449e9646314a2195b7517e
 ## `bash:5.2.37`
 
 ```console
-$ docker pull bash@sha256:364fe17ba8a3a1dc9e846da6ef40897838201fa3ab668eea5b113f1dc096cc14
+$ docker pull bash@sha256:b8d61f2a2e6424fb50ebd5f4f2bfe24943dbf4bf139ef49c709ea7798090c94f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24705,75 +27981,75 @@ $ docker pull bash@sha256:cbff7070332c117c717476d315f3631875c8cbf997066e0fd3862e
 ### `bash:5.2.37` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:74e3bde41e5069e5ac85aa5788f4ee3950d9a3838c5b85b9ca9c9c6269fb9d4a
+$ docker pull bash@sha256:e46d3f2f9d3dfa0d4aeee3a9830b59a4c550d8636c0357c2da53258cd73a99e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6692046 bytes)**  
+-	Total Size: **6.8 MB (6838386 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:06a06779a1255323d2184ac44c41ab0ed1c6c046ed1c35b2eb35fb4230f81e80`
+-	Image ID: `sha256:49608b53d3b9a9e3ef42f7a19c9aae32aa0d5bb4de8200bb12cdb827b20efaf5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Thu, 05 Nov 2026 21:15:49 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
 ENV _BASH_VERSION=5.2.37
-# Thu, 05 Nov 2026 21:15:49 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
 ENV _BASH_BASELINE=5.2.37
-# Thu, 05 Nov 2026 21:15:49 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
 ENV _BASH_BASELINE_PATCH=37
-# Thu, 05 Nov 2026 21:15:49 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
 ENV _BASH_LATEST_PATCH=37
-# Thu, 05 Nov 2026 21:15:49 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
-# Thu, 05 Nov 2026 21:15:50 GMT
+# Tue, 08 Dec 2026 22:24:12 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:24:13 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 05 Nov 2026 21:15:50 GMT
+# Tue, 08 Dec 2026 22:24:13 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 05 Nov 2026 21:15:50 GMT
+# Tue, 08 Dec 2026 22:24:13 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37168054457a084b46a7fa829c5ed1f902e5c795253ab297581f2eab72cfed71`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 3.0 MB (2966200 bytes)  
+	-	`sha256:6221287f342b6e4bfb363e499d5204d1cd2fbd4f829312a80f4e3b3916b52804`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 3.0 MB (3000833 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6519c5ab2fa221cc4c0319e4aaee266f76d1a52a620b19dfbb97717387212ab9`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 332.0 B  
+	-	`sha256:18854ee8a3156ad434c9966344668b4fbfb26105bf3d8fa65bbb74a39dafec84`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 336.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:5.2.37` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:65452d33386d1e4d2a1126996346add183cdc9b68abae92c4ab34444d3bbdb10
+$ docker pull bash@sha256:790a50fee607b47e683e5067db7322bbf498f52ed02e012b36d5f8bf3ad7148c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **136.4 KB (136398 bytes)**  
+-	Total Size: **137.8 KB (137811 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c14997d085248610740a57c14ccae8d20d1ca1e6c327d374d0a77e03436eb9be`
+-	Image ID: `sha256:f9d44d8915421f890da8efc07d1b6ba5b2ec3d145b612bf9057734dc5b89de57`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72c4b9dc4c578287a5becc06daee8abf4ed43b040c08b0bef97d63c6157a8c24`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 116.5 KB (116479 bytes)  
+	-	`sha256:52af079ab2c678d2b90064a29177638de471e5ac4bebe11ddd4b49f3bc24dc8a`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 117.3 KB (117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:65f76b8ed7f9feab7aeb7eee5be63b2d5478dd289345a2c257a45c5459ef307b`  
-		Last Modified: Thu, 05 Nov 2026 21:15:59 GMT  
-		Size: 19.9 KB (19919 bytes)  
+	-	`sha256:c97c639c3f8bae2d745b9e1597c7e62347acf4fbc58b546670a7fecd8719a9ed`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 20.6 KB (20559 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.2.37` - linux; riscv64
@@ -24927,11 +28203,11 @@ $ docker pull bash@sha256:8303d1e4a9197d772da8163509b18a6c449e9646314a2195b7517e
 ## `bash:5.2.37-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:65e41bf7b1018b91706fe36561e886153302e721305c0d4ab508bfadaf90f187
+$ docker pull bash@sha256:218e490eb14af20b84e86e88886751b1a706329ce0cf0a57d9bd08e134aaaa26
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -24941,6 +28217,8 @@ $ docker pull bash@sha256:65e41bf7b1018b91706fe36561e886153302e721305c0d4ab508bf
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -25309,6 +28587,80 @@ $ docker pull bash@sha256:cbff7070332c117c717476d315f3631875c8cbf997066e0fd3862e
 	-	`sha256:8fe552e042aee8d13b78ebaac6c9a8f731a8b1b0098efbdcfed4528b7b9f576a`  
 		Last Modified: Tue, 08 Dec 2026 22:09:54 GMT  
 		Size: 20.5 KB (20483 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `bash:5.2.37-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:e46d3f2f9d3dfa0d4aeee3a9830b59a4c550d8636c0357c2da53258cd73a99e4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **6.8 MB (6838386 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:49608b53d3b9a9e3ef42f7a19c9aae32aa0d5bb4de8200bb12cdb827b20efaf5`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:24:12 GMT
+ENV _BASH_VERSION=5.2.37
+# Tue, 08 Dec 2026 22:24:12 GMT
+ENV _BASH_BASELINE=5.2.37
+# Tue, 08 Dec 2026 22:24:12 GMT
+ENV _BASH_BASELINE_PATCH=37
+# Tue, 08 Dec 2026 22:24:12 GMT
+ENV _BASH_LATEST_PATCH=37
+# Tue, 08 Dec 2026 22:24:12 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -O bash.tar.gz "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz"; 	wget -O bash.tar.gz.sig "https://ftp.gnu.org/gnu/bash/bash-$_BASH_BASELINE.tar.gz.sig"; 		: "${_BASH_BASELINE_PATCH:=0}" "${_BASH_LATEST_PATCH:=0}"; 	if [ "$_BASH_LATEST_PATCH" -gt "$_BASH_BASELINE_PATCH" ]; then 		mkdir -p bash-patches; 		first="$(printf '%03d' "$(( _BASH_BASELINE_PATCH + 1 ))")"; 		last="$(printf '%03d' "$_BASH_LATEST_PATCH")"; 		majorMinor="${_BASH_VERSION%.*}"; 		for patch in $(seq -w "$first" "$last"); do 			url="https://ftp.gnu.org/gnu/bash/bash-$majorMinor-patches/bash${majorMinor//./}-$patch"; 			wget -O "bash-patches/$patch" "$url"; 			wget -O "bash-patches/$patch.sig" "$url.sig"; 		done; 	fi; 		apk add --no-cache --virtual .gpg-deps gnupg; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7C0135FB088AAF6C66C650B9BB5869F064EA74AB; 	gpg --batch --verify bash.tar.gz.sig bash.tar.gz; 	rm bash.tar.gz.sig; 	if [ -d bash-patches ]; then 		for sig in bash-patches/*.sig; do 			p="${sig%.sig}"; 			gpg --batch --verify "$sig" "$p"; 			rm "$sig"; 		done; 	fi; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	apk del --no-network .gpg-deps; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export CC='gcc -std=gnu89'; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	[ "$(bash -c 'echo "${BASH_VERSION%%[^0-9.]*}"')" = "$_BASH_VERSION" ]; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:24:13 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:24:13 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:24:13 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:6221287f342b6e4bfb363e499d5204d1cd2fbd4f829312a80f4e3b3916b52804`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 3.0 MB (3000833 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:18854ee8a3156ad434c9966344668b4fbfb26105bf3d8fa65bbb74a39dafec84`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 336.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:5.2.37-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:790a50fee607b47e683e5067db7322bbf498f52ed02e012b36d5f8bf3ad7148c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **137.8 KB (137811 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f9d44d8915421f890da8efc07d1b6ba5b2ec3d145b612bf9057734dc5b89de57`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:52af079ab2c678d2b90064a29177638de471e5ac4bebe11ddd4b49f3bc24dc8a`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 117.3 KB (117252 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c97c639c3f8bae2d745b9e1597c7e62347acf4fbc58b546670a7fecd8719a9ed`  
+		Last Modified: Tue, 08 Dec 2026 22:24:26 GMT  
+		Size: 20.6 KB (20559 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:5.2.37-alpine3.25` - linux; s390x
@@ -28373,7 +31725,7 @@ $ docker pull bash@sha256:b5e57102527b79f6a95df03ebbde5a0355ab41bf357592aae3a5aa
 ## `bash:devel`
 
 ```console
-$ docker pull bash@sha256:3d836d83452874f02db1618d11d1efa2d32f12341e7f9d7f223a0227d40e67af
+$ docker pull bash@sha256:2686a4febcba7040def3a45d2c321907409e6e81574be3d939fc853115228fcf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28744,13 +32096,13 @@ $ docker pull bash@sha256:a5c71c6aaa25f477ddbf7a20149ffd23cd6cb2cc4ebcbfc7e4c6e9
 ### `bash:devel` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:891f46d0003b5d2dc3c01607dcc674ee0f890b7f552e78cb511f266ba3280799
+$ docker pull bash@sha256:b6797ba7af18c558b928166ab6095fe4e6848c73d4c92e048509ea9f7c1b5c77
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7210980 bytes)**  
+-	Total Size: **7.2 MB (7210503 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fac65ba5f10133a35710305d2781d8a1a915f71f84a5dc4264515311557355c`
+-	Image ID: `sha256:10e4f3ab255f4bad5739d10dcd62b109a4cf7429c7ebf6dac626855c8e292068`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
@@ -28759,19 +32111,17 @@ $ docker pull bash@sha256:891f46d0003b5d2dc3c01607dcc674ee0f890b7f552e78cb511f26
 ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
 # Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Sat, 05 Dec 2026 03:23:37 GMT
-ENV _BASH_COMMIT=edeabcfb383d53ed90807ac2ce84d66f42721d31
-# Sat, 05 Dec 2026 03:23:37 GMT
-ENV _BASH_VERSION=devel-20261117
-# Sat, 05 Dec 2026 03:23:37 GMT
-COPY alpine-strcpy.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Sat, 05 Dec 2026 03:24:52 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -T2 -O bash.tar.gz "https://git.savannah.gnu.org/cgit/bash.git/snapshot/bash-$_BASH_COMMIT.tar.gz" || 		wget -O bash.tar.gz "https://github.com/tianon/mirror-bash/archive/$_BASH_COMMIT.tar.gz"; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	bash -c 'help' > /dev/null # buildkit
-# Sat, 05 Dec 2026 03:24:52 GMT
+# Tue, 08 Dec 2026 22:24:19 GMT
+ENV _BASH_COMMIT=1913352729df4c7f31e1644cfc9b9f2e22c820fc
+# Tue, 08 Dec 2026 22:24:19 GMT
+ENV _BASH_VERSION=devel-20261204
+# Tue, 08 Dec 2026 22:24:19 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -T2 -O bash.tar.gz "https://git.savannah.gnu.org/cgit/bash.git/snapshot/bash-$_BASH_COMMIT.tar.gz" || 		wget -O bash.tar.gz "https://github.com/tianon/mirror-bash/archive/$_BASH_COMMIT.tar.gz"; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:24:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Sat, 05 Dec 2026 03:24:52 GMT
+# Tue, 08 Dec 2026 22:24:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Sat, 05 Dec 2026 03:24:52 GMT
+# Tue, 08 Dec 2026 22:24:20 GMT
 CMD ["bash"]
 ```
 
@@ -28780,41 +32130,37 @@ CMD ["bash"]
 		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
 		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:623e0f178acea76ead492e750fa9d6705ae0b6d3bf3c4ae6b74dd648fad03926`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
-		Size: 455.0 B  
+	-	`sha256:6bbf63886e9331581509a98f848157a03e050777b6db8aabf45d22545e5c6c47`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 3.4 MB (3372946 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b55960584941e2b7cc44dcc1b38bdb941d69e05a9b2ecc954179d7839e07c3e`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
-		Size: 3.4 MB (3372972 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:89641abfaf1c7a82b904d63a4b905a988b53f2203f15ef55bd04978acb6a5936`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
-		Size: 336.0 B  
+	-	`sha256:da28684cf6ec8964929877d3e6ef778b0aa48628d9ac98753ad29fbba271e82d`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:devel` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:2736aa687434d4c20fc38b2de16a7d93a002911c75fe338351d84c05bcc85192
+$ docker pull bash@sha256:c2731586d203877b66fa66641221e9952c5947d8e8803512cedff31dbb49448e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **135.6 KB (135622 bytes)**  
+-	Total Size: **133.8 KB (133810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c9151ce3fcb6a5965ff197ad5de43dce253607c8cdb83677079a8d4214dfff1c`
+-	Image ID: `sha256:b3e09ab6aef85aa8e0c0df0a17af7db1e796b4f8d7f75c3005da94cf522e2e29`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:75a7c1a44161606af77a44796ba520b64817037f1bf19dc01af01b8246991280`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
+	-	`sha256:8e45515ea02a43b204efb315f480a3455da435c9875f94c1e2e68f4169152088`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
 		Size: 117.3 KB (117290 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:76ab2d83c13509f9b7e7e888bfc572c41a0dc265e3deb2e71ba83a6185f44dc9`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
-		Size: 18.3 KB (18332 bytes)  
+	-	`sha256:fd955684ce3bedf1b48edad2c40cea713bbc2ca6bc7d406acf6c5a32169ae3e5`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 16.5 KB (16520 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:devel` - linux; riscv64
@@ -28966,11 +32312,11 @@ $ docker pull bash@sha256:7e74e44088e066790ce19da8f97361d27c5a4f7f172ea514f17831
 ## `bash:devel-20261204`
 
 ```console
-$ docker pull bash@sha256:bfe325e852b8476f9216320bb2bdb47498905fdd03a75f1643a68a193f0e50cf
+$ docker pull bash@sha256:be4a4a124b58cfdd42f14e74d95364074d46ec587a5bbe71dec52fc3a275c5cb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -28980,6 +32326,8 @@ $ docker pull bash@sha256:bfe325e852b8476f9216320bb2bdb47498905fdd03a75f1643a68a
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -29330,6 +32678,76 @@ $ docker pull bash@sha256:a5c71c6aaa25f477ddbf7a20149ffd23cd6cb2cc4ebcbfc7e4c6e9
 		Size: 16.4 KB (16444 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:devel-20261204` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:b6797ba7af18c558b928166ab6095fe4e6848c73d4c92e048509ea9f7c1b5c77
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **7.2 MB (7210503 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:10e4f3ab255f4bad5739d10dcd62b109a4cf7429c7ebf6dac626855c8e292068`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:24:19 GMT
+ENV _BASH_COMMIT=1913352729df4c7f31e1644cfc9b9f2e22c820fc
+# Tue, 08 Dec 2026 22:24:19 GMT
+ENV _BASH_VERSION=devel-20261204
+# Tue, 08 Dec 2026 22:24:19 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -T2 -O bash.tar.gz "https://git.savannah.gnu.org/cgit/bash.git/snapshot/bash-$_BASH_COMMIT.tar.gz" || 		wget -O bash.tar.gz "https://github.com/tianon/mirror-bash/archive/$_BASH_COMMIT.tar.gz"; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:24:20 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:24:20 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:24:20 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:6bbf63886e9331581509a98f848157a03e050777b6db8aabf45d22545e5c6c47`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 3.4 MB (3372946 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:da28684cf6ec8964929877d3e6ef778b0aa48628d9ac98753ad29fbba271e82d`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 340.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:devel-20261204` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:c2731586d203877b66fa66641221e9952c5947d8e8803512cedff31dbb49448e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **133.8 KB (133810 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b3e09ab6aef85aa8e0c0df0a17af7db1e796b4f8d7f75c3005da94cf522e2e29`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:8e45515ea02a43b204efb315f480a3455da435c9875f94c1e2e68f4169152088`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 117.3 KB (117290 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:fd955684ce3bedf1b48edad2c40cea713bbc2ca6bc7d406acf6c5a32169ae3e5`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 16.5 KB (16520 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:devel-20261204` - linux; s390x
 
 ```console
@@ -29403,11 +32821,11 @@ $ docker pull bash@sha256:7e74e44088e066790ce19da8f97361d27c5a4f7f172ea514f17831
 ## `bash:devel-20261204-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:bfe325e852b8476f9216320bb2bdb47498905fdd03a75f1643a68a193f0e50cf
+$ docker pull bash@sha256:be4a4a124b58cfdd42f14e74d95364074d46ec587a5bbe71dec52fc3a275c5cb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -29417,6 +32835,8 @@ $ docker pull bash@sha256:bfe325e852b8476f9216320bb2bdb47498905fdd03a75f1643a68a
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -29767,6 +33187,76 @@ $ docker pull bash@sha256:a5c71c6aaa25f477ddbf7a20149ffd23cd6cb2cc4ebcbfc7e4c6e9
 		Size: 16.4 KB (16444 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `bash:devel-20261204-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull bash@sha256:b6797ba7af18c558b928166ab6095fe4e6848c73d4c92e048509ea9f7c1b5c77
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **7.2 MB (7210503 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:10e4f3ab255f4bad5739d10dcd62b109a4cf7429c7ebf6dac626855c8e292068`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 22:24:19 GMT
+ENV _BASH_COMMIT=1913352729df4c7f31e1644cfc9b9f2e22c820fc
+# Tue, 08 Dec 2026 22:24:19 GMT
+ENV _BASH_VERSION=devel-20261204
+# Tue, 08 Dec 2026 22:24:19 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -T2 -O bash.tar.gz "https://git.savannah.gnu.org/cgit/bash.git/snapshot/bash-$_BASH_COMMIT.tar.gz" || 		wget -O bash.tar.gz "https://github.com/tianon/mirror-bash/archive/$_BASH_COMMIT.tar.gz"; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:24:20 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Tue, 08 Dec 2026 22:24:20 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Tue, 08 Dec 2026 22:24:20 GMT
+CMD ["bash"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:6bbf63886e9331581509a98f848157a03e050777b6db8aabf45d22545e5c6c47`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 3.4 MB (3372946 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:da28684cf6ec8964929877d3e6ef778b0aa48628d9ac98753ad29fbba271e82d`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 340.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `bash:devel-20261204-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull bash@sha256:c2731586d203877b66fa66641221e9952c5947d8e8803512cedff31dbb49448e
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **133.8 KB (133810 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b3e09ab6aef85aa8e0c0df0a17af7db1e796b4f8d7f75c3005da94cf522e2e29`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:8e45515ea02a43b204efb315f480a3455da435c9875f94c1e2e68f4169152088`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 117.3 KB (117290 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:fd955684ce3bedf1b48edad2c40cea713bbc2ca6bc7d406acf6c5a32169ae3e5`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 16.5 KB (16520 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `bash:devel-20261204-alpine3.25` - linux; s390x
 
 ```console
@@ -29840,7 +33330,7 @@ $ docker pull bash@sha256:7e74e44088e066790ce19da8f97361d27c5a4f7f172ea514f17831
 ## `bash:devel-alpine3.25`
 
 ```console
-$ docker pull bash@sha256:3d836d83452874f02db1618d11d1efa2d32f12341e7f9d7f223a0227d40e67af
+$ docker pull bash@sha256:2686a4febcba7040def3a45d2c321907409e6e81574be3d939fc853115228fcf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30211,13 +33701,13 @@ $ docker pull bash@sha256:a5c71c6aaa25f477ddbf7a20149ffd23cd6cb2cc4ebcbfc7e4c6e9
 ### `bash:devel-alpine3.25` - linux; ppc64le
 
 ```console
-$ docker pull bash@sha256:891f46d0003b5d2dc3c01607dcc674ee0f890b7f552e78cb511f266ba3280799
+$ docker pull bash@sha256:b6797ba7af18c558b928166ab6095fe4e6848c73d4c92e048509ea9f7c1b5c77
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.2 MB (7210980 bytes)**  
+-	Total Size: **7.2 MB (7210503 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fac65ba5f10133a35710305d2781d8a1a915f71f84a5dc4264515311557355c`
+-	Image ID: `sha256:10e4f3ab255f4bad5739d10dcd62b109a4cf7429c7ebf6dac626855c8e292068`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
@@ -30226,19 +33716,17 @@ $ docker pull bash@sha256:891f46d0003b5d2dc3c01607dcc674ee0f890b7f552e78cb511f26
 ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
 # Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Sat, 05 Dec 2026 03:23:37 GMT
-ENV _BASH_COMMIT=edeabcfb383d53ed90807ac2ce84d66f42721d31
-# Sat, 05 Dec 2026 03:23:37 GMT
-ENV _BASH_VERSION=devel-20261117
-# Sat, 05 Dec 2026 03:23:37 GMT
-COPY alpine-strcpy.patch /usr/local/src/tianon-bash-patches/ # buildkit
-# Sat, 05 Dec 2026 03:24:52 GMT
-RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -T2 -O bash.tar.gz "https://git.savannah.gnu.org/cgit/bash.git/snapshot/bash-$_BASH_COMMIT.tar.gz" || 		wget -O bash.tar.gz "https://github.com/tianon/mirror-bash/archive/$_BASH_COMMIT.tar.gz"; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		for p in /usr/local/src/tianon-bash-patches/*; do 		patch 			--directory=/usr/local/src/bash 			--input="$p" 			--strip=1 		; 	done; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	bash -c 'help' > /dev/null # buildkit
-# Sat, 05 Dec 2026 03:24:52 GMT
+# Tue, 08 Dec 2026 22:24:19 GMT
+ENV _BASH_COMMIT=1913352729df4c7f31e1644cfc9b9f2e22c820fc
+# Tue, 08 Dec 2026 22:24:19 GMT
+ENV _BASH_VERSION=devel-20261204
+# Tue, 08 Dec 2026 22:24:19 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bison 		coreutils 		dpkg-dev dpkg 		gcc 		libc-dev 		make 		ncurses-dev 		patch 		tar 	; 		wget -T2 -O bash.tar.gz "https://git.savannah.gnu.org/cgit/bash.git/snapshot/bash-$_BASH_COMMIT.tar.gz" || 		wget -O bash.tar.gz "https://github.com/tianon/mirror-bash/archive/$_BASH_COMMIT.tar.gz"; 		mkdir -p /usr/local/src/bash; 	tar 		--extract 		--file=bash.tar.gz 		--strip-components=1 		--directory=/usr/local/src/bash 	; 	rm bash.tar.gz; 		if [ -d bash-patches ]; then 		apk add --no-cache --virtual .patch-deps patch; 		for p in bash-patches/*; do 			patch 				--directory=/usr/local/src/bash 				--input="$(readlink -f "$p")" 				--strip=0 			; 			rm "$p"; 		done; 		rmdir bash-patches; 		apk del --no-network .patch-deps; 	fi; 		cd /usr/local/src/bash; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-readline 		--with-curses 		--without-bash-malloc 	|| { 		cat >&2 config.log; 		false; 	}; 	make -j "$(nproc)"; 	make install; 	cd /; 	rm -r /usr/local/src/bash; 		rm -rf 		/usr/local/share/doc/bash/*.html 		/usr/local/share/info 		/usr/local/share/locale 		/usr/local/share/man 	; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .bash-rundeps $runDeps; 	apk del --no-network .build-deps; 		[ "$(which bash)" = '/usr/local/bin/bash' ]; 	bash --version; 	bash -c 'help' > /dev/null # buildkit
+# Tue, 08 Dec 2026 22:24:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Sat, 05 Dec 2026 03:24:52 GMT
+# Tue, 08 Dec 2026 22:24:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Sat, 05 Dec 2026 03:24:52 GMT
+# Tue, 08 Dec 2026 22:24:20 GMT
 CMD ["bash"]
 ```
 
@@ -30247,41 +33735,37 @@ CMD ["bash"]
 		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
 		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:623e0f178acea76ead492e750fa9d6705ae0b6d3bf3c4ae6b74dd648fad03926`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
-		Size: 455.0 B  
+	-	`sha256:6bbf63886e9331581509a98f848157a03e050777b6db8aabf45d22545e5c6c47`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 3.4 MB (3372946 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b55960584941e2b7cc44dcc1b38bdb941d69e05a9b2ecc954179d7839e07c3e`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
-		Size: 3.4 MB (3372972 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:89641abfaf1c7a82b904d63a4b905a988b53f2203f15ef55bd04978acb6a5936`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
-		Size: 336.0 B  
+	-	`sha256:da28684cf6ec8964929877d3e6ef778b0aa48628d9ac98753ad29fbba271e82d`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `bash:devel-alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull bash@sha256:2736aa687434d4c20fc38b2de16a7d93a002911c75fe338351d84c05bcc85192
+$ docker pull bash@sha256:c2731586d203877b66fa66641221e9952c5947d8e8803512cedff31dbb49448e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **135.6 KB (135622 bytes)**  
+-	Total Size: **133.8 KB (133810 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c9151ce3fcb6a5965ff197ad5de43dce253607c8cdb83677079a8d4214dfff1c`
+-	Image ID: `sha256:b3e09ab6aef85aa8e0c0df0a17af7db1e796b4f8d7f75c3005da94cf522e2e29`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:75a7c1a44161606af77a44796ba520b64817037f1bf19dc01af01b8246991280`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
+	-	`sha256:8e45515ea02a43b204efb315f480a3455da435c9875f94c1e2e68f4169152088`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
 		Size: 117.3 KB (117290 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:76ab2d83c13509f9b7e7e888bfc572c41a0dc265e3deb2e71ba83a6185f44dc9`  
-		Last Modified: Sat, 05 Dec 2026 03:25:06 GMT  
-		Size: 18.3 KB (18332 bytes)  
+	-	`sha256:fd955684ce3bedf1b48edad2c40cea713bbc2ca6bc7d406acf6c5a32169ae3e5`  
+		Last Modified: Tue, 08 Dec 2026 22:24:29 GMT  
+		Size: 16.5 KB (16520 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `bash:devel-alpine3.25` - linux; riscv64
