@@ -1,10 +1,10 @@
-# `mongo:9.0.8-resolute`
+# `mongo:9.0.9-resolute`
 
 ## Docker Metadata
 
-- Image ID: `sha256:30a4d5e90081452a599956051ec1630602860cb38e2289ef81c8ad8563565ddd`
-- Created: `2026-12-02T05:17:47.928188106Z`
-- Virtual Size: ~ 1.13 Gb  
+- Image ID: `sha256:4647a757c6c246ddf1d1cb71a5b7885fcb16f610ca957dad99b1bb7d493647b8`
+- Created: `2026-12-08T21:55:53.074818413Z`
+- Virtual Size: ~ 1.15 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -17,7 +17,7 @@
   - `MONGO_PACKAGE=mongodb-org`
   - `MONGO_REPO=repo.mongodb.org`
   - `MONGO_MAJOR=9.0`
-  - `MONGO_VERSION=9.0.8`
+  - `MONGO_VERSION=9.0.9`
   - `HOME=/data/db`
   - `GLIBC_TUNABLES=glibc.pthread.rseq=0`
 - Labels:
@@ -696,15 +696,9 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `Univ-Coimbra`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris glibc=2.43-2ubuntu2.7
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz' glibc_2.43.orig.tar.xz 20297012 SHA512:25765f86bf54a22fc69dd13023ec9be59bd7e1f9d6ea1630cf21851898df2043bb8a01538c4b5fdd06495d0163289362b0768b391b0617f709b89a777168291c
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz.asc' glibc_2.43.orig.tar.xz.asc 1018 SHA512:6e26f0edee146710bcb73c3890c455e8b479009f99d284c43ea695b73bfe45e4ba47d1460300ce8c7496689b0c21a1c77e6359e005957973648b86755160c8f5
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.7.debian.tar.xz' glibc_2.43-2ubuntu2.7.debian.tar.xz 543520 SHA512:f66a3c076d8ecc353d88e3911b29d93772166d568171a08fd1fecd893bed8dd502cc869f62b1d6f0f58639304d023c90bcc0119f6cdb90bcab941a2a430ba66d
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.7.dsc' glibc_2.43-2ubuntu2.7.dsc 9078 SHA512:e07a7964e1f288ad522af37af1608abc4ff06b6d94aa075a5835317194b9f44c497361cd2ce53c1fc5eb96ddccc62747efcfba99952c6430e8cb74d182e6c0eb
-```
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-5ubuntu2`
 
@@ -1490,17 +1484,17 @@ Licenses: (parsed from: `/usr/share/doc/mongodb-mongosh/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `mongodb-org=9.0.8`
+### `dpkg` source package: `mongodb-org=9.0.9`
 
 Binary Packages:
 
-- `mongodb-org=9.0.8`
-- `mongodb-org-database=9.0.8`
-- `mongodb-org-database-tools-extra=9.0.8`
-- `mongodb-org-mongos=9.0.8`
-- `mongodb-org-server=9.0.8`
-- `mongodb-org-shell=9.0.8`
-- `mongodb-org-tools=9.0.8`
+- `mongodb-org=9.0.9`
+- `mongodb-org-database=9.0.9`
+- `mongodb-org-database-tools-extra=9.0.9`
+- `mongodb-org-mongos=9.0.9`
+- `mongodb-org-server=9.0.9`
+- `mongodb-org-shell=9.0.9`
+- `mongodb-org-tools=9.0.9`
 
 **WARNING:** unable to detect licenses! (package likely not compliant with DEP-5)  
 If source is available (seen below), check the contents of `debian/copyright` within it.
@@ -1566,11 +1560,11 @@ $ apt-get source -qq --print-uris nettle=3.10.2-1
 'http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.10.2-1.debian.tar.xz' nettle_3.10.2-1.debian.tar.xz 25052 SHA256:6f5be658d8bfbc5ffd3c75bd15b8a40fd51c5dd4ae10519d7835be135944f0a7
 ```
 
-### `dpkg` source package: `nghttp2=1.68.0-2ubuntu0.2`
+### `dpkg` source package: `nghttp2=1.68.0-2ubuntu0.3`
 
 Binary Packages:
 
-- `libnghttp2-14:amd64=1.68.0-2ubuntu0.2`
+- `libnghttp2-14:amd64=1.68.0-2ubuntu0.3`
 
 Licenses: (parsed from: `/usr/share/doc/libnghttp2-14/copyright`)
 
@@ -1581,9 +1575,15 @@ Licenses: (parsed from: `/usr/share/doc/libnghttp2-14/copyright`)
 - `MIT`
 - `all-permissive`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris nghttp2=1.68.0-2ubuntu0.3
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0.orig.tar.gz' nghttp2_1.68.0.orig.tar.gz 2638098 SHA512:5f9204463b7a97060ff8ca2edbb1576ec194cb8c545bd4b90a3a35d72eb2a1c39bb588f85f7e21bfb31396552e90a47c5c8ecada5273d49b7e81b23d08eb0fa5
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0.orig.tar.gz.asc' nghttp2_1.68.0.orig.tar.gz.asc 833 SHA512:93eba11415c29789dac80874b2cb4f6341195f52d2b43ab9a00542bf7bf8c96d4ed776a0f91c8803998e6dea337a0635bc0a93835a5284e921867f6de1fa2581
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0-2ubuntu0.3.debian.tar.xz' nghttp2_1.68.0-2ubuntu0.3.debian.tar.xz 18556 SHA512:7d73d2151b1be466c1087cd69d2bac85da9827e8fdae7d5498ab57b0b507a99209636d73ae2b5c55005b6881d61e6ac52f411503dc53f27ccb00dfa920c179e6
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0-2ubuntu0.3.dsc' nghttp2_1.68.0-2ubuntu0.3.dsc 2868 SHA512:8101c3d61217b5059a011cb9cd3f770681fe33162acd5a1cb04461edaf89427c9a4b8179cb04eff85b4fb6ec0aaa78629d0f3489badd1ead2f437776f2a859d5
+```
 
 ### `dpkg` source package: `numactl=2.0.19-1build1`
 
@@ -1649,13 +1649,13 @@ $ apt-get source -qq --print-uris openldap=2.6.10+dfsg-1ubuntu5
 'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg-1ubuntu5.dsc' openldap_2.6.10+dfsg-1ubuntu5.dsc 3426 SHA256:88dcaf31dac1a493430427d7d9ff2cb5c4138b1e0ab6c53c5be7c1d9c87f403c
 ```
 
-### `dpkg` source package: `openssl=3.5.5-1ubuntu3.7`
+### `dpkg` source package: `openssl=3.5.5-1ubuntu3.8`
 
 Binary Packages:
 
-- `libssl3t64:amd64=3.5.5-1ubuntu3.7`
-- `openssl=3.5.5-1ubuntu3.7`
-- `openssl-provider-legacy=3.5.5-1ubuntu3.7`
+- `libssl3t64:amd64=3.5.5-1ubuntu3.8`
+- `openssl=3.5.5-1ubuntu3.8`
+- `openssl-provider-legacy=3.5.5-1ubuntu3.8`
 
 Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/openssl/copyright`, `/usr/share/doc/openssl-provider-legacy/copyright`)
 
@@ -1664,9 +1664,15 @@ Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/o
 - `GPL-1`
 - `GPL-1+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris openssl=3.5.5-1ubuntu3.8
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5.orig.tar.gz' openssl_3.5.5.orig.tar.gz 53104821 SHA512:7cf0eb91bac175f7fe0adcafef457790d43fe7f98e2d4bef681c2fd5ca365e1fa5b562c645a60ab602365adedf9d91c074624eea66d3d7e155639fc50d5861ec
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5.orig.tar.gz.asc' openssl_3.5.5.orig.tar.gz.asc 833 SHA512:82645f4fb427467b1e52f096ef6c6ccbdaa5aefcd28c8d3149a92f7c7711d0936e1e097f4168db6196809c19f83c1b85068d327cc1f0c5ad9f33d9d3686003d7
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5-1ubuntu3.8.debian.tar.xz' openssl_3.5.5-1ubuntu3.8.debian.tar.xz 205888 SHA512:1cd85026ded5d1d6c93e2f1f4c7f1be06639309008f6a36a2c737b3bed8d90da073d06cc9f4f80b95d6eac4b8e186f4069977dd417b9fc45b033f490c111b4a2
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5-1ubuntu3.8.dsc' openssl_3.5.5-1ubuntu3.8.dsc 2742 SHA512:9ddfaa03d224eb98af80ed52d285848177efb53cf8dc6f1c5746cd639827abcedc33e19860a5a6110fe0579236c15f0b3a8a5658c38146a19025d968257d6491
+```
 
 ### `dpkg` source package: `p11-kit=0.26.2-2`
 
