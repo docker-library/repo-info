@@ -1,14 +1,16 @@
 ## `sapmachine:21-jdk-ubuntu-resolute`
 
 ```console
-$ docker pull sapmachine@sha256:3d53f1676fc9ef9593937505b2a2eb885f1193bbbbd138531d46d9d47aec313c
+$ docker pull sapmachine@sha256:6352ef625a33301f19a7d75805120de63a3fb290798abe8246a3647cb695bbcb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 4
+-	Platforms: 6
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm64 variant v8
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 
 ### `sapmachine:21-jdk-ubuntu-resolute` - linux; amd64
@@ -179,4 +181,89 @@ $ docker pull sapmachine@sha256:e4e89acdb9bb029bb5c4ac6c230a23f6ee4bfb7f845c6e56
 	-	`sha256:a0d2496f2e0cd388a35dcdcec330d2ec2b5d0d2a5efb0c91494d9221bf3e9f32`  
 		Last Modified: Tue, 08 Dec 2026 22:31:16 GMT  
 		Size: 11.3 KB (11335 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `sapmachine:21-jdk-ubuntu-resolute` - linux; ppc64le
+
+```console
+$ docker pull sapmachine@sha256:6ebfa9de69e53075cbab4a8bba0c16763f0472ef6af88f140ca14a9a5df8ed59
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **272.4 MB (272393036 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:c85539dff07ce631b967f5fe3bc197994b3f9f60ae88e526dcc96469a35baa90`
+-	Default Command: `["jshell"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 15:52:59 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.8875.tar --tag 26.04
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:53:00.878651+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+
+Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
+It is the world's most popular operating system across public clouds and OpenStack clouds.
+It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
+Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
+
+# Mon, 23 Nov 2026 15:53:00 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:53:00.878651+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+
+Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
+It is the world's most popular operating system across public clouds and OpenStack clouds.
+It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
+Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
+
+# Mon, 23 Nov 2026 15:53:01 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.8875.tar
+# Wed, 09 Dec 2026 02:10:36 GMT
+RUN apt-get update &&     apt-get -y --no-install-recommends install ca-certificates gnupg &&     export GNUPGHOME="$(mktemp -d)" &&     gpg --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/sapmachine.gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys CACB9FE09150307D1D22D82962754C3B3ABCFE23 &&     chmod 644 /usr/share/keyrings/sapmachine.gpg &&     {         echo 'Types: deb';         echo 'URIs: https://dist.sapmachine.io/debian';         echo 'Suites: stable';         echo 'Components: main';         echo 'Architectures: amd64 arm64 ppc64el';         echo 'Signed-By: /usr/share/keyrings/sapmachine.gpg';     } > /etc/apt/sources.list.d/sapmachine.sources &&     apt-get update &&     apt-get -y --no-install-recommends install sapmachine-21-jdk=21.0.13.1 &&     apt-get remove -y --purge --autoremove ca-certificates gnupg &&     rm -rf "$GNUPGHOME" /var/lib/apt/lists/* # buildkit
+# Wed, 09 Dec 2026 02:10:36 GMT
+ENV JAVA_HOME=/usr/lib/jvm/sapmachine-21
+# Wed, 09 Dec 2026 02:10:36 GMT
+CMD ["jshell"]
+```
+
+-	Layers:
+	-	`sha256:b5aa7674d6c8e3b33ad5e61a4cb16513b3ed8bd500bafa8f7b9d2d507ecf3e72`  
+		Last Modified: Mon, 23 Nov 2026 20:06:13 GMT  
+		Size: 47.3 MB (47288186 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ed038ec249c9c33544e354b0b7ac6dd7ebe8253881f584449a78b685ff4fff82`  
+		Last Modified: Mon, 23 Nov 2026 20:06:16 GMT  
+		Size: 392.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2e6d71d63d770eac753463607925ef5d6bfcbd5af90d743d75e334e12c8acc77`  
+		Last Modified: Wed, 09 Dec 2026 02:11:40 GMT  
+		Size: 225.1 MB (225104458 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `sapmachine:21-jdk-ubuntu-resolute` - unknown; unknown
+
+```console
+$ docker pull sapmachine@sha256:93d386621bbe1fa31e696fd3d4008449f9169fa19467db6afec7b2f4c3b3fbfe
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.4 MB (4431093 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:59b4cf37936f39979b22f19fdec1bc78602c5ff6496edf15b704900d2c1f5b8f`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:881ff2cead2dabf6d54b8e053e6b6618ce8854aa1863a148aa5daf3fa203de51`  
+		Last Modified: Wed, 09 Dec 2026 02:11:35 GMT  
+		Size: 4.4 MB (4419842 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:3da753608c1ec7603a83c26b8374a367a30e94e5e29bb08f604e2d9519ac3b1b`  
+		Last Modified: Wed, 09 Dec 2026 02:11:34 GMT  
+		Size: 11.3 KB (11251 bytes)  
 		MIME: application/vnd.in-toto+json
