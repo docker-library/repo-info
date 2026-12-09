@@ -1,7 +1,7 @@
 ## `convertigo:latest`
 
 ```console
-$ docker pull convertigo@sha256:176ab5a56314dd26117329241d3e938dc3df8a8eb950aea3ec50224c041678b2
+$ docker pull convertigo@sha256:a6c79541e477b267b28f37d5dce56fdd0b9388141a277a2bdb3996a06b42ffe7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,13 +14,13 @@ $ docker pull convertigo@sha256:176ab5a56314dd26117329241d3e938dc3df8a8eb950aea3
 ### `convertigo:latest` - linux; amd64
 
 ```console
-$ docker pull convertigo@sha256:578cb2cdf6ae348cfec4db4929ab17079fe1fe944436e6829cf74942bda55a05
+$ docker pull convertigo@sha256:d00cfc557420c5ec061f1cb722a25030f1f12b910cce963ec65ef69b134a40ad
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **328.2 MB (328151416 bytes)**  
+-	Total Size: **345.2 MB (345179293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20df789440fdf8132c3ecf6d2b3d8e7784b0fe67059eca40970e067fca451666`
+-	Image ID: `sha256:c9a42ee720e7f291fb80e6dcff12b77fba316f1cf9b548b6d178340608f4b9e0`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["convertigo"]`
 
@@ -55,69 +55,69 @@ COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 # Wed, 02 Dec 2026 05:10:30 GMT
 CMD ["jshell"]
-# Wed, 02 Dec 2026 06:27:11 GMT
+# Tue, 08 Dec 2026 21:50:54 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:11 GMT
+# Tue, 08 Dec 2026 21:50:54 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:11 GMT
+# Tue, 08 Dec 2026 21:50:54 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:11 GMT
+# Tue, 08 Dec 2026 21:50:54 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:11 GMT
+# Tue, 08 Dec 2026 21:50:54 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:11 GMT
+# Tue, 08 Dec 2026 21:50:54 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:11 GMT
+# Tue, 08 Dec 2026 21:50:54 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:11 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:11 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:27:38 GMT
+# Tue, 08 Dec 2026 21:50:54 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:50:54 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:51:26 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:27:38 GMT
+# Tue, 08 Dec 2026 21:51:26 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:27:38 GMT
+# Tue, 08 Dec 2026 21:51:26 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:27:38 GMT
+# Tue, 08 Dec 2026 21:51:26 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:27:38 GMT
+# Tue, 08 Dec 2026 21:51:26 GMT
 CMD ["catalina.sh" "run"]
-# Mon, 07 Dec 2026 19:37:18 GMT
+# Tue, 08 Dec 2026 21:56:44 GMT
 ENV SWT_GTK3=0
-# Mon, 07 Dec 2026 19:37:18 GMT
+# Tue, 08 Dec 2026 21:56:44 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Mon, 07 Dec 2026 19:37:18 GMT
+# Tue, 08 Dec 2026 21:56:44 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Mon, 07 Dec 2026 19:37:18 GMT
+# Tue, 08 Dec 2026 21:56:44 GMT
 WORKDIR /usr/local/tomcat
-# Mon, 07 Dec 2026 19:37:50 GMT
+# Tue, 08 Dec 2026 21:56:56 GMT
 RUN apt-get update -y   && apt-get install -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg     sudo     tini     unzip   && apt-get remove -y --purge libfreetype6   && apt-get autoremove -y   && rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 07 Dec 2026 19:37:50 GMT
+# Tue, 08 Dec 2026 21:56:56 GMT
 RUN groupmod -n convertigo ubuntu   && usermod -l convertigo -d /home/convertigo -m ubuntu   && mkdir -p /workspace   && chown -R 1000:1000 /workspace   && chmod -R 777 /workspace   && echo "convertigo ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/convertigo   && chmod 0440 /etc/sudoers.d/convertigo # buildkit
-# Mon, 07 Dec 2026 19:37:51 GMT
+# Tue, 08 Dec 2026 21:56:56 GMT
 RUN sed -i.bak         -e '/protocol="AJP/d'         -e '/JasperListener/d'         -e 's,VersionLoggerListener" />,VersionLoggerListener" logArgs="false" />,'         -e 's/port="8080"/port="28080" maxThreads="64000" relaxedQueryChars="{}[]|"/'         -e 's,</Host>,  <Valve className="org.apache.catalina.valves.RemoteIpValve" />\n        <Valve className="org.apache.catalina.valves.ErrorReportValve"  errorCode.404="webapps/convertigo/404.html" errorCode.0="webapps/convertigo/error.html" showReport="false" showServerInfo="false" />\n      </Host>,'         -e 's,</Service>,<!--SSL<Connector port="28443" protocol="org.apache.coyote.http11.Http11AprProtocol" SSLEnabled="true" maxThreads="64000" relaxedQueryChars="{}[]|">\n      <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />\n      <SSLHostConfig>\n        <Certificate certificateKeyFile="/certs/key.pem"\n                     certificateFile="/certs/cert.pem"\n                     certificateChainFile="/certs/chain.pem"\n                     type="RSA" />\n      </SSLHostConfig>\n    </Connector>SSL-->\n  </Service>,'         conf/server.xml     && sed -i.bak         -e 's,<Context>,<Context sessionCookiePath="/">,'         -e 's,</Context>,<Manager pathname="" /><CookieProcessor sameSiteCookies="unset" /></Context>,'         conf/context.xml     && rm -rf webapps/* bin/*.bat conf/server.xml.bak /tmp/*     && mkdir webapps/ROOT     && chown -R convertigo:convertigo conf temp work logs     && chmod -w conf/*     && chmod 777 conf/context.xml conf/server.xml # buildkit
-# Mon, 07 Dec 2026 19:37:51 GMT
+# Tue, 08 Dec 2026 21:56:56 GMT
 ENV CONVERTIGO_VERSION=8.4.8
-# Mon, 07 Dec 2026 19:37:51 GMT
+# Tue, 08 Dec 2026 21:56:56 GMT
 ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.8/convertigo-8.4.8.war
-# Mon, 07 Dec 2026 19:37:51 GMT
+# Tue, 08 Dec 2026 21:56:56 GMT
 ENV CONVERTIGO_GPG_KEYS=6A7779BB78FE368DF74B708FD4DA8FBEB64BF75F
-# Mon, 07 Dec 2026 19:37:56 GMT
+# Tue, 08 Dec 2026 21:57:03 GMT
 RUN export GNUPGHOME="$(mktemp -d)"     && ( gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$CONVERTIGO_GPG_KEYS"     || gpg --batch --keyserver keyserver.pgp.com --recv-keys "$CONVERTIGO_GPG_KEYS" )     && curl -fSL -o /tmp/convertigo.war $CONVERTIGO_WAR_URL     && curl -fSL -o /tmp/convertigo.war.asc $CONVERTIGO_WAR_URL.asc     && gpg --batch --verify /tmp/convertigo.war.asc /tmp/convertigo.war     && mkdir -p webapps/ROOT webapps/convertigo     && mkdir /certs && chmod 777 /certs     && (cd webapps/convertigo         && unzip -q /tmp/convertigo.war         && chmod 777 WEB-INF/web.xml WEB-INF/lib WEB-INF/classes         && chmod -R a+rX WEB-INF/lib WEB-INF/classes         && rm -rf /tmp/*) # buildkit
-# Mon, 07 Dec 2026 19:37:56 GMT
+# Tue, 08 Dec 2026 21:57:03 GMT
 COPY ./root-index.html webapps/ROOT/index.html # buildkit
-# Mon, 07 Dec 2026 19:37:56 GMT
+# Tue, 08 Dec 2026 21:57:03 GMT
 COPY ./docker-entrypoint.sh / # buildkit
-# Mon, 07 Dec 2026 19:37:56 GMT
+# Tue, 08 Dec 2026 21:57:03 GMT
 WORKDIR /workspace
-# Mon, 07 Dec 2026 19:37:56 GMT
+# Tue, 08 Dec 2026 21:57:03 GMT
 VOLUME [/workspace]
-# Mon, 07 Dec 2026 19:37:56 GMT
+# Tue, 08 Dec 2026 21:57:03 GMT
 EXPOSE map[28080/tcp:{}]
-# Mon, 07 Dec 2026 19:37:56 GMT
+# Tue, 08 Dec 2026 21:57:03 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 19:37:56 GMT
+# Tue, 08 Dec 2026 21:57:03 GMT
 CMD ["convertigo"]
 ```
 
@@ -142,17 +142,17 @@ CMD ["convertigo"]
 		Last Modified: Wed, 02 Dec 2026 05:10:38 GMT  
 		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4389298af9ba9fac78c5f489227f85402974e350b80bc4e92045045a37fe05d5`  
-		Last Modified: Wed, 02 Dec 2026 06:27:46 GMT  
-		Size: 137.0 B  
+	-	`sha256:1a9ee709c174a5fd9644b45618f69be57a69c84504ccee0176a95b5ba4ff36da`  
+		Last Modified: Tue, 08 Dec 2026 21:51:36 GMT  
+		Size: 138.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c832a33b7fc79e38b417c6bd7be9579ccaab9646a8a3200f1dbffa771c1e27a7`  
-		Last Modified: Wed, 02 Dec 2026 06:27:46 GMT  
-		Size: 14.4 MB (14391147 bytes)  
+	-	`sha256:a59da9bd250032688d61a5ab6d55019fc241cdb766ece4434c90823cb44456cc`  
+		Last Modified: Tue, 08 Dec 2026 21:51:37 GMT  
+		Size: 31.4 MB (31416996 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -166,29 +166,29 @@ CMD ["convertigo"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f86654286cb9cf01d193dee6cd2ac4b151a90f1bb8e79174c528ecdd62e75e3`  
-		Last Modified: Mon, 07 Dec 2026 19:38:17 GMT  
-		Size: 6.8 MB (6836348 bytes)  
+	-	`sha256:8dc8360675b01517202684dc08ca33c609e936c82daac4632e73541c671586df`  
+		Last Modified: Tue, 08 Dec 2026 21:57:23 GMT  
+		Size: 6.8 MB (6838394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:60007be832d83fd0b507308a47c86c718162d7ecb5e7279116009f316b8a29e1`  
-		Last Modified: Mon, 07 Dec 2026 19:38:17 GMT  
-		Size: 3.6 KB (3618 bytes)  
+	-	`sha256:afe818410e9dbafa1d0fd79d2c78cd6af8019d2b4feb7bfd33591b26799747b3`  
+		Last Modified: Tue, 08 Dec 2026 21:57:23 GMT  
+		Size: 3.6 KB (3620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fdcf512c994e823835214215acb6b2bff784f98a3811e40f8ff514df51a39b54`  
-		Last Modified: Mon, 07 Dec 2026 19:38:17 GMT  
-		Size: 28.1 KB (28068 bytes)  
+	-	`sha256:6c6d72b3b08201675a4580b5042350e54a4da0adf36c6d74463888bdcbcbba66`  
+		Last Modified: Tue, 08 Dec 2026 21:57:23 GMT  
+		Size: 28.1 KB (28060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e75f9637b00d6736549ba97ec6c7a699ae7760bf1bd2be46e1777629477946b7`  
-		Last Modified: Mon, 07 Dec 2026 19:38:21 GMT  
-		Size: 164.5 MB (164502772 bytes)  
+	-	`sha256:fdd578e9f13420b1da778c5ebc743296b7ad1d6f7598f6aa956dc2d0c3a08749`  
+		Last Modified: Tue, 08 Dec 2026 21:57:26 GMT  
+		Size: 164.5 MB (164502766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d23485e93d1a8bfc24e8f5eb920ea8de2a591dd28828612b4963a7aa07cf1b4`  
-		Last Modified: Mon, 07 Dec 2026 19:38:18 GMT  
-		Size: 452.0 B  
+	-	`sha256:d90a5c3ed48d3d9897e01cfbe9daecdb10694379f085000333adf35757e00eeb`  
+		Last Modified: Tue, 08 Dec 2026 21:57:24 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:238d296927842b07bd945524c76dea41036e78a3722a4b4a2e4c2e2ac502f7fd`  
-		Last Modified: Mon, 07 Dec 2026 19:38:18 GMT  
-		Size: 2.8 KB (2819 bytes)  
+	-	`sha256:8a8bd758c1a354f8cc19767c31797227a63b2453dfbfcfb83052a6c6067c2c07`  
+		Last Modified: Tue, 08 Dec 2026 21:57:24 GMT  
+		Size: 2.8 KB (2818 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -198,37 +198,37 @@ CMD ["convertigo"]
 ### `convertigo:latest` - unknown; unknown
 
 ```console
-$ docker pull convertigo@sha256:9f830b2be7d520ce00117c73e23cc736eb5b9c865667028e83bb8ac42a7176f7
+$ docker pull convertigo@sha256:1fb3ce371c6da7212e84745da9bc3c10dbd8d02bd4303acc17c25d9f2e67226c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.8 MB (3763850 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:318890db17d0bea4a63422543c8c922503155758733a6445c8c501d5c5576295`
+-	Image ID: `sha256:5b9080e5d7384ea3543830e93f6a473a0c620d872b073e888150e1486e4f6f85`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bae079ae83c7255c4dc539459e9da653c445a235b7f2b73003d40cfb52c3bb72`  
-		Last Modified: Mon, 07 Dec 2026 19:38:17 GMT  
+	-	`sha256:8862c6740aec62ac71b369e065b2b1fad71e7a3529abdebcd4228daa92e6b81f`  
+		Last Modified: Tue, 08 Dec 2026 21:57:23 GMT  
 		Size: 3.7 MB (3718264 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:efc3573e5576084c8e4e697f4eff6cff985caaf2ca9d445b8198d028b0b10151`  
-		Last Modified: Mon, 07 Dec 2026 19:38:17 GMT  
+	-	`sha256:06addb837a98fc582a312578ad0cf78b00f3496d8c841caab332e66af600d5a0`  
+		Last Modified: Tue, 08 Dec 2026 21:57:22 GMT  
 		Size: 45.6 KB (45586 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `convertigo:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull convertigo@sha256:80217de6c2b8ffc1b967fdd787e678e673d232fcdb4c607dd5625662413eaec1
+$ docker pull convertigo@sha256:6a0674fa27f2c996b9cce491be7dcabfffac05c7dd3b368ee38adbc6828c35de
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **327.2 MB (327232293 bytes)**  
+-	Total Size: **343.9 MB (343938479 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a32a417485ec4a9f8a72c2f15b3aec645a8861edac0e66cca5d0fba379dfc41f`
+-	Image ID: `sha256:18b217badb38274246821f451b7fb3726ddcaa23949d3a03c5e586af70e8f53b`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["convertigo"]`
 
@@ -263,69 +263,69 @@ COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 # Wed, 02 Dec 2026 05:10:26 GMT
 CMD ["jshell"]
-# Wed, 02 Dec 2026 06:27:24 GMT
+# Tue, 08 Dec 2026 21:53:01 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:24 GMT
+# Tue, 08 Dec 2026 21:53:01 GMT
 ENV PATH=/usr/local/tomcat/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:27:24 GMT
+# Tue, 08 Dec 2026 21:53:01 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 02 Dec 2026 06:27:24 GMT
+# Tue, 08 Dec 2026 21:53:01 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 02 Dec 2026 06:27:24 GMT
+# Tue, 08 Dec 2026 21:53:01 GMT
 ENV TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:24 GMT
+# Tue, 08 Dec 2026 21:53:01 GMT
 ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
-# Wed, 02 Dec 2026 06:27:24 GMT
+# Tue, 08 Dec 2026 21:53:01 GMT
 ENV TOMCAT_MAJOR=9
-# Wed, 02 Dec 2026 06:27:24 GMT
-ENV TOMCAT_VERSION=9.0.124
-# Wed, 02 Dec 2026 06:27:24 GMT
-ENV TOMCAT_SHA512=925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1
-# Wed, 02 Dec 2026 06:27:53 GMT
+# Tue, 08 Dec 2026 21:53:01 GMT
+ENV TOMCAT_VERSION=9.0.125
+# Tue, 08 Dec 2026 21:53:01 GMT
+ENV TOMCAT_SHA512=8ade0e83353f9b96ba3780c03c74f3f077b09602e3c3a2071f8e64214a55434a4374e6457443a9a84d8d8427fa184cd956383c7003aae0562839d7994e785f31
+# Tue, 08 Dec 2026 21:53:38 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-9/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'DCFD35E0BF8CA7344752DE8B6FB21E8933C60243' 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 			--with-ssl 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Wed, 02 Dec 2026 06:27:54 GMT
+# Tue, 08 Dec 2026 21:53:39 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Wed, 02 Dec 2026 06:27:54 GMT
+# Tue, 08 Dec 2026 21:53:39 GMT
 EXPOSE map[8080/tcp:{}]
-# Wed, 02 Dec 2026 06:27:54 GMT
+# Tue, 08 Dec 2026 21:53:39 GMT
 ENTRYPOINT []
-# Wed, 02 Dec 2026 06:27:54 GMT
+# Tue, 08 Dec 2026 21:53:39 GMT
 CMD ["catalina.sh" "run"]
-# Mon, 07 Dec 2026 19:38:30 GMT
+# Tue, 08 Dec 2026 22:04:46 GMT
 ENV SWT_GTK3=0
-# Mon, 07 Dec 2026 19:38:30 GMT
+# Tue, 08 Dec 2026 22:04:46 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Mon, 07 Dec 2026 19:38:30 GMT
+# Tue, 08 Dec 2026 22:04:46 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Mon, 07 Dec 2026 19:38:30 GMT
+# Tue, 08 Dec 2026 22:04:46 GMT
 WORKDIR /usr/local/tomcat
-# Mon, 07 Dec 2026 19:39:00 GMT
+# Tue, 08 Dec 2026 22:05:18 GMT
 RUN apt-get update -y   && apt-get install -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg     sudo     tini     unzip   && apt-get remove -y --purge libfreetype6   && apt-get autoremove -y   && rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 07 Dec 2026 19:39:00 GMT
+# Tue, 08 Dec 2026 22:05:18 GMT
 RUN groupmod -n convertigo ubuntu   && usermod -l convertigo -d /home/convertigo -m ubuntu   && mkdir -p /workspace   && chown -R 1000:1000 /workspace   && chmod -R 777 /workspace   && echo "convertigo ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/convertigo   && chmod 0440 /etc/sudoers.d/convertigo # buildkit
-# Mon, 07 Dec 2026 19:39:01 GMT
+# Tue, 08 Dec 2026 22:05:18 GMT
 RUN sed -i.bak         -e '/protocol="AJP/d'         -e '/JasperListener/d'         -e 's,VersionLoggerListener" />,VersionLoggerListener" logArgs="false" />,'         -e 's/port="8080"/port="28080" maxThreads="64000" relaxedQueryChars="{}[]|"/'         -e 's,</Host>,  <Valve className="org.apache.catalina.valves.RemoteIpValve" />\n        <Valve className="org.apache.catalina.valves.ErrorReportValve"  errorCode.404="webapps/convertigo/404.html" errorCode.0="webapps/convertigo/error.html" showReport="false" showServerInfo="false" />\n      </Host>,'         -e 's,</Service>,<!--SSL<Connector port="28443" protocol="org.apache.coyote.http11.Http11AprProtocol" SSLEnabled="true" maxThreads="64000" relaxedQueryChars="{}[]|">\n      <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />\n      <SSLHostConfig>\n        <Certificate certificateKeyFile="/certs/key.pem"\n                     certificateFile="/certs/cert.pem"\n                     certificateChainFile="/certs/chain.pem"\n                     type="RSA" />\n      </SSLHostConfig>\n    </Connector>SSL-->\n  </Service>,'         conf/server.xml     && sed -i.bak         -e 's,<Context>,<Context sessionCookiePath="/">,'         -e 's,</Context>,<Manager pathname="" /><CookieProcessor sameSiteCookies="unset" /></Context>,'         conf/context.xml     && rm -rf webapps/* bin/*.bat conf/server.xml.bak /tmp/*     && mkdir webapps/ROOT     && chown -R convertigo:convertigo conf temp work logs     && chmod -w conf/*     && chmod 777 conf/context.xml conf/server.xml # buildkit
-# Mon, 07 Dec 2026 19:39:01 GMT
+# Tue, 08 Dec 2026 22:05:18 GMT
 ENV CONVERTIGO_VERSION=8.4.8
-# Mon, 07 Dec 2026 19:39:01 GMT
+# Tue, 08 Dec 2026 22:05:18 GMT
 ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.8/convertigo-8.4.8.war
-# Mon, 07 Dec 2026 19:39:01 GMT
+# Tue, 08 Dec 2026 22:05:18 GMT
 ENV CONVERTIGO_GPG_KEYS=6A7779BB78FE368DF74B708FD4DA8FBEB64BF75F
-# Mon, 07 Dec 2026 19:39:05 GMT
+# Tue, 08 Dec 2026 22:05:23 GMT
 RUN export GNUPGHOME="$(mktemp -d)"     && ( gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$CONVERTIGO_GPG_KEYS"     || gpg --batch --keyserver keyserver.pgp.com --recv-keys "$CONVERTIGO_GPG_KEYS" )     && curl -fSL -o /tmp/convertigo.war $CONVERTIGO_WAR_URL     && curl -fSL -o /tmp/convertigo.war.asc $CONVERTIGO_WAR_URL.asc     && gpg --batch --verify /tmp/convertigo.war.asc /tmp/convertigo.war     && mkdir -p webapps/ROOT webapps/convertigo     && mkdir /certs && chmod 777 /certs     && (cd webapps/convertigo         && unzip -q /tmp/convertigo.war         && chmod 777 WEB-INF/web.xml WEB-INF/lib WEB-INF/classes         && chmod -R a+rX WEB-INF/lib WEB-INF/classes         && rm -rf /tmp/*) # buildkit
-# Mon, 07 Dec 2026 19:39:05 GMT
+# Tue, 08 Dec 2026 22:05:23 GMT
 COPY ./root-index.html webapps/ROOT/index.html # buildkit
-# Mon, 07 Dec 2026 19:39:05 GMT
+# Tue, 08 Dec 2026 22:05:23 GMT
 COPY ./docker-entrypoint.sh / # buildkit
-# Mon, 07 Dec 2026 19:39:05 GMT
+# Tue, 08 Dec 2026 22:05:23 GMT
 WORKDIR /workspace
-# Mon, 07 Dec 2026 19:39:05 GMT
+# Tue, 08 Dec 2026 22:05:23 GMT
 VOLUME [/workspace]
-# Mon, 07 Dec 2026 19:39:05 GMT
+# Tue, 08 Dec 2026 22:05:23 GMT
 EXPOSE map[28080/tcp:{}]
-# Mon, 07 Dec 2026 19:39:05 GMT
+# Tue, 08 Dec 2026 22:05:23 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 19:39:05 GMT
+# Tue, 08 Dec 2026 22:05:23 GMT
 CMD ["convertigo"]
 ```
 
@@ -350,17 +350,17 @@ CMD ["convertigo"]
 		Last Modified: Wed, 02 Dec 2026 05:10:42 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7eb8556ae6285501ce8490facb09d84c6966a0dcaaffdd29a82d9a381f242ac5`  
-		Last Modified: Wed, 02 Dec 2026 06:28:02 GMT  
-		Size: 137.0 B  
+	-	`sha256:a5ede70b7f24582d24a22a9444f2bd7165e103dedbe651b7a3ab3f509d4e63c1`  
+		Last Modified: Tue, 08 Dec 2026 21:53:50 GMT  
+		Size: 136.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e55011f07433c5db9d4542845a749b6f5c80249c49bc9aad92be79ba5731d653`  
-		Last Modified: Wed, 02 Dec 2026 06:28:02 GMT  
-		Size: 14.4 MB (14398647 bytes)  
+	-	`sha256:39ca9a2a1200c0a4c3545d7a1801b93cf37cc209b45a976d551e00041fb780bb`  
+		Last Modified: Tue, 08 Dec 2026 21:53:51 GMT  
+		Size: 31.1 MB (31102817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -374,29 +374,29 @@ CMD ["convertigo"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4e7e08b0c7d594aad3d797d462d9736fc7f6efaa6fa77cfffcd9fcee6878b288`  
-		Last Modified: Mon, 07 Dec 2026 19:39:26 GMT  
-		Size: 6.8 MB (6764420 bytes)  
+	-	`sha256:6b7126bc59b6eb97838baa28de272efced2d6be10429efb37fb8d89d8fe88795`  
+		Last Modified: Tue, 08 Dec 2026 22:05:44 GMT  
+		Size: 6.8 MB (6766431 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51d9719a8b0a3204f7c0f600b612e878ea20635a35f5f7620fe670fc2e89f6ce`  
-		Last Modified: Mon, 07 Dec 2026 19:39:26 GMT  
-		Size: 3.6 KB (3618 bytes)  
+	-	`sha256:095d644f6cd9bd04fa4d203a629f0a63b603fedb22f0e13289145aa51cc23fb6`  
+		Last Modified: Tue, 08 Dec 2026 22:05:44 GMT  
+		Size: 3.6 KB (3621 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6fb985daa248850de7c050d1fc1b85764c980fd6d00cd2661a4947f4ca881059`  
-		Last Modified: Mon, 07 Dec 2026 19:39:26 GMT  
-		Size: 28.1 KB (28072 bytes)  
+	-	`sha256:a7ad448ed823eee1c3a8ab7878e319c811bfeedc3fbc5b1c3f17dc46ac711a67`  
+		Last Modified: Tue, 08 Dec 2026 22:05:44 GMT  
+		Size: 28.1 KB (28061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:22adf5e44965255287ecc9057fc6d2b02d2a5f155eefe8df1d99adcb94840cbd`  
-		Last Modified: Mon, 07 Dec 2026 19:39:29 GMT  
-		Size: 164.5 MB (164502756 bytes)  
+	-	`sha256:710687bb744654dbe720315dc382247a3f12da000236678cef8066a3c345ef41`  
+		Last Modified: Tue, 08 Dec 2026 22:05:47 GMT  
+		Size: 164.5 MB (164502770 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3bb0e6396a52c9949b2f154a97d4b86d3a23d86d752f6840f3b5a85fb22e937d`  
-		Last Modified: Mon, 07 Dec 2026 19:39:27 GMT  
-		Size: 448.0 B  
+	-	`sha256:a5d3e6b712fbbd62dc701d9c665f1e7e632082e8e1beae0899260e0c2674276e`  
+		Last Modified: Tue, 08 Dec 2026 22:05:45 GMT  
+		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f67ebfb82d3f137d6a16d73cf2a727e8deb1d7050efacd6cee3f11ecf7d9475`  
-		Last Modified: Mon, 07 Dec 2026 19:39:27 GMT  
-		Size: 2.8 KB (2818 bytes)  
+	-	`sha256:e0719ead558f3a311db56ce0b6b3c3a5abecc118ac706c9ac70976dee3f5e96c`  
+		Last Modified: Tue, 08 Dec 2026 22:05:45 GMT  
+		Size: 2.8 KB (2819 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -406,23 +406,23 @@ CMD ["convertigo"]
 ### `convertigo:latest` - unknown; unknown
 
 ```console
-$ docker pull convertigo@sha256:5cc542af5580f9f383da78f3f64490b7fa44bd9047bc322bbc8d24d0d6c93b2b
+$ docker pull convertigo@sha256:8c3cb26a588073475bb8a66db907d639682a7ed32c53769e2cab16809e14d883
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.9 MB (3895505 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:586ac4ebb4164e95d4f5420a0ce13a39b3ec80ed86edb352d508871f9a0f46e4`
+-	Image ID: `sha256:97286586c196b21424e82ac654c589745b4ab4c6673984ff58a9a5026a35b757`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:552cbfec7e522652b2e1918d22d45d95dfd0c6e4a3a02b72e4bfd8981448a6b1`  
-		Last Modified: Mon, 07 Dec 2026 19:39:26 GMT  
+	-	`sha256:39bd823c4d60b6a3f34cba3981279b3317c860ab4612ab80a1376f6e8fceac10`  
+		Last Modified: Tue, 08 Dec 2026 22:05:44 GMT  
 		Size: 3.8 MB (3849767 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:956fccc645f94e94b1c188fbb4c0a368e5d91e27124d28fd79e8027cdc6959b7`  
-		Last Modified: Mon, 07 Dec 2026 19:39:26 GMT  
+	-	`sha256:96a096d1ef13800dd88caff663702d877a938aef8e3d75a35e9d3a2b5e9cf24c`  
+		Last Modified: Tue, 08 Dec 2026 22:05:43 GMT  
 		Size: 45.7 KB (45738 bytes)  
 		MIME: application/vnd.in-toto+json
