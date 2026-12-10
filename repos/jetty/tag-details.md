@@ -468,7 +468,7 @@ $ docker pull jetty@sha256:d56888df448729280cfd24f0605c33b1ded5e8d5e5b06db7e5fe3
 ## `jetty:12-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -481,221 +481,221 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12-al2023-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12-al2023-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12-al2023-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12-al2023-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -708,214 +708,214 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1556,7 +1556,7 @@ $ docker pull jetty@sha256:de4a58841881ffc7bc6783761b5f9bb74f153edf8c57ae95d18d5
 ## `jetty:12-jdk17-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c765a4f6f541fc
+$ docker pull jetty@sha256:1c39c7316200e9f8739f253ac112a3af8edb70c67952ebfa024a2db499d25eda
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1569,214 +1569,214 @@ $ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c76
 ### `jetty:12-jdk17-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b242e1d80a7918efd9a78bba86f34443aa9a3b97e543576276f1cc5438f218e0
+$ docker pull jetty@sha256:c36b15b78ee02c0be07040f08db486ccbbefe60404c55c6d2aef85d3da302b5b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **290.6 MB (290578929 bytes)**  
+-	Total Size: **290.6 MB (290631614 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ae728c6296ec8b9260db61533f82c50cd060a967456eb8659735b727974a429`
+-	Image ID: `sha256:e7569cc7bdae8e9f9f6e01469243eff610bb9e5d0044165df868e8b213ed7d07`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:388b332f29590f27db99154d0767db701090f7a03efde90afaa4d11f78e44cfd`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78581930 bytes)  
+	-	`sha256:ed48c9203f23364b143b4ac6892b9d1142ec1e4c9b696a2dfd0b46085f3b5a65`  
+		Last Modified: Wed, 09 Dec 2026 23:11:51 GMT  
+		Size: 78.6 MB (78577352 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7d2d8bdbc13354a8912e54469884236d74c1703ad8f40557faa5942955a443ad`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:813b7b2881d46df564cdadb8eeaa205a5ffe6ef869215eb3b40e07df8c6b9bb3`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk17-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:902c444eec389f99df30ed9cbbd549998b64fec062b40dd766b6bfd35a79f3f7
+$ docker pull jetty@sha256:8216d5aa96e0cbd9a602d98e9619f62a3fec54fba278cae5b7ebf466fd611a5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8710819 bytes)**  
+-	Total Size: **8.7 MB (8710905 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bc27c7fd081b1448d4d07bff2ab48250f1be040a43ea18c7c78b01f64d48fc2`
+-	Image ID: `sha256:179ebcf8e96a890a365d9c0a91938050311d90db6cd9b49686d3d24cce3c4881`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3a9efacdbaa9b2f1e9ee5617279b01e768ab3d7aa050c7cc57a08a2bc8561c12`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
-		Size: 8.7 MB (8692118 bytes)  
+	-	`sha256:d84a40823c5abd8ea7ad1e07843269351c6d1a8b29529e3d6f70cf9c565c5f12`  
+		Last Modified: Wed, 09 Dec 2026 23:11:49 GMT  
+		Size: 8.7 MB (8692204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57adca22787712947d788808f23ec50fed3d3d7e03f1eff68714c7e2c3d46895`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:91ab541839744ec78b261ebc940d75f88522b6398e1fb73f1be33a6246bd366d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12-jdk17-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7ca1f0b81c58927b8b3ca4d56360b3fb73c75be8eb35e8e95b6f245de524be4a
+$ docker pull jetty@sha256:e24f36655802be7db56ddbf218fb1b4251f5fd93189980cdb351937a4b48dac4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.3 MB (288256590 bytes)**  
+-	Total Size: **288.3 MB (288293945 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c303e308fec73bf333575f3fa79b854c0a195a0201b01fd882975147096dbf4d`
+-	Image ID: `sha256:2842f94462bea7e9575b8a9378bc90c58b25feab38d8e27a6a7056a8f2d5960e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6be82636278da6480f386330e94a038f8f08a03974c8aca53b87d0fa245ae6db`  
-		Last Modified: Tue, 08 Dec 2026 19:24:50 GMT  
-		Size: 78.5 MB (78514193 bytes)  
+	-	`sha256:ba4f94eba0596e3b6950264b12f1fba8e1cc7273b09a16fdf215efe21a83f6f9`  
+		Last Modified: Wed, 09 Dec 2026 23:12:10 GMT  
+		Size: 78.5 MB (78513364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9afc6862a529d01b3be527204a7ce960c62d494b699fb04c0b78e15674347fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:81e162404eac415cd5d7e7b261ca5fb3010c0abfd16804dab50f7222725eb9a3`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk17-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b9ae2c83812a7a89fe36782ab5442f1c094321465e368ea16b5d4afac7b208bf
+$ docker pull jetty@sha256:6e77ab868b76d34362ca56265c628cadf2b7d7a1a598d3f471be3995893f844b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8709914 bytes)**  
+-	Total Size: **8.7 MB (8710000 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7d36ed5129fa7520055f8201f2425d354189cbdf8e94de9aef3d0b499237545b`
+-	Image ID: `sha256:b91441177ce896537265f48acef891bc613f511efb5337964bf844187ec18b01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffb40c63737b6782e1099ec00dcaa4b038ff40cb1918e60a2e38ed0ff57730f7`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 8.7 MB (8691085 bytes)  
+	-	`sha256:d9e2bde16142e46960e8cfdb94efde66d7067031442d329d92064971cd69c4b6`  
+		Last Modified: Wed, 09 Dec 2026 23:12:08 GMT  
+		Size: 8.7 MB (8691171 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c8ea109012beef91b03314c1fd3aecb379d75dfbfb91b62236422ac8ec38a5f1`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
+	-	`sha256:821b3cb2ac60095ec3245b054633ca357afa84096d5a1385c7d3ae5a029d73b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2280,7 +2280,7 @@ $ docker pull jetty@sha256:8c7ca9191d78a0d1b6d6467898f65fc14b0b79f7e0f259d5c9ae5
 ## `jetty:12-jdk17-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c765a4f6f541fc
+$ docker pull jetty@sha256:1c39c7316200e9f8739f253ac112a3af8edb70c67952ebfa024a2db499d25eda
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2293,214 +2293,214 @@ $ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c76
 ### `jetty:12-jdk17-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b242e1d80a7918efd9a78bba86f34443aa9a3b97e543576276f1cc5438f218e0
+$ docker pull jetty@sha256:c36b15b78ee02c0be07040f08db486ccbbefe60404c55c6d2aef85d3da302b5b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **290.6 MB (290578929 bytes)**  
+-	Total Size: **290.6 MB (290631614 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ae728c6296ec8b9260db61533f82c50cd060a967456eb8659735b727974a429`
+-	Image ID: `sha256:e7569cc7bdae8e9f9f6e01469243eff610bb9e5d0044165df868e8b213ed7d07`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:388b332f29590f27db99154d0767db701090f7a03efde90afaa4d11f78e44cfd`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78581930 bytes)  
+	-	`sha256:ed48c9203f23364b143b4ac6892b9d1142ec1e4c9b696a2dfd0b46085f3b5a65`  
+		Last Modified: Wed, 09 Dec 2026 23:11:51 GMT  
+		Size: 78.6 MB (78577352 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7d2d8bdbc13354a8912e54469884236d74c1703ad8f40557faa5942955a443ad`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:813b7b2881d46df564cdadb8eeaa205a5ffe6ef869215eb3b40e07df8c6b9bb3`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk17-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:902c444eec389f99df30ed9cbbd549998b64fec062b40dd766b6bfd35a79f3f7
+$ docker pull jetty@sha256:8216d5aa96e0cbd9a602d98e9619f62a3fec54fba278cae5b7ebf466fd611a5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8710819 bytes)**  
+-	Total Size: **8.7 MB (8710905 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bc27c7fd081b1448d4d07bff2ab48250f1be040a43ea18c7c78b01f64d48fc2`
+-	Image ID: `sha256:179ebcf8e96a890a365d9c0a91938050311d90db6cd9b49686d3d24cce3c4881`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3a9efacdbaa9b2f1e9ee5617279b01e768ab3d7aa050c7cc57a08a2bc8561c12`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
-		Size: 8.7 MB (8692118 bytes)  
+	-	`sha256:d84a40823c5abd8ea7ad1e07843269351c6d1a8b29529e3d6f70cf9c565c5f12`  
+		Last Modified: Wed, 09 Dec 2026 23:11:49 GMT  
+		Size: 8.7 MB (8692204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57adca22787712947d788808f23ec50fed3d3d7e03f1eff68714c7e2c3d46895`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:91ab541839744ec78b261ebc940d75f88522b6398e1fb73f1be33a6246bd366d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12-jdk17-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7ca1f0b81c58927b8b3ca4d56360b3fb73c75be8eb35e8e95b6f245de524be4a
+$ docker pull jetty@sha256:e24f36655802be7db56ddbf218fb1b4251f5fd93189980cdb351937a4b48dac4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.3 MB (288256590 bytes)**  
+-	Total Size: **288.3 MB (288293945 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c303e308fec73bf333575f3fa79b854c0a195a0201b01fd882975147096dbf4d`
+-	Image ID: `sha256:2842f94462bea7e9575b8a9378bc90c58b25feab38d8e27a6a7056a8f2d5960e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6be82636278da6480f386330e94a038f8f08a03974c8aca53b87d0fa245ae6db`  
-		Last Modified: Tue, 08 Dec 2026 19:24:50 GMT  
-		Size: 78.5 MB (78514193 bytes)  
+	-	`sha256:ba4f94eba0596e3b6950264b12f1fba8e1cc7273b09a16fdf215efe21a83f6f9`  
+		Last Modified: Wed, 09 Dec 2026 23:12:10 GMT  
+		Size: 78.5 MB (78513364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9afc6862a529d01b3be527204a7ce960c62d494b699fb04c0b78e15674347fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:81e162404eac415cd5d7e7b261ca5fb3010c0abfd16804dab50f7222725eb9a3`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk17-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b9ae2c83812a7a89fe36782ab5442f1c094321465e368ea16b5d4afac7b208bf
+$ docker pull jetty@sha256:6e77ab868b76d34362ca56265c628cadf2b7d7a1a598d3f471be3995893f844b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8709914 bytes)**  
+-	Total Size: **8.7 MB (8710000 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7d36ed5129fa7520055f8201f2425d354189cbdf8e94de9aef3d0b499237545b`
+-	Image ID: `sha256:b91441177ce896537265f48acef891bc613f511efb5337964bf844187ec18b01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffb40c63737b6782e1099ec00dcaa4b038ff40cb1918e60a2e38ed0ff57730f7`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 8.7 MB (8691085 bytes)  
+	-	`sha256:d9e2bde16142e46960e8cfdb94efde66d7067031442d329d92064971cd69c4b6`  
+		Last Modified: Wed, 09 Dec 2026 23:12:08 GMT  
+		Size: 8.7 MB (8691171 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c8ea109012beef91b03314c1fd3aecb379d75dfbfb91b62236422ac8ec38a5f1`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
+	-	`sha256:821b3cb2ac60095ec3245b054633ca357afa84096d5a1385c7d3ae5a029d73b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3141,7 +3141,7 @@ $ docker pull jetty@sha256:a4123446636ef11607dad3c68c65710f4c25812e8c837a71c31d9
 ## `jetty:12-jdk21-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc933e70e5ee425
+$ docker pull jetty@sha256:b7340aa0736fed3f2dd6405fb4e4d6347a6658949015bbea5701464fbf7edfc9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3154,214 +3154,214 @@ $ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc93
 ### `jetty:12-jdk21-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:34ab63a5ea43bfc26b0c783991ba773c8fe5e5ccff4c7ba22608999bce25d560
+$ docker pull jetty@sha256:0b3caa594602255989359ac98962d61f9fe882d1eea1a032220d56517763d163
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **303.9 MB (303892564 bytes)**  
+-	Total Size: **303.9 MB (303945071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf6c3e29b9b3f507002cf354876dcf32e26b7d2cc7de3a47e8ea0da3d10a37dc`
+-	Image ID: `sha256:8c8df820090dd286b2995a9a07338910e03164cb67be34fe35764c242ab0cb3d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18719a76a3ce02fda8f4911ae741d8daa486769e8574b965946c024c89d9ace0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78584492 bytes)  
+	-	`sha256:ab8ac193a80b55eb8fccac569f2530ddb26fcff2fb95259c3104535b2e5c977b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:20 GMT  
+		Size: 78.6 MB (78578913 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:def64ad435d860229074accc11e9140018d12a3dd0a2e5b08c10a58390107710`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
+	-	`sha256:3509d7c273952cecafd8e3d3da446184ba6324d882e1bdb66201bdfd844d48de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:1be68a652a56ba94e5eb535436cf43b3fb3b6213d81cbc6c06726980bea80d22
+$ docker pull jetty@sha256:6dd1317ae1e1a83cb940e82a4cf991ae515761db7845a0b7b2a376297408b2ba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8713245 bytes)**  
+-	Total Size: **8.7 MB (8713331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1924a03fd539d6c17dc9e4a1ebe742bca7c247bf23e3e2c2e041e80a0724d088`
+-	Image ID: `sha256:5bf302aca41f51aa4825cd5ea2d41e14028fcda35ebdf676a46103f7467bea30`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:170d5a038cf88d058a3825de0ba2b58726be3601a386b2fbe611527b3d9bd91d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:57 GMT  
-		Size: 8.7 MB (8694544 bytes)  
+	-	`sha256:3902a6d0dbc85aa8c6190153a36c227a6782bee078a606d30d702fb63465f438`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
+		Size: 8.7 MB (8694630 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a99d4c3a452912e4df92ebbad4bf0574d85f2ec5adc4d6b8ce38a2fbd01afcb8`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:d90e835f26ce00429b84604358561958eb7d6b5d26c16140d2069ef13ad36acc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12-jdk21-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:b942f3f732edff2916f636d330a9cacf4620675e7d6c274c15d9012139d07cd6
+$ docker pull jetty@sha256:696b7dbaa442941a2f86315f07d9dd394e5bb7ac52d6b8674548a27520bce492
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **301.0 MB (300997695 bytes)**  
+-	Total Size: **301.0 MB (301031540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70407dea87beb59e2aa793b3ef181581eb4c5c022ae74a4288045291b6f9b163`
+-	Image ID: `sha256:e2943adc006fc84e2d8283eedc418c0d371e88baeaabe1e946a13d59c317aae2`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78bae2b0e3523c885d3a8e3efbc086c642536c766d8f699512158a142a919cce`  
-		Last Modified: Tue, 08 Dec 2026 19:24:46 GMT  
-		Size: 78.5 MB (78514660 bytes)  
+	-	`sha256:97ad08026c9a97e5772657536655de0bb34a953f85668af2578441f4e23248b8`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 78.5 MB (78511640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5260eacc388917818ff3b631ca7d195e0a2f385141cef98d2ccc994e5ce1b19c`  
-		Last Modified: Tue, 08 Dec 2026 19:23:33 GMT  
+	-	`sha256:cb550e979c3d5c9eae0fe865abe9e9d9c2e0c7e04d0d0adb968b9b4f7cf6d9b0`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:a045ddbf4a148ad409348c3deb932b734feddf1ec02df2af9ae92b87e5920a26
+$ docker pull jetty@sha256:7314d4c2464fa64dadec7bef63c50c7640e0082a502c1f6b7b2dd633ccb0d41d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8712343 bytes)**  
+-	Total Size: **8.7 MB (8712429 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3922e805ca209d7a04622db658c133689c4f71ebfcf62696167065eb99047c18`
+-	Image ID: `sha256:b713b8e1640249f9751ef44b675ddae88df81dced514ec357ac53ba4363c69ab`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8d8a90375ff33075f1ee3b3547b8c8399d6e8bf78fcb530990ac73aa8b67655a`  
-		Last Modified: Tue, 08 Dec 2026 19:24:45 GMT  
-		Size: 8.7 MB (8693514 bytes)  
+	-	`sha256:a62983fb9b830c5ea484a2ebc9e6829e5431be35911d7b2edc9f7df2e7e65654`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8693600 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:66f22b9e2f3705278a6827bfba34e158e55c6e02d355ff95890882281da3f057`  
-		Last Modified: Tue, 08 Dec 2026 19:24:44 GMT  
+	-	`sha256:5ccdf9ea28bed5d6d05552fefc16a75094f6c234e47e77f391cabcfda8180b9c`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3865,7 +3865,7 @@ $ docker pull jetty@sha256:74a353cf76b4dbc2a5f8ee4dad35181711d99def9b332043f8c1f
 ## `jetty:12-jdk21-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc933e70e5ee425
+$ docker pull jetty@sha256:b7340aa0736fed3f2dd6405fb4e4d6347a6658949015bbea5701464fbf7edfc9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3878,214 +3878,214 @@ $ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc93
 ### `jetty:12-jdk21-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:34ab63a5ea43bfc26b0c783991ba773c8fe5e5ccff4c7ba22608999bce25d560
+$ docker pull jetty@sha256:0b3caa594602255989359ac98962d61f9fe882d1eea1a032220d56517763d163
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **303.9 MB (303892564 bytes)**  
+-	Total Size: **303.9 MB (303945071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf6c3e29b9b3f507002cf354876dcf32e26b7d2cc7de3a47e8ea0da3d10a37dc`
+-	Image ID: `sha256:8c8df820090dd286b2995a9a07338910e03164cb67be34fe35764c242ab0cb3d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18719a76a3ce02fda8f4911ae741d8daa486769e8574b965946c024c89d9ace0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78584492 bytes)  
+	-	`sha256:ab8ac193a80b55eb8fccac569f2530ddb26fcff2fb95259c3104535b2e5c977b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:20 GMT  
+		Size: 78.6 MB (78578913 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:def64ad435d860229074accc11e9140018d12a3dd0a2e5b08c10a58390107710`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
+	-	`sha256:3509d7c273952cecafd8e3d3da446184ba6324d882e1bdb66201bdfd844d48de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:1be68a652a56ba94e5eb535436cf43b3fb3b6213d81cbc6c06726980bea80d22
+$ docker pull jetty@sha256:6dd1317ae1e1a83cb940e82a4cf991ae515761db7845a0b7b2a376297408b2ba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8713245 bytes)**  
+-	Total Size: **8.7 MB (8713331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1924a03fd539d6c17dc9e4a1ebe742bca7c247bf23e3e2c2e041e80a0724d088`
+-	Image ID: `sha256:5bf302aca41f51aa4825cd5ea2d41e14028fcda35ebdf676a46103f7467bea30`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:170d5a038cf88d058a3825de0ba2b58726be3601a386b2fbe611527b3d9bd91d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:57 GMT  
-		Size: 8.7 MB (8694544 bytes)  
+	-	`sha256:3902a6d0dbc85aa8c6190153a36c227a6782bee078a606d30d702fb63465f438`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
+		Size: 8.7 MB (8694630 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a99d4c3a452912e4df92ebbad4bf0574d85f2ec5adc4d6b8ce38a2fbd01afcb8`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:d90e835f26ce00429b84604358561958eb7d6b5d26c16140d2069ef13ad36acc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12-jdk21-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:b942f3f732edff2916f636d330a9cacf4620675e7d6c274c15d9012139d07cd6
+$ docker pull jetty@sha256:696b7dbaa442941a2f86315f07d9dd394e5bb7ac52d6b8674548a27520bce492
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **301.0 MB (300997695 bytes)**  
+-	Total Size: **301.0 MB (301031540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70407dea87beb59e2aa793b3ef181581eb4c5c022ae74a4288045291b6f9b163`
+-	Image ID: `sha256:e2943adc006fc84e2d8283eedc418c0d371e88baeaabe1e946a13d59c317aae2`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78bae2b0e3523c885d3a8e3efbc086c642536c766d8f699512158a142a919cce`  
-		Last Modified: Tue, 08 Dec 2026 19:24:46 GMT  
-		Size: 78.5 MB (78514660 bytes)  
+	-	`sha256:97ad08026c9a97e5772657536655de0bb34a953f85668af2578441f4e23248b8`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 78.5 MB (78511640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5260eacc388917818ff3b631ca7d195e0a2f385141cef98d2ccc994e5ce1b19c`  
-		Last Modified: Tue, 08 Dec 2026 19:23:33 GMT  
+	-	`sha256:cb550e979c3d5c9eae0fe865abe9e9d9c2e0c7e04d0d0adb968b9b4f7cf6d9b0`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:a045ddbf4a148ad409348c3deb932b734feddf1ec02df2af9ae92b87e5920a26
+$ docker pull jetty@sha256:7314d4c2464fa64dadec7bef63c50c7640e0082a502c1f6b7b2dd633ccb0d41d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8712343 bytes)**  
+-	Total Size: **8.7 MB (8712429 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3922e805ca209d7a04622db658c133689c4f71ebfcf62696167065eb99047c18`
+-	Image ID: `sha256:b713b8e1640249f9751ef44b675ddae88df81dced514ec357ac53ba4363c69ab`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8d8a90375ff33075f1ee3b3547b8c8399d6e8bf78fcb530990ac73aa8b67655a`  
-		Last Modified: Tue, 08 Dec 2026 19:24:45 GMT  
-		Size: 8.7 MB (8693514 bytes)  
+	-	`sha256:a62983fb9b830c5ea484a2ebc9e6829e5431be35911d7b2edc9f7df2e7e65654`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8693600 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:66f22b9e2f3705278a6827bfba34e158e55c6e02d355ff95890882281da3f057`  
-		Last Modified: Tue, 08 Dec 2026 19:24:44 GMT  
+	-	`sha256:5ccdf9ea28bed5d6d05552fefc16a75094f6c234e47e77f391cabcfda8180b9c`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4726,7 +4726,7 @@ $ docker pull jetty@sha256:d56888df448729280cfd24f0605c33b1ded5e8d5e5b06db7e5fe3
 ## `jetty:12-jdk25-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4739,214 +4739,214 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12-jdk25-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12-jdk25-al2023-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12-jdk25-al2023-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk25-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12-jdk25-al2023-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12-jdk25-al2023-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5450,7 +5450,7 @@ $ docker pull jetty@sha256:aeb7568cc2d83b2d22b44b709dc1e4d7b8f3c929a872c7d22b490
 ## `jetty:12-jdk25-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5463,214 +5463,214 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12-jdk25-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12-jdk25-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12-jdk25-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12-jdk25-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12-jdk25-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12-jdk25-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6311,7 +6311,7 @@ $ docker pull jetty@sha256:118d70f9799343f039107fec92020e0666ad80946b089a251f6ba
 ## `jetty:12.0-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a5ccb366c0d3
+$ docker pull jetty@sha256:5c20e03351171d98a9002f1664094d3942a25778a19bee77dac0f05504997c78
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6324,221 +6324,221 @@ $ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a
 ### `jetty:12.0-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:40d1d9557cbafa83645e585971f22f3ff165d6034b97e5e27f9d9f8f1b858bd0
+$ docker pull jetty@sha256:520f051389511370788559c968b63cd91abe792fc52c03c9ac2ba857fee4c43d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **321.6 MB (321582268 bytes)**  
+-	Total Size: **321.6 MB (321638149 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45213e7b6af52f6eb5b1681ac9920fd60b6db7c6646d84f1e00c017893b0cf56`
+-	Image ID: `sha256:37f61771f7a53e2f1a27497a56ccfe03a01cd0d87a200c10764c6eb692a69e68`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb72adfab84453e803228773185d553d8944411423f5f00b1a9cb3da44ebda57`  
-		Last Modified: Tue, 08 Dec 2026 19:25:16 GMT  
-		Size: 77.4 MB (77366642 bytes)  
+	-	`sha256:0e7a2bfef65e6e18bc25892d5aaffea17475e8b9a1502f438ee1d8ab849c2e6b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 77.4 MB (77365214 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28bb83e3ff12fa8b300783f85765bc08a67e141f700738a4a471ddcc842b9537`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
+	-	`sha256:6df8daaad417187e7de9fdbb2aeaefb6303e30f749bebf76b0c8cc5e37ae39fa`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:81d04d66edd4d2c91d8236e4c3781897fd61e0b0e925bf37308a2099bc532000
+$ docker pull jetty@sha256:0797b73498d55130b9816d4c663071a80ec2804101865f5c52eb86fc81cc81ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8672720 bytes)**  
+-	Total Size: **8.7 MB (8672805 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36f73c7124ac9b953df8c122a6a756a642410c2efef422ca507d9ca826a4b0b`
+-	Image ID: `sha256:e0ce74c960df4daf13f13aadabb9d03f961623a42d6dd0f9ae6181ede3bf076c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4fadce8485475dcc223fdc9838d743c26273d15c0b3401231b428f280fed5e56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 8.7 MB (8653365 bytes)  
+	-	`sha256:942cdf674318066994a37b3cd60770ac8c9c1235e0eee7a7117cdc93ce02c981`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8653451 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9762bd7e5274ebf71dc99228d93a135faf88fa32c5aade713e0410c15f566ed2`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 19.4 KB (19355 bytes)  
+	-	`sha256:d03606a9710600dd06a43be80a33d17feb85909dd121a672856756a559db9363`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
+		Size: 19.4 KB (19354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7e092883bae107a9d766d6f32c927dae0626ccddfa8267607ff8b012cbf44a60
+$ docker pull jetty@sha256:6fe7852a32b75dc96ae17b4837dcf71f0174551f2e470f44dc7acbd365bb2e89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.3 MB (318297251 bytes)**  
+-	Total Size: **318.3 MB (318335513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:812e2caffe588b648370fb75d2a1a8377e5de3555f4e476eab97216ab5285a51`
+-	Image ID: `sha256:1b36747898798d317c2a1feecc5363fe4ff9db581af247ee5de83eb3268faf1d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f74caf95bb5f98e1c257aafc598dc5c549e8c0212d0ad2da1d5ee0961907c649`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 77.3 MB (77310833 bytes)  
+	-	`sha256:685b9d9462361deb0f61214fa46be5e62b18c34417f6b58844ed5acb1c5e7240`  
+		Last Modified: Wed, 09 Dec 2026 23:12:24 GMT  
+		Size: 77.3 MB (77312060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d92df159d5806cf5ecf3912bc9c9fdfa72d43e558a58aaa0692906b4e099d2d5`  
-		Last Modified: Tue, 08 Dec 2026 19:23:58 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:ed3dc33ea33ed6963a6830850e6f3b7c9e30e953fbf3bf4bcf02589e28426bdd`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
+		Size: 1.8 KB (1841 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:da3e7eea2617d95cec6b8aa6b422154093089ab500e7d8e503735acec0158fc0
+$ docker pull jetty@sha256:4114687b77cdf45ac7fd95b5c74184d18f7876403ddcf2ce1013818d9be3a565
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8671877 bytes)**  
+-	Total Size: **8.7 MB (8671963 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:94dc5ba7b8be0662cfc264c19352953466cbd1b3221664a9934972088691824a`
+-	Image ID: `sha256:38c74b640a42878bbe02a5e045c84d8339ab9988925829028ccc2c9722a8b6ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c91918e1a67a349d9364e82cb9c9ecf4937fc1947f92535f88b010bee699d08b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
-		Size: 8.7 MB (8652370 bytes)  
+	-	`sha256:dc913619403c77d5d1cf102f8d16b9ebe8977df909c14d353516e0af16c45497`  
+		Last Modified: Wed, 09 Dec 2026 23:12:23 GMT  
+		Size: 8.7 MB (8652456 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:52f7e22bc3b524f3f66fbec345ec983a3e8bc2b7db56ef098edcad0ff998b01c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
+	-	`sha256:0a2e9e0b0403371a44f4500739a9532e4c37bc51d64a0f6d3fb2bdd3009f6284`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
 		Size: 19.5 KB (19507 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a5ccb366c0d3
+$ docker pull jetty@sha256:5c20e03351171d98a9002f1664094d3942a25778a19bee77dac0f05504997c78
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6551,214 +6551,214 @@ $ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a
 ### `jetty:12.0-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:40d1d9557cbafa83645e585971f22f3ff165d6034b97e5e27f9d9f8f1b858bd0
+$ docker pull jetty@sha256:520f051389511370788559c968b63cd91abe792fc52c03c9ac2ba857fee4c43d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **321.6 MB (321582268 bytes)**  
+-	Total Size: **321.6 MB (321638149 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45213e7b6af52f6eb5b1681ac9920fd60b6db7c6646d84f1e00c017893b0cf56`
+-	Image ID: `sha256:37f61771f7a53e2f1a27497a56ccfe03a01cd0d87a200c10764c6eb692a69e68`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb72adfab84453e803228773185d553d8944411423f5f00b1a9cb3da44ebda57`  
-		Last Modified: Tue, 08 Dec 2026 19:25:16 GMT  
-		Size: 77.4 MB (77366642 bytes)  
+	-	`sha256:0e7a2bfef65e6e18bc25892d5aaffea17475e8b9a1502f438ee1d8ab849c2e6b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 77.4 MB (77365214 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28bb83e3ff12fa8b300783f85765bc08a67e141f700738a4a471ddcc842b9537`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
+	-	`sha256:6df8daaad417187e7de9fdbb2aeaefb6303e30f749bebf76b0c8cc5e37ae39fa`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:81d04d66edd4d2c91d8236e4c3781897fd61e0b0e925bf37308a2099bc532000
+$ docker pull jetty@sha256:0797b73498d55130b9816d4c663071a80ec2804101865f5c52eb86fc81cc81ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8672720 bytes)**  
+-	Total Size: **8.7 MB (8672805 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36f73c7124ac9b953df8c122a6a756a642410c2efef422ca507d9ca826a4b0b`
+-	Image ID: `sha256:e0ce74c960df4daf13f13aadabb9d03f961623a42d6dd0f9ae6181ede3bf076c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4fadce8485475dcc223fdc9838d743c26273d15c0b3401231b428f280fed5e56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 8.7 MB (8653365 bytes)  
+	-	`sha256:942cdf674318066994a37b3cd60770ac8c9c1235e0eee7a7117cdc93ce02c981`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8653451 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9762bd7e5274ebf71dc99228d93a135faf88fa32c5aade713e0410c15f566ed2`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 19.4 KB (19355 bytes)  
+	-	`sha256:d03606a9710600dd06a43be80a33d17feb85909dd121a672856756a559db9363`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
+		Size: 19.4 KB (19354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7e092883bae107a9d766d6f32c927dae0626ccddfa8267607ff8b012cbf44a60
+$ docker pull jetty@sha256:6fe7852a32b75dc96ae17b4837dcf71f0174551f2e470f44dc7acbd365bb2e89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.3 MB (318297251 bytes)**  
+-	Total Size: **318.3 MB (318335513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:812e2caffe588b648370fb75d2a1a8377e5de3555f4e476eab97216ab5285a51`
+-	Image ID: `sha256:1b36747898798d317c2a1feecc5363fe4ff9db581af247ee5de83eb3268faf1d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f74caf95bb5f98e1c257aafc598dc5c549e8c0212d0ad2da1d5ee0961907c649`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 77.3 MB (77310833 bytes)  
+	-	`sha256:685b9d9462361deb0f61214fa46be5e62b18c34417f6b58844ed5acb1c5e7240`  
+		Last Modified: Wed, 09 Dec 2026 23:12:24 GMT  
+		Size: 77.3 MB (77312060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d92df159d5806cf5ecf3912bc9c9fdfa72d43e558a58aaa0692906b4e099d2d5`  
-		Last Modified: Tue, 08 Dec 2026 19:23:58 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:ed3dc33ea33ed6963a6830850e6f3b7c9e30e953fbf3bf4bcf02589e28426bdd`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
+		Size: 1.8 KB (1841 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:da3e7eea2617d95cec6b8aa6b422154093089ab500e7d8e503735acec0158fc0
+$ docker pull jetty@sha256:4114687b77cdf45ac7fd95b5c74184d18f7876403ddcf2ce1013818d9be3a565
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8671877 bytes)**  
+-	Total Size: **8.7 MB (8671963 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:94dc5ba7b8be0662cfc264c19352953466cbd1b3221664a9934972088691824a`
+-	Image ID: `sha256:38c74b640a42878bbe02a5e045c84d8339ab9988925829028ccc2c9722a8b6ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c91918e1a67a349d9364e82cb9c9ecf4937fc1947f92535f88b010bee699d08b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
-		Size: 8.7 MB (8652370 bytes)  
+	-	`sha256:dc913619403c77d5d1cf102f8d16b9ebe8977df909c14d353516e0af16c45497`  
+		Last Modified: Wed, 09 Dec 2026 23:12:23 GMT  
+		Size: 8.7 MB (8652456 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:52f7e22bc3b524f3f66fbec345ec983a3e8bc2b7db56ef098edcad0ff998b01c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
+	-	`sha256:0a2e9e0b0403371a44f4500739a9532e4c37bc51d64a0f6d3fb2bdd3009f6284`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
 		Size: 19.5 KB (19507 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7399,7 +7399,7 @@ $ docker pull jetty@sha256:1c03deb4a9a275e501ce0510850182834b166a5294039c3e511a8
 ## `jetty:12.0-jdk17-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:3a67c9d177ea1650a736dfecdcd31ddb55f63bc177d5715d4954fb9d70fc366c
+$ docker pull jetty@sha256:6da2c6a06f7d1e40dbc1630b72f4cff520bd108ff01567fe370d750c4b1f3a2a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7412,214 +7412,214 @@ $ docker pull jetty@sha256:3a67c9d177ea1650a736dfecdcd31ddb55f63bc177d5715d4954f
 ### `jetty:12.0-jdk17-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:7c1e926259954497ff3c771556d69d6517077094f67c76d94404ca4f8c59c866
+$ docker pull jetty@sha256:090cf397b44cac32078335875e3c0c5e71241349874800d398fded66b8417854
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **289.4 MB (289364169 bytes)**  
+-	Total Size: **289.4 MB (289419139 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ec908661b139b946f79417ddc3f01336214e8e2440aba6945d5bd42b42706ecc`
+-	Image ID: `sha256:1b0b1817021a1b74fdf54ef3ca17eaa4351c04c8b277fceb95ba3f78362d089f`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa5fef215e08cb1cbd26aa490ddcd32b182a76973bcea3e64691f1e30eb78936`  
-		Last Modified: Tue, 08 Dec 2026 19:25:28 GMT  
-		Size: 77.4 MB (77367169 bytes)  
+	-	`sha256:8fb400d4943fe54f7cd8e25c3d9c2875cce5f333e61a98ed8d5205e74e32b962`  
+		Last Modified: Wed, 09 Dec 2026 23:11:59 GMT  
+		Size: 77.4 MB (77364877 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27ff50c39fbb361fb4a5939eb5f8ff072cf11b553f857200cd78f8f81681f818`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 1.8 KB (1845 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.0-jdk17-al2023-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:c6579c90a0390b18b0e73747db295e310748a73f6c44b3dd804f2c6949b3c205
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8656077 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fbd573f1cfc792459b80f2be3433998fdbfc2a127107a7d178443d9df344bd49`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:76766fd7dba7dcb032197aaa41b0d2c89457306ff074ea4a99a89e43d0c146e7`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 8.6 MB (8638050 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:b184b447ef7ca31de49577abc385718a863ef5eef62dd6f94ad0feaa7006967a`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 18.0 KB (18027 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.0-jdk17-al2023-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:428c25f206b9f63a84fe0000f2d330ed283b08ad3ea8d193530688b0ef3ccded
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **287.1 MB (287051008 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6004f9a0d060b07a5f6c9876c3a59a8022e6102663d14c3fcb874c9fbf0d084d`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
-# ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:50 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:50 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:50 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:50 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6430abc1dcaa8fb0993fd5949aad2b6a68711f5b90d98734233b12be8c55944b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:11 GMT  
-		Size: 77.3 MB (77308612 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ca8768af767563faa7b4d0f92b9eac3e029012edff0b5f8afd3322f97322a2d`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
+	-	`sha256:076ca78c5d5383bcd439ed3c2af2e9e7af87215bcf8eb245153513bf0fa87481`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk17-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:6ab18539096ae4663b71a5152e96106c7c9bc56b46d8062aafcbe5c9c38a3545
+$ docker pull jetty@sha256:5532024e0c9f8114ec29e3a81178d19f25b73fcc1eb64074ec0c0f9cddb4af5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8655124 bytes)**  
+-	Total Size: **8.7 MB (8656162 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0ce3ad1c24d6b0f9346f2838d7501fcbe699fa307163c442b0af3e589cf9b39`
+-	Image ID: `sha256:790fb2a0e51daa9c022705cfb3fda7ec073af1cc12acd1ab942dcca52f73bb75`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df4ebbc47eb119f7b9e8b03b61da3b0243e57aa2e7e0012017b0b58b14933b98`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
-		Size: 8.6 MB (8636993 bytes)  
+	-	`sha256:999853b6839025a4522a614541e1d8c747409f3cdd3999a85ecf473a61f4bb1f`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 8.6 MB (8638136 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bf68dc891d38e09818a908ee8c0b087295f78bf01af19f4d66714ac3a650052b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
+	-	`sha256:cdbe7179f79b92e4cac73f6cb173978e1418b78f7cebfa9d60af1b8ac7be33eb`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 18.0 KB (18026 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.0-jdk17-al2023-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:0912e9afbf982bca4250f1e050772d443d596beb8c90b2df5c6388327afcb3da
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **287.1 MB (287090579 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cd19e90b03b037ca73201feefca243259f48308d497c54223da04a554379ebae`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG version=17.0.21.1.2-1
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG resource_version=17.0.21.1.2
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:10:48 GMT
+# ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:10:48 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:10:48 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_VERSION=12.0.42
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:12:28 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:12:28 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:12:28 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:12:28 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:978b4b3b8b661dc8d658b47747399be325bde676fb3063c3c2386c9c6a1ee2b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:49 GMT  
+		Size: 77.3 MB (77309998 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:457c7c26776efc96cbf30efd91831c1a550f00010da38c681fde1e5c781fec8f`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
+		Size: 1.8 KB (1844 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.0-jdk17-al2023-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:d430ccee5a00e9b8c572369df9312701f9e800ab4882bfc821842c925e1b7ba8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8655210 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:78507b45cb2cf23b73521371e1a1d9559bb863d5ccf57b89413e9bf6bcfaaa17`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:500b2747ff0ca1f1aea376b0a4d761e641ac71c36ad9766a22877cbcf3f32f47`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
+		Size: 8.6 MB (8637079 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7a9023be280c28e0981b5a14b0b71c3c02d61504a0c34010fdea47fa5914f052`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
 		Size: 18.1 KB (18131 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8123,7 +8123,7 @@ $ docker pull jetty@sha256:cb214470abe0f0d1de894ea65c72435de20f6e8a8211b83e0a524
 ## `jetty:12.0-jdk17-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:3a67c9d177ea1650a736dfecdcd31ddb55f63bc177d5715d4954fb9d70fc366c
+$ docker pull jetty@sha256:6da2c6a06f7d1e40dbc1630b72f4cff520bd108ff01567fe370d750c4b1f3a2a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8136,214 +8136,214 @@ $ docker pull jetty@sha256:3a67c9d177ea1650a736dfecdcd31ddb55f63bc177d5715d4954f
 ### `jetty:12.0-jdk17-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:7c1e926259954497ff3c771556d69d6517077094f67c76d94404ca4f8c59c866
+$ docker pull jetty@sha256:090cf397b44cac32078335875e3c0c5e71241349874800d398fded66b8417854
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **289.4 MB (289364169 bytes)**  
+-	Total Size: **289.4 MB (289419139 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ec908661b139b946f79417ddc3f01336214e8e2440aba6945d5bd42b42706ecc`
+-	Image ID: `sha256:1b0b1817021a1b74fdf54ef3ca17eaa4351c04c8b277fceb95ba3f78362d089f`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa5fef215e08cb1cbd26aa490ddcd32b182a76973bcea3e64691f1e30eb78936`  
-		Last Modified: Tue, 08 Dec 2026 19:25:28 GMT  
-		Size: 77.4 MB (77367169 bytes)  
+	-	`sha256:8fb400d4943fe54f7cd8e25c3d9c2875cce5f333e61a98ed8d5205e74e32b962`  
+		Last Modified: Wed, 09 Dec 2026 23:11:59 GMT  
+		Size: 77.4 MB (77364877 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27ff50c39fbb361fb4a5939eb5f8ff072cf11b553f857200cd78f8f81681f818`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 1.8 KB (1845 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.0-jdk17-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:c6579c90a0390b18b0e73747db295e310748a73f6c44b3dd804f2c6949b3c205
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8656077 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fbd573f1cfc792459b80f2be3433998fdbfc2a127107a7d178443d9df344bd49`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:76766fd7dba7dcb032197aaa41b0d2c89457306ff074ea4a99a89e43d0c146e7`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 8.6 MB (8638050 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:b184b447ef7ca31de49577abc385718a863ef5eef62dd6f94ad0feaa7006967a`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 18.0 KB (18027 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.0-jdk17-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:428c25f206b9f63a84fe0000f2d330ed283b08ad3ea8d193530688b0ef3ccded
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **287.1 MB (287051008 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6004f9a0d060b07a5f6c9876c3a59a8022e6102663d14c3fcb874c9fbf0d084d`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
-# ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:50 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:50 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:50 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:50 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6430abc1dcaa8fb0993fd5949aad2b6a68711f5b90d98734233b12be8c55944b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:11 GMT  
-		Size: 77.3 MB (77308612 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ca8768af767563faa7b4d0f92b9eac3e029012edff0b5f8afd3322f97322a2d`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
+	-	`sha256:076ca78c5d5383bcd439ed3c2af2e9e7af87215bcf8eb245153513bf0fa87481`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk17-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:6ab18539096ae4663b71a5152e96106c7c9bc56b46d8062aafcbe5c9c38a3545
+$ docker pull jetty@sha256:5532024e0c9f8114ec29e3a81178d19f25b73fcc1eb64074ec0c0f9cddb4af5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8655124 bytes)**  
+-	Total Size: **8.7 MB (8656162 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0ce3ad1c24d6b0f9346f2838d7501fcbe699fa307163c442b0af3e589cf9b39`
+-	Image ID: `sha256:790fb2a0e51daa9c022705cfb3fda7ec073af1cc12acd1ab942dcca52f73bb75`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df4ebbc47eb119f7b9e8b03b61da3b0243e57aa2e7e0012017b0b58b14933b98`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
-		Size: 8.6 MB (8636993 bytes)  
+	-	`sha256:999853b6839025a4522a614541e1d8c747409f3cdd3999a85ecf473a61f4bb1f`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 8.6 MB (8638136 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bf68dc891d38e09818a908ee8c0b087295f78bf01af19f4d66714ac3a650052b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
+	-	`sha256:cdbe7179f79b92e4cac73f6cb173978e1418b78f7cebfa9d60af1b8ac7be33eb`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 18.0 KB (18026 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.0-jdk17-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:0912e9afbf982bca4250f1e050772d443d596beb8c90b2df5c6388327afcb3da
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **287.1 MB (287090579 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cd19e90b03b037ca73201feefca243259f48308d497c54223da04a554379ebae`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG version=17.0.21.1.2-1
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG resource_version=17.0.21.1.2
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:10:48 GMT
+# ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:10:48 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:10:48 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_VERSION=12.0.42
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:12:28 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:12:28 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:12:28 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:12:28 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:978b4b3b8b661dc8d658b47747399be325bde676fb3063c3c2386c9c6a1ee2b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:49 GMT  
+		Size: 77.3 MB (77309998 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:457c7c26776efc96cbf30efd91831c1a550f00010da38c681fde1e5c781fec8f`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
+		Size: 1.8 KB (1844 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.0-jdk17-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:d430ccee5a00e9b8c572369df9312701f9e800ab4882bfc821842c925e1b7ba8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8655210 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:78507b45cb2cf23b73521371e1a1d9559bb863d5ccf57b89413e9bf6bcfaaa17`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:500b2747ff0ca1f1aea376b0a4d761e641ac71c36ad9766a22877cbcf3f32f47`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
+		Size: 8.6 MB (8637079 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7a9023be280c28e0981b5a14b0b71c3c02d61504a0c34010fdea47fa5914f052`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
 		Size: 18.1 KB (18131 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8984,7 +8984,7 @@ $ docker pull jetty@sha256:536c150d53ca49ea57d45fb3e3995602912c24723c7a46a2a98a5
 ## `jetty:12.0-jdk21-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:55547d6e4d2a2bceb6974c11557debbf7d118c052da8ee70e216ed848e32fc6a
+$ docker pull jetty@sha256:6e67a2bf9d0ded19837f5a3d221d528a4314640893251ed385d0a029f3900106
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8997,215 +8997,215 @@ $ docker pull jetty@sha256:55547d6e4d2a2bceb6974c11557debbf7d118c052da8ee70e216e
 ### `jetty:12.0-jdk21-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:57e48aacb298e3e5d7a9d80b57234853528c004d99f31faed4f147f634944ef0
+$ docker pull jetty@sha256:9a187de9056e0716e5bc1c3832b602871bca51656c05e5abe5917d0749e61657
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **302.7 MB (302676540 bytes)**  
+-	Total Size: **302.7 MB (302733024 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:87b7c2991666438d7bd54a1a0252090ce509b1ccc7f1585734111ed9ffa20416`
+-	Image ID: `sha256:28f2ac1fc7b29d2897c53c3c5af1a58b7b809a2856f98f427e3377bb53e107d5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7623a9bdac1b07fb24e5f9ee2a267eae5b99d995101cb1b530dcd30126e772e6`  
-		Last Modified: Tue, 08 Dec 2026 19:25:24 GMT  
-		Size: 77.4 MB (77368467 bytes)  
+	-	`sha256:b5deb6785c22db6df22c6de389ee9733ee0019797dd6407b0f3033cf46df004d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:58 GMT  
+		Size: 77.4 MB (77366865 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa259f6c6817a2b013635eafb8420102ffe9e3d10796c6424c5d5f827b3d3f56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:22 GMT  
+	-	`sha256:aaf3f788f0c2ac0f28a6442b5978b4873418ece6b8a6adf53852b7919615b83a`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:2fc08d12333e53531079f94cc962377d7cb00b9d51dfc755460c42e77f6a9b9b
+$ docker pull jetty@sha256:23b7fc899dbb8a2379c47a59331416912d5bd4fb904cb237f30d51c128ed91e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8658503 bytes)**  
+-	Total Size: **8.7 MB (8658588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8d01947d1fb7bf29d3d97d11b55936621c75a4bd5cc5503249dda494c0ecb75`
+-	Image ID: `sha256:a160f33167e54241ce6574019551a04e24fc59950fc40582009c0fef0a2dcf09`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:adfe42d951c4b28f3bf9349189c1b0c114a023adf989a9d7290f1c499ecf3f8c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:23 GMT  
-		Size: 8.6 MB (8640476 bytes)  
+	-	`sha256:d84ba12295d1995342e34c63b0f2d9800b3838c8be1f6931db741f2217126f06`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 8.6 MB (8640562 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ddb59e736731fa4312b7b9a35a72b30cfc858a76d9a0c7f00e085e5653cd4323`  
-		Last Modified: Tue, 08 Dec 2026 19:25:22 GMT  
-		Size: 18.0 KB (18027 bytes)  
+	-	`sha256:9d3f6c2203a7a4789e132f531ab28ce1338651998fc6b30f75a4a0c0323802bc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 18.0 KB (18026 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jdk21-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:5893798ef006f6d2a6f62e11707ab4a3706958a9cabab36495434443791bfe7a
+$ docker pull jetty@sha256:a2f72f0f232efe10cd24552f347bb830f2b7b43771d9670778bf32ccf6d19df3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **299.8 MB (299790636 bytes)**  
+-	Total Size: **299.8 MB (299830603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:620570a0ca27bbbc925a94d3562063333bd648f86d5a989b3aa7fe9203db7983`
+-	Image ID: `sha256:9f77f9186ba0f02840fefe5507ac3caeca221b83de4b45f263741ee9a5e5f7a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0355d63f6614eee6dc99990b996f55f03e6f6b39c25154ac5af9338f53595b3`  
-		Last Modified: Tue, 08 Dec 2026 19:25:06 GMT  
-		Size: 77.3 MB (77307602 bytes)  
+	-	`sha256:77d07b578b831c2aae33871493e5624f14186e4fd6109417e5f8cd10e8608c85`  
+		Last Modified: Wed, 09 Dec 2026 23:12:29 GMT  
+		Size: 77.3 MB (77310704 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bffe1405a80e8a9027f1af905873ee0a469776d334d9e0d70b72dfbf25b6158`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
+	-	`sha256:8bc7a8faebcb31d2ef91566bd832ce3ca1e6076835b484403fb96e7798a071ce`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:99bba34842f2ddc8635f70912b9e49fec1361cf0bf95f9ffaa7e999836c0ceb5
+$ docker pull jetty@sha256:b0b06bb877539f3e6a56531012665e024d47c020f331e3ff83891fb3f16d69e1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8657553 bytes)**  
+-	Total Size: **8.7 MB (8657638 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f21287e347fcb528bc22312171963374ed0a0e48c0ced3496038d18493eb9555`
+-	Image ID: `sha256:64ed0c03049b205492ea3a6f3e2ef505d3ec221f30c327b4d592339cf5072e5d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:852e9257246ddac8e812b07fb2888fecc3183706f862eeeaa10846806bf5c339`  
-		Last Modified: Tue, 08 Dec 2026 19:25:05 GMT  
-		Size: 8.6 MB (8639422 bytes)  
+	-	`sha256:e88422b582bb3c232a39ac2345cac84c12a4eb8caf9a272576dd63d4e9dd3608`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
+		Size: 8.6 MB (8639508 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70f66d43ee44455cec16faa875b898a834b5c4785461e9d40fbc05965194b9a3`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 18.1 KB (18131 bytes)  
+	-	`sha256:2657871686535eda252b7e630c998e54699b612bf88f2dc0289dbfec486d427a`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
+		Size: 18.1 KB (18130 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-jdk21-alpine`
@@ -9708,7 +9708,7 @@ $ docker pull jetty@sha256:b6e9c97cd9fe9983761fef8f037c4357672f951ba6811938751b5
 ## `jetty:12.0-jdk21-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:55547d6e4d2a2bceb6974c11557debbf7d118c052da8ee70e216ed848e32fc6a
+$ docker pull jetty@sha256:6e67a2bf9d0ded19837f5a3d221d528a4314640893251ed385d0a029f3900106
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9721,215 +9721,215 @@ $ docker pull jetty@sha256:55547d6e4d2a2bceb6974c11557debbf7d118c052da8ee70e216e
 ### `jetty:12.0-jdk21-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:57e48aacb298e3e5d7a9d80b57234853528c004d99f31faed4f147f634944ef0
+$ docker pull jetty@sha256:9a187de9056e0716e5bc1c3832b602871bca51656c05e5abe5917d0749e61657
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **302.7 MB (302676540 bytes)**  
+-	Total Size: **302.7 MB (302733024 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:87b7c2991666438d7bd54a1a0252090ce509b1ccc7f1585734111ed9ffa20416`
+-	Image ID: `sha256:28f2ac1fc7b29d2897c53c3c5af1a58b7b809a2856f98f427e3377bb53e107d5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7623a9bdac1b07fb24e5f9ee2a267eae5b99d995101cb1b530dcd30126e772e6`  
-		Last Modified: Tue, 08 Dec 2026 19:25:24 GMT  
-		Size: 77.4 MB (77368467 bytes)  
+	-	`sha256:b5deb6785c22db6df22c6de389ee9733ee0019797dd6407b0f3033cf46df004d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:58 GMT  
+		Size: 77.4 MB (77366865 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa259f6c6817a2b013635eafb8420102ffe9e3d10796c6424c5d5f827b3d3f56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:22 GMT  
+	-	`sha256:aaf3f788f0c2ac0f28a6442b5978b4873418ece6b8a6adf53852b7919615b83a`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:2fc08d12333e53531079f94cc962377d7cb00b9d51dfc755460c42e77f6a9b9b
+$ docker pull jetty@sha256:23b7fc899dbb8a2379c47a59331416912d5bd4fb904cb237f30d51c128ed91e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8658503 bytes)**  
+-	Total Size: **8.7 MB (8658588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8d01947d1fb7bf29d3d97d11b55936621c75a4bd5cc5503249dda494c0ecb75`
+-	Image ID: `sha256:a160f33167e54241ce6574019551a04e24fc59950fc40582009c0fef0a2dcf09`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:adfe42d951c4b28f3bf9349189c1b0c114a023adf989a9d7290f1c499ecf3f8c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:23 GMT  
-		Size: 8.6 MB (8640476 bytes)  
+	-	`sha256:d84ba12295d1995342e34c63b0f2d9800b3838c8be1f6931db741f2217126f06`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 8.6 MB (8640562 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ddb59e736731fa4312b7b9a35a72b30cfc858a76d9a0c7f00e085e5653cd4323`  
-		Last Modified: Tue, 08 Dec 2026 19:25:22 GMT  
-		Size: 18.0 KB (18027 bytes)  
+	-	`sha256:9d3f6c2203a7a4789e132f531ab28ce1338651998fc6b30f75a4a0c0323802bc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 18.0 KB (18026 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jdk21-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:5893798ef006f6d2a6f62e11707ab4a3706958a9cabab36495434443791bfe7a
+$ docker pull jetty@sha256:a2f72f0f232efe10cd24552f347bb830f2b7b43771d9670778bf32ccf6d19df3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **299.8 MB (299790636 bytes)**  
+-	Total Size: **299.8 MB (299830603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:620570a0ca27bbbc925a94d3562063333bd648f86d5a989b3aa7fe9203db7983`
+-	Image ID: `sha256:9f77f9186ba0f02840fefe5507ac3caeca221b83de4b45f263741ee9a5e5f7a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0355d63f6614eee6dc99990b996f55f03e6f6b39c25154ac5af9338f53595b3`  
-		Last Modified: Tue, 08 Dec 2026 19:25:06 GMT  
-		Size: 77.3 MB (77307602 bytes)  
+	-	`sha256:77d07b578b831c2aae33871493e5624f14186e4fd6109417e5f8cd10e8608c85`  
+		Last Modified: Wed, 09 Dec 2026 23:12:29 GMT  
+		Size: 77.3 MB (77310704 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bffe1405a80e8a9027f1af905873ee0a469776d334d9e0d70b72dfbf25b6158`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
+	-	`sha256:8bc7a8faebcb31d2ef91566bd832ce3ca1e6076835b484403fb96e7798a071ce`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:99bba34842f2ddc8635f70912b9e49fec1361cf0bf95f9ffaa7e999836c0ceb5
+$ docker pull jetty@sha256:b0b06bb877539f3e6a56531012665e024d47c020f331e3ff83891fb3f16d69e1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8657553 bytes)**  
+-	Total Size: **8.7 MB (8657638 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f21287e347fcb528bc22312171963374ed0a0e48c0ced3496038d18493eb9555`
+-	Image ID: `sha256:64ed0c03049b205492ea3a6f3e2ef505d3ec221f30c327b4d592339cf5072e5d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:852e9257246ddac8e812b07fb2888fecc3183706f862eeeaa10846806bf5c339`  
-		Last Modified: Tue, 08 Dec 2026 19:25:05 GMT  
-		Size: 8.6 MB (8639422 bytes)  
+	-	`sha256:e88422b582bb3c232a39ac2345cac84c12a4eb8caf9a272576dd63d4e9dd3608`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
+		Size: 8.6 MB (8639508 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70f66d43ee44455cec16faa875b898a834b5c4785461e9d40fbc05965194b9a3`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 18.1 KB (18131 bytes)  
+	-	`sha256:2657871686535eda252b7e630c998e54699b612bf88f2dc0289dbfec486d427a`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
+		Size: 18.1 KB (18130 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0-jdk21-eclipse-temurin`
@@ -10569,7 +10569,7 @@ $ docker pull jetty@sha256:118d70f9799343f039107fec92020e0666ad80946b089a251f6ba
 ## `jetty:12.0-jdk25-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a5ccb366c0d3
+$ docker pull jetty@sha256:5c20e03351171d98a9002f1664094d3942a25778a19bee77dac0f05504997c78
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10582,214 +10582,214 @@ $ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a
 ### `jetty:12.0-jdk25-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:40d1d9557cbafa83645e585971f22f3ff165d6034b97e5e27f9d9f8f1b858bd0
+$ docker pull jetty@sha256:520f051389511370788559c968b63cd91abe792fc52c03c9ac2ba857fee4c43d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **321.6 MB (321582268 bytes)**  
+-	Total Size: **321.6 MB (321638149 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45213e7b6af52f6eb5b1681ac9920fd60b6db7c6646d84f1e00c017893b0cf56`
+-	Image ID: `sha256:37f61771f7a53e2f1a27497a56ccfe03a01cd0d87a200c10764c6eb692a69e68`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb72adfab84453e803228773185d553d8944411423f5f00b1a9cb3da44ebda57`  
-		Last Modified: Tue, 08 Dec 2026 19:25:16 GMT  
-		Size: 77.4 MB (77366642 bytes)  
+	-	`sha256:0e7a2bfef65e6e18bc25892d5aaffea17475e8b9a1502f438ee1d8ab849c2e6b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 77.4 MB (77365214 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28bb83e3ff12fa8b300783f85765bc08a67e141f700738a4a471ddcc842b9537`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
+	-	`sha256:6df8daaad417187e7de9fdbb2aeaefb6303e30f749bebf76b0c8cc5e37ae39fa`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk25-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:81d04d66edd4d2c91d8236e4c3781897fd61e0b0e925bf37308a2099bc532000
+$ docker pull jetty@sha256:0797b73498d55130b9816d4c663071a80ec2804101865f5c52eb86fc81cc81ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8672720 bytes)**  
+-	Total Size: **8.7 MB (8672805 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36f73c7124ac9b953df8c122a6a756a642410c2efef422ca507d9ca826a4b0b`
+-	Image ID: `sha256:e0ce74c960df4daf13f13aadabb9d03f961623a42d6dd0f9ae6181ede3bf076c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4fadce8485475dcc223fdc9838d743c26273d15c0b3401231b428f280fed5e56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 8.7 MB (8653365 bytes)  
+	-	`sha256:942cdf674318066994a37b3cd60770ac8c9c1235e0eee7a7117cdc93ce02c981`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8653451 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9762bd7e5274ebf71dc99228d93a135faf88fa32c5aade713e0410c15f566ed2`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 19.4 KB (19355 bytes)  
+	-	`sha256:d03606a9710600dd06a43be80a33d17feb85909dd121a672856756a559db9363`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
+		Size: 19.4 KB (19354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jdk25-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7e092883bae107a9d766d6f32c927dae0626ccddfa8267607ff8b012cbf44a60
+$ docker pull jetty@sha256:6fe7852a32b75dc96ae17b4837dcf71f0174551f2e470f44dc7acbd365bb2e89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.3 MB (318297251 bytes)**  
+-	Total Size: **318.3 MB (318335513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:812e2caffe588b648370fb75d2a1a8377e5de3555f4e476eab97216ab5285a51`
+-	Image ID: `sha256:1b36747898798d317c2a1feecc5363fe4ff9db581af247ee5de83eb3268faf1d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f74caf95bb5f98e1c257aafc598dc5c549e8c0212d0ad2da1d5ee0961907c649`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 77.3 MB (77310833 bytes)  
+	-	`sha256:685b9d9462361deb0f61214fa46be5e62b18c34417f6b58844ed5acb1c5e7240`  
+		Last Modified: Wed, 09 Dec 2026 23:12:24 GMT  
+		Size: 77.3 MB (77312060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d92df159d5806cf5ecf3912bc9c9fdfa72d43e558a58aaa0692906b4e099d2d5`  
-		Last Modified: Tue, 08 Dec 2026 19:23:58 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:ed3dc33ea33ed6963a6830850e6f3b7c9e30e953fbf3bf4bcf02589e28426bdd`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
+		Size: 1.8 KB (1841 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk25-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:da3e7eea2617d95cec6b8aa6b422154093089ab500e7d8e503735acec0158fc0
+$ docker pull jetty@sha256:4114687b77cdf45ac7fd95b5c74184d18f7876403ddcf2ce1013818d9be3a565
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8671877 bytes)**  
+-	Total Size: **8.7 MB (8671963 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:94dc5ba7b8be0662cfc264c19352953466cbd1b3221664a9934972088691824a`
+-	Image ID: `sha256:38c74b640a42878bbe02a5e045c84d8339ab9988925829028ccc2c9722a8b6ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c91918e1a67a349d9364e82cb9c9ecf4937fc1947f92535f88b010bee699d08b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
-		Size: 8.7 MB (8652370 bytes)  
+	-	`sha256:dc913619403c77d5d1cf102f8d16b9ebe8977df909c14d353516e0af16c45497`  
+		Last Modified: Wed, 09 Dec 2026 23:12:23 GMT  
+		Size: 8.7 MB (8652456 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:52f7e22bc3b524f3f66fbec345ec983a3e8bc2b7db56ef098edcad0ff998b01c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
+	-	`sha256:0a2e9e0b0403371a44f4500739a9532e4c37bc51d64a0f6d3fb2bdd3009f6284`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
 		Size: 19.5 KB (19507 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11293,7 +11293,7 @@ $ docker pull jetty@sha256:9ef203df136301b4f69a4316332f39f32266be90118081545af8e
 ## `jetty:12.0-jdk25-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a5ccb366c0d3
+$ docker pull jetty@sha256:5c20e03351171d98a9002f1664094d3942a25778a19bee77dac0f05504997c78
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11306,214 +11306,214 @@ $ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a
 ### `jetty:12.0-jdk25-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:40d1d9557cbafa83645e585971f22f3ff165d6034b97e5e27f9d9f8f1b858bd0
+$ docker pull jetty@sha256:520f051389511370788559c968b63cd91abe792fc52c03c9ac2ba857fee4c43d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **321.6 MB (321582268 bytes)**  
+-	Total Size: **321.6 MB (321638149 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45213e7b6af52f6eb5b1681ac9920fd60b6db7c6646d84f1e00c017893b0cf56`
+-	Image ID: `sha256:37f61771f7a53e2f1a27497a56ccfe03a01cd0d87a200c10764c6eb692a69e68`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb72adfab84453e803228773185d553d8944411423f5f00b1a9cb3da44ebda57`  
-		Last Modified: Tue, 08 Dec 2026 19:25:16 GMT  
-		Size: 77.4 MB (77366642 bytes)  
+	-	`sha256:0e7a2bfef65e6e18bc25892d5aaffea17475e8b9a1502f438ee1d8ab849c2e6b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 77.4 MB (77365214 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28bb83e3ff12fa8b300783f85765bc08a67e141f700738a4a471ddcc842b9537`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
+	-	`sha256:6df8daaad417187e7de9fdbb2aeaefb6303e30f749bebf76b0c8cc5e37ae39fa`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk25-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:81d04d66edd4d2c91d8236e4c3781897fd61e0b0e925bf37308a2099bc532000
+$ docker pull jetty@sha256:0797b73498d55130b9816d4c663071a80ec2804101865f5c52eb86fc81cc81ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8672720 bytes)**  
+-	Total Size: **8.7 MB (8672805 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36f73c7124ac9b953df8c122a6a756a642410c2efef422ca507d9ca826a4b0b`
+-	Image ID: `sha256:e0ce74c960df4daf13f13aadabb9d03f961623a42d6dd0f9ae6181ede3bf076c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4fadce8485475dcc223fdc9838d743c26273d15c0b3401231b428f280fed5e56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 8.7 MB (8653365 bytes)  
+	-	`sha256:942cdf674318066994a37b3cd60770ac8c9c1235e0eee7a7117cdc93ce02c981`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8653451 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9762bd7e5274ebf71dc99228d93a135faf88fa32c5aade713e0410c15f566ed2`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 19.4 KB (19355 bytes)  
+	-	`sha256:d03606a9710600dd06a43be80a33d17feb85909dd121a672856756a559db9363`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
+		Size: 19.4 KB (19354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0-jdk25-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7e092883bae107a9d766d6f32c927dae0626ccddfa8267607ff8b012cbf44a60
+$ docker pull jetty@sha256:6fe7852a32b75dc96ae17b4837dcf71f0174551f2e470f44dc7acbd365bb2e89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.3 MB (318297251 bytes)**  
+-	Total Size: **318.3 MB (318335513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:812e2caffe588b648370fb75d2a1a8377e5de3555f4e476eab97216ab5285a51`
+-	Image ID: `sha256:1b36747898798d317c2a1feecc5363fe4ff9db581af247ee5de83eb3268faf1d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f74caf95bb5f98e1c257aafc598dc5c549e8c0212d0ad2da1d5ee0961907c649`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 77.3 MB (77310833 bytes)  
+	-	`sha256:685b9d9462361deb0f61214fa46be5e62b18c34417f6b58844ed5acb1c5e7240`  
+		Last Modified: Wed, 09 Dec 2026 23:12:24 GMT  
+		Size: 77.3 MB (77312060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d92df159d5806cf5ecf3912bc9c9fdfa72d43e558a58aaa0692906b4e099d2d5`  
-		Last Modified: Tue, 08 Dec 2026 19:23:58 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:ed3dc33ea33ed6963a6830850e6f3b7c9e30e953fbf3bf4bcf02589e28426bdd`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
+		Size: 1.8 KB (1841 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0-jdk25-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:da3e7eea2617d95cec6b8aa6b422154093089ab500e7d8e503735acec0158fc0
+$ docker pull jetty@sha256:4114687b77cdf45ac7fd95b5c74184d18f7876403ddcf2ce1013818d9be3a565
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8671877 bytes)**  
+-	Total Size: **8.7 MB (8671963 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:94dc5ba7b8be0662cfc264c19352953466cbd1b3221664a9934972088691824a`
+-	Image ID: `sha256:38c74b640a42878bbe02a5e045c84d8339ab9988925829028ccc2c9722a8b6ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c91918e1a67a349d9364e82cb9c9ecf4937fc1947f92535f88b010bee699d08b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
-		Size: 8.7 MB (8652370 bytes)  
+	-	`sha256:dc913619403c77d5d1cf102f8d16b9ebe8977df909c14d353516e0af16c45497`  
+		Last Modified: Wed, 09 Dec 2026 23:12:23 GMT  
+		Size: 8.7 MB (8652456 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:52f7e22bc3b524f3f66fbec345ec983a3e8bc2b7db56ef098edcad0ff998b01c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
+	-	`sha256:0a2e9e0b0403371a44f4500739a9532e4c37bc51d64a0f6d3fb2bdd3009f6284`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
 		Size: 19.5 KB (19507 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -13946,7 +13946,7 @@ $ docker pull jetty@sha256:118d70f9799343f039107fec92020e0666ad80946b089a251f6ba
 ## `jetty:12.0.42-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a5ccb366c0d3
+$ docker pull jetty@sha256:5c20e03351171d98a9002f1664094d3942a25778a19bee77dac0f05504997c78
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13959,221 +13959,221 @@ $ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a
 ### `jetty:12.0.42-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:40d1d9557cbafa83645e585971f22f3ff165d6034b97e5e27f9d9f8f1b858bd0
+$ docker pull jetty@sha256:520f051389511370788559c968b63cd91abe792fc52c03c9ac2ba857fee4c43d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **321.6 MB (321582268 bytes)**  
+-	Total Size: **321.6 MB (321638149 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45213e7b6af52f6eb5b1681ac9920fd60b6db7c6646d84f1e00c017893b0cf56`
+-	Image ID: `sha256:37f61771f7a53e2f1a27497a56ccfe03a01cd0d87a200c10764c6eb692a69e68`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb72adfab84453e803228773185d553d8944411423f5f00b1a9cb3da44ebda57`  
-		Last Modified: Tue, 08 Dec 2026 19:25:16 GMT  
-		Size: 77.4 MB (77366642 bytes)  
+	-	`sha256:0e7a2bfef65e6e18bc25892d5aaffea17475e8b9a1502f438ee1d8ab849c2e6b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 77.4 MB (77365214 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28bb83e3ff12fa8b300783f85765bc08a67e141f700738a4a471ddcc842b9537`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
+	-	`sha256:6df8daaad417187e7de9fdbb2aeaefb6303e30f749bebf76b0c8cc5e37ae39fa`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:81d04d66edd4d2c91d8236e4c3781897fd61e0b0e925bf37308a2099bc532000
+$ docker pull jetty@sha256:0797b73498d55130b9816d4c663071a80ec2804101865f5c52eb86fc81cc81ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8672720 bytes)**  
+-	Total Size: **8.7 MB (8672805 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36f73c7124ac9b953df8c122a6a756a642410c2efef422ca507d9ca826a4b0b`
+-	Image ID: `sha256:e0ce74c960df4daf13f13aadabb9d03f961623a42d6dd0f9ae6181ede3bf076c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4fadce8485475dcc223fdc9838d743c26273d15c0b3401231b428f280fed5e56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 8.7 MB (8653365 bytes)  
+	-	`sha256:942cdf674318066994a37b3cd60770ac8c9c1235e0eee7a7117cdc93ce02c981`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8653451 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9762bd7e5274ebf71dc99228d93a135faf88fa32c5aade713e0410c15f566ed2`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 19.4 KB (19355 bytes)  
+	-	`sha256:d03606a9710600dd06a43be80a33d17feb85909dd121a672856756a559db9363`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
+		Size: 19.4 KB (19354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.42-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7e092883bae107a9d766d6f32c927dae0626ccddfa8267607ff8b012cbf44a60
+$ docker pull jetty@sha256:6fe7852a32b75dc96ae17b4837dcf71f0174551f2e470f44dc7acbd365bb2e89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.3 MB (318297251 bytes)**  
+-	Total Size: **318.3 MB (318335513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:812e2caffe588b648370fb75d2a1a8377e5de3555f4e476eab97216ab5285a51`
+-	Image ID: `sha256:1b36747898798d317c2a1feecc5363fe4ff9db581af247ee5de83eb3268faf1d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f74caf95bb5f98e1c257aafc598dc5c549e8c0212d0ad2da1d5ee0961907c649`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 77.3 MB (77310833 bytes)  
+	-	`sha256:685b9d9462361deb0f61214fa46be5e62b18c34417f6b58844ed5acb1c5e7240`  
+		Last Modified: Wed, 09 Dec 2026 23:12:24 GMT  
+		Size: 77.3 MB (77312060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d92df159d5806cf5ecf3912bc9c9fdfa72d43e558a58aaa0692906b4e099d2d5`  
-		Last Modified: Tue, 08 Dec 2026 19:23:58 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:ed3dc33ea33ed6963a6830850e6f3b7c9e30e953fbf3bf4bcf02589e28426bdd`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
+		Size: 1.8 KB (1841 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:da3e7eea2617d95cec6b8aa6b422154093089ab500e7d8e503735acec0158fc0
+$ docker pull jetty@sha256:4114687b77cdf45ac7fd95b5c74184d18f7876403ddcf2ce1013818d9be3a565
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8671877 bytes)**  
+-	Total Size: **8.7 MB (8671963 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:94dc5ba7b8be0662cfc264c19352953466cbd1b3221664a9934972088691824a`
+-	Image ID: `sha256:38c74b640a42878bbe02a5e045c84d8339ab9988925829028ccc2c9722a8b6ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c91918e1a67a349d9364e82cb9c9ecf4937fc1947f92535f88b010bee699d08b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
-		Size: 8.7 MB (8652370 bytes)  
+	-	`sha256:dc913619403c77d5d1cf102f8d16b9ebe8977df909c14d353516e0af16c45497`  
+		Last Modified: Wed, 09 Dec 2026 23:12:23 GMT  
+		Size: 8.7 MB (8652456 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:52f7e22bc3b524f3f66fbec345ec983a3e8bc2b7db56ef098edcad0ff998b01c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
+	-	`sha256:0a2e9e0b0403371a44f4500739a9532e4c37bc51d64a0f6d3fb2bdd3009f6284`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
 		Size: 19.5 KB (19507 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.42-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a5ccb366c0d3
+$ docker pull jetty@sha256:5c20e03351171d98a9002f1664094d3942a25778a19bee77dac0f05504997c78
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14186,214 +14186,214 @@ $ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a
 ### `jetty:12.0.42-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:40d1d9557cbafa83645e585971f22f3ff165d6034b97e5e27f9d9f8f1b858bd0
+$ docker pull jetty@sha256:520f051389511370788559c968b63cd91abe792fc52c03c9ac2ba857fee4c43d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **321.6 MB (321582268 bytes)**  
+-	Total Size: **321.6 MB (321638149 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45213e7b6af52f6eb5b1681ac9920fd60b6db7c6646d84f1e00c017893b0cf56`
+-	Image ID: `sha256:37f61771f7a53e2f1a27497a56ccfe03a01cd0d87a200c10764c6eb692a69e68`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb72adfab84453e803228773185d553d8944411423f5f00b1a9cb3da44ebda57`  
-		Last Modified: Tue, 08 Dec 2026 19:25:16 GMT  
-		Size: 77.4 MB (77366642 bytes)  
+	-	`sha256:0e7a2bfef65e6e18bc25892d5aaffea17475e8b9a1502f438ee1d8ab849c2e6b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 77.4 MB (77365214 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28bb83e3ff12fa8b300783f85765bc08a67e141f700738a4a471ddcc842b9537`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
+	-	`sha256:6df8daaad417187e7de9fdbb2aeaefb6303e30f749bebf76b0c8cc5e37ae39fa`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:81d04d66edd4d2c91d8236e4c3781897fd61e0b0e925bf37308a2099bc532000
+$ docker pull jetty@sha256:0797b73498d55130b9816d4c663071a80ec2804101865f5c52eb86fc81cc81ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8672720 bytes)**  
+-	Total Size: **8.7 MB (8672805 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36f73c7124ac9b953df8c122a6a756a642410c2efef422ca507d9ca826a4b0b`
+-	Image ID: `sha256:e0ce74c960df4daf13f13aadabb9d03f961623a42d6dd0f9ae6181ede3bf076c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4fadce8485475dcc223fdc9838d743c26273d15c0b3401231b428f280fed5e56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 8.7 MB (8653365 bytes)  
+	-	`sha256:942cdf674318066994a37b3cd60770ac8c9c1235e0eee7a7117cdc93ce02c981`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8653451 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9762bd7e5274ebf71dc99228d93a135faf88fa32c5aade713e0410c15f566ed2`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 19.4 KB (19355 bytes)  
+	-	`sha256:d03606a9710600dd06a43be80a33d17feb85909dd121a672856756a559db9363`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
+		Size: 19.4 KB (19354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.42-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7e092883bae107a9d766d6f32c927dae0626ccddfa8267607ff8b012cbf44a60
+$ docker pull jetty@sha256:6fe7852a32b75dc96ae17b4837dcf71f0174551f2e470f44dc7acbd365bb2e89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.3 MB (318297251 bytes)**  
+-	Total Size: **318.3 MB (318335513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:812e2caffe588b648370fb75d2a1a8377e5de3555f4e476eab97216ab5285a51`
+-	Image ID: `sha256:1b36747898798d317c2a1feecc5363fe4ff9db581af247ee5de83eb3268faf1d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f74caf95bb5f98e1c257aafc598dc5c549e8c0212d0ad2da1d5ee0961907c649`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 77.3 MB (77310833 bytes)  
+	-	`sha256:685b9d9462361deb0f61214fa46be5e62b18c34417f6b58844ed5acb1c5e7240`  
+		Last Modified: Wed, 09 Dec 2026 23:12:24 GMT  
+		Size: 77.3 MB (77312060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d92df159d5806cf5ecf3912bc9c9fdfa72d43e558a58aaa0692906b4e099d2d5`  
-		Last Modified: Tue, 08 Dec 2026 19:23:58 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:ed3dc33ea33ed6963a6830850e6f3b7c9e30e953fbf3bf4bcf02589e28426bdd`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
+		Size: 1.8 KB (1841 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:da3e7eea2617d95cec6b8aa6b422154093089ab500e7d8e503735acec0158fc0
+$ docker pull jetty@sha256:4114687b77cdf45ac7fd95b5c74184d18f7876403ddcf2ce1013818d9be3a565
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8671877 bytes)**  
+-	Total Size: **8.7 MB (8671963 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:94dc5ba7b8be0662cfc264c19352953466cbd1b3221664a9934972088691824a`
+-	Image ID: `sha256:38c74b640a42878bbe02a5e045c84d8339ab9988925829028ccc2c9722a8b6ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c91918e1a67a349d9364e82cb9c9ecf4937fc1947f92535f88b010bee699d08b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
-		Size: 8.7 MB (8652370 bytes)  
+	-	`sha256:dc913619403c77d5d1cf102f8d16b9ebe8977df909c14d353516e0af16c45497`  
+		Last Modified: Wed, 09 Dec 2026 23:12:23 GMT  
+		Size: 8.7 MB (8652456 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:52f7e22bc3b524f3f66fbec345ec983a3e8bc2b7db56ef098edcad0ff998b01c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
+	-	`sha256:0a2e9e0b0403371a44f4500739a9532e4c37bc51d64a0f6d3fb2bdd3009f6284`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
 		Size: 19.5 KB (19507 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -15034,7 +15034,7 @@ $ docker pull jetty@sha256:1c03deb4a9a275e501ce0510850182834b166a5294039c3e511a8
 ## `jetty:12.0.42-jdk17-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:3a67c9d177ea1650a736dfecdcd31ddb55f63bc177d5715d4954fb9d70fc366c
+$ docker pull jetty@sha256:6da2c6a06f7d1e40dbc1630b72f4cff520bd108ff01567fe370d750c4b1f3a2a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15047,214 +15047,214 @@ $ docker pull jetty@sha256:3a67c9d177ea1650a736dfecdcd31ddb55f63bc177d5715d4954f
 ### `jetty:12.0.42-jdk17-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:7c1e926259954497ff3c771556d69d6517077094f67c76d94404ca4f8c59c866
+$ docker pull jetty@sha256:090cf397b44cac32078335875e3c0c5e71241349874800d398fded66b8417854
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **289.4 MB (289364169 bytes)**  
+-	Total Size: **289.4 MB (289419139 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ec908661b139b946f79417ddc3f01336214e8e2440aba6945d5bd42b42706ecc`
+-	Image ID: `sha256:1b0b1817021a1b74fdf54ef3ca17eaa4351c04c8b277fceb95ba3f78362d089f`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa5fef215e08cb1cbd26aa490ddcd32b182a76973bcea3e64691f1e30eb78936`  
-		Last Modified: Tue, 08 Dec 2026 19:25:28 GMT  
-		Size: 77.4 MB (77367169 bytes)  
+	-	`sha256:8fb400d4943fe54f7cd8e25c3d9c2875cce5f333e61a98ed8d5205e74e32b962`  
+		Last Modified: Wed, 09 Dec 2026 23:11:59 GMT  
+		Size: 77.4 MB (77364877 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27ff50c39fbb361fb4a5939eb5f8ff072cf11b553f857200cd78f8f81681f818`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 1.8 KB (1845 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.0.42-jdk17-al2023-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:c6579c90a0390b18b0e73747db295e310748a73f6c44b3dd804f2c6949b3c205
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8656077 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fbd573f1cfc792459b80f2be3433998fdbfc2a127107a7d178443d9df344bd49`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:76766fd7dba7dcb032197aaa41b0d2c89457306ff074ea4a99a89e43d0c146e7`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 8.6 MB (8638050 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:b184b447ef7ca31de49577abc385718a863ef5eef62dd6f94ad0feaa7006967a`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 18.0 KB (18027 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.0.42-jdk17-al2023-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:428c25f206b9f63a84fe0000f2d330ed283b08ad3ea8d193530688b0ef3ccded
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **287.1 MB (287051008 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6004f9a0d060b07a5f6c9876c3a59a8022e6102663d14c3fcb874c9fbf0d084d`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
-# ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:50 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:50 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:50 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:50 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6430abc1dcaa8fb0993fd5949aad2b6a68711f5b90d98734233b12be8c55944b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:11 GMT  
-		Size: 77.3 MB (77308612 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ca8768af767563faa7b4d0f92b9eac3e029012edff0b5f8afd3322f97322a2d`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
+	-	`sha256:076ca78c5d5383bcd439ed3c2af2e9e7af87215bcf8eb245153513bf0fa87481`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk17-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:6ab18539096ae4663b71a5152e96106c7c9bc56b46d8062aafcbe5c9c38a3545
+$ docker pull jetty@sha256:5532024e0c9f8114ec29e3a81178d19f25b73fcc1eb64074ec0c0f9cddb4af5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8655124 bytes)**  
+-	Total Size: **8.7 MB (8656162 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0ce3ad1c24d6b0f9346f2838d7501fcbe699fa307163c442b0af3e589cf9b39`
+-	Image ID: `sha256:790fb2a0e51daa9c022705cfb3fda7ec073af1cc12acd1ab942dcca52f73bb75`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df4ebbc47eb119f7b9e8b03b61da3b0243e57aa2e7e0012017b0b58b14933b98`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
-		Size: 8.6 MB (8636993 bytes)  
+	-	`sha256:999853b6839025a4522a614541e1d8c747409f3cdd3999a85ecf473a61f4bb1f`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 8.6 MB (8638136 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bf68dc891d38e09818a908ee8c0b087295f78bf01af19f4d66714ac3a650052b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
+	-	`sha256:cdbe7179f79b92e4cac73f6cb173978e1418b78f7cebfa9d60af1b8ac7be33eb`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 18.0 KB (18026 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.0.42-jdk17-al2023-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:0912e9afbf982bca4250f1e050772d443d596beb8c90b2df5c6388327afcb3da
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **287.1 MB (287090579 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cd19e90b03b037ca73201feefca243259f48308d497c54223da04a554379ebae`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG version=17.0.21.1.2-1
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG resource_version=17.0.21.1.2
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:10:48 GMT
+# ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:10:48 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:10:48 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_VERSION=12.0.42
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:12:28 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:12:28 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:12:28 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:12:28 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:978b4b3b8b661dc8d658b47747399be325bde676fb3063c3c2386c9c6a1ee2b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:49 GMT  
+		Size: 77.3 MB (77309998 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:457c7c26776efc96cbf30efd91831c1a550f00010da38c681fde1e5c781fec8f`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
+		Size: 1.8 KB (1844 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.0.42-jdk17-al2023-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:d430ccee5a00e9b8c572369df9312701f9e800ab4882bfc821842c925e1b7ba8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8655210 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:78507b45cb2cf23b73521371e1a1d9559bb863d5ccf57b89413e9bf6bcfaaa17`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:500b2747ff0ca1f1aea376b0a4d761e641ac71c36ad9766a22877cbcf3f32f47`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
+		Size: 8.6 MB (8637079 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7a9023be280c28e0981b5a14b0b71c3c02d61504a0c34010fdea47fa5914f052`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
 		Size: 18.1 KB (18131 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -15758,7 +15758,7 @@ $ docker pull jetty@sha256:cb214470abe0f0d1de894ea65c72435de20f6e8a8211b83e0a524
 ## `jetty:12.0.42-jdk17-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:3a67c9d177ea1650a736dfecdcd31ddb55f63bc177d5715d4954fb9d70fc366c
+$ docker pull jetty@sha256:6da2c6a06f7d1e40dbc1630b72f4cff520bd108ff01567fe370d750c4b1f3a2a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15771,214 +15771,214 @@ $ docker pull jetty@sha256:3a67c9d177ea1650a736dfecdcd31ddb55f63bc177d5715d4954f
 ### `jetty:12.0.42-jdk17-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:7c1e926259954497ff3c771556d69d6517077094f67c76d94404ca4f8c59c866
+$ docker pull jetty@sha256:090cf397b44cac32078335875e3c0c5e71241349874800d398fded66b8417854
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **289.4 MB (289364169 bytes)**  
+-	Total Size: **289.4 MB (289419139 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ec908661b139b946f79417ddc3f01336214e8e2440aba6945d5bd42b42706ecc`
+-	Image ID: `sha256:1b0b1817021a1b74fdf54ef3ca17eaa4351c04c8b277fceb95ba3f78362d089f`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:25:08 GMT
+# Wed, 09 Dec 2026 23:11:41 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa5fef215e08cb1cbd26aa490ddcd32b182a76973bcea3e64691f1e30eb78936`  
-		Last Modified: Tue, 08 Dec 2026 19:25:28 GMT  
-		Size: 77.4 MB (77367169 bytes)  
+	-	`sha256:8fb400d4943fe54f7cd8e25c3d9c2875cce5f333e61a98ed8d5205e74e32b962`  
+		Last Modified: Wed, 09 Dec 2026 23:11:59 GMT  
+		Size: 77.4 MB (77364877 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27ff50c39fbb361fb4a5939eb5f8ff072cf11b553f857200cd78f8f81681f818`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 1.8 KB (1845 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.0.42-jdk17-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:c6579c90a0390b18b0e73747db295e310748a73f6c44b3dd804f2c6949b3c205
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8656077 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fbd573f1cfc792459b80f2be3433998fdbfc2a127107a7d178443d9df344bd49`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:76766fd7dba7dcb032197aaa41b0d2c89457306ff074ea4a99a89e43d0c146e7`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 8.6 MB (8638050 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:b184b447ef7ca31de49577abc385718a863ef5eef62dd6f94ad0feaa7006967a`  
-		Last Modified: Tue, 08 Dec 2026 19:25:26 GMT  
-		Size: 18.0 KB (18027 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.0.42-jdk17-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:428c25f206b9f63a84fe0000f2d330ed283b08ad3ea8d193530688b0ef3ccded
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **287.1 MB (287051008 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6004f9a0d060b07a5f6c9876c3a59a8022e6102663d14c3fcb874c9fbf0d084d`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
-# ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:50 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:50 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:50 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:50 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:50 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:50 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6430abc1dcaa8fb0993fd5949aad2b6a68711f5b90d98734233b12be8c55944b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:11 GMT  
-		Size: 77.3 MB (77308612 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ca8768af767563faa7b4d0f92b9eac3e029012edff0b5f8afd3322f97322a2d`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
+	-	`sha256:076ca78c5d5383bcd439ed3c2af2e9e7af87215bcf8eb245153513bf0fa87481`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk17-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:6ab18539096ae4663b71a5152e96106c7c9bc56b46d8062aafcbe5c9c38a3545
+$ docker pull jetty@sha256:5532024e0c9f8114ec29e3a81178d19f25b73fcc1eb64074ec0c0f9cddb4af5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8655124 bytes)**  
+-	Total Size: **8.7 MB (8656162 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0ce3ad1c24d6b0f9346f2838d7501fcbe699fa307163c442b0af3e589cf9b39`
+-	Image ID: `sha256:790fb2a0e51daa9c022705cfb3fda7ec073af1cc12acd1ab942dcca52f73bb75`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df4ebbc47eb119f7b9e8b03b61da3b0243e57aa2e7e0012017b0b58b14933b98`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
-		Size: 8.6 MB (8636993 bytes)  
+	-	`sha256:999853b6839025a4522a614541e1d8c747409f3cdd3999a85ecf473a61f4bb1f`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 8.6 MB (8638136 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bf68dc891d38e09818a908ee8c0b087295f78bf01af19f4d66714ac3a650052b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:09 GMT  
+	-	`sha256:cdbe7179f79b92e4cac73f6cb173978e1418b78f7cebfa9d60af1b8ac7be33eb`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 18.0 KB (18026 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.0.42-jdk17-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:0912e9afbf982bca4250f1e050772d443d596beb8c90b2df5c6388327afcb3da
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **287.1 MB (287090579 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cd19e90b03b037ca73201feefca243259f48308d497c54223da04a554379ebae`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG version=17.0.21.1.2-1
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG resource_version=17.0.21.1.2
+# Wed, 09 Dec 2026 22:10:48 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:10:48 GMT
+# ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:10:48 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:10:48 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_VERSION=12.0.42
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:12:28 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:12:28 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:12:28 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:12:28 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:12:28 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:12:28 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:978b4b3b8b661dc8d658b47747399be325bde676fb3063c3c2386c9c6a1ee2b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:49 GMT  
+		Size: 77.3 MB (77309998 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:457c7c26776efc96cbf30efd91831c1a550f00010da38c681fde1e5c781fec8f`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
+		Size: 1.8 KB (1844 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.0.42-jdk17-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:d430ccee5a00e9b8c572369df9312701f9e800ab4882bfc821842c925e1b7ba8
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8655210 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:78507b45cb2cf23b73521371e1a1d9559bb863d5ccf57b89413e9bf6bcfaaa17`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:500b2747ff0ca1f1aea376b0a4d761e641ac71c36ad9766a22877cbcf3f32f47`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
+		Size: 8.6 MB (8637079 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:7a9023be280c28e0981b5a14b0b71c3c02d61504a0c34010fdea47fa5914f052`  
+		Last Modified: Wed, 09 Dec 2026 23:12:47 GMT  
 		Size: 18.1 KB (18131 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -16619,7 +16619,7 @@ $ docker pull jetty@sha256:536c150d53ca49ea57d45fb3e3995602912c24723c7a46a2a98a5
 ## `jetty:12.0.42-jdk21-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:55547d6e4d2a2bceb6974c11557debbf7d118c052da8ee70e216ed848e32fc6a
+$ docker pull jetty@sha256:6e67a2bf9d0ded19837f5a3d221d528a4314640893251ed385d0a029f3900106
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16632,215 +16632,215 @@ $ docker pull jetty@sha256:55547d6e4d2a2bceb6974c11557debbf7d118c052da8ee70e216e
 ### `jetty:12.0.42-jdk21-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:57e48aacb298e3e5d7a9d80b57234853528c004d99f31faed4f147f634944ef0
+$ docker pull jetty@sha256:9a187de9056e0716e5bc1c3832b602871bca51656c05e5abe5917d0749e61657
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **302.7 MB (302676540 bytes)**  
+-	Total Size: **302.7 MB (302733024 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:87b7c2991666438d7bd54a1a0252090ce509b1ccc7f1585734111ed9ffa20416`
+-	Image ID: `sha256:28f2ac1fc7b29d2897c53c3c5af1a58b7b809a2856f98f427e3377bb53e107d5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7623a9bdac1b07fb24e5f9ee2a267eae5b99d995101cb1b530dcd30126e772e6`  
-		Last Modified: Tue, 08 Dec 2026 19:25:24 GMT  
-		Size: 77.4 MB (77368467 bytes)  
+	-	`sha256:b5deb6785c22db6df22c6de389ee9733ee0019797dd6407b0f3033cf46df004d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:58 GMT  
+		Size: 77.4 MB (77366865 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa259f6c6817a2b013635eafb8420102ffe9e3d10796c6424c5d5f827b3d3f56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:22 GMT  
+	-	`sha256:aaf3f788f0c2ac0f28a6442b5978b4873418ece6b8a6adf53852b7919615b83a`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:2fc08d12333e53531079f94cc962377d7cb00b9d51dfc755460c42e77f6a9b9b
+$ docker pull jetty@sha256:23b7fc899dbb8a2379c47a59331416912d5bd4fb904cb237f30d51c128ed91e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8658503 bytes)**  
+-	Total Size: **8.7 MB (8658588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8d01947d1fb7bf29d3d97d11b55936621c75a4bd5cc5503249dda494c0ecb75`
+-	Image ID: `sha256:a160f33167e54241ce6574019551a04e24fc59950fc40582009c0fef0a2dcf09`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:adfe42d951c4b28f3bf9349189c1b0c114a023adf989a9d7290f1c499ecf3f8c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:23 GMT  
-		Size: 8.6 MB (8640476 bytes)  
+	-	`sha256:d84ba12295d1995342e34c63b0f2d9800b3838c8be1f6931db741f2217126f06`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 8.6 MB (8640562 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ddb59e736731fa4312b7b9a35a72b30cfc858a76d9a0c7f00e085e5653cd4323`  
-		Last Modified: Tue, 08 Dec 2026 19:25:22 GMT  
-		Size: 18.0 KB (18027 bytes)  
+	-	`sha256:9d3f6c2203a7a4789e132f531ab28ce1338651998fc6b30f75a4a0c0323802bc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 18.0 KB (18026 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.42-jdk21-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:5893798ef006f6d2a6f62e11707ab4a3706958a9cabab36495434443791bfe7a
+$ docker pull jetty@sha256:a2f72f0f232efe10cd24552f347bb830f2b7b43771d9670778bf32ccf6d19df3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **299.8 MB (299790636 bytes)**  
+-	Total Size: **299.8 MB (299830603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:620570a0ca27bbbc925a94d3562063333bd648f86d5a989b3aa7fe9203db7983`
+-	Image ID: `sha256:9f77f9186ba0f02840fefe5507ac3caeca221b83de4b45f263741ee9a5e5f7a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0355d63f6614eee6dc99990b996f55f03e6f6b39c25154ac5af9338f53595b3`  
-		Last Modified: Tue, 08 Dec 2026 19:25:06 GMT  
-		Size: 77.3 MB (77307602 bytes)  
+	-	`sha256:77d07b578b831c2aae33871493e5624f14186e4fd6109417e5f8cd10e8608c85`  
+		Last Modified: Wed, 09 Dec 2026 23:12:29 GMT  
+		Size: 77.3 MB (77310704 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bffe1405a80e8a9027f1af905873ee0a469776d334d9e0d70b72dfbf25b6158`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
+	-	`sha256:8bc7a8faebcb31d2ef91566bd832ce3ca1e6076835b484403fb96e7798a071ce`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:99bba34842f2ddc8635f70912b9e49fec1361cf0bf95f9ffaa7e999836c0ceb5
+$ docker pull jetty@sha256:b0b06bb877539f3e6a56531012665e024d47c020f331e3ff83891fb3f16d69e1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8657553 bytes)**  
+-	Total Size: **8.7 MB (8657638 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f21287e347fcb528bc22312171963374ed0a0e48c0ced3496038d18493eb9555`
+-	Image ID: `sha256:64ed0c03049b205492ea3a6f3e2ef505d3ec221f30c327b4d592339cf5072e5d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:852e9257246ddac8e812b07fb2888fecc3183706f862eeeaa10846806bf5c339`  
-		Last Modified: Tue, 08 Dec 2026 19:25:05 GMT  
-		Size: 8.6 MB (8639422 bytes)  
+	-	`sha256:e88422b582bb3c232a39ac2345cac84c12a4eb8caf9a272576dd63d4e9dd3608`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
+		Size: 8.6 MB (8639508 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70f66d43ee44455cec16faa875b898a834b5c4785461e9d40fbc05965194b9a3`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 18.1 KB (18131 bytes)  
+	-	`sha256:2657871686535eda252b7e630c998e54699b612bf88f2dc0289dbfec486d427a`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
+		Size: 18.1 KB (18130 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.42-jdk21-alpine`
@@ -17343,7 +17343,7 @@ $ docker pull jetty@sha256:b6e9c97cd9fe9983761fef8f037c4357672f951ba6811938751b5
 ## `jetty:12.0.42-jdk21-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:55547d6e4d2a2bceb6974c11557debbf7d118c052da8ee70e216ed848e32fc6a
+$ docker pull jetty@sha256:6e67a2bf9d0ded19837f5a3d221d528a4314640893251ed385d0a029f3900106
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17356,215 +17356,215 @@ $ docker pull jetty@sha256:55547d6e4d2a2bceb6974c11557debbf7d118c052da8ee70e216e
 ### `jetty:12.0.42-jdk21-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:57e48aacb298e3e5d7a9d80b57234853528c004d99f31faed4f147f634944ef0
+$ docker pull jetty@sha256:9a187de9056e0716e5bc1c3832b602871bca51656c05e5abe5917d0749e61657
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **302.7 MB (302676540 bytes)**  
+-	Total Size: **302.7 MB (302733024 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:87b7c2991666438d7bd54a1a0252090ce509b1ccc7f1585734111ed9ffa20416`
+-	Image ID: `sha256:28f2ac1fc7b29d2897c53c3c5af1a58b7b809a2856f98f427e3377bb53e107d5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:25:04 GMT
+# Wed, 09 Dec 2026 23:11:39 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:25:05 GMT
+# Wed, 09 Dec 2026 23:11:40 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7623a9bdac1b07fb24e5f9ee2a267eae5b99d995101cb1b530dcd30126e772e6`  
-		Last Modified: Tue, 08 Dec 2026 19:25:24 GMT  
-		Size: 77.4 MB (77368467 bytes)  
+	-	`sha256:b5deb6785c22db6df22c6de389ee9733ee0019797dd6407b0f3033cf46df004d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:58 GMT  
+		Size: 77.4 MB (77366865 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa259f6c6817a2b013635eafb8420102ffe9e3d10796c6424c5d5f827b3d3f56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:22 GMT  
+	-	`sha256:aaf3f788f0c2ac0f28a6442b5978b4873418ece6b8a6adf53852b7919615b83a`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:2fc08d12333e53531079f94cc962377d7cb00b9d51dfc755460c42e77f6a9b9b
+$ docker pull jetty@sha256:23b7fc899dbb8a2379c47a59331416912d5bd4fb904cb237f30d51c128ed91e4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8658503 bytes)**  
+-	Total Size: **8.7 MB (8658588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8d01947d1fb7bf29d3d97d11b55936621c75a4bd5cc5503249dda494c0ecb75`
+-	Image ID: `sha256:a160f33167e54241ce6574019551a04e24fc59950fc40582009c0fef0a2dcf09`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:adfe42d951c4b28f3bf9349189c1b0c114a023adf989a9d7290f1c499ecf3f8c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:23 GMT  
-		Size: 8.6 MB (8640476 bytes)  
+	-	`sha256:d84ba12295d1995342e34c63b0f2d9800b3838c8be1f6931db741f2217126f06`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 8.6 MB (8640562 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ddb59e736731fa4312b7b9a35a72b30cfc858a76d9a0c7f00e085e5653cd4323`  
-		Last Modified: Tue, 08 Dec 2026 19:25:22 GMT  
-		Size: 18.0 KB (18027 bytes)  
+	-	`sha256:9d3f6c2203a7a4789e132f531ab28ce1338651998fc6b30f75a4a0c0323802bc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 18.0 KB (18026 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.42-jdk21-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:5893798ef006f6d2a6f62e11707ab4a3706958a9cabab36495434443791bfe7a
+$ docker pull jetty@sha256:a2f72f0f232efe10cd24552f347bb830f2b7b43771d9670778bf32ccf6d19df3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **299.8 MB (299790636 bytes)**  
+-	Total Size: **299.8 MB (299830603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:620570a0ca27bbbc925a94d3562063333bd648f86d5a989b3aa7fe9203db7983`
+-	Image ID: `sha256:9f77f9186ba0f02840fefe5507ac3caeca221b83de4b45f263741ee9a5e5f7a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:44 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:45 GMT
+# Wed, 09 Dec 2026 23:12:08 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0355d63f6614eee6dc99990b996f55f03e6f6b39c25154ac5af9338f53595b3`  
-		Last Modified: Tue, 08 Dec 2026 19:25:06 GMT  
-		Size: 77.3 MB (77307602 bytes)  
+	-	`sha256:77d07b578b831c2aae33871493e5624f14186e4fd6109417e5f8cd10e8608c85`  
+		Last Modified: Wed, 09 Dec 2026 23:12:29 GMT  
+		Size: 77.3 MB (77310704 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bffe1405a80e8a9027f1af905873ee0a469776d334d9e0d70b72dfbf25b6158`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
+	-	`sha256:8bc7a8faebcb31d2ef91566bd832ce3ca1e6076835b484403fb96e7798a071ce`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:99bba34842f2ddc8635f70912b9e49fec1361cf0bf95f9ffaa7e999836c0ceb5
+$ docker pull jetty@sha256:b0b06bb877539f3e6a56531012665e024d47c020f331e3ff83891fb3f16d69e1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8657553 bytes)**  
+-	Total Size: **8.7 MB (8657638 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f21287e347fcb528bc22312171963374ed0a0e48c0ced3496038d18493eb9555`
+-	Image ID: `sha256:64ed0c03049b205492ea3a6f3e2ef505d3ec221f30c327b4d592339cf5072e5d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:852e9257246ddac8e812b07fb2888fecc3183706f862eeeaa10846806bf5c339`  
-		Last Modified: Tue, 08 Dec 2026 19:25:05 GMT  
-		Size: 8.6 MB (8639422 bytes)  
+	-	`sha256:e88422b582bb3c232a39ac2345cac84c12a4eb8caf9a272576dd63d4e9dd3608`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
+		Size: 8.6 MB (8639508 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70f66d43ee44455cec16faa875b898a834b5c4785461e9d40fbc05965194b9a3`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 18.1 KB (18131 bytes)  
+	-	`sha256:2657871686535eda252b7e630c998e54699b612bf88f2dc0289dbfec486d427a`  
+		Last Modified: Wed, 09 Dec 2026 23:12:27 GMT  
+		Size: 18.1 KB (18130 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.0.42-jdk21-eclipse-temurin`
@@ -18204,7 +18204,7 @@ $ docker pull jetty@sha256:118d70f9799343f039107fec92020e0666ad80946b089a251f6ba
 ## `jetty:12.0.42-jdk25-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a5ccb366c0d3
+$ docker pull jetty@sha256:5c20e03351171d98a9002f1664094d3942a25778a19bee77dac0f05504997c78
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18217,214 +18217,214 @@ $ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a
 ### `jetty:12.0.42-jdk25-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:40d1d9557cbafa83645e585971f22f3ff165d6034b97e5e27f9d9f8f1b858bd0
+$ docker pull jetty@sha256:520f051389511370788559c968b63cd91abe792fc52c03c9ac2ba857fee4c43d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **321.6 MB (321582268 bytes)**  
+-	Total Size: **321.6 MB (321638149 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45213e7b6af52f6eb5b1681ac9920fd60b6db7c6646d84f1e00c017893b0cf56`
+-	Image ID: `sha256:37f61771f7a53e2f1a27497a56ccfe03a01cd0d87a200c10764c6eb692a69e68`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb72adfab84453e803228773185d553d8944411423f5f00b1a9cb3da44ebda57`  
-		Last Modified: Tue, 08 Dec 2026 19:25:16 GMT  
-		Size: 77.4 MB (77366642 bytes)  
+	-	`sha256:0e7a2bfef65e6e18bc25892d5aaffea17475e8b9a1502f438ee1d8ab849c2e6b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 77.4 MB (77365214 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28bb83e3ff12fa8b300783f85765bc08a67e141f700738a4a471ddcc842b9537`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
+	-	`sha256:6df8daaad417187e7de9fdbb2aeaefb6303e30f749bebf76b0c8cc5e37ae39fa`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk25-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:81d04d66edd4d2c91d8236e4c3781897fd61e0b0e925bf37308a2099bc532000
+$ docker pull jetty@sha256:0797b73498d55130b9816d4c663071a80ec2804101865f5c52eb86fc81cc81ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8672720 bytes)**  
+-	Total Size: **8.7 MB (8672805 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36f73c7124ac9b953df8c122a6a756a642410c2efef422ca507d9ca826a4b0b`
+-	Image ID: `sha256:e0ce74c960df4daf13f13aadabb9d03f961623a42d6dd0f9ae6181ede3bf076c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4fadce8485475dcc223fdc9838d743c26273d15c0b3401231b428f280fed5e56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 8.7 MB (8653365 bytes)  
+	-	`sha256:942cdf674318066994a37b3cd60770ac8c9c1235e0eee7a7117cdc93ce02c981`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8653451 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9762bd7e5274ebf71dc99228d93a135faf88fa32c5aade713e0410c15f566ed2`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 19.4 KB (19355 bytes)  
+	-	`sha256:d03606a9710600dd06a43be80a33d17feb85909dd121a672856756a559db9363`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
+		Size: 19.4 KB (19354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.42-jdk25-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7e092883bae107a9d766d6f32c927dae0626ccddfa8267607ff8b012cbf44a60
+$ docker pull jetty@sha256:6fe7852a32b75dc96ae17b4837dcf71f0174551f2e470f44dc7acbd365bb2e89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.3 MB (318297251 bytes)**  
+-	Total Size: **318.3 MB (318335513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:812e2caffe588b648370fb75d2a1a8377e5de3555f4e476eab97216ab5285a51`
+-	Image ID: `sha256:1b36747898798d317c2a1feecc5363fe4ff9db581af247ee5de83eb3268faf1d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f74caf95bb5f98e1c257aafc598dc5c549e8c0212d0ad2da1d5ee0961907c649`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 77.3 MB (77310833 bytes)  
+	-	`sha256:685b9d9462361deb0f61214fa46be5e62b18c34417f6b58844ed5acb1c5e7240`  
+		Last Modified: Wed, 09 Dec 2026 23:12:24 GMT  
+		Size: 77.3 MB (77312060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d92df159d5806cf5ecf3912bc9c9fdfa72d43e558a58aaa0692906b4e099d2d5`  
-		Last Modified: Tue, 08 Dec 2026 19:23:58 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:ed3dc33ea33ed6963a6830850e6f3b7c9e30e953fbf3bf4bcf02589e28426bdd`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
+		Size: 1.8 KB (1841 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk25-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:da3e7eea2617d95cec6b8aa6b422154093089ab500e7d8e503735acec0158fc0
+$ docker pull jetty@sha256:4114687b77cdf45ac7fd95b5c74184d18f7876403ddcf2ce1013818d9be3a565
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8671877 bytes)**  
+-	Total Size: **8.7 MB (8671963 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:94dc5ba7b8be0662cfc264c19352953466cbd1b3221664a9934972088691824a`
+-	Image ID: `sha256:38c74b640a42878bbe02a5e045c84d8339ab9988925829028ccc2c9722a8b6ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c91918e1a67a349d9364e82cb9c9ecf4937fc1947f92535f88b010bee699d08b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
-		Size: 8.7 MB (8652370 bytes)  
+	-	`sha256:dc913619403c77d5d1cf102f8d16b9ebe8977df909c14d353516e0af16c45497`  
+		Last Modified: Wed, 09 Dec 2026 23:12:23 GMT  
+		Size: 8.7 MB (8652456 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:52f7e22bc3b524f3f66fbec345ec983a3e8bc2b7db56ef098edcad0ff998b01c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
+	-	`sha256:0a2e9e0b0403371a44f4500739a9532e4c37bc51d64a0f6d3fb2bdd3009f6284`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
 		Size: 19.5 KB (19507 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -18928,7 +18928,7 @@ $ docker pull jetty@sha256:9ef203df136301b4f69a4316332f39f32266be90118081545af8e
 ## `jetty:12.0.42-jdk25-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a5ccb366c0d3
+$ docker pull jetty@sha256:5c20e03351171d98a9002f1664094d3942a25778a19bee77dac0f05504997c78
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18941,214 +18941,214 @@ $ docker pull jetty@sha256:ea4058f4b565786236611d759ece198518f5bbc87fdd966e9173a
 ### `jetty:12.0.42-jdk25-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:40d1d9557cbafa83645e585971f22f3ff165d6034b97e5e27f9d9f8f1b858bd0
+$ docker pull jetty@sha256:520f051389511370788559c968b63cd91abe792fc52c03c9ac2ba857fee4c43d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **321.6 MB (321582268 bytes)**  
+-	Total Size: **321.6 MB (321638149 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45213e7b6af52f6eb5b1681ac9920fd60b6db7c6646d84f1e00c017893b0cf56`
+-	Image ID: `sha256:37f61771f7a53e2f1a27497a56ccfe03a01cd0d87a200c10764c6eb692a69e68`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:55 GMT
+# Wed, 09 Dec 2026 23:11:38 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb72adfab84453e803228773185d553d8944411423f5f00b1a9cb3da44ebda57`  
-		Last Modified: Tue, 08 Dec 2026 19:25:16 GMT  
-		Size: 77.4 MB (77366642 bytes)  
+	-	`sha256:0e7a2bfef65e6e18bc25892d5aaffea17475e8b9a1502f438ee1d8ab849c2e6b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:56 GMT  
+		Size: 77.4 MB (77365214 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28bb83e3ff12fa8b300783f85765bc08a67e141f700738a4a471ddcc842b9537`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
+	-	`sha256:6df8daaad417187e7de9fdbb2aeaefb6303e30f749bebf76b0c8cc5e37ae39fa`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk25-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:81d04d66edd4d2c91d8236e4c3781897fd61e0b0e925bf37308a2099bc532000
+$ docker pull jetty@sha256:0797b73498d55130b9816d4c663071a80ec2804101865f5c52eb86fc81cc81ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8672720 bytes)**  
+-	Total Size: **8.7 MB (8672805 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36f73c7124ac9b953df8c122a6a756a642410c2efef422ca507d9ca826a4b0b`
+-	Image ID: `sha256:e0ce74c960df4daf13f13aadabb9d03f961623a42d6dd0f9ae6181ede3bf076c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4fadce8485475dcc223fdc9838d743c26273d15c0b3401231b428f280fed5e56`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 8.7 MB (8653365 bytes)  
+	-	`sha256:942cdf674318066994a37b3cd60770ac8c9c1235e0eee7a7117cdc93ce02c981`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8653451 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9762bd7e5274ebf71dc99228d93a135faf88fa32c5aade713e0410c15f566ed2`  
-		Last Modified: Tue, 08 Dec 2026 19:25:14 GMT  
-		Size: 19.4 KB (19355 bytes)  
+	-	`sha256:d03606a9710600dd06a43be80a33d17feb85909dd121a672856756a559db9363`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
+		Size: 19.4 KB (19354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.0.42-jdk25-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7e092883bae107a9d766d6f32c927dae0626ccddfa8267607ff8b012cbf44a60
+$ docker pull jetty@sha256:6fe7852a32b75dc96ae17b4837dcf71f0174551f2e470f44dc7acbd365bb2e89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **318.3 MB (318297251 bytes)**  
+-	Total Size: **318.3 MB (318335513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:812e2caffe588b648370fb75d2a1a8377e5de3555f4e476eab97216ab5285a51`
+-	Image ID: `sha256:1b36747898798d317c2a1feecc5363fe4ff9db581af247ee5de83eb3268faf1d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
+# Wed, 09 Dec 2026 22:12:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_VERSION=12.0.42
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.0.42/jetty-home-12.0.42.tar.gz
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:42 GMT
+# Wed, 09 Dec 2026 23:12:03 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f74caf95bb5f98e1c257aafc598dc5c549e8c0212d0ad2da1d5ee0961907c649`  
-		Last Modified: Tue, 08 Dec 2026 19:25:04 GMT  
-		Size: 77.3 MB (77310833 bytes)  
+	-	`sha256:685b9d9462361deb0f61214fa46be5e62b18c34417f6b58844ed5acb1c5e7240`  
+		Last Modified: Wed, 09 Dec 2026 23:12:24 GMT  
+		Size: 77.3 MB (77312060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d92df159d5806cf5ecf3912bc9c9fdfa72d43e558a58aaa0692906b4e099d2d5`  
-		Last Modified: Tue, 08 Dec 2026 19:23:58 GMT  
-		Size: 1.8 KB (1844 bytes)  
+	-	`sha256:ed3dc33ea33ed6963a6830850e6f3b7c9e30e953fbf3bf4bcf02589e28426bdd`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
+		Size: 1.8 KB (1841 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.0.42-jdk25-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:da3e7eea2617d95cec6b8aa6b422154093089ab500e7d8e503735acec0158fc0
+$ docker pull jetty@sha256:4114687b77cdf45ac7fd95b5c74184d18f7876403ddcf2ce1013818d9be3a565
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8671877 bytes)**  
+-	Total Size: **8.7 MB (8671963 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:94dc5ba7b8be0662cfc264c19352953466cbd1b3221664a9934972088691824a`
+-	Image ID: `sha256:38c74b640a42878bbe02a5e045c84d8339ab9988925829028ccc2c9722a8b6ac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c91918e1a67a349d9364e82cb9c9ecf4937fc1947f92535f88b010bee699d08b`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
-		Size: 8.7 MB (8652370 bytes)  
+	-	`sha256:dc913619403c77d5d1cf102f8d16b9ebe8977df909c14d353516e0af16c45497`  
+		Last Modified: Wed, 09 Dec 2026 23:12:23 GMT  
+		Size: 8.7 MB (8652456 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:52f7e22bc3b524f3f66fbec345ec983a3e8bc2b7db56ef098edcad0ff998b01c`  
-		Last Modified: Tue, 08 Dec 2026 19:25:02 GMT  
+	-	`sha256:0a2e9e0b0403371a44f4500739a9532e4c37bc51d64a0f6d3fb2bdd3009f6284`  
+		Last Modified: Wed, 09 Dec 2026 23:12:22 GMT  
 		Size: 19.5 KB (19507 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -21581,7 +21581,7 @@ $ docker pull jetty@sha256:d56888df448729280cfd24f0605c33b1ded5e8d5e5b06db7e5fe3
 ## `jetty:12.1-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21594,221 +21594,221 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12.1-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.1-al2023-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.1-al2023-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.1-al2023-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.1-al2023-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21821,214 +21821,214 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12.1-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.1-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.1-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.1-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.1-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -22669,7 +22669,7 @@ $ docker pull jetty@sha256:de4a58841881ffc7bc6783761b5f9bb74f153edf8c57ae95d18d5
 ## `jetty:12.1-jdk17-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c765a4f6f541fc
+$ docker pull jetty@sha256:1c39c7316200e9f8739f253ac112a3af8edb70c67952ebfa024a2db499d25eda
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22682,214 +22682,214 @@ $ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c76
 ### `jetty:12.1-jdk17-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b242e1d80a7918efd9a78bba86f34443aa9a3b97e543576276f1cc5438f218e0
+$ docker pull jetty@sha256:c36b15b78ee02c0be07040f08db486ccbbefe60404c55c6d2aef85d3da302b5b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **290.6 MB (290578929 bytes)**  
+-	Total Size: **290.6 MB (290631614 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ae728c6296ec8b9260db61533f82c50cd060a967456eb8659735b727974a429`
+-	Image ID: `sha256:e7569cc7bdae8e9f9f6e01469243eff610bb9e5d0044165df868e8b213ed7d07`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:388b332f29590f27db99154d0767db701090f7a03efde90afaa4d11f78e44cfd`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78581930 bytes)  
+	-	`sha256:ed48c9203f23364b143b4ac6892b9d1142ec1e4c9b696a2dfd0b46085f3b5a65`  
+		Last Modified: Wed, 09 Dec 2026 23:11:51 GMT  
+		Size: 78.6 MB (78577352 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7d2d8bdbc13354a8912e54469884236d74c1703ad8f40557faa5942955a443ad`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:813b7b2881d46df564cdadb8eeaa205a5ffe6ef869215eb3b40e07df8c6b9bb3`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk17-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:902c444eec389f99df30ed9cbbd549998b64fec062b40dd766b6bfd35a79f3f7
+$ docker pull jetty@sha256:8216d5aa96e0cbd9a602d98e9619f62a3fec54fba278cae5b7ebf466fd611a5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8710819 bytes)**  
+-	Total Size: **8.7 MB (8710905 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bc27c7fd081b1448d4d07bff2ab48250f1be040a43ea18c7c78b01f64d48fc2`
+-	Image ID: `sha256:179ebcf8e96a890a365d9c0a91938050311d90db6cd9b49686d3d24cce3c4881`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3a9efacdbaa9b2f1e9ee5617279b01e768ab3d7aa050c7cc57a08a2bc8561c12`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
-		Size: 8.7 MB (8692118 bytes)  
+	-	`sha256:d84a40823c5abd8ea7ad1e07843269351c6d1a8b29529e3d6f70cf9c565c5f12`  
+		Last Modified: Wed, 09 Dec 2026 23:11:49 GMT  
+		Size: 8.7 MB (8692204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57adca22787712947d788808f23ec50fed3d3d7e03f1eff68714c7e2c3d46895`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:91ab541839744ec78b261ebc940d75f88522b6398e1fb73f1be33a6246bd366d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1-jdk17-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7ca1f0b81c58927b8b3ca4d56360b3fb73c75be8eb35e8e95b6f245de524be4a
+$ docker pull jetty@sha256:e24f36655802be7db56ddbf218fb1b4251f5fd93189980cdb351937a4b48dac4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.3 MB (288256590 bytes)**  
+-	Total Size: **288.3 MB (288293945 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c303e308fec73bf333575f3fa79b854c0a195a0201b01fd882975147096dbf4d`
+-	Image ID: `sha256:2842f94462bea7e9575b8a9378bc90c58b25feab38d8e27a6a7056a8f2d5960e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6be82636278da6480f386330e94a038f8f08a03974c8aca53b87d0fa245ae6db`  
-		Last Modified: Tue, 08 Dec 2026 19:24:50 GMT  
-		Size: 78.5 MB (78514193 bytes)  
+	-	`sha256:ba4f94eba0596e3b6950264b12f1fba8e1cc7273b09a16fdf215efe21a83f6f9`  
+		Last Modified: Wed, 09 Dec 2026 23:12:10 GMT  
+		Size: 78.5 MB (78513364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9afc6862a529d01b3be527204a7ce960c62d494b699fb04c0b78e15674347fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:81e162404eac415cd5d7e7b261ca5fb3010c0abfd16804dab50f7222725eb9a3`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk17-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b9ae2c83812a7a89fe36782ab5442f1c094321465e368ea16b5d4afac7b208bf
+$ docker pull jetty@sha256:6e77ab868b76d34362ca56265c628cadf2b7d7a1a598d3f471be3995893f844b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8709914 bytes)**  
+-	Total Size: **8.7 MB (8710000 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7d36ed5129fa7520055f8201f2425d354189cbdf8e94de9aef3d0b499237545b`
+-	Image ID: `sha256:b91441177ce896537265f48acef891bc613f511efb5337964bf844187ec18b01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffb40c63737b6782e1099ec00dcaa4b038ff40cb1918e60a2e38ed0ff57730f7`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 8.7 MB (8691085 bytes)  
+	-	`sha256:d9e2bde16142e46960e8cfdb94efde66d7067031442d329d92064971cd69c4b6`  
+		Last Modified: Wed, 09 Dec 2026 23:12:08 GMT  
+		Size: 8.7 MB (8691171 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c8ea109012beef91b03314c1fd3aecb379d75dfbfb91b62236422ac8ec38a5f1`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
+	-	`sha256:821b3cb2ac60095ec3245b054633ca357afa84096d5a1385c7d3ae5a029d73b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -23393,7 +23393,7 @@ $ docker pull jetty@sha256:8c7ca9191d78a0d1b6d6467898f65fc14b0b79f7e0f259d5c9ae5
 ## `jetty:12.1-jdk17-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c765a4f6f541fc
+$ docker pull jetty@sha256:1c39c7316200e9f8739f253ac112a3af8edb70c67952ebfa024a2db499d25eda
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23406,214 +23406,214 @@ $ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c76
 ### `jetty:12.1-jdk17-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b242e1d80a7918efd9a78bba86f34443aa9a3b97e543576276f1cc5438f218e0
+$ docker pull jetty@sha256:c36b15b78ee02c0be07040f08db486ccbbefe60404c55c6d2aef85d3da302b5b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **290.6 MB (290578929 bytes)**  
+-	Total Size: **290.6 MB (290631614 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ae728c6296ec8b9260db61533f82c50cd060a967456eb8659735b727974a429`
+-	Image ID: `sha256:e7569cc7bdae8e9f9f6e01469243eff610bb9e5d0044165df868e8b213ed7d07`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:388b332f29590f27db99154d0767db701090f7a03efde90afaa4d11f78e44cfd`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78581930 bytes)  
+	-	`sha256:ed48c9203f23364b143b4ac6892b9d1142ec1e4c9b696a2dfd0b46085f3b5a65`  
+		Last Modified: Wed, 09 Dec 2026 23:11:51 GMT  
+		Size: 78.6 MB (78577352 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7d2d8bdbc13354a8912e54469884236d74c1703ad8f40557faa5942955a443ad`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:813b7b2881d46df564cdadb8eeaa205a5ffe6ef869215eb3b40e07df8c6b9bb3`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk17-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:902c444eec389f99df30ed9cbbd549998b64fec062b40dd766b6bfd35a79f3f7
+$ docker pull jetty@sha256:8216d5aa96e0cbd9a602d98e9619f62a3fec54fba278cae5b7ebf466fd611a5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8710819 bytes)**  
+-	Total Size: **8.7 MB (8710905 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bc27c7fd081b1448d4d07bff2ab48250f1be040a43ea18c7c78b01f64d48fc2`
+-	Image ID: `sha256:179ebcf8e96a890a365d9c0a91938050311d90db6cd9b49686d3d24cce3c4881`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3a9efacdbaa9b2f1e9ee5617279b01e768ab3d7aa050c7cc57a08a2bc8561c12`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
-		Size: 8.7 MB (8692118 bytes)  
+	-	`sha256:d84a40823c5abd8ea7ad1e07843269351c6d1a8b29529e3d6f70cf9c565c5f12`  
+		Last Modified: Wed, 09 Dec 2026 23:11:49 GMT  
+		Size: 8.7 MB (8692204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57adca22787712947d788808f23ec50fed3d3d7e03f1eff68714c7e2c3d46895`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:91ab541839744ec78b261ebc940d75f88522b6398e1fb73f1be33a6246bd366d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1-jdk17-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7ca1f0b81c58927b8b3ca4d56360b3fb73c75be8eb35e8e95b6f245de524be4a
+$ docker pull jetty@sha256:e24f36655802be7db56ddbf218fb1b4251f5fd93189980cdb351937a4b48dac4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.3 MB (288256590 bytes)**  
+-	Total Size: **288.3 MB (288293945 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c303e308fec73bf333575f3fa79b854c0a195a0201b01fd882975147096dbf4d`
+-	Image ID: `sha256:2842f94462bea7e9575b8a9378bc90c58b25feab38d8e27a6a7056a8f2d5960e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6be82636278da6480f386330e94a038f8f08a03974c8aca53b87d0fa245ae6db`  
-		Last Modified: Tue, 08 Dec 2026 19:24:50 GMT  
-		Size: 78.5 MB (78514193 bytes)  
+	-	`sha256:ba4f94eba0596e3b6950264b12f1fba8e1cc7273b09a16fdf215efe21a83f6f9`  
+		Last Modified: Wed, 09 Dec 2026 23:12:10 GMT  
+		Size: 78.5 MB (78513364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9afc6862a529d01b3be527204a7ce960c62d494b699fb04c0b78e15674347fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:81e162404eac415cd5d7e7b261ca5fb3010c0abfd16804dab50f7222725eb9a3`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk17-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b9ae2c83812a7a89fe36782ab5442f1c094321465e368ea16b5d4afac7b208bf
+$ docker pull jetty@sha256:6e77ab868b76d34362ca56265c628cadf2b7d7a1a598d3f471be3995893f844b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8709914 bytes)**  
+-	Total Size: **8.7 MB (8710000 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7d36ed5129fa7520055f8201f2425d354189cbdf8e94de9aef3d0b499237545b`
+-	Image ID: `sha256:b91441177ce896537265f48acef891bc613f511efb5337964bf844187ec18b01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffb40c63737b6782e1099ec00dcaa4b038ff40cb1918e60a2e38ed0ff57730f7`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 8.7 MB (8691085 bytes)  
+	-	`sha256:d9e2bde16142e46960e8cfdb94efde66d7067031442d329d92064971cd69c4b6`  
+		Last Modified: Wed, 09 Dec 2026 23:12:08 GMT  
+		Size: 8.7 MB (8691171 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c8ea109012beef91b03314c1fd3aecb379d75dfbfb91b62236422ac8ec38a5f1`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
+	-	`sha256:821b3cb2ac60095ec3245b054633ca357afa84096d5a1385c7d3ae5a029d73b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -24254,7 +24254,7 @@ $ docker pull jetty@sha256:a4123446636ef11607dad3c68c65710f4c25812e8c837a71c31d9
 ## `jetty:12.1-jdk21-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc933e70e5ee425
+$ docker pull jetty@sha256:b7340aa0736fed3f2dd6405fb4e4d6347a6658949015bbea5701464fbf7edfc9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24267,214 +24267,214 @@ $ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc93
 ### `jetty:12.1-jdk21-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:34ab63a5ea43bfc26b0c783991ba773c8fe5e5ccff4c7ba22608999bce25d560
+$ docker pull jetty@sha256:0b3caa594602255989359ac98962d61f9fe882d1eea1a032220d56517763d163
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **303.9 MB (303892564 bytes)**  
+-	Total Size: **303.9 MB (303945071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf6c3e29b9b3f507002cf354876dcf32e26b7d2cc7de3a47e8ea0da3d10a37dc`
+-	Image ID: `sha256:8c8df820090dd286b2995a9a07338910e03164cb67be34fe35764c242ab0cb3d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18719a76a3ce02fda8f4911ae741d8daa486769e8574b965946c024c89d9ace0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78584492 bytes)  
+	-	`sha256:ab8ac193a80b55eb8fccac569f2530ddb26fcff2fb95259c3104535b2e5c977b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:20 GMT  
+		Size: 78.6 MB (78578913 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:def64ad435d860229074accc11e9140018d12a3dd0a2e5b08c10a58390107710`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
+	-	`sha256:3509d7c273952cecafd8e3d3da446184ba6324d882e1bdb66201bdfd844d48de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:1be68a652a56ba94e5eb535436cf43b3fb3b6213d81cbc6c06726980bea80d22
+$ docker pull jetty@sha256:6dd1317ae1e1a83cb940e82a4cf991ae515761db7845a0b7b2a376297408b2ba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8713245 bytes)**  
+-	Total Size: **8.7 MB (8713331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1924a03fd539d6c17dc9e4a1ebe742bca7c247bf23e3e2c2e041e80a0724d088`
+-	Image ID: `sha256:5bf302aca41f51aa4825cd5ea2d41e14028fcda35ebdf676a46103f7467bea30`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:170d5a038cf88d058a3825de0ba2b58726be3601a386b2fbe611527b3d9bd91d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:57 GMT  
-		Size: 8.7 MB (8694544 bytes)  
+	-	`sha256:3902a6d0dbc85aa8c6190153a36c227a6782bee078a606d30d702fb63465f438`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
+		Size: 8.7 MB (8694630 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a99d4c3a452912e4df92ebbad4bf0574d85f2ec5adc4d6b8ce38a2fbd01afcb8`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:d90e835f26ce00429b84604358561958eb7d6b5d26c16140d2069ef13ad36acc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1-jdk21-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:b942f3f732edff2916f636d330a9cacf4620675e7d6c274c15d9012139d07cd6
+$ docker pull jetty@sha256:696b7dbaa442941a2f86315f07d9dd394e5bb7ac52d6b8674548a27520bce492
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **301.0 MB (300997695 bytes)**  
+-	Total Size: **301.0 MB (301031540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70407dea87beb59e2aa793b3ef181581eb4c5c022ae74a4288045291b6f9b163`
+-	Image ID: `sha256:e2943adc006fc84e2d8283eedc418c0d371e88baeaabe1e946a13d59c317aae2`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78bae2b0e3523c885d3a8e3efbc086c642536c766d8f699512158a142a919cce`  
-		Last Modified: Tue, 08 Dec 2026 19:24:46 GMT  
-		Size: 78.5 MB (78514660 bytes)  
+	-	`sha256:97ad08026c9a97e5772657536655de0bb34a953f85668af2578441f4e23248b8`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 78.5 MB (78511640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5260eacc388917818ff3b631ca7d195e0a2f385141cef98d2ccc994e5ce1b19c`  
-		Last Modified: Tue, 08 Dec 2026 19:23:33 GMT  
+	-	`sha256:cb550e979c3d5c9eae0fe865abe9e9d9c2e0c7e04d0d0adb968b9b4f7cf6d9b0`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:a045ddbf4a148ad409348c3deb932b734feddf1ec02df2af9ae92b87e5920a26
+$ docker pull jetty@sha256:7314d4c2464fa64dadec7bef63c50c7640e0082a502c1f6b7b2dd633ccb0d41d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8712343 bytes)**  
+-	Total Size: **8.7 MB (8712429 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3922e805ca209d7a04622db658c133689c4f71ebfcf62696167065eb99047c18`
+-	Image ID: `sha256:b713b8e1640249f9751ef44b675ddae88df81dced514ec357ac53ba4363c69ab`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8d8a90375ff33075f1ee3b3547b8c8399d6e8bf78fcb530990ac73aa8b67655a`  
-		Last Modified: Tue, 08 Dec 2026 19:24:45 GMT  
-		Size: 8.7 MB (8693514 bytes)  
+	-	`sha256:a62983fb9b830c5ea484a2ebc9e6829e5431be35911d7b2edc9f7df2e7e65654`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8693600 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:66f22b9e2f3705278a6827bfba34e158e55c6e02d355ff95890882281da3f057`  
-		Last Modified: Tue, 08 Dec 2026 19:24:44 GMT  
+	-	`sha256:5ccdf9ea28bed5d6d05552fefc16a75094f6c234e47e77f391cabcfda8180b9c`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -24978,7 +24978,7 @@ $ docker pull jetty@sha256:74a353cf76b4dbc2a5f8ee4dad35181711d99def9b332043f8c1f
 ## `jetty:12.1-jdk21-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc933e70e5ee425
+$ docker pull jetty@sha256:b7340aa0736fed3f2dd6405fb4e4d6347a6658949015bbea5701464fbf7edfc9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24991,214 +24991,214 @@ $ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc93
 ### `jetty:12.1-jdk21-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:34ab63a5ea43bfc26b0c783991ba773c8fe5e5ccff4c7ba22608999bce25d560
+$ docker pull jetty@sha256:0b3caa594602255989359ac98962d61f9fe882d1eea1a032220d56517763d163
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **303.9 MB (303892564 bytes)**  
+-	Total Size: **303.9 MB (303945071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf6c3e29b9b3f507002cf354876dcf32e26b7d2cc7de3a47e8ea0da3d10a37dc`
+-	Image ID: `sha256:8c8df820090dd286b2995a9a07338910e03164cb67be34fe35764c242ab0cb3d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18719a76a3ce02fda8f4911ae741d8daa486769e8574b965946c024c89d9ace0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78584492 bytes)  
+	-	`sha256:ab8ac193a80b55eb8fccac569f2530ddb26fcff2fb95259c3104535b2e5c977b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:20 GMT  
+		Size: 78.6 MB (78578913 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:def64ad435d860229074accc11e9140018d12a3dd0a2e5b08c10a58390107710`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
+	-	`sha256:3509d7c273952cecafd8e3d3da446184ba6324d882e1bdb66201bdfd844d48de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:1be68a652a56ba94e5eb535436cf43b3fb3b6213d81cbc6c06726980bea80d22
+$ docker pull jetty@sha256:6dd1317ae1e1a83cb940e82a4cf991ae515761db7845a0b7b2a376297408b2ba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8713245 bytes)**  
+-	Total Size: **8.7 MB (8713331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1924a03fd539d6c17dc9e4a1ebe742bca7c247bf23e3e2c2e041e80a0724d088`
+-	Image ID: `sha256:5bf302aca41f51aa4825cd5ea2d41e14028fcda35ebdf676a46103f7467bea30`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:170d5a038cf88d058a3825de0ba2b58726be3601a386b2fbe611527b3d9bd91d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:57 GMT  
-		Size: 8.7 MB (8694544 bytes)  
+	-	`sha256:3902a6d0dbc85aa8c6190153a36c227a6782bee078a606d30d702fb63465f438`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
+		Size: 8.7 MB (8694630 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a99d4c3a452912e4df92ebbad4bf0574d85f2ec5adc4d6b8ce38a2fbd01afcb8`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:d90e835f26ce00429b84604358561958eb7d6b5d26c16140d2069ef13ad36acc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1-jdk21-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:b942f3f732edff2916f636d330a9cacf4620675e7d6c274c15d9012139d07cd6
+$ docker pull jetty@sha256:696b7dbaa442941a2f86315f07d9dd394e5bb7ac52d6b8674548a27520bce492
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **301.0 MB (300997695 bytes)**  
+-	Total Size: **301.0 MB (301031540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70407dea87beb59e2aa793b3ef181581eb4c5c022ae74a4288045291b6f9b163`
+-	Image ID: `sha256:e2943adc006fc84e2d8283eedc418c0d371e88baeaabe1e946a13d59c317aae2`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78bae2b0e3523c885d3a8e3efbc086c642536c766d8f699512158a142a919cce`  
-		Last Modified: Tue, 08 Dec 2026 19:24:46 GMT  
-		Size: 78.5 MB (78514660 bytes)  
+	-	`sha256:97ad08026c9a97e5772657536655de0bb34a953f85668af2578441f4e23248b8`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 78.5 MB (78511640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5260eacc388917818ff3b631ca7d195e0a2f385141cef98d2ccc994e5ce1b19c`  
-		Last Modified: Tue, 08 Dec 2026 19:23:33 GMT  
+	-	`sha256:cb550e979c3d5c9eae0fe865abe9e9d9c2e0c7e04d0d0adb968b9b4f7cf6d9b0`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:a045ddbf4a148ad409348c3deb932b734feddf1ec02df2af9ae92b87e5920a26
+$ docker pull jetty@sha256:7314d4c2464fa64dadec7bef63c50c7640e0082a502c1f6b7b2dd633ccb0d41d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8712343 bytes)**  
+-	Total Size: **8.7 MB (8712429 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3922e805ca209d7a04622db658c133689c4f71ebfcf62696167065eb99047c18`
+-	Image ID: `sha256:b713b8e1640249f9751ef44b675ddae88df81dced514ec357ac53ba4363c69ab`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8d8a90375ff33075f1ee3b3547b8c8399d6e8bf78fcb530990ac73aa8b67655a`  
-		Last Modified: Tue, 08 Dec 2026 19:24:45 GMT  
-		Size: 8.7 MB (8693514 bytes)  
+	-	`sha256:a62983fb9b830c5ea484a2ebc9e6829e5431be35911d7b2edc9f7df2e7e65654`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8693600 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:66f22b9e2f3705278a6827bfba34e158e55c6e02d355ff95890882281da3f057`  
-		Last Modified: Tue, 08 Dec 2026 19:24:44 GMT  
+	-	`sha256:5ccdf9ea28bed5d6d05552fefc16a75094f6c234e47e77f391cabcfda8180b9c`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -25839,7 +25839,7 @@ $ docker pull jetty@sha256:d56888df448729280cfd24f0605c33b1ded5e8d5e5b06db7e5fe3
 ## `jetty:12.1-jdk25-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25852,214 +25852,214 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12.1-jdk25-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.1-jdk25-al2023-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.1-jdk25-al2023-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk25-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.1-jdk25-al2023-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.1-jdk25-al2023-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -26563,7 +26563,7 @@ $ docker pull jetty@sha256:aeb7568cc2d83b2d22b44b709dc1e4d7b8f3c929a872c7d22b490
 ## `jetty:12.1-jdk25-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26576,214 +26576,214 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12.1-jdk25-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.1-jdk25-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.1-jdk25-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1-jdk25-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.1-jdk25-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.1-jdk25-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -27424,7 +27424,7 @@ $ docker pull jetty@sha256:d56888df448729280cfd24f0605c33b1ded5e8d5e5b06db7e5fe3
 ## `jetty:12.1.16-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27437,221 +27437,221 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12.1.16-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.1.16-al2023-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.1.16-al2023-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.1.16-al2023-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.1.16-al2023-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `jetty:12.1.16-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27664,214 +27664,214 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12.1.16-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.1.16-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.1.16-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.1.16-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.1.16-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -28512,7 +28512,7 @@ $ docker pull jetty@sha256:de4a58841881ffc7bc6783761b5f9bb74f153edf8c57ae95d18d5
 ## `jetty:12.1.16-jdk17-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c765a4f6f541fc
+$ docker pull jetty@sha256:1c39c7316200e9f8739f253ac112a3af8edb70c67952ebfa024a2db499d25eda
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28525,214 +28525,214 @@ $ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c76
 ### `jetty:12.1.16-jdk17-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b242e1d80a7918efd9a78bba86f34443aa9a3b97e543576276f1cc5438f218e0
+$ docker pull jetty@sha256:c36b15b78ee02c0be07040f08db486ccbbefe60404c55c6d2aef85d3da302b5b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **290.6 MB (290578929 bytes)**  
+-	Total Size: **290.6 MB (290631614 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ae728c6296ec8b9260db61533f82c50cd060a967456eb8659735b727974a429`
+-	Image ID: `sha256:e7569cc7bdae8e9f9f6e01469243eff610bb9e5d0044165df868e8b213ed7d07`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:388b332f29590f27db99154d0767db701090f7a03efde90afaa4d11f78e44cfd`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78581930 bytes)  
+	-	`sha256:ed48c9203f23364b143b4ac6892b9d1142ec1e4c9b696a2dfd0b46085f3b5a65`  
+		Last Modified: Wed, 09 Dec 2026 23:11:51 GMT  
+		Size: 78.6 MB (78577352 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7d2d8bdbc13354a8912e54469884236d74c1703ad8f40557faa5942955a443ad`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:813b7b2881d46df564cdadb8eeaa205a5ffe6ef869215eb3b40e07df8c6b9bb3`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk17-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:902c444eec389f99df30ed9cbbd549998b64fec062b40dd766b6bfd35a79f3f7
+$ docker pull jetty@sha256:8216d5aa96e0cbd9a602d98e9619f62a3fec54fba278cae5b7ebf466fd611a5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8710819 bytes)**  
+-	Total Size: **8.7 MB (8710905 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bc27c7fd081b1448d4d07bff2ab48250f1be040a43ea18c7c78b01f64d48fc2`
+-	Image ID: `sha256:179ebcf8e96a890a365d9c0a91938050311d90db6cd9b49686d3d24cce3c4881`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3a9efacdbaa9b2f1e9ee5617279b01e768ab3d7aa050c7cc57a08a2bc8561c12`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
-		Size: 8.7 MB (8692118 bytes)  
+	-	`sha256:d84a40823c5abd8ea7ad1e07843269351c6d1a8b29529e3d6f70cf9c565c5f12`  
+		Last Modified: Wed, 09 Dec 2026 23:11:49 GMT  
+		Size: 8.7 MB (8692204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57adca22787712947d788808f23ec50fed3d3d7e03f1eff68714c7e2c3d46895`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:91ab541839744ec78b261ebc940d75f88522b6398e1fb73f1be33a6246bd366d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1.16-jdk17-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7ca1f0b81c58927b8b3ca4d56360b3fb73c75be8eb35e8e95b6f245de524be4a
+$ docker pull jetty@sha256:e24f36655802be7db56ddbf218fb1b4251f5fd93189980cdb351937a4b48dac4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.3 MB (288256590 bytes)**  
+-	Total Size: **288.3 MB (288293945 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c303e308fec73bf333575f3fa79b854c0a195a0201b01fd882975147096dbf4d`
+-	Image ID: `sha256:2842f94462bea7e9575b8a9378bc90c58b25feab38d8e27a6a7056a8f2d5960e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6be82636278da6480f386330e94a038f8f08a03974c8aca53b87d0fa245ae6db`  
-		Last Modified: Tue, 08 Dec 2026 19:24:50 GMT  
-		Size: 78.5 MB (78514193 bytes)  
+	-	`sha256:ba4f94eba0596e3b6950264b12f1fba8e1cc7273b09a16fdf215efe21a83f6f9`  
+		Last Modified: Wed, 09 Dec 2026 23:12:10 GMT  
+		Size: 78.5 MB (78513364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9afc6862a529d01b3be527204a7ce960c62d494b699fb04c0b78e15674347fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:81e162404eac415cd5d7e7b261ca5fb3010c0abfd16804dab50f7222725eb9a3`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk17-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b9ae2c83812a7a89fe36782ab5442f1c094321465e368ea16b5d4afac7b208bf
+$ docker pull jetty@sha256:6e77ab868b76d34362ca56265c628cadf2b7d7a1a598d3f471be3995893f844b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8709914 bytes)**  
+-	Total Size: **8.7 MB (8710000 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7d36ed5129fa7520055f8201f2425d354189cbdf8e94de9aef3d0b499237545b`
+-	Image ID: `sha256:b91441177ce896537265f48acef891bc613f511efb5337964bf844187ec18b01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffb40c63737b6782e1099ec00dcaa4b038ff40cb1918e60a2e38ed0ff57730f7`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 8.7 MB (8691085 bytes)  
+	-	`sha256:d9e2bde16142e46960e8cfdb94efde66d7067031442d329d92064971cd69c4b6`  
+		Last Modified: Wed, 09 Dec 2026 23:12:08 GMT  
+		Size: 8.7 MB (8691171 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c8ea109012beef91b03314c1fd3aecb379d75dfbfb91b62236422ac8ec38a5f1`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
+	-	`sha256:821b3cb2ac60095ec3245b054633ca357afa84096d5a1385c7d3ae5a029d73b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -29236,7 +29236,7 @@ $ docker pull jetty@sha256:8c7ca9191d78a0d1b6d6467898f65fc14b0b79f7e0f259d5c9ae5
 ## `jetty:12.1.16-jdk17-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c765a4f6f541fc
+$ docker pull jetty@sha256:1c39c7316200e9f8739f253ac112a3af8edb70c67952ebfa024a2db499d25eda
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29249,214 +29249,214 @@ $ docker pull jetty@sha256:1100790150406cab47bc8cba56fa827ca3c7faad838922cd79c76
 ### `jetty:12.1.16-jdk17-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:b242e1d80a7918efd9a78bba86f34443aa9a3b97e543576276f1cc5438f218e0
+$ docker pull jetty@sha256:c36b15b78ee02c0be07040f08db486ccbbefe60404c55c6d2aef85d3da302b5b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **290.6 MB (290578929 bytes)**  
+-	Total Size: **290.6 MB (290631614 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ae728c6296ec8b9260db61533f82c50cd060a967456eb8659735b727974a429`
+-	Image ID: `sha256:e7569cc7bdae8e9f9f6e01469243eff610bb9e5d0044165df868e8b213ed7d07`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:25 GMT
+# Wed, 09 Dec 2026 22:11:07 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:30 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8110f5b760e7e7f305dc1af789ce6444932301f24f3c4f75436275671888685d`  
-		Last Modified: Fri, 04 Dec 2026 03:10:46 GMT  
-		Size: 157.4 MB (157429289 bytes)  
+	-	`sha256:1f88f13b57c70d1adf503ecb78896d5b1fbb1b555d69c7212c2251e6dd09f690`  
+		Last Modified: Wed, 09 Dec 2026 22:11:28 GMT  
+		Size: 157.4 MB (157428842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:388b332f29590f27db99154d0767db701090f7a03efde90afaa4d11f78e44cfd`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78581930 bytes)  
+	-	`sha256:ed48c9203f23364b143b4ac6892b9d1142ec1e4c9b696a2dfd0b46085f3b5a65`  
+		Last Modified: Wed, 09 Dec 2026 23:11:51 GMT  
+		Size: 78.6 MB (78577352 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7d2d8bdbc13354a8912e54469884236d74c1703ad8f40557faa5942955a443ad`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:813b7b2881d46df564cdadb8eeaa205a5ffe6ef869215eb3b40e07df8c6b9bb3`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk17-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:902c444eec389f99df30ed9cbbd549998b64fec062b40dd766b6bfd35a79f3f7
+$ docker pull jetty@sha256:8216d5aa96e0cbd9a602d98e9619f62a3fec54fba278cae5b7ebf466fd611a5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8710819 bytes)**  
+-	Total Size: **8.7 MB (8710905 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bc27c7fd081b1448d4d07bff2ab48250f1be040a43ea18c7c78b01f64d48fc2`
+-	Image ID: `sha256:179ebcf8e96a890a365d9c0a91938050311d90db6cd9b49686d3d24cce3c4881`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3a9efacdbaa9b2f1e9ee5617279b01e768ab3d7aa050c7cc57a08a2bc8561c12`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
-		Size: 8.7 MB (8692118 bytes)  
+	-	`sha256:d84a40823c5abd8ea7ad1e07843269351c6d1a8b29529e3d6f70cf9c565c5f12`  
+		Last Modified: Wed, 09 Dec 2026 23:11:49 GMT  
+		Size: 8.7 MB (8692204 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57adca22787712947d788808f23ec50fed3d3d7e03f1eff68714c7e2c3d46895`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:91ab541839744ec78b261ebc940d75f88522b6398e1fb73f1be33a6246bd366d`  
+		Last Modified: Wed, 09 Dec 2026 23:11:48 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1.16-jdk17-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:7ca1f0b81c58927b8b3ca4d56360b3fb73c75be8eb35e8e95b6f245de524be4a
+$ docker pull jetty@sha256:e24f36655802be7db56ddbf218fb1b4251f5fd93189980cdb351937a4b48dac4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.3 MB (288256590 bytes)**  
+-	Total Size: **288.3 MB (288293945 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c303e308fec73bf333575f3fa79b854c0a195a0201b01fd882975147096dbf4d`
+-	Image ID: `sha256:2842f94462bea7e9575b8a9378bc90c58b25feab38d8e27a6a7056a8f2d5960e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG version=17.0.21.1.2-1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG resource_version=17.0.21.1.2
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-17-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:10:34 GMT
+# Wed, 09 Dec 2026 22:10:48 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:28 GMT
+# Wed, 09 Dec 2026 23:11:48 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57f918889f72c007e2f242909b6f550ee72c01f626fdcd5741b96d32e0736a25`  
-		Last Modified: Fri, 04 Dec 2026 03:10:56 GMT  
-		Size: 156.3 MB (156291151 bytes)  
+	-	`sha256:da674e4f1c06f823453d968bb3d1246c3c398d50d674f38dcae2ffa766584c90`  
+		Last Modified: Wed, 09 Dec 2026 22:11:11 GMT  
+		Size: 156.3 MB (156292418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6be82636278da6480f386330e94a038f8f08a03974c8aca53b87d0fa245ae6db`  
-		Last Modified: Tue, 08 Dec 2026 19:24:50 GMT  
-		Size: 78.5 MB (78514193 bytes)  
+	-	`sha256:ba4f94eba0596e3b6950264b12f1fba8e1cc7273b09a16fdf215efe21a83f6f9`  
+		Last Modified: Wed, 09 Dec 2026 23:12:10 GMT  
+		Size: 78.5 MB (78513364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d9afc6862a529d01b3be527204a7ce960c62d494b699fb04c0b78e15674347fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 1.8 KB (1845 bytes)  
+	-	`sha256:81e162404eac415cd5d7e7b261ca5fb3010c0abfd16804dab50f7222725eb9a3`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
+		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk17-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:b9ae2c83812a7a89fe36782ab5442f1c094321465e368ea16b5d4afac7b208bf
+$ docker pull jetty@sha256:6e77ab868b76d34362ca56265c628cadf2b7d7a1a598d3f471be3995893f844b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8709914 bytes)**  
+-	Total Size: **8.7 MB (8710000 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7d36ed5129fa7520055f8201f2425d354189cbdf8e94de9aef3d0b499237545b`
+-	Image ID: `sha256:b91441177ce896537265f48acef891bc613f511efb5337964bf844187ec18b01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ffb40c63737b6782e1099ec00dcaa4b038ff40cb1918e60a2e38ed0ff57730f7`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
-		Size: 8.7 MB (8691085 bytes)  
+	-	`sha256:d9e2bde16142e46960e8cfdb94efde66d7067031442d329d92064971cd69c4b6`  
+		Last Modified: Wed, 09 Dec 2026 23:12:08 GMT  
+		Size: 8.7 MB (8691171 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c8ea109012beef91b03314c1fd3aecb379d75dfbfb91b62236422ac8ec38a5f1`  
-		Last Modified: Tue, 08 Dec 2026 19:24:48 GMT  
+	-	`sha256:821b3cb2ac60095ec3245b054633ca357afa84096d5a1385c7d3ae5a029d73b4`  
+		Last Modified: Wed, 09 Dec 2026 23:12:07 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -30097,7 +30097,7 @@ $ docker pull jetty@sha256:a4123446636ef11607dad3c68c65710f4c25812e8c837a71c31d9
 ## `jetty:12.1.16-jdk21-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc933e70e5ee425
+$ docker pull jetty@sha256:b7340aa0736fed3f2dd6405fb4e4d6347a6658949015bbea5701464fbf7edfc9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30110,214 +30110,214 @@ $ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc93
 ### `jetty:12.1.16-jdk21-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:34ab63a5ea43bfc26b0c783991ba773c8fe5e5ccff4c7ba22608999bce25d560
+$ docker pull jetty@sha256:0b3caa594602255989359ac98962d61f9fe882d1eea1a032220d56517763d163
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **303.9 MB (303892564 bytes)**  
+-	Total Size: **303.9 MB (303945071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf6c3e29b9b3f507002cf354876dcf32e26b7d2cc7de3a47e8ea0da3d10a37dc`
+-	Image ID: `sha256:8c8df820090dd286b2995a9a07338910e03164cb67be34fe35764c242ab0cb3d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18719a76a3ce02fda8f4911ae741d8daa486769e8574b965946c024c89d9ace0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78584492 bytes)  
+	-	`sha256:ab8ac193a80b55eb8fccac569f2530ddb26fcff2fb95259c3104535b2e5c977b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:20 GMT  
+		Size: 78.6 MB (78578913 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:def64ad435d860229074accc11e9140018d12a3dd0a2e5b08c10a58390107710`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
+	-	`sha256:3509d7c273952cecafd8e3d3da446184ba6324d882e1bdb66201bdfd844d48de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:1be68a652a56ba94e5eb535436cf43b3fb3b6213d81cbc6c06726980bea80d22
+$ docker pull jetty@sha256:6dd1317ae1e1a83cb940e82a4cf991ae515761db7845a0b7b2a376297408b2ba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8713245 bytes)**  
+-	Total Size: **8.7 MB (8713331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1924a03fd539d6c17dc9e4a1ebe742bca7c247bf23e3e2c2e041e80a0724d088`
+-	Image ID: `sha256:5bf302aca41f51aa4825cd5ea2d41e14028fcda35ebdf676a46103f7467bea30`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:170d5a038cf88d058a3825de0ba2b58726be3601a386b2fbe611527b3d9bd91d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:57 GMT  
-		Size: 8.7 MB (8694544 bytes)  
+	-	`sha256:3902a6d0dbc85aa8c6190153a36c227a6782bee078a606d30d702fb63465f438`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
+		Size: 8.7 MB (8694630 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a99d4c3a452912e4df92ebbad4bf0574d85f2ec5adc4d6b8ce38a2fbd01afcb8`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:d90e835f26ce00429b84604358561958eb7d6b5d26c16140d2069ef13ad36acc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1.16-jdk21-al2023-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:b942f3f732edff2916f636d330a9cacf4620675e7d6c274c15d9012139d07cd6
+$ docker pull jetty@sha256:696b7dbaa442941a2f86315f07d9dd394e5bb7ac52d6b8674548a27520bce492
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **301.0 MB (300997695 bytes)**  
+-	Total Size: **301.0 MB (301031540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70407dea87beb59e2aa793b3ef181581eb4c5c022ae74a4288045291b6f9b163`
+-	Image ID: `sha256:e2943adc006fc84e2d8283eedc418c0d371e88baeaabe1e946a13d59c317aae2`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78bae2b0e3523c885d3a8e3efbc086c642536c766d8f699512158a142a919cce`  
-		Last Modified: Tue, 08 Dec 2026 19:24:46 GMT  
-		Size: 78.5 MB (78514660 bytes)  
+	-	`sha256:97ad08026c9a97e5772657536655de0bb34a953f85668af2578441f4e23248b8`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 78.5 MB (78511640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5260eacc388917818ff3b631ca7d195e0a2f385141cef98d2ccc994e5ce1b19c`  
-		Last Modified: Tue, 08 Dec 2026 19:23:33 GMT  
+	-	`sha256:cb550e979c3d5c9eae0fe865abe9e9d9c2e0c7e04d0d0adb968b9b4f7cf6d9b0`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk21-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:a045ddbf4a148ad409348c3deb932b734feddf1ec02df2af9ae92b87e5920a26
+$ docker pull jetty@sha256:7314d4c2464fa64dadec7bef63c50c7640e0082a502c1f6b7b2dd633ccb0d41d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8712343 bytes)**  
+-	Total Size: **8.7 MB (8712429 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3922e805ca209d7a04622db658c133689c4f71ebfcf62696167065eb99047c18`
+-	Image ID: `sha256:b713b8e1640249f9751ef44b675ddae88df81dced514ec357ac53ba4363c69ab`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8d8a90375ff33075f1ee3b3547b8c8399d6e8bf78fcb530990ac73aa8b67655a`  
-		Last Modified: Tue, 08 Dec 2026 19:24:45 GMT  
-		Size: 8.7 MB (8693514 bytes)  
+	-	`sha256:a62983fb9b830c5ea484a2ebc9e6829e5431be35911d7b2edc9f7df2e7e65654`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8693600 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:66f22b9e2f3705278a6827bfba34e158e55c6e02d355ff95890882281da3f057`  
-		Last Modified: Tue, 08 Dec 2026 19:24:44 GMT  
+	-	`sha256:5ccdf9ea28bed5d6d05552fefc16a75094f6c234e47e77f391cabcfda8180b9c`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -30821,7 +30821,7 @@ $ docker pull jetty@sha256:74a353cf76b4dbc2a5f8ee4dad35181711d99def9b332043f8c1f
 ## `jetty:12.1.16-jdk21-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc933e70e5ee425
+$ docker pull jetty@sha256:b7340aa0736fed3f2dd6405fb4e4d6347a6658949015bbea5701464fbf7edfc9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30834,214 +30834,214 @@ $ docker pull jetty@sha256:730aa9949c19d7071577e8b408336e78af32b1eacafb7cca8dc93
 ### `jetty:12.1.16-jdk21-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:34ab63a5ea43bfc26b0c783991ba773c8fe5e5ccff4c7ba22608999bce25d560
+$ docker pull jetty@sha256:0b3caa594602255989359ac98962d61f9fe882d1eea1a032220d56517763d163
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **303.9 MB (303892564 bytes)**  
+-	Total Size: **303.9 MB (303945071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf6c3e29b9b3f507002cf354876dcf32e26b7d2cc7de3a47e8ea0da3d10a37dc`
+-	Image ID: `sha256:8c8df820090dd286b2995a9a07338910e03164cb67be34fe35764c242ab0cb3d`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:09 GMT
+# Wed, 09 Dec 2026 22:11:50 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:38 GMT
+# Wed, 09 Dec 2026 23:11:01 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:254fc51d3d43860ba0fe18a6093ce8652c8c86f1cbce8b5d97ce644ec33451c6`  
-		Last Modified: Fri, 04 Dec 2026 03:11:30 GMT  
-		Size: 170.7 MB (170740362 bytes)  
+	-	`sha256:3a313c53e0245b6058e7a1febf741d1beae5093a83cb9f0edac87ef9bfb640c2`  
+		Last Modified: Wed, 09 Dec 2026 22:12:11 GMT  
+		Size: 170.7 MB (170740738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18719a76a3ce02fda8f4911ae741d8daa486769e8574b965946c024c89d9ace0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:58 GMT  
-		Size: 78.6 MB (78584492 bytes)  
+	-	`sha256:ab8ac193a80b55eb8fccac569f2530ddb26fcff2fb95259c3104535b2e5c977b`  
+		Last Modified: Wed, 09 Dec 2026 23:11:20 GMT  
+		Size: 78.6 MB (78578913 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:def64ad435d860229074accc11e9140018d12a3dd0a2e5b08c10a58390107710`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
+	-	`sha256:3509d7c273952cecafd8e3d3da446184ba6324d882e1bdb66201bdfd844d48de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 1.8 KB (1844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:1be68a652a56ba94e5eb535436cf43b3fb3b6213d81cbc6c06726980bea80d22
+$ docker pull jetty@sha256:6dd1317ae1e1a83cb940e82a4cf991ae515761db7845a0b7b2a376297408b2ba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8713245 bytes)**  
+-	Total Size: **8.7 MB (8713331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1924a03fd539d6c17dc9e4a1ebe742bca7c247bf23e3e2c2e041e80a0724d088`
+-	Image ID: `sha256:5bf302aca41f51aa4825cd5ea2d41e14028fcda35ebdf676a46103f7467bea30`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:170d5a038cf88d058a3825de0ba2b58726be3601a386b2fbe611527b3d9bd91d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:57 GMT  
-		Size: 8.7 MB (8694544 bytes)  
+	-	`sha256:3902a6d0dbc85aa8c6190153a36c227a6782bee078a606d30d702fb63465f438`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
+		Size: 8.7 MB (8694630 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a99d4c3a452912e4df92ebbad4bf0574d85f2ec5adc4d6b8ce38a2fbd01afcb8`  
-		Last Modified: Tue, 08 Dec 2026 19:24:56 GMT  
+	-	`sha256:d90e835f26ce00429b84604358561958eb7d6b5d26c16140d2069ef13ad36acc`  
+		Last Modified: Wed, 09 Dec 2026 23:11:18 GMT  
 		Size: 18.7 KB (18701 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `jetty:12.1.16-jdk21-amazoncorretto` - linux; arm64 variant v8
 
 ```console
-$ docker pull jetty@sha256:b942f3f732edff2916f636d330a9cacf4620675e7d6c274c15d9012139d07cd6
+$ docker pull jetty@sha256:696b7dbaa442941a2f86315f07d9dd394e5bb7ac52d6b8674548a27520bce492
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **301.0 MB (300997695 bytes)**  
+-	Total Size: **301.0 MB (301031540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70407dea87beb59e2aa793b3ef181581eb4c5c022ae74a4288045291b6f9b163`
+-	Image ID: `sha256:e2943adc006fc84e2d8283eedc418c0d371e88baeaabe1e946a13d59c317aae2`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
+# Wed, 09 Dec 2026 21:49:13 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG version=21.0.13.1.2-1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG resource_version=21.0.13.1.2
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 # ARGS: version=21.0.13.1.2-1 resource_version=21.0.13.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-21-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-21-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-21-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:15 GMT
+# Wed, 09 Dec 2026 22:11:42 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:25 GMT
+# Wed, 09 Dec 2026 23:11:35 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:804fe1afe7dc591db4c9944817b35386a299c7f38cf7d7f9b4d4222de5a8d84b`  
-		Last Modified: Fri, 04 Dec 2026 03:11:38 GMT  
-		Size: 169.0 MB (169031789 bytes)  
+	-	`sha256:b5e4961b5bc9a380640bf1ce1543f75be849311201b6dbab47e88654ffc74f0a`  
+		Last Modified: Wed, 09 Dec 2026 22:12:06 GMT  
+		Size: 169.0 MB (169031736 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78bae2b0e3523c885d3a8e3efbc086c642536c766d8f699512158a142a919cce`  
-		Last Modified: Tue, 08 Dec 2026 19:24:46 GMT  
-		Size: 78.5 MB (78514660 bytes)  
+	-	`sha256:97ad08026c9a97e5772657536655de0bb34a953f85668af2578441f4e23248b8`  
+		Last Modified: Wed, 09 Dec 2026 23:11:57 GMT  
+		Size: 78.5 MB (78511640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5260eacc388917818ff3b631ca7d195e0a2f385141cef98d2ccc994e5ce1b19c`  
-		Last Modified: Tue, 08 Dec 2026 19:23:33 GMT  
+	-	`sha256:cb550e979c3d5c9eae0fe865abe9e9d9c2e0c7e04d0d0adb968b9b4f7cf6d9b0`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk21-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:a045ddbf4a148ad409348c3deb932b734feddf1ec02df2af9ae92b87e5920a26
+$ docker pull jetty@sha256:7314d4c2464fa64dadec7bef63c50c7640e0082a502c1f6b7b2dd633ccb0d41d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8712343 bytes)**  
+-	Total Size: **8.7 MB (8712429 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3922e805ca209d7a04622db658c133689c4f71ebfcf62696167065eb99047c18`
+-	Image ID: `sha256:b713b8e1640249f9751ef44b675ddae88df81dced514ec357ac53ba4363c69ab`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8d8a90375ff33075f1ee3b3547b8c8399d6e8bf78fcb530990ac73aa8b67655a`  
-		Last Modified: Tue, 08 Dec 2026 19:24:45 GMT  
-		Size: 8.7 MB (8693514 bytes)  
+	-	`sha256:a62983fb9b830c5ea484a2ebc9e6829e5431be35911d7b2edc9f7df2e7e65654`  
+		Last Modified: Wed, 09 Dec 2026 23:11:55 GMT  
+		Size: 8.7 MB (8693600 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:66f22b9e2f3705278a6827bfba34e158e55c6e02d355ff95890882281da3f057`  
-		Last Modified: Tue, 08 Dec 2026 19:24:44 GMT  
+	-	`sha256:5ccdf9ea28bed5d6d05552fefc16a75094f6c234e47e77f391cabcfda8180b9c`  
+		Last Modified: Wed, 09 Dec 2026 23:11:54 GMT  
 		Size: 18.8 KB (18829 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -31682,7 +31682,7 @@ $ docker pull jetty@sha256:d56888df448729280cfd24f0605c33b1ded5e8d5e5b06db7e5fe3
 ## `jetty:12.1.16-jdk25-al2023-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -31695,214 +31695,214 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12.1.16-jdk25-al2023-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.1.16-jdk25-al2023-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.1.16-jdk25-al2023-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk25-al2023-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.1.16-jdk25-al2023-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.1.16-jdk25-al2023-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -32406,7 +32406,7 @@ $ docker pull jetty@sha256:aeb7568cc2d83b2d22b44b709dc1e4d7b8f3c929a872c7d22b490
 ## `jetty:12.1.16-jdk25-amazoncorretto`
 
 ```console
-$ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340df41f76a1c07
+$ docker pull jetty@sha256:28ca1a512ea3e7a5e81546060d7d7c1088ea77dbd14477b4c21ab6bfd4287d76
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -32419,214 +32419,214 @@ $ docker pull jetty@sha256:d1d301e5af1a9f24ab34cb73c3dbaeb6982274e7e2c177e59340d
 ### `jetty:12.1.16-jdk25-amazoncorretto` - linux; amd64
 
 ```console
-$ docker pull jetty@sha256:aec2bc26792e2d5403e968d62ca8c626a7b104d252ba015f802b39794732a313
+$ docker pull jetty@sha256:5ab1dd2c94e8f0a151effa2e733036dddc497caa9f800ab4e16ba14e63cd79e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.8 MB (322796161 bytes)**  
+-	Total Size: **322.8 MB (322848713 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e942bd45b7a704b951cd6e6ff22ba09b20a2ca47b576afffc0efa814b084315`
+-	Image ID: `sha256:b00cdf3431d765e32936a7749a1893136d5e77cb3676cb8d15360d5a863f0fbf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:38 GMT
+# Wed, 09 Dec 2026 21:49:10 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ARG package_version=1
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 # ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:42 GMT
+# Wed, 09 Dec 2026 22:12:09 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 USER jetty
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:34 GMT
+# Wed, 09 Dec 2026 23:10:55 GMT
 CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
 ```
 
 -	Layers:
-	-	`sha256:4068529981df3ea9826c7e385c8246b6636bb132fd718e4981c48b3280ccd6ea`  
-		Last Modified: Fri, 27 Nov 2026 19:41:43 GMT  
-		Size: 54.6 MB (54565834 bytes)  
+	-	`sha256:57f8bed354f2936764c797b7478e9f981879024efef7ee5e052329f88cfec4f1`  
+		Last Modified: Fri, 04 Dec 2026 19:14:29 GMT  
+		Size: 54.6 MB (54623544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b378a50c339ecd6a22d903ca02f3bf37cf184f5ec5dea3e4452fe086ad8e9cfb`  
-		Last Modified: Fri, 04 Dec 2026 03:12:06 GMT  
-		Size: 189.6 MB (189647916 bytes)  
+	-	`sha256:21b2b688f6541ce9b19e57c72ee7c83431b9c9a550d9d2638d74b53458fd1e08`  
+		Last Modified: Wed, 09 Dec 2026 22:12:32 GMT  
+		Size: 189.6 MB (189647515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d75d59a4a526dd70f58553405db5a1ff8c927f2ae5f10cfc68fdae72ce7c43f`  
-		Last Modified: Tue, 08 Dec 2026 19:24:54 GMT  
-		Size: 78.6 MB (78580535 bytes)  
+	-	`sha256:f977205c67726e0cf54e578ff3570ff0ed9733947dfdc3a6b76ac2bee63601de`  
+		Last Modified: Wed, 09 Dec 2026 23:11:16 GMT  
+		Size: 78.6 MB (78575777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f6c5eed407c4d5774d2117bfb3c7a99f8942eb0777d5cb1ba1333b7e8d578d`  
-		Last Modified: Tue, 08 Dec 2026 19:24:04 GMT  
-		Size: 1.8 KB (1844 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `jetty:12.1.16-jdk25-amazoncorretto` - unknown; unknown
-
-```console
-$ docker pull jetty@sha256:5d90cf8e6eeae8e77a685fa147438ec4c6fa71daab531e525dc85370fce74fda
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728761 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be9ee840a9574bc5a63a2612695b31f6e8d9bf78334d84ec6588b840e976be75`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:37491a4c82074e6fe4e9157285bb30eca0ac62520480c06b740f366521600985`  
-		Last Modified: Tue, 08 Dec 2026 19:24:52 GMT  
-		Size: 8.7 MB (8708083 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:a6242f950b73f3e9e141f9026d38105c88c5a6b98101e8347146297d77c707ff`  
-		Last Modified: Tue, 08 Dec 2026 19:24:51 GMT  
-		Size: 20.7 KB (20678 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `jetty:12.1.16-jdk25-amazoncorretto` - linux; arm64 variant v8
-
-```console
-$ docker pull jetty@sha256:28a66d45e44c3491a2becfd5ceda03244a66bb9728ba1dfa839edfe555a096ed
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.5 MB (319504353 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03a39a6dd7f3199d372f9cab7c2f2bf9b2e47734893f83e1ff6efecc055d7532`
--	Entrypoint: `["\/docker-entrypoint.sh"]`
--	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 02:08:12 GMT
-COPY /rootfs/ / # buildkit
-# Fri, 04 Dec 2026 02:08:12 GMT
-CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG version=25.0.5.1.2-1
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG resource_version=25.0.5.1.2
-# Fri, 04 Dec 2026 03:11:35 GMT
-ARG package_version=1
-# Fri, 04 Dec 2026 03:11:35 GMT
-# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
-RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 03:11:35 GMT
-ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_VERSION=12.1.16
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_HOME=/usr/local/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_BASE=/var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV TMPDIR=/tmp/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
-# Tue, 08 Dec 2026 19:24:21 GMT
-RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-WORKDIR /var/lib/jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
-# Tue, 08 Dec 2026 19:24:21 GMT
-USER jetty
-# Tue, 08 Dec 2026 19:24:21 GMT
-EXPOSE map[8080/tcp:{}]
-# Tue, 08 Dec 2026 19:24:21 GMT
-ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 19:24:21 GMT
-CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
-```
-
--	Layers:
-	-	`sha256:822ea94a1a4f8a1a48caf91a2da6d87f7457d193a4f56545151ba62156b81bf0`  
-		Last Modified: Fri, 27 Nov 2026 19:41:55 GMT  
-		Size: 53.4 MB (53449369 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9decd77b08a84c56021003f17d362fe6278c1f39424afdcfa64754a9963c63c`  
-		Last Modified: Fri, 04 Dec 2026 03:12:00 GMT  
-		Size: 187.5 MB (187535173 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f7fa84b7598a8c19043753c86e1cde5299708922fa3c3ca4d60ada730a02be6`  
-		Last Modified: Tue, 08 Dec 2026 19:24:43 GMT  
-		Size: 78.5 MB (78517934 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec951b9a2c8ef45333abb566af77c94495ba950c36ff2dfce8710c150c6c938e`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
 		Size: 1.8 KB (1845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `jetty:12.1.16-jdk25-amazoncorretto` - unknown; unknown
 
 ```console
-$ docker pull jetty@sha256:53097240c658a4a881b758406c48cfb92ff871fbd3c7ca31d3f8b791d45568c7
+$ docker pull jetty@sha256:a89f05924eb4bd4f10b8d3f9ab97d80cc3a6404d44f52a29051ae494874d99a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **8.7 MB (8728015 bytes)**  
+-	Total Size: **8.7 MB (8728848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d689527a80befc67bdcce9c388cb9e3095e4703cf7edaf70fd4d5824c321c48`
+-	Image ID: `sha256:c30fb01debbde2709386427415402f4208638e8d64b555f21905206014743cbf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a395ae5a67889fea73bdd94cef266f9c462e56d55885bd5508d01842494032fb`  
-		Last Modified: Tue, 08 Dec 2026 19:24:41 GMT  
-		Size: 8.7 MB (8707136 bytes)  
+	-	`sha256:724129e4e0db5e4aa2a1317529a72a182b6a45bd616984447bd9e07dd01b1d69`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 8.7 MB (8708169 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ae628ee8c095943b4c9d2b4f8b5382a77e8da888743e2c74de92287f5a877eb0`  
-		Last Modified: Tue, 08 Dec 2026 19:24:40 GMT  
+	-	`sha256:3353afbefe4539c356826d5d0fec32b7954457c9feb08d6205d08773838133d9`  
+		Last Modified: Wed, 09 Dec 2026 23:11:13 GMT  
+		Size: 20.7 KB (20679 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `jetty:12.1.16-jdk25-amazoncorretto` - linux; arm64 variant v8
+
+```console
+$ docker pull jetty@sha256:2fc9b005db44f2177572b7e99c58f8ed154cc3cc2c2a1e74bd4075e3fbc3ad1c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **319.5 MB (319540760 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:73fdb253a03dcbd0b6bfae07a3f889258003836beb8dcb038cf7dbbbb0637248`
+-	Entrypoint: `["\/docker-entrypoint.sh"]`
+-	Default Command: `["java","-jar","\/usr\/local\/jetty\/start.jar"]`
+
+```dockerfile
+# Wed, 09 Dec 2026 21:49:13 GMT
+COPY /rootfs/ / # buildkit
+# Wed, 09 Dec 2026 21:49:13 GMT
+CMD ["/bin/bash"]
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG version=25.0.5.1.2-1
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG resource_version=25.0.5.1.2
+# Wed, 09 Dec 2026 22:12:07 GMT
+ARG package_version=1
+# Wed, 09 Dec 2026 22:12:07 GMT
+# ARGS: version=25.0.5.1.2-1 resource_version=25.0.5.1.2 package_version=1
+RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-25-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-devel-$version.amzn2023.${package_version}.${ARCH}.rpm" "java-25-amazon-corretto-jmods-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-25-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV LANG=C.UTF-8
+# Wed, 09 Dec 2026 22:12:07 GMT
+ENV JAVA_HOME=/usr/lib/jvm/java-25-amazon-corretto
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_VERSION=12.1.16
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_HOME=/usr/local/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_BASE=/var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV TMPDIR=/tmp/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV PATH=/usr/local/jetty/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_TGZ_URL=https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENV JETTY_GPG_KEYS=AED5EE6C45D0FE8D5D1B164F27DED4BF6216DB8F 	2A684B57436A81FA8706B53C61C3351A438A3B7D 	5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4 	B59B67FD7904984367F931800818D9D68FB67BAC 	BFBB21C246D7776836287A48A04E0C74ABB35FEA 	8B096546B1A8F02656B15D3B1677D141BCF3584D 	F254B35617DC255D9344BCFA873A8E86B4372146 	716EE302674CDBB2E660E1B44DB5EA09F2E3C800 	CD38A1DADA3413BE96DF547F3D146A4A1C58367E 	75DE085F73C1223260663C245663FB7A8FF7E348
+# Wed, 09 Dec 2026 23:11:05 GMT
+RUN set -xe ; 	mkdir -p $TMPDIR ; 	yum install -y shadow-utils tar xz gzip which && yum clean all ; 	command -v dnf && dnf swap -y gnupg2-minimal gnupg2-full && dnf clean all ; 	export GNUPGHOME=/jetty-keys ; 	mkdir -p "$GNUPGHOME" ; 	for key in $JETTY_GPG_KEYS; do 		gpg --batch --keyserver "hkps://keyserver.ubuntu.com" --recv-keys "$key"; 	done ; 	mkdir -p "$JETTY_HOME" ; 	cd $JETTY_HOME ; 	curl -SL "$JETTY_TGZ_URL" -o jetty.tar.gz ; 	curl -SL "$JETTY_TGZ_URL.asc" -o jetty.tar.gz.asc ; 	gpg --batch --verify jetty.tar.gz.asc jetty.tar.gz ; 	tar -xvf jetty.tar.gz --strip-components=1 ; 	sed -i '/jetty-logging/d' etc/jetty.conf ; 	mkdir -p "$JETTY_BASE" ; 	cd $JETTY_BASE ; 	case "$JETTY_VERSION" in 		"12."*) START_MODULES="server,http,ext,resources" ;; 		*) START_MODULES="server,http,deploy,ext,resources,jsp,jstl,websocket" ;; 	esac ; 	java -jar "$JETTY_HOME/start.jar" --create-startd 		--add-to-start="$START_MODULES" ; 	groupadd -r jetty && useradd -r -g jetty jetty ; 	chown -R jetty:jetty "$JETTY_HOME" "$JETTY_BASE" "$TMPDIR" ; 	usermod -d $JETTY_BASE jetty ; 	rm -rf /tmp/hsperfdata_root ; 	rm -fr $JETTY_HOME/jetty.tar.gz* ; 	rm -fr /jetty-keys $GNUPGHOME ; 	rm -rf /tmp/hsperfdata_root ; 	java -jar "$JETTY_HOME/start.jar" --list-config ; # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+WORKDIR /var/lib/jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+COPY docker-entrypoint.sh generate-jetty-start.sh / # buildkit
+# Wed, 09 Dec 2026 23:11:05 GMT
+USER jetty
+# Wed, 09 Dec 2026 23:11:05 GMT
+EXPOSE map[8080/tcp:{}]
+# Wed, 09 Dec 2026 23:11:05 GMT
+ENTRYPOINT ["/docker-entrypoint.sh"]
+# Wed, 09 Dec 2026 23:11:05 GMT
+CMD ["java" "-jar" "/usr/local/jetty/start.jar"]
+```
+
+-	Layers:
+	-	`sha256:66ee6c7084f7a1fffd00f894334923e5e40214a277ce170fb875b73af8e17ee3`  
+		Last Modified: Fri, 04 Dec 2026 19:42:15 GMT  
+		Size: 53.5 MB (53486287 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dc25359efadc20a68b8ec462a9f34915c2c11994f09030b4367e95229d84c930`  
+		Last Modified: Wed, 09 Dec 2026 22:12:33 GMT  
+		Size: 187.5 MB (187535293 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7da57a75c88605bfb9bf1105006240014344fa3d562d2d8542e4e4f377766ab7`  
+		Last Modified: Wed, 09 Dec 2026 23:11:27 GMT  
+		Size: 78.5 MB (78517303 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25249ddcb087e221a59f6a6d635531adc2df7dfb6b20ab6cc01d383161534e0e`  
+		Last Modified: Wed, 09 Dec 2026 23:11:14 GMT  
+		Size: 1.8 KB (1845 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `jetty:12.1.16-jdk25-amazoncorretto` - unknown; unknown
+
+```console
+$ docker pull jetty@sha256:1d250d180806d2a0e2554d005db46953d655eaf675cb0a5c3d67ebc5735f9254
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **8.7 MB (8728101 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cbb7e6ba67d76e9daa150c9c3ae8afa745df29498a08d4d7603c536be651930e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:14d9bb18b06aa447eda57dd87df0a1d897611f83c0fd50801039e7aa35a642ac`  
+		Last Modified: Wed, 09 Dec 2026 23:11:25 GMT  
+		Size: 8.7 MB (8707222 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:859b6e9df5f651b84cb756156df15235ad978089d10de694278a3a78bccb3bd1`  
+		Last Modified: Wed, 09 Dec 2026 23:11:24 GMT  
 		Size: 20.9 KB (20879 bytes)  
 		MIME: application/vnd.in-toto+json
 
