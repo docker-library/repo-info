@@ -1,10 +1,10 @@
-# `redmine:7.0.4-alpine3.24`
+# `redmine:7.0.4-alpine3.25`
 
 ## Docker Metadata
 
-- Image ID: `sha256:bf6ae940fba7072b2a58ab3b7941e2ea1a4689da2aaeca7ff0e0e991c7d97030`
-- Created: `2026-12-04T01:22:21.602272985Z`
-- Virtual Size: ~ 509.89 Mb  
+- Image ID: `sha256:818220210c96d13ad13b32387ab1612e1b94350d3999cd93f14516f1ac4bcbfc`
+- Created: `2026-12-10T00:38:39.140782123Z`
+- Virtual Size: ~ 498.86 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
@@ -31,16 +31,16 @@
 ### `apk` package: `alpine-baselayout`
 
 ```console
-alpine-baselayout-3.7.2-r1 description:
+alpine-baselayout-3.8.0-r0 description:
 Alpine base dir structure and init scripts
 
-alpine-baselayout-3.7.2-r1 webpage:
+alpine-baselayout-3.8.0-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout
 
-alpine-baselayout-3.7.2-r1 installed size:
+alpine-baselayout-3.8.0-r0 installed size:
 6552 B
 
-alpine-baselayout-3.7.2-r1 license:
+alpine-baselayout-3.8.0-r0 license:
 GPL-2.0-only
 
 ```
@@ -48,16 +48,16 @@ GPL-2.0-only
 ### `apk` package: `alpine-baselayout-data`
 
 ```console
-alpine-baselayout-data-3.7.2-r1 description:
+alpine-baselayout-data-3.8.0-r0 description:
 Alpine base dir structure and init scripts
 
-alpine-baselayout-data-3.7.2-r1 webpage:
+alpine-baselayout-data-3.8.0-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout
 
-alpine-baselayout-data-3.7.2-r1 installed size:
+alpine-baselayout-data-3.8.0-r0 installed size:
 18 KiB
 
-alpine-baselayout-data-3.7.2-r1 license:
+alpine-baselayout-data-3.8.0-r0 license:
 GPL-2.0-only
 
 ```
@@ -82,16 +82,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.24.4-r0 description:
+alpine-release-3.25.0-r0 description:
 Alpine release data
 
-alpine-release-3.24.4-r0 webpage:
+alpine-release-3.25.0-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.24.4-r0 installed size:
+alpine-release-3.25.0-r0 installed size:
 343 B
 
-alpine-release-3.24.4-r0 license:
+alpine-release-3.25.0-r0 license:
 MIT
 
 ```
@@ -99,16 +99,16 @@ MIT
 ### `apk` package: `apk-tools`
 
 ```console
-apk-tools-3.0.9-r0 description:
+apk-tools-3.0.11-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-apk-tools-3.0.9-r0 webpage:
+apk-tools-3.0.11-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-apk-tools-3.0.9-r0 installed size:
+apk-tools-3.0.11-r0 installed size:
 112 KiB
 
-apk-tools-3.0.9-r0 license:
+apk-tools-3.0.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -133,16 +133,16 @@ Apache-2.0
 ### `apk` package: `apr-util`
 
 ```console
-apr-util-1.6.4-r0 description:
+apr-util-1.6.5-r0 description:
 The Apache Portable Runtime Utility Library
 
-apr-util-1.6.4-r0 webpage:
+apr-util-1.6.5-r0 webpage:
 https://apr.apache.org/
 
-apr-util-1.6.4-r0 installed size:
+apr-util-1.6.5-r0 installed size:
 180 KiB
 
-apr-util-1.6.4-r0 license:
+apr-util-1.6.5-r0 license:
 Apache-2.0
 
 ```
@@ -150,16 +150,16 @@ Apache-2.0
 ### `apk` package: `avahi-libs`
 
 ```console
-avahi-libs-0.9_rc4-r0 description:
+avahi-libs-0.9_rc5-r1 description:
 Libraries for avahi run-time use
 
-avahi-libs-0.9_rc4-r0 webpage:
+avahi-libs-0.9_rc5-r1 webpage:
 https://www.avahi.org/
 
-avahi-libs-0.9_rc4-r0 installed size:
+avahi-libs-0.9_rc5-r1 installed size:
 104 KiB
 
-avahi-libs-0.9_rc4-r0 license:
+avahi-libs-0.9_rc5-r1 license:
 LGPL-2.1-or-later
 
 ```
@@ -167,16 +167,16 @@ LGPL-2.1-or-later
 ### `apk` package: `bash`
 
 ```console
-bash-5.3.9-r1 description:
+bash-5.3.9-r2 description:
 The GNU Bourne Again shell
 
-bash-5.3.9-r1 webpage:
+bash-5.3.9-r2 webpage:
 https://www.gnu.org/software/bash/bash.html
 
-bash-5.3.9-r1 installed size:
+bash-5.3.9-r2 installed size:
 1344 KiB
 
-bash-5.3.9-r1 license:
+bash-5.3.9-r2 license:
 GPL-3.0-or-later
 
 ```
@@ -184,16 +184,16 @@ GPL-3.0-or-later
 ### `apk` package: `breezy`
 
 ```console
-breezy-3.3.15-r3 description:
+breezy-3.3.15-r4 description:
 Decentralized revision control system
 
-breezy-3.3.15-r3 webpage:
+breezy-3.3.15-r4 webpage:
 https://www.breezy-vcs.org/
 
-breezy-3.3.15-r3 installed size:
-9845 KiB
+breezy-3.3.15-r4 installed size:
+9878 KiB
 
-breezy-3.3.15-r3 license:
+breezy-3.3.15-r4 license:
 GPL-2.0-or-later
 
 ```
@@ -201,16 +201,16 @@ GPL-2.0-or-later
 ### `apk` package: `breezy-pyc`
 
 ```console
-breezy-pyc-3.3.15-r3 description:
+breezy-pyc-3.3.15-r4 description:
 Precompiled Python bytecode for breezy
 
-breezy-pyc-3.3.15-r3 webpage:
+breezy-pyc-3.3.15-r4 webpage:
 https://www.breezy-vcs.org/
 
-breezy-pyc-3.3.15-r3 installed size:
+breezy-pyc-3.3.15-r4 installed size:
 8131 KiB
 
-breezy-pyc-3.3.15-r3 license:
+breezy-pyc-3.3.15-r4 license:
 GPL-2.0-or-later
 
 ```
@@ -235,16 +235,16 @@ MIT
 ### `apk` package: `busybox`
 
 ```console
-busybox-1.37.0-r31 description:
+busybox-1.38.0-r9 description:
 Size optimized toolbox of many common UNIX utilities
 
-busybox-1.37.0-r31 webpage:
+busybox-1.38.0-r9 webpage:
 https://busybox.net/
 
-busybox-1.37.0-r31 installed size:
-794 KiB
+busybox-1.38.0-r9 installed size:
+802 KiB
 
-busybox-1.37.0-r31 license:
+busybox-1.38.0-r9 license:
 GPL-2.0-only
 
 ```
@@ -252,16 +252,16 @@ GPL-2.0-only
 ### `apk` package: `busybox-binsh`
 
 ```console
-busybox-binsh-1.37.0-r31 description:
+busybox-binsh-1.38.0-r9 description:
 busybox ash /bin/sh
 
-busybox-binsh-1.37.0-r31 webpage:
+busybox-binsh-1.38.0-r9 webpage:
 https://busybox.net/
 
-busybox-binsh-1.37.0-r31 installed size:
+busybox-binsh-1.38.0-r9 installed size:
 1 B
 
-busybox-binsh-1.37.0-r31 license:
+busybox-binsh-1.38.0-r9 license:
 GPL-2.0-only
 
 ```
@@ -320,16 +320,16 @@ MPL-2.0 AND MIT
 ### `apk` package: `cups-libs`
 
 ```console
-cups-libs-2.4.19-r1 description:
+cups-libs-2.4.20-r1 description:
 CUPS libraries
 
-cups-libs-2.4.19-r1 webpage:
+cups-libs-2.4.20-r1 webpage:
 https://github.com/OpenPrinting/cups/
 
-cups-libs-2.4.19-r1 installed size:
+cups-libs-2.4.20-r1 installed size:
 563 KiB
 
-cups-libs-2.4.19-r1 license:
+cups-libs-2.4.20-r1 license:
 Apache-2.0
 
 ```
@@ -337,16 +337,16 @@ Apache-2.0
 ### `apk` package: `dbus-libs`
 
 ```console
-dbus-libs-1.16.2-r2 description:
+dbus-libs-1.16.6-r0 description:
 D-BUS access libraries
 
-dbus-libs-1.16.2-r2 webpage:
+dbus-libs-1.16.6-r0 webpage:
 https://www.freedesktop.org/Software/dbus
 
-dbus-libs-1.16.2-r2 installed size:
+dbus-libs-1.16.6-r0 installed size:
 289 KiB
 
-dbus-libs-1.16.2-r2 license:
+dbus-libs-1.16.6-r0 license:
 AFL-2.1 OR GPL-2.0-or-later
 
 ```
@@ -371,16 +371,16 @@ GPL-2.0-or-later
 ### `apk` package: `findutils`
 
 ```console
-findutils-4.10.0-r1 description:
+findutils-4.11.0-r2 description:
 GNU utilities for finding files
 
-findutils-4.10.0-r1 webpage:
+findutils-4.11.0-r2 webpage:
 https://www.gnu.org/software/findutils/
 
-findutils-4.10.0-r1 installed size:
+findutils-4.11.0-r2 installed size:
 260 KiB
 
-findutils-4.10.0-r1 license:
+findutils-4.11.0-r2 license:
 GPL-3.0-or-later
 
 ```
@@ -388,16 +388,16 @@ GPL-3.0-or-later
 ### `apk` package: `fontconfig`
 
 ```console
-fontconfig-2.17.1-r1 description:
+fontconfig-2.18.4-r0 description:
 Library for configuring and customizing font access
 
-fontconfig-2.17.1-r1 webpage:
+fontconfig-2.18.4-r0 webpage:
 https://www.freedesktop.org/wiki/Software/fontconfig
 
-fontconfig-2.17.1-r1 installed size:
-518 KiB
+fontconfig-2.18.4-r0 installed size:
+690 KiB
 
-fontconfig-2.17.1-r1 license:
+fontconfig-2.18.4-r0 license:
 MIT
 
 ```
@@ -422,16 +422,16 @@ FTL OR GPL-2.0-or-later
 ### `apk` package: `fribidi`
 
 ```console
-fribidi-1.0.16-r3 description:
+fribidi-1.0.18-r1 description:
 Free Implementation of the Unicode Bidirectional Algorithm
 
-fribidi-1.0.16-r3 webpage:
+fribidi-1.0.18-r1 webpage:
 https://github.com/fribidi/fribidi
 
-fribidi-1.0.16-r3 installed size:
-144 KiB
+fribidi-1.0.18-r1 installed size:
+148 KiB
 
-fribidi-1.0.16-r3 license:
+fribidi-1.0.18-r1 license:
 LGPL-2.1-or-later
 
 ```
@@ -490,16 +490,16 @@ GPL-2.0-or-later
 ### `apk` package: `git`
 
 ```console
-git-2.54.1-r0 description:
+git-2.56.1-r0 description:
 Distributed version control system
 
-git-2.54.1-r0 webpage:
+git-2.56.1-r0 webpage:
 https://www.git-scm.com/
 
-git-2.54.1-r0 installed size:
-6867 KiB
+git-2.56.1-r0 installed size:
+7221 KiB
 
-git-2.54.1-r0 license:
+git-2.56.1-r0 license:
 GPL-2.0-only
 
 ```
@@ -507,16 +507,16 @@ GPL-2.0-only
 ### `apk` package: `git-init-template`
 
 ```console
-git-init-template-2.54.1-r0 description:
+git-init-template-2.56.1-r0 description:
 Git init template directory
 
-git-init-template-2.54.1-r0 webpage:
+git-init-template-2.56.1-r0 webpage:
 https://www.git-scm.com/
 
-git-init-template-2.54.1-r0 installed size:
+git-init-template-2.56.1-r0 installed size:
 21 KiB
 
-git-init-template-2.54.1-r0 license:
+git-init-template-2.56.1-r0 license:
 GPL-2.0-only
 
 ```
@@ -524,16 +524,16 @@ GPL-2.0-only
 ### `apk` package: `glib`
 
 ```console
-glib-2.88.4-r0 description:
+glib-2.90.2-r0 description:
 Low-level core library that forms the basis for projects such as GTK and GNOME
 
-glib-2.88.4-r0 webpage:
+glib-2.90.2-r0 webpage:
 https://developer.gnome.org/glib/
 
-glib-2.88.4-r0 installed size:
-5258 KiB
+glib-2.90.2-r0 installed size:
+5272 KiB
 
-glib-2.88.4-r0 license:
+glib-2.90.2-r0 license:
 LGPL-2.1-or-later
 
 ```
@@ -575,16 +575,16 @@ LGPL-2.1-or-later
 ### `apk` package: `graphite2`
 
 ```console
-graphite2-1.3.14-r6 description:
+graphite2-1.3.15-r0 description:
 reimplementation of the SIL Graphite text processing engine
 
-graphite2-1.3.14-r6 webpage:
+graphite2-1.3.15-r0 webpage:
 https://graphite.sil.org/
 
-graphite2-1.3.14-r6 installed size:
+graphite2-1.3.15-r0 installed size:
 117 KiB
 
-graphite2-1.3.14-r6 license:
+graphite2-1.3.15-r0 license:
 LGPL-2.1-or-later OR MPL-1.1
 
 ```
@@ -592,16 +592,16 @@ LGPL-2.1-or-later OR MPL-1.1
 ### `apk` package: `harfbuzz`
 
 ```console
-harfbuzz-13.2.1-r0 description:
+harfbuzz-15.1.0-r0 description:
 Text shaping library
 
-harfbuzz-13.2.1-r0 webpage:
+harfbuzz-15.1.0-r0 webpage:
 https://harfbuzz.github.io/
 
-harfbuzz-13.2.1-r0 installed size:
-1657 KiB
+harfbuzz-15.1.0-r0 installed size:
+2011 KiB
 
-harfbuzz-13.2.1-r0 license:
+harfbuzz-15.1.0-r0 license:
 MIT
 
 ```
@@ -609,16 +609,16 @@ MIT
 ### `apk` package: `imagemagick`
 
 ```console
-imagemagick-7.1.2.35-r0 description:
+imagemagick-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats
 
-imagemagick-7.1.2.35-r0 webpage:
+imagemagick-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-7.1.2.35-r0 installed size:
+imagemagick-7.1.2.36-r0 installed size:
 3777 KiB
 
-imagemagick-7.1.2.35-r0 license:
+imagemagick-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -626,16 +626,16 @@ ImageMagick
 ### `apk` package: `imagemagick-jp2`
 
 ```console
-imagemagick-jp2-7.1.2.35-r0 description:
+imagemagick-jp2-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (JPEG2000 support modules)
 
-imagemagick-jp2-7.1.2.35-r0 webpage:
+imagemagick-jp2-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-jp2-7.1.2.35-r0 installed size:
+imagemagick-jp2-7.1.2.36-r0 installed size:
 26 KiB
 
-imagemagick-jp2-7.1.2.35-r0 license:
+imagemagick-jp2-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -643,16 +643,16 @@ ImageMagick
 ### `apk` package: `imagemagick-jpeg`
 
 ```console
-imagemagick-jpeg-7.1.2.35-r0 description:
+imagemagick-jpeg-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (JPEG support modules)
 
-imagemagick-jpeg-7.1.2.35-r0 webpage:
+imagemagick-jpeg-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-jpeg-7.1.2.35-r0 installed size:
+imagemagick-jpeg-7.1.2.36-r0 installed size:
 62 KiB
 
-imagemagick-jpeg-7.1.2.35-r0 license:
+imagemagick-jpeg-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -660,16 +660,16 @@ ImageMagick
 ### `apk` package: `imagemagick-libs`
 
 ```console
-imagemagick-libs-7.1.2.35-r0 description:
+imagemagick-libs-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (libraries)
 
-imagemagick-libs-7.1.2.35-r0 webpage:
+imagemagick-libs-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-libs-7.1.2.35-r0 installed size:
-4321 KiB
+imagemagick-libs-7.1.2.36-r0 installed size:
+4325 KiB
 
-imagemagick-libs-7.1.2.35-r0 license:
+imagemagick-libs-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -677,16 +677,16 @@ ImageMagick
 ### `apk` package: `imagemagick-pdf`
 
 ```console
-imagemagick-pdf-7.1.2.35-r0 description:
+imagemagick-pdf-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (PDF support modules)
 
-imagemagick-pdf-7.1.2.35-r0 webpage:
+imagemagick-pdf-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-pdf-7.1.2.35-r0 installed size:
+imagemagick-pdf-7.1.2.36-r0 installed size:
 133 KiB
 
-imagemagick-pdf-7.1.2.35-r0 license:
+imagemagick-pdf-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -694,16 +694,16 @@ ImageMagick
 ### `apk` package: `imagemagick-tiff`
 
 ```console
-imagemagick-tiff-7.1.2.35-r0 description:
+imagemagick-tiff-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (TIFF support modules)
 
-imagemagick-tiff-7.1.2.35-r0 webpage:
+imagemagick-tiff-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-tiff-7.1.2.35-r0 installed size:
+imagemagick-tiff-7.1.2.36-r0 installed size:
 119 KiB
 
-imagemagick-tiff-7.1.2.35-r0 license:
+imagemagick-tiff-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -711,16 +711,16 @@ ImageMagick
 ### `apk` package: `imagemagick-webp`
 
 ```console
-imagemagick-webp-7.1.2.35-r0 description:
+imagemagick-webp-7.1.2.36-r0 description:
 Collection of tools and libraries for many image formats (WebP support modules)
 
-imagemagick-webp-7.1.2.35-r0 webpage:
+imagemagick-webp-7.1.2.36-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-webp-7.1.2.35-r0 installed size:
+imagemagick-webp-7.1.2.36-r0 installed size:
 30 KiB
 
-imagemagick-webp-7.1.2.35-r0 license:
+imagemagick-webp-7.1.2.36-r0 license:
 ImageMagick
 
 ```
@@ -745,16 +745,16 @@ AGPL-3.0-or-later
 ### `apk` package: `lcms2`
 
 ```console
-lcms2-2.19-r0 description:
+lcms2-2.19.1-r0 description:
 Color Management Engine
 
-lcms2-2.19-r0 webpage:
+lcms2-2.19.1-r0 webpage:
 https://www.littlecms.com
 
-lcms2-2.19-r0 installed size:
+lcms2-2.19.1-r0 installed size:
 332 KiB
 
-lcms2-2.19-r0 license:
+lcms2-2.19.1-r0 license:
 MIT
 
 ```
@@ -762,16 +762,16 @@ MIT
 ### `apk` package: `libapk`
 
 ```console
-libapk-3.0.9-r0 description:
+libapk-3.0.11-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-libapk-3.0.9-r0 webpage:
+libapk-3.0.11-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-libapk-3.0.9-r0 installed size:
-274 KiB
+libapk-3.0.11-r0 installed size:
+282 KiB
 
-libapk-3.0.9-r0 license:
+libapk-3.0.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -779,16 +779,16 @@ GPL-2.0-only
 ### `apk` package: `libblkid`
 
 ```console
-libblkid-2.42.3-r1 description:
+libblkid-2.42.4-r3 description:
 Block device identification library from util-linux
 
-libblkid-2.42.3-r1 webpage:
+libblkid-2.42.4-r3 webpage:
 https://git.kernel.org/cgit/utils/util-linux/util-linux.git
 
-libblkid-2.42.3-r1 installed size:
+libblkid-2.42.4-r3 installed size:
 198 KiB
 
-libblkid-2.42.3-r1 license:
+libblkid-2.42.4-r3 license:
 LGPL-2.1-or-later
 
 ```
@@ -864,16 +864,16 @@ curl
 ### `apk` package: `libeconf`
 
 ```console
-libeconf-0.8.3-r0 description:
+libeconf-0.8.8-r0 description:
 Enhanced Config File Parser
 
-libeconf-0.8.3-r0 webpage:
+libeconf-0.8.8-r0 webpage:
 https://github.com/openSUSE/libeconf
 
-libeconf-0.8.3-r0 installed size:
+libeconf-0.8.8-r0 installed size:
 64 KiB
 
-libeconf-0.8.3-r0 license:
+libeconf-0.8.8-r0 license:
 MIT
 
 ```
@@ -881,16 +881,16 @@ MIT
 ### `apk` package: `libedit`
 
 ```console
-libedit-20260508.3.1-r1 description:
+libedit-20260512.3.1-r0 description:
 BSD line editing library
 
-libedit-20260508.3.1-r1 webpage:
+libedit-20260512.3.1-r0 webpage:
 https://www.thrysoee.dk/editline
 
-libedit-20260508.3.1-r1 installed size:
+libedit-20260512.3.1-r0 installed size:
 173 KiB
 
-libedit-20260508.3.1-r1 license:
+libedit-20260512.3.1-r0 license:
 BSD-3-Clause
 
 ```
@@ -915,16 +915,16 @@ MIT
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.5.2-r1 description:
+libffi-3.8.2-r1 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.5.2-r1 webpage:
+libffi-3.8.2-r1 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.5.2-r1 installed size:
-38 KiB
+libffi-3.8.2-r1 installed size:
+42 KiB
 
-libffi-3.5.2-r1 license:
+libffi-3.8.2-r1 license:
 MIT
 
 ```
@@ -932,16 +932,16 @@ MIT
 ### `apk` package: `libgcc`
 
 ```console
-libgcc-15.2.0-r5 description:
+libgcc-15.2.0-r9 description:
 GNU C compiler runtime libraries
 
-libgcc-15.2.0-r5 webpage:
+libgcc-15.2.0-r9 webpage:
 https://gcc.gnu.org
 
-libgcc-15.2.0-r5 installed size:
+libgcc-15.2.0-r9 installed size:
 169 KiB
 
-libgcc-15.2.0-r5 license:
+libgcc-15.2.0-r9 license:
 GPL-2.0-or-later AND LGPL-2.1-or-later
 
 ```
@@ -949,16 +949,16 @@ GPL-2.0-or-later AND LGPL-2.1-or-later
 ### `apk` package: `libgomp`
 
 ```console
-libgomp-15.2.0-r5 description:
+libgomp-15.2.0-r9 description:
 GCC shared-memory parallel programming API library
 
-libgomp-15.2.0-r5 webpage:
+libgomp-15.2.0-r9 webpage:
 https://gcc.gnu.org
 
-libgomp-15.2.0-r5 installed size:
+libgomp-15.2.0-r9 installed size:
 330 KiB
 
-libgomp-15.2.0-r5 license:
+libgomp-15.2.0-r9 license:
 GPL-2.0-or-later AND LGPL-2.1-or-later
 
 ```
@@ -1034,16 +1034,16 @@ BSD-3-Clause AND IJG AND Zlib
 ### `apk` package: `libltdl`
 
 ```console
-libltdl-2.6.0-r1 description:
+libltdl-2.6.2-r1 description:
 Runtime libraries for GNU Libtool Dynamic Module Loader
 
-libltdl-2.6.0-r1 webpage:
+libltdl-2.6.2-r1 webpage:
 https://www.gnu.org/software/libtool/
 
-libltdl-2.6.0-r1 installed size:
+libltdl-2.6.2-r1 installed size:
 37 KiB
 
-libltdl-2.6.0-r1 license:
+libltdl-2.6.2-r1 license:
 LGPL-2.0-or-later AND GPL-2.0-or-later
 
 ```
@@ -1051,16 +1051,16 @@ LGPL-2.0-or-later AND GPL-2.0-or-later
 ### `apk` package: `libmd`
 
 ```console
-libmd-1.2.0-r0 description:
+libmd-1.3.0-r0 description:
 Message Digest functions from BSD systems
 
-libmd-1.2.0-r0 webpage:
+libmd-1.3.0-r0 webpage:
 https://www.hadrons.org/software/libmd/
 
-libmd-1.2.0-r0 installed size:
+libmd-1.3.0-r0 installed size:
 61 KiB
 
-libmd-1.2.0-r0 license:
+libmd-1.3.0-r0 license:
 BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain
 
 ```
@@ -1068,16 +1068,16 @@ BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain
 ### `apk` package: `libmount`
 
 ```console
-libmount-2.42.3-r1 description:
+libmount-2.42.4-r3 description:
 Block device identification library from util-linux
 
-libmount-2.42.3-r1 webpage:
+libmount-2.42.4-r3 webpage:
 https://git.kernel.org/cgit/utils/util-linux/util-linux.git
 
-libmount-2.42.3-r1 installed size:
-286 KiB
+libmount-2.42.4-r3 installed size:
+290 KiB
 
-libmount-2.42.3-r1 license:
+libmount-2.42.4-r3 license:
 LGPL-2.1-or-later
 
 ```
@@ -1085,16 +1085,16 @@ LGPL-2.1-or-later
 ### `apk` package: `libncursesw`
 
 ```console
-libncursesw-6.6_p20260516-r0 description:
+libncursesw-6.6_p20261114-r0 description:
 Console display library (libncursesw)
 
-libncursesw-6.6_p20260516-r0 webpage:
+libncursesw-6.6_p20261114-r0 webpage:
 https://invisible-island.net/ncurses/
 
-libncursesw-6.6_p20260516-r0 installed size:
-334 KiB
+libncursesw-6.6_p20261114-r0 installed size:
+338 KiB
 
-libncursesw-6.6_p20260516-r0 license:
+libncursesw-6.6_p20261114-r0 license:
 X11
 
 ```
@@ -1102,16 +1102,16 @@ X11
 ### `apk` package: `libpanelw`
 
 ```console
-libpanelw-6.6_p20260516-r0 description:
+libpanelw-6.6_p20261114-r0 description:
 Console display library (libpanelw)
 
-libpanelw-6.6_p20260516-r0 webpage:
+libpanelw-6.6_p20261114-r0 webpage:
 https://invisible-island.net/ncurses/
 
-libpanelw-6.6_p20260516-r0 installed size:
+libpanelw-6.6_p20261114-r0 installed size:
 17 KiB
 
-libpanelw-6.6_p20260516-r0 license:
+libpanelw-6.6_p20261114-r0 license:
 X11
 
 ```
@@ -1238,16 +1238,16 @@ Apache-2.0
 ### `apk` package: `libstdc++`
 
 ```console
-libstdc++-15.2.0-r5 description:
+libstdc++-15.2.0-r9 description:
 GNU C++ standard runtime library
 
-libstdc++-15.2.0-r5 webpage:
+libstdc++-15.2.0-r9 webpage:
 https://gcc.gnu.org
 
-libstdc++-15.2.0-r5 installed size:
+libstdc++-15.2.0-r9 installed size:
 2738 KiB
 
-libstdc++-15.2.0-r5 license:
+libstdc++-15.2.0-r9 license:
 GPL-2.0-or-later AND LGPL-2.1-or-later
 
 ```
@@ -1289,16 +1289,16 @@ GPL-2.0-or-later OR LGPL-3.0-or-later
 ### `apk` package: `libuuid`
 
 ```console
-libuuid-2.42.3-r1 description:
+libuuid-2.42.4-r3 description:
 DCE compatible Universally Unique Identifier library
 
-libuuid-2.42.3-r1 webpage:
+libuuid-2.42.4-r3 webpage:
 https://git.kernel.org/cgit/utils/util-linux/util-linux.git
 
-libuuid-2.42.3-r1 installed size:
+libuuid-2.42.4-r3 installed size:
 29 KiB
 
-libuuid-2.42.3-r1 license:
+libuuid-2.42.4-r3 license:
 BSD-3-Clause
 
 ```
@@ -1493,16 +1493,16 @@ BSD-2-Clause AND GPL-2.0-or-later
 ### `apk` package: `mariadb-connector-c`
 
 ```console
-mariadb-connector-c-3.4.6-r0 description:
+mariadb-connector-c-3.4.9-r0 description:
 The MariaDB Native Client library (C driver)
 
-mariadb-connector-c-3.4.6-r0 webpage:
+mariadb-connector-c-3.4.9-r0 webpage:
 https://mariadb.org/
 
-mariadb-connector-c-3.4.6-r0 installed size:
-403 KiB
+mariadb-connector-c-3.4.9-r0 installed size:
+399 KiB
 
-mariadb-connector-c-3.4.6-r0 license:
+mariadb-connector-c-3.4.9-r0 license:
 LGPL-2.1-or-later
 
 ```
@@ -1510,16 +1510,16 @@ LGPL-2.1-or-later
 ### `apk` package: `mercurial`
 
 ```console
-mercurial-7.2.4-r0 description:
+mercurial-7.2.6-r0 description:
 Scalable distributed SCM tool
 
-mercurial-7.2.4-r0 webpage:
+mercurial-7.2.6-r0 webpage:
 https://www.mercurial-scm.org/
 
-mercurial-7.2.4-r0 installed size:
+mercurial-7.2.6-r0 installed size:
 10 MiB
 
-mercurial-7.2.4-r0 license:
+mercurial-7.2.6-r0 license:
 GPL-2.0-or-later
 
 ```
@@ -1527,16 +1527,16 @@ GPL-2.0-or-later
 ### `apk` package: `mercurial-pyc`
 
 ```console
-mercurial-pyc-7.2.4-r0 description:
+mercurial-pyc-7.2.6-r0 description:
 Precompiled Python bytecode for mercurial
 
-mercurial-pyc-7.2.4-r0 webpage:
+mercurial-pyc-7.2.6-r0 webpage:
 https://www.mercurial-scm.org/
 
-mercurial-pyc-7.2.4-r0 installed size:
+mercurial-pyc-7.2.6-r0 installed size:
 10 MiB
 
-mercurial-pyc-7.2.4-r0 license:
+mercurial-pyc-7.2.6-r0 license:
 GPL-2.0-or-later
 
 ```
@@ -1561,16 +1561,16 @@ BSD-2-Clause
 ### `apk` package: `musl`
 
 ```console
-musl-1.2.6-r3 description:
+musl-1.2.6-r7 description:
 the musl c library (libc) implementation
 
-musl-1.2.6-r3 webpage:
+musl-1.2.6-r7 webpage:
 https://musl.libc.org/
 
-musl-1.2.6-r3 installed size:
+musl-1.2.6-r7 installed size:
 654 KiB
 
-musl-1.2.6-r3 license:
+musl-1.2.6-r7 license:
 MIT
 
 ```
@@ -1578,16 +1578,16 @@ MIT
 ### `apk` package: `musl-utils`
 
 ```console
-musl-utils-1.2.6-r3 description:
+musl-utils-1.2.6-r7 description:
 the musl c library (libc) implementation
 
-musl-utils-1.2.6-r3 webpage:
+musl-utils-1.2.6-r7 webpage:
 https://musl.libc.org/
 
-musl-utils-1.2.6-r3 installed size:
+musl-utils-1.2.6-r7 installed size:
 54 KiB
 
-musl-utils-1.2.6-r3 license:
+musl-utils-1.2.6-r7 license:
 MIT AND BSD-2-Clause AND GPL-2.0-or-later
 
 ```
@@ -1595,16 +1595,16 @@ MIT AND BSD-2-Clause AND GPL-2.0-or-later
 ### `apk` package: `ncurses-terminfo-base`
 
 ```console
-ncurses-terminfo-base-6.6_p20260516-r0 description:
+ncurses-terminfo-base-6.6_p20261114-r0 description:
 Descriptions of common terminals
 
-ncurses-terminfo-base-6.6_p20260516-r0 webpage:
+ncurses-terminfo-base-6.6_p20261114-r0 webpage:
 https://invisible-island.net/ncurses/
 
-ncurses-terminfo-base-6.6_p20260516-r0 installed size:
-100 KiB
+ncurses-terminfo-base-6.6_p20261114-r0 installed size:
+103 KiB
 
-ncurses-terminfo-base-6.6_p20260516-r0 license:
+ncurses-terminfo-base-6.6_p20261114-r0 license:
 X11
 
 ```
@@ -1629,16 +1629,16 @@ GPL-2.0-or-later OR LGPL-3.0-or-later
 ### `apk` package: `nghttp2-libs`
 
 ```console
-nghttp2-libs-1.70.0-r0 description:
+nghttp2-libs-1.71.0-r0 description:
 HTTP/2 C client, server and proxy (libraries)
 
-nghttp2-libs-1.70.0-r0 webpage:
+nghttp2-libs-1.71.0-r0 webpage:
 https://nghttp2.org
 
-nghttp2-libs-1.70.0-r0 installed size:
-129 KiB
+nghttp2-libs-1.71.0-r0 installed size:
+133 KiB
 
-nghttp2-libs-1.70.0-r0 license:
+nghttp2-libs-1.71.0-r0 license:
 MIT
 
 ```
@@ -1663,16 +1663,16 @@ BSD-2-Clause
 ### `apk` package: `openssh-client-common`
 
 ```console
-openssh-client-common-10.3_p1-r2 description:
+openssh-client-common-10.6_p2-r0 description:
 OpenBSD's SSH client common files
 
-openssh-client-common-10.3_p1-r2 webpage:
+openssh-client-common-10.6_p2-r0 webpage:
 https://www.openssh.com/portable.html
 
-openssh-client-common-10.3_p1-r2 installed size:
-2226 KiB
+openssh-client-common-10.6_p2-r0 installed size:
+2451 KiB
 
-openssh-client-common-10.3_p1-r2 license:
+openssh-client-common-10.6_p2-r0 license:
 SSH-OpenSSH
 
 ```
@@ -1680,16 +1680,16 @@ SSH-OpenSSH
 ### `apk` package: `openssh-client-default`
 
 ```console
-openssh-client-default-10.3_p1-r2 description:
+openssh-client-default-10.6_p2-r0 description:
 OpenBSD's SSH client
 
-openssh-client-default-10.3_p1-r2 webpage:
+openssh-client-default-10.6_p2-r0 webpage:
 https://www.openssh.com/portable.html
 
-openssh-client-default-10.3_p1-r2 installed size:
-722 KiB
+openssh-client-default-10.6_p2-r0 installed size:
+782 KiB
 
-openssh-client-default-10.3_p1-r2 license:
+openssh-client-default-10.6_p2-r0 license:
 SSH-OpenSSH
 
 ```
@@ -1697,16 +1697,16 @@ SSH-OpenSSH
 ### `apk` package: `openssh-keygen`
 
 ```console
-openssh-keygen-10.3_p1-r2 description:
+openssh-keygen-10.6_p2-r0 description:
 ssh helper program for generating keys
 
-openssh-keygen-10.3_p1-r2 webpage:
+openssh-keygen-10.6_p2-r0 webpage:
 https://www.openssh.com/portable.html
 
-openssh-keygen-10.3_p1-r2 installed size:
-358 KiB
+openssh-keygen-10.6_p2-r0 installed size:
+442 KiB
 
-openssh-keygen-10.3_p1-r2 license:
+openssh-keygen-10.6_p2-r0 license:
 SSH-OpenSSH
 
 ```
@@ -1714,16 +1714,16 @@ SSH-OpenSSH
 ### `apk` package: `p11-kit`
 
 ```console
-p11-kit-0.26.2-r0 description:
+p11-kit-0.26.2-r1 description:
 Library for loading and sharing PKCS#11 modules
 
-p11-kit-0.26.2-r0 webpage:
+p11-kit-0.26.2-r1 webpage:
 https://p11-glue.freedesktop.org/
 
-p11-kit-0.26.2-r0 installed size:
+p11-kit-0.26.2-r1 installed size:
 1549 KiB
 
-p11-kit-0.26.2-r0 license:
+p11-kit-0.26.2-r1 license:
 BSD-3-Clause
 
 ```
@@ -1748,16 +1748,16 @@ BSD-3-Clause
 ### `apk` package: `py3-certifi`
 
 ```console
-py3-certifi-2026.10.23-r0 description:
+py3-certifi-2026.11.20-r0 description:
 Python3 package for providing Mozilla's CA Bundle
 
-py3-certifi-2026.10.23-r0 webpage:
+py3-certifi-2026.11.20-r0 webpage:
 https://pypi.org/project/certifi
 
-py3-certifi-2026.10.23-r0 installed size:
+py3-certifi-2026.11.20-r0 installed size:
 8838 B
 
-py3-certifi-2026.10.23-r0 license:
+py3-certifi-2026.11.20-r0 license:
 MPL-2.0
 
 ```
@@ -1765,16 +1765,16 @@ MPL-2.0
 ### `apk` package: `py3-certifi-pyc`
 
 ```console
-py3-certifi-pyc-2026.10.23-r0 description:
+py3-certifi-pyc-2026.11.20-r0 description:
 Precompiled Python bytecode for py3-certifi
 
-py3-certifi-pyc-2026.10.23-r0 webpage:
+py3-certifi-pyc-2026.11.20-r0 webpage:
 https://pypi.org/project/certifi
 
-py3-certifi-pyc-2026.10.23-r0 installed size:
+py3-certifi-pyc-2026.11.20-r0 installed size:
 6090 B
 
-py3-certifi-pyc-2026.10.23-r0 license:
+py3-certifi-pyc-2026.11.20-r0 license:
 MPL-2.0
 
 ```
@@ -1816,16 +1816,16 @@ BSD-3-Clause
 ### `apk` package: `py3-dulwich`
 
 ```console
-py3-dulwich-1.1.0-r0 description:
+py3-dulwich-1.2.15-r0 description:
 Python implementation of the Git file formats and protocols
 
-py3-dulwich-1.1.0-r0 webpage:
+py3-dulwich-1.2.15-r0 webpage:
 https://www.dulwich.io/
 
-py3-dulwich-1.1.0-r0 installed size:
-3708 KiB
+py3-dulwich-1.2.15-r0 installed size:
+2928 KiB
 
-py3-dulwich-1.1.0-r0 license:
+py3-dulwich-1.2.15-r0 license:
 GPL-2.0-or-later OR Apache-2.0
 
 ```
@@ -1833,16 +1833,16 @@ GPL-2.0-or-later OR Apache-2.0
 ### `apk` package: `py3-dulwich-pyc`
 
 ```console
-py3-dulwich-pyc-1.1.0-r0 description:
+py3-dulwich-pyc-1.2.15-r0 description:
 Precompiled Python bytecode for py3-dulwich
 
-py3-dulwich-pyc-1.1.0-r0 webpage:
+py3-dulwich-pyc-1.2.15-r0 webpage:
 https://www.dulwich.io/
 
-py3-dulwich-pyc-1.1.0-r0 installed size:
-3445 KiB
+py3-dulwich-pyc-1.2.15-r0 installed size:
+3680 KiB
 
-py3-dulwich-pyc-1.1.0-r0 license:
+py3-dulwich-pyc-1.2.15-r0 license:
 GPL-2.0-or-later OR Apache-2.0
 
 ```
@@ -1884,16 +1884,16 @@ Apache-2.0
 ### `apk` package: `py3-patiencediff`
 
 ```console
-py3-patiencediff-0.2.18-r2 description:
+py3-patiencediff-0.2.18-r3 description:
 Patiencediff Python and Rust implementations
 
-py3-patiencediff-0.2.18-r2 webpage:
+py3-patiencediff-0.2.18-r3 webpage:
 https://www.breezy-vcs.org/
 
-py3-patiencediff-0.2.18-r2 installed size:
-441 KiB
+py3-patiencediff-0.2.18-r3 installed size:
+67 KiB
 
-py3-patiencediff-0.2.18-r2 license:
+py3-patiencediff-0.2.18-r3 license:
 GPL-2.0-or-later
 
 ```
@@ -1901,16 +1901,16 @@ GPL-2.0-or-later
 ### `apk` package: `py3-patiencediff-pyc`
 
 ```console
-py3-patiencediff-pyc-0.2.18-r2 description:
+py3-patiencediff-pyc-0.2.18-r3 description:
 Precompiled Python bytecode for py3-patiencediff
 
-py3-patiencediff-pyc-0.2.18-r2 webpage:
+py3-patiencediff-pyc-0.2.18-r3 webpage:
 https://www.breezy-vcs.org/
 
-py3-patiencediff-pyc-0.2.18-r2 installed size:
+py3-patiencediff-pyc-0.2.18-r3 installed size:
 48 KiB
 
-py3-patiencediff-pyc-0.2.18-r2 license:
+py3-patiencediff-pyc-0.2.18-r3 license:
 GPL-2.0-or-later
 
 ```
@@ -1918,16 +1918,16 @@ GPL-2.0-or-later
 ### `apk` package: `py3-urllib3`
 
 ```console
-py3-urllib3-2.7.0-r0 description:
+py3-urllib3-2.8.0-r0 description:
 HTTP library with thread-safe connection pooling, file post, and more
 
-py3-urllib3-2.7.0-r0 webpage:
+py3-urllib3-2.8.0-r0 webpage:
 https://urllib3.readthedocs.io/
 
-py3-urllib3-2.7.0-r0 installed size:
-422 KiB
+py3-urllib3-2.8.0-r0 installed size:
+440 KiB
 
-py3-urllib3-2.7.0-r0 license:
+py3-urllib3-2.8.0-r0 license:
 MIT
 
 ```
@@ -1935,16 +1935,16 @@ MIT
 ### `apk` package: `py3-urllib3-pyc`
 
 ```console
-py3-urllib3-pyc-2.7.0-r0 description:
+py3-urllib3-pyc-2.8.0-r0 description:
 Precompiled Python bytecode for py3-urllib3
 
-py3-urllib3-pyc-2.7.0-r0 webpage:
+py3-urllib3-pyc-2.8.0-r0 webpage:
 https://urllib3.readthedocs.io/
 
-py3-urllib3-pyc-2.7.0-r0 installed size:
-523 KiB
+py3-urllib3-pyc-2.8.0-r0 installed size:
+538 KiB
 
-py3-urllib3-pyc-2.7.0-r0 license:
+py3-urllib3-pyc-2.8.0-r0 license:
 MIT
 
 ```
@@ -1952,16 +1952,16 @@ MIT
 ### `apk` package: `py3-yaml`
 
 ```console
-py3-yaml-6.0.3-r2 description:
+py3-yaml-6.0.4-r0 description:
 Python3 bindings for YAML
 
-py3-yaml-6.0.3-r2 webpage:
+py3-yaml-6.0.4-r0 webpage:
 https://pyyaml.org/
 
-py3-yaml-6.0.3-r2 installed size:
-397 KiB
+py3-yaml-6.0.4-r0 installed size:
+406 KiB
 
-py3-yaml-6.0.3-r2 license:
+py3-yaml-6.0.4-r0 license:
 MIT
 
 ```
@@ -1969,16 +1969,16 @@ MIT
 ### `apk` package: `py3-yaml-pyc`
 
 ```console
-py3-yaml-pyc-6.0.3-r2 description:
+py3-yaml-pyc-6.0.4-r0 description:
 Precompiled Python bytecode for py3-yaml
 
-py3-yaml-pyc-6.0.3-r2 webpage:
+py3-yaml-pyc-6.0.4-r0 webpage:
 https://pyyaml.org/
 
-py3-yaml-pyc-6.0.3-r2 installed size:
+py3-yaml-pyc-6.0.4-r0 installed size:
 255 KiB
 
-py3-yaml-pyc-6.0.3-r2 license:
+py3-yaml-pyc-6.0.4-r0 license:
 MIT
 
 ```
@@ -1986,16 +1986,16 @@ MIT
 ### `apk` package: `pyc`
 
 ```console
-pyc-3.14.10-r2 description:
+pyc-3.14.11-r0 description:
 Meta package for pulling in all -pyc packages
 
-pyc-3.14.10-r2 webpage:
+pyc-3.14.11-r0 webpage:
 https://www.python.org/
 
-pyc-3.14.10-r2 installed size:
+pyc-3.14.11-r0 installed size:
 0 B
 
-pyc-3.14.10-r2 license:
+pyc-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2003,33 +2003,16 @@ PSF-2.0
 ### `apk` package: `python3`
 
 ```console
-python3-3.14.10-r2 description:
+python3-3.14.11-r0 description:
 High-level scripting language
 
-python3-3.14.10-r2 webpage:
+python3-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-3.14.10-r2 installed size:
+python3-3.14.11-r0 installed size:
 22 MiB
 
-python3-3.14.10-r2 license:
-PSF-2.0
-
-```
-
-### `apk` package: `python3-ndbm`
-
-```console
-python3-ndbm-3.14.10-r3 description:
-Python stdlib extension module _dbm (dbm.ndbm)
-
-python3-ndbm-3.14.10-r3 webpage:
-https://www.python.org/
-
-python3-ndbm-3.14.10-r3 installed size:
-18 KiB
-
-python3-ndbm-3.14.10-r3 license:
+python3-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2037,16 +2020,16 @@ PSF-2.0
 ### `apk` package: `python3-pyc`
 
 ```console
-python3-pyc-3.14.10-r2 description:
+python3-pyc-3.14.11-r0 description:
 High-level scripting language (install .pyc cache files)
 
-python3-pyc-3.14.10-r2 webpage:
+python3-pyc-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-pyc-3.14.10-r2 installed size:
+python3-pyc-3.14.11-r0 installed size:
 0 B
 
-python3-pyc-3.14.10-r2 license:
+python3-pyc-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2054,16 +2037,16 @@ PSF-2.0
 ### `apk` package: `python3-pycache-pyc0`
 
 ```console
-python3-pycache-pyc0-3.14.10-r2 description:
+python3-pycache-pyc0-3.14.11-r0 description:
 High-level scripting language (.pyc pycache files)
 
-python3-pycache-pyc0-3.14.10-r2 webpage:
+python3-pycache-pyc0-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-pycache-pyc0-3.14.10-r2 installed size:
+python3-pycache-pyc0-3.14.11-r0 installed size:
 11 MiB
 
-python3-pycache-pyc0-3.14.10-r2 license:
+python3-pycache-pyc0-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2088,16 +2071,16 @@ GPL-3.0-or-later
 ### `apk` package: `scanelf`
 
 ```console
-scanelf-1.3.9-r1 description:
+scanelf-1.3.11-r0 description:
 Scan ELF binaries for stuff
 
-scanelf-1.3.9-r1 webpage:
+scanelf-1.3.11-r0 webpage:
 https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities
 
-scanelf-1.3.9-r1 installed size:
+scanelf-1.3.11-r0 installed size:
 65 KiB
 
-scanelf-1.3.9-r1 license:
+scanelf-1.3.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -2122,16 +2105,16 @@ Apache-2.0
 ### `apk` package: `sqlite-libs`
 
 ```console
-sqlite-libs-3.53.4-r0 description:
+sqlite-libs-3.54.1-r0 description:
 C library that implements an SQL database engine (libraries)
 
-sqlite-libs-3.53.4-r0 webpage:
+sqlite-libs-3.54.1-r0 webpage:
 https://www.sqlite.org/
 
-sqlite-libs-3.53.4-r0 installed size:
-1602 KiB
+sqlite-libs-3.54.1-r0 installed size:
+1625 KiB
 
-sqlite-libs-3.53.4-r0 license:
+sqlite-libs-3.54.1-r0 license:
 blessing
 
 ```
@@ -2139,16 +2122,16 @@ blessing
 ### `apk` package: `ssl_client`
 
 ```console
-ssl_client-1.37.0-r31 description:
+ssl_client-1.38.0-r9 description:
 External ssl_client for busybox wget
 
-ssl_client-1.37.0-r31 webpage:
+ssl_client-1.38.0-r9 webpage:
 https://busybox.net/
 
-ssl_client-1.37.0-r31 installed size:
+ssl_client-1.38.0-r9 installed size:
 14 KiB
 
-ssl_client-1.37.0-r31 license:
+ssl_client-1.38.0-r9 license:
 GPL-2.0-only
 
 ```
@@ -2156,16 +2139,16 @@ GPL-2.0-only
 ### `apk` package: `subversion`
 
 ```console
-subversion-1.14.5-r1 description:
+subversion-1.14.5-r2 description:
 Replacement for CVS, another versioning system (svn)
 
-subversion-1.14.5-r1 webpage:
+subversion-1.14.5-r2 webpage:
 https://subversion.apache.org/
 
-subversion-1.14.5-r1 installed size:
+subversion-1.14.5-r2 installed size:
 941 KiB
 
-subversion-1.14.5-r1 license:
+subversion-1.14.5-r2 license:
 Apache-2.0 AND BSD-2-Clause
 
 ```
@@ -2173,16 +2156,16 @@ Apache-2.0 AND BSD-2-Clause
 ### `apk` package: `subversion-libs`
 
 ```console
-subversion-libs-1.14.5-r1 description:
+subversion-libs-1.14.5-r2 description:
 Replacement for CVS, another versioning system (svn) (libraries)
 
-subversion-libs-1.14.5-r1 webpage:
+subversion-libs-1.14.5-r2 webpage:
 https://subversion.apache.org/
 
-subversion-libs-1.14.5-r1 installed size:
+subversion-libs-1.14.5-r2 installed size:
 3467 KiB
 
-subversion-libs-1.14.5-r1 license:
+subversion-libs-1.14.5-r2 license:
 Apache-2.0 AND BSD-2-Clause
 
 ```
@@ -2258,16 +2241,16 @@ GPL-3.0-or-later WITH OpenSSL-Exception
 ### `apk` package: `xz-libs`
 
 ```console
-xz-libs-5.8.4-r0 description:
+xz-libs-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files (libraries)
 
-xz-libs-5.8.4-r0 webpage:
+xz-libs-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-libs-5.8.4-r0 installed size:
-221 KiB
+xz-libs-5.8.5-r0 installed size:
+229 KiB
 
-xz-libs-5.8.4-r0 license:
+xz-libs-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```
@@ -2275,16 +2258,16 @@ GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 ### `apk` package: `yaml`
 
 ```console
-yaml-0.2.5-r2 description:
+yaml-0.2.7-r0 description:
 YAML 1.1 parser and emitter written in C
 
-yaml-0.2.5-r2 webpage:
+yaml-0.2.7-r0 webpage:
 https://pyyaml.org/wiki/LibYAML
 
-yaml-0.2.5-r2 installed size:
+yaml-0.2.7-r0 installed size:
 105 KiB
 
-yaml-0.2.5-r2 license:
+yaml-0.2.7-r0 license:
 MIT
 
 ```
@@ -2316,7 +2299,7 @@ zstd-libs-1.6.0-r1 webpage:
 https://facebook.github.io/zstd/
 
 zstd-libs-1.6.0-r1 installed size:
-649 KiB
+645 KiB
 
 zstd-libs-1.6.0-r1 license:
 BSD-3-Clause OR GPL-2.0-or-later
