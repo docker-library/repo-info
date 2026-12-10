@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:4ea77c7055dec6a632156aa2cd9f1abaaedeba5f812f104f4e9e1ac37363469b`
-- Created: `2026-11-18T21:31:26.088934437Z`
-- Virtual Size: ~ 304.1 Mb  
+- Image ID: `sha256:f2cd28f6138871cb7480827add02afc9ef5e34697289a799fbd18e5b17fab309`
+- Created: `2026-12-08T01:21:55.002362515Z`
+- Virtual Size: ~ 322.5 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -16,7 +16,7 @@
   - `PG_MAJOR=18`
   - `PG_VERSION=18.7`
   - `PG_SHA256=441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd`
-  - `DOCKER_PG_LLVM_DEPS=llvm21-dev 		clang21`
+  - `DOCKER_PG_LLVM_DEPS=llvm22-dev 		clang22`
   - `PGDATA=/var/lib/postgresql/18/docker`
 
 ## `apk` (`.apk`-based packages)
@@ -347,16 +347,16 @@ GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r0 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r0 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r0 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r0 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -398,16 +398,16 @@ BSD-3-Clause
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.5.2-r1 description:
+libffi-3.8.2-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.5.2-r1 webpage:
+libffi-3.8.2-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.5.2-r1 installed size:
-38 KiB
+libffi-3.8.2-r0 installed size:
+42 KiB
 
-libffi-3.5.2-r1 license:
+libffi-3.8.2-r0 license:
 MIT
 
 ```
@@ -517,16 +517,16 @@ BSD-3-Clause-Attribution AND BSD-4-Clause
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r0 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r0 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r0 installed size:
-823 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r0 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -619,16 +619,16 @@ MIT
 ### `apk` package: `libxml2`
 
 ```console
-libxml2-2.13.9-r2 description:
+libxml2-2.13.9-r5 description:
 XML parsing library, version 2
 
-libxml2-2.13.9-r2 webpage:
+libxml2-2.13.9-r5 webpage:
 https://gitlab.gnome.org/GNOME/libxml2
 
-libxml2-2.13.9-r2 installed size:
-1046 KiB
+libxml2-2.13.9-r5 installed size:
+1050 KiB
 
-libxml2-2.13.9-r2 license:
+libxml2-2.13.9-r5 license:
 MIT
 
 ```
@@ -650,19 +650,19 @@ X11
 
 ```
 
-### `apk` package: `llvm21-libs`
+### `apk` package: `llvm22-libs`
 
 ```console
-llvm21-libs-21.1.8-r1 description:
-LLVM 21 runtime library
+llvm22-libs-22.1.3-r1 description:
+LLVM 22 runtime library
 
-llvm21-libs-21.1.8-r1 webpage:
+llvm22-libs-22.1.3-r1 webpage:
 https://llvm.org/
 
-llvm21-libs-21.1.8-r1 installed size:
-170 MiB
+llvm22-libs-22.1.3-r1 installed size:
+182 MiB
 
-llvm21-libs-21.1.8-r1 license:
+llvm22-libs-22.1.3-r1 license:
 Apache-2.0
 
 ```
@@ -840,16 +840,16 @@ Public-Domain
 ### `apk` package: `xz-libs`
 
 ```console
-xz-libs-5.8.4-r0 description:
+xz-libs-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files (libraries)
 
-xz-libs-5.8.4-r0 webpage:
+xz-libs-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-libs-5.8.4-r0 installed size:
-221 KiB
+xz-libs-5.8.5-r0 installed size:
+229 KiB
 
-xz-libs-5.8.4-r0 license:
+xz-libs-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```
@@ -874,16 +874,16 @@ Zlib
 ### `apk` package: `zstd`
 
 ```console
-zstd-1.5.7-r2 description:
+zstd-1.6.0-r1 description:
 Zstandard - Fast real-time compression algorithm
 
-zstd-1.5.7-r2 webpage:
+zstd-1.6.0-r1 webpage:
 https://facebook.github.io/zstd/
 
-zstd-1.5.7-r2 installed size:
-279 KiB
+zstd-1.6.0-r1 installed size:
+287 KiB
 
-zstd-1.5.7-r2 license:
+zstd-1.6.0-r1 license:
 BSD-3-Clause OR GPL-2.0-or-later
 
 ```
@@ -891,16 +891,16 @@ BSD-3-Clause OR GPL-2.0-or-later
 ### `apk` package: `zstd-libs`
 
 ```console
-zstd-libs-1.5.7-r2 description:
+zstd-libs-1.6.0-r1 description:
 Zstandard - Fast real-time compression algorithm (libraries)
 
-zstd-libs-1.5.7-r2 webpage:
+zstd-libs-1.6.0-r1 webpage:
 https://facebook.github.io/zstd/
 
-zstd-libs-1.5.7-r2 installed size:
-697 KiB
+zstd-libs-1.6.0-r1 installed size:
+649 KiB
 
-zstd-libs-1.5.7-r2 license:
+zstd-libs-1.6.0-r1 license:
 BSD-3-Clause OR GPL-2.0-or-later
 
 ```
