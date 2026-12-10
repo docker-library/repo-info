@@ -1,11 +1,11 @@
 ## `haproxy:lts-alpine3.25`
 
 ```console
-$ docker pull haproxy@sha256:2174bbc6cca2f91bb8dea5f4aef487f5a47e7132fe8c9401fb6aafd605603dd6
+$ docker pull haproxy@sha256:6e95fb84d945cac83ce618e2223dee6ce2fca126f87c20e5186cd131c773d642
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -17,6 +17,8 @@ $ docker pull haproxy@sha256:2174bbc6cca2f91bb8dea5f4aef487f5a47e7132fe8c9401fb6
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -578,6 +580,100 @@ $ docker pull haproxy@sha256:4b38b816a2a0fbd7f3c40c3f58c65eab32ba1ca6e334838d1ca
 		MIME: application/vnd.in-toto+json
 	-	`sha256:10accf89a3e15d691c8a3517c01ce3048d615fdcca5a469020cd6b86f0fefb9f`  
 		Last Modified: Tue, 08 Dec 2026 05:02:59 GMT  
+		Size: 21.2 KB (21245 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `haproxy:lts-alpine3.25` - linux; riscv64
+
+```console
+$ docker pull haproxy@sha256:9a8ce3c668a53544dee4c4a63aef0e22da5ae28889dfb13e354c44a0d8ac23e5
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **21.6 MB (21569558 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:960f434e303d219a4d5307c61f895163596c031fdb8b2c1c0b3dc11b4f943bf2`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["haproxy","-f","\/usr\/local\/etc\/haproxy\/haproxy.cfg"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 03:17:46 GMT
+ADD alpine-minirootfs-3.25.0-riscv64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 03:17:46 GMT
+CMD ["/bin/sh"]
+# Thu, 10 Dec 2026 04:14:17 GMT
+RUN set -eux; 	apk add --no-cache 		ca-certificates 		socat 	; # buildkit
+# Thu, 10 Dec 2026 04:14:17 GMT
+RUN set -eux; 	addgroup --gid 99 --system haproxy; 	adduser 		--disabled-password 		--home /var/lib/haproxy 		--ingroup haproxy 		--no-create-home 		--system 		--uid 99 		haproxy 	; 	mkdir /var/lib/haproxy; 	chown haproxy:haproxy /var/lib/haproxy # buildkit
+# Thu, 10 Dec 2026 05:11:45 GMT
+ENV HAPROXY_VERSION=3.4.9
+# Thu, 10 Dec 2026 05:11:45 GMT
+ENV HAPROXY_URL=https://www.haproxy.org/download/3.4/src/haproxy-3.4.9.tar.gz
+# Thu, 10 Dec 2026 05:11:45 GMT
+ENV HAPROXY_SHA256=896c55b6029ec2a841617e92a327a335f36a8968e7d51a47eada159673c2f320
+# Thu, 10 Dec 2026 05:11:45 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		gcc 		libc-dev 		linux-headers 		lua5.4-dev 		make 		openssl 		openssl-dev 		pcre2-dev 		readline-dev 		tar 	; 		wget -O haproxy.tar.gz "$HAPROXY_URL"; 	echo "$HAPROXY_SHA256 *haproxy.tar.gz" | sha256sum -c; 	mkdir -p /usr/src/haproxy; 	tar -xzf haproxy.tar.gz -C /usr/src/haproxy --strip-components=1; 	rm haproxy.tar.gz; 		makeOpts=' 		TARGET=linux-musl 		USE_GETADDRINFO=1 		USE_LUA=1 LUA_INC=/usr/include/lua5.4 LUA_LIB=/usr/lib/lua5.4 		USE_OPENSSL=1 		USE_PCRE2=1 USE_PCRE2_JIT=1 		USE_PROMEX=1 		USE_PTHREAD_EMULATION=1 		USE_QUIC=1 	'; 		nproc="$(getconf _NPROCESSORS_ONLN)"; 	eval "make -C /usr/src/haproxy -j '$nproc' all $makeOpts"; 	eval "make -C /usr/src/haproxy install-bin $makeOpts"; 		mkdir -p /usr/local/etc/haproxy; 	cp -R /usr/src/haproxy/examples/errorfiles /usr/local/etc/haproxy/errors; 	rm -rf /usr/src/haproxy; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .haproxy-rundeps $runDeps; 	apk del --no-network .build-deps; 		haproxy -v # buildkit
+# Thu, 10 Dec 2026 05:11:45 GMT
+STOPSIGNAL SIGUSR1
+# Thu, 10 Dec 2026 05:11:45 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Thu, 10 Dec 2026 05:11:45 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Thu, 10 Dec 2026 05:11:45 GMT
+USER haproxy
+# Thu, 10 Dec 2026 05:11:45 GMT
+WORKDIR /var/lib/haproxy
+# Thu, 10 Dec 2026 05:11:45 GMT
+CMD ["haproxy" "-f" "/usr/local/etc/haproxy/haproxy.cfg"]
+```
+
+-	Layers:
+	-	`sha256:0d1701ffbb80f163afe2631dd823ed5785e7db0144464aaf85b3838326ae8d5b`  
+		Last Modified: Fri, 04 Dec 2026 03:18:21 GMT  
+		Size: 3.6 MB (3595988 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ba65413af477f15ba24ab852e62856a3ebb43636809520bb58457596973d7dde`  
+		Last Modified: Thu, 10 Dec 2026 04:33:33 GMT  
+		Size: 807.1 KB (807052 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:f5ffab5a75ae490fddac66fd0910c8919ceba2447122a2688a6bf5708e61ca72`  
+		Last Modified: Thu, 10 Dec 2026 04:33:32 GMT  
+		Size: 970.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:0236144be0f29856e597429a6a1ca441e4079660efab85bdf55790b6b3122269`  
+		Last Modified: Thu, 10 Dec 2026 05:12:34 GMT  
+		Size: 17.2 MB (17165068 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:68a73088b243f49b516c00e7ab256821a5dd7d085797bb99fe19e93064cdc453`  
+		Last Modified: Thu, 10 Dec 2026 05:12:32 GMT  
+		Size: 448.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `haproxy:lts-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull haproxy@sha256:1309304a7820aa6144b0ef76463a27c3e6bf9105c13815ba73133f6cdb398422
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **229.2 KB (229196 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:75d7f8e9ffa0452748e43282aca457635818f71736e59b1d6604eef62491c2ce`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e540ed38f0a56f3c620a70eb1e75b8324495c918c9dfb6baa2beb554a61e7c79`  
+		Last Modified: Thu, 10 Dec 2026 05:12:32 GMT  
+		Size: 208.0 KB (207951 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:068ffbf58f2fb3e085f5da41f4962dcf248dd726d15a20d1d066bfb67384b4c5`  
+		Last Modified: Thu, 10 Dec 2026 05:12:31 GMT  
 		Size: 21.2 KB (21245 bytes)  
 		MIME: application/vnd.in-toto+json
 
