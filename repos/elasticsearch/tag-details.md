@@ -274,7 +274,7 @@ $ docker pull elasticsearch@sha256:2671c9e7a8ab7bb0b9c4e7e4b43a50a5dc5fd3e89c846
 ## `elasticsearch:9.4.10`
 
 ```console
-$ docker pull elasticsearch@sha256:8d16815a3f9a6dc218366ef79295b373acc079e28fbafa896635e61d63c1aefe
+$ docker pull elasticsearch@sha256:247ece1b512bb3b06a25faac8ba792f1ecb6b05a80f81c76fb3dca89780bafaf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -287,315 +287,319 @@ $ docker pull elasticsearch@sha256:8d16815a3f9a6dc218366ef79295b373acc079e28fbaf
 ### `elasticsearch:9.4.10` - linux; amd64
 
 ```console
-$ docker pull elasticsearch@sha256:f7dc434acf884f49e95e6bbb78fec4a66c7234ee9f1adc3dd2adc3959d8dc0dc
+$ docker pull elasticsearch@sha256:f4278fc3be7a96991a4dac4b7491187e6845410e5b3773986862702a0e77cd74
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **864.4 MB (864428844 bytes)**  
+-	Total Size: **864.4 MB (864417642 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:420b7910fda451ca28018647bdcf452034524ea260acc4bda9af287c57079950`
+-	Image ID: `sha256:94c756092e14e4f1083b8384a38024e8912b5efa0da2d7a826511ebd18a73443`
 -	Entrypoint: `["\/bin\/tini","--","\/usr\/local\/bin\/docker-entrypoint.sh"]`
 -	Default Command: `["eswrapper"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
+LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 ENV container oci
-# Tue, 01 Dec 2026 21:34:35 GMT
-COPY dir:cefea1640d0cd83c49def4d0e273690664ab18d6cc555c6b6ac5c59329f13d3e in /      
-# Tue, 01 Dec 2026 21:34:35 GMT
+# Tue, 08 Dec 2026 18:13:57 GMT
+COPY dir:5cb7687a39a4f280dc8c2ce6e026908ea98f028aa988955d5b8b49ed31713e4f in /      
+# Tue, 08 Dec 2026 18:13:57 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 21:34:35 GMT
+# Tue, 08 Dec 2026 18:13:57 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 21:34:35 GMT
-COPY dir:877b0093d6a5ad61a08e41aa06499ccc2ae5b34be4292b8d85cf877cc3a40721 in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 21:34:35 GMT
-COPY dir:877b0093d6a5ad61a08e41aa06499ccc2ae5b34be4292b8d85cf877cc3a40721 in /root/buildinfo/      
-# Tue, 01 Dec 2026 21:34:36 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T21:34:11Z" "org.opencontainers.image.revision"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "build-date"="2026-12-01T21:34:11Z" "architecture"="x86_64" "vcs-ref"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "vcs-type"="git" "release"="1796160797"org.opencontainers.image.created=2026-12-01T21:34:11Z,org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110
-# Wed, 02 Dec 2026 19:58:02 GMT
+# Tue, 08 Dec 2026 18:13:57 GMT
+COPY dir:e8556e37fc751555767850371b7d5a229a33b5338ba6772606aeab0f9b5cbb29 in /usr/share/buildinfo/      
+# Tue, 08 Dec 2026 18:13:58 GMT
+COPY dir:e8556e37fc751555767850371b7d5a229a33b5338ba6772606aeab0f9b5cbb29 in /root/buildinfo/      
+# Tue, 08 Dec 2026 18:13:58 GMT
+LABEL "org.opencontainers.image.created"="2026-12-08T18:13:27Z" "org.opencontainers.image.revision"="6f4310aebea6f3ccf292e42477c9e360cadb64b4" "build-date"="2026-12-08T18:13:27Z" "architecture"="x86_64" "vcs-ref"="6f4310aebea6f3ccf292e42477c9e360cadb64b4" "vcs-type"="git" "release"="1796753429"org.opencontainers.image.created=2026-12-08T18:13:27Z,org.opencontainers.image.revision=6f4310aebea6f3ccf292e42477c9e360cadb64b4
+# Thu, 10 Dec 2026 00:26:25 GMT
 RUN microdnf install --setopt=tsflags=nodocs -y     nc shadow-utils tar zip unzip findutils procps-ng &&     microdnf clean all # buildkit
-# Wed, 02 Dec 2026 19:58:02 GMT
+# Thu, 10 Dec 2026 00:26:25 GMT
 RUN groupadd -g 1000 elasticsearch &&     adduser -u 1000 -g 1000 -G 0 -d /usr/share/elasticsearch elasticsearch &&     chown -R 0:0 /usr/share/elasticsearch # buildkit
-# Wed, 02 Dec 2026 19:58:40 GMT
+# Thu, 10 Dec 2026 00:27:50 GMT
 ENV ELASTIC_CONTAINER=true
-# Wed, 02 Dec 2026 19:58:40 GMT
+# Thu, 10 Dec 2026 00:27:50 GMT
 COPY /bin/tini /bin/tini # buildkit
-# Wed, 02 Dec 2026 19:58:40 GMT
+# Thu, 10 Dec 2026 00:27:50 GMT
 WORKDIR /usr/share/elasticsearch
-# Wed, 02 Dec 2026 19:58:51 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 COPY --chown=0:0 /usr/share/elasticsearch . # buildkit
-# Wed, 02 Dec 2026 19:58:51 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 RUN ln -sf /etc/pki/ca-trust/extracted/java/cacerts jdk/lib/security/cacerts # buildkit
-# Wed, 02 Dec 2026 19:58:51 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 ENV PATH=/usr/share/elasticsearch/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 19:58:51 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 ENV SHELL=/bin/bash
-# Wed, 02 Dec 2026 19:58:51 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 COPY --chmod=0555 bin/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 19:58:52 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 RUN chmod g=u /etc/passwd &&     find / -xdev -perm -4000 -exec chmod ug-s {} + &&     chmod 0775 /usr/share/elasticsearch &&     chown elasticsearch bin config config/jvm.options.d data logs plugins # buildkit
-# Wed, 02 Dec 2026 19:58:52 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 EXPOSE map[9200/tcp:{} 9300/tcp:{}]
-# Wed, 02 Dec 2026 19:58:52 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 LABEL org.label-schema.build-date=2026-11-19T15:36:13.710096684Z org.label-schema.license=Elastic-License-2.0 org.label-schema.name=Elasticsearch org.label-schema.schema-version=1.0 org.label-schema.url=https://www.elastic.co/products/elasticsearch org.label-schema.usage=https://www.elastic.co/guide/en/elasticsearch/reference/index.html org.label-schema.vcs-ref=598c938bcfcbc648b9446ade1367c6aadb7fd369 org.label-schema.vcs-url=https://github.com/elastic/elasticsearch org.label-schema.vendor=Elastic org.label-schema.version=9.4.10 org.opencontainers.image.created=2026-11-19T15:36:13.710096684Z org.opencontainers.image.documentation=https://www.elastic.co/guide/en/elasticsearch/reference/index.html org.opencontainers.image.licenses=Elastic-License-2.0 org.opencontainers.image.revision=598c938bcfcbc648b9446ade1367c6aadb7fd369 org.opencontainers.image.source=https://github.com/elastic/elasticsearch org.opencontainers.image.title=Elasticsearch org.opencontainers.image.url=https://www.elastic.co/products/elasticsearch org.opencontainers.image.vendor=Elastic org.opencontainers.image.version=9.4.10
-# Wed, 02 Dec 2026 19:58:52 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 LABEL name=Elasticsearch maintainer=infra@elastic.co vendor=Elastic version=9.4.10 release=1 summary=Elasticsearch description=You know, for search.
-# Wed, 02 Dec 2026 19:58:52 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 RUN mkdir /licenses && ln LICENSE.txt /licenses/LICENSE # buildkit
-# Wed, 02 Dec 2026 19:58:52 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 ENTRYPOINT ["/bin/tini" "--" "/usr/local/bin/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 19:58:52 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 CMD ["eswrapper"]
-# Wed, 02 Dec 2026 19:58:52 GMT
+# Thu, 10 Dec 2026 00:28:01 GMT
 USER 1000:0
 ```
 
 -	Layers:
-	-	`sha256:37e6ece709553a41a568adc6b7d6d403df708d1face1f93b2dc00120a1047c16`  
-		Last Modified: Tue, 01 Dec 2026 22:44:16 GMT  
-		Size: 40.7 MB (40661795 bytes)  
+	-	`sha256:ebee5880e3eb43ee6b4a396e31b35497ee9a5c1e459700e364367e59580cc002`  
+		Last Modified: Tue, 08 Dec 2026 19:57:07 GMT  
+		Size: 40.6 MB (40649531 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5d3b226ccf0962059e5eaf6a827e3a8da54d0f61f702c8841c3976d1c3047f2`  
-		Last Modified: Wed, 02 Dec 2026 19:59:47 GMT  
-		Size: 4.4 MB (4383788 bytes)  
+	-	`sha256:389d4f1b1b9252f4563f1a7ee8fdbe2fc9789c22c79b27d93037d964b917b6c7`  
+		Last Modified: Thu, 10 Dec 2026 00:28:57 GMT  
+		Size: 4.4 MB (4384760 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0889cf9f7f3375545820e6cc40aa8527f7e0d4512c87ca55749306fb2cf794ee`  
-		Last Modified: Wed, 02 Dec 2026 19:59:47 GMT  
-		Size: 1.5 KB (1531 bytes)  
+	-	`sha256:23e162483ecef9d8012f17f47036d226d8f525b39b2c18aa38ea75a275a366be`  
+		Last Modified: Thu, 10 Dec 2026 00:28:56 GMT  
+		Size: 1.5 KB (1529 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c9b6603cab4db03f6be9ff9c52d8adb441f309f979ce4ce68f6dbfe5b80bfaa`  
-		Last Modified: Wed, 02 Dec 2026 19:59:47 GMT  
-		Size: 9.5 KB (9531 bytes)  
+	-	`sha256:c72b0756cb26b153b62ef496233cbdb94fa038bab4a1499952ba2dc069bcd334`  
+		Last Modified: Thu, 10 Dec 2026 00:28:56 GMT  
+		Size: 9.5 KB (9530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08763b9c3241617693724a41a0d26c5664f40e079b70b3fee2da0bec61a38d40`  
-		Last Modified: Wed, 02 Dec 2026 20:00:02 GMT  
-		Size: 819.3 MB (819293318 bytes)  
+	-	`sha256:b471b3ba9612804187d0291d30e50869bf6cbda7fd750e9403326fd8becd6580`  
+		Last Modified: Thu, 10 Dec 2026 00:29:11 GMT  
+		Size: 819.3 MB (819293405 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:75aebef28efd36f0fcbcebd809b8e22cb675e358a7810f859b237f1be353941b`  
-		Last Modified: Wed, 02 Dec 2026 19:59:48 GMT  
-		Size: 269.0 B  
+	-	`sha256:7c4685457a78c9ef2896e2e226aac3607df2fd8557df0bc4c79173d2d7e9986f`  
+		Last Modified: Thu, 10 Dec 2026 00:28:58 GMT  
+		Size: 272.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61a40d91f84c98055ff645cd52d3c5b1ca7c194c7daad5294face9dd2339eeb8`  
-		Last Modified: Wed, 02 Dec 2026 19:59:48 GMT  
+	-	`sha256:971e783d718391d3b779b1ca272ef9c3383fa1268a48ec6341b6ad4e79062e40`  
+		Last Modified: Thu, 10 Dec 2026 00:28:58 GMT  
 		Size: 1.7 KB (1720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2383f76c4bc2943fbddeaf20f279406e3c9089fefc3e249ac28a101d7d801bbb`  
-		Last Modified: Wed, 02 Dec 2026 19:59:48 GMT  
-		Size: 75.2 KB (75165 bytes)  
+	-	`sha256:f1dd6063a70c8ce4e0b5adf47fa623886772992dd35e9485a70717dc6b676da5`  
+		Last Modified: Thu, 10 Dec 2026 00:28:58 GMT  
+		Size: 75.2 KB (75168 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57bda5cd8c40170a4862a9fd6df5e57cf1c145d25950b261a17541ecfefafb5b`  
-		Last Modified: Wed, 02 Dec 2026 19:59:49 GMT  
+	-	`sha256:8d38aecc3a681a5b12c8df6615a75396ebf2aa02305b1cf5712186ba803fe6f7`  
+		Last Modified: Thu, 10 Dec 2026 00:28:59 GMT  
 		Size: 1.7 KB (1695 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elasticsearch:9.4.10` - unknown; unknown
 
 ```console
-$ docker pull elasticsearch@sha256:2d7fc5336fdc6089fdf0daac080a9541b761b2a30536664d95ef72ee5c714d93
+$ docker pull elasticsearch@sha256:ecd1a2605f51996a41cbb74880a633c2b21f21b6aad58633bf7ddce069d66a42
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2402581 bytes)**  
+-	Total Size: **2.4 MB (2402598 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3478be5be8c6697751f1a35098adc83c9bf475417a4ac4b3ed5772aafd9941d1`
+-	Image ID: `sha256:f1874deb6fe64c25fb063231b24d114af2ef8e949ebc9e02a806b1c1e0c7a183`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8e03b541a5ce7d1c9498042a62a09cb5dde7ab252b7aa36816501bbde82ca7f9`  
-		Last Modified: Wed, 02 Dec 2026 19:59:47 GMT  
-		Size: 2.4 MB (2368405 bytes)  
+	-	`sha256:44e0f6100258e7730004671d517e8baf48fc4fbb5f041d6973edc67fcbac5940`  
+		Last Modified: Thu, 10 Dec 2026 00:28:57 GMT  
+		Size: 2.4 MB (2368421 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2662c3562e2704ba461bf953a87b512679e9d0f742e74e9b4995760c6439917e`  
-		Last Modified: Wed, 02 Dec 2026 19:59:47 GMT  
-		Size: 34.2 KB (34176 bytes)  
+	-	`sha256:0a198c83b7d65cec7ac7d48b9c9ed19d16aad0c4e7075bfd4d50456cc810687a`  
+		Last Modified: Thu, 10 Dec 2026 00:28:56 GMT  
+		Size: 34.2 KB (34177 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `elasticsearch:9.4.10` - linux; arm64 variant v8
 
 ```console
-$ docker pull elasticsearch@sha256:7ba47803908b2418f61ba39dc7b908b0ff830a97c217e8cf1d48905d06f7830e
+$ docker pull elasticsearch@sha256:7d9ccf1d31fa7bf4180fccbafdb3db74d99053d2a981addd77f48d0182ed06c1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **709.1 MB (709062381 bytes)**  
+-	Total Size: **709.0 MB (709034132 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f77a7e427b7548ff4f56976dcceb82d06772fc4795a027058ed4daad607b35cc`
+-	Image ID: `sha256:3cc05b515187a64f234d44399e4c06a4ba52336e730ccc4fc4e6ab9299a22ab7`
 -	Entrypoint: `["\/bin\/tini","--","\/usr\/local\/bin\/docker-entrypoint.sh"]`
 -	Default Command: `["eswrapper"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
+LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:40 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:40 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:40 GMT
 ENV container oci
-# Tue, 01 Dec 2026 21:36:29 GMT
-COPY dir:200dc58724adb187a6619a367a1d93bd80017990a771b394d66154ae2fbfab55 in /      
-# Tue, 01 Dec 2026 21:36:29 GMT
+# Tue, 08 Dec 2026 18:14:41 GMT
+COPY dir:f5a3aae24c08550af393737d50e96520b856fa6947ae3d98a53ff3eddbb6169e in /      
+# Tue, 08 Dec 2026 18:14:41 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 21:36:29 GMT
+# Tue, 08 Dec 2026 18:14:41 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 21:36:29 GMT
-COPY dir:c33ade21aa68008547b334989b4486efbcb45914f3222ecbb96170fe8a73a6dc in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 21:36:30 GMT
-COPY dir:c33ade21aa68008547b334989b4486efbcb45914f3222ecbb96170fe8a73a6dc in /root/buildinfo/      
-# Tue, 01 Dec 2026 21:36:30 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T21:35:56Z" "org.opencontainers.image.revision"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "build-date"="2026-12-01T21:35:56Z" "architecture"="aarch64" "vcs-ref"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "vcs-type"="git" "release"="1796160797"org.opencontainers.image.created=2026-12-01T21:35:56Z,org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110
-# Wed, 02 Dec 2026 19:55:48 GMT
+# Tue, 08 Dec 2026 18:14:42 GMT
+COPY dir:2fd6a352a06823187ddc14eac0567f58ce89939d19fd606a6e3313dfb3a52a86 in /usr/share/buildinfo/      
+# Tue, 08 Dec 2026 18:14:42 GMT
+COPY dir:2fd6a352a06823187ddc14eac0567f58ce89939d19fd606a6e3313dfb3a52a86 in /root/buildinfo/      
+# Tue, 08 Dec 2026 18:14:42 GMT
+LABEL "org.opencontainers.image.created"="2026-12-08T18:14:06Z" "org.opencontainers.image.revision"="6f4310aebea6f3ccf292e42477c9e360cadb64b4" "build-date"="2026-12-08T18:14:06Z" "architecture"="aarch64" "vcs-ref"="6f4310aebea6f3ccf292e42477c9e360cadb64b4" "vcs-type"="git" "release"="1796753429"org.opencontainers.image.created=2026-12-08T18:14:06Z,org.opencontainers.image.revision=6f4310aebea6f3ccf292e42477c9e360cadb64b4
+# Thu, 10 Dec 2026 00:25:36 GMT
 RUN microdnf install --setopt=tsflags=nodocs -y     nc shadow-utils tar zip unzip findutils procps-ng &&     microdnf clean all # buildkit
-# Wed, 02 Dec 2026 19:55:48 GMT
+# Thu, 10 Dec 2026 00:25:36 GMT
 RUN groupadd -g 1000 elasticsearch &&     adduser -u 1000 -g 1000 -G 0 -d /usr/share/elasticsearch elasticsearch &&     chown -R 0:0 /usr/share/elasticsearch # buildkit
-# Wed, 02 Dec 2026 19:56:14 GMT
+# Thu, 10 Dec 2026 00:26:08 GMT
 ENV ELASTIC_CONTAINER=true
-# Wed, 02 Dec 2026 19:56:14 GMT
+# Thu, 10 Dec 2026 00:26:08 GMT
 COPY /bin/tini /bin/tini # buildkit
-# Wed, 02 Dec 2026 19:56:14 GMT
+# Thu, 10 Dec 2026 00:26:08 GMT
 WORKDIR /usr/share/elasticsearch
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:15 GMT
 COPY --chown=0:0 /usr/share/elasticsearch . # buildkit
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:15 GMT
 RUN ln -sf /etc/pki/ca-trust/extracted/java/cacerts jdk/lib/security/cacerts # buildkit
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:15 GMT
 ENV PATH=/usr/share/elasticsearch/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:15 GMT
 ENV SHELL=/bin/bash
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:15 GMT
 COPY --chmod=0555 bin/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 RUN chmod g=u /etc/passwd &&     find / -xdev -perm -4000 -exec chmod ug-s {} + &&     chmod 0775 /usr/share/elasticsearch &&     chown elasticsearch bin config config/jvm.options.d data logs plugins # buildkit
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 EXPOSE map[9200/tcp:{} 9300/tcp:{}]
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 LABEL org.label-schema.build-date=2026-11-19T15:36:13.710096684Z org.label-schema.license=Elastic-License-2.0 org.label-schema.name=Elasticsearch org.label-schema.schema-version=1.0 org.label-schema.url=https://www.elastic.co/products/elasticsearch org.label-schema.usage=https://www.elastic.co/guide/en/elasticsearch/reference/index.html org.label-schema.vcs-ref=598c938bcfcbc648b9446ade1367c6aadb7fd369 org.label-schema.vcs-url=https://github.com/elastic/elasticsearch org.label-schema.vendor=Elastic org.label-schema.version=9.4.10 org.opencontainers.image.created=2026-11-19T15:36:13.710096684Z org.opencontainers.image.documentation=https://www.elastic.co/guide/en/elasticsearch/reference/index.html org.opencontainers.image.licenses=Elastic-License-2.0 org.opencontainers.image.revision=598c938bcfcbc648b9446ade1367c6aadb7fd369 org.opencontainers.image.source=https://github.com/elastic/elasticsearch org.opencontainers.image.title=Elasticsearch org.opencontainers.image.url=https://www.elastic.co/products/elasticsearch org.opencontainers.image.vendor=Elastic org.opencontainers.image.version=9.4.10
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 LABEL name=Elasticsearch maintainer=infra@elastic.co vendor=Elastic version=9.4.10 release=1 summary=Elasticsearch description=You know, for search.
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 RUN mkdir /licenses && ln LICENSE.txt /licenses/LICENSE # buildkit
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 ENTRYPOINT ["/bin/tini" "--" "/usr/local/bin/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 CMD ["eswrapper"]
-# Wed, 02 Dec 2026 19:56:22 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 USER 1000:0
 ```
 
 -	Layers:
-	-	`sha256:fe6ecc6aec5b275a2ab37dee9b2f1dc169506894a6dfd8862c2cebe9eb6f1670`  
-		Last Modified: Wed, 02 Dec 2026 00:15:13 GMT  
-		Size: 38.7 MB (38742815 bytes)  
+	-	`sha256:5807e83d29b1b099bfb5003e045751f7de41d3e88fa0a9a87651009611a48a7d`  
+		Last Modified: Wed, 09 Dec 2026 00:14:09 GMT  
+		Size: 38.7 MB (38713391 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:af82cf0d04897172c85aa52ed1d57c9ae48fb8905b20c212c9b216f24ed11fb3`  
-		Last Modified: Wed, 02 Dec 2026 19:57:08 GMT  
-		Size: 4.4 MB (4382246 bytes)  
+	-	`sha256:543c0c35b056419848d817a6413faf907eff6f1585068e63e3ffb4277d4bdfe5`  
+		Last Modified: Thu, 10 Dec 2026 00:27:02 GMT  
+		Size: 4.4 MB (4383178 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38f6f87e8ab024d3b1fcb120feba6f3d7487a99a6f632b2d2cf016dc529a1f35`  
-		Last Modified: Wed, 02 Dec 2026 19:57:07 GMT  
-		Size: 1.5 KB (1529 bytes)  
+	-	`sha256:04a71746bf0e6a89442a7d24de39fc0ccb6e93171e03e1df35d406083084cf4e`  
+		Last Modified: Thu, 10 Dec 2026 00:27:02 GMT  
+		Size: 1.5 KB (1526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1996ed1e51d3fd34f6bddc9bae55db6a5c3f45ac90b1eb57f96fd9180376954a`  
-		Last Modified: Wed, 02 Dec 2026 19:57:07 GMT  
-		Size: 9.1 KB (9099 bytes)  
+	-	`sha256:c6a3285e3fc217f7d7291c819aa6e92912e859530399b1ea45b98bcd45edb8f1`  
+		Last Modified: Thu, 10 Dec 2026 00:27:02 GMT  
+		Size: 9.1 KB (9098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:822603a5b43ebc8700604cca701c26898465c05ce06be89efd0902cb609616b0`  
-		Last Modified: Wed, 02 Dec 2026 19:57:20 GMT  
-		Size: 665.8 MB (665848875 bytes)  
+	-	`sha256:630b11fedf3221bfb65d585ce6f90f09c758a0e44ca633e75e74b6d46840dbb3`  
+		Last Modified: Thu, 10 Dec 2026 00:27:13 GMT  
+		Size: 665.8 MB (665849125 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:22464bafbe77707891fae40756de025cd4c87a3f92a85caba14dcac5d7c096a3`  
-		Last Modified: Wed, 02 Dec 2026 19:57:09 GMT  
-		Size: 269.0 B  
+	-	`sha256:aa85a38121b8d5096dedfe55329d7e0d85f2a44a49b56c14447bf465ee14a0b2`  
+		Last Modified: Thu, 10 Dec 2026 00:27:03 GMT  
+		Size: 271.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4de57a23f708b72910d16e4bc244e0f58f532eb08488f092cacf949fb240c3a`  
-		Last Modified: Wed, 02 Dec 2026 19:57:09 GMT  
-		Size: 1.7 KB (1718 bytes)  
+	-	`sha256:dbc4795c44810c2519af8f6460ad2e9513e728a79681d5b366fef4c814044572`  
+		Last Modified: Thu, 10 Dec 2026 00:27:03 GMT  
+		Size: 1.7 KB (1717 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6236965c5abc494da7ffaf60754f433c9a9fda50efc41c4cdffdba245864a01f`  
-		Last Modified: Wed, 02 Dec 2026 19:57:09 GMT  
-		Size: 74.1 KB (74103 bytes)  
+	-	`sha256:704d53222ca33b0bcb40915eb6822ae2f6f6297379b81b8143434f8441d1263e`  
+		Last Modified: Thu, 10 Dec 2026 00:27:03 GMT  
+		Size: 74.1 KB (74099 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a998fca42c5e89f7b601c3637890482157a70e481e043f20ef41abb688f57cd`  
-		Last Modified: Wed, 02 Dec 2026 19:57:10 GMT  
+	-	`sha256:969ecdf578b4d543f4b3d7083e3edabab2063089a90f2166f03295f30bb38fa5`  
+		Last Modified: Thu, 10 Dec 2026 00:27:00 GMT  
 		Size: 1.7 KB (1695 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elasticsearch:9.4.10` - unknown; unknown
 
 ```console
-$ docker pull elasticsearch@sha256:c923e4d1cc920ca64d392dcb89be67594051c8c8119e80536f1d354ef7b62521
+$ docker pull elasticsearch@sha256:27026d692fdfae04174f1ff8496667b58692227b3bc56e88138548ccfa18919d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 MB (2401543 bytes)**  
+-	Total Size: **2.4 MB (2401560 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:528b4ed7be09785b7887fef22fdd373accb374add198db61966b57848d68963e`
+-	Image ID: `sha256:30c61297f38a04f9fdd85a99f4eced97a502e0a631d09eabc2a603e6374f1201`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3a245735f31062c43e5846256899611811eb3da5003353f496955e599d0e698c`  
-		Last Modified: Wed, 02 Dec 2026 19:57:08 GMT  
-		Size: 2.4 MB (2367185 bytes)  
+	-	`sha256:cd33f0676d6c8e9d3b1e4f043827e050b57989b790b648baf7d3c59facfd50d6`  
+		Last Modified: Thu, 10 Dec 2026 00:27:02 GMT  
+		Size: 2.4 MB (2367201 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:46d4888dd8c375205aa9aec7173a191973d57135594ba7bbc38f9c49c1bf42bf`  
-		Last Modified: Wed, 02 Dec 2026 19:57:07 GMT  
-		Size: 34.4 KB (34358 bytes)  
+	-	`sha256:2c22030fc50b3a7896a434412424a890f465099286dd5e50ebe4e5eb0ce0a320`  
+		Last Modified: Thu, 10 Dec 2026 00:27:02 GMT  
+		Size: 34.4 KB (34359 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `elasticsearch:9.5.7`
 
 ```console
-$ docker pull elasticsearch@sha256:5de5288b464c7bc4445637979d505255fc673fa45ad938ba846badc866c4464d
+$ docker pull elasticsearch@sha256:ef7bee16bcc0826ea725bfc15c056fcb66db37a6fce6a628bea5eafe3fecbe6c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -608,307 +612,311 @@ $ docker pull elasticsearch@sha256:5de5288b464c7bc4445637979d505255fc673fa45ad93
 ### `elasticsearch:9.5.7` - linux; amd64
 
 ```console
-$ docker pull elasticsearch@sha256:f7890269fb7d28ee2df4f47fb7c95999d806628ed0a097e75b4c67874ac268f2
+$ docker pull elasticsearch@sha256:3548ded80309f4cf8dfd1feb13110c409419ff76bfab8a1c619cf01a10ea50ca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **758.3 MB (758316053 bytes)**  
+-	Total Size: **758.3 MB (758304733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:86fb1c23709463511e0bfb7264304a9f17deb90d931e05ba4823ad9e61d2cce0`
+-	Image ID: `sha256:372cb9a849e8ad81b1c2aa5581713d770984dc989e65e95596f10e2145bcdaa5`
 -	Entrypoint: `["\/bin\/tini","--","\/usr\/local\/bin\/docker-entrypoint.sh"]`
 -	Default Command: `["eswrapper"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
+LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Tue, 01 Dec 2026 21:34:34 GMT
+# Tue, 08 Dec 2026 18:13:56 GMT
 ENV container oci
-# Tue, 01 Dec 2026 21:34:35 GMT
-COPY dir:cefea1640d0cd83c49def4d0e273690664ab18d6cc555c6b6ac5c59329f13d3e in /      
-# Tue, 01 Dec 2026 21:34:35 GMT
+# Tue, 08 Dec 2026 18:13:57 GMT
+COPY dir:5cb7687a39a4f280dc8c2ce6e026908ea98f028aa988955d5b8b49ed31713e4f in /      
+# Tue, 08 Dec 2026 18:13:57 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 21:34:35 GMT
+# Tue, 08 Dec 2026 18:13:57 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 21:34:35 GMT
-COPY dir:877b0093d6a5ad61a08e41aa06499ccc2ae5b34be4292b8d85cf877cc3a40721 in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 21:34:35 GMT
-COPY dir:877b0093d6a5ad61a08e41aa06499ccc2ae5b34be4292b8d85cf877cc3a40721 in /root/buildinfo/      
-# Tue, 01 Dec 2026 21:34:36 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T21:34:11Z" "org.opencontainers.image.revision"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "build-date"="2026-12-01T21:34:11Z" "architecture"="x86_64" "vcs-ref"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "vcs-type"="git" "release"="1796160797"org.opencontainers.image.created=2026-12-01T21:34:11Z,org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110
-# Wed, 02 Dec 2026 19:58:02 GMT
+# Tue, 08 Dec 2026 18:13:57 GMT
+COPY dir:e8556e37fc751555767850371b7d5a229a33b5338ba6772606aeab0f9b5cbb29 in /usr/share/buildinfo/      
+# Tue, 08 Dec 2026 18:13:58 GMT
+COPY dir:e8556e37fc751555767850371b7d5a229a33b5338ba6772606aeab0f9b5cbb29 in /root/buildinfo/      
+# Tue, 08 Dec 2026 18:13:58 GMT
+LABEL "org.opencontainers.image.created"="2026-12-08T18:13:27Z" "org.opencontainers.image.revision"="6f4310aebea6f3ccf292e42477c9e360cadb64b4" "build-date"="2026-12-08T18:13:27Z" "architecture"="x86_64" "vcs-ref"="6f4310aebea6f3ccf292e42477c9e360cadb64b4" "vcs-type"="git" "release"="1796753429"org.opencontainers.image.created=2026-12-08T18:13:27Z,org.opencontainers.image.revision=6f4310aebea6f3ccf292e42477c9e360cadb64b4
+# Thu, 10 Dec 2026 00:26:26 GMT
 RUN microdnf install --setopt=tsflags=nodocs -y     nc shadow-utils tar zip unzip findutils procps-ng &&     microdnf clean all # buildkit
-# Wed, 02 Dec 2026 19:58:02 GMT
+# Thu, 10 Dec 2026 00:26:26 GMT
 RUN groupadd -g 1000 elasticsearch &&     adduser -u 1000 -g 1000 -G 0 -d /usr/share/elasticsearch elasticsearch &&     chown -R 0:0 /usr/share/elasticsearch # buildkit
-# Wed, 02 Dec 2026 19:59:25 GMT
+# Thu, 10 Dec 2026 00:27:47 GMT
 ENV ELASTIC_CONTAINER=true
-# Wed, 02 Dec 2026 19:59:25 GMT
+# Thu, 10 Dec 2026 00:27:47 GMT
 COPY /bin/tini /bin/tini # buildkit
-# Wed, 02 Dec 2026 19:59:25 GMT
+# Thu, 10 Dec 2026 00:27:47 GMT
 WORKDIR /usr/share/elasticsearch
-# Wed, 02 Dec 2026 19:59:35 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 COPY --chown=0:0 /usr/share/elasticsearch . # buildkit
-# Wed, 02 Dec 2026 19:59:35 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 RUN ln -sf /etc/pki/ca-trust/extracted/java/cacerts jdk/lib/security/cacerts # buildkit
-# Wed, 02 Dec 2026 19:59:35 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 ENV PATH=/usr/share/elasticsearch/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 19:59:35 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 ENV SHELL=/bin/bash
-# Wed, 02 Dec 2026 19:59:35 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 COPY --chmod=0555 bin/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 19:59:35 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 RUN chmod g=u /etc/passwd &&     find / -xdev -perm -4000 -exec chmod ug-s {} + &&     chmod 0775 /usr/share/elasticsearch &&     chown elasticsearch bin config config/jvm.options.d data logs plugins # buildkit
-# Wed, 02 Dec 2026 19:59:35 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 EXPOSE map[9200/tcp:{} 9300/tcp:{}]
-# Wed, 02 Dec 2026 19:59:35 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 LABEL org.label-schema.build-date=2026-11-19T00:34:54.990835033Z org.label-schema.license=Elastic-License-2.0 org.label-schema.name=Elasticsearch org.label-schema.schema-version=1.0 org.label-schema.url=https://www.elastic.co/products/elasticsearch org.label-schema.usage=https://www.elastic.co/guide/en/elasticsearch/reference/index.html org.label-schema.vcs-ref=d16690c781d994379d7d7be885c266543c2f6991 org.label-schema.vcs-url=https://github.com/elastic/elasticsearch org.label-schema.vendor=Elastic org.label-schema.version=9.5.7 org.opencontainers.image.created=2026-11-19T00:34:54.990835033Z org.opencontainers.image.documentation=https://www.elastic.co/guide/en/elasticsearch/reference/index.html org.opencontainers.image.licenses=Elastic-License-2.0 org.opencontainers.image.revision=d16690c781d994379d7d7be885c266543c2f6991 org.opencontainers.image.source=https://github.com/elastic/elasticsearch org.opencontainers.image.title=Elasticsearch org.opencontainers.image.url=https://www.elastic.co/products/elasticsearch org.opencontainers.image.vendor=Elastic org.opencontainers.image.version=9.5.7
-# Wed, 02 Dec 2026 19:59:35 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 LABEL name=Elasticsearch maintainer=infra@elastic.co vendor=Elastic version=9.5.7 release=1 summary=Elasticsearch description=You know, for search.
-# Wed, 02 Dec 2026 19:59:36 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 RUN mkdir /licenses && ln LICENSE.txt /licenses/LICENSE # buildkit
-# Wed, 02 Dec 2026 19:59:36 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 ENTRYPOINT ["/bin/tini" "--" "/usr/local/bin/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 19:59:36 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 CMD ["eswrapper"]
-# Wed, 02 Dec 2026 19:59:36 GMT
+# Thu, 10 Dec 2026 00:27:57 GMT
 USER 1000:0
 ```
 
 -	Layers:
-	-	`sha256:37e6ece709553a41a568adc6b7d6d403df708d1face1f93b2dc00120a1047c16`  
-		Last Modified: Tue, 01 Dec 2026 22:44:16 GMT  
-		Size: 40.7 MB (40661795 bytes)  
+	-	`sha256:ebee5880e3eb43ee6b4a396e31b35497ee9a5c1e459700e364367e59580cc002`  
+		Last Modified: Tue, 08 Dec 2026 19:57:07 GMT  
+		Size: 40.6 MB (40649531 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba838834b929d719e5346ac666768d4514ae691cc2597e18c687bdfefe7ba74d`  
-		Last Modified: Wed, 02 Dec 2026 20:00:30 GMT  
-		Size: 4.4 MB (4383795 bytes)  
+	-	`sha256:f689356e9780c603afc6f6a745d18afb12f899eb36e077ba3f05838af38d7b98`  
+		Last Modified: Thu, 10 Dec 2026 00:28:52 GMT  
+		Size: 4.4 MB (4384776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0889cf9f7f3375545820e6cc40aa8527f7e0d4512c87ca55749306fb2cf794ee`  
-		Last Modified: Wed, 02 Dec 2026 19:59:47 GMT  
+	-	`sha256:ec40e514a7275da308e18ffa9dd326a15c8c805b7d9c2e6cc2c16ef6f1998f8f`  
+		Last Modified: Thu, 10 Dec 2026 00:28:52 GMT  
 		Size: 1.5 KB (1531 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a038be04246628f2947913644ef87b200675f584fcc8891b424530f2c014a199`  
-		Last Modified: Wed, 02 Dec 2026 20:00:29 GMT  
-		Size: 9.5 KB (9533 bytes)  
+	-	`sha256:be2c41ae26d31d4fb5f63265d6ba5d2cf235a264740fb3f81f0c928a7da68913`  
+		Last Modified: Thu, 10 Dec 2026 00:28:52 GMT  
+		Size: 9.5 KB (9532 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65698bbbec2d942bb0ca504bd504762907321f9b3e99027e0d9d40683a3d8956`  
-		Last Modified: Wed, 02 Dec 2026 20:00:45 GMT  
-		Size: 713.2 MB (713180510 bytes)  
+	-	`sha256:f1fbede6a666aaf7b0ec283a4f38ff89e19845049c4e0df188160afe9bc21494`  
+		Last Modified: Thu, 10 Dec 2026 00:29:05 GMT  
+		Size: 713.2 MB (713180479 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c3bb0c8c70116219dddc49a5a74f577985a26274cbdf1249933554ca4083a2d`  
-		Last Modified: Wed, 02 Dec 2026 20:00:30 GMT  
-		Size: 271.0 B  
+	-	`sha256:f4398af6364e882907a2030ed0b295b558b24827cc98da05de0b2d240cc96556`  
+		Last Modified: Thu, 10 Dec 2026 00:28:53 GMT  
+		Size: 269.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0962771fb9e15209124f60c72d0f12c1de72f3640bc2d3034755eafab6b2082`  
-		Last Modified: Wed, 02 Dec 2026 20:00:31 GMT  
+	-	`sha256:1bbf654b7c78d1a08a6e414a8fb9fc76d7e7c02efc80510ff649a2f9a19de230`  
+		Last Modified: Thu, 10 Dec 2026 00:28:53 GMT  
 		Size: 1.7 KB (1720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a1418c32d00d03787e6c2e17acea69dcdc485994915fe7efa0f2bfb5170ab532`  
-		Last Modified: Wed, 02 Dec 2026 20:00:31 GMT  
-		Size: 75.2 KB (75172 bytes)  
+	-	`sha256:6e0bdb9bea4d101e6a2ec2f7a15db71f4f9e9919bfaf83d210ee9d10d2bac158`  
+		Last Modified: Thu, 10 Dec 2026 00:28:54 GMT  
+		Size: 75.2 KB (75167 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e8d451ae6115d7f0b3468bb4548cf435f84c436b2bcb3b18b8ca6f08b65788d6`  
-		Last Modified: Wed, 02 Dec 2026 20:00:31 GMT  
-		Size: 1.7 KB (1694 bytes)  
+	-	`sha256:bdf1149e462143bfd5b6db04fe9e2229e80e221a3f04137fd81bd04f8b855690`  
+		Last Modified: Thu, 10 Dec 2026 00:28:55 GMT  
+		Size: 1.7 KB (1696 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elasticsearch:9.5.7` - unknown; unknown
 
 ```console
-$ docker pull elasticsearch@sha256:cf1dd6fd2a72530d853a944ac1a3086d0d2b989929f35ffced469e91081c19a7
+$ docker pull elasticsearch@sha256:dbb90881ad51c720bc742354b9751ae2bf0ce9e9ae7098c0a00c755f8d708754
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2455026 bytes)**  
+-	Total Size: **2.5 MB (2455043 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:263f18fc15e21ff2f71ab461d9228309a17676e8facd4e9e070f74ea8f01fd02`
+-	Image ID: `sha256:c99341e91166b0647ada712c9863cd6cf103ad3c9ef755184b839bca08f99739`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:119d900facfc16b98efb34650ad5618c64491e98c36953e4a821497007311d20`  
-		Last Modified: Wed, 02 Dec 2026 20:00:30 GMT  
-		Size: 2.4 MB (2420119 bytes)  
+	-	`sha256:332e53d14b9d370ea1714e4e7b43929da90fce5e880dee03d4d87d7c76665563`  
+		Last Modified: Thu, 10 Dec 2026 00:28:52 GMT  
+		Size: 2.4 MB (2420135 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:eef9d72d218253fe46f862cda863062ba886c96b16938d5f9fd9e5ab8db64665`  
-		Last Modified: Wed, 02 Dec 2026 20:00:30 GMT  
-		Size: 34.9 KB (34907 bytes)  
+	-	`sha256:a5f0d1425793e4c3f746d95755966030375a38b476207a4585323c5567e4d869`  
+		Last Modified: Thu, 10 Dec 2026 00:28:52 GMT  
+		Size: 34.9 KB (34908 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `elasticsearch:9.5.7` - linux; arm64 variant v8
 
 ```console
-$ docker pull elasticsearch@sha256:6cd1c9656006a2024ccda74effd89873e7b5a1f66fd438784280da8dcfc38da1
+$ docker pull elasticsearch@sha256:1045f7d1317b6988d0b945b6c666f3b48cac74a3f17b823be5651d163d31fa4d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **602.9 MB (602879268 bytes)**  
+-	Total Size: **602.9 MB (602850729 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8976c84cc6652cdd097719fdf0c23ce00512667933043da63524bc32c009b3fe`
+-	Image ID: `sha256:dfbf15c7f015977d4559e3e98c514e0fb1f86c9870d2dd762c0a51615cad04c9`
 -	Entrypoint: `["\/bin\/tini","--","\/usr\/local\/bin\/docker-entrypoint.sh"]`
 -	Default Command: `["eswrapper"]`
 
 ```dockerfile
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
+LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL maintainer="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL vendor="Red Hat, Inc."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:39 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:40 GMT
 LABEL io.openshift.expose-services=""
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:40 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Tue, 01 Dec 2026 21:36:27 GMT
+# Tue, 08 Dec 2026 18:14:40 GMT
 ENV container oci
-# Tue, 01 Dec 2026 21:36:29 GMT
-COPY dir:200dc58724adb187a6619a367a1d93bd80017990a771b394d66154ae2fbfab55 in /      
-# Tue, 01 Dec 2026 21:36:29 GMT
+# Tue, 08 Dec 2026 18:14:41 GMT
+COPY dir:f5a3aae24c08550af393737d50e96520b856fa6947ae3d98a53ff3eddbb6169e in /      
+# Tue, 08 Dec 2026 18:14:41 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Tue, 01 Dec 2026 21:36:29 GMT
+# Tue, 08 Dec 2026 18:14:41 GMT
 CMD ["/bin/bash"]
-# Tue, 01 Dec 2026 21:36:29 GMT
-COPY dir:c33ade21aa68008547b334989b4486efbcb45914f3222ecbb96170fe8a73a6dc in /usr/share/buildinfo/      
-# Tue, 01 Dec 2026 21:36:30 GMT
-COPY dir:c33ade21aa68008547b334989b4486efbcb45914f3222ecbb96170fe8a73a6dc in /root/buildinfo/      
-# Tue, 01 Dec 2026 21:36:30 GMT
-LABEL "org.opencontainers.image.created"="2026-12-01T21:35:56Z" "org.opencontainers.image.revision"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "build-date"="2026-12-01T21:35:56Z" "architecture"="aarch64" "vcs-ref"="145ee2bf4de5901056839f18b4fbc0cd018b3110" "vcs-type"="git" "release"="1796160797"org.opencontainers.image.created=2026-12-01T21:35:56Z,org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110
-# Wed, 02 Dec 2026 19:55:53 GMT
+# Tue, 08 Dec 2026 18:14:42 GMT
+COPY dir:2fd6a352a06823187ddc14eac0567f58ce89939d19fd606a6e3313dfb3a52a86 in /usr/share/buildinfo/      
+# Tue, 08 Dec 2026 18:14:42 GMT
+COPY dir:2fd6a352a06823187ddc14eac0567f58ce89939d19fd606a6e3313dfb3a52a86 in /root/buildinfo/      
+# Tue, 08 Dec 2026 18:14:42 GMT
+LABEL "org.opencontainers.image.created"="2026-12-08T18:14:06Z" "org.opencontainers.image.revision"="6f4310aebea6f3ccf292e42477c9e360cadb64b4" "build-date"="2026-12-08T18:14:06Z" "architecture"="aarch64" "vcs-ref"="6f4310aebea6f3ccf292e42477c9e360cadb64b4" "vcs-type"="git" "release"="1796753429"org.opencontainers.image.created=2026-12-08T18:14:06Z,org.opencontainers.image.revision=6f4310aebea6f3ccf292e42477c9e360cadb64b4
+# Thu, 10 Dec 2026 00:25:37 GMT
 RUN microdnf install --setopt=tsflags=nodocs -y     nc shadow-utils tar zip unzip findutils procps-ng &&     microdnf clean all # buildkit
-# Wed, 02 Dec 2026 19:55:53 GMT
+# Thu, 10 Dec 2026 00:25:37 GMT
 RUN groupadd -g 1000 elasticsearch &&     adduser -u 1000 -g 1000 -G 0 -d /usr/share/elasticsearch elasticsearch &&     chown -R 0:0 /usr/share/elasticsearch # buildkit
-# Wed, 02 Dec 2026 19:56:24 GMT
+# Thu, 10 Dec 2026 00:26:10 GMT
 ENV ELASTIC_CONTAINER=true
-# Wed, 02 Dec 2026 19:56:24 GMT
+# Thu, 10 Dec 2026 00:26:10 GMT
 COPY /bin/tini /bin/tini # buildkit
-# Wed, 02 Dec 2026 19:56:24 GMT
+# Thu, 10 Dec 2026 00:26:10 GMT
 WORKDIR /usr/share/elasticsearch
-# Wed, 02 Dec 2026 19:56:30 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 COPY --chown=0:0 /usr/share/elasticsearch . # buildkit
-# Wed, 02 Dec 2026 19:56:30 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 RUN ln -sf /etc/pki/ca-trust/extracted/java/cacerts jdk/lib/security/cacerts # buildkit
-# Wed, 02 Dec 2026 19:56:30 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 ENV PATH=/usr/share/elasticsearch/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 19:56:30 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 ENV SHELL=/bin/bash
-# Wed, 02 Dec 2026 19:56:31 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 COPY --chmod=0555 bin/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 19:56:31 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 RUN chmod g=u /etc/passwd &&     find / -xdev -perm -4000 -exec chmod ug-s {} + &&     chmod 0775 /usr/share/elasticsearch &&     chown elasticsearch bin config config/jvm.options.d data logs plugins # buildkit
-# Wed, 02 Dec 2026 19:56:31 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 EXPOSE map[9200/tcp:{} 9300/tcp:{}]
-# Wed, 02 Dec 2026 19:56:31 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 LABEL org.label-schema.build-date=2026-11-19T00:34:54.990835033Z org.label-schema.license=Elastic-License-2.0 org.label-schema.name=Elasticsearch org.label-schema.schema-version=1.0 org.label-schema.url=https://www.elastic.co/products/elasticsearch org.label-schema.usage=https://www.elastic.co/guide/en/elasticsearch/reference/index.html org.label-schema.vcs-ref=d16690c781d994379d7d7be885c266543c2f6991 org.label-schema.vcs-url=https://github.com/elastic/elasticsearch org.label-schema.vendor=Elastic org.label-schema.version=9.5.7 org.opencontainers.image.created=2026-11-19T00:34:54.990835033Z org.opencontainers.image.documentation=https://www.elastic.co/guide/en/elasticsearch/reference/index.html org.opencontainers.image.licenses=Elastic-License-2.0 org.opencontainers.image.revision=d16690c781d994379d7d7be885c266543c2f6991 org.opencontainers.image.source=https://github.com/elastic/elasticsearch org.opencontainers.image.title=Elasticsearch org.opencontainers.image.url=https://www.elastic.co/products/elasticsearch org.opencontainers.image.vendor=Elastic org.opencontainers.image.version=9.5.7
-# Wed, 02 Dec 2026 19:56:31 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 LABEL name=Elasticsearch maintainer=infra@elastic.co vendor=Elastic version=9.5.7 release=1 summary=Elasticsearch description=You know, for search.
-# Wed, 02 Dec 2026 19:56:31 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 RUN mkdir /licenses && ln LICENSE.txt /licenses/LICENSE # buildkit
-# Wed, 02 Dec 2026 19:56:31 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 ENTRYPOINT ["/bin/tini" "--" "/usr/local/bin/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 19:56:31 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 CMD ["eswrapper"]
-# Wed, 02 Dec 2026 19:56:31 GMT
+# Thu, 10 Dec 2026 00:26:16 GMT
 USER 1000:0
 ```
 
 -	Layers:
-	-	`sha256:fe6ecc6aec5b275a2ab37dee9b2f1dc169506894a6dfd8862c2cebe9eb6f1670`  
-		Last Modified: Wed, 02 Dec 2026 00:15:13 GMT  
-		Size: 38.7 MB (38742815 bytes)  
+	-	`sha256:5807e83d29b1b099bfb5003e045751f7de41d3e88fa0a9a87651009611a48a7d`  
+		Last Modified: Wed, 09 Dec 2026 00:14:09 GMT  
+		Size: 38.7 MB (38713391 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea22ad3c497c2ae281844756ec87d24ccc5315137888335a94cbfc46959b8ba5`  
-		Last Modified: Wed, 02 Dec 2026 19:57:12 GMT  
-		Size: 4.4 MB (4382274 bytes)  
+	-	`sha256:ec116221af8b9618b257231ab1a0fc4bc81f4d9ad9cb520e6c1e278fb7fee99a`  
+		Last Modified: Thu, 10 Dec 2026 00:26:58 GMT  
+		Size: 4.4 MB (4383160 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e346efc959c53fba60a24df4843af828e53cef71132b1c4bd1e4f447208e58f`  
-		Last Modified: Wed, 02 Dec 2026 19:57:12 GMT  
+	-	`sha256:f0f9927f3364ba2a821159607f6b3b8ac9f4ae6eb5b13828bcdce7821aa6c07f`  
+		Last Modified: Thu, 10 Dec 2026 00:26:57 GMT  
 		Size: 1.5 KB (1532 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5229ec2654cccc61b501ad6e22d9f58719f962d08353c7f8c6e70b9130e80512`  
-		Last Modified: Wed, 02 Dec 2026 19:57:12 GMT  
+	-	`sha256:21a47d1af0de7c4f97233d127c23cea4671bc367ca5a7b1e2d0895c8092a979c`  
+		Last Modified: Thu, 10 Dec 2026 00:26:57 GMT  
 		Size: 9.1 KB (9100 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c3723b135d33bbf38ecaeab5cf0ad35f3546e0cf84d7f76de0881d6472f2f3ba`  
-		Last Modified: Wed, 02 Dec 2026 19:57:24 GMT  
-		Size: 559.7 MB (559665728 bytes)  
+	-	`sha256:8fdf8b2907513689de983534b15f7a59322c8bcb985ec9f4ae73775c8f4e372d`  
+		Last Modified: Thu, 10 Dec 2026 00:27:07 GMT  
+		Size: 559.7 MB (559665726 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc08fe7ce946aa8c00051c80e51e884b12ee17c79cc26d3d269251fc8d6e2e97`  
-		Last Modified: Wed, 02 Dec 2026 19:57:13 GMT  
-		Size: 270.0 B  
+	-	`sha256:b60e770db6210b783a1ab534231f4b73ed26fffa1ffead5cd44e86b9f2ad842d`  
+		Last Modified: Thu, 10 Dec 2026 00:26:58 GMT  
+		Size: 271.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d01346456dab20ece82793a78e4df1998128bc77e663610894271ed915018136`  
-		Last Modified: Wed, 02 Dec 2026 19:57:13 GMT  
-		Size: 1.7 KB (1720 bytes)  
+	-	`sha256:efcd4ffef672f3573db7ea31333b87f1463d3a0cf3f9fb913e58e999eb8ec9ca`  
+		Last Modified: Thu, 10 Dec 2026 00:26:59 GMT  
+		Size: 1.7 KB (1719 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:09733a26800be649cf1244abd00c8f43969086360417ba29bf22e201717f7688`  
-		Last Modified: Wed, 02 Dec 2026 19:57:14 GMT  
-		Size: 74.1 KB (74102 bytes)  
+	-	`sha256:030ee9c8a6bbf18e10f1947f6cb222bc0e83d229e750caf51fe3e0679721727d`  
+		Last Modified: Thu, 10 Dec 2026 00:26:59 GMT  
+		Size: 74.1 KB (74103 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30fe82bd9c7bbf2490c09c1422210aed821b1ebd10d79b0e6a72066b2b029c92`  
-		Last Modified: Wed, 02 Dec 2026 19:57:14 GMT  
+	-	`sha256:969ecdf578b4d543f4b3d7083e3edabab2063089a90f2166f03295f30bb38fa5`  
+		Last Modified: Thu, 10 Dec 2026 00:27:00 GMT  
 		Size: 1.7 KB (1695 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `elasticsearch:9.5.7` - unknown; unknown
 
 ```console
-$ docker pull elasticsearch@sha256:d5917638270a8c4ce2c3f7bccdb883a7d0591bb3455a78445c7d1dd627333b10
+$ docker pull elasticsearch@sha256:1be5fd2de3b81e2e26d8bcb799a30a823cdcfef9f56f93be5ba0cfc203a7aefb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2453988 bytes)**  
+-	Total Size: **2.5 MB (2454004 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7a16650557b0875b7989c2b77eae723f3b4f1a38d35eeb8c36b5c87b3a576b99`
+-	Image ID: `sha256:15b66416771ede62c61b33658e22807ac6bbbd40603e95ce66199bfca4557653`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:33250672b175607e0f1810b8dea2a1fd11bbe59f2047d92a81014c26e1f57932`  
-		Last Modified: Wed, 02 Dec 2026 19:57:12 GMT  
-		Size: 2.4 MB (2418899 bytes)  
+	-	`sha256:a1ced780f2e41dacb96c39cec97fe0d8b86d6992b5cdcaf1a8625ccdbfbf43c6`  
+		Last Modified: Thu, 10 Dec 2026 00:26:57 GMT  
+		Size: 2.4 MB (2418915 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:81101433f5bdbc7c6cccdc95795aa1b5e6cf744299a37cfe21a84d9f549dfe37`  
-		Last Modified: Wed, 02 Dec 2026 19:57:12 GMT  
+	-	`sha256:b7a8aff4b49945a12a2d160820830c7af7fd73684eb1e8c06dddbd1aac6dd72d`  
+		Last Modified: Thu, 10 Dec 2026 00:26:57 GMT  
 		Size: 35.1 KB (35089 bytes)  
 		MIME: application/vnd.in-toto+json
