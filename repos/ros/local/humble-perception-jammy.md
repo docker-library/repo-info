@@ -2303,15 +2303,9 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `GPL-2`
 - `LGPL-2.1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris glibc=2.35-0ubuntu3.18
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz' glibc_2.35.orig.tar.xz 18165952 SHA512:e7336ce27561be5d7c217832a1136fb327e057bd8d3f92925b35c97e3e9f9e486948b5a1e03e5e4090772ef06437a074d10b82e68f17f1ad8f22077ee39e1b66
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz.asc' glibc_2.35.orig.tar.xz.asc 833 SHA512:2a1c152511dac05f9b4e48f7e7a6b59dbf2d8b71fea54f128173113357be26e86216e13c9865f617049e6858396a221a5abc704f65a786b22453945fd80265e9
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.18.debian.tar.xz' glibc_2.35-0ubuntu3.18.debian.tar.xz 976436 SHA512:1fe5c649f12da4cb78c3fdc752249464822cd8b2f2273bca7e9c8f5db92843c7bc77bfe91a29b29182242bb0c734218db185a9f43f833b36351f9d1d3520a90a
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.18.dsc' glibc_2.35-0ubuntu3.18.dsc 8888 SHA512:fad660729c6518e053161e0f1f2d362fccede889f3914707cb945b5f22bb2f3dcf2a2a1166b2a5280e753d75944642a5cd928c4b6f39c070eb38f412c1fec638
-```
 
 ### `dpkg` source package: `gmp=2:6.2.1+dfsg-3ubuntu1`
 
@@ -2523,14 +2517,9 @@ Licenses: (parsed from: `/usr/share/doc/libgstreamer-plugins-base1.0-0/copyright
 - `LGPL-2+`
 - `MIT/X11 (BSD like) LGPL-2+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris gst-plugins-base1.0=1.20.1-1ubuntu0.9
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.20.1.orig.tar.xz' gst-plugins-base1.0_1.20.1.orig.tar.xz 3290068 SHA512:679a0eee1973fa9612e2e24978e2c2d9d8fdc5732e1699b4a87712881f1549d0811719a13ff4fe77b91322ca4425c39623b371703f6b3a36fb7238b977d3e541
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.20.1-1ubuntu0.9.debian.tar.xz' gst-plugins-base1.0_1.20.1-1ubuntu0.9.debian.tar.xz 54144 SHA512:3586402350010efa176c65f699fcdc74dfe8665a77b151a2d0c03820eb38cfedb7fafc766028fbe9759e42065f0e60723c2c9cca9f85e5a54ec501244e2dce51
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.20.1-1ubuntu0.9.dsc' gst-plugins-base1.0_1.20.1-1ubuntu0.9.dsc 3833 SHA512:6da15459175d6ae352dbbfcd7af8a7e90e7ae27bc0133a50fb5f2663003104dcf0574bc22d6887e471b2c85e2da0544a7b9b4b8985de1546594cbe455d214d4a
-```
 
 ### `dpkg` source package: `gstreamer1.0=1.20.3-0ubuntu1.2`
 
@@ -6768,14 +6757,9 @@ Licenses: (parsed from: `/usr/share/doc/libopenjp2-7/copyright`, `/usr/share/doc
 - `ZLIB`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris openjpeg2=2.4.0-6ubuntu0.5
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.4.0.orig.tar.xz' openjpeg2_2.4.0.orig.tar.xz 1396964 SHA512:717ead13e0805d52138bedef1a77d51b676c5a2b882ca7f2206b665b3ba5ea2b435fd81c09780e6c1f14400a49c82fcd1eb2cbea1e1d207b541e98797ecd684f
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.4.0-6ubuntu0.5.debian.tar.xz' openjpeg2_2.4.0-6ubuntu0.5.debian.tar.xz 24832 SHA512:e752675192e0e8c2ec42d35c7382db1311bef3fd4a91e8d662bdb015a316c14e24d3907d1d3f03cc7279f2c3c7aaa3b4e37e69667a073633d3eed33a3c4d8d98
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.4.0-6ubuntu0.5.dsc' openjpeg2_2.4.0-6ubuntu0.5.dsc 2912 SHA512:d3d7a5b296d9250b09e1c7e17af38912ce584a0764ed05d5bcd9abaf22096167cf4552f4f193f4e922cfb7f9481fb71af8b7b88382d150bf7ba03492235ee70c
-```
 
 ### `dpkg` source package: `openldap=2.5.20+dfsg-0ubuntu0.22.04.1`
 
@@ -7376,14 +7360,9 @@ Licenses: (parsed from: `/usr/share/doc/libpq-dev/copyright`, `/usr/share/doc/li
 - `nagaysau-ishii`
 - `rijndael`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris postgresql-14=14.24-0ubuntu0.22.04.1
-'http://archive.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-14_14.24.orig.tar.gz' postgresql-14_14.24.orig.tar.gz 29709451 SHA512:cae6c1207f51294e486bd6eab3119242b94d888ca15f268150dc6cdf30d5c95886e35754c476d17c3fedab441a7b093ebf92d42eb44f54ae99a6ce494faf35a5
-'http://archive.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-14_14.24-0ubuntu0.22.04.1.debian.tar.xz' postgresql-14_14.24-0ubuntu0.22.04.1.debian.tar.xz 38992 SHA512:85e86e109321e2c8ce668facdf37bc4f21d5cce76eb702fa965e3ff0da87522c3ffeab3dc4de453d48bed2111653c549a31a55be2e43673751ab347cadfece93
-'http://archive.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-14_14.24-0ubuntu0.22.04.1.dsc' postgresql-14_14.24-0ubuntu0.22.04.1.dsc 3864 SHA512:d18ca5bb949a45f0c80c8db6fe05640479874269cc5ddd85ac2eef101c7ff01d0f48eccd743a52efb966b72966a5e5aac62af2a7ae9901471721a166d2e66b2d
-```
 
 ### `dpkg` source package: `procps=2:3.3.17-6ubuntu2.1`
 
