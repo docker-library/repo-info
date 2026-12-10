@@ -1,10 +1,10 @@
-# `percona:9.7.2-3`
+# `percona:9.7.4-4`
 
 ## Docker Metadata
 
-- Image ID: `sha256:bc2ae909609671219ea96d6fe6b8b05752f223922f8b9864bf38cff3c9b70735`
-- Created: `2026-12-02T19:55:58.187439858Z`
-- Virtual Size: ~ 1.71 Gb  
+- Image ID: `sha256:720c96c2467b38b7b577ae9633e561ac097e69672a60e2cc4a19a32cdc358c9a`
+- Created: `2026-12-10T00:25:10.046423538Z`
+- Virtual Size: ~ 1.72 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
@@ -12,25 +12,27 @@
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `container=oci`
-  - `PS_VERSION=9.7.2-3.1`
-  - `MYSQL_SHELL_VERSION=9.7.1-2`
+  - `PS_VERSION=9.7.4-4.1`
+  - `MYSQL_SHELL_VERSION=26.10.0.1-1`
   - `OS_VER=el9`
-  - `FULL_PERCONA_VERSION=9.7.2-3.1.el9`
-  - `FULL_MYSQL_SHELL_VERSION=9.7.1-2.el9`
+  - `FULL_PERCONA_VERSION=9.7.4-4.1.el9`
+  - `FULL_MYSQL_SHELL_VERSION=26.10.0.1-1.el9`
   - `PS_REPO=testing`
-  - `PS_TELEMETRY_VERSION=9.7.2-3-1`
+  - `PS_TELEMETRY_VERSION=9.7.4-4-1`
   - `CALL_HOME_DOWNLOAD_SHA256=5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068`
   - `KEY_RPM_DOWNLOAD_SHA256=fcf0eab4f05a1c0de6363ac4b707600a27a9d774e9b491059e59e6921b255a84`
   - `CALL_HOME_VERSION=0.1`
   - `CALL_HOME_OPTIONAL_PARAMS= -s el9`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-01T21:34:11Z`
+  - `build-date=2026-12-08T18:13:27Z`
   - `com.redhat.component=ubi9-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/a:redhat:enterprise_linux:9::appstream`
   - `description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `distribution-scope=public`
+  - `io.buildah.stage.base=scratch`
+  - `io.buildah.stage.name=1`
   - `io.buildah.version=1.45.0`
   - `io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `io.k8s.display-name=Red Hat Universal Base Image 9 Minimal`
@@ -39,12 +41,12 @@
   - `maintainer=Red Hat, Inc.`
   - `name=ubi9/ubi-minimal`
   - `org.opencontainers.image.authors=info@percona.com`
-  - `org.opencontainers.image.created=2026-12-01T21:34:11Z`
-  - `org.opencontainers.image.revision=145ee2bf4de5901056839f18b4fbc0cd018b3110`
-  - `release=1796160797`
+  - `org.opencontainers.image.created=2026-12-08T18:13:27Z`
+  - `org.opencontainers.image.revision=6f4310aebea6f3ccf292e42477c9e360cadb64b4`
+  - `release=1796753429`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 9.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=145ee2bf4de5901056839f18b4fbc0cd018b3110`
+  - `vcs-ref=6f4310aebea6f3ccf292e42477c9e360cadb64b4`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=9.9`
@@ -343,49 +345,34 @@ Licenses (from `rpm --query`): BSD
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `glib2-2.68.4-29.el9_9.1.x86_64`
+### `rpm` package: `glib2-2.68.4-29.el9_9.2.x86_64`
 
 Licenses (from `rpm --query`): LGPLv2+
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url glib2-2.68.4-29.el9_9.1
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/glib2-2.68.4-29.el9_9.1.src.rpm
+$ dnf --quiet download --source --url glib2-2.68.4-29.el9_9.2
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/glib2-2.68.4-29.el9_9.2.src.rpm
 ```
 
 ### `rpm` package: `glibc-2.34-290.el9_9.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
 
-Source:
-
-```console
-$ dnf --quiet download --source --url glibc-2.34-290.el9_9
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/glibc-2.34-290.el9_9.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `glibc-common-2.34-290.el9_9.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
 
-Source:
-
-```console
-$ dnf --quiet download --source --url glibc-common-2.34-290.el9_9
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/glibc-2.34-290.el9_9.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `glibc-minimal-langpack-2.34-290.el9_9.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
 
-Source:
-
-```console
-$ dnf --quiet download --source --url glibc-minimal-langpack-2.34-290.el9_9
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/glibc-2.34-290.el9_9.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `gmp-6.2.0-13.el9.x86_64`
 
@@ -1193,15 +1180,15 @@ $ dnf --quiet download --source --url libyaml-0.2.5-7.el9
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/l/libyaml-0.2.5-7.el9.src.rpm
 ```
 
-### `rpm` package: `libzstd-1.5.5-1.el9.x86_64`
+### `rpm` package: `libzstd-1.5.5-1.el9_9.1.x86_64`
 
 Licenses (from `rpm --query`): BSD and GPLv2
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url libzstd-1.5.5-1.el9
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zstd-1.5.5-1.el9.src.rpm
+$ dnf --quiet download --source --url libzstd-1.5.5-1.el9_9.1
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zstd-1.5.5-1.el9_9.1.src.rpm
 ```
 
 ### `rpm` package: `logrotate-3.18.0-12.el9.x86_64`
@@ -1468,13 +1455,13 @@ $ dnf --quiet download --source --url pcre2-syntax-10.40-7.el9_8.noarch
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/p/pcre2-10.40-7.el9_8.src.rpm
 ```
 
-### `rpm` package: `percona-icu-data-files-9.7.2-3.1.el9.x86_64`
+### `rpm` package: `percona-icu-data-files-9.7.4-4.1.el9.x86_64`
 
 Licenses (from `rpm --query`): Copyright (c) 2000, 2026, Oracle and/or its affiliates. All rights reserved. Under GPLv2 license as shown in the Description field..
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `percona-mysql-shell-9.7.1-2.el9.x86_64`
+### `rpm` package: `percona-mysql-shell-26.10.0.1-1.el9.x86_64`
 
 Licenses (from `rpm --query`): GPLv2
 
@@ -1486,37 +1473,37 @@ Licenses (from `rpm --query`): GPL-3.0+
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `percona-server-client-9.7.2-3.1.el9.x86_64`
+### `rpm` package: `percona-server-client-9.7.4-4.1.el9.x86_64`
 
 Licenses (from `rpm --query`): Copyright (c) 2000, 2026, Oracle and/or its affiliates. All rights reserved. Under GPLv2 license as shown in the Description field..
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `percona-server-client-plugins-9.7.2-3.1.el9.x86_64`
+### `rpm` package: `percona-server-client-plugins-9.7.4-4.1.el9.x86_64`
 
 Licenses (from `rpm --query`): Copyright (c) 2000, 2026, Oracle and/or its affiliates. All rights reserved. Under GPLv2 license as shown in the Description field..
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `percona-server-devel-9.7.2-3.1.el9.x86_64`
+### `rpm` package: `percona-server-devel-9.7.4-4.1.el9.x86_64`
 
 Licenses (from `rpm --query`): Copyright (c) 2000, 2026, Oracle and/or its affiliates. All rights reserved. Under GPLv2 license as shown in the Description field..
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `percona-server-rocksdb-9.7.2-3.1.el9.x86_64`
+### `rpm` package: `percona-server-rocksdb-9.7.4-4.1.el9.x86_64`
 
 Licenses (from `rpm --query`): Copyright (c) 2000, 2026, Oracle and/or its affiliates. All rights reserved. Under GPLv2 license as shown in the Description field..
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `percona-server-server-9.7.2-3.1.el9.x86_64`
+### `rpm` package: `percona-server-server-9.7.4-4.1.el9.x86_64`
 
 Licenses (from `rpm --query`): Copyright (c) 2000, 2026, Oracle and/or its affiliates. All rights reserved. Under GPLv2 license as shown in the Description field..
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `percona-server-shared-9.7.2-3.1.el9.x86_64`
+### `rpm` package: `percona-server-shared-9.7.4-4.1.el9.x86_64`
 
 Licenses (from `rpm --query`): Copyright (c) 2000, 2026, Oracle and/or its affiliates. All rights reserved. Under GPLv2 license as shown in the Description field..
 
