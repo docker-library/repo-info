@@ -1,7 +1,7 @@
 ## `sonarqube:datacenter-app`
 
 ```console
-$ docker pull sonarqube@sha256:7d5ae97099aabf7a3171f8705790bcf14703fb5d911effbae49a16e6ac7fad1a
+$ docker pull sonarqube@sha256:d10bb8d4a5f36d5acb9a6f9805c809be9c92a438565c4995b2ae0df483a4a734
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -157,13 +157,13 @@ $ docker pull sonarqube@sha256:6bebaea07f3e22957e0ec2b6b93ac0940c455a467e423d21d
 ### `sonarqube:datacenter-app` - linux; arm64 variant v8
 
 ```console
-$ docker pull sonarqube@sha256:2886a717f1d8465f6193e836adfec52f21d567ccf0687beb8c40d5f3876ea20f
+$ docker pull sonarqube@sha256:a087a36935dcac0d30272c1c86651a2e50583576a289f94268241ff3713be023
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.7 GB (1712011350 bytes)**  
+-	Total Size: **1.8 GB (1759544913 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a67b49078824f6df7084d1a11618349731226e1709b3dec4e7c5e245b9f80d22`
+-	Image ID: `sha256:151400106e36e7ac1b25295ad3b2b1f6f96a3cd48e1fa0db8ea541094646eb01`
 -	Entrypoint: `["\/opt\/sonarqube\/docker\/run.sh"]`
 -	Default Command: `["\/opt\/sonarqube\/docker\/sonar.sh"]`
 
@@ -198,44 +198,44 @@ COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 # Wed, 02 Dec 2026 05:10:26 GMT
 CMD ["jshell"]
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 LABEL io.k8s.description=SonarQube Server is a self-managed, automatic code review tool that systematically helps you deliver Clean Code.
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 LABEL io.openshift.min-cpu=400m
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 LABEL io.openshift.min-memory=2048M
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 LABEL io.openshift.non-scalable=false
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 LABEL io.openshift.tags=sonarqube,static-code-analysis,code-quality,clean-code
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 LABEL org.opencontainers.image.url=https://github.com/SonarSource/docker-sonarqube
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Mon, 07 Dec 2026 19:42:41 GMT
-ARG SONARQUBE_VERSION=2026.5.7.136475
-# Mon, 07 Dec 2026 19:42:41 GMT
-ARG SONARQUBE_ZIP_URL=https://binaries.sonarsource.com/CommercialDistribution/sonarqube-datacenter/sonarqube-datacenter-2026.5.7.136475.zip
-# Mon, 07 Dec 2026 19:42:41 GMT
-ENV DOCKER_RUNNING=true JAVA_HOME=/opt/java/openjdk SONARQUBE_HOME=/opt/sonarqube SONAR_VERSION=2026.5.7.136475 SQ_DATA_DIR=/opt/sonarqube/data SQ_EXTENSIONS_DIR=/opt/sonarqube/extensions SQ_LOGS_DIR=/opt/sonarqube/logs SQ_TEMP_DIR=/opt/sonarqube/temp SONAR_CLUSTER_NODE_TYPE=application SONAR_CLUSTER_ENABLED=true
-# Mon, 07 Dec 2026 19:42:41 GMT
-# ARGS: SONARQUBE_VERSION=2026.5.7.136475 SONARQUBE_ZIP_URL=https://binaries.sonarsource.com/CommercialDistribution/sonarqube-datacenter/sonarqube-datacenter-2026.5.7.136475.zip
+# Thu, 10 Dec 2026 20:18:09 GMT
+ARG SONARQUBE_VERSION=2026.6.0.136796
+# Thu, 10 Dec 2026 20:18:09 GMT
+ARG SONARQUBE_ZIP_URL=https://binaries.sonarsource.com/CommercialDistribution/sonarqube-datacenter/sonarqube-datacenter-2026.6.0.136796.zip
+# Thu, 10 Dec 2026 20:18:09 GMT
+ENV DOCKER_RUNNING=true JAVA_HOME=/opt/java/openjdk SONARQUBE_HOME=/opt/sonarqube SONAR_VERSION=2026.6.0.136796 SQ_DATA_DIR=/opt/sonarqube/data SQ_EXTENSIONS_DIR=/opt/sonarqube/extensions SQ_LOGS_DIR=/opt/sonarqube/logs SQ_TEMP_DIR=/opt/sonarqube/temp SONAR_CLUSTER_NODE_TYPE=application SONAR_CLUSTER_ENABLED=true
+# Thu, 10 Dec 2026 20:18:09 GMT
+# ARGS: SONARQUBE_VERSION=2026.6.0.136796 SONARQUBE_ZIP_URL=https://binaries.sonarsource.com/CommercialDistribution/sonarqube-datacenter/sonarqube-datacenter-2026.6.0.136796.zip
 RUN set -eux;     deluser ubuntu;     useradd --system --uid 1000 --gid 0 sonarqube;     apt-get update;     apt-get --no-install-recommends -y install         bash         ca-certificates         curl         fonts-dejavu         gnupg         iproute2         unzip;     echo "networkaddress.cache.ttl=5" >> "${JAVA_HOME}/conf/security/java.security";     sed --in-place --expression="s?securerandom.source=file:/dev/random?securerandom.source=file:/dev/urandom?g" "${JAVA_HOME}/conf/security/java.security";     emsign_g3_alias='cn_emsign_ecc_root_ca__g3,o_emudhra_technologies_limited,ou_emsign_pki,c_in [jdk]';     emsign_g3_sha256='86:A1:EC:BA:08:9C:4A:8D:3B:BE:27:34:C6:12:BA:34:1D:81:3E:04:3C:F9:E8:A8:62:CD:5C:57:A3:6B:BE:6B';     if keytool -list -cacerts -storepass changeit -alias "${emsign_g3_alias}" > /dev/null 2>&1; then         keytool -delete -cacerts -storepass changeit -alias "${emsign_g3_alias}";     fi;     keytool -list -cacerts -storepass changeit > /tmp/cacerts.txt;     if grep -q "${emsign_g3_sha256}" /tmp/cacerts.txt; then         echo "emSign ECC Root CA - G3 is still trusted by the JDK" >&2; exit 1;     fi;     rm /tmp/cacerts.txt;     if [ -e /etc/ssl/certs/emSign_ECC_Root_CA_-_G3.pem ]; then         echo "emSign ECC Root CA - G3 is still trusted by the OS"             "(ca-certificates $(dpkg-query -W -f='${Version}' ca-certificates))" >&2;         exit 1;     fi;     for server in $(shuf -e hkps://keyserver.ubuntu.com) ; do         gpg --batch --keyserver "${server}" --recv-keys 679F1EE92B19609DE816FDE81DB198F93525EC1A && break || : ;     done;     cd /opt;     curl --proto "=https" --fail --output sonarqube.zip --silent --show-error "${SONARQUBE_ZIP_URL}";     curl --proto "=https" --fail --output sonarqube.zip.asc --silent --show-error "${SONARQUBE_ZIP_URL}.asc";     gpg --batch --verify sonarqube.zip.asc sonarqube.zip;     unzip -q sonarqube.zip;     mv "sonarqube-${SONARQUBE_VERSION}" sonarqube;     rm sonarqube.zip*;     rm -rf ${SONARQUBE_HOME}/bin/*;     ln -s "${SONARQUBE_HOME}/lib/sonar-application-${SONARQUBE_VERSION}.jar" "${SONARQUBE_HOME}/lib/sonarqube.jar";     chown -R sonarqube:root ${SONARQUBE_HOME};     chown -R sonarqube:root "${SQ_DATA_DIR}" "${SQ_EXTENSIONS_DIR}" "${SQ_LOGS_DIR}" "${SQ_TEMP_DIR}";     chmod -R 550 ${SONARQUBE_HOME};     chmod -R 770 "${SQ_DATA_DIR}" "${SQ_EXTENSIONS_DIR}" "${SQ_LOGS_DIR}" "${SQ_TEMP_DIR}";     apt-get remove -y gnupg unzip;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 VOLUME [/opt/sonarqube/data /opt/sonarqube/extensions /opt/sonarqube/logs /opt/sonarqube/temp]
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 COPY --chown=root:root --chmod=555 run.sh sonar.sh /opt/sonarqube/docker/ # buildkit
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 WORKDIR /opt/sonarqube
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 EXPOSE map[9000/tcp:{}]
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 USER sonarqube
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 STOPSIGNAL SIGINT
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 ENTRYPOINT ["/opt/sonarqube/docker/run.sh"]
-# Mon, 07 Dec 2026 19:42:41 GMT
+# Thu, 10 Dec 2026 20:18:09 GMT
 CMD ["/opt/sonarqube/docker/sonar.sh"]
 ```
 
@@ -260,13 +260,13 @@ CMD ["/opt/sonarqube/docker/sonar.sh"]
 		Last Modified: Wed, 02 Dec 2026 05:10:42 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fcefd56e3b0355323d8deb157797e3f5e6ffa4e74b7c712fc0bee337c77bc807`  
-		Last Modified: Mon, 07 Dec 2026 19:44:21 GMT  
-		Size: 1.6 GB (1570478686 bytes)  
+	-	`sha256:bd1d471be5daf65138fdd2603513b2e4420d24326454ecc2895708b51164c4cf`  
+		Last Modified: Thu, 10 Dec 2026 20:19:52 GMT  
+		Size: 1.6 GB (1618012248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67954822b53de071c60e8bf87c30f3b5abbd77e7d995cc1bc2192cb2922fac79`  
-		Last Modified: Mon, 07 Dec 2026 19:43:55 GMT  
-		Size: 1.4 KB (1415 bytes)  
+	-	`sha256:b16684ee7cc2abb2c8c0ca23d760e6dd550d6c1fd4c7684255c2480d070ad4af`  
+		Last Modified: Thu, 10 Dec 2026 20:19:25 GMT  
+		Size: 1.4 KB (1416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -276,23 +276,23 @@ CMD ["/opt/sonarqube/docker/sonar.sh"]
 ### `sonarqube:datacenter-app` - unknown; unknown
 
 ```console
-$ docker pull sonarqube@sha256:b69527cbb3e30e4b92210af47852375a9fb4f19efbab76b603195e76b624af4f
+$ docker pull sonarqube@sha256:e9fdc427e2cb018b0c9be6d683bcf7d52839cfe9cd626603219c52357df64d2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5462156 bytes)**  
+-	Total Size: **5.4 MB (5412805 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a45e9ba0160087ecf076b2dda430bc997b2da8ad3947217d80f6fe6a2c9cd60`
+-	Image ID: `sha256:845aec6d6f34f5240120a67347d38cfd264b0c59e55178b5260575f5cd3ee9c0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e8637af182d3834f0a78c43771829aaf9d1802c53a77543a67b39b9695c0ba02`  
-		Last Modified: Mon, 07 Dec 2026 19:43:55 GMT  
-		Size: 5.4 MB (5438854 bytes)  
+	-	`sha256:f12571b6133441e12d2e330951d34c7d761f57d8e6bde16b60abff21e8e5cd4a`  
+		Last Modified: Thu, 10 Dec 2026 20:19:25 GMT  
+		Size: 5.4 MB (5389856 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:efe212e9daa25c0c5c0f30626a0463b02406d208b4da4843763484870d54ab57`  
-		Last Modified: Mon, 07 Dec 2026 19:43:55 GMT  
-		Size: 23.3 KB (23302 bytes)  
+	-	`sha256:8c2b57baa92f41488ae276ea407bddc7665d4e6803306a2085132540d885a6bd`  
+		Last Modified: Thu, 10 Dec 2026 20:19:25 GMT  
+		Size: 22.9 KB (22949 bytes)  
 		MIME: application/vnd.in-toto+json
