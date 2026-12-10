@@ -1,4 +1,4 @@
-# `sapmachine:lts-alpine`
+# `sapmachine:lts-alpine-3.23`
 
 ## Docker Metadata
 

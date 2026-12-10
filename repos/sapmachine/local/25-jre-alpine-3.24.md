@@ -1,4 +1,4 @@
-# `sapmachine:lts-jre-alpine-3.24`
+# `sapmachine:lts-jre-alpine`
 
 ## Docker Metadata
 

@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:2bc5511d03fd4e39c34078af926809e355c2edf73670a2af8769f273da1e2454`
-- Created: `2026-11-18T16:39:46.813256209Z`
-- Virtual Size: ~ 180.31 Mb  
+- Image ID: `sha256:da8e75f4c94dcdebe02c23ff6868ed2233e4256793034b7ba76f008f9dcd8ba8`
+- Created: `2026-11-18T16:39:24.640557054Z`
+- Virtual Size: ~ 180.73 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["sh"]`
@@ -17,16 +17,16 @@
 ### `apk` package: `alpine-baselayout`
 
 ```console
-alpine-baselayout-3.7.2-r0 description:
+alpine-baselayout-3.7.2-r1 description:
 Alpine base dir structure and init scripts
 
-alpine-baselayout-3.7.2-r0 webpage:
+alpine-baselayout-3.7.2-r1 webpage:
 https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout
 
-alpine-baselayout-3.7.2-r0 installed size:
+alpine-baselayout-3.7.2-r1 installed size:
 6552 B
 
-alpine-baselayout-3.7.2-r0 license:
+alpine-baselayout-3.7.2-r1 license:
 GPL-2.0-only
 
 ```
@@ -34,16 +34,16 @@ GPL-2.0-only
 ### `apk` package: `alpine-baselayout-data`
 
 ```console
-alpine-baselayout-data-3.7.2-r0 description:
+alpine-baselayout-data-3.7.2-r1 description:
 Alpine base dir structure and init scripts
 
-alpine-baselayout-data-3.7.2-r0 webpage:
+alpine-baselayout-data-3.7.2-r1 webpage:
 https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout
 
-alpine-baselayout-data-3.7.2-r0 installed size:
+alpine-baselayout-data-3.7.2-r1 installed size:
 18 KiB
 
-alpine-baselayout-data-3.7.2-r0 license:
+alpine-baselayout-data-3.7.2-r1 license:
 GPL-2.0-only
 
 ```
@@ -68,16 +68,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.23.8-r0 description:
+alpine-release-3.24.4-r0 description:
 Alpine release data
 
-alpine-release-3.23.8-r0 webpage:
+alpine-release-3.24.4-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.23.8-r0 installed size:
+alpine-release-3.24.4-r0 installed size:
 343 B
 
-alpine-release-3.23.8-r0 license:
+alpine-release-3.24.4-r0 license:
 MIT
 
 ```
@@ -85,16 +85,16 @@ MIT
 ### `apk` package: `alsa-lib`
 
 ```console
-alsa-lib-1.2.14-r2 description:
+alsa-lib-1.2.15.3-r0 description:
 Advanced Linux Sound Architecture (ALSA) library
 
-alsa-lib-1.2.14-r2 webpage:
+alsa-lib-1.2.15.3-r0 webpage:
 https://alsa-project.org/
 
-alsa-lib-1.2.14-r2 installed size:
-1194 KiB
+alsa-lib-1.2.15.3-r0 installed size:
+1229 KiB
 
-alsa-lib-1.2.14-r2 license:
+alsa-lib-1.2.15.3-r0 license:
 LGPL-2.1-or-later
 
 ```
@@ -136,16 +136,16 @@ MIT
 ### `apk` package: `busybox`
 
 ```console
-busybox-1.37.0-r30 description:
+busybox-1.37.0-r31 description:
 Size optimized toolbox of many common UNIX utilities
 
-busybox-1.37.0-r30 webpage:
+busybox-1.37.0-r31 webpage:
 https://busybox.net/
 
-busybox-1.37.0-r30 installed size:
+busybox-1.37.0-r31 installed size:
 794 KiB
 
-busybox-1.37.0-r30 license:
+busybox-1.37.0-r31 license:
 GPL-2.0-only
 
 ```
@@ -153,16 +153,16 @@ GPL-2.0-only
 ### `apk` package: `busybox-binsh`
 
 ```console
-busybox-binsh-1.37.0-r30 description:
+busybox-binsh-1.37.0-r31 description:
 busybox ash /bin/sh
 
-busybox-binsh-1.37.0-r30 webpage:
+busybox-binsh-1.37.0-r31 webpage:
 https://busybox.net/
 
-busybox-binsh-1.37.0-r30 installed size:
+busybox-binsh-1.37.0-r31 installed size:
 1 B
 
-busybox-binsh-1.37.0-r30 license:
+busybox-binsh-1.37.0-r31 license:
 GPL-2.0-only
 
 ```
@@ -187,16 +187,16 @@ MPL-2.0 AND MIT
 ### `apk` package: `fontconfig`
 
 ```console
-fontconfig-2.17.1-r0 description:
+fontconfig-2.17.1-r1 description:
 Library for configuring and customizing font access
 
-fontconfig-2.17.1-r0 webpage:
+fontconfig-2.17.1-r1 webpage:
 https://www.freedesktop.org/wiki/Software/fontconfig
 
-fontconfig-2.17.1-r0 installed size:
+fontconfig-2.17.1-r1 installed size:
 518 KiB
 
-fontconfig-2.17.1-r0 license:
+fontconfig-2.17.1-r1 license:
 MIT
 
 ```
@@ -221,16 +221,16 @@ FTL OR GPL-2.0-or-later
 ### `apk` package: `java-common`
 
 ```console
-java-common-1.0-r1 description:
+java-common-1.0-r2 description:
 Java common (updates java links)
 
-java-common-1.0-r1 webpage:
-https://git.alpinelinux.org/aports/
+java-common-1.0-r2 webpage:
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/community/java-common
 
-java-common-1.0-r1 installed size:
+java-common-1.0-r2 installed size:
 1 B
 
-java-common-1.0-r1 license:
+java-common-1.0-r2 license:
 GPL-2.0-or-later
 
 ```
@@ -323,16 +323,16 @@ MIT
 ### `apk` package: `libmd`
 
 ```console
-libmd-1.1.0-r0 description:
+libmd-1.2.0-r0 description:
 Message Digest functions from BSD systems
 
-libmd-1.1.0-r0 webpage:
+libmd-1.2.0-r0 webpage:
 https://www.hadrons.org/software/libmd/
 
-libmd-1.1.0-r0 installed size:
-49 KiB
+libmd-1.2.0-r0 installed size:
+61 KiB
 
-libmd-1.1.0-r0 license:
+libmd-1.2.0-r0 license:
 BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain
 
 ```
@@ -374,16 +374,16 @@ Apache-2.0
 ### `apk` package: `libx11`
 
 ```console
-libx11-1.8.12-r1 description:
+libx11-1.8.14-r0 description:
 X11 client-side library
 
-libx11-1.8.12-r1 webpage:
+libx11-1.8.14-r0 webpage:
 https://xorg.freedesktop.org/
 
-libx11-1.8.12-r1 installed size:
+libx11-1.8.14-r0 installed size:
 2271 KiB
 
-libx11-1.8.12-r1 license:
+libx11-1.8.14-r0 license:
 X11
 
 ```
@@ -408,16 +408,16 @@ MIT
 ### `apk` package: `libxcb`
 
 ```console
-libxcb-1.17.0-r1 description:
+libxcb-1.17.0-r2 description:
 X11 client-side library
 
-libxcb-1.17.0-r1 webpage:
+libxcb-1.17.0-r2 webpage:
 https://xcb.freedesktop.org/
 
-libxcb-1.17.0-r1 installed size:
+libxcb-1.17.0-r2 installed size:
 943 KiB
 
-libxcb-1.17.0-r1 license:
+libxcb-1.17.0-r2 license:
 MIT
 
 ```
@@ -442,16 +442,16 @@ MIT
 ### `apk` package: `libxext`
 
 ```console
-libxext-1.3.6-r2 description:
+libxext-1.3.7-r0 description:
 X11 miscellaneous extensions library
 
-libxext-1.3.6-r2 webpage:
+libxext-1.3.7-r0 webpage:
 https://xorg.freedesktop.org/
 
-libxext-1.3.6-r2 installed size:
+libxext-1.3.7-r0 installed size:
 66 KiB
 
-libxext-1.3.6-r2 license:
+libxext-1.3.7-r0 license:
 MIT
 
 ```
@@ -459,16 +459,16 @@ MIT
 ### `apk` package: `libxi`
 
 ```console
-libxi-1.8.2-r0 description:
+libxi-1.8.4-r0 description:
 X11 Input extension library
 
-libxi-1.8.2-r0 webpage:
+libxi-1.8.4-r0 webpage:
 https://www.x.org
 
-libxi-1.8.2-r0 installed size:
+libxi-1.8.4-r0 installed size:
 61 KiB
 
-libxi-1.8.2-r0 license:
+libxi-1.8.4-r0 license:
 MIT AND X11
 
 ```
@@ -476,16 +476,16 @@ MIT AND X11
 ### `apk` package: `libxrender`
 
 ```console
-libxrender-0.9.12-r0 description:
+libxrender-0.9.13-r0 description:
 X Rendering Extension client library
 
-libxrender-0.9.12-r0 webpage:
+libxrender-0.9.13-r0 webpage:
 https://xorg.freedesktop.org/
 
-libxrender-0.9.12-r0 installed size:
+libxrender-0.9.13-r0 installed size:
 41 KiB
 
-libxrender-0.9.12-r0 license:
+libxrender-0.9.13-r0 license:
 MIT
 
 ```
@@ -493,16 +493,16 @@ MIT
 ### `apk` package: `libxtst`
 
 ```console
-libxtst-1.2.5-r0 description:
+libxtst-1.2.6-r0 description:
 X11 Testing -- Resource extension library
 
-libxtst-1.2.5-r0 webpage:
+libxtst-1.2.6-r0 webpage:
 https://wiki.freedesktop.org/xorg/
 
-libxtst-1.2.5-r0 installed size:
+libxtst-1.2.6-r0 installed size:
 25 KiB
 
-libxtst-1.2.5-r0 license:
+libxtst-1.2.6-r0 license:
 MIT
 
 ```
@@ -510,16 +510,16 @@ MIT
 ### `apk` package: `musl`
 
 ```console
-musl-1.2.5-r24 description:
+musl-1.2.6-r3 description:
 the musl c library (libc) implementation
 
-musl-1.2.5-r24 webpage:
+musl-1.2.6-r3 webpage:
 https://musl.libc.org/
 
-musl-1.2.5-r24 installed size:
-650 KiB
+musl-1.2.6-r3 installed size:
+654 KiB
 
-musl-1.2.5-r24 license:
+musl-1.2.6-r3 license:
 MIT
 
 ```
@@ -527,16 +527,16 @@ MIT
 ### `apk` package: `musl-utils`
 
 ```console
-musl-utils-1.2.5-r24 description:
+musl-utils-1.2.6-r3 description:
 the musl c library (libc) implementation
 
-musl-utils-1.2.5-r24 webpage:
+musl-utils-1.2.6-r3 webpage:
 https://musl.libc.org/
 
-musl-utils-1.2.5-r24 installed size:
+musl-utils-1.2.6-r3 installed size:
 54 KiB
 
-musl-utils-1.2.5-r24 license:
+musl-utils-1.2.6-r3 license:
 MIT AND BSD-2-Clause AND GPL-2.0-or-later
 
 ```
@@ -544,16 +544,16 @@ MIT AND BSD-2-Clause AND GPL-2.0-or-later
 ### `apk` package: `nspr`
 
 ```console
-nspr-4.36-r0 description:
+nspr-4.38.2-r0 description:
 Netscape Portable Runtime
 
-nspr-4.36-r0 webpage:
+nspr-4.38.2-r0 webpage:
 https://www.mozilla.org/projects/nspr/
 
-nspr-4.36-r0 installed size:
+nspr-4.38.2-r0 installed size:
 275 KiB
 
-nspr-4.36-r0 license:
+nspr-4.38.2-r0 license:
 MPL-2.0
 
 ```
@@ -561,16 +561,16 @@ MPL-2.0
 ### `apk` package: `nss`
 
 ```console
-nss-3.123.1-r0 description:
+nss-3.133-r0 description:
 Mozilla Network Security Services
 
-nss-3.123.1-r0 webpage:
+nss-3.133-r0 webpage:
 https://developer.mozilla.org/docs/Mozilla/Projects/NSS
 
-nss-3.123.1-r0 installed size:
-3984 KiB
+nss-3.133-r0 installed size:
+4204 KiB
 
-nss-3.123.1-r0 license:
+nss-3.133-r0 license:
 MPL-2.0
 
 ```
@@ -595,16 +595,16 @@ GPL-2.0-with-classpath-exception
 ### `apk` package: `scanelf`
 
 ```console
-scanelf-1.3.8-r2 description:
+scanelf-1.3.9-r1 description:
 Scan ELF binaries for stuff
 
-scanelf-1.3.8-r2 webpage:
+scanelf-1.3.9-r1 webpage:
 https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities
 
-scanelf-1.3.8-r2 installed size:
+scanelf-1.3.9-r1 installed size:
 65 KiB
 
-scanelf-1.3.8-r2 license:
+scanelf-1.3.9-r1 license:
 GPL-2.0-only
 
 ```
@@ -629,16 +629,16 @@ blessing
 ### `apk` package: `ssl_client`
 
 ```console
-ssl_client-1.37.0-r30 description:
+ssl_client-1.37.0-r31 description:
 External ssl_client for busybox wget
 
-ssl_client-1.37.0-r30 webpage:
+ssl_client-1.37.0-r31 webpage:
 https://busybox.net/
 
-ssl_client-1.37.0-r30 installed size:
+ssl_client-1.37.0-r31 installed size:
 14 KiB
 
-ssl_client-1.37.0-r30 license:
+ssl_client-1.37.0-r31 license:
 GPL-2.0-only
 
 ```

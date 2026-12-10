@@ -1,4 +1,4 @@
-# `sapmachine:21-alpine-3.24`
+# `sapmachine:21-alpine`
 
 ## Docker Metadata
 
