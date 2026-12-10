@@ -22,7 +22,7 @@
 ## `httpd:2`
 
 ```console
-$ docker pull httpd@sha256:08129289a2d280a9f26546a5d339ca02111256a49a56c713a2da3dcb16a57c1e
+$ docker pull httpd@sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -512,43 +512,43 @@ $ docker pull httpd@sha256:1308ed77be5dd1ad8f552118c6da5839c9ef9eca74ae86a7eb525
 ### `httpd:2` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:cd32aa1d0a5fc9274e8bbe0dd4d589db357613d2d50a93eb7cadd37cf7a0292d
+$ docker pull httpd@sha256:44d8bb7d210cd0bb79abf995a939a463cb30e1c3dac0e572a94688a114b35b6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50237791 bytes)**  
+-	Total Size: **61.1 MB (61061409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0634c1453f9ccfa7e6baf57d79f6d8f7587b45a072fa2056c72446eb9a6b084`
+-	Image ID: `sha256:053c712683cf8833b973efa96465296dbf736798eb76265a3fe4950f57ebb6c6`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV HTTPD_PREFIX=/usr/local/apache2
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
-# Tue, 24 Nov 2026 04:22:20 GMT
+# Wed, 09 Dec 2026 22:12:18 GMT
 WORKDIR /usr/local/apache2
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
 RUN set -eux; 	apt-get install --update -y --no-install-recommends 		ca-certificates 		libaprutil1-ldap 		libldap-common 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_VERSION=2.4.71
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_VERSION=2.4.72
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Wed, 09 Dec 2026 22:12:32 GMT
 ENV HTTPD_PATCHES=
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --update -y --no-install-recommends 		bzip2 		dpkg-dev 		gcc 		gnupg 		libapr1-dev 		libaprutil1-dev 		libbrotli-dev 		libcurl4-openssl-dev 		libjansson-dev 		liblua5.2-dev 		libnghttp2-dev 		libpcre2-dev 		libssl-dev 		libxml2-dev 		make 		patch 		wget 		zlib1g-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	CFLAGS="$(dpkg-buildflags --get CFLAGS)"; 	CPPFLAGS="$(dpkg-buildflags --get CPPFLAGS)"; 	LDFLAGS="$(dpkg-buildflags --get LDFLAGS)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 		--enable-pie 		CFLAGS="-pipe $CFLAGS" 		CPPFLAGS="$CPPFLAGS" 		LDFLAGS="-Wl,--as-needed $LDFLAGS" 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		httpd -v # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -557,48 +557,48 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f29ec8cdec77da8ff8b6aadc881925182cb69d746092be16230ba66ebdbcb8c`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 145.0 B  
+	-	`sha256:612c0ee6c53448f1f650cb81c77f158702664492a5f1398bfdadfac301f794fe`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aed22fa71507bb9963039a45c2494f8e9ce6f01162438a99a0885ae0eafe275e`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.1 MB (2149452 bytes)  
+	-	`sha256:662445dc8a8c1e92ee89fc4cacf734f9591c1e3293935aa9604130ab5befa716`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 5.4 MB (5370775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec8f026f8210e3f0a4a0ee5c440f89918b69b1a57640ffaea2093dad79f40289`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 14.4 MB (14435233 bytes)  
+	-	`sha256:75241518e2db909bdee9c9500347a41808d53a595a1e580702bd60f8b1d2c6c4`  
+		Last Modified: Wed, 09 Dec 2026 22:16:55 GMT  
+		Size: 22.0 MB (22037530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02735cc8d87144ab927c14b901490e64f64bee7761e92a5013f1fafb9cd7ea89`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 290.0 B  
+	-	`sha256:cc7de16470f54ae0e07e50b7ef73079789431708831867db04a450222f6d34c7`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 289.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:2` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:5fbaf62dd763fe98b5830b1fff1ff65534480643d54ccbfaeae5c1c8de32b9c7
+$ docker pull httpd@sha256:9110f60622c4657624433a609caf3468dd7ec17006f6660f3b2149f43e6f249a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2338890 bytes)**  
+-	Total Size: **2.3 MB (2338932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ae96836896ab852f824778af736296e83c4ace855ee6a0fed6d2ec085fc14377`
+-	Image ID: `sha256:f2afd6e39a8dcb30dc9c4a8a88ec09126bd6ac85a48833c2b17107665e5249ef`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:869d15f9000cd79fcb3fd332a72328e67f408b9cc667fae25df9710be02fa5a0`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.3 MB (2301207 bytes)  
+	-	`sha256:e1bad91a7399183707dabdab008116a8aab1ef571843cc54aaeb3e55f1d470c9`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 2.3 MB (2301249 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5ed939bc7bf399e661c3976b5718652833630edac7c5346924a3e14b3093153d`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
+	-	`sha256:c5a45fcc16462c1409fd442698abad592ac41acbdf6ce9394ff6b9c465f7079e`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
 		Size: 37.7 KB (37683 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -791,7 +791,7 @@ $ docker pull httpd@sha256:a68a1aa5ec2425f25b9a43618e5bbe8337f785c03a529b6f2e1cb
 ## `httpd:2-alpine`
 
 ```console
-$ docker pull httpd@sha256:b655f641aae00573f774d31958ca926eefb624e911c55f632d047ac78c6bd468
+$ docker pull httpd@sha256:a974601d1fc8ff8bb5e4e0dd5533b059d87ff42888ec95706638710958f61f8e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1317,13 +1317,13 @@ $ docker pull httpd@sha256:ffc91ccc72af3c12a16680edf30f8d37435b0e99c7e2d7afcd96f
 ### `httpd:2-alpine` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:1bdc55bb3ef855c1467bfe271f1af44ca21dfb2278cb9e5d7ff72b3f3252e4af
+$ docker pull httpd@sha256:42d60a0861b02392b3991da661e5d82cce5bec03ab1d177ca374e561274bb7f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.5 MB (21527359 bytes)**  
+-	Total Size: **21.5 MB (21546060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:433a7f063b438aa6e9db81e2b59563ee1fd5173f034d483ace5fd766b8fb1055`
+-	Image ID: `sha256:cb7b226f5cef12b2ef29fe6ee293862f5cdc1f313f78987b88fd78e9a50703e3`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
@@ -1344,20 +1344,20 @@ WORKDIR /usr/local/apache2
 # Tue, 08 Dec 2026 05:05:17 GMT
 RUN set -eux; 	apk add --no-cache 		apr 		apr-util 		apr-util-ldap 		ca-certificates 		perl 	; # buildkit
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_VERSION=2.4.71
+ENV HTTPD_VERSION=2.4.72
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
 # Tue, 08 Dec 2026 05:05:17 GMT
 ENV HTTPD_PATCHES=
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		apr-dev 		apr-util-dev 		coreutils 		dpkg-dev dpkg 		gcc 		gnupg 		libc-dev 		patch 		curl-dev 		jansson-dev 		libxml2-dev 		lua-dev 		make 		nghttp2-dev 		openssl 		openssl-dev 		pcre-dev 		tar 		zlib-dev 		brotli-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			'https://www.apache.org/dyn/closer.cgi?action=download&filename=' 			https://downloads.apache.org/ 			https://www-us.apache.org/dist/ 			https://www.apache.org/dist/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	command -v gpgconf && gpgconf --kill all || :; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		deps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .httpd-so-deps $deps; 	apk del --no-network .build-deps; 		httpd -v # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -1382,36 +1382,36 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
 		Size: 11.5 MB (11472013 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca5762531b0ff7388d56ba06f8548487a6abd600eec508080f18d28ced34276c`  
-		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
-		Size: 6.2 MB (6216721 bytes)  
+	-	`sha256:971e80de8158b068075c115a6b087054198713451185e6d17b4b86557b14827a`  
+		Last Modified: Wed, 09 Dec 2026 22:14:22 GMT  
+		Size: 6.2 MB (6235416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a409163c2ca0055835e54edd4c20106e3612851c1cd2bd1df206ecb3623430e5`  
-		Last Modified: Tue, 08 Dec 2026 05:07:20 GMT  
-		Size: 286.0 B  
+	-	`sha256:1d7cc7211dbfe53b3324934e138e9a861d0aea92f964ebffae2858ea2655e8c5`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 292.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:2-alpine` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:62004a763ca262e19f19ceebbea11b8a7bebfe913b989fbfb81883950a1d33ac
+$ docker pull httpd@sha256:03873ce10046caffcdd3ef749a30a58269a7a1d677425c4735a4002e923ddc3f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **1.2 MB (1232522 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eda5eecb980a53d6ef64ae326bf314fbbfd8b1fb40d5ae24f9927a26f1ab1a87`
+-	Image ID: `sha256:9db0147f85d6422c45145460e94831610e429b6fde7d2936c656f445a12fd2af`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c1d72ab8fced8b169ea69e4b17ccbbfcf35c5d851788643331260cf1e95325ed`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:17415af52ea8600f1a89529fe6391589744f97ccb5cc58bc3905fdf5767db1e8`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 1.2 MB (1194242 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:980c663d9a4589e42d0bad9870e5476e6012ffbbdc04fa7e2081d57e8ffba9ef`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:6fc862db16cbf2203b8b8bf7aeb0cf71867e570ab33d0568f9fa6ce82f73d04f`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 38.3 KB (38280 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1620,7 +1620,7 @@ $ docker pull httpd@sha256:9140def0ee99ea124749f9e78a0e5af66e13a9baad677017a0f56
 ## `httpd:2-alpine3.25`
 
 ```console
-$ docker pull httpd@sha256:53d749ec9837599a691deded3d681e5030298788b3e6b010706159c1559e1c53
+$ docker pull httpd@sha256:e69c8b2d4380e31900c8ddf997d21941db2c05ce5c09a55c427738982a03c8e4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2144,13 +2144,13 @@ $ docker pull httpd@sha256:ffc91ccc72af3c12a16680edf30f8d37435b0e99c7e2d7afcd96f
 ### `httpd:2-alpine3.25` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:1bdc55bb3ef855c1467bfe271f1af44ca21dfb2278cb9e5d7ff72b3f3252e4af
+$ docker pull httpd@sha256:42d60a0861b02392b3991da661e5d82cce5bec03ab1d177ca374e561274bb7f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.5 MB (21527359 bytes)**  
+-	Total Size: **21.5 MB (21546060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:433a7f063b438aa6e9db81e2b59563ee1fd5173f034d483ace5fd766b8fb1055`
+-	Image ID: `sha256:cb7b226f5cef12b2ef29fe6ee293862f5cdc1f313f78987b88fd78e9a50703e3`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
@@ -2171,20 +2171,20 @@ WORKDIR /usr/local/apache2
 # Tue, 08 Dec 2026 05:05:17 GMT
 RUN set -eux; 	apk add --no-cache 		apr 		apr-util 		apr-util-ldap 		ca-certificates 		perl 	; # buildkit
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_VERSION=2.4.71
+ENV HTTPD_VERSION=2.4.72
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
 # Tue, 08 Dec 2026 05:05:17 GMT
 ENV HTTPD_PATCHES=
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		apr-dev 		apr-util-dev 		coreutils 		dpkg-dev dpkg 		gcc 		gnupg 		libc-dev 		patch 		curl-dev 		jansson-dev 		libxml2-dev 		lua-dev 		make 		nghttp2-dev 		openssl 		openssl-dev 		pcre-dev 		tar 		zlib-dev 		brotli-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			'https://www.apache.org/dyn/closer.cgi?action=download&filename=' 			https://downloads.apache.org/ 			https://www-us.apache.org/dist/ 			https://www.apache.org/dist/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	command -v gpgconf && gpgconf --kill all || :; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		deps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .httpd-so-deps $deps; 	apk del --no-network .build-deps; 		httpd -v # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -2209,36 +2209,36 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
 		Size: 11.5 MB (11472013 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca5762531b0ff7388d56ba06f8548487a6abd600eec508080f18d28ced34276c`  
-		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
-		Size: 6.2 MB (6216721 bytes)  
+	-	`sha256:971e80de8158b068075c115a6b087054198713451185e6d17b4b86557b14827a`  
+		Last Modified: Wed, 09 Dec 2026 22:14:22 GMT  
+		Size: 6.2 MB (6235416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a409163c2ca0055835e54edd4c20106e3612851c1cd2bd1df206ecb3623430e5`  
-		Last Modified: Tue, 08 Dec 2026 05:07:20 GMT  
-		Size: 286.0 B  
+	-	`sha256:1d7cc7211dbfe53b3324934e138e9a861d0aea92f964ebffae2858ea2655e8c5`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 292.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:2-alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:62004a763ca262e19f19ceebbea11b8a7bebfe913b989fbfb81883950a1d33ac
+$ docker pull httpd@sha256:03873ce10046caffcdd3ef749a30a58269a7a1d677425c4735a4002e923ddc3f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **1.2 MB (1232522 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eda5eecb980a53d6ef64ae326bf314fbbfd8b1fb40d5ae24f9927a26f1ab1a87`
+-	Image ID: `sha256:9db0147f85d6422c45145460e94831610e429b6fde7d2936c656f445a12fd2af`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c1d72ab8fced8b169ea69e4b17ccbbfcf35c5d851788643331260cf1e95325ed`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:17415af52ea8600f1a89529fe6391589744f97ccb5cc58bc3905fdf5767db1e8`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 1.2 MB (1194242 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:980c663d9a4589e42d0bad9870e5476e6012ffbbdc04fa7e2081d57e8ffba9ef`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:6fc862db16cbf2203b8b8bf7aeb0cf71867e570ab33d0568f9fa6ce82f73d04f`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 38.3 KB (38280 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2346,7 +2346,7 @@ $ docker pull httpd@sha256:9140def0ee99ea124749f9e78a0e5af66e13a9baad677017a0f56
 ## `httpd:2-trixie`
 
 ```console
-$ docker pull httpd@sha256:08129289a2d280a9f26546a5d339ca02111256a49a56c713a2da3dcb16a57c1e
+$ docker pull httpd@sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2836,43 +2836,43 @@ $ docker pull httpd@sha256:1308ed77be5dd1ad8f552118c6da5839c9ef9eca74ae86a7eb525
 ### `httpd:2-trixie` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:cd32aa1d0a5fc9274e8bbe0dd4d589db357613d2d50a93eb7cadd37cf7a0292d
+$ docker pull httpd@sha256:44d8bb7d210cd0bb79abf995a939a463cb30e1c3dac0e572a94688a114b35b6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50237791 bytes)**  
+-	Total Size: **61.1 MB (61061409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0634c1453f9ccfa7e6baf57d79f6d8f7587b45a072fa2056c72446eb9a6b084`
+-	Image ID: `sha256:053c712683cf8833b973efa96465296dbf736798eb76265a3fe4950f57ebb6c6`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV HTTPD_PREFIX=/usr/local/apache2
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
-# Tue, 24 Nov 2026 04:22:20 GMT
+# Wed, 09 Dec 2026 22:12:18 GMT
 WORKDIR /usr/local/apache2
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
 RUN set -eux; 	apt-get install --update -y --no-install-recommends 		ca-certificates 		libaprutil1-ldap 		libldap-common 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_VERSION=2.4.71
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_VERSION=2.4.72
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Wed, 09 Dec 2026 22:12:32 GMT
 ENV HTTPD_PATCHES=
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --update -y --no-install-recommends 		bzip2 		dpkg-dev 		gcc 		gnupg 		libapr1-dev 		libaprutil1-dev 		libbrotli-dev 		libcurl4-openssl-dev 		libjansson-dev 		liblua5.2-dev 		libnghttp2-dev 		libpcre2-dev 		libssl-dev 		libxml2-dev 		make 		patch 		wget 		zlib1g-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	CFLAGS="$(dpkg-buildflags --get CFLAGS)"; 	CPPFLAGS="$(dpkg-buildflags --get CPPFLAGS)"; 	LDFLAGS="$(dpkg-buildflags --get LDFLAGS)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 		--enable-pie 		CFLAGS="-pipe $CFLAGS" 		CPPFLAGS="$CPPFLAGS" 		LDFLAGS="-Wl,--as-needed $LDFLAGS" 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		httpd -v # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -2881,48 +2881,48 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f29ec8cdec77da8ff8b6aadc881925182cb69d746092be16230ba66ebdbcb8c`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 145.0 B  
+	-	`sha256:612c0ee6c53448f1f650cb81c77f158702664492a5f1398bfdadfac301f794fe`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aed22fa71507bb9963039a45c2494f8e9ce6f01162438a99a0885ae0eafe275e`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.1 MB (2149452 bytes)  
+	-	`sha256:662445dc8a8c1e92ee89fc4cacf734f9591c1e3293935aa9604130ab5befa716`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 5.4 MB (5370775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec8f026f8210e3f0a4a0ee5c440f89918b69b1a57640ffaea2093dad79f40289`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 14.4 MB (14435233 bytes)  
+	-	`sha256:75241518e2db909bdee9c9500347a41808d53a595a1e580702bd60f8b1d2c6c4`  
+		Last Modified: Wed, 09 Dec 2026 22:16:55 GMT  
+		Size: 22.0 MB (22037530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02735cc8d87144ab927c14b901490e64f64bee7761e92a5013f1fafb9cd7ea89`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 290.0 B  
+	-	`sha256:cc7de16470f54ae0e07e50b7ef73079789431708831867db04a450222f6d34c7`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 289.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:2-trixie` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:5fbaf62dd763fe98b5830b1fff1ff65534480643d54ccbfaeae5c1c8de32b9c7
+$ docker pull httpd@sha256:9110f60622c4657624433a609caf3468dd7ec17006f6660f3b2149f43e6f249a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2338890 bytes)**  
+-	Total Size: **2.3 MB (2338932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ae96836896ab852f824778af736296e83c4ace855ee6a0fed6d2ec085fc14377`
+-	Image ID: `sha256:f2afd6e39a8dcb30dc9c4a8a88ec09126bd6ac85a48833c2b17107665e5249ef`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:869d15f9000cd79fcb3fd332a72328e67f408b9cc667fae25df9710be02fa5a0`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.3 MB (2301207 bytes)  
+	-	`sha256:e1bad91a7399183707dabdab008116a8aab1ef571843cc54aaeb3e55f1d470c9`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 2.3 MB (2301249 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5ed939bc7bf399e661c3976b5718652833630edac7c5346924a3e14b3093153d`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
+	-	`sha256:c5a45fcc16462c1409fd442698abad592ac41acbdf6ce9394ff6b9c465f7079e`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
 		Size: 37.7 KB (37683 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3115,7 +3115,7 @@ $ docker pull httpd@sha256:a68a1aa5ec2425f25b9a43618e5bbe8337f785c03a529b6f2e1cb
 ## `httpd:2.4`
 
 ```console
-$ docker pull httpd@sha256:08129289a2d280a9f26546a5d339ca02111256a49a56c713a2da3dcb16a57c1e
+$ docker pull httpd@sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3605,43 +3605,43 @@ $ docker pull httpd@sha256:1308ed77be5dd1ad8f552118c6da5839c9ef9eca74ae86a7eb525
 ### `httpd:2.4` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:cd32aa1d0a5fc9274e8bbe0dd4d589db357613d2d50a93eb7cadd37cf7a0292d
+$ docker pull httpd@sha256:44d8bb7d210cd0bb79abf995a939a463cb30e1c3dac0e572a94688a114b35b6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50237791 bytes)**  
+-	Total Size: **61.1 MB (61061409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0634c1453f9ccfa7e6baf57d79f6d8f7587b45a072fa2056c72446eb9a6b084`
+-	Image ID: `sha256:053c712683cf8833b973efa96465296dbf736798eb76265a3fe4950f57ebb6c6`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV HTTPD_PREFIX=/usr/local/apache2
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
-# Tue, 24 Nov 2026 04:22:20 GMT
+# Wed, 09 Dec 2026 22:12:18 GMT
 WORKDIR /usr/local/apache2
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
 RUN set -eux; 	apt-get install --update -y --no-install-recommends 		ca-certificates 		libaprutil1-ldap 		libldap-common 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_VERSION=2.4.71
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_VERSION=2.4.72
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Wed, 09 Dec 2026 22:12:32 GMT
 ENV HTTPD_PATCHES=
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --update -y --no-install-recommends 		bzip2 		dpkg-dev 		gcc 		gnupg 		libapr1-dev 		libaprutil1-dev 		libbrotli-dev 		libcurl4-openssl-dev 		libjansson-dev 		liblua5.2-dev 		libnghttp2-dev 		libpcre2-dev 		libssl-dev 		libxml2-dev 		make 		patch 		wget 		zlib1g-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	CFLAGS="$(dpkg-buildflags --get CFLAGS)"; 	CPPFLAGS="$(dpkg-buildflags --get CPPFLAGS)"; 	LDFLAGS="$(dpkg-buildflags --get LDFLAGS)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 		--enable-pie 		CFLAGS="-pipe $CFLAGS" 		CPPFLAGS="$CPPFLAGS" 		LDFLAGS="-Wl,--as-needed $LDFLAGS" 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		httpd -v # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -3650,48 +3650,48 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f29ec8cdec77da8ff8b6aadc881925182cb69d746092be16230ba66ebdbcb8c`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 145.0 B  
+	-	`sha256:612c0ee6c53448f1f650cb81c77f158702664492a5f1398bfdadfac301f794fe`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aed22fa71507bb9963039a45c2494f8e9ce6f01162438a99a0885ae0eafe275e`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.1 MB (2149452 bytes)  
+	-	`sha256:662445dc8a8c1e92ee89fc4cacf734f9591c1e3293935aa9604130ab5befa716`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 5.4 MB (5370775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec8f026f8210e3f0a4a0ee5c440f89918b69b1a57640ffaea2093dad79f40289`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 14.4 MB (14435233 bytes)  
+	-	`sha256:75241518e2db909bdee9c9500347a41808d53a595a1e580702bd60f8b1d2c6c4`  
+		Last Modified: Wed, 09 Dec 2026 22:16:55 GMT  
+		Size: 22.0 MB (22037530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02735cc8d87144ab927c14b901490e64f64bee7761e92a5013f1fafb9cd7ea89`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 290.0 B  
+	-	`sha256:cc7de16470f54ae0e07e50b7ef73079789431708831867db04a450222f6d34c7`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 289.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:2.4` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:5fbaf62dd763fe98b5830b1fff1ff65534480643d54ccbfaeae5c1c8de32b9c7
+$ docker pull httpd@sha256:9110f60622c4657624433a609caf3468dd7ec17006f6660f3b2149f43e6f249a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2338890 bytes)**  
+-	Total Size: **2.3 MB (2338932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ae96836896ab852f824778af736296e83c4ace855ee6a0fed6d2ec085fc14377`
+-	Image ID: `sha256:f2afd6e39a8dcb30dc9c4a8a88ec09126bd6ac85a48833c2b17107665e5249ef`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:869d15f9000cd79fcb3fd332a72328e67f408b9cc667fae25df9710be02fa5a0`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.3 MB (2301207 bytes)  
+	-	`sha256:e1bad91a7399183707dabdab008116a8aab1ef571843cc54aaeb3e55f1d470c9`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 2.3 MB (2301249 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5ed939bc7bf399e661c3976b5718652833630edac7c5346924a3e14b3093153d`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
+	-	`sha256:c5a45fcc16462c1409fd442698abad592ac41acbdf6ce9394ff6b9c465f7079e`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
 		Size: 37.7 KB (37683 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3884,7 +3884,7 @@ $ docker pull httpd@sha256:a68a1aa5ec2425f25b9a43618e5bbe8337f785c03a529b6f2e1cb
 ## `httpd:2.4-alpine`
 
 ```console
-$ docker pull httpd@sha256:b655f641aae00573f774d31958ca926eefb624e911c55f632d047ac78c6bd468
+$ docker pull httpd@sha256:a974601d1fc8ff8bb5e4e0dd5533b059d87ff42888ec95706638710958f61f8e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4410,13 +4410,13 @@ $ docker pull httpd@sha256:ffc91ccc72af3c12a16680edf30f8d37435b0e99c7e2d7afcd96f
 ### `httpd:2.4-alpine` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:1bdc55bb3ef855c1467bfe271f1af44ca21dfb2278cb9e5d7ff72b3f3252e4af
+$ docker pull httpd@sha256:42d60a0861b02392b3991da661e5d82cce5bec03ab1d177ca374e561274bb7f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.5 MB (21527359 bytes)**  
+-	Total Size: **21.5 MB (21546060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:433a7f063b438aa6e9db81e2b59563ee1fd5173f034d483ace5fd766b8fb1055`
+-	Image ID: `sha256:cb7b226f5cef12b2ef29fe6ee293862f5cdc1f313f78987b88fd78e9a50703e3`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
@@ -4437,20 +4437,20 @@ WORKDIR /usr/local/apache2
 # Tue, 08 Dec 2026 05:05:17 GMT
 RUN set -eux; 	apk add --no-cache 		apr 		apr-util 		apr-util-ldap 		ca-certificates 		perl 	; # buildkit
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_VERSION=2.4.71
+ENV HTTPD_VERSION=2.4.72
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
 # Tue, 08 Dec 2026 05:05:17 GMT
 ENV HTTPD_PATCHES=
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		apr-dev 		apr-util-dev 		coreutils 		dpkg-dev dpkg 		gcc 		gnupg 		libc-dev 		patch 		curl-dev 		jansson-dev 		libxml2-dev 		lua-dev 		make 		nghttp2-dev 		openssl 		openssl-dev 		pcre-dev 		tar 		zlib-dev 		brotli-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			'https://www.apache.org/dyn/closer.cgi?action=download&filename=' 			https://downloads.apache.org/ 			https://www-us.apache.org/dist/ 			https://www.apache.org/dist/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	command -v gpgconf && gpgconf --kill all || :; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		deps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .httpd-so-deps $deps; 	apk del --no-network .build-deps; 		httpd -v # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -4475,36 +4475,36 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
 		Size: 11.5 MB (11472013 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca5762531b0ff7388d56ba06f8548487a6abd600eec508080f18d28ced34276c`  
-		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
-		Size: 6.2 MB (6216721 bytes)  
+	-	`sha256:971e80de8158b068075c115a6b087054198713451185e6d17b4b86557b14827a`  
+		Last Modified: Wed, 09 Dec 2026 22:14:22 GMT  
+		Size: 6.2 MB (6235416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a409163c2ca0055835e54edd4c20106e3612851c1cd2bd1df206ecb3623430e5`  
-		Last Modified: Tue, 08 Dec 2026 05:07:20 GMT  
-		Size: 286.0 B  
+	-	`sha256:1d7cc7211dbfe53b3324934e138e9a861d0aea92f964ebffae2858ea2655e8c5`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 292.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:2.4-alpine` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:62004a763ca262e19f19ceebbea11b8a7bebfe913b989fbfb81883950a1d33ac
+$ docker pull httpd@sha256:03873ce10046caffcdd3ef749a30a58269a7a1d677425c4735a4002e923ddc3f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **1.2 MB (1232522 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eda5eecb980a53d6ef64ae326bf314fbbfd8b1fb40d5ae24f9927a26f1ab1a87`
+-	Image ID: `sha256:9db0147f85d6422c45145460e94831610e429b6fde7d2936c656f445a12fd2af`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c1d72ab8fced8b169ea69e4b17ccbbfcf35c5d851788643331260cf1e95325ed`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:17415af52ea8600f1a89529fe6391589744f97ccb5cc58bc3905fdf5767db1e8`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 1.2 MB (1194242 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:980c663d9a4589e42d0bad9870e5476e6012ffbbdc04fa7e2081d57e8ffba9ef`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:6fc862db16cbf2203b8b8bf7aeb0cf71867e570ab33d0568f9fa6ce82f73d04f`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 38.3 KB (38280 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4713,7 +4713,7 @@ $ docker pull httpd@sha256:9140def0ee99ea124749f9e78a0e5af66e13a9baad677017a0f56
 ## `httpd:2.4-alpine3.25`
 
 ```console
-$ docker pull httpd@sha256:53d749ec9837599a691deded3d681e5030298788b3e6b010706159c1559e1c53
+$ docker pull httpd@sha256:e69c8b2d4380e31900c8ddf997d21941db2c05ce5c09a55c427738982a03c8e4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5237,13 +5237,13 @@ $ docker pull httpd@sha256:ffc91ccc72af3c12a16680edf30f8d37435b0e99c7e2d7afcd96f
 ### `httpd:2.4-alpine3.25` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:1bdc55bb3ef855c1467bfe271f1af44ca21dfb2278cb9e5d7ff72b3f3252e4af
+$ docker pull httpd@sha256:42d60a0861b02392b3991da661e5d82cce5bec03ab1d177ca374e561274bb7f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.5 MB (21527359 bytes)**  
+-	Total Size: **21.5 MB (21546060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:433a7f063b438aa6e9db81e2b59563ee1fd5173f034d483ace5fd766b8fb1055`
+-	Image ID: `sha256:cb7b226f5cef12b2ef29fe6ee293862f5cdc1f313f78987b88fd78e9a50703e3`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
@@ -5264,20 +5264,20 @@ WORKDIR /usr/local/apache2
 # Tue, 08 Dec 2026 05:05:17 GMT
 RUN set -eux; 	apk add --no-cache 		apr 		apr-util 		apr-util-ldap 		ca-certificates 		perl 	; # buildkit
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_VERSION=2.4.71
+ENV HTTPD_VERSION=2.4.72
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
 # Tue, 08 Dec 2026 05:05:17 GMT
 ENV HTTPD_PATCHES=
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		apr-dev 		apr-util-dev 		coreutils 		dpkg-dev dpkg 		gcc 		gnupg 		libc-dev 		patch 		curl-dev 		jansson-dev 		libxml2-dev 		lua-dev 		make 		nghttp2-dev 		openssl 		openssl-dev 		pcre-dev 		tar 		zlib-dev 		brotli-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			'https://www.apache.org/dyn/closer.cgi?action=download&filename=' 			https://downloads.apache.org/ 			https://www-us.apache.org/dist/ 			https://www.apache.org/dist/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	command -v gpgconf && gpgconf --kill all || :; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		deps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .httpd-so-deps $deps; 	apk del --no-network .build-deps; 		httpd -v # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -5302,36 +5302,36 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
 		Size: 11.5 MB (11472013 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca5762531b0ff7388d56ba06f8548487a6abd600eec508080f18d28ced34276c`  
-		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
-		Size: 6.2 MB (6216721 bytes)  
+	-	`sha256:971e80de8158b068075c115a6b087054198713451185e6d17b4b86557b14827a`  
+		Last Modified: Wed, 09 Dec 2026 22:14:22 GMT  
+		Size: 6.2 MB (6235416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a409163c2ca0055835e54edd4c20106e3612851c1cd2bd1df206ecb3623430e5`  
-		Last Modified: Tue, 08 Dec 2026 05:07:20 GMT  
-		Size: 286.0 B  
+	-	`sha256:1d7cc7211dbfe53b3324934e138e9a861d0aea92f964ebffae2858ea2655e8c5`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 292.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:2.4-alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:62004a763ca262e19f19ceebbea11b8a7bebfe913b989fbfb81883950a1d33ac
+$ docker pull httpd@sha256:03873ce10046caffcdd3ef749a30a58269a7a1d677425c4735a4002e923ddc3f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **1.2 MB (1232522 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eda5eecb980a53d6ef64ae326bf314fbbfd8b1fb40d5ae24f9927a26f1ab1a87`
+-	Image ID: `sha256:9db0147f85d6422c45145460e94831610e429b6fde7d2936c656f445a12fd2af`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c1d72ab8fced8b169ea69e4b17ccbbfcf35c5d851788643331260cf1e95325ed`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:17415af52ea8600f1a89529fe6391589744f97ccb5cc58bc3905fdf5767db1e8`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 1.2 MB (1194242 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:980c663d9a4589e42d0bad9870e5476e6012ffbbdc04fa7e2081d57e8ffba9ef`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:6fc862db16cbf2203b8b8bf7aeb0cf71867e570ab33d0568f9fa6ce82f73d04f`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 38.3 KB (38280 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5439,7 +5439,7 @@ $ docker pull httpd@sha256:9140def0ee99ea124749f9e78a0e5af66e13a9baad677017a0f56
 ## `httpd:2.4-trixie`
 
 ```console
-$ docker pull httpd@sha256:08129289a2d280a9f26546a5d339ca02111256a49a56c713a2da3dcb16a57c1e
+$ docker pull httpd@sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5929,43 +5929,43 @@ $ docker pull httpd@sha256:1308ed77be5dd1ad8f552118c6da5839c9ef9eca74ae86a7eb525
 ### `httpd:2.4-trixie` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:cd32aa1d0a5fc9274e8bbe0dd4d589db357613d2d50a93eb7cadd37cf7a0292d
+$ docker pull httpd@sha256:44d8bb7d210cd0bb79abf995a939a463cb30e1c3dac0e572a94688a114b35b6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50237791 bytes)**  
+-	Total Size: **61.1 MB (61061409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0634c1453f9ccfa7e6baf57d79f6d8f7587b45a072fa2056c72446eb9a6b084`
+-	Image ID: `sha256:053c712683cf8833b973efa96465296dbf736798eb76265a3fe4950f57ebb6c6`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV HTTPD_PREFIX=/usr/local/apache2
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
-# Tue, 24 Nov 2026 04:22:20 GMT
+# Wed, 09 Dec 2026 22:12:18 GMT
 WORKDIR /usr/local/apache2
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
 RUN set -eux; 	apt-get install --update -y --no-install-recommends 		ca-certificates 		libaprutil1-ldap 		libldap-common 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_VERSION=2.4.71
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_VERSION=2.4.72
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Wed, 09 Dec 2026 22:12:32 GMT
 ENV HTTPD_PATCHES=
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --update -y --no-install-recommends 		bzip2 		dpkg-dev 		gcc 		gnupg 		libapr1-dev 		libaprutil1-dev 		libbrotli-dev 		libcurl4-openssl-dev 		libjansson-dev 		liblua5.2-dev 		libnghttp2-dev 		libpcre2-dev 		libssl-dev 		libxml2-dev 		make 		patch 		wget 		zlib1g-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	CFLAGS="$(dpkg-buildflags --get CFLAGS)"; 	CPPFLAGS="$(dpkg-buildflags --get CPPFLAGS)"; 	LDFLAGS="$(dpkg-buildflags --get LDFLAGS)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 		--enable-pie 		CFLAGS="-pipe $CFLAGS" 		CPPFLAGS="$CPPFLAGS" 		LDFLAGS="-Wl,--as-needed $LDFLAGS" 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		httpd -v # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -5974,48 +5974,48 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f29ec8cdec77da8ff8b6aadc881925182cb69d746092be16230ba66ebdbcb8c`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 145.0 B  
+	-	`sha256:612c0ee6c53448f1f650cb81c77f158702664492a5f1398bfdadfac301f794fe`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aed22fa71507bb9963039a45c2494f8e9ce6f01162438a99a0885ae0eafe275e`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.1 MB (2149452 bytes)  
+	-	`sha256:662445dc8a8c1e92ee89fc4cacf734f9591c1e3293935aa9604130ab5befa716`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 5.4 MB (5370775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec8f026f8210e3f0a4a0ee5c440f89918b69b1a57640ffaea2093dad79f40289`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 14.4 MB (14435233 bytes)  
+	-	`sha256:75241518e2db909bdee9c9500347a41808d53a595a1e580702bd60f8b1d2c6c4`  
+		Last Modified: Wed, 09 Dec 2026 22:16:55 GMT  
+		Size: 22.0 MB (22037530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02735cc8d87144ab927c14b901490e64f64bee7761e92a5013f1fafb9cd7ea89`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 290.0 B  
+	-	`sha256:cc7de16470f54ae0e07e50b7ef73079789431708831867db04a450222f6d34c7`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 289.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:2.4-trixie` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:5fbaf62dd763fe98b5830b1fff1ff65534480643d54ccbfaeae5c1c8de32b9c7
+$ docker pull httpd@sha256:9110f60622c4657624433a609caf3468dd7ec17006f6660f3b2149f43e6f249a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2338890 bytes)**  
+-	Total Size: **2.3 MB (2338932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ae96836896ab852f824778af736296e83c4ace855ee6a0fed6d2ec085fc14377`
+-	Image ID: `sha256:f2afd6e39a8dcb30dc9c4a8a88ec09126bd6ac85a48833c2b17107665e5249ef`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:869d15f9000cd79fcb3fd332a72328e67f408b9cc667fae25df9710be02fa5a0`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.3 MB (2301207 bytes)  
+	-	`sha256:e1bad91a7399183707dabdab008116a8aab1ef571843cc54aaeb3e55f1d470c9`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 2.3 MB (2301249 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5ed939bc7bf399e661c3976b5718652833630edac7c5346924a3e14b3093153d`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
+	-	`sha256:c5a45fcc16462c1409fd442698abad592ac41acbdf6ce9394ff6b9c465f7079e`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
 		Size: 37.7 KB (37683 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6208,11 +6208,11 @@ $ docker pull httpd@sha256:a68a1aa5ec2425f25b9a43618e5bbe8337f785c03a529b6f2e1cb
 ## `httpd:2.4.72`
 
 ```console
-$ docker pull httpd@sha256:5642c166d304d04e619707ee189b69d0d0da10e5da1282139633b3ffef0093d8
+$ docker pull httpd@sha256:543c39317cef5a4b81b145fb549cd3eed16b8e1d9cba86b168a5e870cb72b8af
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v5
@@ -6222,6 +6222,8 @@ $ docker pull httpd@sha256:5642c166d304d04e619707ee189b69d0d0da10e5da1282139633b
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -6691,6 +6693,99 @@ $ docker pull httpd@sha256:1308ed77be5dd1ad8f552118c6da5839c9ef9eca74ae86a7eb525
 		Size: 37.6 KB (37555 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `httpd:2.4.72` - linux; ppc64le
+
+```console
+$ docker pull httpd@sha256:44d8bb7d210cd0bb79abf995a939a463cb30e1c3dac0e572a94688a114b35b6f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.1 MB (61061409 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:053c712683cf8833b973efa96465296dbf736798eb76265a3fe4950f57ebb6c6`
+-	Default Command: `["httpd-foreground"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
+# Wed, 09 Dec 2026 22:12:17 GMT
+ENV HTTPD_PREFIX=/usr/local/apache2
+# Wed, 09 Dec 2026 22:12:17 GMT
+ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 22:12:17 GMT
+RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
+# Wed, 09 Dec 2026 22:12:18 GMT
+WORKDIR /usr/local/apache2
+# Wed, 09 Dec 2026 22:12:32 GMT
+RUN set -eux; 	apt-get install --update -y --no-install-recommends 		ca-certificates 		libaprutil1-ldap 		libldap-common 	; 	apt-get dist-clean # buildkit
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_VERSION=2.4.72
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_PATCHES=
+# Wed, 09 Dec 2026 22:16:32 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --update -y --no-install-recommends 		bzip2 		dpkg-dev 		gcc 		gnupg 		libapr1-dev 		libaprutil1-dev 		libbrotli-dev 		libcurl4-openssl-dev 		libjansson-dev 		liblua5.2-dev 		libnghttp2-dev 		libpcre2-dev 		libssl-dev 		libxml2-dev 		make 		patch 		wget 		zlib1g-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	CFLAGS="$(dpkg-buildflags --get CFLAGS)"; 	CPPFLAGS="$(dpkg-buildflags --get CPPFLAGS)"; 	LDFLAGS="$(dpkg-buildflags --get LDFLAGS)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 		--enable-pie 		CFLAGS="-pipe $CFLAGS" 		CPPFLAGS="$CPPFLAGS" 		LDFLAGS="-Wl,--as-needed $LDFLAGS" 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		httpd -v # buildkit
+# Wed, 09 Dec 2026 22:16:32 GMT
+STOPSIGNAL SIGWINCH
+# Wed, 09 Dec 2026 22:16:33 GMT
+COPY httpd-foreground /usr/local/bin/ # buildkit
+# Wed, 09 Dec 2026 22:16:33 GMT
+EXPOSE map[80/tcp:{}]
+# Wed, 09 Dec 2026 22:16:33 GMT
+CMD ["httpd-foreground"]
+```
+
+-	Layers:
+	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
+		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
+		Size: 33.7 MB (33652639 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:612c0ee6c53448f1f650cb81c77f158702664492a5f1398bfdadfac301f794fe`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 144.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:662445dc8a8c1e92ee89fc4cacf734f9591c1e3293935aa9604130ab5befa716`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 5.4 MB (5370775 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:75241518e2db909bdee9c9500347a41808d53a595a1e580702bd60f8b1d2c6c4`  
+		Last Modified: Wed, 09 Dec 2026 22:16:55 GMT  
+		Size: 22.0 MB (22037530 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cc7de16470f54ae0e07e50b7ef73079789431708831867db04a450222f6d34c7`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 289.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `httpd:2.4.72` - unknown; unknown
+
+```console
+$ docker pull httpd@sha256:9110f60622c4657624433a609caf3468dd7ec17006f6660f3b2149f43e6f249a
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.3 MB (2338932 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f2afd6e39a8dcb30dc9c4a8a88ec09126bd6ac85a48833c2b17107665e5249ef`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e1bad91a7399183707dabdab008116a8aab1ef571843cc54aaeb3e55f1d470c9`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 2.3 MB (2301249 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c5a45fcc16462c1409fd442698abad592ac41acbdf6ce9394ff6b9c465f7079e`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 37.7 KB (37683 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `httpd:2.4.72` - linux; s390x
 
 ```console
@@ -6787,11 +6882,11 @@ $ docker pull httpd@sha256:a68a1aa5ec2425f25b9a43618e5bbe8337f785c03a529b6f2e1cb
 ## `httpd:2.4.72-alpine`
 
 ```console
-$ docker pull httpd@sha256:d690a3d14df46e3882803b3bb9d26dfd633047128b0f76f5022631cccbae9d42
+$ docker pull httpd@sha256:e69c8b2d4380e31900c8ddf997d21941db2c05ce5c09a55c427738982a03c8e4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -6801,6 +6896,8 @@ $ docker pull httpd@sha256:d690a3d14df46e3882803b3bb9d26dfd633047128b0f76f502263
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -7306,6 +7403,107 @@ $ docker pull httpd@sha256:ffc91ccc72af3c12a16680edf30f8d37435b0e99c7e2d7afcd96f
 		Size: 38.1 KB (38148 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `httpd:2.4.72-alpine` - linux; ppc64le
+
+```console
+$ docker pull httpd@sha256:42d60a0861b02392b3991da661e5d82cce5bec03ab1d177ca374e561274bb7f2
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **21.5 MB (21546060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cb7b226f5cef12b2ef29fe6ee293862f5cdc1f313f78987b88fd78e9a50703e3`
+-	Default Command: `["httpd-foreground"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 05:05:13 GMT
+RUN set -x 	&& adduser -u 82 -D -S -G www-data www-data # buildkit
+# Tue, 08 Dec 2026 05:05:14 GMT
+ENV HTTPD_PREFIX=/usr/local/apache2
+# Tue, 08 Dec 2026 05:05:14 GMT
+ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Tue, 08 Dec 2026 05:05:14 GMT
+RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
+# Tue, 08 Dec 2026 05:05:14 GMT
+WORKDIR /usr/local/apache2
+# Tue, 08 Dec 2026 05:05:17 GMT
+RUN set -eux; 	apk add --no-cache 		apr 		apr-util 		apr-util-ldap 		ca-certificates 		perl 	; # buildkit
+# Tue, 08 Dec 2026 05:05:17 GMT
+ENV HTTPD_VERSION=2.4.72
+# Tue, 08 Dec 2026 05:05:17 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Tue, 08 Dec 2026 05:05:17 GMT
+ENV HTTPD_PATCHES=
+# Wed, 09 Dec 2026 22:14:03 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		apr-dev 		apr-util-dev 		coreutils 		dpkg-dev dpkg 		gcc 		gnupg 		libc-dev 		patch 		curl-dev 		jansson-dev 		libxml2-dev 		lua-dev 		make 		nghttp2-dev 		openssl 		openssl-dev 		pcre-dev 		tar 		zlib-dev 		brotli-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			'https://www.apache.org/dyn/closer.cgi?action=download&filename=' 			https://downloads.apache.org/ 			https://www-us.apache.org/dist/ 			https://www.apache.org/dist/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	command -v gpgconf && gpgconf --kill all || :; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		deps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .httpd-so-deps $deps; 	apk del --no-network .build-deps; 		httpd -v # buildkit
+# Wed, 09 Dec 2026 22:14:03 GMT
+STOPSIGNAL SIGWINCH
+# Wed, 09 Dec 2026 22:14:03 GMT
+COPY httpd-foreground /usr/local/bin/ # buildkit
+# Wed, 09 Dec 2026 22:14:03 GMT
+EXPOSE map[80/tcp:{}]
+# Wed, 09 Dec 2026 22:14:03 GMT
+CMD ["httpd-foreground"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25443767d26c0738943f2c2c8a5791b5c080a3c98ac6aecdf818fc111072af13`  
+		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+		Size: 944.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:648d0b6fe8b5d9dde7c0520470e3de2d310d561d82c50c653b8736459686d17f`  
+		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+		Size: 146.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2bab8bf30cd8e6181a65e4903b0a3b9a97534a25dbfd83d97601f01a296a9d64`  
+		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
+		Size: 11.5 MB (11472013 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:971e80de8158b068075c115a6b087054198713451185e6d17b4b86557b14827a`  
+		Last Modified: Wed, 09 Dec 2026 22:14:22 GMT  
+		Size: 6.2 MB (6235416 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1d7cc7211dbfe53b3324934e138e9a861d0aea92f964ebffae2858ea2655e8c5`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 292.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `httpd:2.4.72-alpine` - unknown; unknown
+
+```console
+$ docker pull httpd@sha256:03873ce10046caffcdd3ef749a30a58269a7a1d677425c4735a4002e923ddc3f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **1.2 MB (1232522 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9db0147f85d6422c45145460e94831610e429b6fde7d2936c656f445a12fd2af`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:17415af52ea8600f1a89529fe6391589744f97ccb5cc58bc3905fdf5767db1e8`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 1.2 MB (1194242 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:6fc862db16cbf2203b8b8bf7aeb0cf71867e570ab33d0568f9fa6ce82f73d04f`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 38.3 KB (38280 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `httpd:2.4.72-alpine` - linux; s390x
 
 ```console
@@ -7410,11 +7608,11 @@ $ docker pull httpd@sha256:9140def0ee99ea124749f9e78a0e5af66e13a9baad677017a0f56
 ## `httpd:2.4.72-alpine3.25`
 
 ```console
-$ docker pull httpd@sha256:d690a3d14df46e3882803b3bb9d26dfd633047128b0f76f5022631cccbae9d42
+$ docker pull httpd@sha256:e69c8b2d4380e31900c8ddf997d21941db2c05ce5c09a55c427738982a03c8e4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -7424,6 +7622,8 @@ $ docker pull httpd@sha256:d690a3d14df46e3882803b3bb9d26dfd633047128b0f76f502263
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -7929,6 +8129,107 @@ $ docker pull httpd@sha256:ffc91ccc72af3c12a16680edf30f8d37435b0e99c7e2d7afcd96f
 		Size: 38.1 KB (38148 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `httpd:2.4.72-alpine3.25` - linux; ppc64le
+
+```console
+$ docker pull httpd@sha256:42d60a0861b02392b3991da661e5d82cce5bec03ab1d177ca374e561274bb7f2
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **21.5 MB (21546060 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cb7b226f5cef12b2ef29fe6ee293862f5cdc1f313f78987b88fd78e9a50703e3`
+-	Default Command: `["httpd-foreground"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
+CMD ["/bin/sh"]
+# Tue, 08 Dec 2026 05:05:13 GMT
+RUN set -x 	&& adduser -u 82 -D -S -G www-data www-data # buildkit
+# Tue, 08 Dec 2026 05:05:14 GMT
+ENV HTTPD_PREFIX=/usr/local/apache2
+# Tue, 08 Dec 2026 05:05:14 GMT
+ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Tue, 08 Dec 2026 05:05:14 GMT
+RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
+# Tue, 08 Dec 2026 05:05:14 GMT
+WORKDIR /usr/local/apache2
+# Tue, 08 Dec 2026 05:05:17 GMT
+RUN set -eux; 	apk add --no-cache 		apr 		apr-util 		apr-util-ldap 		ca-certificates 		perl 	; # buildkit
+# Tue, 08 Dec 2026 05:05:17 GMT
+ENV HTTPD_VERSION=2.4.72
+# Tue, 08 Dec 2026 05:05:17 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Tue, 08 Dec 2026 05:05:17 GMT
+ENV HTTPD_PATCHES=
+# Wed, 09 Dec 2026 22:14:03 GMT
+RUN set -eux; 		apk add --no-cache --virtual .build-deps 		apr-dev 		apr-util-dev 		coreutils 		dpkg-dev dpkg 		gcc 		gnupg 		libc-dev 		patch 		curl-dev 		jansson-dev 		libxml2-dev 		lua-dev 		make 		nghttp2-dev 		openssl 		openssl-dev 		pcre-dev 		tar 		zlib-dev 		brotli-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			'https://www.apache.org/dyn/closer.cgi?action=download&filename=' 			https://downloads.apache.org/ 			https://www-us.apache.org/dist/ 			https://www.apache.org/dist/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	command -v gpgconf && gpgconf --kill all || :; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		deps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .httpd-so-deps $deps; 	apk del --no-network .build-deps; 		httpd -v # buildkit
+# Wed, 09 Dec 2026 22:14:03 GMT
+STOPSIGNAL SIGWINCH
+# Wed, 09 Dec 2026 22:14:03 GMT
+COPY httpd-foreground /usr/local/bin/ # buildkit
+# Wed, 09 Dec 2026 22:14:03 GMT
+EXPOSE map[80/tcp:{}]
+# Wed, 09 Dec 2026 22:14:03 GMT
+CMD ["httpd-foreground"]
+```
+
+-	Layers:
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25443767d26c0738943f2c2c8a5791b5c080a3c98ac6aecdf818fc111072af13`  
+		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+		Size: 944.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:648d0b6fe8b5d9dde7c0520470e3de2d310d561d82c50c653b8736459686d17f`  
+		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+		Size: 146.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2bab8bf30cd8e6181a65e4903b0a3b9a97534a25dbfd83d97601f01a296a9d64`  
+		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
+		Size: 11.5 MB (11472013 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:971e80de8158b068075c115a6b087054198713451185e6d17b4b86557b14827a`  
+		Last Modified: Wed, 09 Dec 2026 22:14:22 GMT  
+		Size: 6.2 MB (6235416 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:1d7cc7211dbfe53b3324934e138e9a861d0aea92f964ebffae2858ea2655e8c5`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 292.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `httpd:2.4.72-alpine3.25` - unknown; unknown
+
+```console
+$ docker pull httpd@sha256:03873ce10046caffcdd3ef749a30a58269a7a1d677425c4735a4002e923ddc3f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **1.2 MB (1232522 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:9db0147f85d6422c45145460e94831610e429b6fde7d2936c656f445a12fd2af`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:17415af52ea8600f1a89529fe6391589744f97ccb5cc58bc3905fdf5767db1e8`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 1.2 MB (1194242 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:6fc862db16cbf2203b8b8bf7aeb0cf71867e570ab33d0568f9fa6ce82f73d04f`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 38.3 KB (38280 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `httpd:2.4.72-alpine3.25` - linux; s390x
 
 ```console
@@ -8033,11 +8334,11 @@ $ docker pull httpd@sha256:9140def0ee99ea124749f9e78a0e5af66e13a9baad677017a0f56
 ## `httpd:2.4.72-trixie`
 
 ```console
-$ docker pull httpd@sha256:5642c166d304d04e619707ee189b69d0d0da10e5da1282139633b3ffef0093d8
+$ docker pull httpd@sha256:543c39317cef5a4b81b145fb549cd3eed16b8e1d9cba86b168a5e870cb72b8af
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v5
@@ -8047,6 +8348,8 @@ $ docker pull httpd@sha256:5642c166d304d04e619707ee189b69d0d0da10e5da1282139633b
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; 386
+	-	unknown; unknown
+	-	linux; ppc64le
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -8516,6 +8819,99 @@ $ docker pull httpd@sha256:1308ed77be5dd1ad8f552118c6da5839c9ef9eca74ae86a7eb525
 		Size: 37.6 KB (37555 bytes)  
 		MIME: application/vnd.in-toto+json
 
+### `httpd:2.4.72-trixie` - linux; ppc64le
+
+```console
+$ docker pull httpd@sha256:44d8bb7d210cd0bb79abf995a939a463cb30e1c3dac0e572a94688a114b35b6f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **61.1 MB (61061409 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:053c712683cf8833b973efa96465296dbf736798eb76265a3fe4950f57ebb6c6`
+-	Default Command: `["httpd-foreground"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
+# Wed, 09 Dec 2026 22:12:17 GMT
+ENV HTTPD_PREFIX=/usr/local/apache2
+# Wed, 09 Dec 2026 22:12:17 GMT
+ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Wed, 09 Dec 2026 22:12:17 GMT
+RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
+# Wed, 09 Dec 2026 22:12:18 GMT
+WORKDIR /usr/local/apache2
+# Wed, 09 Dec 2026 22:12:32 GMT
+RUN set -eux; 	apt-get install --update -y --no-install-recommends 		ca-certificates 		libaprutil1-ldap 		libldap-common 	; 	apt-get dist-clean # buildkit
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_VERSION=2.4.72
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_PATCHES=
+# Wed, 09 Dec 2026 22:16:32 GMT
+RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --update -y --no-install-recommends 		bzip2 		dpkg-dev 		gcc 		gnupg 		libapr1-dev 		libaprutil1-dev 		libbrotli-dev 		libcurl4-openssl-dev 		libjansson-dev 		liblua5.2-dev 		libnghttp2-dev 		libpcre2-dev 		libssl-dev 		libxml2-dev 		make 		patch 		wget 		zlib1g-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	CFLAGS="$(dpkg-buildflags --get CFLAGS)"; 	CPPFLAGS="$(dpkg-buildflags --get CPPFLAGS)"; 	LDFLAGS="$(dpkg-buildflags --get LDFLAGS)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 		--enable-pie 		CFLAGS="-pipe $CFLAGS" 		CPPFLAGS="$CPPFLAGS" 		LDFLAGS="-Wl,--as-needed $LDFLAGS" 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		httpd -v # buildkit
+# Wed, 09 Dec 2026 22:16:32 GMT
+STOPSIGNAL SIGWINCH
+# Wed, 09 Dec 2026 22:16:33 GMT
+COPY httpd-foreground /usr/local/bin/ # buildkit
+# Wed, 09 Dec 2026 22:16:33 GMT
+EXPOSE map[80/tcp:{}]
+# Wed, 09 Dec 2026 22:16:33 GMT
+CMD ["httpd-foreground"]
+```
+
+-	Layers:
+	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
+		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
+		Size: 33.7 MB (33652639 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:612c0ee6c53448f1f650cb81c77f158702664492a5f1398bfdadfac301f794fe`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 144.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:662445dc8a8c1e92ee89fc4cacf734f9591c1e3293935aa9604130ab5befa716`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 5.4 MB (5370775 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:75241518e2db909bdee9c9500347a41808d53a595a1e580702bd60f8b1d2c6c4`  
+		Last Modified: Wed, 09 Dec 2026 22:16:55 GMT  
+		Size: 22.0 MB (22037530 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:cc7de16470f54ae0e07e50b7ef73079789431708831867db04a450222f6d34c7`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 289.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `httpd:2.4.72-trixie` - unknown; unknown
+
+```console
+$ docker pull httpd@sha256:9110f60622c4657624433a609caf3468dd7ec17006f6660f3b2149f43e6f249a
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.3 MB (2338932 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f2afd6e39a8dcb30dc9c4a8a88ec09126bd6ac85a48833c2b17107665e5249ef`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e1bad91a7399183707dabdab008116a8aab1ef571843cc54aaeb3e55f1d470c9`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 2.3 MB (2301249 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:c5a45fcc16462c1409fd442698abad592ac41acbdf6ce9394ff6b9c465f7079e`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 37.7 KB (37683 bytes)  
+		MIME: application/vnd.in-toto+json
+
 ### `httpd:2.4.72-trixie` - linux; s390x
 
 ```console
@@ -8612,7 +9008,7 @@ $ docker pull httpd@sha256:a68a1aa5ec2425f25b9a43618e5bbe8337f785c03a529b6f2e1cb
 ## `httpd:alpine`
 
 ```console
-$ docker pull httpd@sha256:b655f641aae00573f774d31958ca926eefb624e911c55f632d047ac78c6bd468
+$ docker pull httpd@sha256:a974601d1fc8ff8bb5e4e0dd5533b059d87ff42888ec95706638710958f61f8e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9138,13 +9534,13 @@ $ docker pull httpd@sha256:ffc91ccc72af3c12a16680edf30f8d37435b0e99c7e2d7afcd96f
 ### `httpd:alpine` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:1bdc55bb3ef855c1467bfe271f1af44ca21dfb2278cb9e5d7ff72b3f3252e4af
+$ docker pull httpd@sha256:42d60a0861b02392b3991da661e5d82cce5bec03ab1d177ca374e561274bb7f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.5 MB (21527359 bytes)**  
+-	Total Size: **21.5 MB (21546060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:433a7f063b438aa6e9db81e2b59563ee1fd5173f034d483ace5fd766b8fb1055`
+-	Image ID: `sha256:cb7b226f5cef12b2ef29fe6ee293862f5cdc1f313f78987b88fd78e9a50703e3`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
@@ -9165,20 +9561,20 @@ WORKDIR /usr/local/apache2
 # Tue, 08 Dec 2026 05:05:17 GMT
 RUN set -eux; 	apk add --no-cache 		apr 		apr-util 		apr-util-ldap 		ca-certificates 		perl 	; # buildkit
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_VERSION=2.4.71
+ENV HTTPD_VERSION=2.4.72
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
 # Tue, 08 Dec 2026 05:05:17 GMT
 ENV HTTPD_PATCHES=
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		apr-dev 		apr-util-dev 		coreutils 		dpkg-dev dpkg 		gcc 		gnupg 		libc-dev 		patch 		curl-dev 		jansson-dev 		libxml2-dev 		lua-dev 		make 		nghttp2-dev 		openssl 		openssl-dev 		pcre-dev 		tar 		zlib-dev 		brotli-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			'https://www.apache.org/dyn/closer.cgi?action=download&filename=' 			https://downloads.apache.org/ 			https://www-us.apache.org/dist/ 			https://www.apache.org/dist/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	command -v gpgconf && gpgconf --kill all || :; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		deps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .httpd-so-deps $deps; 	apk del --no-network .build-deps; 		httpd -v # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -9203,36 +9599,36 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
 		Size: 11.5 MB (11472013 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca5762531b0ff7388d56ba06f8548487a6abd600eec508080f18d28ced34276c`  
-		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
-		Size: 6.2 MB (6216721 bytes)  
+	-	`sha256:971e80de8158b068075c115a6b087054198713451185e6d17b4b86557b14827a`  
+		Last Modified: Wed, 09 Dec 2026 22:14:22 GMT  
+		Size: 6.2 MB (6235416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a409163c2ca0055835e54edd4c20106e3612851c1cd2bd1df206ecb3623430e5`  
-		Last Modified: Tue, 08 Dec 2026 05:07:20 GMT  
-		Size: 286.0 B  
+	-	`sha256:1d7cc7211dbfe53b3324934e138e9a861d0aea92f964ebffae2858ea2655e8c5`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 292.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:alpine` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:62004a763ca262e19f19ceebbea11b8a7bebfe913b989fbfb81883950a1d33ac
+$ docker pull httpd@sha256:03873ce10046caffcdd3ef749a30a58269a7a1d677425c4735a4002e923ddc3f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **1.2 MB (1232522 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eda5eecb980a53d6ef64ae326bf314fbbfd8b1fb40d5ae24f9927a26f1ab1a87`
+-	Image ID: `sha256:9db0147f85d6422c45145460e94831610e429b6fde7d2936c656f445a12fd2af`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c1d72ab8fced8b169ea69e4b17ccbbfcf35c5d851788643331260cf1e95325ed`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:17415af52ea8600f1a89529fe6391589744f97ccb5cc58bc3905fdf5767db1e8`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 1.2 MB (1194242 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:980c663d9a4589e42d0bad9870e5476e6012ffbbdc04fa7e2081d57e8ffba9ef`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:6fc862db16cbf2203b8b8bf7aeb0cf71867e570ab33d0568f9fa6ce82f73d04f`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 38.3 KB (38280 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9441,7 +9837,7 @@ $ docker pull httpd@sha256:9140def0ee99ea124749f9e78a0e5af66e13a9baad677017a0f56
 ## `httpd:alpine3.25`
 
 ```console
-$ docker pull httpd@sha256:53d749ec9837599a691deded3d681e5030298788b3e6b010706159c1559e1c53
+$ docker pull httpd@sha256:e69c8b2d4380e31900c8ddf997d21941db2c05ce5c09a55c427738982a03c8e4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9965,13 +10361,13 @@ $ docker pull httpd@sha256:ffc91ccc72af3c12a16680edf30f8d37435b0e99c7e2d7afcd96f
 ### `httpd:alpine3.25` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:1bdc55bb3ef855c1467bfe271f1af44ca21dfb2278cb9e5d7ff72b3f3252e4af
+$ docker pull httpd@sha256:42d60a0861b02392b3991da661e5d82cce5bec03ab1d177ca374e561274bb7f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **21.5 MB (21527359 bytes)**  
+-	Total Size: **21.5 MB (21546060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:433a7f063b438aa6e9db81e2b59563ee1fd5173f034d483ace5fd766b8fb1055`
+-	Image ID: `sha256:cb7b226f5cef12b2ef29fe6ee293862f5cdc1f313f78987b88fd78e9a50703e3`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
@@ -9992,20 +10388,20 @@ WORKDIR /usr/local/apache2
 # Tue, 08 Dec 2026 05:05:17 GMT
 RUN set -eux; 	apk add --no-cache 		apr 		apr-util 		apr-util-ldap 		ca-certificates 		perl 	; # buildkit
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_VERSION=2.4.71
+ENV HTTPD_VERSION=2.4.72
 # Tue, 08 Dec 2026 05:05:17 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
 # Tue, 08 Dec 2026 05:05:17 GMT
 ENV HTTPD_PATCHES=
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		apr-dev 		apr-util-dev 		coreutils 		dpkg-dev dpkg 		gcc 		gnupg 		libc-dev 		patch 		curl-dev 		jansson-dev 		libxml2-dev 		lua-dev 		make 		nghttp2-dev 		openssl 		openssl-dev 		pcre-dev 		tar 		zlib-dev 		brotli-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			'https://www.apache.org/dyn/closer.cgi?action=download&filename=' 			https://downloads.apache.org/ 			https://www-us.apache.org/dist/ 			https://www.apache.org/dist/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	command -v gpgconf && gpgconf --kill all || :; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		deps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .httpd-so-deps $deps; 	apk del --no-network .build-deps; 		httpd -v # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 08 Dec 2026 05:07:05 GMT
+# Wed, 09 Dec 2026 22:14:03 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -10030,36 +10426,36 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
 		Size: 11.5 MB (11472013 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca5762531b0ff7388d56ba06f8548487a6abd600eec508080f18d28ced34276c`  
-		Last Modified: Tue, 08 Dec 2026 05:07:19 GMT  
-		Size: 6.2 MB (6216721 bytes)  
+	-	`sha256:971e80de8158b068075c115a6b087054198713451185e6d17b4b86557b14827a`  
+		Last Modified: Wed, 09 Dec 2026 22:14:22 GMT  
+		Size: 6.2 MB (6235416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a409163c2ca0055835e54edd4c20106e3612851c1cd2bd1df206ecb3623430e5`  
-		Last Modified: Tue, 08 Dec 2026 05:07:20 GMT  
-		Size: 286.0 B  
+	-	`sha256:1d7cc7211dbfe53b3324934e138e9a861d0aea92f964ebffae2858ea2655e8c5`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
+		Size: 292.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:62004a763ca262e19f19ceebbea11b8a7bebfe913b989fbfb81883950a1d33ac
+$ docker pull httpd@sha256:03873ce10046caffcdd3ef749a30a58269a7a1d677425c4735a4002e923ddc3f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **1.2 MB (1232522 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eda5eecb980a53d6ef64ae326bf314fbbfd8b1fb40d5ae24f9927a26f1ab1a87`
+-	Image ID: `sha256:9db0147f85d6422c45145460e94831610e429b6fde7d2936c656f445a12fd2af`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c1d72ab8fced8b169ea69e4b17ccbbfcf35c5d851788643331260cf1e95325ed`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:17415af52ea8600f1a89529fe6391589744f97ccb5cc58bc3905fdf5767db1e8`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 1.2 MB (1194242 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:980c663d9a4589e42d0bad9870e5476e6012ffbbdc04fa7e2081d57e8ffba9ef`  
-		Last Modified: Tue, 08 Dec 2026 05:07:18 GMT  
+	-	`sha256:6fc862db16cbf2203b8b8bf7aeb0cf71867e570ab33d0568f9fa6ce82f73d04f`  
+		Last Modified: Wed, 09 Dec 2026 22:14:21 GMT  
 		Size: 38.3 KB (38280 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10167,7 +10563,7 @@ $ docker pull httpd@sha256:9140def0ee99ea124749f9e78a0e5af66e13a9baad677017a0f56
 ## `httpd:latest`
 
 ```console
-$ docker pull httpd@sha256:08129289a2d280a9f26546a5d339ca02111256a49a56c713a2da3dcb16a57c1e
+$ docker pull httpd@sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10657,43 +11053,43 @@ $ docker pull httpd@sha256:1308ed77be5dd1ad8f552118c6da5839c9ef9eca74ae86a7eb525
 ### `httpd:latest` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:cd32aa1d0a5fc9274e8bbe0dd4d589db357613d2d50a93eb7cadd37cf7a0292d
+$ docker pull httpd@sha256:44d8bb7d210cd0bb79abf995a939a463cb30e1c3dac0e572a94688a114b35b6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50237791 bytes)**  
+-	Total Size: **61.1 MB (61061409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0634c1453f9ccfa7e6baf57d79f6d8f7587b45a072fa2056c72446eb9a6b084`
+-	Image ID: `sha256:053c712683cf8833b973efa96465296dbf736798eb76265a3fe4950f57ebb6c6`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV HTTPD_PREFIX=/usr/local/apache2
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
-# Tue, 24 Nov 2026 04:22:20 GMT
+# Wed, 09 Dec 2026 22:12:18 GMT
 WORKDIR /usr/local/apache2
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
 RUN set -eux; 	apt-get install --update -y --no-install-recommends 		ca-certificates 		libaprutil1-ldap 		libldap-common 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_VERSION=2.4.71
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_VERSION=2.4.72
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Wed, 09 Dec 2026 22:12:32 GMT
 ENV HTTPD_PATCHES=
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --update -y --no-install-recommends 		bzip2 		dpkg-dev 		gcc 		gnupg 		libapr1-dev 		libaprutil1-dev 		libbrotli-dev 		libcurl4-openssl-dev 		libjansson-dev 		liblua5.2-dev 		libnghttp2-dev 		libpcre2-dev 		libssl-dev 		libxml2-dev 		make 		patch 		wget 		zlib1g-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	CFLAGS="$(dpkg-buildflags --get CFLAGS)"; 	CPPFLAGS="$(dpkg-buildflags --get CPPFLAGS)"; 	LDFLAGS="$(dpkg-buildflags --get LDFLAGS)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 		--enable-pie 		CFLAGS="-pipe $CFLAGS" 		CPPFLAGS="$CPPFLAGS" 		LDFLAGS="-Wl,--as-needed $LDFLAGS" 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		httpd -v # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -10702,48 +11098,48 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f29ec8cdec77da8ff8b6aadc881925182cb69d746092be16230ba66ebdbcb8c`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 145.0 B  
+	-	`sha256:612c0ee6c53448f1f650cb81c77f158702664492a5f1398bfdadfac301f794fe`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aed22fa71507bb9963039a45c2494f8e9ce6f01162438a99a0885ae0eafe275e`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.1 MB (2149452 bytes)  
+	-	`sha256:662445dc8a8c1e92ee89fc4cacf734f9591c1e3293935aa9604130ab5befa716`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 5.4 MB (5370775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec8f026f8210e3f0a4a0ee5c440f89918b69b1a57640ffaea2093dad79f40289`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 14.4 MB (14435233 bytes)  
+	-	`sha256:75241518e2db909bdee9c9500347a41808d53a595a1e580702bd60f8b1d2c6c4`  
+		Last Modified: Wed, 09 Dec 2026 22:16:55 GMT  
+		Size: 22.0 MB (22037530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02735cc8d87144ab927c14b901490e64f64bee7761e92a5013f1fafb9cd7ea89`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 290.0 B  
+	-	`sha256:cc7de16470f54ae0e07e50b7ef73079789431708831867db04a450222f6d34c7`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 289.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:latest` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:5fbaf62dd763fe98b5830b1fff1ff65534480643d54ccbfaeae5c1c8de32b9c7
+$ docker pull httpd@sha256:9110f60622c4657624433a609caf3468dd7ec17006f6660f3b2149f43e6f249a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2338890 bytes)**  
+-	Total Size: **2.3 MB (2338932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ae96836896ab852f824778af736296e83c4ace855ee6a0fed6d2ec085fc14377`
+-	Image ID: `sha256:f2afd6e39a8dcb30dc9c4a8a88ec09126bd6ac85a48833c2b17107665e5249ef`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:869d15f9000cd79fcb3fd332a72328e67f408b9cc667fae25df9710be02fa5a0`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.3 MB (2301207 bytes)  
+	-	`sha256:e1bad91a7399183707dabdab008116a8aab1ef571843cc54aaeb3e55f1d470c9`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 2.3 MB (2301249 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5ed939bc7bf399e661c3976b5718652833630edac7c5346924a3e14b3093153d`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
+	-	`sha256:c5a45fcc16462c1409fd442698abad592ac41acbdf6ce9394ff6b9c465f7079e`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
 		Size: 37.7 KB (37683 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10936,7 +11332,7 @@ $ docker pull httpd@sha256:a68a1aa5ec2425f25b9a43618e5bbe8337f785c03a529b6f2e1cb
 ## `httpd:trixie`
 
 ```console
-$ docker pull httpd@sha256:08129289a2d280a9f26546a5d339ca02111256a49a56c713a2da3dcb16a57c1e
+$ docker pull httpd@sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11426,43 +11822,43 @@ $ docker pull httpd@sha256:1308ed77be5dd1ad8f552118c6da5839c9ef9eca74ae86a7eb525
 ### `httpd:trixie` - linux; ppc64le
 
 ```console
-$ docker pull httpd@sha256:cd32aa1d0a5fc9274e8bbe0dd4d589db357613d2d50a93eb7cadd37cf7a0292d
+$ docker pull httpd@sha256:44d8bb7d210cd0bb79abf995a939a463cb30e1c3dac0e572a94688a114b35b6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50237791 bytes)**  
+-	Total Size: **61.1 MB (61061409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0634c1453f9ccfa7e6baf57d79f6d8f7587b45a072fa2056c72446eb9a6b084`
+-	Image ID: `sha256:053c712683cf8833b973efa96465296dbf736798eb76265a3fe4950f57ebb6c6`
 -	Default Command: `["httpd-foreground"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV HTTPD_PREFIX=/usr/local/apache2
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:19 GMT
+# Wed, 09 Dec 2026 22:12:17 GMT
 RUN mkdir -p "$HTTPD_PREFIX" 	&& chown www-data:www-data "$HTTPD_PREFIX" # buildkit
-# Tue, 24 Nov 2026 04:22:20 GMT
+# Wed, 09 Dec 2026 22:12:18 GMT
 WORKDIR /usr/local/apache2
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
 RUN set -eux; 	apt-get install --update -y --no-install-recommends 		ca-certificates 		libaprutil1-ldap 		libldap-common 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_VERSION=2.4.71
-# Tue, 24 Nov 2026 04:22:33 GMT
-ENV HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62
-# Tue, 24 Nov 2026 04:22:33 GMT
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_VERSION=2.4.72
+# Wed, 09 Dec 2026 22:12:32 GMT
+ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+# Wed, 09 Dec 2026 22:12:32 GMT
 ENV HTTPD_PATCHES=
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --update -y --no-install-recommends 		bzip2 		dpkg-dev 		gcc 		gnupg 		libapr1-dev 		libaprutil1-dev 		libbrotli-dev 		libcurl4-openssl-dev 		libjansson-dev 		liblua5.2-dev 		libnghttp2-dev 		libpcre2-dev 		libssl-dev 		libxml2-dev 		make 		patch 		wget 		zlib1g-dev 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'httpd.tar.bz2' "httpd/httpd-$HTTPD_VERSION.tar.bz2"; 	echo "$HTTPD_SHA256 *httpd.tar.bz2" | sha256sum -c -; 		ddist 'httpd.tar.bz2.asc' "httpd/httpd-$HTTPD_VERSION.tar.bz2.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in 		DE29FB3971E71543FD2DC049508EAEC5302DA568 		13155B0E9E634F42BF6C163FDDBA64BA2C312D2F 		8B39757B1D8A994DF2433ED58B3A601F08C975E5 		31EE1A81B8D066548156D37B7D6DBFD1F08E012A 		A10208FEC3152DD7C0C9B59B361522D782AB7BD1 		3DE024AFDA7A4B15CB6C14410F81AA8AB0D5F771 		EB138C6AF0FC691001B16D93344A844D751D7F27 		CBA5A7C21EC143314C41393E5B968010E04F9A89 		3C016F2B764621BB549C66B516A96495E2226795 		937FB3994A242BA9BF49E93021454AF0CC8B0F7E 		EAD1359A4C0F2D37472AAF28F55DF0293A4E7AC9 		4C1EADADB4EF5007579C919C6635B6C0DE885DD3 		01E475360FCCF1D0F24B9D145D414AE1E005C9CB 		92CCEF0AA7DD46AC3A0F498BCA6939748103A37E 		D395C7573A68B9796D38C258153FA0CD75A67692 		FA39B617B61493FD283503E7EED1EA392261D073 		984FB3350C1D5C7A3282255BB31B213D208F5064 		FE7A49DAA875E890B4167F76CCB2EB46E76CF6D0 		39F6691A0ECF0C50E8BB849CF78875F642721F00 		29A2BA848177B73878277FA475CAA2A3F39B3750 		120A8667241AEDD4A78B46104C042818311A3DE5 		453510BDA6C5855624E009236D0BC73A40581837 		0DE5C55C6BF3B2352DABB89E13249B4FEC88A0BF 		7CDBED100806552182F98844E8E7E00B4DAA1988 		A8BA9617EF3BCCAC3B29B869EDB105896F9522D8 		3E6AC004854F3A7F03566B592FF06894E55B0D0E 		5B5181C2C0AB13E59DA3F7A3EC582EB639FF092C 		A93D62ECC3C8EA12DB220EC934EA76E6791485A8 		65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA 		8935926745E1CE7E3ED748F6EC99EE267EB5F61A 		E3480043595621FE56105F112AB12A7ADC55C003 		93525CFCF6FDFFB3FD9700DD5A4B10AE43B56A27 		C55AB7B9139EB2263CD1AABC19B033D1760C227B 		26F51EF9A82F4ACB43F1903ED377C9E7D1944C66 	; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify httpd.tar.bz2.asc httpd.tar.bz2; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" httpd.tar.bz2.asc; 		mkdir -p src; 	tar -xf httpd.tar.bz2 -C src --strip-components=1; 	rm httpd.tar.bz2; 	cd src; 		patches() { 		while [ "$#" -gt 0 ]; do 			local patchFile="$1"; shift; 			local patchSha256="$1"; shift; 			ddist "$patchFile" "httpd/patches/apply_to_$HTTPD_VERSION/$patchFile"; 			echo "$patchSha256 *$patchFile" | sha256sum -c -; 			patch -p0 < "$patchFile"; 			rm -f "$patchFile"; 		done; 	}; 	patches $HTTPD_PATCHES; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	CFLAGS="$(dpkg-buildflags --get CFLAGS)"; 	CPPFLAGS="$(dpkg-buildflags --get CPPFLAGS)"; 	LDFLAGS="$(dpkg-buildflags --get LDFLAGS)"; 	./configure 		--build="$gnuArch" 		--prefix="$HTTPD_PREFIX" 		--enable-mods-shared=reallyall 		--enable-mpms-shared=all 		--enable-pie 		CFLAGS="-pipe $CFLAGS" 		CPPFLAGS="$CPPFLAGS" 		LDFLAGS="-Wl,--as-needed $LDFLAGS" 	; 	make -j "$(nproc)"; 	make install; 		cd ..; 	rm -r src man manual; 		sed -ri 		-e 's!^(\s*CustomLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*ErrorLog)\s+\S+!\1 /proc/self/fd/2!g' 		-e 's!^(\s*TransferLog)\s+\S+!\1 /proc/self/fd/1!g' 		-e 's!^(\s*User)\s+daemon\s*$!\1 www-data!g' 		-e 's!^(\s*Group)\s+daemon\s*$!\1 www-data!g' 		"$HTTPD_PREFIX/conf/httpd.conf" 		"$HTTPD_PREFIX/conf/extra/httpd-ssl.conf" 	; 	grep -E '^\s*User www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 	grep -E '^\s*Group www-data$' "$HTTPD_PREFIX/conf/httpd.conf"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		httpd -v # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:32 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 COPY httpd-foreground /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 24 Nov 2026 04:26:41 GMT
+# Wed, 09 Dec 2026 22:16:33 GMT
 CMD ["httpd-foreground"]
 ```
 
@@ -11471,48 +11867,48 @@ CMD ["httpd-foreground"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f29ec8cdec77da8ff8b6aadc881925182cb69d746092be16230ba66ebdbcb8c`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 145.0 B  
+	-	`sha256:612c0ee6c53448f1f650cb81c77f158702664492a5f1398bfdadfac301f794fe`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aed22fa71507bb9963039a45c2494f8e9ce6f01162438a99a0885ae0eafe275e`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.1 MB (2149452 bytes)  
+	-	`sha256:662445dc8a8c1e92ee89fc4cacf734f9591c1e3293935aa9604130ab5befa716`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 5.4 MB (5370775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec8f026f8210e3f0a4a0ee5c440f89918b69b1a57640ffaea2093dad79f40289`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 14.4 MB (14435233 bytes)  
+	-	`sha256:75241518e2db909bdee9c9500347a41808d53a595a1e580702bd60f8b1d2c6c4`  
+		Last Modified: Wed, 09 Dec 2026 22:16:55 GMT  
+		Size: 22.0 MB (22037530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02735cc8d87144ab927c14b901490e64f64bee7761e92a5013f1fafb9cd7ea89`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 290.0 B  
+	-	`sha256:cc7de16470f54ae0e07e50b7ef73079789431708831867db04a450222f6d34c7`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 289.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `httpd:trixie` - unknown; unknown
 
 ```console
-$ docker pull httpd@sha256:5fbaf62dd763fe98b5830b1fff1ff65534480643d54ccbfaeae5c1c8de32b9c7
+$ docker pull httpd@sha256:9110f60622c4657624433a609caf3468dd7ec17006f6660f3b2149f43e6f249a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2338890 bytes)**  
+-	Total Size: **2.3 MB (2338932 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ae96836896ab852f824778af736296e83c4ace855ee6a0fed6d2ec085fc14377`
+-	Image ID: `sha256:f2afd6e39a8dcb30dc9c4a8a88ec09126bd6ac85a48833c2b17107665e5249ef`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:869d15f9000cd79fcb3fd332a72328e67f408b9cc667fae25df9710be02fa5a0`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
-		Size: 2.3 MB (2301207 bytes)  
+	-	`sha256:e1bad91a7399183707dabdab008116a8aab1ef571843cc54aaeb3e55f1d470c9`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
+		Size: 2.3 MB (2301249 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5ed939bc7bf399e661c3976b5718652833630edac7c5346924a3e14b3093153d`  
-		Last Modified: Tue, 24 Nov 2026 04:26:58 GMT  
+	-	`sha256:c5a45fcc16462c1409fd442698abad592ac41acbdf6ce9394ff6b9c465f7079e`  
+		Last Modified: Wed, 09 Dec 2026 22:16:54 GMT  
 		Size: 37.7 KB (37683 bytes)  
 		MIME: application/vnd.in-toto+json
 
