@@ -107,20 +107,13 @@ Licenses: (parsed from: `/usr/share/doc/apache2/copyright`, `/usr/share/doc/apac
 - `PCRE`
 - `Zeus`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris apache2=2.4.71-1~deb12u1
-'http://deb.debian.org/debian-security/pool/updates/main/a/apache2/apache2_2.4.71-1%7edeb12u1.dsc' apache2_2.4.71-1~deb12u1.dsc 3315 SHA256:fbcca38754587ad9e51f4ea91426443f7ee96d278279f0116380a28c8ece7dc2
-'http://deb.debian.org/debian-security/pool/updates/main/a/apache2/apache2_2.4.71.orig.tar.gz' apache2_2.4.71.orig.tar.gz 10963450 SHA256:6b0433674ded858d2ac01e95345935ce127d5d287471762f0a7f10f4969cbfe8
-'http://deb.debian.org/debian-security/pool/updates/main/a/apache2/apache2_2.4.71-1%7edeb12u1.debian.tar.xz' apache2_2.4.71-1~deb12u1.debian.tar.xz 824856 SHA256:e115c1588d1508c2d2e75a61e300bb3d8f8abe9f505018205c2caf938ff372ea
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/apache2/2.4.71-1~deb12u1/
 
-- https://sources.debian.net/src/apache2/2.4.71-1~deb12u1/ (for browsing the source)
-- https://sources.debian.net/src/apache2/2.4.71-1~deb12u1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/apache2/2.4.71-1~deb12u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `apr-util=1.6.3-1+deb12u1`
 
