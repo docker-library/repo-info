@@ -1,19 +1,19 @@
-# `erlang:29.1.3.0-alpine`
+# `erlang:29.2.0.0-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:4de5ddd7b5fa6f55e42df512d803b867b20473f991e6cfd67ea175f8e68c5840`
-- Created: `2026-11-24T21:17:31.499592699Z`
-- Virtual Size: ~ 95.53 Mb  
+- Image ID: `sha256:65d8d2e148c3098075bfa1465f9cc8bfe518f476dd52c14f0b86d6a358104647`
+- Created: `2026-12-09T21:22:50.609598329Z`
+- Virtual Size: ~ 95.59 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["erl"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `OTP_VERSION=29.1.3`
+  - `OTP_VERSION=29.2`
   - `REBAR3_VERSION=3.27.0`
 - Labels:
-  - `org.opencontainers.image.version=29.1.3`
+  - `org.opencontainers.image.version=29.2`
 
 ## `apk` (`.apk`-based packages)
 
@@ -190,16 +190,16 @@ GPL-2.0-only
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r1 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r1 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r1 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r1 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -258,16 +258,16 @@ X11
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r1 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r1 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r1 installed size:
-827 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r1 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
