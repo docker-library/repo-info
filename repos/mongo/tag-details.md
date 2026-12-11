@@ -90,7 +90,7 @@
 ## `mongo:7`
 
 ```console
-$ docker pull mongo@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330ae10778c20f
+$ docker pull mongo@sha256:3210401160ca092340cc794e2c26a428032b9b7b17cefc96a7e347d894bb1e02
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -99,8 +99,8 @@ $ docker pull mongo@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:7` - linux; amd64
 
@@ -354,40 +354,40 @@ $ docker pull mongo@sha256:0e5e195fe41727b5236162366f08adaca0db97c1ff952212b7f37
 		Size: 28.1 KB (28089 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:7` - windows version 10.0.26100.34029; amd64
+### `mongo:7` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:0bed876db67f117d56c0e695b3249e250c4710a323d934c60a21de696c4193cb
+$ docker pull mongo@sha256:d93e8cad20069dd6662f7b97507575910bedb7f997327d122e854b1381bb9da0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 GB (3046327422 bytes)**  
+-	Total Size: **3.0 GB (3046632465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a5b887e58062722246a1a36eb2fe61b13bc191f66179cb0ce574bca07663dae`
+-	Image ID: `sha256:d49ae83c412bbc1ec826e5266839128b1059863a99ee103b2dc9939aa2bf8a31`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:21 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:22:40 GMT
+# Fri, 11 Dec 2026 00:46:50 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:22:42 GMT
+# Fri, 11 Dec 2026 00:46:52 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -396,77 +396,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cd079d58e6cfc2c8a2554f47fa040921918479d699a8ba37206ca9ed18084456`  
-		Last Modified: Tue, 08 Dec 2026 22:22:58 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:60e72926579305b59592562354e47637b79b1826104a249725b87cdaf4b526a8`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:637eb665a71d924e75855e229cbabb46af8d2183b92cca35d6c53c27865aec03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:09fe63e85ca15ae46735c7a84b57c95a12fbf4364216bef0ed73ed449312ef40`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f07b491ff96c056c1fffe6ac45270e1f7e9ead5656f989d12692b87af52bcb40`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:0427179144edc75477869a0ff0fa45053db11a4ba64b83d10f456fa78d140bec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:251708f719b6f775a1e3ed4e8b10d485e2210095d5b52b087516fa6b1f737052`  
-		Last Modified: Tue, 08 Dec 2026 22:23:46 GMT  
-		Size: 628.8 MB (628761891 bytes)  
+	-	`sha256:c368a65776f33183e7b20e8102b7e3c02c9516d5eed1d40e47d5d33b7d01c97a`  
+		Last Modified: Fri, 11 Dec 2026 00:47:45 GMT  
+		Size: 628.8 MB (628754223 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b47bfa313fea5be194c93fda91e25db9c546ac006d607fe8426de3fa98277d0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:24061963117b2d4fbcfeb86873bef248665517db8b14862c6e501684ef88ac25`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d57a4545cb2a8af7490f25a8e966612d2b0ae4203fe7977630689186dffbf78`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:256f675c96638da3a00fde4ce476f5ef2374358327215123830d19b702d381de`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1301 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95f3fedb3d2e3c7427ee770eca8c303855f59db830352416b979c57108f236ed`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:888542ee87cc34f2844e4c81d758113ddb70071bcf45182bd3e97945687d08f1`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:7` - windows version 10.0.20348.6016; amd64
+### `mongo:7` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:6aa5635caabd04bc23fe96e12787c159d9db8a82e8fe6e0e5b7860246390e057
+$ docker pull mongo@sha256:0b6ac8afb183dd74e36c95726d44f1106f6825e8c0831420efa8aecd27792349
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 GB (2890044431 bytes)**  
+-	Total Size: **2.9 GB (2890128174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69da890bc59a445751269b6956c854413f39a192a8fc1f043fc69f831f0bc290`
+-	Image ID: `sha256:87ee13a5f3c137a6553d79046bd72f69d7278f1b549b2a96ce2d1856794565f2`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:38 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:37 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:25:57 GMT
+# Fri, 11 Dec 2026 01:01:42 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:59 GMT
+# Fri, 11 Dec 2026 01:01:45 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -475,41 +475,41 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d11bd332886bcf8858492fd5cf457841294365635bba052e1bd1ad4f8b0a048e`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1338 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6043b574e357ee243095a6c2167f6519d420e4afe72a6264d9ffebade1246e24`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3916d6ccd97ab4fb5359711e7d91c678d7161067ba3180201ca1458411cd583`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:744f00e8079dc82a8d0201d40456d88a0cb9e688f42645f1c97dc81b9d70c67f`  
-		Last Modified: Tue, 08 Dec 2026 22:27:02 GMT  
-		Size: 628.8 MB (628757189 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47902975cdb8ca7ebee84a2b3ac2c78941b5268ae6755423a1a23ae74fac92be`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
+	-	`sha256:988a07c1590b4f2e04183fe6c8dcf21a1cfe114cac6f34dfdb9ee7cd5564d43b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c42f625b095996696acd137484072a047cf97e63cd7af8170e6b7af69bc684b`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:302d230d61ea95a0cc2a4cbdea68a15b5684250ca9fd6b4d9c9d856f12b8a05a`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:961d0a6f924faa393e1d1c27cc74d2b8cd7d94fd73c2ecd23e56b150553acea9`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:810fbfdaa7681c1ae10719b51846375c9b6e8a8406e63b7a78ece57e85b7e1b4`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:844cadf135232d22533a0c46671758f47306b195f8eb4dd929fb02ecefbcabb2`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 628.8 MB (628756119 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e3ebd22799271913fa8644a67b4208c80d8008b65a35995cc1e5264cb4ae8da6`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1323 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3cdbfc8b15b565f5fab64f79f21b6646fcd52e6bbca1fe554c256d8b60486722`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:958f3c5e246825d66ff001d8665651a04e29fd19700c86359d2ccb6f4547a702`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7-jammy`
@@ -780,250 +780,250 @@ $ docker pull mongo@sha256:0e5e195fe41727b5236162366f08adaca0db97c1ff952212b7f37
 ## `mongo:7-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:7741ae68ea77e513d1dc5d405ed9fe549bb69e911e6e6f156944ab334c512956
+$ docker pull mongo@sha256:fb74c7b015de67ed9a3ec534d051b9d125e6e4d1ba11a51d6c5efb21f4900d10
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:7-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:e49f72a5d1400b02e83dc3c18da01414614f59e9cb68590d9337617621efeaf7
+$ docker pull mongo@sha256:855b8a5f96a5e52cb447820ce5d4dd5b01533c9183eff1f7790ae74efb02de87
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **754.8 MB (754806642 bytes)**  
+-	Total Size: **754.8 MB (754801628 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9495a5b49e32fe27640379e3a78102c6faa5a3e55e40b66110894bd92603dcc0`
+-	Image ID: `sha256:a4d9f7b35748055d5ea08d939904b5156336d62c72f3fdcff1fbf5138df02aaa`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:16:31 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:26 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:18:50 GMT
+# Fri, 11 Dec 2026 01:34:26 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:18:52 GMT
+# Fri, 11 Dec 2026 01:34:28 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:18:53 GMT
+# Fri, 11 Dec 2026 01:34:29 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:18:54 GMT
+# Fri, 11 Dec 2026 01:34:30 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:18:55 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 23:19:27 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:a55d7e62c04cfac110c3aa761502913cbbe64761f176197f4cc7303dde360386 in C:\mongodb 
-# Tue, 08 Dec 2026 23:19:44 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:19:46 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:257576a76787990d1a3b4e732ad5aded93842159757553e5a54c083ec7782285`  
-		Last Modified: Tue, 08 Dec 2026 23:17:48 GMT  
-		Size: 1.1 KB (1083 bytes)  
+	-	`sha256:ea09f437f7e11d5b32c64c84b73109ee60368b1351184a96f8c4e1d2d35d8c24`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5e165add6930744a31f42edcea42cfd2dea64e595c4047f627713b1b19dfe4d7`  
-		Last Modified: Tue, 08 Dec 2026 23:19:53 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:67f90ec94d71392beef56bc4d9f1ea335d044b3effe3e907045d9595630303d3`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1084 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f7ccc7a6148db718ae0d51ada417fb9891791bd0dfa21b703b48d67c5b3dff`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 77.4 KB (77413 bytes)  
+	-	`sha256:c910e5bfe837ca7ffb9603546c59f95a8c78fa6d3bc90902cd8932ffa7e25b95`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 77.5 KB (77481 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c5408ed6eb6731daa9349e65fab5d6b6b9bba8fd814d5de34ebe3189f6d2ec0`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:c109bd8f18c52f325731e18ad9a3e4a603d90304a18f2ed00dc2aa3a185559a6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b511a180d7a21835e777c6d40845eadc8856b27d635c7f285a537c7daf9b76dc`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 275.2 KB (275176 bytes)  
+	-	`sha256:eddee06c38f399cc50e66f161035793c1761dd5b1e44d78fcf0055c8540b8516`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 275.2 KB (275171 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:64783c48fbff94451ddb580ef1a030489bb32ee9fd3fcfd98a9b74dc3faaa4ab`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:5394209723d6379f37a238d267a954d54b6ec156ac97cd31efaaf973f618a71c`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f8a926be5f61ca7033215061b4e8fb5c8064906d90464fedfb4f200407116580`  
-		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
-		Size: 627.7 MB (627700159 bytes)  
+	-	`sha256:484e2aaf1f11166a1f79eeaca7ed7e77fe0c859447cb9a36c4c4e388cea28cee`  
+		Last Modified: Fri, 11 Dec 2026 01:36:13 GMT  
+		Size: 627.7 MB (627700101 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:671f9339367f0e500156dc45d49a07471096b1f25991dd58c6966e10d21633a9`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 90.1 KB (90092 bytes)  
+	-	`sha256:fbdc0f7cec4c9b6a3f1099e73ad937bdf47fc4d1054322d8892967a0e8ab7b19`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 86.4 KB (86427 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7c3387ccdbea59a5553ef905e56a4de3022720dd573f697b80cba0d8237674c`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1064 bytes)  
+	-	`sha256:5e4b5b8c7745cd37fa7824324a91b6e549a6e4ebe0347c8810e4a2a6428719de`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.1 KB (1068 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47079b8ce7aa269ec2ed6903abbcd61babb2d0c60a89d2945b20c03039fd6a1f`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:60cd0d9675df81a559e6bb686d52cf38e332d6dd576924e08b1a40fe68bc97d6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1042 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c065a9055b5088d6f7f264799c0bebc02925d2c2186da8af931d0fee4901463`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4f122f3be22370a6c823457b6f39d7d53f0393d15789abfb988ebdcadb9b2477`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:7741ae68ea77e513d1dc5d405ed9fe549bb69e911e6e6f156944ab334c512956
+$ docker pull mongo@sha256:fb74c7b015de67ed9a3ec534d051b9d125e6e4d1ba11a51d6c5efb21f4900d10
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:7-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:e49f72a5d1400b02e83dc3c18da01414614f59e9cb68590d9337617621efeaf7
+$ docker pull mongo@sha256:855b8a5f96a5e52cb447820ce5d4dd5b01533c9183eff1f7790ae74efb02de87
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **754.8 MB (754806642 bytes)**  
+-	Total Size: **754.8 MB (754801628 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9495a5b49e32fe27640379e3a78102c6faa5a3e55e40b66110894bd92603dcc0`
+-	Image ID: `sha256:a4d9f7b35748055d5ea08d939904b5156336d62c72f3fdcff1fbf5138df02aaa`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:16:31 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:26 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:18:50 GMT
+# Fri, 11 Dec 2026 01:34:26 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:18:52 GMT
+# Fri, 11 Dec 2026 01:34:28 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:18:53 GMT
+# Fri, 11 Dec 2026 01:34:29 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:18:54 GMT
+# Fri, 11 Dec 2026 01:34:30 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:18:55 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 23:19:27 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:a55d7e62c04cfac110c3aa761502913cbbe64761f176197f4cc7303dde360386 in C:\mongodb 
-# Tue, 08 Dec 2026 23:19:44 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:19:46 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:257576a76787990d1a3b4e732ad5aded93842159757553e5a54c083ec7782285`  
-		Last Modified: Tue, 08 Dec 2026 23:17:48 GMT  
-		Size: 1.1 KB (1083 bytes)  
+	-	`sha256:ea09f437f7e11d5b32c64c84b73109ee60368b1351184a96f8c4e1d2d35d8c24`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5e165add6930744a31f42edcea42cfd2dea64e595c4047f627713b1b19dfe4d7`  
-		Last Modified: Tue, 08 Dec 2026 23:19:53 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:67f90ec94d71392beef56bc4d9f1ea335d044b3effe3e907045d9595630303d3`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1084 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f7ccc7a6148db718ae0d51ada417fb9891791bd0dfa21b703b48d67c5b3dff`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 77.4 KB (77413 bytes)  
+	-	`sha256:c910e5bfe837ca7ffb9603546c59f95a8c78fa6d3bc90902cd8932ffa7e25b95`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 77.5 KB (77481 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c5408ed6eb6731daa9349e65fab5d6b6b9bba8fd814d5de34ebe3189f6d2ec0`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:c109bd8f18c52f325731e18ad9a3e4a603d90304a18f2ed00dc2aa3a185559a6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b511a180d7a21835e777c6d40845eadc8856b27d635c7f285a537c7daf9b76dc`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 275.2 KB (275176 bytes)  
+	-	`sha256:eddee06c38f399cc50e66f161035793c1761dd5b1e44d78fcf0055c8540b8516`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 275.2 KB (275171 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:64783c48fbff94451ddb580ef1a030489bb32ee9fd3fcfd98a9b74dc3faaa4ab`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:5394209723d6379f37a238d267a954d54b6ec156ac97cd31efaaf973f618a71c`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f8a926be5f61ca7033215061b4e8fb5c8064906d90464fedfb4f200407116580`  
-		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
-		Size: 627.7 MB (627700159 bytes)  
+	-	`sha256:484e2aaf1f11166a1f79eeaca7ed7e77fe0c859447cb9a36c4c4e388cea28cee`  
+		Last Modified: Fri, 11 Dec 2026 01:36:13 GMT  
+		Size: 627.7 MB (627700101 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:671f9339367f0e500156dc45d49a07471096b1f25991dd58c6966e10d21633a9`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 90.1 KB (90092 bytes)  
+	-	`sha256:fbdc0f7cec4c9b6a3f1099e73ad937bdf47fc4d1054322d8892967a0e8ab7b19`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 86.4 KB (86427 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7c3387ccdbea59a5553ef905e56a4de3022720dd573f697b80cba0d8237674c`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1064 bytes)  
+	-	`sha256:5e4b5b8c7745cd37fa7824324a91b6e549a6e4ebe0347c8810e4a2a6428719de`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.1 KB (1068 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47079b8ce7aa269ec2ed6903abbcd61babb2d0c60a89d2945b20c03039fd6a1f`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:60cd0d9675df81a559e6bb686d52cf38e332d6dd576924e08b1a40fe68bc97d6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1042 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c065a9055b5088d6f7f264799c0bebc02925d2c2186da8af931d0fee4901463`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4f122f3be22370a6c823457b6f39d7d53f0393d15789abfb988ebdcadb9b2477`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:9d7b02ac65fc55330d4ddaa183a95c55ba096b6b2340cbb6dbdf137849e70a02
+$ docker pull mongo@sha256:436c5a7529deb37bc9b2cc3644db579b727e95ddb5cbf2ec618a094af5444e54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:7-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:0bed876db67f117d56c0e695b3249e250c4710a323d934c60a21de696c4193cb
+$ docker pull mongo@sha256:d93e8cad20069dd6662f7b97507575910bedb7f997327d122e854b1381bb9da0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 GB (3046327422 bytes)**  
+-	Total Size: **3.0 GB (3046632465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a5b887e58062722246a1a36eb2fe61b13bc191f66179cb0ce574bca07663dae`
+-	Image ID: `sha256:d49ae83c412bbc1ec826e5266839128b1059863a99ee103b2dc9939aa2bf8a31`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:21 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:22:40 GMT
+# Fri, 11 Dec 2026 00:46:50 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:22:42 GMT
+# Fri, 11 Dec 2026 00:46:52 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -1032,77 +1032,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cd079d58e6cfc2c8a2554f47fa040921918479d699a8ba37206ca9ed18084456`  
-		Last Modified: Tue, 08 Dec 2026 22:22:58 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:60e72926579305b59592562354e47637b79b1826104a249725b87cdaf4b526a8`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:637eb665a71d924e75855e229cbabb46af8d2183b92cca35d6c53c27865aec03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:09fe63e85ca15ae46735c7a84b57c95a12fbf4364216bef0ed73ed449312ef40`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f07b491ff96c056c1fffe6ac45270e1f7e9ead5656f989d12692b87af52bcb40`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:0427179144edc75477869a0ff0fa45053db11a4ba64b83d10f456fa78d140bec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:251708f719b6f775a1e3ed4e8b10d485e2210095d5b52b087516fa6b1f737052`  
-		Last Modified: Tue, 08 Dec 2026 22:23:46 GMT  
-		Size: 628.8 MB (628761891 bytes)  
+	-	`sha256:c368a65776f33183e7b20e8102b7e3c02c9516d5eed1d40e47d5d33b7d01c97a`  
+		Last Modified: Fri, 11 Dec 2026 00:47:45 GMT  
+		Size: 628.8 MB (628754223 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b47bfa313fea5be194c93fda91e25db9c546ac006d607fe8426de3fa98277d0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:24061963117b2d4fbcfeb86873bef248665517db8b14862c6e501684ef88ac25`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d57a4545cb2a8af7490f25a8e966612d2b0ae4203fe7977630689186dffbf78`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:256f675c96638da3a00fde4ce476f5ef2374358327215123830d19b702d381de`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1301 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95f3fedb3d2e3c7427ee770eca8c303855f59db830352416b979c57108f236ed`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:888542ee87cc34f2844e4c81d758113ddb70071bcf45182bd3e97945687d08f1`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:7-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:7-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:6aa5635caabd04bc23fe96e12787c159d9db8a82e8fe6e0e5b7860246390e057
+$ docker pull mongo@sha256:0b6ac8afb183dd74e36c95726d44f1106f6825e8c0831420efa8aecd27792349
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 GB (2890044431 bytes)**  
+-	Total Size: **2.9 GB (2890128174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69da890bc59a445751269b6956c854413f39a192a8fc1f043fc69f831f0bc290`
+-	Image ID: `sha256:87ee13a5f3c137a6553d79046bd72f69d7278f1b549b2a96ce2d1856794565f2`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:38 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:37 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:25:57 GMT
+# Fri, 11 Dec 2026 01:01:42 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:59 GMT
+# Fri, 11 Dec 2026 01:01:45 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -1111,87 +1111,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d11bd332886bcf8858492fd5cf457841294365635bba052e1bd1ad4f8b0a048e`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1338 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6043b574e357ee243095a6c2167f6519d420e4afe72a6264d9ffebade1246e24`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3916d6ccd97ab4fb5359711e7d91c678d7161067ba3180201ca1458411cd583`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:744f00e8079dc82a8d0201d40456d88a0cb9e688f42645f1c97dc81b9d70c67f`  
-		Last Modified: Tue, 08 Dec 2026 22:27:02 GMT  
-		Size: 628.8 MB (628757189 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47902975cdb8ca7ebee84a2b3ac2c78941b5268ae6755423a1a23ae74fac92be`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
+	-	`sha256:988a07c1590b4f2e04183fe6c8dcf21a1cfe114cac6f34dfdb9ee7cd5564d43b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c42f625b095996696acd137484072a047cf97e63cd7af8170e6b7af69bc684b`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:302d230d61ea95a0cc2a4cbdea68a15b5684250ca9fd6b4d9c9d856f12b8a05a`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:961d0a6f924faa393e1d1c27cc74d2b8cd7d94fd73c2ecd23e56b150553acea9`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:810fbfdaa7681c1ae10719b51846375c9b6e8a8406e63b7a78ece57e85b7e1b4`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:844cadf135232d22533a0c46671758f47306b195f8eb4dd929fb02ecefbcabb2`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 628.8 MB (628756119 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e3ebd22799271913fa8644a67b4208c80d8008b65a35995cc1e5264cb4ae8da6`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1323 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3cdbfc8b15b565f5fab64f79f21b6646fcd52e6bbca1fe554c256d8b60486722`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:958f3c5e246825d66ff001d8665651a04e29fd19700c86359d2ccb6f4547a702`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:205fc2f59aa27f4440469b9b1838ca03c8b99aa5b69e7a6e9b43422ca38fc2c5
+$ docker pull mongo@sha256:3a1ee530a1a482ee6c540653df3c57187f3d7e1c8e738a3bd006f91ab46ff739
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:7-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:6aa5635caabd04bc23fe96e12787c159d9db8a82e8fe6e0e5b7860246390e057
+$ docker pull mongo@sha256:0b6ac8afb183dd74e36c95726d44f1106f6825e8c0831420efa8aecd27792349
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 GB (2890044431 bytes)**  
+-	Total Size: **2.9 GB (2890128174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69da890bc59a445751269b6956c854413f39a192a8fc1f043fc69f831f0bc290`
+-	Image ID: `sha256:87ee13a5f3c137a6553d79046bd72f69d7278f1b549b2a96ce2d1856794565f2`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:38 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:37 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:25:57 GMT
+# Fri, 11 Dec 2026 01:01:42 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:59 GMT
+# Fri, 11 Dec 2026 01:01:45 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -1200,87 +1200,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d11bd332886bcf8858492fd5cf457841294365635bba052e1bd1ad4f8b0a048e`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1338 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6043b574e357ee243095a6c2167f6519d420e4afe72a6264d9ffebade1246e24`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3916d6ccd97ab4fb5359711e7d91c678d7161067ba3180201ca1458411cd583`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:744f00e8079dc82a8d0201d40456d88a0cb9e688f42645f1c97dc81b9d70c67f`  
-		Last Modified: Tue, 08 Dec 2026 22:27:02 GMT  
-		Size: 628.8 MB (628757189 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47902975cdb8ca7ebee84a2b3ac2c78941b5268ae6755423a1a23ae74fac92be`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
+	-	`sha256:988a07c1590b4f2e04183fe6c8dcf21a1cfe114cac6f34dfdb9ee7cd5564d43b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c42f625b095996696acd137484072a047cf97e63cd7af8170e6b7af69bc684b`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:302d230d61ea95a0cc2a4cbdea68a15b5684250ca9fd6b4d9c9d856f12b8a05a`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:961d0a6f924faa393e1d1c27cc74d2b8cd7d94fd73c2ecd23e56b150553acea9`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:810fbfdaa7681c1ae10719b51846375c9b6e8a8406e63b7a78ece57e85b7e1b4`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:844cadf135232d22533a0c46671758f47306b195f8eb4dd929fb02ecefbcabb2`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 628.8 MB (628756119 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e3ebd22799271913fa8644a67b4208c80d8008b65a35995cc1e5264cb4ae8da6`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1323 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3cdbfc8b15b565f5fab64f79f21b6646fcd52e6bbca1fe554c256d8b60486722`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:958f3c5e246825d66ff001d8665651a04e29fd19700c86359d2ccb6f4547a702`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:a72393001ff11a969085f36aeffdf65d5a98e13fa7e4fb011f0c3efff80371c7
+$ docker pull mongo@sha256:fcda2c85398a04f5a429ebe98a7546feccf36d0c7dc3613ea0d07f5acd998ebe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:7-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:7-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:0bed876db67f117d56c0e695b3249e250c4710a323d934c60a21de696c4193cb
+$ docker pull mongo@sha256:d93e8cad20069dd6662f7b97507575910bedb7f997327d122e854b1381bb9da0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 GB (3046327422 bytes)**  
+-	Total Size: **3.0 GB (3046632465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a5b887e58062722246a1a36eb2fe61b13bc191f66179cb0ce574bca07663dae`
+-	Image ID: `sha256:d49ae83c412bbc1ec826e5266839128b1059863a99ee103b2dc9939aa2bf8a31`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:21 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:22:40 GMT
+# Fri, 11 Dec 2026 00:46:50 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:22:42 GMT
+# Fri, 11 Dec 2026 00:46:52 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -1289,47 +1289,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cd079d58e6cfc2c8a2554f47fa040921918479d699a8ba37206ca9ed18084456`  
-		Last Modified: Tue, 08 Dec 2026 22:22:58 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:60e72926579305b59592562354e47637b79b1826104a249725b87cdaf4b526a8`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:637eb665a71d924e75855e229cbabb46af8d2183b92cca35d6c53c27865aec03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:09fe63e85ca15ae46735c7a84b57c95a12fbf4364216bef0ed73ed449312ef40`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f07b491ff96c056c1fffe6ac45270e1f7e9ead5656f989d12692b87af52bcb40`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:0427179144edc75477869a0ff0fa45053db11a4ba64b83d10f456fa78d140bec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:251708f719b6f775a1e3ed4e8b10d485e2210095d5b52b087516fa6b1f737052`  
-		Last Modified: Tue, 08 Dec 2026 22:23:46 GMT  
-		Size: 628.8 MB (628761891 bytes)  
+	-	`sha256:c368a65776f33183e7b20e8102b7e3c02c9516d5eed1d40e47d5d33b7d01c97a`  
+		Last Modified: Fri, 11 Dec 2026 00:47:45 GMT  
+		Size: 628.8 MB (628754223 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b47bfa313fea5be194c93fda91e25db9c546ac006d607fe8426de3fa98277d0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:24061963117b2d4fbcfeb86873bef248665517db8b14862c6e501684ef88ac25`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d57a4545cb2a8af7490f25a8e966612d2b0ae4203fe7977630689186dffbf78`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:256f675c96638da3a00fde4ce476f5ef2374358327215123830d19b702d381de`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1301 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95f3fedb3d2e3c7427ee770eca8c303855f59db830352416b979c57108f236ed`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:888542ee87cc34f2844e4c81d758113ddb70071bcf45182bd3e97945687d08f1`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0`
 
 ```console
-$ docker pull mongo@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330ae10778c20f
+$ docker pull mongo@sha256:3210401160ca092340cc794e2c26a428032b9b7b17cefc96a7e347d894bb1e02
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1338,8 +1338,8 @@ $ docker pull mongo@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:7.0` - linux; amd64
 
@@ -1593,40 +1593,40 @@ $ docker pull mongo@sha256:0e5e195fe41727b5236162366f08adaca0db97c1ff952212b7f37
 		Size: 28.1 KB (28089 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:7.0` - windows version 10.0.26100.34029; amd64
+### `mongo:7.0` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:0bed876db67f117d56c0e695b3249e250c4710a323d934c60a21de696c4193cb
+$ docker pull mongo@sha256:d93e8cad20069dd6662f7b97507575910bedb7f997327d122e854b1381bb9da0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 GB (3046327422 bytes)**  
+-	Total Size: **3.0 GB (3046632465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a5b887e58062722246a1a36eb2fe61b13bc191f66179cb0ce574bca07663dae`
+-	Image ID: `sha256:d49ae83c412bbc1ec826e5266839128b1059863a99ee103b2dc9939aa2bf8a31`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:21 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:22:40 GMT
+# Fri, 11 Dec 2026 00:46:50 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:22:42 GMT
+# Fri, 11 Dec 2026 00:46:52 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -1635,77 +1635,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cd079d58e6cfc2c8a2554f47fa040921918479d699a8ba37206ca9ed18084456`  
-		Last Modified: Tue, 08 Dec 2026 22:22:58 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:60e72926579305b59592562354e47637b79b1826104a249725b87cdaf4b526a8`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:637eb665a71d924e75855e229cbabb46af8d2183b92cca35d6c53c27865aec03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:09fe63e85ca15ae46735c7a84b57c95a12fbf4364216bef0ed73ed449312ef40`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f07b491ff96c056c1fffe6ac45270e1f7e9ead5656f989d12692b87af52bcb40`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:0427179144edc75477869a0ff0fa45053db11a4ba64b83d10f456fa78d140bec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:251708f719b6f775a1e3ed4e8b10d485e2210095d5b52b087516fa6b1f737052`  
-		Last Modified: Tue, 08 Dec 2026 22:23:46 GMT  
-		Size: 628.8 MB (628761891 bytes)  
+	-	`sha256:c368a65776f33183e7b20e8102b7e3c02c9516d5eed1d40e47d5d33b7d01c97a`  
+		Last Modified: Fri, 11 Dec 2026 00:47:45 GMT  
+		Size: 628.8 MB (628754223 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b47bfa313fea5be194c93fda91e25db9c546ac006d607fe8426de3fa98277d0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:24061963117b2d4fbcfeb86873bef248665517db8b14862c6e501684ef88ac25`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d57a4545cb2a8af7490f25a8e966612d2b0ae4203fe7977630689186dffbf78`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:256f675c96638da3a00fde4ce476f5ef2374358327215123830d19b702d381de`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1301 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95f3fedb3d2e3c7427ee770eca8c303855f59db830352416b979c57108f236ed`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:888542ee87cc34f2844e4c81d758113ddb70071bcf45182bd3e97945687d08f1`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:7.0` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:6aa5635caabd04bc23fe96e12787c159d9db8a82e8fe6e0e5b7860246390e057
+$ docker pull mongo@sha256:0b6ac8afb183dd74e36c95726d44f1106f6825e8c0831420efa8aecd27792349
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 GB (2890044431 bytes)**  
+-	Total Size: **2.9 GB (2890128174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69da890bc59a445751269b6956c854413f39a192a8fc1f043fc69f831f0bc290`
+-	Image ID: `sha256:87ee13a5f3c137a6553d79046bd72f69d7278f1b549b2a96ce2d1856794565f2`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:38 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:37 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:25:57 GMT
+# Fri, 11 Dec 2026 01:01:42 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:59 GMT
+# Fri, 11 Dec 2026 01:01:45 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -1714,41 +1714,41 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d11bd332886bcf8858492fd5cf457841294365635bba052e1bd1ad4f8b0a048e`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1338 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6043b574e357ee243095a6c2167f6519d420e4afe72a6264d9ffebade1246e24`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3916d6ccd97ab4fb5359711e7d91c678d7161067ba3180201ca1458411cd583`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:744f00e8079dc82a8d0201d40456d88a0cb9e688f42645f1c97dc81b9d70c67f`  
-		Last Modified: Tue, 08 Dec 2026 22:27:02 GMT  
-		Size: 628.8 MB (628757189 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47902975cdb8ca7ebee84a2b3ac2c78941b5268ae6755423a1a23ae74fac92be`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
+	-	`sha256:988a07c1590b4f2e04183fe6c8dcf21a1cfe114cac6f34dfdb9ee7cd5564d43b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c42f625b095996696acd137484072a047cf97e63cd7af8170e6b7af69bc684b`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:302d230d61ea95a0cc2a4cbdea68a15b5684250ca9fd6b4d9c9d856f12b8a05a`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:961d0a6f924faa393e1d1c27cc74d2b8cd7d94fd73c2ecd23e56b150553acea9`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:810fbfdaa7681c1ae10719b51846375c9b6e8a8406e63b7a78ece57e85b7e1b4`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:844cadf135232d22533a0c46671758f47306b195f8eb4dd929fb02ecefbcabb2`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 628.8 MB (628756119 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e3ebd22799271913fa8644a67b4208c80d8008b65a35995cc1e5264cb4ae8da6`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1323 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3cdbfc8b15b565f5fab64f79f21b6646fcd52e6bbca1fe554c256d8b60486722`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:958f3c5e246825d66ff001d8665651a04e29fd19700c86359d2ccb6f4547a702`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0-jammy`
@@ -2019,250 +2019,250 @@ $ docker pull mongo@sha256:0e5e195fe41727b5236162366f08adaca0db97c1ff952212b7f37
 ## `mongo:7.0-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:7741ae68ea77e513d1dc5d405ed9fe549bb69e911e6e6f156944ab334c512956
+$ docker pull mongo@sha256:fb74c7b015de67ed9a3ec534d051b9d125e6e4d1ba11a51d6c5efb21f4900d10
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7.0-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:e49f72a5d1400b02e83dc3c18da01414614f59e9cb68590d9337617621efeaf7
+$ docker pull mongo@sha256:855b8a5f96a5e52cb447820ce5d4dd5b01533c9183eff1f7790ae74efb02de87
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **754.8 MB (754806642 bytes)**  
+-	Total Size: **754.8 MB (754801628 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9495a5b49e32fe27640379e3a78102c6faa5a3e55e40b66110894bd92603dcc0`
+-	Image ID: `sha256:a4d9f7b35748055d5ea08d939904b5156336d62c72f3fdcff1fbf5138df02aaa`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:16:31 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:26 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:18:50 GMT
+# Fri, 11 Dec 2026 01:34:26 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:18:52 GMT
+# Fri, 11 Dec 2026 01:34:28 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:18:53 GMT
+# Fri, 11 Dec 2026 01:34:29 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:18:54 GMT
+# Fri, 11 Dec 2026 01:34:30 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:18:55 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 23:19:27 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:a55d7e62c04cfac110c3aa761502913cbbe64761f176197f4cc7303dde360386 in C:\mongodb 
-# Tue, 08 Dec 2026 23:19:44 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:19:46 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:257576a76787990d1a3b4e732ad5aded93842159757553e5a54c083ec7782285`  
-		Last Modified: Tue, 08 Dec 2026 23:17:48 GMT  
-		Size: 1.1 KB (1083 bytes)  
+	-	`sha256:ea09f437f7e11d5b32c64c84b73109ee60368b1351184a96f8c4e1d2d35d8c24`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5e165add6930744a31f42edcea42cfd2dea64e595c4047f627713b1b19dfe4d7`  
-		Last Modified: Tue, 08 Dec 2026 23:19:53 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:67f90ec94d71392beef56bc4d9f1ea335d044b3effe3e907045d9595630303d3`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1084 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f7ccc7a6148db718ae0d51ada417fb9891791bd0dfa21b703b48d67c5b3dff`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 77.4 KB (77413 bytes)  
+	-	`sha256:c910e5bfe837ca7ffb9603546c59f95a8c78fa6d3bc90902cd8932ffa7e25b95`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 77.5 KB (77481 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c5408ed6eb6731daa9349e65fab5d6b6b9bba8fd814d5de34ebe3189f6d2ec0`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:c109bd8f18c52f325731e18ad9a3e4a603d90304a18f2ed00dc2aa3a185559a6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b511a180d7a21835e777c6d40845eadc8856b27d635c7f285a537c7daf9b76dc`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 275.2 KB (275176 bytes)  
+	-	`sha256:eddee06c38f399cc50e66f161035793c1761dd5b1e44d78fcf0055c8540b8516`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 275.2 KB (275171 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:64783c48fbff94451ddb580ef1a030489bb32ee9fd3fcfd98a9b74dc3faaa4ab`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:5394209723d6379f37a238d267a954d54b6ec156ac97cd31efaaf973f618a71c`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f8a926be5f61ca7033215061b4e8fb5c8064906d90464fedfb4f200407116580`  
-		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
-		Size: 627.7 MB (627700159 bytes)  
+	-	`sha256:484e2aaf1f11166a1f79eeaca7ed7e77fe0c859447cb9a36c4c4e388cea28cee`  
+		Last Modified: Fri, 11 Dec 2026 01:36:13 GMT  
+		Size: 627.7 MB (627700101 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:671f9339367f0e500156dc45d49a07471096b1f25991dd58c6966e10d21633a9`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 90.1 KB (90092 bytes)  
+	-	`sha256:fbdc0f7cec4c9b6a3f1099e73ad937bdf47fc4d1054322d8892967a0e8ab7b19`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 86.4 KB (86427 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7c3387ccdbea59a5553ef905e56a4de3022720dd573f697b80cba0d8237674c`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1064 bytes)  
+	-	`sha256:5e4b5b8c7745cd37fa7824324a91b6e549a6e4ebe0347c8810e4a2a6428719de`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.1 KB (1068 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47079b8ce7aa269ec2ed6903abbcd61babb2d0c60a89d2945b20c03039fd6a1f`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:60cd0d9675df81a559e6bb686d52cf38e332d6dd576924e08b1a40fe68bc97d6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1042 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c065a9055b5088d6f7f264799c0bebc02925d2c2186da8af931d0fee4901463`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4f122f3be22370a6c823457b6f39d7d53f0393d15789abfb988ebdcadb9b2477`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:7741ae68ea77e513d1dc5d405ed9fe549bb69e911e6e6f156944ab334c512956
+$ docker pull mongo@sha256:fb74c7b015de67ed9a3ec534d051b9d125e6e4d1ba11a51d6c5efb21f4900d10
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7.0-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:e49f72a5d1400b02e83dc3c18da01414614f59e9cb68590d9337617621efeaf7
+$ docker pull mongo@sha256:855b8a5f96a5e52cb447820ce5d4dd5b01533c9183eff1f7790ae74efb02de87
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **754.8 MB (754806642 bytes)**  
+-	Total Size: **754.8 MB (754801628 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9495a5b49e32fe27640379e3a78102c6faa5a3e55e40b66110894bd92603dcc0`
+-	Image ID: `sha256:a4d9f7b35748055d5ea08d939904b5156336d62c72f3fdcff1fbf5138df02aaa`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:16:31 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:26 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:18:50 GMT
+# Fri, 11 Dec 2026 01:34:26 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:18:52 GMT
+# Fri, 11 Dec 2026 01:34:28 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:18:53 GMT
+# Fri, 11 Dec 2026 01:34:29 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:18:54 GMT
+# Fri, 11 Dec 2026 01:34:30 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:18:55 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 23:19:27 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:a55d7e62c04cfac110c3aa761502913cbbe64761f176197f4cc7303dde360386 in C:\mongodb 
-# Tue, 08 Dec 2026 23:19:44 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:19:46 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:257576a76787990d1a3b4e732ad5aded93842159757553e5a54c083ec7782285`  
-		Last Modified: Tue, 08 Dec 2026 23:17:48 GMT  
-		Size: 1.1 KB (1083 bytes)  
+	-	`sha256:ea09f437f7e11d5b32c64c84b73109ee60368b1351184a96f8c4e1d2d35d8c24`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5e165add6930744a31f42edcea42cfd2dea64e595c4047f627713b1b19dfe4d7`  
-		Last Modified: Tue, 08 Dec 2026 23:19:53 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:67f90ec94d71392beef56bc4d9f1ea335d044b3effe3e907045d9595630303d3`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1084 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f7ccc7a6148db718ae0d51ada417fb9891791bd0dfa21b703b48d67c5b3dff`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 77.4 KB (77413 bytes)  
+	-	`sha256:c910e5bfe837ca7ffb9603546c59f95a8c78fa6d3bc90902cd8932ffa7e25b95`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 77.5 KB (77481 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c5408ed6eb6731daa9349e65fab5d6b6b9bba8fd814d5de34ebe3189f6d2ec0`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:c109bd8f18c52f325731e18ad9a3e4a603d90304a18f2ed00dc2aa3a185559a6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b511a180d7a21835e777c6d40845eadc8856b27d635c7f285a537c7daf9b76dc`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 275.2 KB (275176 bytes)  
+	-	`sha256:eddee06c38f399cc50e66f161035793c1761dd5b1e44d78fcf0055c8540b8516`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 275.2 KB (275171 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:64783c48fbff94451ddb580ef1a030489bb32ee9fd3fcfd98a9b74dc3faaa4ab`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:5394209723d6379f37a238d267a954d54b6ec156ac97cd31efaaf973f618a71c`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f8a926be5f61ca7033215061b4e8fb5c8064906d90464fedfb4f200407116580`  
-		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
-		Size: 627.7 MB (627700159 bytes)  
+	-	`sha256:484e2aaf1f11166a1f79eeaca7ed7e77fe0c859447cb9a36c4c4e388cea28cee`  
+		Last Modified: Fri, 11 Dec 2026 01:36:13 GMT  
+		Size: 627.7 MB (627700101 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:671f9339367f0e500156dc45d49a07471096b1f25991dd58c6966e10d21633a9`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 90.1 KB (90092 bytes)  
+	-	`sha256:fbdc0f7cec4c9b6a3f1099e73ad937bdf47fc4d1054322d8892967a0e8ab7b19`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 86.4 KB (86427 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7c3387ccdbea59a5553ef905e56a4de3022720dd573f697b80cba0d8237674c`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1064 bytes)  
+	-	`sha256:5e4b5b8c7745cd37fa7824324a91b6e549a6e4ebe0347c8810e4a2a6428719de`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.1 KB (1068 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47079b8ce7aa269ec2ed6903abbcd61babb2d0c60a89d2945b20c03039fd6a1f`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:60cd0d9675df81a559e6bb686d52cf38e332d6dd576924e08b1a40fe68bc97d6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1042 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c065a9055b5088d6f7f264799c0bebc02925d2c2186da8af931d0fee4901463`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4f122f3be22370a6c823457b6f39d7d53f0393d15789abfb988ebdcadb9b2477`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:9d7b02ac65fc55330d4ddaa183a95c55ba096b6b2340cbb6dbdf137849e70a02
+$ docker pull mongo@sha256:436c5a7529deb37bc9b2cc3644db579b727e95ddb5cbf2ec618a094af5444e54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7.0-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:7.0-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:0bed876db67f117d56c0e695b3249e250c4710a323d934c60a21de696c4193cb
+$ docker pull mongo@sha256:d93e8cad20069dd6662f7b97507575910bedb7f997327d122e854b1381bb9da0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 GB (3046327422 bytes)**  
+-	Total Size: **3.0 GB (3046632465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a5b887e58062722246a1a36eb2fe61b13bc191f66179cb0ce574bca07663dae`
+-	Image ID: `sha256:d49ae83c412bbc1ec826e5266839128b1059863a99ee103b2dc9939aa2bf8a31`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:21 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:22:40 GMT
+# Fri, 11 Dec 2026 00:46:50 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:22:42 GMT
+# Fri, 11 Dec 2026 00:46:52 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -2271,77 +2271,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cd079d58e6cfc2c8a2554f47fa040921918479d699a8ba37206ca9ed18084456`  
-		Last Modified: Tue, 08 Dec 2026 22:22:58 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:60e72926579305b59592562354e47637b79b1826104a249725b87cdaf4b526a8`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:637eb665a71d924e75855e229cbabb46af8d2183b92cca35d6c53c27865aec03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:09fe63e85ca15ae46735c7a84b57c95a12fbf4364216bef0ed73ed449312ef40`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f07b491ff96c056c1fffe6ac45270e1f7e9ead5656f989d12692b87af52bcb40`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:0427179144edc75477869a0ff0fa45053db11a4ba64b83d10f456fa78d140bec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:251708f719b6f775a1e3ed4e8b10d485e2210095d5b52b087516fa6b1f737052`  
-		Last Modified: Tue, 08 Dec 2026 22:23:46 GMT  
-		Size: 628.8 MB (628761891 bytes)  
+	-	`sha256:c368a65776f33183e7b20e8102b7e3c02c9516d5eed1d40e47d5d33b7d01c97a`  
+		Last Modified: Fri, 11 Dec 2026 00:47:45 GMT  
+		Size: 628.8 MB (628754223 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b47bfa313fea5be194c93fda91e25db9c546ac006d607fe8426de3fa98277d0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:24061963117b2d4fbcfeb86873bef248665517db8b14862c6e501684ef88ac25`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d57a4545cb2a8af7490f25a8e966612d2b0ae4203fe7977630689186dffbf78`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:256f675c96638da3a00fde4ce476f5ef2374358327215123830d19b702d381de`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1301 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95f3fedb3d2e3c7427ee770eca8c303855f59db830352416b979c57108f236ed`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:888542ee87cc34f2844e4c81d758113ddb70071bcf45182bd3e97945687d08f1`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:7.0-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:6aa5635caabd04bc23fe96e12787c159d9db8a82e8fe6e0e5b7860246390e057
+$ docker pull mongo@sha256:0b6ac8afb183dd74e36c95726d44f1106f6825e8c0831420efa8aecd27792349
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 GB (2890044431 bytes)**  
+-	Total Size: **2.9 GB (2890128174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69da890bc59a445751269b6956c854413f39a192a8fc1f043fc69f831f0bc290`
+-	Image ID: `sha256:87ee13a5f3c137a6553d79046bd72f69d7278f1b549b2a96ce2d1856794565f2`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:38 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:37 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:25:57 GMT
+# Fri, 11 Dec 2026 01:01:42 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:59 GMT
+# Fri, 11 Dec 2026 01:01:45 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -2350,87 +2350,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d11bd332886bcf8858492fd5cf457841294365635bba052e1bd1ad4f8b0a048e`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1338 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6043b574e357ee243095a6c2167f6519d420e4afe72a6264d9ffebade1246e24`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3916d6ccd97ab4fb5359711e7d91c678d7161067ba3180201ca1458411cd583`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:744f00e8079dc82a8d0201d40456d88a0cb9e688f42645f1c97dc81b9d70c67f`  
-		Last Modified: Tue, 08 Dec 2026 22:27:02 GMT  
-		Size: 628.8 MB (628757189 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47902975cdb8ca7ebee84a2b3ac2c78941b5268ae6755423a1a23ae74fac92be`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
+	-	`sha256:988a07c1590b4f2e04183fe6c8dcf21a1cfe114cac6f34dfdb9ee7cd5564d43b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c42f625b095996696acd137484072a047cf97e63cd7af8170e6b7af69bc684b`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:302d230d61ea95a0cc2a4cbdea68a15b5684250ca9fd6b4d9c9d856f12b8a05a`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:961d0a6f924faa393e1d1c27cc74d2b8cd7d94fd73c2ecd23e56b150553acea9`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:810fbfdaa7681c1ae10719b51846375c9b6e8a8406e63b7a78ece57e85b7e1b4`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:844cadf135232d22533a0c46671758f47306b195f8eb4dd929fb02ecefbcabb2`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 628.8 MB (628756119 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e3ebd22799271913fa8644a67b4208c80d8008b65a35995cc1e5264cb4ae8da6`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1323 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3cdbfc8b15b565f5fab64f79f21b6646fcd52e6bbca1fe554c256d8b60486722`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:958f3c5e246825d66ff001d8665651a04e29fd19700c86359d2ccb6f4547a702`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:205fc2f59aa27f4440469b9b1838ca03c8b99aa5b69e7a6e9b43422ca38fc2c5
+$ docker pull mongo@sha256:3a1ee530a1a482ee6c540653df3c57187f3d7e1c8e738a3bd006f91ab46ff739
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:6aa5635caabd04bc23fe96e12787c159d9db8a82e8fe6e0e5b7860246390e057
+$ docker pull mongo@sha256:0b6ac8afb183dd74e36c95726d44f1106f6825e8c0831420efa8aecd27792349
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 GB (2890044431 bytes)**  
+-	Total Size: **2.9 GB (2890128174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69da890bc59a445751269b6956c854413f39a192a8fc1f043fc69f831f0bc290`
+-	Image ID: `sha256:87ee13a5f3c137a6553d79046bd72f69d7278f1b549b2a96ce2d1856794565f2`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:38 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:37 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:25:57 GMT
+# Fri, 11 Dec 2026 01:01:42 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:59 GMT
+# Fri, 11 Dec 2026 01:01:45 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -2439,87 +2439,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d11bd332886bcf8858492fd5cf457841294365635bba052e1bd1ad4f8b0a048e`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1338 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6043b574e357ee243095a6c2167f6519d420e4afe72a6264d9ffebade1246e24`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3916d6ccd97ab4fb5359711e7d91c678d7161067ba3180201ca1458411cd583`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:744f00e8079dc82a8d0201d40456d88a0cb9e688f42645f1c97dc81b9d70c67f`  
-		Last Modified: Tue, 08 Dec 2026 22:27:02 GMT  
-		Size: 628.8 MB (628757189 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47902975cdb8ca7ebee84a2b3ac2c78941b5268ae6755423a1a23ae74fac92be`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
+	-	`sha256:988a07c1590b4f2e04183fe6c8dcf21a1cfe114cac6f34dfdb9ee7cd5564d43b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c42f625b095996696acd137484072a047cf97e63cd7af8170e6b7af69bc684b`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:302d230d61ea95a0cc2a4cbdea68a15b5684250ca9fd6b4d9c9d856f12b8a05a`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:961d0a6f924faa393e1d1c27cc74d2b8cd7d94fd73c2ecd23e56b150553acea9`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:810fbfdaa7681c1ae10719b51846375c9b6e8a8406e63b7a78ece57e85b7e1b4`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:844cadf135232d22533a0c46671758f47306b195f8eb4dd929fb02ecefbcabb2`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 628.8 MB (628756119 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e3ebd22799271913fa8644a67b4208c80d8008b65a35995cc1e5264cb4ae8da6`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1323 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3cdbfc8b15b565f5fab64f79f21b6646fcd52e6bbca1fe554c256d8b60486722`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:958f3c5e246825d66ff001d8665651a04e29fd19700c86359d2ccb6f4547a702`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:a72393001ff11a969085f36aeffdf65d5a98e13fa7e4fb011f0c3efff80371c7
+$ docker pull mongo@sha256:fcda2c85398a04f5a429ebe98a7546feccf36d0c7dc3613ea0d07f5acd998ebe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:7.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:7.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:0bed876db67f117d56c0e695b3249e250c4710a323d934c60a21de696c4193cb
+$ docker pull mongo@sha256:d93e8cad20069dd6662f7b97507575910bedb7f997327d122e854b1381bb9da0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 GB (3046327422 bytes)**  
+-	Total Size: **3.0 GB (3046632465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a5b887e58062722246a1a36eb2fe61b13bc191f66179cb0ce574bca07663dae`
+-	Image ID: `sha256:d49ae83c412bbc1ec826e5266839128b1059863a99ee103b2dc9939aa2bf8a31`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:21 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:22:40 GMT
+# Fri, 11 Dec 2026 00:46:50 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:22:42 GMT
+# Fri, 11 Dec 2026 00:46:52 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -2528,47 +2528,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cd079d58e6cfc2c8a2554f47fa040921918479d699a8ba37206ca9ed18084456`  
-		Last Modified: Tue, 08 Dec 2026 22:22:58 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:60e72926579305b59592562354e47637b79b1826104a249725b87cdaf4b526a8`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:637eb665a71d924e75855e229cbabb46af8d2183b92cca35d6c53c27865aec03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:09fe63e85ca15ae46735c7a84b57c95a12fbf4364216bef0ed73ed449312ef40`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f07b491ff96c056c1fffe6ac45270e1f7e9ead5656f989d12692b87af52bcb40`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:0427179144edc75477869a0ff0fa45053db11a4ba64b83d10f456fa78d140bec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:251708f719b6f775a1e3ed4e8b10d485e2210095d5b52b087516fa6b1f737052`  
-		Last Modified: Tue, 08 Dec 2026 22:23:46 GMT  
-		Size: 628.8 MB (628761891 bytes)  
+	-	`sha256:c368a65776f33183e7b20e8102b7e3c02c9516d5eed1d40e47d5d33b7d01c97a`  
+		Last Modified: Fri, 11 Dec 2026 00:47:45 GMT  
+		Size: 628.8 MB (628754223 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b47bfa313fea5be194c93fda91e25db9c546ac006d607fe8426de3fa98277d0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:24061963117b2d4fbcfeb86873bef248665517db8b14862c6e501684ef88ac25`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d57a4545cb2a8af7490f25a8e966612d2b0ae4203fe7977630689186dffbf78`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:256f675c96638da3a00fde4ce476f5ef2374358327215123830d19b702d381de`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1301 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95f3fedb3d2e3c7427ee770eca8c303855f59db830352416b979c57108f236ed`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:888542ee87cc34f2844e4c81d758113ddb70071bcf45182bd3e97945687d08f1`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0.50`
 
 ```console
-$ docker pull mongo@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330ae10778c20f
+$ docker pull mongo@sha256:3210401160ca092340cc794e2c26a428032b9b7b17cefc96a7e347d894bb1e02
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2577,8 +2577,8 @@ $ docker pull mongo@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:7.0.50` - linux; amd64
 
@@ -2832,40 +2832,40 @@ $ docker pull mongo@sha256:0e5e195fe41727b5236162366f08adaca0db97c1ff952212b7f37
 		Size: 28.1 KB (28089 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:7.0.50` - windows version 10.0.26100.34029; amd64
+### `mongo:7.0.50` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:0bed876db67f117d56c0e695b3249e250c4710a323d934c60a21de696c4193cb
+$ docker pull mongo@sha256:d93e8cad20069dd6662f7b97507575910bedb7f997327d122e854b1381bb9da0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 GB (3046327422 bytes)**  
+-	Total Size: **3.0 GB (3046632465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a5b887e58062722246a1a36eb2fe61b13bc191f66179cb0ce574bca07663dae`
+-	Image ID: `sha256:d49ae83c412bbc1ec826e5266839128b1059863a99ee103b2dc9939aa2bf8a31`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:21 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:22:40 GMT
+# Fri, 11 Dec 2026 00:46:50 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:22:42 GMT
+# Fri, 11 Dec 2026 00:46:52 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -2874,77 +2874,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cd079d58e6cfc2c8a2554f47fa040921918479d699a8ba37206ca9ed18084456`  
-		Last Modified: Tue, 08 Dec 2026 22:22:58 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:60e72926579305b59592562354e47637b79b1826104a249725b87cdaf4b526a8`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:637eb665a71d924e75855e229cbabb46af8d2183b92cca35d6c53c27865aec03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:09fe63e85ca15ae46735c7a84b57c95a12fbf4364216bef0ed73ed449312ef40`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f07b491ff96c056c1fffe6ac45270e1f7e9ead5656f989d12692b87af52bcb40`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:0427179144edc75477869a0ff0fa45053db11a4ba64b83d10f456fa78d140bec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:251708f719b6f775a1e3ed4e8b10d485e2210095d5b52b087516fa6b1f737052`  
-		Last Modified: Tue, 08 Dec 2026 22:23:46 GMT  
-		Size: 628.8 MB (628761891 bytes)  
+	-	`sha256:c368a65776f33183e7b20e8102b7e3c02c9516d5eed1d40e47d5d33b7d01c97a`  
+		Last Modified: Fri, 11 Dec 2026 00:47:45 GMT  
+		Size: 628.8 MB (628754223 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b47bfa313fea5be194c93fda91e25db9c546ac006d607fe8426de3fa98277d0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:24061963117b2d4fbcfeb86873bef248665517db8b14862c6e501684ef88ac25`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d57a4545cb2a8af7490f25a8e966612d2b0ae4203fe7977630689186dffbf78`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:256f675c96638da3a00fde4ce476f5ef2374358327215123830d19b702d381de`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1301 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95f3fedb3d2e3c7427ee770eca8c303855f59db830352416b979c57108f236ed`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:888542ee87cc34f2844e4c81d758113ddb70071bcf45182bd3e97945687d08f1`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:7.0.50` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0.50` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:6aa5635caabd04bc23fe96e12787c159d9db8a82e8fe6e0e5b7860246390e057
+$ docker pull mongo@sha256:0b6ac8afb183dd74e36c95726d44f1106f6825e8c0831420efa8aecd27792349
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 GB (2890044431 bytes)**  
+-	Total Size: **2.9 GB (2890128174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69da890bc59a445751269b6956c854413f39a192a8fc1f043fc69f831f0bc290`
+-	Image ID: `sha256:87ee13a5f3c137a6553d79046bd72f69d7278f1b549b2a96ce2d1856794565f2`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:38 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:37 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:25:57 GMT
+# Fri, 11 Dec 2026 01:01:42 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:59 GMT
+# Fri, 11 Dec 2026 01:01:45 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -2953,41 +2953,41 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d11bd332886bcf8858492fd5cf457841294365635bba052e1bd1ad4f8b0a048e`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1338 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6043b574e357ee243095a6c2167f6519d420e4afe72a6264d9ffebade1246e24`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3916d6ccd97ab4fb5359711e7d91c678d7161067ba3180201ca1458411cd583`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:744f00e8079dc82a8d0201d40456d88a0cb9e688f42645f1c97dc81b9d70c67f`  
-		Last Modified: Tue, 08 Dec 2026 22:27:02 GMT  
-		Size: 628.8 MB (628757189 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47902975cdb8ca7ebee84a2b3ac2c78941b5268ae6755423a1a23ae74fac92be`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
+	-	`sha256:988a07c1590b4f2e04183fe6c8dcf21a1cfe114cac6f34dfdb9ee7cd5564d43b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c42f625b095996696acd137484072a047cf97e63cd7af8170e6b7af69bc684b`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:302d230d61ea95a0cc2a4cbdea68a15b5684250ca9fd6b4d9c9d856f12b8a05a`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:961d0a6f924faa393e1d1c27cc74d2b8cd7d94fd73c2ecd23e56b150553acea9`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:810fbfdaa7681c1ae10719b51846375c9b6e8a8406e63b7a78ece57e85b7e1b4`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:844cadf135232d22533a0c46671758f47306b195f8eb4dd929fb02ecefbcabb2`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 628.8 MB (628756119 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e3ebd22799271913fa8644a67b4208c80d8008b65a35995cc1e5264cb4ae8da6`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1323 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3cdbfc8b15b565f5fab64f79f21b6646fcd52e6bbca1fe554c256d8b60486722`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:958f3c5e246825d66ff001d8665651a04e29fd19700c86359d2ccb6f4547a702`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0.50-jammy`
@@ -3258,250 +3258,250 @@ $ docker pull mongo@sha256:0e5e195fe41727b5236162366f08adaca0db97c1ff952212b7f37
 ## `mongo:7.0.50-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:7741ae68ea77e513d1dc5d405ed9fe549bb69e911e6e6f156944ab334c512956
+$ docker pull mongo@sha256:fb74c7b015de67ed9a3ec534d051b9d125e6e4d1ba11a51d6c5efb21f4900d10
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7.0.50-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0.50-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:e49f72a5d1400b02e83dc3c18da01414614f59e9cb68590d9337617621efeaf7
+$ docker pull mongo@sha256:855b8a5f96a5e52cb447820ce5d4dd5b01533c9183eff1f7790ae74efb02de87
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **754.8 MB (754806642 bytes)**  
+-	Total Size: **754.8 MB (754801628 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9495a5b49e32fe27640379e3a78102c6faa5a3e55e40b66110894bd92603dcc0`
+-	Image ID: `sha256:a4d9f7b35748055d5ea08d939904b5156336d62c72f3fdcff1fbf5138df02aaa`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:16:31 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:26 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:18:50 GMT
+# Fri, 11 Dec 2026 01:34:26 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:18:52 GMT
+# Fri, 11 Dec 2026 01:34:28 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:18:53 GMT
+# Fri, 11 Dec 2026 01:34:29 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:18:54 GMT
+# Fri, 11 Dec 2026 01:34:30 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:18:55 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 23:19:27 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:a55d7e62c04cfac110c3aa761502913cbbe64761f176197f4cc7303dde360386 in C:\mongodb 
-# Tue, 08 Dec 2026 23:19:44 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:19:46 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:257576a76787990d1a3b4e732ad5aded93842159757553e5a54c083ec7782285`  
-		Last Modified: Tue, 08 Dec 2026 23:17:48 GMT  
-		Size: 1.1 KB (1083 bytes)  
+	-	`sha256:ea09f437f7e11d5b32c64c84b73109ee60368b1351184a96f8c4e1d2d35d8c24`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5e165add6930744a31f42edcea42cfd2dea64e595c4047f627713b1b19dfe4d7`  
-		Last Modified: Tue, 08 Dec 2026 23:19:53 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:67f90ec94d71392beef56bc4d9f1ea335d044b3effe3e907045d9595630303d3`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1084 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f7ccc7a6148db718ae0d51ada417fb9891791bd0dfa21b703b48d67c5b3dff`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 77.4 KB (77413 bytes)  
+	-	`sha256:c910e5bfe837ca7ffb9603546c59f95a8c78fa6d3bc90902cd8932ffa7e25b95`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 77.5 KB (77481 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c5408ed6eb6731daa9349e65fab5d6b6b9bba8fd814d5de34ebe3189f6d2ec0`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:c109bd8f18c52f325731e18ad9a3e4a603d90304a18f2ed00dc2aa3a185559a6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b511a180d7a21835e777c6d40845eadc8856b27d635c7f285a537c7daf9b76dc`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 275.2 KB (275176 bytes)  
+	-	`sha256:eddee06c38f399cc50e66f161035793c1761dd5b1e44d78fcf0055c8540b8516`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 275.2 KB (275171 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:64783c48fbff94451ddb580ef1a030489bb32ee9fd3fcfd98a9b74dc3faaa4ab`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:5394209723d6379f37a238d267a954d54b6ec156ac97cd31efaaf973f618a71c`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f8a926be5f61ca7033215061b4e8fb5c8064906d90464fedfb4f200407116580`  
-		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
-		Size: 627.7 MB (627700159 bytes)  
+	-	`sha256:484e2aaf1f11166a1f79eeaca7ed7e77fe0c859447cb9a36c4c4e388cea28cee`  
+		Last Modified: Fri, 11 Dec 2026 01:36:13 GMT  
+		Size: 627.7 MB (627700101 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:671f9339367f0e500156dc45d49a07471096b1f25991dd58c6966e10d21633a9`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 90.1 KB (90092 bytes)  
+	-	`sha256:fbdc0f7cec4c9b6a3f1099e73ad937bdf47fc4d1054322d8892967a0e8ab7b19`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 86.4 KB (86427 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7c3387ccdbea59a5553ef905e56a4de3022720dd573f697b80cba0d8237674c`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1064 bytes)  
+	-	`sha256:5e4b5b8c7745cd37fa7824324a91b6e549a6e4ebe0347c8810e4a2a6428719de`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.1 KB (1068 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47079b8ce7aa269ec2ed6903abbcd61babb2d0c60a89d2945b20c03039fd6a1f`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:60cd0d9675df81a559e6bb686d52cf38e332d6dd576924e08b1a40fe68bc97d6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1042 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c065a9055b5088d6f7f264799c0bebc02925d2c2186da8af931d0fee4901463`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4f122f3be22370a6c823457b6f39d7d53f0393d15789abfb988ebdcadb9b2477`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0.50-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:7741ae68ea77e513d1dc5d405ed9fe549bb69e911e6e6f156944ab334c512956
+$ docker pull mongo@sha256:fb74c7b015de67ed9a3ec534d051b9d125e6e4d1ba11a51d6c5efb21f4900d10
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7.0.50-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0.50-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:e49f72a5d1400b02e83dc3c18da01414614f59e9cb68590d9337617621efeaf7
+$ docker pull mongo@sha256:855b8a5f96a5e52cb447820ce5d4dd5b01533c9183eff1f7790ae74efb02de87
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **754.8 MB (754806642 bytes)**  
+-	Total Size: **754.8 MB (754801628 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9495a5b49e32fe27640379e3a78102c6faa5a3e55e40b66110894bd92603dcc0`
+-	Image ID: `sha256:a4d9f7b35748055d5ea08d939904b5156336d62c72f3fdcff1fbf5138df02aaa`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:16:31 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:26 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:18:50 GMT
+# Fri, 11 Dec 2026 01:34:26 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:18:52 GMT
+# Fri, 11 Dec 2026 01:34:28 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:18:53 GMT
+# Fri, 11 Dec 2026 01:34:29 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:18:54 GMT
+# Fri, 11 Dec 2026 01:34:30 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:18:55 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 23:19:27 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:a55d7e62c04cfac110c3aa761502913cbbe64761f176197f4cc7303dde360386 in C:\mongodb 
-# Tue, 08 Dec 2026 23:19:44 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:19 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:19:45 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:19:46 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:257576a76787990d1a3b4e732ad5aded93842159757553e5a54c083ec7782285`  
-		Last Modified: Tue, 08 Dec 2026 23:17:48 GMT  
-		Size: 1.1 KB (1083 bytes)  
+	-	`sha256:ea09f437f7e11d5b32c64c84b73109ee60368b1351184a96f8c4e1d2d35d8c24`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5e165add6930744a31f42edcea42cfd2dea64e595c4047f627713b1b19dfe4d7`  
-		Last Modified: Tue, 08 Dec 2026 23:19:53 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:67f90ec94d71392beef56bc4d9f1ea335d044b3effe3e907045d9595630303d3`  
+		Last Modified: Fri, 11 Dec 2026 01:35:27 GMT  
+		Size: 1.1 KB (1084 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:01f7ccc7a6148db718ae0d51ada417fb9891791bd0dfa21b703b48d67c5b3dff`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 77.4 KB (77413 bytes)  
+	-	`sha256:c910e5bfe837ca7ffb9603546c59f95a8c78fa6d3bc90902cd8932ffa7e25b95`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 77.5 KB (77481 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c5408ed6eb6731daa9349e65fab5d6b6b9bba8fd814d5de34ebe3189f6d2ec0`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:c109bd8f18c52f325731e18ad9a3e4a603d90304a18f2ed00dc2aa3a185559a6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b511a180d7a21835e777c6d40845eadc8856b27d635c7f285a537c7daf9b76dc`  
-		Last Modified: Tue, 08 Dec 2026 23:19:52 GMT  
-		Size: 275.2 KB (275176 bytes)  
+	-	`sha256:eddee06c38f399cc50e66f161035793c1761dd5b1e44d78fcf0055c8540b8516`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 275.2 KB (275171 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:64783c48fbff94451ddb580ef1a030489bb32ee9fd3fcfd98a9b74dc3faaa4ab`  
-		Last Modified: Tue, 08 Dec 2026 23:19:51 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:5394209723d6379f37a238d267a954d54b6ec156ac97cd31efaaf973f618a71c`  
+		Last Modified: Fri, 11 Dec 2026 01:35:26 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f8a926be5f61ca7033215061b4e8fb5c8064906d90464fedfb4f200407116580`  
-		Last Modified: Tue, 08 Dec 2026 23:20:51 GMT  
-		Size: 627.7 MB (627700159 bytes)  
+	-	`sha256:484e2aaf1f11166a1f79eeaca7ed7e77fe0c859447cb9a36c4c4e388cea28cee`  
+		Last Modified: Fri, 11 Dec 2026 01:36:13 GMT  
+		Size: 627.7 MB (627700101 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:671f9339367f0e500156dc45d49a07471096b1f25991dd58c6966e10d21633a9`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 90.1 KB (90092 bytes)  
+	-	`sha256:fbdc0f7cec4c9b6a3f1099e73ad937bdf47fc4d1054322d8892967a0e8ab7b19`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 86.4 KB (86427 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b7c3387ccdbea59a5553ef905e56a4de3022720dd573f697b80cba0d8237674c`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1064 bytes)  
+	-	`sha256:5e4b5b8c7745cd37fa7824324a91b6e549a6e4ebe0347c8810e4a2a6428719de`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.1 KB (1068 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47079b8ce7aa269ec2ed6903abbcd61babb2d0c60a89d2945b20c03039fd6a1f`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.1 KB (1069 bytes)  
+	-	`sha256:60cd0d9675df81a559e6bb686d52cf38e332d6dd576924e08b1a40fe68bc97d6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1042 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c065a9055b5088d6f7f264799c0bebc02925d2c2186da8af931d0fee4901463`  
-		Last Modified: Tue, 08 Dec 2026 23:19:50 GMT  
-		Size: 1.0 KB (1044 bytes)  
+	-	`sha256:4f122f3be22370a6c823457b6f39d7d53f0393d15789abfb988ebdcadb9b2477`  
+		Last Modified: Fri, 11 Dec 2026 01:35:24 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0.50-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:9d7b02ac65fc55330d4ddaa183a95c55ba096b6b2340cbb6dbdf137849e70a02
+$ docker pull mongo@sha256:436c5a7529deb37bc9b2cc3644db579b727e95ddb5cbf2ec618a094af5444e54
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7.0.50-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:7.0.50-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:0bed876db67f117d56c0e695b3249e250c4710a323d934c60a21de696c4193cb
+$ docker pull mongo@sha256:d93e8cad20069dd6662f7b97507575910bedb7f997327d122e854b1381bb9da0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 GB (3046327422 bytes)**  
+-	Total Size: **3.0 GB (3046632465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a5b887e58062722246a1a36eb2fe61b13bc191f66179cb0ce574bca07663dae`
+-	Image ID: `sha256:d49ae83c412bbc1ec826e5266839128b1059863a99ee103b2dc9939aa2bf8a31`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:21 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:22:40 GMT
+# Fri, 11 Dec 2026 00:46:50 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:22:42 GMT
+# Fri, 11 Dec 2026 00:46:52 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -3510,77 +3510,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cd079d58e6cfc2c8a2554f47fa040921918479d699a8ba37206ca9ed18084456`  
-		Last Modified: Tue, 08 Dec 2026 22:22:58 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:60e72926579305b59592562354e47637b79b1826104a249725b87cdaf4b526a8`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:637eb665a71d924e75855e229cbabb46af8d2183b92cca35d6c53c27865aec03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:09fe63e85ca15ae46735c7a84b57c95a12fbf4364216bef0ed73ed449312ef40`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f07b491ff96c056c1fffe6ac45270e1f7e9ead5656f989d12692b87af52bcb40`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:0427179144edc75477869a0ff0fa45053db11a4ba64b83d10f456fa78d140bec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:251708f719b6f775a1e3ed4e8b10d485e2210095d5b52b087516fa6b1f737052`  
-		Last Modified: Tue, 08 Dec 2026 22:23:46 GMT  
-		Size: 628.8 MB (628761891 bytes)  
+	-	`sha256:c368a65776f33183e7b20e8102b7e3c02c9516d5eed1d40e47d5d33b7d01c97a`  
+		Last Modified: Fri, 11 Dec 2026 00:47:45 GMT  
+		Size: 628.8 MB (628754223 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b47bfa313fea5be194c93fda91e25db9c546ac006d607fe8426de3fa98277d0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:24061963117b2d4fbcfeb86873bef248665517db8b14862c6e501684ef88ac25`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d57a4545cb2a8af7490f25a8e966612d2b0ae4203fe7977630689186dffbf78`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:256f675c96638da3a00fde4ce476f5ef2374358327215123830d19b702d381de`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1301 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95f3fedb3d2e3c7427ee770eca8c303855f59db830352416b979c57108f236ed`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:888542ee87cc34f2844e4c81d758113ddb70071bcf45182bd3e97945687d08f1`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:7.0.50-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0.50-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:6aa5635caabd04bc23fe96e12787c159d9db8a82e8fe6e0e5b7860246390e057
+$ docker pull mongo@sha256:0b6ac8afb183dd74e36c95726d44f1106f6825e8c0831420efa8aecd27792349
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 GB (2890044431 bytes)**  
+-	Total Size: **2.9 GB (2890128174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69da890bc59a445751269b6956c854413f39a192a8fc1f043fc69f831f0bc290`
+-	Image ID: `sha256:87ee13a5f3c137a6553d79046bd72f69d7278f1b549b2a96ce2d1856794565f2`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:38 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:37 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:25:57 GMT
+# Fri, 11 Dec 2026 01:01:42 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:59 GMT
+# Fri, 11 Dec 2026 01:01:45 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -3589,87 +3589,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d11bd332886bcf8858492fd5cf457841294365635bba052e1bd1ad4f8b0a048e`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1338 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6043b574e357ee243095a6c2167f6519d420e4afe72a6264d9ffebade1246e24`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3916d6ccd97ab4fb5359711e7d91c678d7161067ba3180201ca1458411cd583`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:744f00e8079dc82a8d0201d40456d88a0cb9e688f42645f1c97dc81b9d70c67f`  
-		Last Modified: Tue, 08 Dec 2026 22:27:02 GMT  
-		Size: 628.8 MB (628757189 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47902975cdb8ca7ebee84a2b3ac2c78941b5268ae6755423a1a23ae74fac92be`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
+	-	`sha256:988a07c1590b4f2e04183fe6c8dcf21a1cfe114cac6f34dfdb9ee7cd5564d43b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c42f625b095996696acd137484072a047cf97e63cd7af8170e6b7af69bc684b`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:302d230d61ea95a0cc2a4cbdea68a15b5684250ca9fd6b4d9c9d856f12b8a05a`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:961d0a6f924faa393e1d1c27cc74d2b8cd7d94fd73c2ecd23e56b150553acea9`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:810fbfdaa7681c1ae10719b51846375c9b6e8a8406e63b7a78ece57e85b7e1b4`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:844cadf135232d22533a0c46671758f47306b195f8eb4dd929fb02ecefbcabb2`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 628.8 MB (628756119 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e3ebd22799271913fa8644a67b4208c80d8008b65a35995cc1e5264cb4ae8da6`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1323 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3cdbfc8b15b565f5fab64f79f21b6646fcd52e6bbca1fe554c256d8b60486722`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:958f3c5e246825d66ff001d8665651a04e29fd19700c86359d2ccb6f4547a702`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0.50-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:205fc2f59aa27f4440469b9b1838ca03c8b99aa5b69e7a6e9b43422ca38fc2c5
+$ docker pull mongo@sha256:3a1ee530a1a482ee6c540653df3c57187f3d7e1c8e738a3bd006f91ab46ff739
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:7.0.50-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:7.0.50-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:6aa5635caabd04bc23fe96e12787c159d9db8a82e8fe6e0e5b7860246390e057
+$ docker pull mongo@sha256:0b6ac8afb183dd74e36c95726d44f1106f6825e8c0831420efa8aecd27792349
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 GB (2890044431 bytes)**  
+-	Total Size: **2.9 GB (2890128174 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69da890bc59a445751269b6956c854413f39a192a8fc1f043fc69f831f0bc290`
+-	Image ID: `sha256:87ee13a5f3c137a6553d79046bd72f69d7278f1b549b2a96ce2d1856794565f2`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:38 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:35 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 01:00:37 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:25:57 GMT
+# Fri, 11 Dec 2026 01:01:42 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:59 GMT
+# Fri, 11 Dec 2026 01:01:45 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:00 GMT
+# Fri, 11 Dec 2026 01:01:46 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -3678,87 +3678,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d11bd332886bcf8858492fd5cf457841294365635bba052e1bd1ad4f8b0a048e`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1338 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6043b574e357ee243095a6c2167f6519d420e4afe72a6264d9ffebade1246e24`  
-		Last Modified: Tue, 08 Dec 2026 22:26:14 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3916d6ccd97ab4fb5359711e7d91c678d7161067ba3180201ca1458411cd583`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:744f00e8079dc82a8d0201d40456d88a0cb9e688f42645f1c97dc81b9d70c67f`  
-		Last Modified: Tue, 08 Dec 2026 22:27:02 GMT  
-		Size: 628.8 MB (628757189 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:47902975cdb8ca7ebee84a2b3ac2c78941b5268ae6755423a1a23ae74fac92be`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
+	-	`sha256:988a07c1590b4f2e04183fe6c8dcf21a1cfe114cac6f34dfdb9ee7cd5564d43b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
 		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c42f625b095996696acd137484072a047cf97e63cd7af8170e6b7af69bc684b`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:302d230d61ea95a0cc2a4cbdea68a15b5684250ca9fd6b4d9c9d856f12b8a05a`  
+		Last Modified: Fri, 11 Dec 2026 01:01:52 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:961d0a6f924faa393e1d1c27cc74d2b8cd7d94fd73c2ecd23e56b150553acea9`  
-		Last Modified: Tue, 08 Dec 2026 22:26:12 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:810fbfdaa7681c1ae10719b51846375c9b6e8a8406e63b7a78ece57e85b7e1b4`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:844cadf135232d22533a0c46671758f47306b195f8eb4dd929fb02ecefbcabb2`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 628.8 MB (628756119 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e3ebd22799271913fa8644a67b4208c80d8008b65a35995cc1e5264cb4ae8da6`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1323 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3cdbfc8b15b565f5fab64f79f21b6646fcd52e6bbca1fe554c256d8b60486722`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:958f3c5e246825d66ff001d8665651a04e29fd19700c86359d2ccb6f4547a702`  
+		Last Modified: Fri, 11 Dec 2026 01:01:50 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:7.0.50-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:a72393001ff11a969085f36aeffdf65d5a98e13fa7e4fb011f0c3efff80371c7
+$ docker pull mongo@sha256:fcda2c85398a04f5a429ebe98a7546feccf36d0c7dc3613ea0d07f5acd998ebe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:7.0.50-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:7.0.50-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:0bed876db67f117d56c0e695b3249e250c4710a323d934c60a21de696c4193cb
+$ docker pull mongo@sha256:d93e8cad20069dd6662f7b97507575910bedb7f997327d122e854b1381bb9da0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 GB (3046327422 bytes)**  
+-	Total Size: **3.0 GB (3046632465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a5b887e58062722246a1a36eb2fe61b13bc191f66179cb0ce574bca07663dae`
+-	Image ID: `sha256:d49ae83c412bbc1ec826e5266839128b1059863a99ee103b2dc9939aa2bf8a31`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=7.0.50
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.50-signed.msi
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:45:21 GMT
 ENV MONGO_DOWNLOAD_SHA256=e5ceb204396fa4008eb5814c11e9864b2818dd4ea68b7bba7d985d1cd602a057
-# Tue, 08 Dec 2026 22:22:40 GMT
+# Fri, 11 Dec 2026 00:46:50 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 00:46:51 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:22:42 GMT
+# Fri, 11 Dec 2026 00:46:52 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -3767,47 +3767,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cd079d58e6cfc2c8a2554f47fa040921918479d699a8ba37206ca9ed18084456`  
-		Last Modified: Tue, 08 Dec 2026 22:22:58 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:60e72926579305b59592562354e47637b79b1826104a249725b87cdaf4b526a8`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:637eb665a71d924e75855e229cbabb46af8d2183b92cca35d6c53c27865aec03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:09fe63e85ca15ae46735c7a84b57c95a12fbf4364216bef0ed73ed449312ef40`  
+		Last Modified: Fri, 11 Dec 2026 00:46:58 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f07b491ff96c056c1fffe6ac45270e1f7e9ead5656f989d12692b87af52bcb40`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1287 bytes)  
+	-	`sha256:0427179144edc75477869a0ff0fa45053db11a4ba64b83d10f456fa78d140bec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:251708f719b6f775a1e3ed4e8b10d485e2210095d5b52b087516fa6b1f737052`  
-		Last Modified: Tue, 08 Dec 2026 22:23:46 GMT  
-		Size: 628.8 MB (628761891 bytes)  
+	-	`sha256:c368a65776f33183e7b20e8102b7e3c02c9516d5eed1d40e47d5d33b7d01c97a`  
+		Last Modified: Fri, 11 Dec 2026 00:47:45 GMT  
+		Size: 628.8 MB (628754223 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b47bfa313fea5be194c93fda91e25db9c546ac006d607fe8426de3fa98277d0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:24061963117b2d4fbcfeb86873bef248665517db8b14862c6e501684ef88ac25`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2d57a4545cb2a8af7490f25a8e966612d2b0ae4203fe7977630689186dffbf78`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:256f675c96638da3a00fde4ce476f5ef2374358327215123830d19b702d381de`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1301 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:95f3fedb3d2e3c7427ee770eca8c303855f59db830352416b979c57108f236ed`  
-		Last Modified: Tue, 08 Dec 2026 22:22:57 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:888542ee87cc34f2844e4c81d758113ddb70071bcf45182bd3e97945687d08f1`  
+		Last Modified: Fri, 11 Dec 2026 00:46:56 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8`
 
 ```console
-$ docker pull mongo@sha256:19ff07e5287e53fda5f44b72880109fda006d97f3120f512b10af9ccbf6c2b77
+$ docker pull mongo@sha256:cfdf8c0faa29e1c50bc05925ce0851a5f358c43fe0ae352f605e6c17b1969b7b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3816,8 +3816,8 @@ $ docker pull mongo@sha256:19ff07e5287e53fda5f44b72880109fda006d97f3120f512b10af
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:8` - linux; amd64
 
@@ -4075,40 +4075,40 @@ $ docker pull mongo@sha256:bdd64bc3b5f298f15a7477bba321ee3b0fe5a078e82d7418cf128
 		Size: 28.4 KB (28354 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:8` - windows version 10.0.26100.34029; amd64
+### `mongo:8` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:26f6e9a64ba9b53f505adabcf1b06ced0334e166a5eef9bb73b4c85dd88fc3b6
+$ docker pull mongo@sha256:1ddd5b32ff51305c96bba38cc7d53a28cd55931e73e733155df787e6065f991f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3342276224 bytes)**  
+-	Total Size: **3.3 GB (3342605400 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dbd488557f1b9af85ab2cdac1b2a87f180416cdbe6c5b4f20037f3d984cd964`
+-	Image ID: `sha256:1796a0d2813c450b358ce4d396cbc0ef7394b48af9a4b2d30390d13dbff25718`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:19:18 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:21:15 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:17 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -4117,77 +4117,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b233d6125c58568f8544c8baccb90c3868f1d2c4a2aef320c824644099c6c727`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c4aaf97de06dce30b8f4cc3da649132c6d73a77361fa8e701e5f475dc6a0b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:d503fb5e8400ab899caf0714da3b231dc961881063e7cd759d59e51a79cc512d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08a75a5b4f588afc9a14c888562cd44de06042b6f9e73a63069c67a597240a84`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:18403a7f774579cbbad524113cc2259e1c5a7e75dd781daa83f9fcb74aabf782`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e888193a26cc90abd08b5dab200257d0a8881b52768a4c0049b4099d7739416e`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9b03d22f83c0e605f010783e40e7860c6346631a6a033f98c6a47875302dc755`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c3e8821de149815ba84481ce725dc9f1af12ca7e9196a59017d6ca789872314`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 924.7 MB (924710789 bytes)  
+	-	`sha256:519829ee8b00361a8875b6056ef3e47ea5e2f664ffa8805e03cdeee23b9313b8`  
+		Last Modified: Fri, 11 Dec 2026 00:48:32 GMT  
+		Size: 924.7 MB (924727225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f8d0c498a35d9b94fc44e47fbd00acd53f6a630b9b6df6be7273226eb6383c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:4d0ca2943388d6f8ec163a295dea04fb828e2209d1f96aea3c2caaab31d6b864`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1a4a202dcd46210569ea5df4b828288655dc167e0845f4c0c9960d01ed6db52`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:1d3904b2851d0614ca72d97b2c86a69141ab868bab3b06cf14c5141124800ce9`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2a71dc026d352243af1c873ac0e80081d68338442a8c67a8913b018523ae2518`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:f3a4964e774c1aad87be9976f9e810bb7c724c0a25a78e8a9e207b37696c7fe3`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8` - windows version 10.0.20348.6016; amd64
+### `mongo:8` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:614a26bcf571f2081f324525c1a99ab71f05283338b9a3a11fd3bb9b4aa51cc9
+$ docker pull mongo@sha256:76a925a5f8960a31b2e8097f4ae96a52df1b6feade7fe0c2f0c7df32cef344ca
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3185982285 bytes)**  
+-	Total Size: **3.2 GB (3186067981 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc8f0bdad8d5a1e99303ef2150a37eaf2fb5ac4c75033ab34207831dac47a1ac`
+-	Image ID: `sha256:a2d697b38a5b5b4332699c6f0bdb0d6611ca9637031747694714421d1baec2ea`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:47 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:24:37 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:21 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:23 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:25 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:26 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -4196,243 +4196,243 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a3d150e82851e20f7c5d96ae2c86f32c95c1b17711c0829856f3e97d9c1ac87`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:657f8b4b71d84d4311a7102ab5ed3b573473fc88e14452824220350d18da48f4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1711567f58fb0fb377716058f47661e14993f2bd30558e1fba2dfe7b73a8c37c`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1320 bytes)  
+	-	`sha256:4c0ab0b7945d96241d9c5bf92da1bf2e23aaeefe5e48ba376ca0d77b521727c2`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ec4dfc6a5b5a734551d369c6ddcb758a6f9ed3c6e80c6582056a0bb9a4ccf98`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:b2bd4b8ff50161521121b1e9c923986cc53c2d21366f816a77952975c9d8ec1f`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b861e69bfc40e627f0b9473f259c894db7b5b81408801b9cf7abf75d9251233d`  
-		Last Modified: Tue, 08 Dec 2026 22:27:37 GMT  
-		Size: 924.7 MB (924695026 bytes)  
+	-	`sha256:ac0a9f87e39cdf6a1af019ea0b36a103943fa600e8b330eee32d1b0da1fe2dcf`  
+		Last Modified: Fri, 11 Dec 2026 01:01:38 GMT  
+		Size: 924.7 MB (924695905 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:575cf300f8be7801c5da9d899e37ea8d5c9e3b06631af5507dbf5caa8d798279`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:705c62506a163ae3ad3113d0495804bc59b380a68fb1ee8eae4d6e60c0222960`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ce1358cd01e6bba57ddd98db8795c2df7cbe062e8d6adb7c968b640c5c169dd7`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:b1e3816589116affc1a373bc92e78b06481bc176ef2f85a4993fd6f286824d8b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3588b1a075ab14794fb87e61258554e86ef65685513132df6a25163ff8d81684`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:e06edea81dab0c5bb6c876f1872ee8dac25123ce3e81507c11475f339af9d2fd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:a645ebd7cfd64d0db6e82e629726eaf9c2fe12ecf4372a1264129676006a1a45
+$ docker pull mongo@sha256:849769b604bd021d8bc85f4acc50512028c229a7ae5fa927b676286f095dfb01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:8-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:9811cf94654629f698198578ec4635ebf417cb6a552952f4bdcf5abc881e343c
+$ docker pull mongo@sha256:4ade1687459509d5dc3ef6cb2753ee6610c869cfae4d3ffb7365b48aea515fb9
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1050681028 bytes)**  
+-	Total Size: **1.1 GB (1050682231 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a94c65870b6751486e01bd99e5e0bfcd8be31f604b8fe911d48f3364e3c6a0a`
+-	Image ID: `sha256:90bedc3e6992879ebdb70c8c5991768b3644c6cfb448c80c18678ef6708a248e`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:24 GMT
+# Fri, 11 Dec 2026 01:34:09 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:15 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:17 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 23:18:12 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:08d9cbe6baeb1a2287ffbaa2305dec461a70794da4e6239fc802cf6ab2ba9677 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:39 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:41 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:eebfdd2e7012eaa28e47912d640d7fc25514c868e208eae4b9af9c91d836397d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:56 GMT  
-		Size: 1.0 KB (1041 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6ff783ba71894327040b8052c8ccbb40f72a44be63f67a2a9d6ebdfb857b684`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d316a1b1696994dc555eb3b73ac591cad125af2effcec49292a6e7481565f8a8`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 76.8 KB (76825 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c1cf0d1a712d5876fb616f888e447dfbac9448320d1c9ad504ff0e8e9ba6746`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5291be1bb74ad3026a83c7eaec3c28231ee962efc9cf473d299369fec6fa6abb`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 300.4 KB (300387 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fa5761f6199d2fea28d213e5692cdf664c4be06459998897347021b0ec6fbe3f`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.0 KB (1043 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c81e9f826ac1fb6bd61dfabe94767010303cd450cee0fd684b8e262c0662a488`  
-		Last Modified: Tue, 08 Dec 2026 23:20:01 GMT  
-		Size: 923.6 MB (923553781 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6a86472a092fb58212ab66adca069046e53b6e826b240a7822b159a7e871d89`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 86.3 KB (86256 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5356865da800306db6868530610d55e253fb63ee376f00d7b070ce0cba6c093`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
+	-	`sha256:115cec26bc5b1757338f2e58bad9de71c17bfd1fb4cc6ccecf28f8a491df3e8f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:47 GMT  
 		Size: 1.1 KB (1081 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0359f0a5930778acd3f2ca448c8704e3fe0f234ac1cc9b910a62fdc9aaa402e1`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.1 KB (1072 bytes)  
+	-	`sha256:552a328405f6da341bf4a178e4cf24f51201f1922f2c8f4ca11e3bd14ea8c1ef`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:017af305d9f6619365b1b877a70ae2c9de9e299ee662a906f73cf2280c6cabc4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.0 KB (1041 bytes)  
+	-	`sha256:64401444c918d87e27791ce563e19c51b75ab80e725d23e2175dd26f79644a56`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 78.8 KB (78827 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a0a899c0522571f4823e2adbf9e4a9ecd0ef4ef58339756134c3a03f54aeb85a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ccd475be304f9b4f47572b2930a698af70365cca4464bad5a3b6687b0fb21ab4`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 300.4 KB (300395 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:96118cc9dbdc9525c78df0dbdbcd353fd82f79089422763995e51d386affe3e9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a01667efac4cbfbb02b71388a2079760eccce496b93cfa3ec881ff4e762344e`  
+		Last Modified: Fri, 11 Dec 2026 01:36:54 GMT  
+		Size: 923.6 MB (923553794 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fd147bd373ee16573dfe0193d878024e81af786ee56dcd052dade3e2206f4513`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.7 KB (86738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6e164f5b51bcebea05973650c8f40104e0f0e50d0308f4cec52e3c9f644ba10`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0fa96e6b057cb2aa00986bb4add458aeae0b54a5c7b2c19b03586a69f5df1c94`  
+		Last Modified: Fri, 11 Dec 2026 01:35:44 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c6bb5cc85d2a096f362c195e50f4d3e15f97204f0bb5f5011fbe392af6098bc9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:a645ebd7cfd64d0db6e82e629726eaf9c2fe12ecf4372a1264129676006a1a45
+$ docker pull mongo@sha256:849769b604bd021d8bc85f4acc50512028c229a7ae5fa927b676286f095dfb01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:9811cf94654629f698198578ec4635ebf417cb6a552952f4bdcf5abc881e343c
+$ docker pull mongo@sha256:4ade1687459509d5dc3ef6cb2753ee6610c869cfae4d3ffb7365b48aea515fb9
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1050681028 bytes)**  
+-	Total Size: **1.1 GB (1050682231 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a94c65870b6751486e01bd99e5e0bfcd8be31f604b8fe911d48f3364e3c6a0a`
+-	Image ID: `sha256:90bedc3e6992879ebdb70c8c5991768b3644c6cfb448c80c18678ef6708a248e`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:24 GMT
+# Fri, 11 Dec 2026 01:34:09 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:15 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:17 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 23:18:12 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:08d9cbe6baeb1a2287ffbaa2305dec461a70794da4e6239fc802cf6ab2ba9677 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:39 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:41 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:eebfdd2e7012eaa28e47912d640d7fc25514c868e208eae4b9af9c91d836397d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:56 GMT  
-		Size: 1.0 KB (1041 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6ff783ba71894327040b8052c8ccbb40f72a44be63f67a2a9d6ebdfb857b684`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d316a1b1696994dc555eb3b73ac591cad125af2effcec49292a6e7481565f8a8`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 76.8 KB (76825 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c1cf0d1a712d5876fb616f888e447dfbac9448320d1c9ad504ff0e8e9ba6746`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5291be1bb74ad3026a83c7eaec3c28231ee962efc9cf473d299369fec6fa6abb`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 300.4 KB (300387 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fa5761f6199d2fea28d213e5692cdf664c4be06459998897347021b0ec6fbe3f`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.0 KB (1043 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c81e9f826ac1fb6bd61dfabe94767010303cd450cee0fd684b8e262c0662a488`  
-		Last Modified: Tue, 08 Dec 2026 23:20:01 GMT  
-		Size: 923.6 MB (923553781 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6a86472a092fb58212ab66adca069046e53b6e826b240a7822b159a7e871d89`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 86.3 KB (86256 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5356865da800306db6868530610d55e253fb63ee376f00d7b070ce0cba6c093`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
+	-	`sha256:115cec26bc5b1757338f2e58bad9de71c17bfd1fb4cc6ccecf28f8a491df3e8f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:47 GMT  
 		Size: 1.1 KB (1081 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0359f0a5930778acd3f2ca448c8704e3fe0f234ac1cc9b910a62fdc9aaa402e1`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.1 KB (1072 bytes)  
+	-	`sha256:552a328405f6da341bf4a178e4cf24f51201f1922f2c8f4ca11e3bd14ea8c1ef`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:017af305d9f6619365b1b877a70ae2c9de9e299ee662a906f73cf2280c6cabc4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.0 KB (1041 bytes)  
+	-	`sha256:64401444c918d87e27791ce563e19c51b75ab80e725d23e2175dd26f79644a56`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 78.8 KB (78827 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a0a899c0522571f4823e2adbf9e4a9ecd0ef4ef58339756134c3a03f54aeb85a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ccd475be304f9b4f47572b2930a698af70365cca4464bad5a3b6687b0fb21ab4`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 300.4 KB (300395 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:96118cc9dbdc9525c78df0dbdbcd353fd82f79089422763995e51d386affe3e9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a01667efac4cbfbb02b71388a2079760eccce496b93cfa3ec881ff4e762344e`  
+		Last Modified: Fri, 11 Dec 2026 01:36:54 GMT  
+		Size: 923.6 MB (923553794 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fd147bd373ee16573dfe0193d878024e81af786ee56dcd052dade3e2206f4513`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.7 KB (86738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6e164f5b51bcebea05973650c8f40104e0f0e50d0308f4cec52e3c9f644ba10`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0fa96e6b057cb2aa00986bb4add458aeae0b54a5c7b2c19b03586a69f5df1c94`  
+		Last Modified: Fri, 11 Dec 2026 01:35:44 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c6bb5cc85d2a096f362c195e50f4d3e15f97204f0bb5f5011fbe392af6098bc9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8-noble`
@@ -4707,48 +4707,48 @@ $ docker pull mongo@sha256:bdd64bc3b5f298f15a7477bba321ee3b0fe5a078e82d7418cf128
 ## `mongo:8-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:5aee51edd5b6c99968e3ddcde9ffd4160002b99d5496bc368871fe6a90bdcc0d
+$ docker pull mongo@sha256:3a988d037ea6ddf9493a2f61e0086b4abde9ec9a6d1d3d9c584b508b8429b6cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:8-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:26f6e9a64ba9b53f505adabcf1b06ced0334e166a5eef9bb73b4c85dd88fc3b6
+$ docker pull mongo@sha256:1ddd5b32ff51305c96bba38cc7d53a28cd55931e73e733155df787e6065f991f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3342276224 bytes)**  
+-	Total Size: **3.3 GB (3342605400 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dbd488557f1b9af85ab2cdac1b2a87f180416cdbe6c5b4f20037f3d984cd964`
+-	Image ID: `sha256:1796a0d2813c450b358ce4d396cbc0ef7394b48af9a4b2d30390d13dbff25718`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:19:18 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:21:15 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:17 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -4757,77 +4757,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b233d6125c58568f8544c8baccb90c3868f1d2c4a2aef320c824644099c6c727`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c4aaf97de06dce30b8f4cc3da649132c6d73a77361fa8e701e5f475dc6a0b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:d503fb5e8400ab899caf0714da3b231dc961881063e7cd759d59e51a79cc512d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08a75a5b4f588afc9a14c888562cd44de06042b6f9e73a63069c67a597240a84`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:18403a7f774579cbbad524113cc2259e1c5a7e75dd781daa83f9fcb74aabf782`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e888193a26cc90abd08b5dab200257d0a8881b52768a4c0049b4099d7739416e`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9b03d22f83c0e605f010783e40e7860c6346631a6a033f98c6a47875302dc755`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c3e8821de149815ba84481ce725dc9f1af12ca7e9196a59017d6ca789872314`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 924.7 MB (924710789 bytes)  
+	-	`sha256:519829ee8b00361a8875b6056ef3e47ea5e2f664ffa8805e03cdeee23b9313b8`  
+		Last Modified: Fri, 11 Dec 2026 00:48:32 GMT  
+		Size: 924.7 MB (924727225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f8d0c498a35d9b94fc44e47fbd00acd53f6a630b9b6df6be7273226eb6383c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:4d0ca2943388d6f8ec163a295dea04fb828e2209d1f96aea3c2caaab31d6b864`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1a4a202dcd46210569ea5df4b828288655dc167e0845f4c0c9960d01ed6db52`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:1d3904b2851d0614ca72d97b2c86a69141ab868bab3b06cf14c5141124800ce9`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2a71dc026d352243af1c873ac0e80081d68338442a8c67a8913b018523ae2518`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:f3a4964e774c1aad87be9976f9e810bb7c724c0a25a78e8a9e207b37696c7fe3`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:8-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:614a26bcf571f2081f324525c1a99ab71f05283338b9a3a11fd3bb9b4aa51cc9
+$ docker pull mongo@sha256:76a925a5f8960a31b2e8097f4ae96a52df1b6feade7fe0c2f0c7df32cef344ca
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3185982285 bytes)**  
+-	Total Size: **3.2 GB (3186067981 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc8f0bdad8d5a1e99303ef2150a37eaf2fb5ac4c75033ab34207831dac47a1ac`
+-	Image ID: `sha256:a2d697b38a5b5b4332699c6f0bdb0d6611ca9637031747694714421d1baec2ea`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:47 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:24:37 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:21 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:23 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:25 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:26 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -4836,87 +4836,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a3d150e82851e20f7c5d96ae2c86f32c95c1b17711c0829856f3e97d9c1ac87`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:657f8b4b71d84d4311a7102ab5ed3b573473fc88e14452824220350d18da48f4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1711567f58fb0fb377716058f47661e14993f2bd30558e1fba2dfe7b73a8c37c`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1320 bytes)  
+	-	`sha256:4c0ab0b7945d96241d9c5bf92da1bf2e23aaeefe5e48ba376ca0d77b521727c2`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ec4dfc6a5b5a734551d369c6ddcb758a6f9ed3c6e80c6582056a0bb9a4ccf98`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:b2bd4b8ff50161521121b1e9c923986cc53c2d21366f816a77952975c9d8ec1f`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b861e69bfc40e627f0b9473f259c894db7b5b81408801b9cf7abf75d9251233d`  
-		Last Modified: Tue, 08 Dec 2026 22:27:37 GMT  
-		Size: 924.7 MB (924695026 bytes)  
+	-	`sha256:ac0a9f87e39cdf6a1af019ea0b36a103943fa600e8b330eee32d1b0da1fe2dcf`  
+		Last Modified: Fri, 11 Dec 2026 01:01:38 GMT  
+		Size: 924.7 MB (924695905 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:575cf300f8be7801c5da9d899e37ea8d5c9e3b06631af5507dbf5caa8d798279`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:705c62506a163ae3ad3113d0495804bc59b380a68fb1ee8eae4d6e60c0222960`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ce1358cd01e6bba57ddd98db8795c2df7cbe062e8d6adb7c968b640c5c169dd7`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:b1e3816589116affc1a373bc92e78b06481bc176ef2f85a4993fd6f286824d8b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3588b1a075ab14794fb87e61258554e86ef65685513132df6a25163ff8d81684`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:e06edea81dab0c5bb6c876f1872ee8dac25123ce3e81507c11475f339af9d2fd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:19d630f634e95bbd7a75c4a950814f2e65248d1210ae6c34cf7d755fcd4ce030
+$ docker pull mongo@sha256:bcb2d19e31d31fc772fd16ffbf824339837b737578a8be61b645836e14097d8a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:614a26bcf571f2081f324525c1a99ab71f05283338b9a3a11fd3bb9b4aa51cc9
+$ docker pull mongo@sha256:76a925a5f8960a31b2e8097f4ae96a52df1b6feade7fe0c2f0c7df32cef344ca
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3185982285 bytes)**  
+-	Total Size: **3.2 GB (3186067981 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc8f0bdad8d5a1e99303ef2150a37eaf2fb5ac4c75033ab34207831dac47a1ac`
+-	Image ID: `sha256:a2d697b38a5b5b4332699c6f0bdb0d6611ca9637031747694714421d1baec2ea`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:47 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:24:37 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:21 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:23 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:25 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:26 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -4925,87 +4925,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a3d150e82851e20f7c5d96ae2c86f32c95c1b17711c0829856f3e97d9c1ac87`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:657f8b4b71d84d4311a7102ab5ed3b573473fc88e14452824220350d18da48f4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1711567f58fb0fb377716058f47661e14993f2bd30558e1fba2dfe7b73a8c37c`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1320 bytes)  
+	-	`sha256:4c0ab0b7945d96241d9c5bf92da1bf2e23aaeefe5e48ba376ca0d77b521727c2`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ec4dfc6a5b5a734551d369c6ddcb758a6f9ed3c6e80c6582056a0bb9a4ccf98`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:b2bd4b8ff50161521121b1e9c923986cc53c2d21366f816a77952975c9d8ec1f`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b861e69bfc40e627f0b9473f259c894db7b5b81408801b9cf7abf75d9251233d`  
-		Last Modified: Tue, 08 Dec 2026 22:27:37 GMT  
-		Size: 924.7 MB (924695026 bytes)  
+	-	`sha256:ac0a9f87e39cdf6a1af019ea0b36a103943fa600e8b330eee32d1b0da1fe2dcf`  
+		Last Modified: Fri, 11 Dec 2026 01:01:38 GMT  
+		Size: 924.7 MB (924695905 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:575cf300f8be7801c5da9d899e37ea8d5c9e3b06631af5507dbf5caa8d798279`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:705c62506a163ae3ad3113d0495804bc59b380a68fb1ee8eae4d6e60c0222960`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ce1358cd01e6bba57ddd98db8795c2df7cbe062e8d6adb7c968b640c5c169dd7`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:b1e3816589116affc1a373bc92e78b06481bc176ef2f85a4993fd6f286824d8b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3588b1a075ab14794fb87e61258554e86ef65685513132df6a25163ff8d81684`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:e06edea81dab0c5bb6c876f1872ee8dac25123ce3e81507c11475f339af9d2fd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:69b923f88b016ebe4e642eb8f569a2cc601bf9dc8b21e802396693420aee5df9
+$ docker pull mongo@sha256:f08e2ed7e8842f48baf4cc88a3849efd83b6ca25433d3ea522d1d4b9c356d3a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:8-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:8-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:26f6e9a64ba9b53f505adabcf1b06ced0334e166a5eef9bb73b4c85dd88fc3b6
+$ docker pull mongo@sha256:1ddd5b32ff51305c96bba38cc7d53a28cd55931e73e733155df787e6065f991f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3342276224 bytes)**  
+-	Total Size: **3.3 GB (3342605400 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dbd488557f1b9af85ab2cdac1b2a87f180416cdbe6c5b4f20037f3d984cd964`
+-	Image ID: `sha256:1796a0d2813c450b358ce4d396cbc0ef7394b48af9a4b2d30390d13dbff25718`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:19:18 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:21:15 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:17 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -5014,47 +5014,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b233d6125c58568f8544c8baccb90c3868f1d2c4a2aef320c824644099c6c727`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c4aaf97de06dce30b8f4cc3da649132c6d73a77361fa8e701e5f475dc6a0b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:d503fb5e8400ab899caf0714da3b231dc961881063e7cd759d59e51a79cc512d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08a75a5b4f588afc9a14c888562cd44de06042b6f9e73a63069c67a597240a84`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:18403a7f774579cbbad524113cc2259e1c5a7e75dd781daa83f9fcb74aabf782`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e888193a26cc90abd08b5dab200257d0a8881b52768a4c0049b4099d7739416e`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9b03d22f83c0e605f010783e40e7860c6346631a6a033f98c6a47875302dc755`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c3e8821de149815ba84481ce725dc9f1af12ca7e9196a59017d6ca789872314`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 924.7 MB (924710789 bytes)  
+	-	`sha256:519829ee8b00361a8875b6056ef3e47ea5e2f664ffa8805e03cdeee23b9313b8`  
+		Last Modified: Fri, 11 Dec 2026 00:48:32 GMT  
+		Size: 924.7 MB (924727225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f8d0c498a35d9b94fc44e47fbd00acd53f6a630b9b6df6be7273226eb6383c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:4d0ca2943388d6f8ec163a295dea04fb828e2209d1f96aea3c2caaab31d6b864`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1a4a202dcd46210569ea5df4b828288655dc167e0845f4c0c9960d01ed6db52`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:1d3904b2851d0614ca72d97b2c86a69141ab868bab3b06cf14c5141124800ce9`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2a71dc026d352243af1c873ac0e80081d68338442a8c67a8913b018523ae2518`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:f3a4964e774c1aad87be9976f9e810bb7c724c0a25a78e8a9e207b37696c7fe3`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0`
 
 ```console
-$ docker pull mongo@sha256:c64925bc6136f6046740ea268a9d0e6a989121bbc4bb788c944520005c368fb6
+$ docker pull mongo@sha256:a41c17abd625b1417858c7c316906cf295f219a8d2fa19340b96be04b3233908
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5063,8 +5063,8 @@ $ docker pull mongo@sha256:c64925bc6136f6046740ea268a9d0e6a989121bbc4bb788c94452
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:8.0` - linux; amd64
 
@@ -5322,40 +5322,40 @@ $ docker pull mongo@sha256:2473b764dd7ce2c391d0a484a08144fdf4903634d3fa1557e5582
 		Size: 27.7 KB (27746 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:8.0` - windows version 10.0.26100.34029; amd64
+### `mongo:8.0` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:667130f9a0ab5ebdb41fd0e3fb2e08a83b4b31ab3a8e2d5de6e9fb8eaa7569d4
+$ docker pull mongo@sha256:495bd66b49282398a1bfb63bc6b6c23bd85b8a6a47ac2b665fc3b1fce3e55d8b
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3220441402 bytes)**  
+-	Total Size: **3.2 GB (3220747610 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da109e3d4e2fbffaab5196f6c9feba9c455ed21524e44ac8d29f0a946a1ec456`
+-	Image ID: `sha256:914475966df343dd83284c419b913d3c7ac98d906e70abe2c8a0234d9f71403c`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:23 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:19:25 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:21 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -5364,77 +5364,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bf1b767c82e95d9d2430b5d1f6cf5e775df19d62fd085987ba681148ab00b24`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6bf9c89b4ce78550e14d7b19701574f22f40dc166ff4d7370590543cfc75f4ae`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:01a1221a945b5f42f8974e5a6aef328d02f3f9573a66d4fe0fba4214e3338d0c`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1306 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8985aee8c576441392e5e4c986cf8439dfffc99672bd8aecd07ad3541fb82e89`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3621218eeeae984402f8b20caaacf148d63b988ccc8776b91d02d2bb36ea0f32`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:413c4e266c8000f2244e9370585686973735ca3d785d4b22beeebb463b1b17c4`  
+		Last Modified: Fri, 11 Dec 2026 00:48:31 GMT  
+		Size: 802.9 MB (802869394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:18d7280dbd45ee54a4a37ea5aa82948ba52ceaa79f92c4e745d76485400b4432`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:9d072cf07696d0d67c73d4d4cd51c68dc9600f770a66ba7e759473ac65826b12`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cc2323dfa3cde59f1d5ca969fd1b0ad8f280dcc99b48ad9ade6aacc58d971fc3`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:f2e34e73d5c81a97dc67dd7c1daa0dfc2fb9f706eac27fa42e77cccf13b3989e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4ac6aee28d08db4ef8f15f4b44dcbbb4a6fb3505abc6cce3150a8a8c5f7bf2a`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 802.9 MB (802875966 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b27489458ceedabd8ce4be49fb802103cf8528c0a70e4b8bc7091189cb45f53`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
+	-	`sha256:540c3e2b201a3e617bd0b7bdaa17b0cef2089df9b34fc21c056db6cc6172a03d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87f555a510aecfd9d0b9820756466c9434ccfb478b8847afc1547556dd1dde56`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df8aea1aed1c19d0e022a03cb0514b235ed83c0af8fa7460b9c40ebd1bdcf49`  
-		Last Modified: Tue, 08 Dec 2026 22:21:27 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8.0` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:2fb8066169fefa6094a7c3d1c9a31ebb5563b6dbfac1cbdeb42e2ae13871842e
+$ docker pull mongo@sha256:a8033700c77d379175399a1a76b9db2a5eb3b6e383cb7c37cf405762a4976573
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 GB (3064156906 bytes)**  
+-	Total Size: **3.1 GB (3064236889 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f878d472e2890962544433c0d9fff8894d3dca50aad8a023f43a9b6df16cb68`
+-	Image ID: `sha256:4b35d543bd6b1ac9213815edb995958b6b50f4840a1d2e51637457a084adc7f1`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:24:40 GMT
+# Fri, 11 Dec 2026 00:59:12 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:26:21 GMT
+# Fri, 11 Dec 2026 01:00:38 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:22 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -5443,243 +5443,243 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87b448c58dca844fea8df3af4c3cc0db9a2fdb4f925167c6c5daa0283242ddfa`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
+	-	`sha256:2113cad5f8960dd854b3e4422b9858e9025366f40e720932a4ea54232877e4c4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e6debb1da0650d775ff1d08cbbdb98eab1eca520f8134cf3a7e6d96e8849f4c1`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec6fa137c127bcd3a5803231c5725280e726034854cac44a5eea43d9e78dee3d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
 		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20df61313cb8ac994521b62ae0f3cb55f499b3376f532bba5cec27ff11dd5a67`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:fce1b9ee877652d4d9053601ebf90cc73ad78ffe422dababf53696f293d93f6b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:56 GMT  
+		Size: 802.9 MB (802864895 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cea691831dd5da80886c1d4877ab461cb7fba8eee24a3ba6bba405a20506c3bb`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:988a34eae780d83092c689b01054476b64018ed4491055ece7906072f8b2b7d9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4d44816459b1545d08b63d613f8d31cc5edeb448f8ca24616bbee148a9dea7e`  
-		Last Modified: Tue, 08 Dec 2026 22:27:41 GMT  
-		Size: 802.9 MB (802869696 bytes)  
+	-	`sha256:1e325e79a6feab879bced5be51807e14998e7a00dcfd51a4e532569d96b799e5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:81a5de4c1580be296507b1f90d367043799f2634fd1d676ca17a1e3970b986d6`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1327 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:14a68b9644ecdd1f270289e9d12dbf06c336cd4a24e3e7f06a4a8f03624ed9e4`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1314 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b700c13586e8253b2b9d8eb9bc229e1ecc5fa51b03d92fd6d97148a139331778`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:92ba17237c210337739cc9923cbd6bf63c68feba100ef1d589e3f5a76ccbfdbd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:8203080eb3a66784ad103c10ff0912b9cfa2e3c813423913acf5f10d21ea7b3e
+$ docker pull mongo@sha256:f570ad1dba2cb9dfe6a810c9c2d4c96ef5d2872d8b76a9892d870f7deecbc57c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.0-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:debc219ee74c2be5687330680f6ce5edccbc7e37ba3d5f7715cf7ca992ef42d0
+$ docker pull mongo@sha256:1cc59dfcd79ac0e94dc51fa48f8100048cb43ef3ef9b6546e0971670f76790f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **928.9 MB (928932956 bytes)**  
+-	Total Size: **928.9 MB (928919588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5a9b7c91bff8d8daf1f9c869b8180c012880878efda84b13be97129cf7590b94`
+-	Image ID: `sha256:1a9560f41585ff498a3874956017a8449d23522f6f66521c64253f57e1132cba`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:01 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:32 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:02 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:09 GMT
+# Fri, 11 Dec 2026 01:34:34 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:09 GMT
+# Fri, 11 Dec 2026 01:34:35 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:10 GMT
+# Fri, 11 Dec 2026 01:34:36 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:10 GMT
+# Fri, 11 Dec 2026 01:34:37 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 23:17:50 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 COPY dir:4180dbfb2c06b9e32c2da5b0c532a9fd0ca5b15164a4b73a81d1ad5146734050 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:20 GMT
+# Fri, 11 Dec 2026 01:35:46 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:20 GMT
+# Fri, 11 Dec 2026 01:35:46 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:21 GMT
+# Fri, 11 Dec 2026 01:35:47 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:21 GMT
+# Fri, 11 Dec 2026 01:35:47 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6dbdb51cde6cd535ed2b2eb3d5bdbd0b74cf83fa9b3042ec2dd6d8537b11ae4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:29 GMT  
-		Size: 1.1 KB (1081 bytes)  
+	-	`sha256:92da2af8960e394241b614bc9b2db6a7e9642c7d0fd0a05d292639e4d36bbed7`  
+		Last Modified: Fri, 11 Dec 2026 01:35:55 GMT  
+		Size: 1.1 KB (1078 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ef9b2c6823764f7e0f4a39f6ff64ae62bb808af1c40be65d42bcc4543b7c456d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:29 GMT  
-		Size: 1.0 KB (1037 bytes)  
+	-	`sha256:43e064b9dd05fa990d01682465b9f0a7a0b1c44c650f62331afb1116d2c20161`  
+		Last Modified: Fri, 11 Dec 2026 01:35:55 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a4f17eef411d50286fbb1909b4b40fb656b4b1b708b296ececb9ea72a71d953a`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 93.6 KB (93621 bytes)  
+	-	`sha256:bca6d281fad3b7e22c23f3f419f8574e235257e9de6577f8dda37cb4953fb586`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 77.5 KB (77493 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d38806f5ccd9faed627bd7a22a371866978c7661260c0bfb6f95a007e4d43d9`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 1.1 KB (1084 bytes)  
+	-	`sha256:c717822722b0a6f620899b2242ea41022e874f20695d8df12ea6d0db9cdad118`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d5e19f9118b9f77bc2e7efc5c07db150ed0cdb3b173792c3368b6b0dd517a77e`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
+	-	`sha256:9f2266a3d2a31c4a72f844f3824e6490f370e45a5ff436f08d40f0645bfebb53`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
 		Size: 275.2 KB (275213 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:948f0f399342a133a2cedef84a00c0b27514ff6133c729c63e870548f598d693`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 1.1 KB (1076 bytes)  
+	-	`sha256:6d1c4b0475eee853804af931f18a5c20408e48459930b9625cc36e8812a65cad`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:881ac2c54f423276d4970609e0b0f35a8fa3cada08024e9d2543bf97c0690678`  
-		Last Modified: Tue, 08 Dec 2026 23:19:28 GMT  
-		Size: 801.8 MB (801814958 bytes)  
+	-	`sha256:ee4d4dd386c262605b86386f926db326060d2b21349fa5c007e77b5db9b7814d`  
+		Last Modified: Fri, 11 Dec 2026 01:37:02 GMT  
+		Size: 801.8 MB (801814871 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e109e80e48b57d82703bf7d4627b9ed2cc7918c0c55bc67260fae3dd6fa2125e`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 85.3 KB (85332 bytes)  
+	-	`sha256:44c1625934560040da549563ed3898b7a64aa98c91db48fcab4814619abbb8a1`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 89.5 KB (89475 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:976b95af0cc2a42801717a813271532baf374783a0eb47be443f2a6b8004fa31`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.1 KB (1081 bytes)  
+	-	`sha256:be8f6c46f198e64808b3cedc9e673272d9594f0f7b4092e654679be2899dec1a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68ef13f36de9d47bb5c7f28071359eee481bc04635bc010d218ed31f6fc36e0c`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.1 KB (1067 bytes)  
+	-	`sha256:946b18607671b6e651db699e9df8c9c43a108891c9666202fca4beea0c80eb84`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0093f0aed7db3c2929ff13e5419b58dd3b10ed63444e2b27255a4e80747eb2d7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.0 KB (1043 bytes)  
+	-	`sha256:9c716897025c3372afb5276e82b9837c470fb06ca2de904e6c76e8216736a24f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1086 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:8203080eb3a66784ad103c10ff0912b9cfa2e3c813423913acf5f10d21ea7b3e
+$ docker pull mongo@sha256:f570ad1dba2cb9dfe6a810c9c2d4c96ef5d2872d8b76a9892d870f7deecbc57c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.0-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:debc219ee74c2be5687330680f6ce5edccbc7e37ba3d5f7715cf7ca992ef42d0
+$ docker pull mongo@sha256:1cc59dfcd79ac0e94dc51fa48f8100048cb43ef3ef9b6546e0971670f76790f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **928.9 MB (928932956 bytes)**  
+-	Total Size: **928.9 MB (928919588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5a9b7c91bff8d8daf1f9c869b8180c012880878efda84b13be97129cf7590b94`
+-	Image ID: `sha256:1a9560f41585ff498a3874956017a8449d23522f6f66521c64253f57e1132cba`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:01 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:32 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:02 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:09 GMT
+# Fri, 11 Dec 2026 01:34:34 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:09 GMT
+# Fri, 11 Dec 2026 01:34:35 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:10 GMT
+# Fri, 11 Dec 2026 01:34:36 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:10 GMT
+# Fri, 11 Dec 2026 01:34:37 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 23:17:50 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 COPY dir:4180dbfb2c06b9e32c2da5b0c532a9fd0ca5b15164a4b73a81d1ad5146734050 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:20 GMT
+# Fri, 11 Dec 2026 01:35:46 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:20 GMT
+# Fri, 11 Dec 2026 01:35:46 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:21 GMT
+# Fri, 11 Dec 2026 01:35:47 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:21 GMT
+# Fri, 11 Dec 2026 01:35:47 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6dbdb51cde6cd535ed2b2eb3d5bdbd0b74cf83fa9b3042ec2dd6d8537b11ae4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:29 GMT  
-		Size: 1.1 KB (1081 bytes)  
+	-	`sha256:92da2af8960e394241b614bc9b2db6a7e9642c7d0fd0a05d292639e4d36bbed7`  
+		Last Modified: Fri, 11 Dec 2026 01:35:55 GMT  
+		Size: 1.1 KB (1078 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ef9b2c6823764f7e0f4a39f6ff64ae62bb808af1c40be65d42bcc4543b7c456d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:29 GMT  
-		Size: 1.0 KB (1037 bytes)  
+	-	`sha256:43e064b9dd05fa990d01682465b9f0a7a0b1c44c650f62331afb1116d2c20161`  
+		Last Modified: Fri, 11 Dec 2026 01:35:55 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a4f17eef411d50286fbb1909b4b40fb656b4b1b708b296ececb9ea72a71d953a`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 93.6 KB (93621 bytes)  
+	-	`sha256:bca6d281fad3b7e22c23f3f419f8574e235257e9de6577f8dda37cb4953fb586`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 77.5 KB (77493 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d38806f5ccd9faed627bd7a22a371866978c7661260c0bfb6f95a007e4d43d9`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 1.1 KB (1084 bytes)  
+	-	`sha256:c717822722b0a6f620899b2242ea41022e874f20695d8df12ea6d0db9cdad118`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d5e19f9118b9f77bc2e7efc5c07db150ed0cdb3b173792c3368b6b0dd517a77e`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
+	-	`sha256:9f2266a3d2a31c4a72f844f3824e6490f370e45a5ff436f08d40f0645bfebb53`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
 		Size: 275.2 KB (275213 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:948f0f399342a133a2cedef84a00c0b27514ff6133c729c63e870548f598d693`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 1.1 KB (1076 bytes)  
+	-	`sha256:6d1c4b0475eee853804af931f18a5c20408e48459930b9625cc36e8812a65cad`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:881ac2c54f423276d4970609e0b0f35a8fa3cada08024e9d2543bf97c0690678`  
-		Last Modified: Tue, 08 Dec 2026 23:19:28 GMT  
-		Size: 801.8 MB (801814958 bytes)  
+	-	`sha256:ee4d4dd386c262605b86386f926db326060d2b21349fa5c007e77b5db9b7814d`  
+		Last Modified: Fri, 11 Dec 2026 01:37:02 GMT  
+		Size: 801.8 MB (801814871 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e109e80e48b57d82703bf7d4627b9ed2cc7918c0c55bc67260fae3dd6fa2125e`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 85.3 KB (85332 bytes)  
+	-	`sha256:44c1625934560040da549563ed3898b7a64aa98c91db48fcab4814619abbb8a1`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 89.5 KB (89475 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:976b95af0cc2a42801717a813271532baf374783a0eb47be443f2a6b8004fa31`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.1 KB (1081 bytes)  
+	-	`sha256:be8f6c46f198e64808b3cedc9e673272d9594f0f7b4092e654679be2899dec1a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68ef13f36de9d47bb5c7f28071359eee481bc04635bc010d218ed31f6fc36e0c`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.1 KB (1067 bytes)  
+	-	`sha256:946b18607671b6e651db699e9df8c9c43a108891c9666202fca4beea0c80eb84`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0093f0aed7db3c2929ff13e5419b58dd3b10ed63444e2b27255a4e80747eb2d7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.0 KB (1043 bytes)  
+	-	`sha256:9c716897025c3372afb5276e82b9837c470fb06ca2de904e6c76e8216736a24f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1086 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0-noble`
@@ -5954,48 +5954,48 @@ $ docker pull mongo@sha256:2473b764dd7ce2c391d0a484a08144fdf4903634d3fa1557e5582
 ## `mongo:8.0-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:40b6ba4806105b1ebb6409e891406fa356e17543448212c6cf55c7a4aedafdcd
+$ docker pull mongo@sha256:386efc0a10023e49302d0fc81ec9b8a5d42340dced2663e8adba0fad1774e73c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.0-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:8.0-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:667130f9a0ab5ebdb41fd0e3fb2e08a83b4b31ab3a8e2d5de6e9fb8eaa7569d4
+$ docker pull mongo@sha256:495bd66b49282398a1bfb63bc6b6c23bd85b8a6a47ac2b665fc3b1fce3e55d8b
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3220441402 bytes)**  
+-	Total Size: **3.2 GB (3220747610 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da109e3d4e2fbffaab5196f6c9feba9c455ed21524e44ac8d29f0a946a1ec456`
+-	Image ID: `sha256:914475966df343dd83284c419b913d3c7ac98d906e70abe2c8a0234d9f71403c`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:23 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:19:25 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:21 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -6004,77 +6004,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bf1b767c82e95d9d2430b5d1f6cf5e775df19d62fd085987ba681148ab00b24`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6bf9c89b4ce78550e14d7b19701574f22f40dc166ff4d7370590543cfc75f4ae`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:01a1221a945b5f42f8974e5a6aef328d02f3f9573a66d4fe0fba4214e3338d0c`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1306 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8985aee8c576441392e5e4c986cf8439dfffc99672bd8aecd07ad3541fb82e89`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3621218eeeae984402f8b20caaacf148d63b988ccc8776b91d02d2bb36ea0f32`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:413c4e266c8000f2244e9370585686973735ca3d785d4b22beeebb463b1b17c4`  
+		Last Modified: Fri, 11 Dec 2026 00:48:31 GMT  
+		Size: 802.9 MB (802869394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:18d7280dbd45ee54a4a37ea5aa82948ba52ceaa79f92c4e745d76485400b4432`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:9d072cf07696d0d67c73d4d4cd51c68dc9600f770a66ba7e759473ac65826b12`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cc2323dfa3cde59f1d5ca969fd1b0ad8f280dcc99b48ad9ade6aacc58d971fc3`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:f2e34e73d5c81a97dc67dd7c1daa0dfc2fb9f706eac27fa42e77cccf13b3989e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4ac6aee28d08db4ef8f15f4b44dcbbb4a6fb3505abc6cce3150a8a8c5f7bf2a`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 802.9 MB (802875966 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b27489458ceedabd8ce4be49fb802103cf8528c0a70e4b8bc7091189cb45f53`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
+	-	`sha256:540c3e2b201a3e617bd0b7bdaa17b0cef2089df9b34fc21c056db6cc6172a03d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87f555a510aecfd9d0b9820756466c9434ccfb478b8847afc1547556dd1dde56`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df8aea1aed1c19d0e022a03cb0514b235ed83c0af8fa7460b9c40ebd1bdcf49`  
-		Last Modified: Tue, 08 Dec 2026 22:21:27 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8.0-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:2fb8066169fefa6094a7c3d1c9a31ebb5563b6dbfac1cbdeb42e2ae13871842e
+$ docker pull mongo@sha256:a8033700c77d379175399a1a76b9db2a5eb3b6e383cb7c37cf405762a4976573
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 GB (3064156906 bytes)**  
+-	Total Size: **3.1 GB (3064236889 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f878d472e2890962544433c0d9fff8894d3dca50aad8a023f43a9b6df16cb68`
+-	Image ID: `sha256:4b35d543bd6b1ac9213815edb995958b6b50f4840a1d2e51637457a084adc7f1`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:24:40 GMT
+# Fri, 11 Dec 2026 00:59:12 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:26:21 GMT
+# Fri, 11 Dec 2026 01:00:38 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:22 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -6083,87 +6083,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87b448c58dca844fea8df3af4c3cc0db9a2fdb4f925167c6c5daa0283242ddfa`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
+	-	`sha256:2113cad5f8960dd854b3e4422b9858e9025366f40e720932a4ea54232877e4c4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e6debb1da0650d775ff1d08cbbdb98eab1eca520f8134cf3a7e6d96e8849f4c1`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec6fa137c127bcd3a5803231c5725280e726034854cac44a5eea43d9e78dee3d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
 		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20df61313cb8ac994521b62ae0f3cb55f499b3376f532bba5cec27ff11dd5a67`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:fce1b9ee877652d4d9053601ebf90cc73ad78ffe422dababf53696f293d93f6b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:56 GMT  
+		Size: 802.9 MB (802864895 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cea691831dd5da80886c1d4877ab461cb7fba8eee24a3ba6bba405a20506c3bb`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:988a34eae780d83092c689b01054476b64018ed4491055ece7906072f8b2b7d9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4d44816459b1545d08b63d613f8d31cc5edeb448f8ca24616bbee148a9dea7e`  
-		Last Modified: Tue, 08 Dec 2026 22:27:41 GMT  
-		Size: 802.9 MB (802869696 bytes)  
+	-	`sha256:1e325e79a6feab879bced5be51807e14998e7a00dcfd51a4e532569d96b799e5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:81a5de4c1580be296507b1f90d367043799f2634fd1d676ca17a1e3970b986d6`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1327 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:14a68b9644ecdd1f270289e9d12dbf06c336cd4a24e3e7f06a4a8f03624ed9e4`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1314 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b700c13586e8253b2b9d8eb9bc229e1ecc5fa51b03d92fd6d97148a139331778`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:92ba17237c210337739cc9923cbd6bf63c68feba100ef1d589e3f5a76ccbfdbd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:d9e316a49f0ceef658df3decc8ce66ef5c4132ba5822b7cdad8d556b66d92fe6
+$ docker pull mongo@sha256:fc82d1458053276f9d253d145c6a5a2ec719f3860a7376d1f27b90313bba49f3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:2fb8066169fefa6094a7c3d1c9a31ebb5563b6dbfac1cbdeb42e2ae13871842e
+$ docker pull mongo@sha256:a8033700c77d379175399a1a76b9db2a5eb3b6e383cb7c37cf405762a4976573
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 GB (3064156906 bytes)**  
+-	Total Size: **3.1 GB (3064236889 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f878d472e2890962544433c0d9fff8894d3dca50aad8a023f43a9b6df16cb68`
+-	Image ID: `sha256:4b35d543bd6b1ac9213815edb995958b6b50f4840a1d2e51637457a084adc7f1`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:24:40 GMT
+# Fri, 11 Dec 2026 00:59:12 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:26:21 GMT
+# Fri, 11 Dec 2026 01:00:38 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:22 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -6172,87 +6172,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87b448c58dca844fea8df3af4c3cc0db9a2fdb4f925167c6c5daa0283242ddfa`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
+	-	`sha256:2113cad5f8960dd854b3e4422b9858e9025366f40e720932a4ea54232877e4c4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e6debb1da0650d775ff1d08cbbdb98eab1eca520f8134cf3a7e6d96e8849f4c1`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec6fa137c127bcd3a5803231c5725280e726034854cac44a5eea43d9e78dee3d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
 		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20df61313cb8ac994521b62ae0f3cb55f499b3376f532bba5cec27ff11dd5a67`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:fce1b9ee877652d4d9053601ebf90cc73ad78ffe422dababf53696f293d93f6b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:56 GMT  
+		Size: 802.9 MB (802864895 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cea691831dd5da80886c1d4877ab461cb7fba8eee24a3ba6bba405a20506c3bb`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:988a34eae780d83092c689b01054476b64018ed4491055ece7906072f8b2b7d9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4d44816459b1545d08b63d613f8d31cc5edeb448f8ca24616bbee148a9dea7e`  
-		Last Modified: Tue, 08 Dec 2026 22:27:41 GMT  
-		Size: 802.9 MB (802869696 bytes)  
+	-	`sha256:1e325e79a6feab879bced5be51807e14998e7a00dcfd51a4e532569d96b799e5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:81a5de4c1580be296507b1f90d367043799f2634fd1d676ca17a1e3970b986d6`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1327 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:14a68b9644ecdd1f270289e9d12dbf06c336cd4a24e3e7f06a4a8f03624ed9e4`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1314 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b700c13586e8253b2b9d8eb9bc229e1ecc5fa51b03d92fd6d97148a139331778`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:92ba17237c210337739cc9923cbd6bf63c68feba100ef1d589e3f5a76ccbfdbd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:6d48be240da00b83d4dd2e0b62485ab40338a73324f5b4081fac7c76a85de905
+$ docker pull mongo@sha256:536291e764099d3a96098bbf716022dcd4c5e0daa937202334b41f2a054901ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:8.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:8.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:667130f9a0ab5ebdb41fd0e3fb2e08a83b4b31ab3a8e2d5de6e9fb8eaa7569d4
+$ docker pull mongo@sha256:495bd66b49282398a1bfb63bc6b6c23bd85b8a6a47ac2b665fc3b1fce3e55d8b
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3220441402 bytes)**  
+-	Total Size: **3.2 GB (3220747610 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da109e3d4e2fbffaab5196f6c9feba9c455ed21524e44ac8d29f0a946a1ec456`
+-	Image ID: `sha256:914475966df343dd83284c419b913d3c7ac98d906e70abe2c8a0234d9f71403c`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:23 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:19:25 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:21 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -6261,47 +6261,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bf1b767c82e95d9d2430b5d1f6cf5e775df19d62fd085987ba681148ab00b24`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6bf9c89b4ce78550e14d7b19701574f22f40dc166ff4d7370590543cfc75f4ae`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:01a1221a945b5f42f8974e5a6aef328d02f3f9573a66d4fe0fba4214e3338d0c`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1306 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8985aee8c576441392e5e4c986cf8439dfffc99672bd8aecd07ad3541fb82e89`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3621218eeeae984402f8b20caaacf148d63b988ccc8776b91d02d2bb36ea0f32`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:413c4e266c8000f2244e9370585686973735ca3d785d4b22beeebb463b1b17c4`  
+		Last Modified: Fri, 11 Dec 2026 00:48:31 GMT  
+		Size: 802.9 MB (802869394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:18d7280dbd45ee54a4a37ea5aa82948ba52ceaa79f92c4e745d76485400b4432`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:9d072cf07696d0d67c73d4d4cd51c68dc9600f770a66ba7e759473ac65826b12`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cc2323dfa3cde59f1d5ca969fd1b0ad8f280dcc99b48ad9ade6aacc58d971fc3`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:f2e34e73d5c81a97dc67dd7c1daa0dfc2fb9f706eac27fa42e77cccf13b3989e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4ac6aee28d08db4ef8f15f4b44dcbbb4a6fb3505abc6cce3150a8a8c5f7bf2a`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 802.9 MB (802875966 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b27489458ceedabd8ce4be49fb802103cf8528c0a70e4b8bc7091189cb45f53`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
+	-	`sha256:540c3e2b201a3e617bd0b7bdaa17b0cef2089df9b34fc21c056db6cc6172a03d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87f555a510aecfd9d0b9820756466c9434ccfb478b8847afc1547556dd1dde56`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df8aea1aed1c19d0e022a03cb0514b235ed83c0af8fa7460b9c40ebd1bdcf49`  
-		Last Modified: Tue, 08 Dec 2026 22:21:27 GMT  
-		Size: 1.3 KB (1259 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0.40`
 
 ```console
-$ docker pull mongo@sha256:c64925bc6136f6046740ea268a9d0e6a989121bbc4bb788c944520005c368fb6
+$ docker pull mongo@sha256:a41c17abd625b1417858c7c316906cf295f219a8d2fa19340b96be04b3233908
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6310,8 +6310,8 @@ $ docker pull mongo@sha256:c64925bc6136f6046740ea268a9d0e6a989121bbc4bb788c94452
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:8.0.40` - linux; amd64
 
@@ -6569,40 +6569,40 @@ $ docker pull mongo@sha256:2473b764dd7ce2c391d0a484a08144fdf4903634d3fa1557e5582
 		Size: 27.7 KB (27746 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:8.0.40` - windows version 10.0.26100.34029; amd64
+### `mongo:8.0.40` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:667130f9a0ab5ebdb41fd0e3fb2e08a83b4b31ab3a8e2d5de6e9fb8eaa7569d4
+$ docker pull mongo@sha256:495bd66b49282398a1bfb63bc6b6c23bd85b8a6a47ac2b665fc3b1fce3e55d8b
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3220441402 bytes)**  
+-	Total Size: **3.2 GB (3220747610 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da109e3d4e2fbffaab5196f6c9feba9c455ed21524e44ac8d29f0a946a1ec456`
+-	Image ID: `sha256:914475966df343dd83284c419b913d3c7ac98d906e70abe2c8a0234d9f71403c`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:23 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:19:25 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:21 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -6611,77 +6611,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bf1b767c82e95d9d2430b5d1f6cf5e775df19d62fd085987ba681148ab00b24`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6bf9c89b4ce78550e14d7b19701574f22f40dc166ff4d7370590543cfc75f4ae`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:01a1221a945b5f42f8974e5a6aef328d02f3f9573a66d4fe0fba4214e3338d0c`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1306 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8985aee8c576441392e5e4c986cf8439dfffc99672bd8aecd07ad3541fb82e89`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3621218eeeae984402f8b20caaacf148d63b988ccc8776b91d02d2bb36ea0f32`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:413c4e266c8000f2244e9370585686973735ca3d785d4b22beeebb463b1b17c4`  
+		Last Modified: Fri, 11 Dec 2026 00:48:31 GMT  
+		Size: 802.9 MB (802869394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:18d7280dbd45ee54a4a37ea5aa82948ba52ceaa79f92c4e745d76485400b4432`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:9d072cf07696d0d67c73d4d4cd51c68dc9600f770a66ba7e759473ac65826b12`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cc2323dfa3cde59f1d5ca969fd1b0ad8f280dcc99b48ad9ade6aacc58d971fc3`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:f2e34e73d5c81a97dc67dd7c1daa0dfc2fb9f706eac27fa42e77cccf13b3989e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4ac6aee28d08db4ef8f15f4b44dcbbb4a6fb3505abc6cce3150a8a8c5f7bf2a`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 802.9 MB (802875966 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b27489458ceedabd8ce4be49fb802103cf8528c0a70e4b8bc7091189cb45f53`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
+	-	`sha256:540c3e2b201a3e617bd0b7bdaa17b0cef2089df9b34fc21c056db6cc6172a03d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87f555a510aecfd9d0b9820756466c9434ccfb478b8847afc1547556dd1dde56`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df8aea1aed1c19d0e022a03cb0514b235ed83c0af8fa7460b9c40ebd1bdcf49`  
-		Last Modified: Tue, 08 Dec 2026 22:21:27 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8.0.40` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0.40` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:2fb8066169fefa6094a7c3d1c9a31ebb5563b6dbfac1cbdeb42e2ae13871842e
+$ docker pull mongo@sha256:a8033700c77d379175399a1a76b9db2a5eb3b6e383cb7c37cf405762a4976573
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 GB (3064156906 bytes)**  
+-	Total Size: **3.1 GB (3064236889 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f878d472e2890962544433c0d9fff8894d3dca50aad8a023f43a9b6df16cb68`
+-	Image ID: `sha256:4b35d543bd6b1ac9213815edb995958b6b50f4840a1d2e51637457a084adc7f1`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:24:40 GMT
+# Fri, 11 Dec 2026 00:59:12 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:26:21 GMT
+# Fri, 11 Dec 2026 01:00:38 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:22 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -6690,243 +6690,243 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87b448c58dca844fea8df3af4c3cc0db9a2fdb4f925167c6c5daa0283242ddfa`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
+	-	`sha256:2113cad5f8960dd854b3e4422b9858e9025366f40e720932a4ea54232877e4c4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e6debb1da0650d775ff1d08cbbdb98eab1eca520f8134cf3a7e6d96e8849f4c1`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec6fa137c127bcd3a5803231c5725280e726034854cac44a5eea43d9e78dee3d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
 		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20df61313cb8ac994521b62ae0f3cb55f499b3376f532bba5cec27ff11dd5a67`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:fce1b9ee877652d4d9053601ebf90cc73ad78ffe422dababf53696f293d93f6b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:56 GMT  
+		Size: 802.9 MB (802864895 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cea691831dd5da80886c1d4877ab461cb7fba8eee24a3ba6bba405a20506c3bb`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:988a34eae780d83092c689b01054476b64018ed4491055ece7906072f8b2b7d9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4d44816459b1545d08b63d613f8d31cc5edeb448f8ca24616bbee148a9dea7e`  
-		Last Modified: Tue, 08 Dec 2026 22:27:41 GMT  
-		Size: 802.9 MB (802869696 bytes)  
+	-	`sha256:1e325e79a6feab879bced5be51807e14998e7a00dcfd51a4e532569d96b799e5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:81a5de4c1580be296507b1f90d367043799f2634fd1d676ca17a1e3970b986d6`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1327 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:14a68b9644ecdd1f270289e9d12dbf06c336cd4a24e3e7f06a4a8f03624ed9e4`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1314 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b700c13586e8253b2b9d8eb9bc229e1ecc5fa51b03d92fd6d97148a139331778`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:92ba17237c210337739cc9923cbd6bf63c68feba100ef1d589e3f5a76ccbfdbd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0.40-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:8203080eb3a66784ad103c10ff0912b9cfa2e3c813423913acf5f10d21ea7b3e
+$ docker pull mongo@sha256:f570ad1dba2cb9dfe6a810c9c2d4c96ef5d2872d8b76a9892d870f7deecbc57c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.0.40-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0.40-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:debc219ee74c2be5687330680f6ce5edccbc7e37ba3d5f7715cf7ca992ef42d0
+$ docker pull mongo@sha256:1cc59dfcd79ac0e94dc51fa48f8100048cb43ef3ef9b6546e0971670f76790f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **928.9 MB (928932956 bytes)**  
+-	Total Size: **928.9 MB (928919588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5a9b7c91bff8d8daf1f9c869b8180c012880878efda84b13be97129cf7590b94`
+-	Image ID: `sha256:1a9560f41585ff498a3874956017a8449d23522f6f66521c64253f57e1132cba`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:01 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:32 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:02 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:09 GMT
+# Fri, 11 Dec 2026 01:34:34 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:09 GMT
+# Fri, 11 Dec 2026 01:34:35 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:10 GMT
+# Fri, 11 Dec 2026 01:34:36 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:10 GMT
+# Fri, 11 Dec 2026 01:34:37 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 23:17:50 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 COPY dir:4180dbfb2c06b9e32c2da5b0c532a9fd0ca5b15164a4b73a81d1ad5146734050 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:20 GMT
+# Fri, 11 Dec 2026 01:35:46 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:20 GMT
+# Fri, 11 Dec 2026 01:35:46 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:21 GMT
+# Fri, 11 Dec 2026 01:35:47 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:21 GMT
+# Fri, 11 Dec 2026 01:35:47 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6dbdb51cde6cd535ed2b2eb3d5bdbd0b74cf83fa9b3042ec2dd6d8537b11ae4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:29 GMT  
-		Size: 1.1 KB (1081 bytes)  
+	-	`sha256:92da2af8960e394241b614bc9b2db6a7e9642c7d0fd0a05d292639e4d36bbed7`  
+		Last Modified: Fri, 11 Dec 2026 01:35:55 GMT  
+		Size: 1.1 KB (1078 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ef9b2c6823764f7e0f4a39f6ff64ae62bb808af1c40be65d42bcc4543b7c456d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:29 GMT  
-		Size: 1.0 KB (1037 bytes)  
+	-	`sha256:43e064b9dd05fa990d01682465b9f0a7a0b1c44c650f62331afb1116d2c20161`  
+		Last Modified: Fri, 11 Dec 2026 01:35:55 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a4f17eef411d50286fbb1909b4b40fb656b4b1b708b296ececb9ea72a71d953a`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 93.6 KB (93621 bytes)  
+	-	`sha256:bca6d281fad3b7e22c23f3f419f8574e235257e9de6577f8dda37cb4953fb586`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 77.5 KB (77493 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d38806f5ccd9faed627bd7a22a371866978c7661260c0bfb6f95a007e4d43d9`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 1.1 KB (1084 bytes)  
+	-	`sha256:c717822722b0a6f620899b2242ea41022e874f20695d8df12ea6d0db9cdad118`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d5e19f9118b9f77bc2e7efc5c07db150ed0cdb3b173792c3368b6b0dd517a77e`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
+	-	`sha256:9f2266a3d2a31c4a72f844f3824e6490f370e45a5ff436f08d40f0645bfebb53`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
 		Size: 275.2 KB (275213 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:948f0f399342a133a2cedef84a00c0b27514ff6133c729c63e870548f598d693`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 1.1 KB (1076 bytes)  
+	-	`sha256:6d1c4b0475eee853804af931f18a5c20408e48459930b9625cc36e8812a65cad`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:881ac2c54f423276d4970609e0b0f35a8fa3cada08024e9d2543bf97c0690678`  
-		Last Modified: Tue, 08 Dec 2026 23:19:28 GMT  
-		Size: 801.8 MB (801814958 bytes)  
+	-	`sha256:ee4d4dd386c262605b86386f926db326060d2b21349fa5c007e77b5db9b7814d`  
+		Last Modified: Fri, 11 Dec 2026 01:37:02 GMT  
+		Size: 801.8 MB (801814871 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e109e80e48b57d82703bf7d4627b9ed2cc7918c0c55bc67260fae3dd6fa2125e`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 85.3 KB (85332 bytes)  
+	-	`sha256:44c1625934560040da549563ed3898b7a64aa98c91db48fcab4814619abbb8a1`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 89.5 KB (89475 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:976b95af0cc2a42801717a813271532baf374783a0eb47be443f2a6b8004fa31`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.1 KB (1081 bytes)  
+	-	`sha256:be8f6c46f198e64808b3cedc9e673272d9594f0f7b4092e654679be2899dec1a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68ef13f36de9d47bb5c7f28071359eee481bc04635bc010d218ed31f6fc36e0c`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.1 KB (1067 bytes)  
+	-	`sha256:946b18607671b6e651db699e9df8c9c43a108891c9666202fca4beea0c80eb84`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0093f0aed7db3c2929ff13e5419b58dd3b10ed63444e2b27255a4e80747eb2d7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.0 KB (1043 bytes)  
+	-	`sha256:9c716897025c3372afb5276e82b9837c470fb06ca2de904e6c76e8216736a24f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1086 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0.40-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:8203080eb3a66784ad103c10ff0912b9cfa2e3c813423913acf5f10d21ea7b3e
+$ docker pull mongo@sha256:f570ad1dba2cb9dfe6a810c9c2d4c96ef5d2872d8b76a9892d870f7deecbc57c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.0.40-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0.40-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:debc219ee74c2be5687330680f6ce5edccbc7e37ba3d5f7715cf7ca992ef42d0
+$ docker pull mongo@sha256:1cc59dfcd79ac0e94dc51fa48f8100048cb43ef3ef9b6546e0971670f76790f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **928.9 MB (928932956 bytes)**  
+-	Total Size: **928.9 MB (928919588 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5a9b7c91bff8d8daf1f9c869b8180c012880878efda84b13be97129cf7590b94`
+-	Image ID: `sha256:1a9560f41585ff498a3874956017a8449d23522f6f66521c64253f57e1132cba`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:01 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:32 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:02 GMT
+# Fri, 11 Dec 2026 01:34:32 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:09 GMT
+# Fri, 11 Dec 2026 01:34:34 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:09 GMT
+# Fri, 11 Dec 2026 01:34:35 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:10 GMT
+# Fri, 11 Dec 2026 01:34:36 GMT
 COPY multi:540d6dd70b1e7484f1958dc08b337aeb56cf8a92fe38be4c279dd406990d6935 in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:10 GMT
+# Fri, 11 Dec 2026 01:34:37 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 23:17:50 GMT
+# Fri, 11 Dec 2026 01:35:20 GMT
 COPY dir:4180dbfb2c06b9e32c2da5b0c532a9fd0ca5b15164a4b73a81d1ad5146734050 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:20 GMT
+# Fri, 11 Dec 2026 01:35:46 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:20 GMT
+# Fri, 11 Dec 2026 01:35:46 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:21 GMT
+# Fri, 11 Dec 2026 01:35:47 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:21 GMT
+# Fri, 11 Dec 2026 01:35:47 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6dbdb51cde6cd535ed2b2eb3d5bdbd0b74cf83fa9b3042ec2dd6d8537b11ae4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:29 GMT  
-		Size: 1.1 KB (1081 bytes)  
+	-	`sha256:92da2af8960e394241b614bc9b2db6a7e9642c7d0fd0a05d292639e4d36bbed7`  
+		Last Modified: Fri, 11 Dec 2026 01:35:55 GMT  
+		Size: 1.1 KB (1078 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ef9b2c6823764f7e0f4a39f6ff64ae62bb808af1c40be65d42bcc4543b7c456d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:29 GMT  
-		Size: 1.0 KB (1037 bytes)  
+	-	`sha256:43e064b9dd05fa990d01682465b9f0a7a0b1c44c650f62331afb1116d2c20161`  
+		Last Modified: Fri, 11 Dec 2026 01:35:55 GMT  
+		Size: 1.1 KB (1071 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a4f17eef411d50286fbb1909b4b40fb656b4b1b708b296ececb9ea72a71d953a`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 93.6 KB (93621 bytes)  
+	-	`sha256:bca6d281fad3b7e22c23f3f419f8574e235257e9de6577f8dda37cb4953fb586`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 77.5 KB (77493 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d38806f5ccd9faed627bd7a22a371866978c7661260c0bfb6f95a007e4d43d9`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 1.1 KB (1084 bytes)  
+	-	`sha256:c717822722b0a6f620899b2242ea41022e874f20695d8df12ea6d0db9cdad118`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d5e19f9118b9f77bc2e7efc5c07db150ed0cdb3b173792c3368b6b0dd517a77e`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
+	-	`sha256:9f2266a3d2a31c4a72f844f3824e6490f370e45a5ff436f08d40f0645bfebb53`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
 		Size: 275.2 KB (275213 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:948f0f399342a133a2cedef84a00c0b27514ff6133c729c63e870548f598d693`  
-		Last Modified: Tue, 08 Dec 2026 23:18:27 GMT  
-		Size: 1.1 KB (1076 bytes)  
+	-	`sha256:6d1c4b0475eee853804af931f18a5c20408e48459930b9625cc36e8812a65cad`  
+		Last Modified: Fri, 11 Dec 2026 01:35:53 GMT  
+		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:881ac2c54f423276d4970609e0b0f35a8fa3cada08024e9d2543bf97c0690678`  
-		Last Modified: Tue, 08 Dec 2026 23:19:28 GMT  
-		Size: 801.8 MB (801814958 bytes)  
+	-	`sha256:ee4d4dd386c262605b86386f926db326060d2b21349fa5c007e77b5db9b7814d`  
+		Last Modified: Fri, 11 Dec 2026 01:37:02 GMT  
+		Size: 801.8 MB (801814871 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e109e80e48b57d82703bf7d4627b9ed2cc7918c0c55bc67260fae3dd6fa2125e`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 85.3 KB (85332 bytes)  
+	-	`sha256:44c1625934560040da549563ed3898b7a64aa98c91db48fcab4814619abbb8a1`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 89.5 KB (89475 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:976b95af0cc2a42801717a813271532baf374783a0eb47be443f2a6b8004fa31`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.1 KB (1081 bytes)  
+	-	`sha256:be8f6c46f198e64808b3cedc9e673272d9594f0f7b4092e654679be2899dec1a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68ef13f36de9d47bb5c7f28071359eee481bc04635bc010d218ed31f6fc36e0c`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.1 KB (1067 bytes)  
+	-	`sha256:946b18607671b6e651db699e9df8c9c43a108891c9666202fca4beea0c80eb84`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1077 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0093f0aed7db3c2929ff13e5419b58dd3b10ed63444e2b27255a4e80747eb2d7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:25 GMT  
-		Size: 1.0 KB (1043 bytes)  
+	-	`sha256:9c716897025c3372afb5276e82b9837c470fb06ca2de904e6c76e8216736a24f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:52 GMT  
+		Size: 1.1 KB (1086 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0.40-noble`
@@ -7201,48 +7201,48 @@ $ docker pull mongo@sha256:2473b764dd7ce2c391d0a484a08144fdf4903634d3fa1557e5582
 ## `mongo:8.0.40-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:40b6ba4806105b1ebb6409e891406fa356e17543448212c6cf55c7a4aedafdcd
+$ docker pull mongo@sha256:386efc0a10023e49302d0fc81ec9b8a5d42340dced2663e8adba0fad1774e73c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.0.40-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:8.0.40-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:667130f9a0ab5ebdb41fd0e3fb2e08a83b4b31ab3a8e2d5de6e9fb8eaa7569d4
+$ docker pull mongo@sha256:495bd66b49282398a1bfb63bc6b6c23bd85b8a6a47ac2b665fc3b1fce3e55d8b
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3220441402 bytes)**  
+-	Total Size: **3.2 GB (3220747610 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da109e3d4e2fbffaab5196f6c9feba9c455ed21524e44ac8d29f0a946a1ec456`
+-	Image ID: `sha256:914475966df343dd83284c419b913d3c7ac98d906e70abe2c8a0234d9f71403c`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:23 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:19:25 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:21 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -7251,77 +7251,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bf1b767c82e95d9d2430b5d1f6cf5e775df19d62fd085987ba681148ab00b24`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6bf9c89b4ce78550e14d7b19701574f22f40dc166ff4d7370590543cfc75f4ae`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:01a1221a945b5f42f8974e5a6aef328d02f3f9573a66d4fe0fba4214e3338d0c`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1306 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8985aee8c576441392e5e4c986cf8439dfffc99672bd8aecd07ad3541fb82e89`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3621218eeeae984402f8b20caaacf148d63b988ccc8776b91d02d2bb36ea0f32`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:413c4e266c8000f2244e9370585686973735ca3d785d4b22beeebb463b1b17c4`  
+		Last Modified: Fri, 11 Dec 2026 00:48:31 GMT  
+		Size: 802.9 MB (802869394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:18d7280dbd45ee54a4a37ea5aa82948ba52ceaa79f92c4e745d76485400b4432`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:9d072cf07696d0d67c73d4d4cd51c68dc9600f770a66ba7e759473ac65826b12`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cc2323dfa3cde59f1d5ca969fd1b0ad8f280dcc99b48ad9ade6aacc58d971fc3`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:f2e34e73d5c81a97dc67dd7c1daa0dfc2fb9f706eac27fa42e77cccf13b3989e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4ac6aee28d08db4ef8f15f4b44dcbbb4a6fb3505abc6cce3150a8a8c5f7bf2a`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 802.9 MB (802875966 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b27489458ceedabd8ce4be49fb802103cf8528c0a70e4b8bc7091189cb45f53`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
+	-	`sha256:540c3e2b201a3e617bd0b7bdaa17b0cef2089df9b34fc21c056db6cc6172a03d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87f555a510aecfd9d0b9820756466c9434ccfb478b8847afc1547556dd1dde56`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df8aea1aed1c19d0e022a03cb0514b235ed83c0af8fa7460b9c40ebd1bdcf49`  
-		Last Modified: Tue, 08 Dec 2026 22:21:27 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8.0.40-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0.40-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:2fb8066169fefa6094a7c3d1c9a31ebb5563b6dbfac1cbdeb42e2ae13871842e
+$ docker pull mongo@sha256:a8033700c77d379175399a1a76b9db2a5eb3b6e383cb7c37cf405762a4976573
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 GB (3064156906 bytes)**  
+-	Total Size: **3.1 GB (3064236889 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f878d472e2890962544433c0d9fff8894d3dca50aad8a023f43a9b6df16cb68`
+-	Image ID: `sha256:4b35d543bd6b1ac9213815edb995958b6b50f4840a1d2e51637457a084adc7f1`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:24:40 GMT
+# Fri, 11 Dec 2026 00:59:12 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:26:21 GMT
+# Fri, 11 Dec 2026 01:00:38 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:22 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -7330,87 +7330,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87b448c58dca844fea8df3af4c3cc0db9a2fdb4f925167c6c5daa0283242ddfa`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
+	-	`sha256:2113cad5f8960dd854b3e4422b9858e9025366f40e720932a4ea54232877e4c4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e6debb1da0650d775ff1d08cbbdb98eab1eca520f8134cf3a7e6d96e8849f4c1`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec6fa137c127bcd3a5803231c5725280e726034854cac44a5eea43d9e78dee3d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
 		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20df61313cb8ac994521b62ae0f3cb55f499b3376f532bba5cec27ff11dd5a67`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:fce1b9ee877652d4d9053601ebf90cc73ad78ffe422dababf53696f293d93f6b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:56 GMT  
+		Size: 802.9 MB (802864895 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cea691831dd5da80886c1d4877ab461cb7fba8eee24a3ba6bba405a20506c3bb`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:988a34eae780d83092c689b01054476b64018ed4491055ece7906072f8b2b7d9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4d44816459b1545d08b63d613f8d31cc5edeb448f8ca24616bbee148a9dea7e`  
-		Last Modified: Tue, 08 Dec 2026 22:27:41 GMT  
-		Size: 802.9 MB (802869696 bytes)  
+	-	`sha256:1e325e79a6feab879bced5be51807e14998e7a00dcfd51a4e532569d96b799e5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:81a5de4c1580be296507b1f90d367043799f2634fd1d676ca17a1e3970b986d6`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1327 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:14a68b9644ecdd1f270289e9d12dbf06c336cd4a24e3e7f06a4a8f03624ed9e4`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1314 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b700c13586e8253b2b9d8eb9bc229e1ecc5fa51b03d92fd6d97148a139331778`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:92ba17237c210337739cc9923cbd6bf63c68feba100ef1d589e3f5a76ccbfdbd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0.40-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:d9e316a49f0ceef658df3decc8ce66ef5c4132ba5822b7cdad8d556b66d92fe6
+$ docker pull mongo@sha256:fc82d1458053276f9d253d145c6a5a2ec719f3860a7376d1f27b90313bba49f3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.0.40-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8.0.40-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:2fb8066169fefa6094a7c3d1c9a31ebb5563b6dbfac1cbdeb42e2ae13871842e
+$ docker pull mongo@sha256:a8033700c77d379175399a1a76b9db2a5eb3b6e383cb7c37cf405762a4976573
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 GB (3064156906 bytes)**  
+-	Total Size: **3.1 GB (3064236889 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f878d472e2890962544433c0d9fff8894d3dca50aad8a023f43a9b6df16cb68`
+-	Image ID: `sha256:4b35d543bd6b1ac9213815edb995958b6b50f4840a1d2e51637457a084adc7f1`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:24:39 GMT
+# Fri, 11 Dec 2026 00:59:11 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:24:40 GMT
+# Fri, 11 Dec 2026 00:59:12 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:26:21 GMT
+# Fri, 11 Dec 2026 01:00:38 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:22 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:23 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -7419,87 +7419,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87b448c58dca844fea8df3af4c3cc0db9a2fdb4f925167c6c5daa0283242ddfa`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
+	-	`sha256:2113cad5f8960dd854b3e4422b9858e9025366f40e720932a4ea54232877e4c4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1315 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e6debb1da0650d775ff1d08cbbdb98eab1eca520f8134cf3a7e6d96e8849f4c1`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec6fa137c127bcd3a5803231c5725280e726034854cac44a5eea43d9e78dee3d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
 		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20df61313cb8ac994521b62ae0f3cb55f499b3376f532bba5cec27ff11dd5a67`  
-		Last Modified: Tue, 08 Dec 2026 22:26:36 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:fce1b9ee877652d4d9053601ebf90cc73ad78ffe422dababf53696f293d93f6b`  
+		Last Modified: Fri, 11 Dec 2026 01:01:56 GMT  
+		Size: 802.9 MB (802864895 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cea691831dd5da80886c1d4877ab461cb7fba8eee24a3ba6bba405a20506c3bb`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:988a34eae780d83092c689b01054476b64018ed4491055ece7906072f8b2b7d9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4d44816459b1545d08b63d613f8d31cc5edeb448f8ca24616bbee148a9dea7e`  
-		Last Modified: Tue, 08 Dec 2026 22:27:41 GMT  
-		Size: 802.9 MB (802869696 bytes)  
+	-	`sha256:1e325e79a6feab879bced5be51807e14998e7a00dcfd51a4e532569d96b799e5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:81a5de4c1580be296507b1f90d367043799f2634fd1d676ca17a1e3970b986d6`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1327 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:14a68b9644ecdd1f270289e9d12dbf06c336cd4a24e3e7f06a4a8f03624ed9e4`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1314 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b700c13586e8253b2b9d8eb9bc229e1ecc5fa51b03d92fd6d97148a139331778`  
-		Last Modified: Tue, 08 Dec 2026 22:26:34 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:92ba17237c210337739cc9923cbd6bf63c68feba100ef1d589e3f5a76ccbfdbd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:53 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.0.40-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:6d48be240da00b83d4dd2e0b62485ab40338a73324f5b4081fac7c76a85de905
+$ docker pull mongo@sha256:536291e764099d3a96098bbf716022dcd4c5e0daa937202334b41f2a054901ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:8.0.40-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:8.0.40-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:667130f9a0ab5ebdb41fd0e3fb2e08a83b4b31ab3a8e2d5de6e9fb8eaa7569d4
+$ docker pull mongo@sha256:495bd66b49282398a1bfb63bc6b6c23bd85b8a6a47ac2b665fc3b1fce3e55d8b
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3220441402 bytes)**  
+-	Total Size: **3.2 GB (3220747610 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da109e3d4e2fbffaab5196f6c9feba9c455ed21524e44ac8d29f0a946a1ec456`
+-	Image ID: `sha256:914475966df343dd83284c419b913d3c7ac98d906e70abe2c8a0234d9f71403c`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:23 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_VERSION=8.0.40
-# Tue, 08 Dec 2026 22:19:24 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.40-signed.msi
-# Tue, 08 Dec 2026 22:19:25 GMT
+# Fri, 11 Dec 2026 00:45:20 GMT
 ENV MONGO_DOWNLOAD_SHA256=0c6ce2da319506974b2615b44cbfed745ee317b4041a41c69d82beabab393c29
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:21 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:22 GMT
+# Fri, 11 Dec 2026 00:47:20 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -7508,47 +7508,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bf1b767c82e95d9d2430b5d1f6cf5e775df19d62fd085987ba681148ab00b24`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6bf9c89b4ce78550e14d7b19701574f22f40dc166ff4d7370590543cfc75f4ae`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:01a1221a945b5f42f8974e5a6aef328d02f3f9573a66d4fe0fba4214e3338d0c`  
+		Last Modified: Fri, 11 Dec 2026 00:47:31 GMT  
+		Size: 1.3 KB (1306 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8985aee8c576441392e5e4c986cf8439dfffc99672bd8aecd07ad3541fb82e89`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3621218eeeae984402f8b20caaacf148d63b988ccc8776b91d02d2bb36ea0f32`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:413c4e266c8000f2244e9370585686973735ca3d785d4b22beeebb463b1b17c4`  
+		Last Modified: Fri, 11 Dec 2026 00:48:31 GMT  
+		Size: 802.9 MB (802869394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:18d7280dbd45ee54a4a37ea5aa82948ba52ceaa79f92c4e745d76485400b4432`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:9d072cf07696d0d67c73d4d4cd51c68dc9600f770a66ba7e759473ac65826b12`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cc2323dfa3cde59f1d5ca969fd1b0ad8f280dcc99b48ad9ade6aacc58d971fc3`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:f2e34e73d5c81a97dc67dd7c1daa0dfc2fb9f706eac27fa42e77cccf13b3989e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4ac6aee28d08db4ef8f15f4b44dcbbb4a6fb3505abc6cce3150a8a8c5f7bf2a`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 802.9 MB (802875966 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b27489458ceedabd8ce4be49fb802103cf8528c0a70e4b8bc7091189cb45f53`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
+	-	`sha256:540c3e2b201a3e617bd0b7bdaa17b0cef2089df9b34fc21c056db6cc6172a03d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:29 GMT  
 		Size: 1.3 KB (1283 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:87f555a510aecfd9d0b9820756466c9434ccfb478b8847afc1547556dd1dde56`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df8aea1aed1c19d0e022a03cb0514b235ed83c0af8fa7460b9c40ebd1bdcf49`  
-		Last Modified: Tue, 08 Dec 2026 22:21:27 GMT  
-		Size: 1.3 KB (1259 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3`
 
 ```console
-$ docker pull mongo@sha256:19ff07e5287e53fda5f44b72880109fda006d97f3120f512b10af9ccbf6c2b77
+$ docker pull mongo@sha256:cfdf8c0faa29e1c50bc05925ce0851a5f358c43fe0ae352f605e6c17b1969b7b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7557,8 +7557,8 @@ $ docker pull mongo@sha256:19ff07e5287e53fda5f44b72880109fda006d97f3120f512b10af
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:8.3` - linux; amd64
 
@@ -7816,40 +7816,40 @@ $ docker pull mongo@sha256:bdd64bc3b5f298f15a7477bba321ee3b0fe5a078e82d7418cf128
 		Size: 28.4 KB (28354 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:8.3` - windows version 10.0.26100.34029; amd64
+### `mongo:8.3` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:26f6e9a64ba9b53f505adabcf1b06ced0334e166a5eef9bb73b4c85dd88fc3b6
+$ docker pull mongo@sha256:1ddd5b32ff51305c96bba38cc7d53a28cd55931e73e733155df787e6065f991f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3342276224 bytes)**  
+-	Total Size: **3.3 GB (3342605400 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dbd488557f1b9af85ab2cdac1b2a87f180416cdbe6c5b4f20037f3d984cd964`
+-	Image ID: `sha256:1796a0d2813c450b358ce4d396cbc0ef7394b48af9a4b2d30390d13dbff25718`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:19:18 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:21:15 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:17 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -7858,77 +7858,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b233d6125c58568f8544c8baccb90c3868f1d2c4a2aef320c824644099c6c727`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c4aaf97de06dce30b8f4cc3da649132c6d73a77361fa8e701e5f475dc6a0b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:d503fb5e8400ab899caf0714da3b231dc961881063e7cd759d59e51a79cc512d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08a75a5b4f588afc9a14c888562cd44de06042b6f9e73a63069c67a597240a84`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:18403a7f774579cbbad524113cc2259e1c5a7e75dd781daa83f9fcb74aabf782`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e888193a26cc90abd08b5dab200257d0a8881b52768a4c0049b4099d7739416e`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9b03d22f83c0e605f010783e40e7860c6346631a6a033f98c6a47875302dc755`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c3e8821de149815ba84481ce725dc9f1af12ca7e9196a59017d6ca789872314`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 924.7 MB (924710789 bytes)  
+	-	`sha256:519829ee8b00361a8875b6056ef3e47ea5e2f664ffa8805e03cdeee23b9313b8`  
+		Last Modified: Fri, 11 Dec 2026 00:48:32 GMT  
+		Size: 924.7 MB (924727225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f8d0c498a35d9b94fc44e47fbd00acd53f6a630b9b6df6be7273226eb6383c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:4d0ca2943388d6f8ec163a295dea04fb828e2209d1f96aea3c2caaab31d6b864`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1a4a202dcd46210569ea5df4b828288655dc167e0845f4c0c9960d01ed6db52`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:1d3904b2851d0614ca72d97b2c86a69141ab868bab3b06cf14c5141124800ce9`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2a71dc026d352243af1c873ac0e80081d68338442a8c67a8913b018523ae2518`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:f3a4964e774c1aad87be9976f9e810bb7c724c0a25a78e8a9e207b37696c7fe3`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8.3` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:614a26bcf571f2081f324525c1a99ab71f05283338b9a3a11fd3bb9b4aa51cc9
+$ docker pull mongo@sha256:76a925a5f8960a31b2e8097f4ae96a52df1b6feade7fe0c2f0c7df32cef344ca
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3185982285 bytes)**  
+-	Total Size: **3.2 GB (3186067981 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc8f0bdad8d5a1e99303ef2150a37eaf2fb5ac4c75033ab34207831dac47a1ac`
+-	Image ID: `sha256:a2d697b38a5b5b4332699c6f0bdb0d6611ca9637031747694714421d1baec2ea`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:47 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:24:37 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:21 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:23 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:25 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:26 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -7937,243 +7937,243 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a3d150e82851e20f7c5d96ae2c86f32c95c1b17711c0829856f3e97d9c1ac87`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:657f8b4b71d84d4311a7102ab5ed3b573473fc88e14452824220350d18da48f4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1711567f58fb0fb377716058f47661e14993f2bd30558e1fba2dfe7b73a8c37c`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1320 bytes)  
+	-	`sha256:4c0ab0b7945d96241d9c5bf92da1bf2e23aaeefe5e48ba376ca0d77b521727c2`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ec4dfc6a5b5a734551d369c6ddcb758a6f9ed3c6e80c6582056a0bb9a4ccf98`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:b2bd4b8ff50161521121b1e9c923986cc53c2d21366f816a77952975c9d8ec1f`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b861e69bfc40e627f0b9473f259c894db7b5b81408801b9cf7abf75d9251233d`  
-		Last Modified: Tue, 08 Dec 2026 22:27:37 GMT  
-		Size: 924.7 MB (924695026 bytes)  
+	-	`sha256:ac0a9f87e39cdf6a1af019ea0b36a103943fa600e8b330eee32d1b0da1fe2dcf`  
+		Last Modified: Fri, 11 Dec 2026 01:01:38 GMT  
+		Size: 924.7 MB (924695905 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:575cf300f8be7801c5da9d899e37ea8d5c9e3b06631af5507dbf5caa8d798279`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:705c62506a163ae3ad3113d0495804bc59b380a68fb1ee8eae4d6e60c0222960`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ce1358cd01e6bba57ddd98db8795c2df7cbe062e8d6adb7c968b640c5c169dd7`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:b1e3816589116affc1a373bc92e78b06481bc176ef2f85a4993fd6f286824d8b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3588b1a075ab14794fb87e61258554e86ef65685513132df6a25163ff8d81684`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:e06edea81dab0c5bb6c876f1872ee8dac25123ce3e81507c11475f339af9d2fd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:a645ebd7cfd64d0db6e82e629726eaf9c2fe12ecf4372a1264129676006a1a45
+$ docker pull mongo@sha256:849769b604bd021d8bc85f4acc50512028c229a7ae5fa927b676286f095dfb01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.3-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:9811cf94654629f698198578ec4635ebf417cb6a552952f4bdcf5abc881e343c
+$ docker pull mongo@sha256:4ade1687459509d5dc3ef6cb2753ee6610c869cfae4d3ffb7365b48aea515fb9
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1050681028 bytes)**  
+-	Total Size: **1.1 GB (1050682231 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a94c65870b6751486e01bd99e5e0bfcd8be31f604b8fe911d48f3364e3c6a0a`
+-	Image ID: `sha256:90bedc3e6992879ebdb70c8c5991768b3644c6cfb448c80c18678ef6708a248e`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:24 GMT
+# Fri, 11 Dec 2026 01:34:09 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:15 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:17 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 23:18:12 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:08d9cbe6baeb1a2287ffbaa2305dec461a70794da4e6239fc802cf6ab2ba9677 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:39 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:41 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:eebfdd2e7012eaa28e47912d640d7fc25514c868e208eae4b9af9c91d836397d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:56 GMT  
-		Size: 1.0 KB (1041 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6ff783ba71894327040b8052c8ccbb40f72a44be63f67a2a9d6ebdfb857b684`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d316a1b1696994dc555eb3b73ac591cad125af2effcec49292a6e7481565f8a8`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 76.8 KB (76825 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c1cf0d1a712d5876fb616f888e447dfbac9448320d1c9ad504ff0e8e9ba6746`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5291be1bb74ad3026a83c7eaec3c28231ee962efc9cf473d299369fec6fa6abb`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 300.4 KB (300387 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fa5761f6199d2fea28d213e5692cdf664c4be06459998897347021b0ec6fbe3f`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.0 KB (1043 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c81e9f826ac1fb6bd61dfabe94767010303cd450cee0fd684b8e262c0662a488`  
-		Last Modified: Tue, 08 Dec 2026 23:20:01 GMT  
-		Size: 923.6 MB (923553781 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6a86472a092fb58212ab66adca069046e53b6e826b240a7822b159a7e871d89`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 86.3 KB (86256 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5356865da800306db6868530610d55e253fb63ee376f00d7b070ce0cba6c093`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
+	-	`sha256:115cec26bc5b1757338f2e58bad9de71c17bfd1fb4cc6ccecf28f8a491df3e8f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:47 GMT  
 		Size: 1.1 KB (1081 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0359f0a5930778acd3f2ca448c8704e3fe0f234ac1cc9b910a62fdc9aaa402e1`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.1 KB (1072 bytes)  
+	-	`sha256:552a328405f6da341bf4a178e4cf24f51201f1922f2c8f4ca11e3bd14ea8c1ef`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:017af305d9f6619365b1b877a70ae2c9de9e299ee662a906f73cf2280c6cabc4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.0 KB (1041 bytes)  
+	-	`sha256:64401444c918d87e27791ce563e19c51b75ab80e725d23e2175dd26f79644a56`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 78.8 KB (78827 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a0a899c0522571f4823e2adbf9e4a9ecd0ef4ef58339756134c3a03f54aeb85a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ccd475be304f9b4f47572b2930a698af70365cca4464bad5a3b6687b0fb21ab4`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 300.4 KB (300395 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:96118cc9dbdc9525c78df0dbdbcd353fd82f79089422763995e51d386affe3e9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a01667efac4cbfbb02b71388a2079760eccce496b93cfa3ec881ff4e762344e`  
+		Last Modified: Fri, 11 Dec 2026 01:36:54 GMT  
+		Size: 923.6 MB (923553794 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fd147bd373ee16573dfe0193d878024e81af786ee56dcd052dade3e2206f4513`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.7 KB (86738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6e164f5b51bcebea05973650c8f40104e0f0e50d0308f4cec52e3c9f644ba10`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0fa96e6b057cb2aa00986bb4add458aeae0b54a5c7b2c19b03586a69f5df1c94`  
+		Last Modified: Fri, 11 Dec 2026 01:35:44 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c6bb5cc85d2a096f362c195e50f4d3e15f97204f0bb5f5011fbe392af6098bc9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:a645ebd7cfd64d0db6e82e629726eaf9c2fe12ecf4372a1264129676006a1a45
+$ docker pull mongo@sha256:849769b604bd021d8bc85f4acc50512028c229a7ae5fa927b676286f095dfb01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.3-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:9811cf94654629f698198578ec4635ebf417cb6a552952f4bdcf5abc881e343c
+$ docker pull mongo@sha256:4ade1687459509d5dc3ef6cb2753ee6610c869cfae4d3ffb7365b48aea515fb9
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1050681028 bytes)**  
+-	Total Size: **1.1 GB (1050682231 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a94c65870b6751486e01bd99e5e0bfcd8be31f604b8fe911d48f3364e3c6a0a`
+-	Image ID: `sha256:90bedc3e6992879ebdb70c8c5991768b3644c6cfb448c80c18678ef6708a248e`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:24 GMT
+# Fri, 11 Dec 2026 01:34:09 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:15 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:17 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 23:18:12 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:08d9cbe6baeb1a2287ffbaa2305dec461a70794da4e6239fc802cf6ab2ba9677 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:39 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:41 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:eebfdd2e7012eaa28e47912d640d7fc25514c868e208eae4b9af9c91d836397d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:56 GMT  
-		Size: 1.0 KB (1041 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6ff783ba71894327040b8052c8ccbb40f72a44be63f67a2a9d6ebdfb857b684`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d316a1b1696994dc555eb3b73ac591cad125af2effcec49292a6e7481565f8a8`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 76.8 KB (76825 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c1cf0d1a712d5876fb616f888e447dfbac9448320d1c9ad504ff0e8e9ba6746`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5291be1bb74ad3026a83c7eaec3c28231ee962efc9cf473d299369fec6fa6abb`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 300.4 KB (300387 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fa5761f6199d2fea28d213e5692cdf664c4be06459998897347021b0ec6fbe3f`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.0 KB (1043 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c81e9f826ac1fb6bd61dfabe94767010303cd450cee0fd684b8e262c0662a488`  
-		Last Modified: Tue, 08 Dec 2026 23:20:01 GMT  
-		Size: 923.6 MB (923553781 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6a86472a092fb58212ab66adca069046e53b6e826b240a7822b159a7e871d89`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 86.3 KB (86256 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5356865da800306db6868530610d55e253fb63ee376f00d7b070ce0cba6c093`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
+	-	`sha256:115cec26bc5b1757338f2e58bad9de71c17bfd1fb4cc6ccecf28f8a491df3e8f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:47 GMT  
 		Size: 1.1 KB (1081 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0359f0a5930778acd3f2ca448c8704e3fe0f234ac1cc9b910a62fdc9aaa402e1`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.1 KB (1072 bytes)  
+	-	`sha256:552a328405f6da341bf4a178e4cf24f51201f1922f2c8f4ca11e3bd14ea8c1ef`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:017af305d9f6619365b1b877a70ae2c9de9e299ee662a906f73cf2280c6cabc4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.0 KB (1041 bytes)  
+	-	`sha256:64401444c918d87e27791ce563e19c51b75ab80e725d23e2175dd26f79644a56`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 78.8 KB (78827 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a0a899c0522571f4823e2adbf9e4a9ecd0ef4ef58339756134c3a03f54aeb85a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ccd475be304f9b4f47572b2930a698af70365cca4464bad5a3b6687b0fb21ab4`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 300.4 KB (300395 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:96118cc9dbdc9525c78df0dbdbcd353fd82f79089422763995e51d386affe3e9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a01667efac4cbfbb02b71388a2079760eccce496b93cfa3ec881ff4e762344e`  
+		Last Modified: Fri, 11 Dec 2026 01:36:54 GMT  
+		Size: 923.6 MB (923553794 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fd147bd373ee16573dfe0193d878024e81af786ee56dcd052dade3e2206f4513`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.7 KB (86738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6e164f5b51bcebea05973650c8f40104e0f0e50d0308f4cec52e3c9f644ba10`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0fa96e6b057cb2aa00986bb4add458aeae0b54a5c7b2c19b03586a69f5df1c94`  
+		Last Modified: Fri, 11 Dec 2026 01:35:44 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c6bb5cc85d2a096f362c195e50f4d3e15f97204f0bb5f5011fbe392af6098bc9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3-noble`
@@ -8448,48 +8448,48 @@ $ docker pull mongo@sha256:bdd64bc3b5f298f15a7477bba321ee3b0fe5a078e82d7418cf128
 ## `mongo:8.3-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:5aee51edd5b6c99968e3ddcde9ffd4160002b99d5496bc368871fe6a90bdcc0d
+$ docker pull mongo@sha256:3a988d037ea6ddf9493a2f61e0086b4abde9ec9a6d1d3d9c584b508b8429b6cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.3-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:8.3-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:26f6e9a64ba9b53f505adabcf1b06ced0334e166a5eef9bb73b4c85dd88fc3b6
+$ docker pull mongo@sha256:1ddd5b32ff51305c96bba38cc7d53a28cd55931e73e733155df787e6065f991f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3342276224 bytes)**  
+-	Total Size: **3.3 GB (3342605400 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dbd488557f1b9af85ab2cdac1b2a87f180416cdbe6c5b4f20037f3d984cd964`
+-	Image ID: `sha256:1796a0d2813c450b358ce4d396cbc0ef7394b48af9a4b2d30390d13dbff25718`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:19:18 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:21:15 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:17 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -8498,77 +8498,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b233d6125c58568f8544c8baccb90c3868f1d2c4a2aef320c824644099c6c727`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c4aaf97de06dce30b8f4cc3da649132c6d73a77361fa8e701e5f475dc6a0b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:d503fb5e8400ab899caf0714da3b231dc961881063e7cd759d59e51a79cc512d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08a75a5b4f588afc9a14c888562cd44de06042b6f9e73a63069c67a597240a84`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:18403a7f774579cbbad524113cc2259e1c5a7e75dd781daa83f9fcb74aabf782`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e888193a26cc90abd08b5dab200257d0a8881b52768a4c0049b4099d7739416e`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9b03d22f83c0e605f010783e40e7860c6346631a6a033f98c6a47875302dc755`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c3e8821de149815ba84481ce725dc9f1af12ca7e9196a59017d6ca789872314`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 924.7 MB (924710789 bytes)  
+	-	`sha256:519829ee8b00361a8875b6056ef3e47ea5e2f664ffa8805e03cdeee23b9313b8`  
+		Last Modified: Fri, 11 Dec 2026 00:48:32 GMT  
+		Size: 924.7 MB (924727225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f8d0c498a35d9b94fc44e47fbd00acd53f6a630b9b6df6be7273226eb6383c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:4d0ca2943388d6f8ec163a295dea04fb828e2209d1f96aea3c2caaab31d6b864`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1a4a202dcd46210569ea5df4b828288655dc167e0845f4c0c9960d01ed6db52`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:1d3904b2851d0614ca72d97b2c86a69141ab868bab3b06cf14c5141124800ce9`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2a71dc026d352243af1c873ac0e80081d68338442a8c67a8913b018523ae2518`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:f3a4964e774c1aad87be9976f9e810bb7c724c0a25a78e8a9e207b37696c7fe3`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8.3-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:614a26bcf571f2081f324525c1a99ab71f05283338b9a3a11fd3bb9b4aa51cc9
+$ docker pull mongo@sha256:76a925a5f8960a31b2e8097f4ae96a52df1b6feade7fe0c2f0c7df32cef344ca
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3185982285 bytes)**  
+-	Total Size: **3.2 GB (3186067981 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc8f0bdad8d5a1e99303ef2150a37eaf2fb5ac4c75033ab34207831dac47a1ac`
+-	Image ID: `sha256:a2d697b38a5b5b4332699c6f0bdb0d6611ca9637031747694714421d1baec2ea`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:47 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:24:37 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:21 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:23 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:25 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:26 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -8577,87 +8577,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a3d150e82851e20f7c5d96ae2c86f32c95c1b17711c0829856f3e97d9c1ac87`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:657f8b4b71d84d4311a7102ab5ed3b573473fc88e14452824220350d18da48f4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1711567f58fb0fb377716058f47661e14993f2bd30558e1fba2dfe7b73a8c37c`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1320 bytes)  
+	-	`sha256:4c0ab0b7945d96241d9c5bf92da1bf2e23aaeefe5e48ba376ca0d77b521727c2`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ec4dfc6a5b5a734551d369c6ddcb758a6f9ed3c6e80c6582056a0bb9a4ccf98`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:b2bd4b8ff50161521121b1e9c923986cc53c2d21366f816a77952975c9d8ec1f`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b861e69bfc40e627f0b9473f259c894db7b5b81408801b9cf7abf75d9251233d`  
-		Last Modified: Tue, 08 Dec 2026 22:27:37 GMT  
-		Size: 924.7 MB (924695026 bytes)  
+	-	`sha256:ac0a9f87e39cdf6a1af019ea0b36a103943fa600e8b330eee32d1b0da1fe2dcf`  
+		Last Modified: Fri, 11 Dec 2026 01:01:38 GMT  
+		Size: 924.7 MB (924695905 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:575cf300f8be7801c5da9d899e37ea8d5c9e3b06631af5507dbf5caa8d798279`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:705c62506a163ae3ad3113d0495804bc59b380a68fb1ee8eae4d6e60c0222960`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ce1358cd01e6bba57ddd98db8795c2df7cbe062e8d6adb7c968b640c5c169dd7`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:b1e3816589116affc1a373bc92e78b06481bc176ef2f85a4993fd6f286824d8b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3588b1a075ab14794fb87e61258554e86ef65685513132df6a25163ff8d81684`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:e06edea81dab0c5bb6c876f1872ee8dac25123ce3e81507c11475f339af9d2fd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:19d630f634e95bbd7a75c4a950814f2e65248d1210ae6c34cf7d755fcd4ce030
+$ docker pull mongo@sha256:bcb2d19e31d31fc772fd16ffbf824339837b737578a8be61b645836e14097d8a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:614a26bcf571f2081f324525c1a99ab71f05283338b9a3a11fd3bb9b4aa51cc9
+$ docker pull mongo@sha256:76a925a5f8960a31b2e8097f4ae96a52df1b6feade7fe0c2f0c7df32cef344ca
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3185982285 bytes)**  
+-	Total Size: **3.2 GB (3186067981 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc8f0bdad8d5a1e99303ef2150a37eaf2fb5ac4c75033ab34207831dac47a1ac`
+-	Image ID: `sha256:a2d697b38a5b5b4332699c6f0bdb0d6611ca9637031747694714421d1baec2ea`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:47 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:24:37 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:21 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:23 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:25 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:26 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -8666,87 +8666,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a3d150e82851e20f7c5d96ae2c86f32c95c1b17711c0829856f3e97d9c1ac87`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:657f8b4b71d84d4311a7102ab5ed3b573473fc88e14452824220350d18da48f4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1711567f58fb0fb377716058f47661e14993f2bd30558e1fba2dfe7b73a8c37c`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1320 bytes)  
+	-	`sha256:4c0ab0b7945d96241d9c5bf92da1bf2e23aaeefe5e48ba376ca0d77b521727c2`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ec4dfc6a5b5a734551d369c6ddcb758a6f9ed3c6e80c6582056a0bb9a4ccf98`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:b2bd4b8ff50161521121b1e9c923986cc53c2d21366f816a77952975c9d8ec1f`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b861e69bfc40e627f0b9473f259c894db7b5b81408801b9cf7abf75d9251233d`  
-		Last Modified: Tue, 08 Dec 2026 22:27:37 GMT  
-		Size: 924.7 MB (924695026 bytes)  
+	-	`sha256:ac0a9f87e39cdf6a1af019ea0b36a103943fa600e8b330eee32d1b0da1fe2dcf`  
+		Last Modified: Fri, 11 Dec 2026 01:01:38 GMT  
+		Size: 924.7 MB (924695905 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:575cf300f8be7801c5da9d899e37ea8d5c9e3b06631af5507dbf5caa8d798279`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:705c62506a163ae3ad3113d0495804bc59b380a68fb1ee8eae4d6e60c0222960`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ce1358cd01e6bba57ddd98db8795c2df7cbe062e8d6adb7c968b640c5c169dd7`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:b1e3816589116affc1a373bc92e78b06481bc176ef2f85a4993fd6f286824d8b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3588b1a075ab14794fb87e61258554e86ef65685513132df6a25163ff8d81684`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:e06edea81dab0c5bb6c876f1872ee8dac25123ce3e81507c11475f339af9d2fd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:69b923f88b016ebe4e642eb8f569a2cc601bf9dc8b21e802396693420aee5df9
+$ docker pull mongo@sha256:f08e2ed7e8842f48baf4cc88a3849efd83b6ca25433d3ea522d1d4b9c356d3a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:8.3-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:8.3-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:26f6e9a64ba9b53f505adabcf1b06ced0334e166a5eef9bb73b4c85dd88fc3b6
+$ docker pull mongo@sha256:1ddd5b32ff51305c96bba38cc7d53a28cd55931e73e733155df787e6065f991f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3342276224 bytes)**  
+-	Total Size: **3.3 GB (3342605400 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dbd488557f1b9af85ab2cdac1b2a87f180416cdbe6c5b4f20037f3d984cd964`
+-	Image ID: `sha256:1796a0d2813c450b358ce4d396cbc0ef7394b48af9a4b2d30390d13dbff25718`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:19:18 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:21:15 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:17 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -8755,47 +8755,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b233d6125c58568f8544c8baccb90c3868f1d2c4a2aef320c824644099c6c727`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c4aaf97de06dce30b8f4cc3da649132c6d73a77361fa8e701e5f475dc6a0b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:d503fb5e8400ab899caf0714da3b231dc961881063e7cd759d59e51a79cc512d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08a75a5b4f588afc9a14c888562cd44de06042b6f9e73a63069c67a597240a84`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:18403a7f774579cbbad524113cc2259e1c5a7e75dd781daa83f9fcb74aabf782`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e888193a26cc90abd08b5dab200257d0a8881b52768a4c0049b4099d7739416e`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9b03d22f83c0e605f010783e40e7860c6346631a6a033f98c6a47875302dc755`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c3e8821de149815ba84481ce725dc9f1af12ca7e9196a59017d6ca789872314`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 924.7 MB (924710789 bytes)  
+	-	`sha256:519829ee8b00361a8875b6056ef3e47ea5e2f664ffa8805e03cdeee23b9313b8`  
+		Last Modified: Fri, 11 Dec 2026 00:48:32 GMT  
+		Size: 924.7 MB (924727225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f8d0c498a35d9b94fc44e47fbd00acd53f6a630b9b6df6be7273226eb6383c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:4d0ca2943388d6f8ec163a295dea04fb828e2209d1f96aea3c2caaab31d6b864`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1a4a202dcd46210569ea5df4b828288655dc167e0845f4c0c9960d01ed6db52`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:1d3904b2851d0614ca72d97b2c86a69141ab868bab3b06cf14c5141124800ce9`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2a71dc026d352243af1c873ac0e80081d68338442a8c67a8913b018523ae2518`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:f3a4964e774c1aad87be9976f9e810bb7c724c0a25a78e8a9e207b37696c7fe3`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3.18`
 
 ```console
-$ docker pull mongo@sha256:19ff07e5287e53fda5f44b72880109fda006d97f3120f512b10af9ccbf6c2b77
+$ docker pull mongo@sha256:cfdf8c0faa29e1c50bc05925ce0851a5f358c43fe0ae352f605e6c17b1969b7b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8804,8 +8804,8 @@ $ docker pull mongo@sha256:19ff07e5287e53fda5f44b72880109fda006d97f3120f512b10af
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:8.3.18` - linux; amd64
 
@@ -9063,40 +9063,40 @@ $ docker pull mongo@sha256:bdd64bc3b5f298f15a7477bba321ee3b0fe5a078e82d7418cf128
 		Size: 28.4 KB (28354 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:8.3.18` - windows version 10.0.26100.34029; amd64
+### `mongo:8.3.18` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:26f6e9a64ba9b53f505adabcf1b06ced0334e166a5eef9bb73b4c85dd88fc3b6
+$ docker pull mongo@sha256:1ddd5b32ff51305c96bba38cc7d53a28cd55931e73e733155df787e6065f991f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3342276224 bytes)**  
+-	Total Size: **3.3 GB (3342605400 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dbd488557f1b9af85ab2cdac1b2a87f180416cdbe6c5b4f20037f3d984cd964`
+-	Image ID: `sha256:1796a0d2813c450b358ce4d396cbc0ef7394b48af9a4b2d30390d13dbff25718`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:19:18 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:21:15 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:17 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -9105,77 +9105,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b233d6125c58568f8544c8baccb90c3868f1d2c4a2aef320c824644099c6c727`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c4aaf97de06dce30b8f4cc3da649132c6d73a77361fa8e701e5f475dc6a0b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:d503fb5e8400ab899caf0714da3b231dc961881063e7cd759d59e51a79cc512d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08a75a5b4f588afc9a14c888562cd44de06042b6f9e73a63069c67a597240a84`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:18403a7f774579cbbad524113cc2259e1c5a7e75dd781daa83f9fcb74aabf782`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e888193a26cc90abd08b5dab200257d0a8881b52768a4c0049b4099d7739416e`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9b03d22f83c0e605f010783e40e7860c6346631a6a033f98c6a47875302dc755`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c3e8821de149815ba84481ce725dc9f1af12ca7e9196a59017d6ca789872314`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 924.7 MB (924710789 bytes)  
+	-	`sha256:519829ee8b00361a8875b6056ef3e47ea5e2f664ffa8805e03cdeee23b9313b8`  
+		Last Modified: Fri, 11 Dec 2026 00:48:32 GMT  
+		Size: 924.7 MB (924727225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f8d0c498a35d9b94fc44e47fbd00acd53f6a630b9b6df6be7273226eb6383c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:4d0ca2943388d6f8ec163a295dea04fb828e2209d1f96aea3c2caaab31d6b864`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1a4a202dcd46210569ea5df4b828288655dc167e0845f4c0c9960d01ed6db52`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:1d3904b2851d0614ca72d97b2c86a69141ab868bab3b06cf14c5141124800ce9`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2a71dc026d352243af1c873ac0e80081d68338442a8c67a8913b018523ae2518`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:f3a4964e774c1aad87be9976f9e810bb7c724c0a25a78e8a9e207b37696c7fe3`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8.3.18` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3.18` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:614a26bcf571f2081f324525c1a99ab71f05283338b9a3a11fd3bb9b4aa51cc9
+$ docker pull mongo@sha256:76a925a5f8960a31b2e8097f4ae96a52df1b6feade7fe0c2f0c7df32cef344ca
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3185982285 bytes)**  
+-	Total Size: **3.2 GB (3186067981 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc8f0bdad8d5a1e99303ef2150a37eaf2fb5ac4c75033ab34207831dac47a1ac`
+-	Image ID: `sha256:a2d697b38a5b5b4332699c6f0bdb0d6611ca9637031747694714421d1baec2ea`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:47 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:24:37 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:21 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:23 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:25 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:26 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -9184,243 +9184,243 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a3d150e82851e20f7c5d96ae2c86f32c95c1b17711c0829856f3e97d9c1ac87`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:657f8b4b71d84d4311a7102ab5ed3b573473fc88e14452824220350d18da48f4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1711567f58fb0fb377716058f47661e14993f2bd30558e1fba2dfe7b73a8c37c`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1320 bytes)  
+	-	`sha256:4c0ab0b7945d96241d9c5bf92da1bf2e23aaeefe5e48ba376ca0d77b521727c2`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ec4dfc6a5b5a734551d369c6ddcb758a6f9ed3c6e80c6582056a0bb9a4ccf98`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:b2bd4b8ff50161521121b1e9c923986cc53c2d21366f816a77952975c9d8ec1f`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b861e69bfc40e627f0b9473f259c894db7b5b81408801b9cf7abf75d9251233d`  
-		Last Modified: Tue, 08 Dec 2026 22:27:37 GMT  
-		Size: 924.7 MB (924695026 bytes)  
+	-	`sha256:ac0a9f87e39cdf6a1af019ea0b36a103943fa600e8b330eee32d1b0da1fe2dcf`  
+		Last Modified: Fri, 11 Dec 2026 01:01:38 GMT  
+		Size: 924.7 MB (924695905 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:575cf300f8be7801c5da9d899e37ea8d5c9e3b06631af5507dbf5caa8d798279`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:705c62506a163ae3ad3113d0495804bc59b380a68fb1ee8eae4d6e60c0222960`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ce1358cd01e6bba57ddd98db8795c2df7cbe062e8d6adb7c968b640c5c169dd7`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:b1e3816589116affc1a373bc92e78b06481bc176ef2f85a4993fd6f286824d8b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3588b1a075ab14794fb87e61258554e86ef65685513132df6a25163ff8d81684`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:e06edea81dab0c5bb6c876f1872ee8dac25123ce3e81507c11475f339af9d2fd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3.18-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:a645ebd7cfd64d0db6e82e629726eaf9c2fe12ecf4372a1264129676006a1a45
+$ docker pull mongo@sha256:849769b604bd021d8bc85f4acc50512028c229a7ae5fa927b676286f095dfb01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.3.18-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3.18-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:9811cf94654629f698198578ec4635ebf417cb6a552952f4bdcf5abc881e343c
+$ docker pull mongo@sha256:4ade1687459509d5dc3ef6cb2753ee6610c869cfae4d3ffb7365b48aea515fb9
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1050681028 bytes)**  
+-	Total Size: **1.1 GB (1050682231 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a94c65870b6751486e01bd99e5e0bfcd8be31f604b8fe911d48f3364e3c6a0a`
+-	Image ID: `sha256:90bedc3e6992879ebdb70c8c5991768b3644c6cfb448c80c18678ef6708a248e`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:24 GMT
+# Fri, 11 Dec 2026 01:34:09 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:15 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:17 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 23:18:12 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:08d9cbe6baeb1a2287ffbaa2305dec461a70794da4e6239fc802cf6ab2ba9677 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:39 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:41 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:eebfdd2e7012eaa28e47912d640d7fc25514c868e208eae4b9af9c91d836397d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:56 GMT  
-		Size: 1.0 KB (1041 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6ff783ba71894327040b8052c8ccbb40f72a44be63f67a2a9d6ebdfb857b684`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d316a1b1696994dc555eb3b73ac591cad125af2effcec49292a6e7481565f8a8`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 76.8 KB (76825 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c1cf0d1a712d5876fb616f888e447dfbac9448320d1c9ad504ff0e8e9ba6746`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5291be1bb74ad3026a83c7eaec3c28231ee962efc9cf473d299369fec6fa6abb`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 300.4 KB (300387 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fa5761f6199d2fea28d213e5692cdf664c4be06459998897347021b0ec6fbe3f`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.0 KB (1043 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c81e9f826ac1fb6bd61dfabe94767010303cd450cee0fd684b8e262c0662a488`  
-		Last Modified: Tue, 08 Dec 2026 23:20:01 GMT  
-		Size: 923.6 MB (923553781 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6a86472a092fb58212ab66adca069046e53b6e826b240a7822b159a7e871d89`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 86.3 KB (86256 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5356865da800306db6868530610d55e253fb63ee376f00d7b070ce0cba6c093`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
+	-	`sha256:115cec26bc5b1757338f2e58bad9de71c17bfd1fb4cc6ccecf28f8a491df3e8f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:47 GMT  
 		Size: 1.1 KB (1081 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0359f0a5930778acd3f2ca448c8704e3fe0f234ac1cc9b910a62fdc9aaa402e1`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.1 KB (1072 bytes)  
+	-	`sha256:552a328405f6da341bf4a178e4cf24f51201f1922f2c8f4ca11e3bd14ea8c1ef`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:017af305d9f6619365b1b877a70ae2c9de9e299ee662a906f73cf2280c6cabc4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.0 KB (1041 bytes)  
+	-	`sha256:64401444c918d87e27791ce563e19c51b75ab80e725d23e2175dd26f79644a56`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 78.8 KB (78827 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a0a899c0522571f4823e2adbf9e4a9ecd0ef4ef58339756134c3a03f54aeb85a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ccd475be304f9b4f47572b2930a698af70365cca4464bad5a3b6687b0fb21ab4`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 300.4 KB (300395 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:96118cc9dbdc9525c78df0dbdbcd353fd82f79089422763995e51d386affe3e9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a01667efac4cbfbb02b71388a2079760eccce496b93cfa3ec881ff4e762344e`  
+		Last Modified: Fri, 11 Dec 2026 01:36:54 GMT  
+		Size: 923.6 MB (923553794 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fd147bd373ee16573dfe0193d878024e81af786ee56dcd052dade3e2206f4513`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.7 KB (86738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6e164f5b51bcebea05973650c8f40104e0f0e50d0308f4cec52e3c9f644ba10`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0fa96e6b057cb2aa00986bb4add458aeae0b54a5c7b2c19b03586a69f5df1c94`  
+		Last Modified: Fri, 11 Dec 2026 01:35:44 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c6bb5cc85d2a096f362c195e50f4d3e15f97204f0bb5f5011fbe392af6098bc9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3.18-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:a645ebd7cfd64d0db6e82e629726eaf9c2fe12ecf4372a1264129676006a1a45
+$ docker pull mongo@sha256:849769b604bd021d8bc85f4acc50512028c229a7ae5fa927b676286f095dfb01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.3.18-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3.18-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:9811cf94654629f698198578ec4635ebf417cb6a552952f4bdcf5abc881e343c
+$ docker pull mongo@sha256:4ade1687459509d5dc3ef6cb2753ee6610c869cfae4d3ffb7365b48aea515fb9
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1050681028 bytes)**  
+-	Total Size: **1.1 GB (1050682231 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a94c65870b6751486e01bd99e5e0bfcd8be31f604b8fe911d48f3364e3c6a0a`
+-	Image ID: `sha256:90bedc3e6992879ebdb70c8c5991768b3644c6cfb448c80c18678ef6708a248e`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:24 GMT
+# Fri, 11 Dec 2026 01:34:09 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:15 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:17 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:27 GMT
+# Fri, 11 Dec 2026 01:34:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 23:18:12 GMT
+# Fri, 11 Dec 2026 01:35:01 GMT
 COPY dir:08d9cbe6baeb1a2287ffbaa2305dec461a70794da4e6239fc802cf6ab2ba9677 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:39 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:33 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:40 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:41 GMT
+# Fri, 11 Dec 2026 01:35:34 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:eebfdd2e7012eaa28e47912d640d7fc25514c868e208eae4b9af9c91d836397d`  
-		Last Modified: Tue, 08 Dec 2026 23:18:56 GMT  
-		Size: 1.0 KB (1041 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6ff783ba71894327040b8052c8ccbb40f72a44be63f67a2a9d6ebdfb857b684`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d316a1b1696994dc555eb3b73ac591cad125af2effcec49292a6e7481565f8a8`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 76.8 KB (76825 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1c1cf0d1a712d5876fb616f888e447dfbac9448320d1c9ad504ff0e8e9ba6746`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5291be1bb74ad3026a83c7eaec3c28231ee962efc9cf473d299369fec6fa6abb`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 300.4 KB (300387 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fa5761f6199d2fea28d213e5692cdf664c4be06459998897347021b0ec6fbe3f`  
-		Last Modified: Tue, 08 Dec 2026 23:18:54 GMT  
-		Size: 1.0 KB (1043 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c81e9f826ac1fb6bd61dfabe94767010303cd450cee0fd684b8e262c0662a488`  
-		Last Modified: Tue, 08 Dec 2026 23:20:01 GMT  
-		Size: 923.6 MB (923553781 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c6a86472a092fb58212ab66adca069046e53b6e826b240a7822b159a7e871d89`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 86.3 KB (86256 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5356865da800306db6868530610d55e253fb63ee376f00d7b070ce0cba6c093`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
+	-	`sha256:115cec26bc5b1757338f2e58bad9de71c17bfd1fb4cc6ccecf28f8a491df3e8f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:47 GMT  
 		Size: 1.1 KB (1081 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0359f0a5930778acd3f2ca448c8704e3fe0f234ac1cc9b910a62fdc9aaa402e1`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.1 KB (1072 bytes)  
+	-	`sha256:552a328405f6da341bf4a178e4cf24f51201f1922f2c8f4ca11e3bd14ea8c1ef`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:017af305d9f6619365b1b877a70ae2c9de9e299ee662a906f73cf2280c6cabc4`  
-		Last Modified: Tue, 08 Dec 2026 23:18:52 GMT  
-		Size: 1.0 KB (1041 bytes)  
+	-	`sha256:64401444c918d87e27791ce563e19c51b75ab80e725d23e2175dd26f79644a56`  
+		Last Modified: Fri, 11 Dec 2026 01:35:46 GMT  
+		Size: 78.8 KB (78827 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a0a899c0522571f4823e2adbf9e4a9ecd0ef4ef58339756134c3a03f54aeb85a`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ccd475be304f9b4f47572b2930a698af70365cca4464bad5a3b6687b0fb21ab4`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 300.4 KB (300395 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:96118cc9dbdc9525c78df0dbdbcd353fd82f79089422763995e51d386affe3e9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.0 KB (1044 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a01667efac4cbfbb02b71388a2079760eccce496b93cfa3ec881ff4e762344e`  
+		Last Modified: Fri, 11 Dec 2026 01:36:54 GMT  
+		Size: 923.6 MB (923553794 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fd147bd373ee16573dfe0193d878024e81af786ee56dcd052dade3e2206f4513`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.7 KB (86738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6e164f5b51bcebea05973650c8f40104e0f0e50d0308f4cec52e3c9f644ba10`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0fa96e6b057cb2aa00986bb4add458aeae0b54a5c7b2c19b03586a69f5df1c94`  
+		Last Modified: Fri, 11 Dec 2026 01:35:44 GMT  
+		Size: 1.1 KB (1071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c6bb5cc85d2a096f362c195e50f4d3e15f97204f0bb5f5011fbe392af6098bc9`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1069 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3.18-noble`
@@ -9695,48 +9695,48 @@ $ docker pull mongo@sha256:bdd64bc3b5f298f15a7477bba321ee3b0fe5a078e82d7418cf128
 ## `mongo:8.3.18-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:5aee51edd5b6c99968e3ddcde9ffd4160002b99d5496bc368871fe6a90bdcc0d
+$ docker pull mongo@sha256:3a988d037ea6ddf9493a2f61e0086b4abde9ec9a6d1d3d9c584b508b8429b6cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.3.18-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:8.3.18-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:26f6e9a64ba9b53f505adabcf1b06ced0334e166a5eef9bb73b4c85dd88fc3b6
+$ docker pull mongo@sha256:1ddd5b32ff51305c96bba38cc7d53a28cd55931e73e733155df787e6065f991f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3342276224 bytes)**  
+-	Total Size: **3.3 GB (3342605400 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dbd488557f1b9af85ab2cdac1b2a87f180416cdbe6c5b4f20037f3d984cd964`
+-	Image ID: `sha256:1796a0d2813c450b358ce4d396cbc0ef7394b48af9a4b2d30390d13dbff25718`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:19:18 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:21:15 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:17 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -9745,77 +9745,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b233d6125c58568f8544c8baccb90c3868f1d2c4a2aef320c824644099c6c727`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c4aaf97de06dce30b8f4cc3da649132c6d73a77361fa8e701e5f475dc6a0b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:d503fb5e8400ab899caf0714da3b231dc961881063e7cd759d59e51a79cc512d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08a75a5b4f588afc9a14c888562cd44de06042b6f9e73a63069c67a597240a84`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:18403a7f774579cbbad524113cc2259e1c5a7e75dd781daa83f9fcb74aabf782`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e888193a26cc90abd08b5dab200257d0a8881b52768a4c0049b4099d7739416e`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9b03d22f83c0e605f010783e40e7860c6346631a6a033f98c6a47875302dc755`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c3e8821de149815ba84481ce725dc9f1af12ca7e9196a59017d6ca789872314`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 924.7 MB (924710789 bytes)  
+	-	`sha256:519829ee8b00361a8875b6056ef3e47ea5e2f664ffa8805e03cdeee23b9313b8`  
+		Last Modified: Fri, 11 Dec 2026 00:48:32 GMT  
+		Size: 924.7 MB (924727225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f8d0c498a35d9b94fc44e47fbd00acd53f6a630b9b6df6be7273226eb6383c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:4d0ca2943388d6f8ec163a295dea04fb828e2209d1f96aea3c2caaab31d6b864`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1a4a202dcd46210569ea5df4b828288655dc167e0845f4c0c9960d01ed6db52`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:1d3904b2851d0614ca72d97b2c86a69141ab868bab3b06cf14c5141124800ce9`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2a71dc026d352243af1c873ac0e80081d68338442a8c67a8913b018523ae2518`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:f3a4964e774c1aad87be9976f9e810bb7c724c0a25a78e8a9e207b37696c7fe3`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:8.3.18-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3.18-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:614a26bcf571f2081f324525c1a99ab71f05283338b9a3a11fd3bb9b4aa51cc9
+$ docker pull mongo@sha256:76a925a5f8960a31b2e8097f4ae96a52df1b6feade7fe0c2f0c7df32cef344ca
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3185982285 bytes)**  
+-	Total Size: **3.2 GB (3186067981 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc8f0bdad8d5a1e99303ef2150a37eaf2fb5ac4c75033ab34207831dac47a1ac`
+-	Image ID: `sha256:a2d697b38a5b5b4332699c6f0bdb0d6611ca9637031747694714421d1baec2ea`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:47 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:24:37 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:21 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:23 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:25 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:26 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -9824,87 +9824,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a3d150e82851e20f7c5d96ae2c86f32c95c1b17711c0829856f3e97d9c1ac87`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:657f8b4b71d84d4311a7102ab5ed3b573473fc88e14452824220350d18da48f4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1711567f58fb0fb377716058f47661e14993f2bd30558e1fba2dfe7b73a8c37c`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1320 bytes)  
+	-	`sha256:4c0ab0b7945d96241d9c5bf92da1bf2e23aaeefe5e48ba376ca0d77b521727c2`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ec4dfc6a5b5a734551d369c6ddcb758a6f9ed3c6e80c6582056a0bb9a4ccf98`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:b2bd4b8ff50161521121b1e9c923986cc53c2d21366f816a77952975c9d8ec1f`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b861e69bfc40e627f0b9473f259c894db7b5b81408801b9cf7abf75d9251233d`  
-		Last Modified: Tue, 08 Dec 2026 22:27:37 GMT  
-		Size: 924.7 MB (924695026 bytes)  
+	-	`sha256:ac0a9f87e39cdf6a1af019ea0b36a103943fa600e8b330eee32d1b0da1fe2dcf`  
+		Last Modified: Fri, 11 Dec 2026 01:01:38 GMT  
+		Size: 924.7 MB (924695905 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:575cf300f8be7801c5da9d899e37ea8d5c9e3b06631af5507dbf5caa8d798279`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:705c62506a163ae3ad3113d0495804bc59b380a68fb1ee8eae4d6e60c0222960`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ce1358cd01e6bba57ddd98db8795c2df7cbe062e8d6adb7c968b640c5c169dd7`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:b1e3816589116affc1a373bc92e78b06481bc176ef2f85a4993fd6f286824d8b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3588b1a075ab14794fb87e61258554e86ef65685513132df6a25163ff8d81684`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:e06edea81dab0c5bb6c876f1872ee8dac25123ce3e81507c11475f339af9d2fd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3.18-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:19d630f634e95bbd7a75c4a950814f2e65248d1210ae6c34cf7d755fcd4ce030
+$ docker pull mongo@sha256:bcb2d19e31d31fc772fd16ffbf824339837b737578a8be61b645836e14097d8a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:8.3.18-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:8.3.18-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:614a26bcf571f2081f324525c1a99ab71f05283338b9a3a11fd3bb9b4aa51cc9
+$ docker pull mongo@sha256:76a925a5f8960a31b2e8097f4ae96a52df1b6feade7fe0c2f0c7df32cef344ca
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 GB (3185982285 bytes)**  
+-	Total Size: **3.2 GB (3186067981 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc8f0bdad8d5a1e99303ef2150a37eaf2fb5ac4c75033ab34207831dac47a1ac`
+-	Image ID: `sha256:a2d697b38a5b5b4332699c6f0bdb0d6611ca9637031747694714421d1baec2ea`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:47 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:24:36 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:24:37 GMT
+# Fri, 11 Dec 2026 00:58:48 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:21 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:26:24 GMT
+# Fri, 11 Dec 2026 01:00:23 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:26:25 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:26:26 GMT
+# Fri, 11 Dec 2026 01:00:24 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -9913,87 +9913,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a3d150e82851e20f7c5d96ae2c86f32c95c1b17711c0829856f3e97d9c1ac87`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:657f8b4b71d84d4311a7102ab5ed3b573473fc88e14452824220350d18da48f4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1711567f58fb0fb377716058f47661e14993f2bd30558e1fba2dfe7b73a8c37c`  
-		Last Modified: Tue, 08 Dec 2026 22:26:31 GMT  
-		Size: 1.3 KB (1320 bytes)  
+	-	`sha256:4c0ab0b7945d96241d9c5bf92da1bf2e23aaeefe5e48ba376ca0d77b521727c2`  
+		Last Modified: Fri, 11 Dec 2026 01:00:32 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8ec4dfc6a5b5a734551d369c6ddcb758a6f9ed3c6e80c6582056a0bb9a4ccf98`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1312 bytes)  
+	-	`sha256:b2bd4b8ff50161521121b1e9c923986cc53c2d21366f816a77952975c9d8ec1f`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b861e69bfc40e627f0b9473f259c894db7b5b81408801b9cf7abf75d9251233d`  
-		Last Modified: Tue, 08 Dec 2026 22:27:37 GMT  
-		Size: 924.7 MB (924695026 bytes)  
+	-	`sha256:ac0a9f87e39cdf6a1af019ea0b36a103943fa600e8b330eee32d1b0da1fe2dcf`  
+		Last Modified: Fri, 11 Dec 2026 01:01:38 GMT  
+		Size: 924.7 MB (924695905 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:575cf300f8be7801c5da9d899e37ea8d5c9e3b06631af5507dbf5caa8d798279`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:705c62506a163ae3ad3113d0495804bc59b380a68fb1ee8eae4d6e60c0222960`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ce1358cd01e6bba57ddd98db8795c2df7cbe062e8d6adb7c968b640c5c169dd7`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:b1e3816589116affc1a373bc92e78b06481bc176ef2f85a4993fd6f286824d8b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3588b1a075ab14794fb87e61258554e86ef65685513132df6a25163ff8d81684`  
-		Last Modified: Tue, 08 Dec 2026 22:26:30 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:e06edea81dab0c5bb6c876f1872ee8dac25123ce3e81507c11475f339af9d2fd`  
+		Last Modified: Fri, 11 Dec 2026 01:00:30 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:8.3.18-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:69b923f88b016ebe4e642eb8f569a2cc601bf9dc8b21e802396693420aee5df9
+$ docker pull mongo@sha256:f08e2ed7e8842f48baf4cc88a3849efd83b6ca25433d3ea522d1d4b9c356d3a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:8.3.18-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:8.3.18-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:26f6e9a64ba9b53f505adabcf1b06ced0334e166a5eef9bb73b4c85dd88fc3b6
+$ docker pull mongo@sha256:1ddd5b32ff51305c96bba38cc7d53a28cd55931e73e733155df787e6065f991f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3342276224 bytes)**  
+-	Total Size: **3.3 GB (3342605400 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dbd488557f1b9af85ab2cdac1b2a87f180416cdbe6c5b4f20037f3d984cd964`
+-	Image ID: `sha256:1796a0d2813c450b358ce4d396cbc0ef7394b48af9a4b2d30390d13dbff25718`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:18 GMT
 ENV MONGO_VERSION=8.3.18
-# Tue, 08 Dec 2026 22:19:17 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.3.18-signed.msi
-# Tue, 08 Dec 2026 22:19:18 GMT
+# Fri, 11 Dec 2026 00:45:19 GMT
 ENV MONGO_DOWNLOAD_SHA256=ebaad3296c707d58e7cfc9a17ca9bb730827a8fbf5158b4118e9998f97e17300
-# Tue, 08 Dec 2026 22:21:15 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:17 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:16 GMT
+# Fri, 11 Dec 2026 00:47:18 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:17 GMT
+# Fri, 11 Dec 2026 00:47:19 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -10002,47 +10002,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b233d6125c58568f8544c8baccb90c3868f1d2c4a2aef320c824644099c6c727`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c4aaf97de06dce30b8f4cc3da649132c6d73a77361fa8e701e5f475dc6a0b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:d503fb5e8400ab899caf0714da3b231dc961881063e7cd759d59e51a79cc512d`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:08a75a5b4f588afc9a14c888562cd44de06042b6f9e73a63069c67a597240a84`  
-		Last Modified: Tue, 08 Dec 2026 22:21:28 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:18403a7f774579cbbad524113cc2259e1c5a7e75dd781daa83f9fcb74aabf782`  
+		Last Modified: Fri, 11 Dec 2026 00:47:27 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e888193a26cc90abd08b5dab200257d0a8881b52768a4c0049b4099d7739416e`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9b03d22f83c0e605f010783e40e7860c6346631a6a033f98c6a47875302dc755`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4c3e8821de149815ba84481ce725dc9f1af12ca7e9196a59017d6ca789872314`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 924.7 MB (924710789 bytes)  
+	-	`sha256:519829ee8b00361a8875b6056ef3e47ea5e2f664ffa8805e03cdeee23b9313b8`  
+		Last Modified: Fri, 11 Dec 2026 00:48:32 GMT  
+		Size: 924.7 MB (924727225 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f8d0c498a35d9b94fc44e47fbd00acd53f6a630b9b6df6be7273226eb6383c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:4d0ca2943388d6f8ec163a295dea04fb828e2209d1f96aea3c2caaab31d6b864`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1a4a202dcd46210569ea5df4b828288655dc167e0845f4c0c9960d01ed6db52`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:1d3904b2851d0614ca72d97b2c86a69141ab868bab3b06cf14c5141124800ce9`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:2a71dc026d352243af1c873ac0e80081d68338442a8c67a8913b018523ae2518`  
-		Last Modified: Tue, 08 Dec 2026 22:21:26 GMT  
-		Size: 1.3 KB (1293 bytes)  
+	-	`sha256:f3a4964e774c1aad87be9976f9e810bb7c724c0a25a78e8a9e207b37696c7fe3`  
+		Last Modified: Fri, 11 Dec 2026 00:47:25 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9`
 
 ```console
-$ docker pull mongo@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad3c17b9df4ff
+$ docker pull mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10051,8 +10051,8 @@ $ docker pull mongo@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:9` - linux; amd64
 
@@ -10350,40 +10350,40 @@ $ docker pull mongo@sha256:277521eb9d84914c70bd8becabf7d346a47e9d76ce3148f91675b
 		Size: 30.3 KB (30330 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:9` - windows version 10.0.26100.34029; amd64
+### `mongo:9` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -10392,77 +10392,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:9` - windows version 10.0.20348.6016; amd64
+### `mongo:9` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -10471,243 +10471,243 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:53c89ff216a50ef96b9ab488a43c01b19ed63acb6bf5016b71c1e7de7c4bca1c
+$ docker pull mongo@sha256:e6990c18d187647c88bbe9a25dadbf8b33fce267106a4a9933e1a3f84541f020
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:9-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:728ed54ba8b277624a7a46d483246d0d414437540315b32ba75d379db04d01b2
+$ docker pull mongo@sha256:f3b092c9fedd0a1b9e2f28a2743d51d182d1a9da15016f3f808db7e0d92c19b0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1127859902 bytes)**  
+-	Total Size: **1.1 GB (1127861418 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60e46c3e60a8e1ef3b1c980fad342d14f4f672b5735f65e66550f18b335882b3`
+-	Image ID: `sha256:2806a4de2c0928357cfe0b967f82fbbd07c90db94a8d8eac28c464f7bd83a7fd`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Fri, 11 Dec 2026 01:34:08 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:10 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:11 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:12 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 23:18:17 GMT
+# Fri, 11 Dec 2026 01:35:08 GMT
 COPY dir:cda46eb5906090ee34c1ac4eaf0fcccf42638b064ee0c026abf3f4b9ba1c6b46 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:44 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:46 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:49e48f09beed751fff1ceb4f07caf37dc1b90a32e100a960092e3a89f6902457`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bac0cd147fc62e15d86055b5877490e0b118202ca6d592999e4426a3efae677`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:afc9eeb5569ba432a60c7355a55fad3b7af126315cfd1537ed50fa5898320e48`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 76.9 KB (76933 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9340505c0ac21d9ae777ceb0efd9acb6bc2a30e4caf3d0a2f5017b7c69793697`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.1 KB (1067 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:00d9eb610e374208152ed1d96e30a75805373d9337f8c0484cc0ab7bed2792f0`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 300.4 KB (300366 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68552b5d219bfd559f8e9c248e8ae22ad7fe463353a727bf622b3b3a96f3bd88`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a179d0c01cc1cc8947197fdf952202f112a4d21afd26592e4915f7f2e74921b`  
-		Last Modified: Tue, 08 Dec 2026 23:20:07 GMT  
-		Size: 1000.7 MB (1000728843 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e9ad4fcfb9692007d1541b036023dd5d3407d2cda429888b4a7e26c8584fd7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 90.0 KB (89969 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:309cdfac35e5f7fec496062ba7efbcaa763d5186cedd2741f6b0ad165639de32`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1073 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:30034a39572081dbb498cd8d315bd410d5fa2d777f6079e3b5622ebf3e49ceb7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
+	-	`sha256:346410e2d04a7a0d4035ed031096221689f9787489a698a1436590c3db669255`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373b6800b39b42d0007c5b5255298cd0c2c5852035f18b6c67deea6086b250ac`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:70012d9cef90b4885fbebeb0a6a77b25f9777ba2af2f06efbdbeb843e09e0184`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.1 KB (1080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6f2c14eb802fc06f85f21f428e30ae09119a5479f2791af0057f8509d4d137c6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.4 KB (86401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e369fa57c580c77bbbe37cc231267727f90c57fe0075ae2a2ce3585eff04095f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.0 KB (1040 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4e9cda684cf81a71a18622d3a527ac7f192861f6bc5237b9d36d65a3ecb8317d`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 300.4 KB (300365 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:30bc61dba9289d16bb6011e57dc79c3bc5e400700d0f4a54ddba6a553936b8df`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1068 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:79be263e056d9d2c5982933c5c5aeeca3a31c898e5474a6311e8205ba146b808`  
+		Last Modified: Fri, 11 Dec 2026 01:36:55 GMT  
+		Size: 1000.7 MB (1000728871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d1a91721c5d2bbd011227416e43400fedbcc063119b779fe0c6b1891dd2ff50`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 83.3 KB (83335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5960eb4c3729eaa76ae2eacabff3afa0927870761afa2d30c7c37938f5955cc2`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.0 KB (1046 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5e0e618528a4a944dbdb8ebf227985715b8845472c1162d8bd98c8a19efe2dea`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f9841f322c24323b1ab91b87949414add84d4fcff47570eb487c66585f9512e`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.1 KB (1074 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:53c89ff216a50ef96b9ab488a43c01b19ed63acb6bf5016b71c1e7de7c4bca1c
+$ docker pull mongo@sha256:e6990c18d187647c88bbe9a25dadbf8b33fce267106a4a9933e1a3f84541f020
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:9-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:728ed54ba8b277624a7a46d483246d0d414437540315b32ba75d379db04d01b2
+$ docker pull mongo@sha256:f3b092c9fedd0a1b9e2f28a2743d51d182d1a9da15016f3f808db7e0d92c19b0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1127859902 bytes)**  
+-	Total Size: **1.1 GB (1127861418 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60e46c3e60a8e1ef3b1c980fad342d14f4f672b5735f65e66550f18b335882b3`
+-	Image ID: `sha256:2806a4de2c0928357cfe0b967f82fbbd07c90db94a8d8eac28c464f7bd83a7fd`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Fri, 11 Dec 2026 01:34:08 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:10 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:11 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:12 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 23:18:17 GMT
+# Fri, 11 Dec 2026 01:35:08 GMT
 COPY dir:cda46eb5906090ee34c1ac4eaf0fcccf42638b064ee0c026abf3f4b9ba1c6b46 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:44 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:46 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:49e48f09beed751fff1ceb4f07caf37dc1b90a32e100a960092e3a89f6902457`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bac0cd147fc62e15d86055b5877490e0b118202ca6d592999e4426a3efae677`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:afc9eeb5569ba432a60c7355a55fad3b7af126315cfd1537ed50fa5898320e48`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 76.9 KB (76933 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9340505c0ac21d9ae777ceb0efd9acb6bc2a30e4caf3d0a2f5017b7c69793697`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.1 KB (1067 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:00d9eb610e374208152ed1d96e30a75805373d9337f8c0484cc0ab7bed2792f0`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 300.4 KB (300366 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68552b5d219bfd559f8e9c248e8ae22ad7fe463353a727bf622b3b3a96f3bd88`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a179d0c01cc1cc8947197fdf952202f112a4d21afd26592e4915f7f2e74921b`  
-		Last Modified: Tue, 08 Dec 2026 23:20:07 GMT  
-		Size: 1000.7 MB (1000728843 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e9ad4fcfb9692007d1541b036023dd5d3407d2cda429888b4a7e26c8584fd7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 90.0 KB (89969 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:309cdfac35e5f7fec496062ba7efbcaa763d5186cedd2741f6b0ad165639de32`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1073 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:30034a39572081dbb498cd8d315bd410d5fa2d777f6079e3b5622ebf3e49ceb7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
+	-	`sha256:346410e2d04a7a0d4035ed031096221689f9787489a698a1436590c3db669255`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373b6800b39b42d0007c5b5255298cd0c2c5852035f18b6c67deea6086b250ac`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:70012d9cef90b4885fbebeb0a6a77b25f9777ba2af2f06efbdbeb843e09e0184`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.1 KB (1080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6f2c14eb802fc06f85f21f428e30ae09119a5479f2791af0057f8509d4d137c6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.4 KB (86401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e369fa57c580c77bbbe37cc231267727f90c57fe0075ae2a2ce3585eff04095f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.0 KB (1040 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4e9cda684cf81a71a18622d3a527ac7f192861f6bc5237b9d36d65a3ecb8317d`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 300.4 KB (300365 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:30bc61dba9289d16bb6011e57dc79c3bc5e400700d0f4a54ddba6a553936b8df`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1068 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:79be263e056d9d2c5982933c5c5aeeca3a31c898e5474a6311e8205ba146b808`  
+		Last Modified: Fri, 11 Dec 2026 01:36:55 GMT  
+		Size: 1000.7 MB (1000728871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d1a91721c5d2bbd011227416e43400fedbcc063119b779fe0c6b1891dd2ff50`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 83.3 KB (83335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5960eb4c3729eaa76ae2eacabff3afa0927870761afa2d30c7c37938f5955cc2`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.0 KB (1046 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5e0e618528a4a944dbdb8ebf227985715b8845472c1162d8bd98c8a19efe2dea`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f9841f322c24323b1ab91b87949414add84d4fcff47570eb487c66585f9512e`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.1 KB (1074 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9-resolute`
@@ -11022,48 +11022,48 @@ $ docker pull mongo@sha256:277521eb9d84914c70bd8becabf7d346a47e9d76ce3148f91675b
 ## `mongo:9-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:c61c214859ac3ebfbdd8b7890a75a5c70af1d19fd8cecc498ef7b2455a92b118
+$ docker pull mongo@sha256:eb024c71ca5691628909b178869c32720dcae0bd1f3c230dbea23f5ece179c6e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:9-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -11072,77 +11072,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:9-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:9-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -11151,87 +11151,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:b80f85373a1dee6b94e80acdf98b5d49f29429bf0d206960a04a8a578376e3d0
+$ docker pull mongo@sha256:8720c27caa9f483d04c5118cc2f4a1a11d44980adbb8a5f4e9c7a73e8dd7786c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:9-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -11240,87 +11240,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:e314b793d24b1c95a471a02d585ca4a653cd6a79af1ef374bd6d2b05401cc14a
+$ docker pull mongo@sha256:3edaad7b814c60b4d111a9dee72f5018a6f95a9ebfd4da568b5d8342a160144c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:9-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:9-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -11329,47 +11329,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0`
 
 ```console
-$ docker pull mongo@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad3c17b9df4ff
+$ docker pull mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11378,8 +11378,8 @@ $ docker pull mongo@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:9.0` - linux; amd64
 
@@ -11677,40 +11677,40 @@ $ docker pull mongo@sha256:277521eb9d84914c70bd8becabf7d346a47e9d76ce3148f91675b
 		Size: 30.3 KB (30330 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:9.0` - windows version 10.0.26100.34029; amd64
+### `mongo:9.0` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -11719,77 +11719,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:9.0` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -11798,243 +11798,243 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:53c89ff216a50ef96b9ab488a43c01b19ed63acb6bf5016b71c1e7de7c4bca1c
+$ docker pull mongo@sha256:e6990c18d187647c88bbe9a25dadbf8b33fce267106a4a9933e1a3f84541f020
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9.0-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:728ed54ba8b277624a7a46d483246d0d414437540315b32ba75d379db04d01b2
+$ docker pull mongo@sha256:f3b092c9fedd0a1b9e2f28a2743d51d182d1a9da15016f3f808db7e0d92c19b0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1127859902 bytes)**  
+-	Total Size: **1.1 GB (1127861418 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60e46c3e60a8e1ef3b1c980fad342d14f4f672b5735f65e66550f18b335882b3`
+-	Image ID: `sha256:2806a4de2c0928357cfe0b967f82fbbd07c90db94a8d8eac28c464f7bd83a7fd`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Fri, 11 Dec 2026 01:34:08 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:10 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:11 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:12 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 23:18:17 GMT
+# Fri, 11 Dec 2026 01:35:08 GMT
 COPY dir:cda46eb5906090ee34c1ac4eaf0fcccf42638b064ee0c026abf3f4b9ba1c6b46 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:44 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:46 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:49e48f09beed751fff1ceb4f07caf37dc1b90a32e100a960092e3a89f6902457`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bac0cd147fc62e15d86055b5877490e0b118202ca6d592999e4426a3efae677`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:afc9eeb5569ba432a60c7355a55fad3b7af126315cfd1537ed50fa5898320e48`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 76.9 KB (76933 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9340505c0ac21d9ae777ceb0efd9acb6bc2a30e4caf3d0a2f5017b7c69793697`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.1 KB (1067 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:00d9eb610e374208152ed1d96e30a75805373d9337f8c0484cc0ab7bed2792f0`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 300.4 KB (300366 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68552b5d219bfd559f8e9c248e8ae22ad7fe463353a727bf622b3b3a96f3bd88`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a179d0c01cc1cc8947197fdf952202f112a4d21afd26592e4915f7f2e74921b`  
-		Last Modified: Tue, 08 Dec 2026 23:20:07 GMT  
-		Size: 1000.7 MB (1000728843 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e9ad4fcfb9692007d1541b036023dd5d3407d2cda429888b4a7e26c8584fd7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 90.0 KB (89969 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:309cdfac35e5f7fec496062ba7efbcaa763d5186cedd2741f6b0ad165639de32`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1073 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:30034a39572081dbb498cd8d315bd410d5fa2d777f6079e3b5622ebf3e49ceb7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
+	-	`sha256:346410e2d04a7a0d4035ed031096221689f9787489a698a1436590c3db669255`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373b6800b39b42d0007c5b5255298cd0c2c5852035f18b6c67deea6086b250ac`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:70012d9cef90b4885fbebeb0a6a77b25f9777ba2af2f06efbdbeb843e09e0184`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.1 KB (1080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6f2c14eb802fc06f85f21f428e30ae09119a5479f2791af0057f8509d4d137c6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.4 KB (86401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e369fa57c580c77bbbe37cc231267727f90c57fe0075ae2a2ce3585eff04095f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.0 KB (1040 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4e9cda684cf81a71a18622d3a527ac7f192861f6bc5237b9d36d65a3ecb8317d`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 300.4 KB (300365 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:30bc61dba9289d16bb6011e57dc79c3bc5e400700d0f4a54ddba6a553936b8df`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1068 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:79be263e056d9d2c5982933c5c5aeeca3a31c898e5474a6311e8205ba146b808`  
+		Last Modified: Fri, 11 Dec 2026 01:36:55 GMT  
+		Size: 1000.7 MB (1000728871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d1a91721c5d2bbd011227416e43400fedbcc063119b779fe0c6b1891dd2ff50`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 83.3 KB (83335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5960eb4c3729eaa76ae2eacabff3afa0927870761afa2d30c7c37938f5955cc2`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.0 KB (1046 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5e0e618528a4a944dbdb8ebf227985715b8845472c1162d8bd98c8a19efe2dea`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f9841f322c24323b1ab91b87949414add84d4fcff47570eb487c66585f9512e`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.1 KB (1074 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:53c89ff216a50ef96b9ab488a43c01b19ed63acb6bf5016b71c1e7de7c4bca1c
+$ docker pull mongo@sha256:e6990c18d187647c88bbe9a25dadbf8b33fce267106a4a9933e1a3f84541f020
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9.0-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:728ed54ba8b277624a7a46d483246d0d414437540315b32ba75d379db04d01b2
+$ docker pull mongo@sha256:f3b092c9fedd0a1b9e2f28a2743d51d182d1a9da15016f3f808db7e0d92c19b0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1127859902 bytes)**  
+-	Total Size: **1.1 GB (1127861418 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60e46c3e60a8e1ef3b1c980fad342d14f4f672b5735f65e66550f18b335882b3`
+-	Image ID: `sha256:2806a4de2c0928357cfe0b967f82fbbd07c90db94a8d8eac28c464f7bd83a7fd`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Fri, 11 Dec 2026 01:34:08 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:10 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:11 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:12 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 23:18:17 GMT
+# Fri, 11 Dec 2026 01:35:08 GMT
 COPY dir:cda46eb5906090ee34c1ac4eaf0fcccf42638b064ee0c026abf3f4b9ba1c6b46 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:44 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:46 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:49e48f09beed751fff1ceb4f07caf37dc1b90a32e100a960092e3a89f6902457`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bac0cd147fc62e15d86055b5877490e0b118202ca6d592999e4426a3efae677`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:afc9eeb5569ba432a60c7355a55fad3b7af126315cfd1537ed50fa5898320e48`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 76.9 KB (76933 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9340505c0ac21d9ae777ceb0efd9acb6bc2a30e4caf3d0a2f5017b7c69793697`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.1 KB (1067 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:00d9eb610e374208152ed1d96e30a75805373d9337f8c0484cc0ab7bed2792f0`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 300.4 KB (300366 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68552b5d219bfd559f8e9c248e8ae22ad7fe463353a727bf622b3b3a96f3bd88`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a179d0c01cc1cc8947197fdf952202f112a4d21afd26592e4915f7f2e74921b`  
-		Last Modified: Tue, 08 Dec 2026 23:20:07 GMT  
-		Size: 1000.7 MB (1000728843 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e9ad4fcfb9692007d1541b036023dd5d3407d2cda429888b4a7e26c8584fd7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 90.0 KB (89969 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:309cdfac35e5f7fec496062ba7efbcaa763d5186cedd2741f6b0ad165639de32`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1073 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:30034a39572081dbb498cd8d315bd410d5fa2d777f6079e3b5622ebf3e49ceb7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
+	-	`sha256:346410e2d04a7a0d4035ed031096221689f9787489a698a1436590c3db669255`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373b6800b39b42d0007c5b5255298cd0c2c5852035f18b6c67deea6086b250ac`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:70012d9cef90b4885fbebeb0a6a77b25f9777ba2af2f06efbdbeb843e09e0184`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.1 KB (1080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6f2c14eb802fc06f85f21f428e30ae09119a5479f2791af0057f8509d4d137c6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.4 KB (86401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e369fa57c580c77bbbe37cc231267727f90c57fe0075ae2a2ce3585eff04095f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.0 KB (1040 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4e9cda684cf81a71a18622d3a527ac7f192861f6bc5237b9d36d65a3ecb8317d`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 300.4 KB (300365 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:30bc61dba9289d16bb6011e57dc79c3bc5e400700d0f4a54ddba6a553936b8df`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1068 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:79be263e056d9d2c5982933c5c5aeeca3a31c898e5474a6311e8205ba146b808`  
+		Last Modified: Fri, 11 Dec 2026 01:36:55 GMT  
+		Size: 1000.7 MB (1000728871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d1a91721c5d2bbd011227416e43400fedbcc063119b779fe0c6b1891dd2ff50`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 83.3 KB (83335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5960eb4c3729eaa76ae2eacabff3afa0927870761afa2d30c7c37938f5955cc2`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.0 KB (1046 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5e0e618528a4a944dbdb8ebf227985715b8845472c1162d8bd98c8a19efe2dea`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f9841f322c24323b1ab91b87949414add84d4fcff47570eb487c66585f9512e`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.1 KB (1074 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0-resolute`
@@ -12349,48 +12349,48 @@ $ docker pull mongo@sha256:277521eb9d84914c70bd8becabf7d346a47e9d76ce3148f91675b
 ## `mongo:9.0-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:c61c214859ac3ebfbdd8b7890a75a5c70af1d19fd8cecc498ef7b2455a92b118
+$ docker pull mongo@sha256:eb024c71ca5691628909b178869c32720dcae0bd1f3c230dbea23f5ece179c6e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9.0-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:9.0-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -12399,77 +12399,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:9.0-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -12478,87 +12478,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:b80f85373a1dee6b94e80acdf98b5d49f29429bf0d206960a04a8a578376e3d0
+$ docker pull mongo@sha256:8720c27caa9f483d04c5118cc2f4a1a11d44980adbb8a5f4e9c7a73e8dd7786c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -12567,87 +12567,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:e314b793d24b1c95a471a02d585ca4a653cd6a79af1ef374bd6d2b05401cc14a
+$ docker pull mongo@sha256:3edaad7b814c60b4d111a9dee72f5018a6f95a9ebfd4da568b5d8342a160144c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:9.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:9.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -12656,47 +12656,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0.9`
 
 ```console
-$ docker pull mongo@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad3c17b9df4ff
+$ docker pull mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12705,8 +12705,8 @@ $ docker pull mongo@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:9.0.9` - linux; amd64
 
@@ -13004,40 +13004,40 @@ $ docker pull mongo@sha256:277521eb9d84914c70bd8becabf7d346a47e9d76ce3148f91675b
 		Size: 30.3 KB (30330 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:9.0.9` - windows version 10.0.26100.34029; amd64
+### `mongo:9.0.9` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -13046,77 +13046,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:9.0.9` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0.9` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -13125,243 +13125,243 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0.9-nanoserver`
 
 ```console
-$ docker pull mongo@sha256:53c89ff216a50ef96b9ab488a43c01b19ed63acb6bf5016b71c1e7de7c4bca1c
+$ docker pull mongo@sha256:e6990c18d187647c88bbe9a25dadbf8b33fce267106a4a9933e1a3f84541f020
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9.0.9-nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0.9-nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:728ed54ba8b277624a7a46d483246d0d414437540315b32ba75d379db04d01b2
+$ docker pull mongo@sha256:f3b092c9fedd0a1b9e2f28a2743d51d182d1a9da15016f3f808db7e0d92c19b0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1127859902 bytes)**  
+-	Total Size: **1.1 GB (1127861418 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60e46c3e60a8e1ef3b1c980fad342d14f4f672b5735f65e66550f18b335882b3`
+-	Image ID: `sha256:2806a4de2c0928357cfe0b967f82fbbd07c90db94a8d8eac28c464f7bd83a7fd`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Fri, 11 Dec 2026 01:34:08 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:10 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:11 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:12 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 23:18:17 GMT
+# Fri, 11 Dec 2026 01:35:08 GMT
 COPY dir:cda46eb5906090ee34c1ac4eaf0fcccf42638b064ee0c026abf3f4b9ba1c6b46 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:44 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:46 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:49e48f09beed751fff1ceb4f07caf37dc1b90a32e100a960092e3a89f6902457`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bac0cd147fc62e15d86055b5877490e0b118202ca6d592999e4426a3efae677`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:afc9eeb5569ba432a60c7355a55fad3b7af126315cfd1537ed50fa5898320e48`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 76.9 KB (76933 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9340505c0ac21d9ae777ceb0efd9acb6bc2a30e4caf3d0a2f5017b7c69793697`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.1 KB (1067 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:00d9eb610e374208152ed1d96e30a75805373d9337f8c0484cc0ab7bed2792f0`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 300.4 KB (300366 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68552b5d219bfd559f8e9c248e8ae22ad7fe463353a727bf622b3b3a96f3bd88`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a179d0c01cc1cc8947197fdf952202f112a4d21afd26592e4915f7f2e74921b`  
-		Last Modified: Tue, 08 Dec 2026 23:20:07 GMT  
-		Size: 1000.7 MB (1000728843 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e9ad4fcfb9692007d1541b036023dd5d3407d2cda429888b4a7e26c8584fd7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 90.0 KB (89969 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:309cdfac35e5f7fec496062ba7efbcaa763d5186cedd2741f6b0ad165639de32`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1073 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:30034a39572081dbb498cd8d315bd410d5fa2d777f6079e3b5622ebf3e49ceb7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
+	-	`sha256:346410e2d04a7a0d4035ed031096221689f9787489a698a1436590c3db669255`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373b6800b39b42d0007c5b5255298cd0c2c5852035f18b6c67deea6086b250ac`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:70012d9cef90b4885fbebeb0a6a77b25f9777ba2af2f06efbdbeb843e09e0184`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.1 KB (1080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6f2c14eb802fc06f85f21f428e30ae09119a5479f2791af0057f8509d4d137c6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.4 KB (86401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e369fa57c580c77bbbe37cc231267727f90c57fe0075ae2a2ce3585eff04095f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.0 KB (1040 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4e9cda684cf81a71a18622d3a527ac7f192861f6bc5237b9d36d65a3ecb8317d`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 300.4 KB (300365 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:30bc61dba9289d16bb6011e57dc79c3bc5e400700d0f4a54ddba6a553936b8df`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1068 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:79be263e056d9d2c5982933c5c5aeeca3a31c898e5474a6311e8205ba146b808`  
+		Last Modified: Fri, 11 Dec 2026 01:36:55 GMT  
+		Size: 1000.7 MB (1000728871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d1a91721c5d2bbd011227416e43400fedbcc063119b779fe0c6b1891dd2ff50`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 83.3 KB (83335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5960eb4c3729eaa76ae2eacabff3afa0927870761afa2d30c7c37938f5955cc2`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.0 KB (1046 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5e0e618528a4a944dbdb8ebf227985715b8845472c1162d8bd98c8a19efe2dea`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f9841f322c24323b1ab91b87949414add84d4fcff47570eb487c66585f9512e`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.1 KB (1074 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0.9-nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:53c89ff216a50ef96b9ab488a43c01b19ed63acb6bf5016b71c1e7de7c4bca1c
+$ docker pull mongo@sha256:e6990c18d187647c88bbe9a25dadbf8b33fce267106a4a9933e1a3f84541f020
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9.0.9-nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0.9-nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:728ed54ba8b277624a7a46d483246d0d414437540315b32ba75d379db04d01b2
+$ docker pull mongo@sha256:f3b092c9fedd0a1b9e2f28a2743d51d182d1a9da15016f3f808db7e0d92c19b0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1127859902 bytes)**  
+-	Total Size: **1.1 GB (1127861418 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60e46c3e60a8e1ef3b1c980fad342d14f4f672b5735f65e66550f18b335882b3`
+-	Image ID: `sha256:2806a4de2c0928357cfe0b967f82fbbd07c90db94a8d8eac28c464f7bd83a7fd`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Fri, 11 Dec 2026 01:34:08 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:10 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:11 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:12 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 23:18:17 GMT
+# Fri, 11 Dec 2026 01:35:08 GMT
 COPY dir:cda46eb5906090ee34c1ac4eaf0fcccf42638b064ee0c026abf3f4b9ba1c6b46 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:44 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:46 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:49e48f09beed751fff1ceb4f07caf37dc1b90a32e100a960092e3a89f6902457`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bac0cd147fc62e15d86055b5877490e0b118202ca6d592999e4426a3efae677`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:afc9eeb5569ba432a60c7355a55fad3b7af126315cfd1537ed50fa5898320e48`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 76.9 KB (76933 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9340505c0ac21d9ae777ceb0efd9acb6bc2a30e4caf3d0a2f5017b7c69793697`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.1 KB (1067 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:00d9eb610e374208152ed1d96e30a75805373d9337f8c0484cc0ab7bed2792f0`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 300.4 KB (300366 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68552b5d219bfd559f8e9c248e8ae22ad7fe463353a727bf622b3b3a96f3bd88`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a179d0c01cc1cc8947197fdf952202f112a4d21afd26592e4915f7f2e74921b`  
-		Last Modified: Tue, 08 Dec 2026 23:20:07 GMT  
-		Size: 1000.7 MB (1000728843 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e9ad4fcfb9692007d1541b036023dd5d3407d2cda429888b4a7e26c8584fd7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 90.0 KB (89969 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:309cdfac35e5f7fec496062ba7efbcaa763d5186cedd2741f6b0ad165639de32`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1073 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:30034a39572081dbb498cd8d315bd410d5fa2d777f6079e3b5622ebf3e49ceb7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
+	-	`sha256:346410e2d04a7a0d4035ed031096221689f9787489a698a1436590c3db669255`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373b6800b39b42d0007c5b5255298cd0c2c5852035f18b6c67deea6086b250ac`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:70012d9cef90b4885fbebeb0a6a77b25f9777ba2af2f06efbdbeb843e09e0184`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.1 KB (1080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6f2c14eb802fc06f85f21f428e30ae09119a5479f2791af0057f8509d4d137c6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.4 KB (86401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e369fa57c580c77bbbe37cc231267727f90c57fe0075ae2a2ce3585eff04095f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.0 KB (1040 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4e9cda684cf81a71a18622d3a527ac7f192861f6bc5237b9d36d65a3ecb8317d`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 300.4 KB (300365 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:30bc61dba9289d16bb6011e57dc79c3bc5e400700d0f4a54ddba6a553936b8df`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1068 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:79be263e056d9d2c5982933c5c5aeeca3a31c898e5474a6311e8205ba146b808`  
+		Last Modified: Fri, 11 Dec 2026 01:36:55 GMT  
+		Size: 1000.7 MB (1000728871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d1a91721c5d2bbd011227416e43400fedbcc063119b779fe0c6b1891dd2ff50`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 83.3 KB (83335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5960eb4c3729eaa76ae2eacabff3afa0927870761afa2d30c7c37938f5955cc2`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.0 KB (1046 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5e0e618528a4a944dbdb8ebf227985715b8845472c1162d8bd98c8a19efe2dea`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f9841f322c24323b1ab91b87949414add84d4fcff47570eb487c66585f9512e`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.1 KB (1074 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0.9-resolute`
@@ -13676,48 +13676,48 @@ $ docker pull mongo@sha256:277521eb9d84914c70bd8becabf7d346a47e9d76ce3148f91675b
 ## `mongo:9.0.9-windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:c61c214859ac3ebfbdd8b7890a75a5c70af1d19fd8cecc498ef7b2455a92b118
+$ docker pull mongo@sha256:eb024c71ca5691628909b178869c32720dcae0bd1f3c230dbea23f5ece179c6e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9.0.9-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:9.0.9-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -13726,77 +13726,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:9.0.9-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0.9-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -13805,87 +13805,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0.9-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:b80f85373a1dee6b94e80acdf98b5d49f29429bf0d206960a04a8a578376e3d0
+$ docker pull mongo@sha256:8720c27caa9f483d04c5118cc2f4a1a11d44980adbb8a5f4e9c7a73e8dd7786c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:9.0.9-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:9.0.9-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -13894,87 +13894,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:9.0.9-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:e314b793d24b1c95a471a02d585ca4a653cd6a79af1ef374bd6d2b05401cc14a
+$ docker pull mongo@sha256:3edaad7b814c60b4d111a9dee72f5018a6f95a9ebfd4da568b5d8342a160144c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:9.0.9-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:9.0.9-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -13983,47 +13983,47 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:latest`
 
 ```console
-$ docker pull mongo@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad3c17b9df4ff
+$ docker pull mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14032,8 +14032,8 @@ $ docker pull mongo@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `mongo:latest` - linux; amd64
 
@@ -14331,40 +14331,40 @@ $ docker pull mongo@sha256:277521eb9d84914c70bd8becabf7d346a47e9d76ce3148f91675b
 		Size: 30.3 KB (30330 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `mongo:latest` - windows version 10.0.26100.34029; amd64
+### `mongo:latest` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -14373,77 +14373,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:latest` - windows version 10.0.20348.6016; amd64
+### `mongo:latest` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -14452,243 +14452,243 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:nanoserver`
 
 ```console
-$ docker pull mongo@sha256:53c89ff216a50ef96b9ab488a43c01b19ed63acb6bf5016b71c1e7de7c4bca1c
+$ docker pull mongo@sha256:e6990c18d187647c88bbe9a25dadbf8b33fce267106a4a9933e1a3f84541f020
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:nanoserver` - windows version 10.0.20348.6016; amd64
+### `mongo:nanoserver` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:728ed54ba8b277624a7a46d483246d0d414437540315b32ba75d379db04d01b2
+$ docker pull mongo@sha256:f3b092c9fedd0a1b9e2f28a2743d51d182d1a9da15016f3f808db7e0d92c19b0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1127859902 bytes)**  
+-	Total Size: **1.1 GB (1127861418 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60e46c3e60a8e1ef3b1c980fad342d14f4f672b5735f65e66550f18b335882b3`
+-	Image ID: `sha256:2806a4de2c0928357cfe0b967f82fbbd07c90db94a8d8eac28c464f7bd83a7fd`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Fri, 11 Dec 2026 01:34:08 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:10 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:11 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:12 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 23:18:17 GMT
+# Fri, 11 Dec 2026 01:35:08 GMT
 COPY dir:cda46eb5906090ee34c1ac4eaf0fcccf42638b064ee0c026abf3f4b9ba1c6b46 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:44 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:46 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:49e48f09beed751fff1ceb4f07caf37dc1b90a32e100a960092e3a89f6902457`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bac0cd147fc62e15d86055b5877490e0b118202ca6d592999e4426a3efae677`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:afc9eeb5569ba432a60c7355a55fad3b7af126315cfd1537ed50fa5898320e48`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 76.9 KB (76933 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9340505c0ac21d9ae777ceb0efd9acb6bc2a30e4caf3d0a2f5017b7c69793697`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.1 KB (1067 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:00d9eb610e374208152ed1d96e30a75805373d9337f8c0484cc0ab7bed2792f0`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 300.4 KB (300366 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68552b5d219bfd559f8e9c248e8ae22ad7fe463353a727bf622b3b3a96f3bd88`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a179d0c01cc1cc8947197fdf952202f112a4d21afd26592e4915f7f2e74921b`  
-		Last Modified: Tue, 08 Dec 2026 23:20:07 GMT  
-		Size: 1000.7 MB (1000728843 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e9ad4fcfb9692007d1541b036023dd5d3407d2cda429888b4a7e26c8584fd7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 90.0 KB (89969 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:309cdfac35e5f7fec496062ba7efbcaa763d5186cedd2741f6b0ad165639de32`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1073 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:30034a39572081dbb498cd8d315bd410d5fa2d777f6079e3b5622ebf3e49ceb7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
+	-	`sha256:346410e2d04a7a0d4035ed031096221689f9787489a698a1436590c3db669255`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373b6800b39b42d0007c5b5255298cd0c2c5852035f18b6c67deea6086b250ac`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:70012d9cef90b4885fbebeb0a6a77b25f9777ba2af2f06efbdbeb843e09e0184`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.1 KB (1080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6f2c14eb802fc06f85f21f428e30ae09119a5479f2791af0057f8509d4d137c6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.4 KB (86401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e369fa57c580c77bbbe37cc231267727f90c57fe0075ae2a2ce3585eff04095f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.0 KB (1040 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4e9cda684cf81a71a18622d3a527ac7f192861f6bc5237b9d36d65a3ecb8317d`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 300.4 KB (300365 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:30bc61dba9289d16bb6011e57dc79c3bc5e400700d0f4a54ddba6a553936b8df`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1068 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:79be263e056d9d2c5982933c5c5aeeca3a31c898e5474a6311e8205ba146b808`  
+		Last Modified: Fri, 11 Dec 2026 01:36:55 GMT  
+		Size: 1000.7 MB (1000728871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d1a91721c5d2bbd011227416e43400fedbcc063119b779fe0c6b1891dd2ff50`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 83.3 KB (83335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5960eb4c3729eaa76ae2eacabff3afa0927870761afa2d30c7c37938f5955cc2`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.0 KB (1046 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5e0e618528a4a944dbdb8ebf227985715b8845472c1162d8bd98c8a19efe2dea`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f9841f322c24323b1ab91b87949414add84d4fcff47570eb487c66585f9512e`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.1 KB (1074 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:nanoserver-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:53c89ff216a50ef96b9ab488a43c01b19ed63acb6bf5016b71c1e7de7c4bca1c
+$ docker pull mongo@sha256:e6990c18d187647c88bbe9a25dadbf8b33fce267106a4a9933e1a3f84541f020
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:nanoserver-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:nanoserver-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:728ed54ba8b277624a7a46d483246d0d414437540315b32ba75d379db04d01b2
+$ docker pull mongo@sha256:f3b092c9fedd0a1b9e2f28a2743d51d182d1a9da15016f3f808db7e0d92c19b0
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1127859902 bytes)**  
+-	Total Size: **1.1 GB (1127861418 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60e46c3e60a8e1ef3b1c980fad342d14f4f672b5735f65e66550f18b335882b3`
+-	Image ID: `sha256:2806a4de2c0928357cfe0b967f82fbbd07c90db94a8d8eac28c464f7bd83a7fd`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["cmd","\/S","\/C"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 01:29:53 GMT
-RUN Apply image 10.0.20348.6016
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Wed, 09 Dec 2026 16:15:48 GMT
+RUN Apply image 10.0.20348.6019
+# Fri, 11 Dec 2026 01:34:08 GMT
 SHELL [cmd /S /C]
-# Tue, 08 Dec 2026 23:17:23 GMT
+# Fri, 11 Dec 2026 01:34:08 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:10 GMT
 RUN setx /m PATH "C:\mongodb\bin;%PATH%"
-# Tue, 08 Dec 2026 23:17:25 GMT
+# Fri, 11 Dec 2026 01:34:11 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:12 GMT
 COPY multi:edf1670f741f0c0f034ec218dc51015484becee19afd9d4d712d1a864fd379ff in C:\Windows\System32\ 
-# Tue, 08 Dec 2026 23:17:26 GMT
+# Fri, 11 Dec 2026 01:34:13 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 23:18:17 GMT
+# Fri, 11 Dec 2026 01:35:08 GMT
 COPY dir:cda46eb5906090ee34c1ac4eaf0fcccf42638b064ee0c026abf3f4b9ba1c6b46 in C:\mongodb 
-# Tue, 08 Dec 2026 23:18:44 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 RUN mongod --version
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:36 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 23:18:45 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 23:18:46 GMT
+# Fri, 11 Dec 2026 01:35:37 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
 -	Layers:
-	-	`sha256:c30dc64c2e3bd5f7d413ae35842a94874dfe4ed5ed13e786d272e29666bba899`  
-		Last Modified: Tue, 08 Dec 2026 19:05:37 GMT  
-		Size: 126.7 MB (126656363 bytes)  
+	-	`sha256:19d474e8e07a14abf46c7d65a8961be5526ae676cfbb43ebf0ac2c3c71b7a3f9`  
+		Last Modified: Fri, 11 Dec 2026 00:33:55 GMT  
+		Size: 126.7 MB (126655052 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:49e48f09beed751fff1ceb4f07caf37dc1b90a32e100a960092e3a89f6902457`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1070 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bac0cd147fc62e15d86055b5877490e0b118202ca6d592999e4426a3efae677`  
-		Last Modified: Tue, 08 Dec 2026 23:18:55 GMT  
-		Size: 1.1 KB (1069 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:afc9eeb5569ba432a60c7355a55fad3b7af126315cfd1537ed50fa5898320e48`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 76.9 KB (76933 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9340505c0ac21d9ae777ceb0efd9acb6bc2a30e4caf3d0a2f5017b7c69793697`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.1 KB (1067 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:00d9eb610e374208152ed1d96e30a75805373d9337f8c0484cc0ab7bed2792f0`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 300.4 KB (300366 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68552b5d219bfd559f8e9c248e8ae22ad7fe463353a727bf622b3b3a96f3bd88`  
-		Last Modified: Tue, 08 Dec 2026 23:18:53 GMT  
-		Size: 1.0 KB (1042 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7a179d0c01cc1cc8947197fdf952202f112a4d21afd26592e4915f7f2e74921b`  
-		Last Modified: Tue, 08 Dec 2026 23:20:07 GMT  
-		Size: 1000.7 MB (1000728843 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e9ad4fcfb9692007d1541b036023dd5d3407d2cda429888b4a7e26c8584fd7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 90.0 KB (89969 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:309cdfac35e5f7fec496062ba7efbcaa763d5186cedd2741f6b0ad165639de32`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1073 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:30034a39572081dbb498cd8d315bd410d5fa2d777f6079e3b5622ebf3e49ceb7`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
+	-	`sha256:346410e2d04a7a0d4035ed031096221689f9787489a698a1436590c3db669255`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
 		Size: 1.0 KB (1041 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373b6800b39b42d0007c5b5255298cd0c2c5852035f18b6c67deea6086b250ac`  
-		Last Modified: Tue, 08 Dec 2026 23:18:51 GMT  
-		Size: 1.1 KB (1066 bytes)  
+	-	`sha256:70012d9cef90b4885fbebeb0a6a77b25f9777ba2af2f06efbdbeb843e09e0184`  
+		Last Modified: Fri, 11 Dec 2026 01:35:45 GMT  
+		Size: 1.1 KB (1080 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6f2c14eb802fc06f85f21f428e30ae09119a5479f2791af0057f8509d4d137c6`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 86.4 KB (86401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e369fa57c580c77bbbe37cc231267727f90c57fe0075ae2a2ce3585eff04095f`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.0 KB (1040 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4e9cda684cf81a71a18622d3a527ac7f192861f6bc5237b9d36d65a3ecb8317d`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 300.4 KB (300365 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:30bc61dba9289d16bb6011e57dc79c3bc5e400700d0f4a54ddba6a553936b8df`  
+		Last Modified: Fri, 11 Dec 2026 01:35:43 GMT  
+		Size: 1.1 KB (1068 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:79be263e056d9d2c5982933c5c5aeeca3a31c898e5474a6311e8205ba146b808`  
+		Last Modified: Fri, 11 Dec 2026 01:36:55 GMT  
+		Size: 1000.7 MB (1000728871 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d1a91721c5d2bbd011227416e43400fedbcc063119b779fe0c6b1891dd2ff50`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 83.3 KB (83335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5960eb4c3729eaa76ae2eacabff3afa0927870761afa2d30c7c37938f5955cc2`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.0 KB (1046 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5e0e618528a4a944dbdb8ebf227985715b8845472c1162d8bd98c8a19efe2dea`  
+		Last Modified: Fri, 11 Dec 2026 01:35:42 GMT  
+		Size: 1.0 KB (1045 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4f9841f322c24323b1ab91b87949414add84d4fcff47570eb487c66585f9512e`  
+		Last Modified: Fri, 11 Dec 2026 01:35:41 GMT  
+		Size: 1.1 KB (1074 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:resolute`
@@ -15003,48 +15003,48 @@ $ docker pull mongo@sha256:277521eb9d84914c70bd8becabf7d346a47e9d76ce3148f91675b
 ## `mongo:windowsservercore`
 
 ```console
-$ docker pull mongo@sha256:c61c214859ac3ebfbdd8b7890a75a5c70af1d19fd8cecc498ef7b2455a92b118
+$ docker pull mongo@sha256:eb024c71ca5691628909b178869c32720dcae0bd1f3c230dbea23f5ece179c6e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:windowsservercore` - windows version 10.0.26100.34029; amd64
+### `mongo:windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -15053,77 +15053,77 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `mongo:windowsservercore` - windows version 10.0.20348.6016; amd64
+### `mongo:windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -15132,87 +15132,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:windowsservercore-ltsc2022`
 
 ```console
-$ docker pull mongo@sha256:b80f85373a1dee6b94e80acdf98b5d49f29429bf0d206960a04a8a578376e3d0
+$ docker pull mongo@sha256:8720c27caa9f483d04c5118cc2f4a1a11d44980adbb8a5f4e9c7a73e8dd7786c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `mongo:windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `mongo:windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull mongo@sha256:278fb5cbec1e0e36c6fb888cfa079bc16cccaeffebad0e47dc0194bfbdf11148
+$ docker pull mongo@sha256:6379b2273219b285256e8ac23152b9f328f664eef09f3bee548121b34d1da872
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 GB (3263170040 bytes)**  
+-	Total Size: **3.3 GB (3263253575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e95d9b8d97ad4846df3f50964a7add2f7042557b3e15f4e120d9c5e7ce78bd6`
+-	Image ID: `sha256:7cd8b68948ab1c06fd912ac8adcbfa7d037fb882db2ebaaa0f03c305911a3c33`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:48:58 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 00:58:40 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:41 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:23:04 GMT
+# Fri, 11 Dec 2026 00:58:42 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:25:02 GMT
+# Fri, 11 Dec 2026 01:00:40 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:25:03 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:25:04 GMT
+# Fri, 11 Dec 2026 01:00:41 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -15221,87 +15221,87 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9e38cb61d358e0beddf68c01b6b54a30df0b22324083a2575b215acaed45bf5`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
+	-	`sha256:26963b86418e6c34a6120b18943c712af655051431a5e90a8a6089e3584f9254`  
+		Last Modified: Fri, 11 Dec 2026 00:49:46 GMT  
 		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0d148c0e4fe93f103fc4dacc9f6d72c50aa867aa676c50cbdb7adce203841759`  
-		Last Modified: Tue, 08 Dec 2026 22:25:22 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:647e91057f0e38370c75bf368a9c77e8e0151b642a8c0f6d62f02248ebb0c2b7`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6b2bbc5641741125170cac92bce1b61de9c7559037a7a5abcc93d2c00899982`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
+	-	`sha256:56e4f2665cd21265a56154db7f7be0017b76c23e71ce8f3d5649ab94eb5a2475`  
+		Last Modified: Fri, 11 Dec 2026 01:00:56 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d040084b5502a3443516166217f8059c9b0950c9f7bd63a8b006667a0d04a02`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2d12b6fb6450962c86ad111153ec6039f9a2066e798c14dc337899fdba23730f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:17 GMT  
+		Size: 1.0 GB (1001881472 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d276b6e7216d3763101fc7f1a71797922776f21e11d332636a45753e1d361f25`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
 		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab0b17290d78458aad7e0384794eaff6f248278865fe0871a722bbe1f81de023`  
-		Last Modified: Tue, 08 Dec 2026 22:26:41 GMT  
-		Size: 1.0 GB (1001882741 bytes)  
+	-	`sha256:fce4ea00d2d9c006d9c67df381721d94726ac5f0eefd82561223fb791b72fdd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:54 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:97d4840213d89beb7134a3a9a6338634cfa3ef28c7ea50a832660722166754f4`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10dd09923bebd8a9dcec93f13a21a85994779bafa09e3551c83e5fc758b6e02c`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1317 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bb851fcd62e71140b79994aba98ee29a1cfbd5544e2c593e1d3bee18f7cb1910`  
-		Last Modified: Tue, 08 Dec 2026 22:25:20 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:071eeb8f0f77259475a2bb5a77342cdb5406049cd49dd8d419db1f46d24dc56d`  
+		Last Modified: Fri, 11 Dec 2026 01:00:55 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `mongo:windowsservercore-ltsc2025`
 
 ```console
-$ docker pull mongo@sha256:e314b793d24b1c95a471a02d585ca4a653cd6a79af1ef374bd6d2b05401cc14a
+$ docker pull mongo@sha256:3edaad7b814c60b4d111a9dee72f5018a6f95a9ebfd4da568b5d8342a160144c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `mongo:windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `mongo:windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull mongo@sha256:b5415d27bfd10b6d68016b138c4eb2d999c3033b23fc0c229713cdc5ca664f19
+$ docker pull mongo@sha256:a37a27091b3baa172e3bc3ddb0a9a1e19df43d20709a55a006494590254c49f8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 GB (3419451037 bytes)**  
+-	Total Size: **3.4 GB (3419758570 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:847c511c62df5f3d6dde3e9dd93497203ac03839923ad47873182a7fa2325926`
+-	Image ID: `sha256:77a71d6325256df78a0b23ffc5569a5310f3054c884af29b636cf629794a4d1a`
 -	Default Command: `["mongod","--bind_ip_all"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:50 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 ENV MONGO_VERSION=9.0.9
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV MONGO_DOWNLOAD_URL=https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi
-# Tue, 08 Dec 2026 22:19:15 GMT
+# Fri, 11 Dec 2026 00:43:52 GMT
 ENV MONGO_DOWNLOAD_SHA256=0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e
-# Tue, 08 Dec 2026 22:21:26 GMT
+# Fri, 11 Dec 2026 00:46:31 GMT
 RUN Write-Host ('Downloading {0} ...' -f $env:MONGO_DOWNLOAD_URL); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	(New-Object System.Net.WebClient).DownloadFile($env:MONGO_DOWNLOAD_URL, 'mongo.msi'); 		if ($env:MONGO_DOWNLOAD_SHA256) { 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:MONGO_DOWNLOAD_SHA256); 		if ((Get-FileHash mongo.msi -Algorithm sha256).Hash -ne $env:MONGO_DOWNLOAD_SHA256) { 			Write-Host 'FAILED!'; 			exit 1; 		}; 	}; 		Write-Host 'Installing ...'; 	Start-Process msiexec -Wait 		-ArgumentList @( 			'/i', 			'mongo.msi', 			'/quiet', 			'/qn', 			'/l*v', 'install.log', 			'INSTALLLOCATION=C:\mongodb', 			'ADDLOCAL=MiscellaneousTools,Router,ServerNoService' 		); 	if (-Not (Test-Path C:\mongodb\bin\mongod.exe -PathType Leaf)) { 		Write-Host 'Installer failed!'; 		Get-Content install.log; 		exit 1; 	}; 	Remove-Item install.log; 		$env:PATH = 'C:\mongodb\bin;' + $env:PATH; 	[Environment]::SetEnvironmentVariable('PATH', $env:PATH, [EnvironmentVariableTarget]::Machine); 		Write-Host 'Verifying install ...'; 	Write-Host '  mongod --version'; mongod --version; 		Write-Host 'Removing ...'; 	Remove-Item C:\windows\installer\*.msi -Force; 	Remove-Item mongo.msi -Force; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 VOLUME [C:\data\db C:\data\configdb]
-# Tue, 08 Dec 2026 22:21:27 GMT
+# Fri, 11 Dec 2026 00:46:32 GMT
 EXPOSE 27017
-# Tue, 08 Dec 2026 22:21:28 GMT
+# Fri, 11 Dec 2026 00:46:33 GMT
 CMD ["mongod" "--bind_ip_all"]
 ```
 
@@ -15310,39 +15310,39 @@ CMD ["mongod" "--bind_ip_all"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d6f6c6ac2e9f56cf5f093170624a2f6b493f20d7a1af2484a15f249403723a02`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:a0681d0a277c99bcffcc52cd360e309fe09dfcc1002645d6f92d660b809e0675`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.4 KB (1368 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b009bd86880db405680a34f92319382f6a60cdc5ab688c76f8118cbd1e24e7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7d1014afc850693e74f2c8d3cf49289944afb7240e24bb6e68730c33dc380794`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0eaad77dd6e2669bc925ed0a966e9a6fe13de7e4914eb8ef8bf2ee7c2eefcb0a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:46 GMT  
-		Size: 1.3 KB (1291 bytes)  
+	-	`sha256:70280ca05818b5ce4003101695bd9dd7d3f997a0837c4378606daf89aed92312`  
+		Last Modified: Fri, 11 Dec 2026 00:46:39 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bcb4081b15f72df7c36646d239909f2122a221027f490f2d2068c133f494fc1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
+	-	`sha256:4ad23cc48cf0eaabcb150be32850f3a50b85c4116bfdb0051d2a6364d745f456`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
 		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e824f7897d4de5b1e8b8ee3a346e17488eb1cf4598f233901a09ff495a3dee9f`  
-		Last Modified: Tue, 08 Dec 2026 22:23:05 GMT  
-		Size: 1.0 GB (1001885516 bytes)  
+	-	`sha256:86ff32572f0369a6216f1133deb719da96e808a624c3ecefd0cb6fd63ae565f6`  
+		Last Modified: Fri, 11 Dec 2026 00:47:57 GMT  
+		Size: 1.0 GB (1001880291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0629427b01743a74090b5d648b024cc1079752f693cbad6aa807d89bb193918f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:73fb5906b5b4c26e207a8bd7cbdc329b8fd24731498e271cded405479ed151d9`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b8f986a6c1519f7b2464cf8c6d1887eb31141ce8118c93ef8ca1c9cb6f26b3a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:82c5e5f786cc5f44e9390021da1b0642b3d2e6a976fb5d992dd062aab45e532a`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:012f200a6784e17dbce3b1ee6b6602748ca0ea66eabdbf1dca8cef987d7c35c8`  
-		Last Modified: Tue, 08 Dec 2026 22:21:45 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:0485d75192d42697fcac19c3545db7dac6b9f45444798a011c5da4f2f6c6c226`  
+		Last Modified: Fri, 11 Dec 2026 00:46:37 GMT  
+		Size: 1.3 KB (1258 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
